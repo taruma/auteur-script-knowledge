@@ -1,3 +1,8 @@
+---
+filters:
+  - auteur
+---
+
 # Verified Script Exhibit: Multi-Clip Video Continuation
 
 > [!NOTE]
@@ -10,7 +15,7 @@
 
 ### PART 1: Fresh Generation
 
-```
+```{.auteur title="PART 1: FRESH GENERATION"}
 [INTENT]
 Create a cinematic, dialogue-driven academic drama scene featuring @image1 as MARK (voice: @audio1, a frustrated mathematician, and @image2 as ROBERT (voice: @audio2), his composed senior mentor, inside a vast university auditorium as an ideological clash over system control is challenged by a simple mechanical metronome.
 
@@ -47,7 +52,7 @@ Establishing shot from auditorium floor looking up at the wide, fully lit stage.
 
 ### PART 2: Continuation from `@video1`
 
-```
+```{.auteur title="PART 2: CONTINUATION FROM @VIDEO1"}
 [INTENT]
 Create a seamless cinematic continuation of @video1 featuring @image1 as MARK (voice: @audio1), a frustrated junior mathematics professor, and @image2 as ROBERT (voice: @Audio 2), his composed senior mentor, inside a grand university lecture hall as their heated ideological clash over system control dissolves into a quiet, contemplative breakthrough.
 

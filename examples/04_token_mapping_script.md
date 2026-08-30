@@ -1,3 +1,8 @@
+---
+filters:
+  - auteur
+---
+
 # Verified Script Exhibit: Aesthetic Token Mapping Dictionary
 
 > [!NOTE]
@@ -8,7 +13,7 @@
 
 ## 1. Verbatim Production Script
 
-```
+```{.auteur title="SCENE EXHIBIT 04: TOKEN MAPPING TEASER"}
 [INTENT]
 Create a dry, eccentric comedy ensemble teaser featuring @actor1 as EVAN, @actor2 as ROBERT, @actor3 as ROSA, @actor4 as SARAH, and @actor5 as GABRIEL, showcasing stylized moments across distinct environments with deadpan performances, theatrical symmetry, and vintage cinematic texture.
 

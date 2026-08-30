@@ -16,6 +16,8 @@ project:
     - examples/*.md
     - CHANGELOG.md
     - "!_dropbox/**"
+filters:
+  - auteur
 
 website:
   title: "Auteur Script"
@@ -154,6 +156,8 @@ format:
         - brand
     css:
       - custom.css
+    filters:
+      - auteur
     toc: true
     toc-depth: 3
     toc-expand: 2
