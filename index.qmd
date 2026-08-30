@@ -1,0 +1,131 @@
+---
+title: "Auteur Script: Modular Knowledge Base & Open Specification"
+subtitle: "A platform-agnostic cinematic prompt architecture and state-transition grammar for reasoning-based video generation models."
+format:
+  html:
+    page-layout: full
+---
+
+::: {.callout-note appearance="simple"}
+## Specification Status: v1.0.0 (Active)
+This knowledge base formalizes film scenes into deterministic, state-driven cinematic prompts ($S_0 \mapsto S_1 \dots \mapsto S_n$). It bridges creative directorial vision with machine-executable spatial constraints across 180° axis discipline, visual blocking, optical focus, dynamic lighting, and prop permanence.
+:::
+
+---
+
+## 🏛️ The 3 Core Pillars & Two Production Phases
+
+Filmmaking naturally divides into pre-production setup and active shooting. The Auteur Script mirrors this division:
+
+| Production Phase | Parent Pillar | Directorial Scope | Representative Macro-Blocks ($B \in \mathcal{B}$) |
+|---|---|---|---|
+| **Phase 1: STAGING**<br>*(Pre-production setup before shooting)* | **1. INTENT** | Creative identity, narrative stakes, theme, and reasoning-layer physical guardrails. | [`[INTENT]`](core/blocks/01_intent.md), [`[GOAL]`](core/blocks/01_intent.md), [`[LOGIC]`](core/blocks/02_logic.md), [`[CONTINUITY PROTOCOL]`](extensions/ex_video_continuation.md), [`[CHARACTERS]`](extensions/ex_character_reference.md) |
+| | **2. AESTHETIC** | Audio-visual world, sensory lookbook, and initial first-frame canvas anchor ($S_0$). | [`[AESTHETIC]`](core/blocks/03_aesthetic.md), [`[OPENING]`](core/blocks/04_opening.md), `[REFERENCE]`, `[STAGE]` |
+| **Phase 2: EXECUTION**<br>*(Active camera rolling)* | **3. EXECUTION** | Beat-by-beat dynamic state progression under active camera recording ($S_1 \mapsto \dots \mapsto S_n$). | [`[EXECUTION]`](core/blocks/05_execution.md), `[TIMELINE]`, `[SHOTLIST]` |
+
+$$\begin{aligned}
+S_0 \mapsto S_1 \mapsto S_2 \mapsto \dots \mapsto S_n
+\end{aligned}$$
+
+$$\begin{aligned}
+S_n &= f(S_{n-1} \mid \text{STAGING}) \\
+\text{STAGING} &= \langle \text{INTENT-blocks}, \text{AESTHETIC-blocks}, S_0 \rangle
+\end{aligned}$$
+
+---
+
+## 🗂️ Knowledge Base Modular Explorer
+
+::: {layout-ncol=3}
+
+### 🧠 [1. Core Theory & Grammar](core/01_conceptual_model.md)
+Foundational state grammar, block orthogonality, camera persistence, visual blocking, 180° axis discipline, and the Script Supervisor Audit Engine.
+
+- [01. Conceptual Model](core/01_conceptual_model.md)
+- [02. Block Grammar & Rules](core/02_block_rules.md)
+- [03. Execution Director](core/03_execution_director.md)
+- [04. Tag Taxonomy](core/04_tag_taxonomy.md)
+- [05. Directorial Workflows](core/05_directorial_workflows.md)
+- [06. Script Supervisor Audit](core/06_script_supervisor_audit.md)
+
+### 📦 [2. Macro-Block Specifications](core/blocks/01_intent.md)
+1-to-1 dedicated specifications defining the 5 foundational Macro-Block containers and custom block protocols.
+
+- [`[INTENT]` Global Objective](core/blocks/01_intent.md)
+- [`[LOGIC]` Physical Guardrails](core/blocks/02_logic.md)
+- [`[AESTHETIC]` Sensory Lookbook](core/blocks/03_aesthetic.md)
+- [`[OPENING]` First-Frame Canvas $S_0$](core/blocks/04_opening.md)
+- [`[EXECUTION]` Timeline Engine](core/blocks/05_execution.md)
+
+### 🎯 [3. Sub-State Coordinates](core/substates/00_substate_grammar.md)
+1-to-1 specifications for atomic, single-dimension coordinate tags chained within Macro-State lines.
+
+- [00. Sub-State Grammar](core/substates/00_substate_grammar.md)
+- [`[CAM]` Optics & Moves](core/substates/tag_cam.md)
+- [`[ACT]` Physical Performance](core/substates/tag_act.md)
+- [`[DIAL]` Spoken Dialogue](core/substates/tag_dialogue.md)
+- [`[FOCUS]` Depth & Rack Focus](core/substates/tag_focus.md)
+- [`[LIGHT]` Dynamic Illumination](core/substates/tag_light.md)
+- [`[PROP]` Hardware Mechanics](core/substates/tag_prop.md)
+- [`[CROWD]` Extras Choreography](core/substates/tag_crowd.md)
+- [View All 18 Tag Specs...](core/substates/00_substate_grammar.md)
+
+:::
+
+::: {layout-ncol=2}
+
+### 🔌 [4. Platform Extension Adapters](extensions/ex_character_reference.md)
+Modular deltas for platform runtimes, multimodal bindings, and continuation pipelines.
+
+- [Character Reference (`@actor`)](extensions/ex_character_reference.md)
+- [Seedance 2.5 Syntax (`{ }`, `< >`, `( )`)](extensions/ex_seedance25_syntax.md)
+- [Token Mapping (`LOC01`, `EV01`)](extensions/ex_token_mapping.md)
+- [Multi-Clip Video Continuation (`@video1`)](extensions/ex_video_continuation.md)
+
+### 🎬 [5. Reference Examples Gallery](examples/00_rules_of_thumb_and_patterns.md)
+Verified production exhibits with verbatim prompts and detailed directorial theory breakdowns.
+
+- [Rules of Thumb & Line Patterns](examples/00_rules_of_thumb_and_patterns.md)
+- [Baseline Cinema Script (Horror POV)](examples/01_baseline_cinema_script.md)
+- [Seedance 2.5 Dialogue Script (Laundromat)](examples/02_seedance25_dialogue_script.md)
+- [Video Continuation Script (Auditorium)](examples/03_video_continuation_script.md)
+- [Token Mapping Script (Symmetrical Comedy)](examples/04_token_mapping_script.md)
+
+:::
+
+---
+
+## 🎯 Directorial Invariants (The Non-Negotiables)
+
+1. **Boundaries, Not Handcuffs**: Define the structural boundary transitions ($S_{n-1} \mapsto S_n$) and delegate fluid physics to the video model's visual reasoning layer.
+2. **State Inheritance**: Every moment inherits the exact posture, hand grip, held prop, and camera geometry of the preceding beat ($S_n = f(S_{n-1} \mid \text{STAGING})$).
+3. **Block Extension Principle (Orthogonality)**: Each block extends preceding context without redundant restatement (wardrobe defined in `[AESTHETIC]` must never be repeated in `[OPENING]`).
+4. **Camera Persistence (`[CAM 01]`)**: Numbered camera identifiers preserve identical lens coverage across lines, eliminating angle drift.
+5. **Single-Dimension Law**: Each Sub-State tag governs strictly one physical, optical, or acoustic dimension.
+6. **Literal Over Literary**: Internal feelings (*"heartbroken"*, *"tense"*) must be translated into observable physical markers (wet eyes, jaw clench, shallow breath, rigid spine).
+
+---
+
+## 🚀 Quick Reading Paths
+
+::: {.panel-tabset}
+### 🎬 For Directors & Screenwriters
+1. Read the core philosophy in [Conceptual Model](core/01_conceptual_model.md) and [Execution Director](core/03_execution_director.md).
+2. Learn how to stage the first frame in [`[OPENING]`](core/blocks/04_opening.md) and chain kinetic beats in [`[EXECUTION]`](core/blocks/05_execution.md).
+3. Study verified scene examples in the [Reference Gallery](examples/00_rules_of_thumb_and_patterns.md).
+
+### 🛠️ For Prompt Engineers & Pipeline TDs
+1. Master the 5-block scaffold rules in [Block Rules](core/02_block_rules.md).
+2. Review the full coordinate system in [Tag Taxonomy](core/04_tag_taxonomy.md) and [Sub-State Grammar](core/substates/00_substate_grammar.md).
+3. Implement automated pre-flight quality checks using the [Script Supervisor Audit Engine](core/06_script_supervisor_audit.md).
+
+### 🤖 For AI Developers & Agent Runtimes
+1. Ingest the entire specification directory via RAG or context injection.
+2. Follow the [Directorial Workflows](core/05_directorial_workflows.md) for ambiguity resolution and density profiling.
+3. Review [AGENTS.md](AGENTS.md) for architectural briefing and persistent agent memory.
+:::
+
+---
+
+> **Author & Creator**: Created by **Taruma Sakti** ([@taruma](https://github.com/taruma))  
+> **Release**: v1.0.0 (2026-08-30) • Open Specification & Knowledge Base

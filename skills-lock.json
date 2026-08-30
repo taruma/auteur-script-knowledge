@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "skills": {
+    "alt-text": {
+      "source": "posit-dev/skills",
+      "sourceType": "github",
+      "skillPath": "alt-text/SKILL.md",
+      "computedHash": "56923ae12696a885d55fde7e617fefb3d600e5e2978fe282c77a7848ef349da5"
+    },
+    "brand-yml": {
+      "source": "posit-dev/skills",
+      "sourceType": "github",
+      "skillPath": "brand-yml/SKILL.md",
+      "computedHash": "442ca603dce0e39f28b7755331810136104f87b8d507f2384f030c16739241bd"
+    },
+    "quarto-authoring": {
+      "source": "posit-dev/skills",
+      "sourceType": "github",
+      "skillPath": "quarto/quarto-authoring/SKILL.md",
+      "computedHash": "a5412f889691a1e1d9a3a6ed6fa1a1706bdbd02744d8492c08f6364d9196e93b"
+    }
+  }
+}

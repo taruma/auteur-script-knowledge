@@ -1,0 +1,21 @@
+# Local reference & source materials
+_dropbox/
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor & Tooling
+.vscode/
+.idea/
+*.log
+
+# Binary distribution archives
+*.zip
+
+# Quarto Build Output & Cache
+/.quarto/
+/_site/
+
+**/*.quarto_ipynb
