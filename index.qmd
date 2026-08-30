@@ -243,4 +243,4 @@ Verified production exhibits with verbatim prompts and detailed directorial brea
 ---
 
 > **Author & Creator**: Created by **Taruma Sakti** ([@taruma](https://github.com/taruma))  
-> **Release**: [v1.0.0 (2026-08-30)](CHANGELOG.md) • Open Specification & Modular Knowledge Base
+> **Release**: [v0.1.0 (Unreleased)](CHANGELOG.md) • Open Specification & Modular Knowledge Base

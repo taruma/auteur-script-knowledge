@@ -1,6 +1,6 @@
 # Auteur Script: Modular Knowledge Base & Open Cinematic Specification
 
-> **Version**: [`1.0.0`](CHANGELOG.md)  
+> **Version**: [`0.1.0`](CHANGELOG.md)  
 > **Status**: Active Open Specification & Knowledge Base  
 > **Domain**: Human-Centric Cinematic Pre-Visualization & Platform-Agnostic State Grammar
 
@@ -166,4 +166,4 @@ quarto render
 ## 8. License & Credits
 
 - **Creator & Author**: Created by **Taruma Sakti** ([@taruma](https://github.com/taruma)).
-- **Status**: Open Cinematic Prompt Specification & Knowledge Base (`v1.0.0`).
+- **Status**: Open Cinematic Prompt Specification & Knowledge Base (`v0.1.0`).

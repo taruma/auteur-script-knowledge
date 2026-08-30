@@ -140,7 +140,7 @@ website:
             href: examples/04_token_mapping_script.md
       - section: "Release Notes"
         contents:
-          - text: "Changelog (v1.0.0)"
+          - text: "Changelog (v0.1.0)"
             href: CHANGELOG.md
 
 format:
