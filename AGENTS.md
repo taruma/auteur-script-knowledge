@@ -129,7 +129,7 @@ When adding a verified production script exhibit:
 
 When editing or creating documentation files:
 1. **Consult Workspace Skills**: Consult `.agents/skills/quarto-authoring` for Quarto markup, callout boxes (`> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`), cross-references, Mermaid diagrams, and LaTeX math formatting.
-2. **Preserve Relative Markdown Links**: Intra-document links must strictly use relative markdown paths (e.g., `[tag_cam.md](../core/substates/tag_cam.md)` or `[01_intent.md](core/blocks/01_intent.md)`). Quarto automatically resolves these to valid HTML paths during compilation.
+2. **Preserve Relative Markdown Links**: Intra-document links must strictly use relative markdown paths (e.g., `[tag_cam.md](core/substates/tag_cam.md)` or `[01_intent.md](core/blocks/01_intent.md)`). Quarto automatically resolves these to valid HTML paths during compilation.
 3. **CLI & Build Verification Policy**:
    - **Do NOT run full site render automatically**: Never run `quarto render` or `quarto render --to html` across the whole site on routine file edits.
    - **Targeted Single-File Check (If needed)**: If validating LaTeX math, complex callouts, or layout for an edited document, compile only that specific file (e.g., `quarto render path/to/file.md`).

@@ -36,6 +36,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../core/02_block_rules.html" rel="next">
+<link href="../index.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
@@ -769,7 +771,7 @@ S_0 \mapsto S_1 \mapsto S_2 \mapsto \dots \mapsto S_n
 </section>
 <section id="the-open-block-principle-b-in-mathcalb" class="level3">
 <h3 class="anchored" data-anchor-id="the-open-block-principle-b-in-mathcalb">0.4 The Open Block Principle (<span class="math inline">\(B \in \mathcal{B}\)</span>)</h3>
-<p>The standard 5-Block scaffold (<code>[INTENT]</code>, <code>[LOGIC]</code>, <code>[AESTHETIC]</code>, <code>[OPENING]</code>, <code>[EXECUTION]</code>) is the <strong>default baseline</strong>, not a rigid constraint. The Block architecture is fully extensible: - Any creator can declare specialized <strong>Macro-Blocks</strong> (<span class="math inline">\(B \in \mathcal{B}\)</span>) tailored to their production needs (e.g., <code>[CONTINUITY PROTOCOL]</code>, <code>[REFERENCE]</code>, <code>[CHARACTERS]</code>, <code>[STAGE]</code>). - Every declared block must map cleanly to one of the 3 Pillars and obey the <strong>Block Extension Principle</strong> (orthogonality: each block extends preceding context without silent contradiction or redundant restatement).</p>
+<p>The standard 5-Block scaffold (<code>[INTENT]</code>, <code>[LOGIC]</code>, <code>[AESTHETIC]</code>, <code>[OPENING]</code>, <code>[EXECUTION]</code>) defined in <a href="../core/02_block_rules.html">02. Block Grammar</a> is the <strong>default baseline</strong>, not a rigid constraint. The Block architecture is fully extensible: - Any creator can declare specialized <strong>Macro-Blocks</strong> (<span class="math inline">\(B \in \mathcal{B}\)</span>) tailored to their production needs (e.g., <code>[CONTINUITY PROTOCOL]</code>, <code>[REFERENCE]</code>, <code>[CHARACTERS]</code>, <code>[STAGE]</code>). - Every declared block must map cleanly to one of the 3 Pillars and obey the <strong>Block Extension Principle</strong> (<a href="../core/02_block_rules.html#4-the-block-extension-principle-orthogonality">02_block_rules.md</a>: each block extends preceding context without silent contradiction or redundant restatement).</p>
 <hr>
 </section>
 </section>
@@ -779,16 +781,12 @@ S_0 \mapsto S_1 \mapsto S_2 \mapsto \dots \mapsto S_n
 <h3 class="anchored" data-anchor-id="disambiguation-macro-blocks-vs.-sub-state-tags">1.0 Disambiguation: Macro-Blocks vs.&nbsp;Sub-State Tags</h3>
 <p>To eliminate ambiguity across the architecture:</p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Structural Level</th>
 <th>Syntactic Format</th>
 <th>Operational Role</th>
+<th>Reference</th>
 </tr>
 </thead>
 <tbody>
@@ -796,23 +794,26 @@ S_0 \mapsto S_1 \mapsto S_2 \mapsto \dots \mapsto S_n
 <td><strong>Macro-Block (<span class="math inline">\(B_k\)</span>)</strong></td>
 <td>Bracketed uppercase header on its own line (e.g., <code>[AESTHETIC]</code>, <code>[OPENING]</code>, <code>[EXECUTION]</code>)</td>
 <td>Full document container section that groups either static staging parameters or active timeline beats.</td>
+<td><a href="../core/02_block_rules.html">02_block_rules.md</a></td>
 </tr>
 <tr class="even">
 <td><strong>Macro-State (<span class="math inline">\(S_n\)</span>)</strong></td>
 <td>Single complete line inside <code>[EXECUTION]</code></td>
 <td>The human pre-visualization unit representing one unbroken beat of cinematic screen time.</td>
+<td><a href="../core/03_execution_director.html">03_execution_director.md</a></td>
 </tr>
 <tr class="odd">
 <td><strong>Sub-State Tag (<span class="math inline">\(\tau_i\)</span>)</strong></td>
 <td>Inline bracketed category marker chained with <code>-&gt;</code> (e.g., <code>[CAM]</code>, <code>[ACT]</code>, <code>[BLOCK]</code>, <code>[AUDIO]</code>)</td>
 <td>Micro-coordinate indicator declaring which single physical or optical dimension mutates during that step.</td>
+<td><a href="../core/04_tag_taxonomy.html">04_tag_taxonomy.md</a></td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="the-first-frame-anchor-s_0" class="level3">
 <h3 class="anchored" data-anchor-id="the-first-frame-anchor-s_0">1.1 The First-Frame Anchor (<span class="math inline">\(S_0\)</span>)</h3>
-<p>The initial composed still image locked in the <code>[OPENING]</code> block (under the AESTHETIC pillar). It establishes the visual starting geometry (camera angle, actor coordinates, prop grips, background anchors) before kinetic motion begins. Line 1 of <code>[EXECUTION]</code> inherits <span class="math inline">\(S_0\)</span> as its baseline (<span class="math inline">\(S_1 = f(S_0 \mid \text{STAGING})\)</span>).</p>
+<p>The initial composed still image locked in the <a href="../core/blocks/04_opening.html"><code>[OPENING]</code></a> block (under the AESTHETIC pillar). It establishes the visual starting geometry (camera angle, actor coordinates, prop grips, background anchors) before kinetic motion begins. Line 1 of <code>[EXECUTION]</code> inherits <span class="math inline">\(S_0\)</span> as its baseline (<span class="math inline">\(S_1 = f(S_0 \mid \text{STAGING})\)</span>).</p>
 </section>
 <section id="the-macro-state-s_n-the-human-pre-visualization-unit" class="level3">
 <h3 class="anchored" data-anchor-id="the-macro-state-s_n-the-human-pre-visualization-unit">1.2 The Macro-State (<span class="math inline">\(S_n\)</span>) — The Human Pre-Visualization Unit</h3>
@@ -1006,7 +1007,7 @@ S_0 \mapsto S_1 \mapsto S_2 \mapsto \dots \mapsto S_n
 </section>
 </section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -1420,6 +1421,18 @@ S_0 \mapsto S_1 \mapsto S_2 \mapsto \dots \mapsto S_n
     }
   });
   </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../index.html" class="pagination-link" aria-label="Overview &amp; Index">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Overview &amp; Index</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../core/02_block_rules.html" class="pagination-link" aria-label="02. Block Grammar &amp; Orthogonality">
+        <span class="nav-page-text">02. Block Grammar &amp; Orthogonality</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
 </div> <!-- /content -->
 
 

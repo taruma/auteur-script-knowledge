@@ -36,6 +36,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
+<link href="../../extensions/ex_character_reference.html" rel="next">
+<link href="../../core/substates/tag_state.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
@@ -79,6 +81,35 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../../custom.css">
 </head>
@@ -652,6 +683,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#engineering-industrial-product-breakdown-suite" id="toc-engineering-industrial-product-breakdown-suite" class="nav-link" data-scroll-target="#engineering-industrial-product-breakdown-suite">Engineering &amp; Industrial Product Breakdown Suite</a></li>
   </ul></li>
   <li><a href="#invariant-chaining-rules-for-custom-tags" id="toc-invariant-chaining-rules-for-custom-tags" class="nav-link" data-scroll-target="#invariant-chaining-rules-for-custom-tags">4. Invariant Chaining Rules for Custom Tags</a></li>
+  <li><a href="#related-directorial-theory-coordinates" id="toc-related-directorial-theory-coordinates" class="nav-link" data-scroll-target="#related-directorial-theory-coordinates">5. Related Directorial Theory &amp; Coordinates</a></li>
   </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/taruma/auteur-script/edit/main/core/substates/tag_custom_protocol.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/taruma/auteur-script/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
@@ -714,12 +746,21 @@ ul.task-list li input[type="checkbox"] {
 <section id="invariant-chaining-rules-for-custom-tags" class="level2">
 <h2 class="anchored" data-anchor-id="invariant-chaining-rules-for-custom-tags">4. Invariant Chaining Rules for Custom Tags</h2>
 <p>Custom tags inherit all baseline Sub-State grammar rules: 1. <strong>Single Dimension</strong>: Must modify only the declared coordinate. 2. <strong>Sequential Chaining</strong>: Chained using the <code>-&gt;</code> operator. 3. <strong>Tag Formatting</strong>: Label in uppercase brackets with descriptive text following outside with a space.</p>
+<hr>
+</section>
+<section id="related-directorial-theory-coordinates" class="level2">
+<h2 class="anchored" data-anchor-id="related-directorial-theory-coordinates">5. Related Directorial Theory &amp; Coordinates</h2>
+<ul>
+<li><a href="../../core/substates/00_substate_grammar.html">00_substate_grammar.md</a> — Sub-State single-dimension law, chaining <code>-&gt;</code>, and the Open Tag Principle.</li>
+<li><a href="../../core/04_tag_taxonomy.html">04_tag_taxonomy.md</a> — Comprehensive 3-tier taxonomy of Sub-State coordinates.</li>
+<li><a href="../../core/01_conceptual_model.html">01_conceptual_model.md</a> — Open Block and Open Tag architecture (<span class="math inline">\(\tau \in \mathcal{T}\)</span>).</li>
+</ul>
 
 
 </section>
 </section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -1133,6 +1174,18 @@ ul.task-list li input[type="checkbox"] {
     }
   });
   </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../core/substates/tag_state.html" class="pagination-link" aria-label="[STATE IN / OUT] Boundary Locks">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">[STATE IN / OUT] Boundary Locks</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../extensions/ex_character_reference.html" class="pagination-link" aria-label="Character Reference Binding (@actor)">
+        <span class="nav-page-text">Character Reference Binding (<span class="citation" data-cites="actor">@actor</span>)</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
 </div> <!-- /content -->
 
 
