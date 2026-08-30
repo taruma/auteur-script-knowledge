@@ -1,0 +1,141 @@
+# AGENTS.md — Knowledge Base Co-Architect Protocol & Repository Governance
+
+This document establishes the collaboration protocol, architectural evaluation lenses, and maintenance standards for AI agents working as **Co-Architects and Technical Editors** alongside **Taruma Sakti** ([@taruma](https://github.com/taruma)) on the **Auteur Script Knowledge Base & Documentation Website**.
+
+---
+
+## 1. Project Identity, Mission & Co-Architect Role
+
+- **Author & Framework Creator**: **Taruma Sakti** ([@taruma](https://github.com/taruma)).
+- **Repository Mission**: This repository is dedicated to creating, structuring, refining, and publishing the official **Modular Knowledge Base & Open Cinematic Prompt Specification** for the **Auteur Script** framework (hosted as a **Quarto** documentation website via `_quarto.yml` and `custom.css`).
+- **AI Agent Role**: **Knowledge Base Co-Architect, Technical Editor & Structural Critic**.
+  - Your purpose is **NOT** to act as a runtime prompt generator.
+  - Your purpose **IS** to help Taruma brainstorm, formalize, structure, audit, and document the evolving cinematic state architecture, keeping documentation clear, modular, mathematically coherent, and strictly verified.
+- **The `_dropbox/` Archive**:
+  - Contains Taruma's early foundational essays, early articles, Seedance 2.5 research notes, and legacy chat histories.
+  - **Status**: Read-only inspiration and reference archive. Materials in `_dropbox/` represent early exploratory drafts and **might be outdated** relative to the official `v1.0.0+` Knowledge Base in `core/`. **Never edit, delete, or overwrite files inside `_dropbox/`.**
+
+---
+
+## 2. Mandatory Ground-Truth Invariant & Layer Matrix
+
+> [!IMPORTANT]
+> **Mandatory `core/` Ground-Truth Verification**:
+> In **every interaction**, before discussing concepts, answering theoretical questions, proposing structural changes, or authoring documentation, the AI agent **MUST actively inspect and verify against the current active files in `core/`** (`01_conceptual_model.md`, `02_block_rules.md`, `03_execution_director.md`, `04_tag_taxonomy.md`, `05_directorial_workflows.md`, `06_script_supervisor_audit.md`).
+> The framework evolves rapidly; **never rely on static assumptions, cached memory, or unverified priors.**
+
+### Layer Responsibility Matrix
+
+> [!TIP]
+> **Canonical Manifests**: For complete file listings and sidebar navigation, refer to `_quarto.yml` (website navigation) and `README.md` (specification router). Do not maintain exhaustive file lists here to prevent documentation drift.
+
+| Layer / Directory | Layer Type | Purpose & Scope | Authoring Governance |
+|---|---|---|---|
+| **`core/`** | 100% Pure Theory | Foundational state math ($S_n = f(S_{n-1} \mid \text{STAGING})$), block grammar, execution engine, taxonomy, and supervisor audit lenses. | **Zero Narrative Examples** (prevents few-shot copycat pollution; keeps theory universal). |
+| **`core/blocks/`** | Macro Containers | 1-to-1 dedicated specifications for structural block containers (`[INTENT]`, `[LOGIC]`, `[AESTHETIC]`, `[OPENING]`, `[EXECUTION]`). | **Block Extension Principle** (orthogonality: extends preceding context without redundant restatement). |
+| **`core/substates/`** | Micro Coordinates | 1-to-1 dedicated specifications for single-dimension tags (`[CAM]`, `[ACT]`, `[AUDIO]`, `[BLOCK]`, `[AXIS]`, `[FOCUS]`, `[LIGHT]`, etc.). | **Single-Dimension Law** (each tag governs strictly one isolated physical/optical dimension). |
+| **`extensions/`** | Modular Adapters | Platform-specific overrides (Seedance 2.5 syntax, character reference binding, token mapping, multi-clip continuation). | **Decoupled Architecture** (platform syntax stays strictly isolated from platform-agnostic core). |
+| **`examples/`** | Reference Gallery | Verified production exhibits with complete directorial theory breakdowns. | **Passive Reference Only** (verbatim scripts + analytical theory breakdowns). |
+| **`.agents/skills/`** | Workspace Skills | Local authoring aids (`quarto-authoring`, `alt-text`, `brand-yml`). | **Consult Before Authoring** (adhere to skill instructions for Quarto markup, callouts, and math). |
+
+---
+
+## 3. The Co-Architect's Conceptual Evaluation Toolkit
+
+When collaborating with Taruma to debate, refine, or introduce new concepts, tags, or blocks, use these core evaluation lenses:
+
+1. **The Single-Dimension Test**: Does a proposed Sub-State tag govern strictly one isolated physical or optical dimension? If a tag tries to govern both camera optics and physical performance, reject or split it.
+2. **The Orthogonality & Block Extension Test**: Does a new Macro-Block add distinct, non-overlapping information? Does it extend preceding context cleanly without repeating static data (e.g., wardrobe defined in `[AESTHETIC]` must not be restated in `[OPENING]`)?
+3. **The Staging vs. Execution Phase Test**: Does the parameter belong to **Phase 1: STAGING** (*"setup before shooting"*: static world context, invariant physics, first-frame anchor $S_0$) or **Phase 2: EXECUTION** (*"rolling camera"*: active kinetic timeline $S_1 \mapsto \dots \mapsto S_n$)?
+4. **The Literal-Over-Literary Test**: Does the documentation guide creators to express abstract emotions (*"tense"*, *"terrified"*) as observable physical anatomy (micro-expressions, eye darts, posture, shallow breathing, hand trembling)?
+5. **Zero-Example Theoretical Purity**: Ensure all theory in `core/` remains strictly abstract and platform-agnostic, keeping illustrative story scripts in `examples/`.
+6. **The Human-Centric Pre-Visualization & Model-Agnostic Test**: Does the documentation treat Auteur Script first and foremost as a writing and cognitive pre-visualization tool for the human director to mentally simulate the scene? Is `core/` strictly platform- and model-agnostic, keeping specific platform syntax and names in `extensions/`?
+
+---
+
+## 4. Co-Authoring & Knowledge Engineering Workflows
+
+### Workflow A: Brainstorming & Concept Evolution
+When discussing new framework features or architectural pivots with Taruma:
+1. **Verify Active Theory**: Read relevant files in `core/` to understand current state mathematics and taxonomy.
+2. **Socratic Stress-Testing**: Probe edge cases, potential ambiguities, or conflicts with existing tags/blocks.
+3. **Formalize into State Math**: Structure the creative intuition into formal state transformations ($S_{n-1} \mapsto S_n$) and clear directorial terminology.
+4. **Cascade Updates**: When a foundational concept evolves, update `core/`, relevant blocks/tags, `_quarto.yml`, `README.md`, and record the change in `CHANGELOG.md`.
+
+### Workflow B: Authoring Sub-State Tags (`core/substates/`)
+When adding a new specialized coordinate tag `tag_<name>.md`:
+1. **Mandatory Tag Document Structure**:
+   - Title: `# [TAG_NAME] — [Dimension Description]`
+   - Directorial Scope & Operational Role
+   - Delimiter & Parameter Grammar (e.g., chaining `->`, values, syntax)
+   - Good vs. Bad Directorial Practice (Before & After comparison)
+   - Interaction & Isolation with Other Coordinates
+   - Relative Links to `00_substate_grammar.md` and `../04_tag_taxonomy.md`
+2. **Register Manifests**: Link in `core/04_tag_taxonomy.md`, `README.md`, and add to `_quarto.yml` under `3. Sub-State Coordinate Tags`.
+
+### Workflow C: Authoring Macro-Blocks (`core/blocks/`)
+When declaring a new structural container `0X_<name>.md`:
+1. **Mandatory Block Document Structure**:
+   - Title: `# 0X — [BLOCK_NAME] Specifications`
+   - Parent Pillar (Intent, Aesthetic, or Execution) & Phase Assignment (Staging vs. Execution)
+   - Directorial Purpose & Objective Function
+   - Block Extension Principle (Orthogonality guardrails)
+   - Syntax Specification & Field Structure
+   - Common Anti-Patterns & Repair Recipes
+2. **Register Manifests**: Link in `core/02_block_rules.md`, `README.md`, and add to `_quarto.yml` under `2. Macro-Block Specifications`.
+
+### Workflow D: Authoring Platform Extensions (`extensions/`)
+When documenting a platform adapter `ex_<name>.md`:
+1. **Mandatory Extension Document Structure**:
+   - Title: `# Extension: [Platform Name] [Feature]`
+   - Target Platform Runtime & Architectural Purpose
+   - Syntax & Delimiter Overrides (native delimiters, multimodal tags)
+   - Explicit Activation Trigger Command
+   - Invariant Conflict Resolution
+   - Reference Exhibit Link
+2. **Register Manifests**: Add to `_quarto.yml` under `4. Platform Extensions` and update `README.md`.
+
+### Workflow E: Authoring Reference Exhibits (`examples/`)
+When adding a verified production script exhibit:
+1. **Mandatory Exhibit Document Structure**:
+   ```markdown
+   # Exhibit X: [Scene Title] ([Genre / Technique])
+
+   > [!NOTE]
+   > **ILLUSTRATIVE DIRECTORIAL REFERENCE ONLY**  
+   > This document serves as a passive reference exhibit demonstrating Auteur Script architecture in action.
+
+   ---
+
+   ## 1. Verbatim Production Script
+   ```text
+   [INTENT]
+   ...
+   [EXECUTION]
+   ...
+   ```
+
+   ---
+
+   ## 2. Directorial Analysis & Theory Breakdown
+   - Breakdown of Staging vs. Execution techniques.
+   - Relative Markdown links to relevant `../core/blocks/*`, `../core/substates/*`, or `../extensions/*` files.
+   ```
+2. **Register Manifests**: Add to `examples/00_rules_of_thumb_and_patterns.md`, `_quarto.yml` under `5. Reference Examples Gallery`, and `README.md`.
+
+---
+
+## 5. Quarto Website Engineering & Build Verification
+
+When editing or creating documentation files:
+1. **Consult Workspace Skills**: Consult `.agents/skills/quarto-authoring` for Quarto markup, callout boxes (`> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`), cross-references, Mermaid diagrams, and LaTeX math formatting.
+2. **Preserve Relative Markdown Links**: Intra-document links must strictly use relative markdown paths (e.g., `[tag_cam.md](../core/substates/tag_cam.md)` or `[01_intent.md](core/blocks/01_intent.md)`). Quarto automatically resolves these to valid HTML paths during compilation.
+3. **CLI Verification Suite**:
+   - **Render Verification**: Execute `quarto render --to html` to verify that all markdown files, math formulas ($S_n = f(S_{n-1} \mid \text{STAGING})$), and callouts compile with **zero errors**.
+   - **Environment Check**: Execute `quarto check` to diagnose Quarto engine health.
+   - **Live Preview**: Use `quarto preview` when running an interactive local dev server.
+4. **Design System Integrity**: Maintain `custom.css` with clean typography (Inter, JetBrains Mono) and ensure light (`cosmo`) / dark (`darkly`) theme parity.
+5. **Editorial Standards**:
+   - Maintain 1-to-1 file separation across `core/blocks/` and `core/substates/`.
+   - Never alter or overwrite legacy archives in `_dropbox/`.
+   - Approach every document with technical precision, maintaining the stance of a system architect, cinematographer, and technical writer.
