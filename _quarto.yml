@@ -1,6 +1,7 @@
 project:
   type: website
   output-dir: _site
+  brand: _brand.yml
   render:
     - index.qmd
     - core/01_conceptual_model.md
@@ -142,8 +143,12 @@ website:
 format:
   html:
     theme:
-      light: cosmo
-      dark: darkly
+      light:
+        - cosmo
+        - brand
+      dark:
+        - darkly
+        - brand
     css:
       - custom.css
     toc: true

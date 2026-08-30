@@ -1,0 +1,59 @@
+meta:
+  name:
+    short: "Auteur Script"
+    full: "Auteur Script Cinematic Knowledge Base"
+  link:
+    home: "https://taruma.github.io/auteur-script"
+    github: "https://github.com/taruma/auteur-script"
+
+color:
+  palette:
+    blue: "#3b82f6"
+    dark-blue: "#1d4ed8"
+    light-blue: "#60a5fa"
+    gold: "#f59e0b"
+    amber: "#f59e0b"
+    emerald: "#10b981"
+    red: "#ef4444"
+    slate: "#64748b"
+    slate-dark: "#0f172a"
+    slate-light: "#f8fafc"
+    black: "#0f172a"
+    white: "#ffffff"
+  primary: blue
+  secondary: slate
+  success: emerald
+  info: light-blue
+  warning: amber
+  danger: red
+  foreground:
+    light: "#1e293b"
+    dark: "#f8fafc"
+  background:
+    light: "#ffffff"
+    dark: "#0f172a"
+
+typography:
+  fonts:
+    - family: Inter
+      source: google
+      weight: [300, 400, 500, 600, 700]
+      style: [normal, italic]
+    - family: JetBrains Mono
+      source: google
+      weight: [400, 500, 600]
+      style: [normal, italic]
+  base:
+    family: Inter
+    size: 1rem
+    line-height: 1.6
+  headings:
+    family: Inter
+    weight: 600
+    line-height: 1.25
+  monospace:
+    family: JetBrains Mono
+    size: 0.88em
+  link:
+    color: primary
+    weight: 500

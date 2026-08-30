@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.0.2] - 2026-08-30
+
+### Added
+- **Official Posit Brand YAML (`_brand.yml`) Integration**:
+  - Established project-level `_brand.yml` defining metadata, cinematic color palette (Sapphire blue `#3b82f6`, Amber gold `#f59e0b`, Emerald, Slate), light/dark modes, and Google Fonts typography (`Inter`, `JetBrains Mono`).
+  - Configured `brand: _brand.yml` in `_quarto.yml` with dual light (`cosmo` + `brand`) and dark (`darkly` + `brand`) theme layering.
+
+---
+
 ## [1.0.1] - 2026-08-30
 
 ### Changed
