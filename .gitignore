@@ -1,21 +1,63 @@
-# Local reference & source materials
+# ==============================================================================
+# Local Reference & Archive (Never commit)
+# ==============================================================================
 _dropbox/
 
-# Operating System Files
+# ==============================================================================
+# Quarto Build Outputs, Previews & Temporary Caches
+# ==============================================================================
+/.quarto/
+/_site/
+/_freeze/
+.quarto_preview/
+**/*.quarto_ipynb
+
+# Single-document preview/render supporting assets
+site_libs/
+*_files/
+*_cache/
+
+# ==============================================================================
+# Computational Engines & Environments (Python / Jupyter / R)
+# ==============================================================================
+# Jupyter
+.ipynb_checkpoints/
+.virtual_documents/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+ENV/
+
+# R / RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# ==============================================================================
+# Node & Web Tooling
+# ==============================================================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ==============================================================================
+# Operating System & General Tooling
+# ==============================================================================
 .DS_Store
 Thumbs.db
 desktop.ini
-
-# Editor & Tooling
-.vscode/
-.idea/
 *.log
-
-# Binary distribution archives
 *.zip
 
-# Quarto Build Output & Cache
-/.quarto/
-/_site/
-
-**/*.quarto_ipynb
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
