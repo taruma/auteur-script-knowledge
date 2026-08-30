@@ -13,7 +13,7 @@ This document establishes the collaboration protocol, architectural evaluation l
   - Your purpose **IS** to help Taruma brainstorm, formalize, structure, audit, and document the evolving cinematic state architecture, keeping documentation clear, modular, mathematically coherent, and strictly verified.
 - **The `_dropbox/` Archive**:
   - Contains Taruma's early foundational essays, early articles, Seedance 2.5 research notes, and legacy chat histories.
-  - **Status**: Read-only inspiration and reference archive. Materials in `_dropbox/` represent early exploratory drafts and **might be outdated** relative to the official `v1.0.0+` Knowledge Base in `core/`. **Never edit, delete, or overwrite files inside `_dropbox/`.**
+  - **Status**: Read-only inspiration and reference archive. Materials in `_dropbox/` represent early exploratory drafts and **might be outdated** relative to the official `v0.1.0+` Knowledge Base in `core/`. **Never edit, delete, or overwrite files inside `_dropbox/`.**
 
 ---
 
@@ -60,7 +60,9 @@ When discussing new framework features or architectural pivots with Taruma:
 1. **Verify Active Theory**: Read relevant files in `core/` to understand current state mathematics and taxonomy.
 2. **Socratic Stress-Testing**: Probe edge cases, potential ambiguities, or conflicts with existing tags/blocks.
 3. **Formalize into State Math**: Structure the creative intuition into formal state transformations ($S_{n-1} \mapsto S_n$) and clear directorial terminology.
-4. **Cascade Updates**: When a foundational concept evolves, update `core/`, relevant blocks/tags, `_quarto.yml`, `README.md`, and record the change in `CHANGELOG.md`.
+4. **Cascade Updates & Versioning Invariant**:
+   - When a foundational concept evolves, update `core/`, relevant blocks/tags, `_quarto.yml`, `README.md`, and record the change in `CHANGELOG.md` under the active unreleased section (`[0.1.0] - Unreleased`).
+   - **Only Bump Version When Asked**: Never autonomously bump the project version tag or create new version release sections. If there is no specific instruction or release detail from Taruma, assume and record every change as **unreleased**.
 
 ### Workflow B: Authoring Sub-State Tags (`core/substates/`)
 When adding a new specialized coordinate tag `tag_<name>.md`:
@@ -136,7 +138,8 @@ When editing or creating documentation files:
    - **Full Site Render (On-Demand / Structural Only)**: Run full `quarto render` only when explicitly requested by Taruma, or when altering navigation/global config in `_quarto.yml`, `_brand.yml`, or `custom.css`.
    - **Live Preview**: Use `quarto preview` when running an interactive local dev server.
 4. **Design System Integrity**: Maintain `custom.css` with clean typography (Inter, JetBrains Mono) and ensure light (`cosmo`) / dark (`darkly`) theme parity.
-5. **Editorial Standards**:
+5. **Editorial Standards & Versioning Governance**:
    - Maintain 1-to-1 file separation across `core/blocks/` and `core/substates/`.
    - Never alter or overwrite legacy archives in `_dropbox/`.
    - Approach every document with technical precision, maintaining the stance of a system architect, cinematographer, and technical writer.
+   - **Version Bump Rule**: Only bump version numbers when explicitly requested by Taruma. Without explicit user instructions or release details, always assume every change is unreleased and document it under `[0.1.0] - Unreleased`.
