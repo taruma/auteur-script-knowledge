@@ -123,3 +123,115 @@ div.sourceCode, pre.sourceCode {
   font-weight: 600;
   font-size: 0.95rem;
 }
+
+/* Modern Card Design System for Knowledge Base Explorer & Pillars */
+.kb-card {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  padding: 1.35rem 1.25rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.kb-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+  border-color: rgba(59, 130, 246, 0.35);
+}
+
+.dark .kb-card {
+  background: rgba(30, 34, 42, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.dark .kb-card:hover {
+  border-color: rgba(96, 165, 250, 0.4);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.kb-card h3, .kb-card h4 {
+  margin-top: 0 !important;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.kb-card p {
+  font-size: 0.9rem;
+  color: #4b5563;
+  margin-bottom: 0.85rem;
+  line-height: 1.5;
+}
+
+.dark .kb-card p {
+  color: #9ca3af;
+}
+
+.kb-card ul {
+  margin-bottom: 0;
+  padding-left: 1.2rem;
+  font-size: 0.88rem;
+}
+
+.kb-card ul li {
+  margin-bottom: 0.3rem;
+}
+
+/* Pillar Card Styles */
+.pillar-card {
+  background: linear-gradient(180deg, rgba(243, 244, 246, 0.7) 0%, rgba(255, 255, 255, 0.9) 100%);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 12px;
+  padding: 1.25rem;
+  height: 100%;
+}
+
+.dark .pillar-card {
+  background: linear-gradient(180deg, rgba(30, 34, 42, 0.9) 0%, rgba(20, 23, 30, 0.9) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.pillar-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  background: rgba(59, 130, 246, 0.1);
+  color: #2563eb;
+  margin-bottom: 0.5rem;
+}
+
+.dark .pillar-badge {
+  background: rgba(59, 130, 246, 0.2);
+  color: #93c5fd;
+}
+
+/* Hero Section */
+.hero-prologue {
+  font-size: 1.08rem;
+  line-height: 1.7;
+  color: #374151;
+}
+
+.dark .hero-prologue {
+  color: #d1d5db;
+}
+
+.quote-highlight {
+  font-family: var(--as-font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #2563eb;
+}
+
+.dark .quote-highlight {
+  color: #60a5fa;
+}

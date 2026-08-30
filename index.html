@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Auteur Script: Modular Knowledge Base &amp; Open Specification – Auteur Script</title>
+<title>Auteur Script</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -78,6 +78,9 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
+<script src="site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -344,7 +347,7 @@ window.Quarto = {
   </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -670,26 +673,29 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#the-3-core-pillars-two-production-phases" id="toc-the-3-core-pillars-two-production-phases" class="nav-link active" data-scroll-target="#the-3-core-pillars-two-production-phases">🏛️ The 3 Core Pillars &amp; Two Production Phases</a></li>
+  <li><a href="#meeting-the-machine-halfway-boundaries-not-handcuffs" id="toc-meeting-the-machine-halfway-boundaries-not-handcuffs" class="nav-link active" data-scroll-target="#meeting-the-machine-halfway-boundaries-not-handcuffs">🎬 Meeting the Machine Halfway: Boundaries, Not Handcuffs</a></li>
+  <li><a href="#the-3-mental-shifts-the-three-pillars" id="toc-the-3-mental-shifts-the-three-pillars" class="nav-link" data-scroll-target="#the-3-mental-shifts-the-three-pillars">💡 The 3 Mental Shifts (The Three Pillars)</a></li>
+  <li><a href="#a-coders-intuition-why-we-see-scenes-as-state-pipelines" id="toc-a-coders-intuition-why-we-see-scenes-as-state-pipelines" class="nav-link" data-scroll-target="#a-coders-intuition-why-we-see-scenes-as-state-pipelines">🧠 A Coder’s Intuition: Why We See Scenes as State Pipelines</a></li>
+  <li><a href="#second-quick-taste-the-what-we-leave-scene" id="toc-second-quick-taste-the-what-we-leave-scene" class="nav-link" data-scroll-target="#second-quick-taste-the-what-we-leave-scene">🎬 10-Second Quick Taste (The “What We Leave” Scene)</a></li>
   <li><a href="#knowledge-base-modular-explorer" id="toc-knowledge-base-modular-explorer" class="nav-link" data-scroll-target="#knowledge-base-modular-explorer">🗂️ Knowledge Base Modular Explorer</a></li>
-  <li><a href="#directorial-invariants-the-non-negotiables" id="toc-directorial-invariants-the-non-negotiables" class="nav-link" data-scroll-target="#directorial-invariants-the-non-negotiables">🎯 Directorial Invariants (The Non-Negotiables)</a></li>
+  <li><a href="#core-rules-of-thumb-directorial-intuitions" id="toc-core-rules-of-thumb-directorial-intuitions" class="nav-link" data-scroll-target="#core-rules-of-thumb-directorial-intuitions">💡 Core Rules of Thumb &amp; Directorial Intuitions</a></li>
   <li><a href="#quick-reading-paths" id="toc-quick-reading-paths" class="nav-link" data-scroll-target="#quick-reading-paths">🚀 Quick Reading Paths</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/taruma/auteur-script/edit/main/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/taruma/auteur-script/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content column-body" id="quarto-document-content">
+<main class="content" id="quarto-document-content">
 
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Auteur Script: Modular Knowledge Base &amp; Open Specification</h1>
-<p class="subtitle lead">A human-centric cinematic pre-visualization framework, directorial writing tool, and platform-agnostic state-transition grammar.</p>
+<h1 class="title">Auteur Script</h1>
+<p class="subtitle lead">A human-centric cinematic pre-visualization framework &amp; directorial writing blueprint for AI filmmaking.</p>
 </div>
 
 
 
-<div class="quarto-title-meta column-body">
+<div class="quarto-title-meta">
 
     
   
@@ -701,87 +707,159 @@ window.Quarto = {
 </header>
 
 
-<div class="callout callout-style-simple callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
+<div class="hero-prologue">
+<blockquote class="blockquote">
+<p><em>“Control is an illusion; intent is everything.”</em></p>
+<p>What if AI is your very first camera, and you never went to film school?</p>
+<p>When I started experimenting with advanced video reasoning models, I found myself moving away from the standard ways we talk about prompt engineering. Prompting shouldn’t be about throwing random aesthetic keywords into a chatbot and hoping for the best.</p>
+<p><strong>Auteur Script</strong> is the personal blueprint I built out of that journey of trial, error, and discovery. It is a <strong>writing, pre-visualization, and thinking tool for the human director</strong>—a structured way to mentally simulate, pace, and verify the physical progression of a scene in your head before clicking generate.</p>
+</blockquote>
 </div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Specification Status: v1.0.0 (Active)
+<hr>
+<section id="meeting-the-machine-halfway-boundaries-not-handcuffs" class="level2">
+<h2 class="anchored" data-anchor-id="meeting-the-machine-halfway-boundaries-not-handcuffs">🎬 Meeting the Machine Halfway: Boundaries, Not Handcuffs</h2>
+<p>In traditional cinema, an <strong>Auteur</strong> is a director who maintains creative vision over every element of a film—from script and lighting to costume design and camera movement.</p>
+<p>In AI filmmaking, Auteur Script is about <strong>taking back creative control</strong>. Instead of letting a video model guess the details of your scene, you provide a clear directorial blueprint:</p>
+<ul>
+<li><strong>Not Handcuffs</strong>: We don’t try to strangle the model with micro-seconds (<em>“at 00:02… at 00:04…”</em>). Over-constraining causes video models to break.</li>
+<li><strong>Boundaries</strong>: We establish structural transition fences (<span class="math inline">\(S_{n-1} \mapsto S_n\)</span>). We tell the model where to start, what variable to mutate, and where to land.</li>
+<li><strong>The Skilled Crew</strong>: Once boundaries are set, we let the AI’s visual reasoning engine calculate the spatial physics, animate the performance, and render fluid motion.</li>
+</ul>
+<hr>
+</section>
+<section id="the-3-mental-shifts-the-three-pillars" class="level2">
+<h2 class="anchored" data-anchor-id="the-3-mental-shifts-the-three-pillars">💡 The 3 Mental Shifts (The Three Pillars)</h2>
+<p>Everything in Auteur Script rests on three simple pillars that work together in harmony:</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart TD
+    I["&lt;b&gt;1. INTENT (The 'Why' &amp; Guardrails)&lt;/b&gt;&lt;br&gt;Narrative stakes, theme, and reasoning guardrails"] --&gt; A["&lt;b&gt;2. AESTHETIC (The Sensory World &amp; S₀ Anchor)&lt;/b&gt;&lt;br&gt;Lookbook, lighting, wardrobe, and first composed frame"]
+    A --&gt; E["&lt;b&gt;3. EXECUTION (The Kinetic Timeline)&lt;/b&gt;&lt;br&gt;Play-by-play beats with [CAM] ➔ [ACT] ➔ [AUDIO]"]
+
+    style I fill:#f0f7ff,stroke:#3b82f6,stroke-width:1.5px,rx:8px,ry:8px,color:#1e40af
+    style A fill:#fdf4ff,stroke:#c084fc,stroke-width:1.5px,rx:8px,ry:8px,color:#6b21a8
+    style E fill:#f0fdf4,stroke:#22c55e,stroke-width:1.5px,rx:8px,ry:8px,color:#15803d
+</pre>
+</div>
+<p></p></figure><p></p>
 </div>
 </div>
-<div class="callout-body-container callout-body">
-<p>Auteur Script is a <strong>writing and pre-visualization tool for the human director</strong> to mentally simulate, pace, and verify the physical progression of a scene in their head before clicking generate (<span class="math inline">\(S_0 \mapsto S_1 \dots \mapsto S_n\)</span>). It bridges creative directorial vision with rigorous spatial logic—enforcing 180° axis discipline, visual blocking, optical focus, dynamic lighting, and prop permanence in a model-agnostic format that advanced video reasoning engines can reliably infer and execute.</p>
+</div>
+<div class="grid">
+<div class="g-col-12 g-col-md-4">
+<div class="pillar-card">
+<p><span class="pillar-badge">Pillar 1</span></p>
+<section id="intent-over-keywords" class="level3">
+<h3 class="anchored" data-anchor-id="intent-over-keywords">🎯 Intent Over Keywords</h3>
+<p><strong>The “Why” &amp; Guardrails</strong></p>
+<p>Direct the reasoning layer with narrative stakes, theme, and physical rules. When your intent is crystal clear, you generate less because you’ve already pre-visualized the scene in your mind.</p>
+</section>
+</div>
+</div>
+<div class="g-col-12 g-col-md-4">
+<div class="pillar-card">
+<p><span class="pillar-badge">Pillar 2</span></p>
+<section id="stage-the-world-first" class="level3">
+<h3 class="anchored" data-anchor-id="stage-the-world-first">🎨 Stage the World First</h3>
+<p><strong>The World &amp; First Frame (<span class="math inline">\(S_0\)</span>)</strong></p>
+<p>Set the sensory universe (palette, lighting, wardrobe, props) and freeze your first frame in <code>[OPENING]</code> before calling action. Separate static staging from kinetic motion.</p>
+</section>
+</div>
+</div>
+<div class="g-col-12 g-col-md-4">
+<div class="pillar-card">
+<p><span class="pillar-badge">Pillar 3</span></p>
+<section id="pace-beat-by-beat" class="level3">
+<h3 class="anchored" data-anchor-id="pace-beat-by-beat">⏱️ Pace Beat-by-Beat</h3>
+<p><strong>Play-by-Play Timeline</strong></p>
+<p>Write in single-beat lines where one line = one unbroken moment of screen time. Chain coordinates (<code>[CAM] -&gt; [ACT] -&gt; [AUDIO]</code>) so your eyes can easily scan and verify the flow.</p>
+</section>
+</div>
 </div>
 </div>
 <hr>
-<section id="the-3-core-pillars-two-production-phases" class="level2">
-<h2 class="anchored" data-anchor-id="the-3-core-pillars-two-production-phases">🏛️ The 3 Core Pillars &amp; Two Production Phases</h2>
-<p>Filmmaking naturally divides into pre-production setup and active shooting. The Auteur Script mirrors this division:</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Production Phase</th>
-<th>Parent Pillar</th>
-<th>Directorial Scope</th>
-<th>Representative Macro-Blocks (<span class="math inline">\(B \in \mathcal{B}\)</span>)</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>Phase 1: STAGING</strong><br><em>(Pre-production setup before shooting)</em></td>
-<td><strong>1. INTENT</strong></td>
-<td>Creative identity, narrative stakes, theme, and reasoning-layer physical guardrails.</td>
-<td><a href="./core/blocks/01_intent.html"><code>[INTENT]</code></a>, <a href="./core/blocks/01_intent.html"><code>[GOAL]</code></a>, <a href="./core/blocks/02_logic.html"><code>[LOGIC]</code></a>, <a href="./extensions/ex_video_continuation.html"><code>[CONTINUITY PROTOCOL]</code></a>, <a href="./extensions/ex_character_reference.html"><code>[CHARACTERS]</code></a></td>
-</tr>
-<tr class="even">
-<td></td>
-<td><strong>2. AESTHETIC</strong></td>
-<td>Audio-visual world, sensory lookbook, and initial first-frame canvas anchor (<span class="math inline">\(S_0\)</span>).</td>
-<td><a href="./core/blocks/03_aesthetic.html"><code>[AESTHETIC]</code></a>, <a href="./core/blocks/04_opening.html"><code>[OPENING]</code></a>, <code>[REFERENCE]</code>, <code>[STAGE]</code></td>
-</tr>
-<tr class="odd">
-<td><strong>Phase 2: EXECUTION</strong><br><em>(Active camera rolling)</em></td>
-<td><strong>3. EXECUTION</strong></td>
-<td>Beat-by-beat dynamic state progression under active camera recording (<span class="math inline">\(S_1 \mapsto \dots \mapsto S_n\)</span>).</td>
-<td><a href="./core/blocks/05_execution.html"><code>[EXECUTION]</code></a>, <code>[TIMELINE]</code>, <code>[SHOTLIST]</code></td>
-</tr>
-</tbody>
-</table>
+</section>
+<section id="a-coders-intuition-why-we-see-scenes-as-state-pipelines" class="level2">
+<h2 class="anchored" data-anchor-id="a-coders-intuition-why-we-see-scenes-as-state-pipelines">🧠 A Coder’s Intuition: Why We See Scenes as State Pipelines</h2>
+<blockquote class="blockquote">
+<p><em>“I sometimes worry that this sounds like I’m trying to over-intellectualize a simple concept. But the reality is much simpler: this is quite literally how my brain processes and visualizes a scene. I see a series of state changes, variables shifting, and values mapping forward in real-time.”</em></p>
+</blockquote>
+<p>In programming, you pipe data (<code>|&gt;</code> in R or <code>|</code> in Unix), taking the output of “State A” and passing it through a function to get “State B.” In cinema, a scene unfolds the exact same way:</p>
 <p><span class="math display">\[\begin{aligned}
 S_0 \mapsto S_1 \mapsto S_2 \mapsto \dots \mapsto S_n
 \end{aligned}\]</span></p>
-<p><span class="math display">\[\begin{aligned}
-S_n &amp;= f(S_{n-1} \mid \text{STAGING}) \\
-\text{STAGING} &amp;= \langle \text{INTENT-blocks}, \text{AESTHETIC-blocks}, S_0 \rangle
-\end{aligned}\]</span></p>
+<ul>
+<li><strong>The Anchor (<span class="math inline">\(S_0\)</span>)</strong>: Defined in <code>[OPENING]</code>, locking the starting still frame (camera angle, actor positions, prop grips).</li>
+<li><strong>The Transitions (<span class="math inline">\(S_1 \mapsto S_n\)</span>)</strong>: Each line in <code>[EXECUTION]</code> mutates specific variables (<code>[CAM]</code>, <code>[ACT]</code>, <code>[AUDIO]</code>).</li>
+<li><strong>Physical Baggage &amp; State Inheritance</strong>: Nothing resets between lines. Characters retain their body positions, held props, eye-lines, and visible wear (tears, sweat, dust) unless explicitly transformed.</li>
+</ul>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>For the complete mathematical formulation, state vectors, and supervisor audit rules, explore <a href="./core/01_conceptual_model.html">01. Conceptual Model &amp; State Math</a>.</p>
+</div>
+</div>
+</div>
+<hr>
+</section>
+<section id="second-quick-taste-the-what-we-leave-scene" class="level2">
+<h2 class="anchored" data-anchor-id="second-quick-taste-the-what-we-leave-scene">🎬 10-Second Quick Taste (The “What We Leave” Scene)</h2>
+<p>Here is how an Auteur Script looks in production practice:</p>
+<pre class="text"><code>[AESTHETIC]
+Medium: 35mm film, naturalistic grain
+Palette: Desaturated amber, dusty ochres, soft shadows
+Lighting: Direct golden afternoon light casting long window-pane shadows
+Location: Cluttered, mid-century suburban living room with stacked moving boxes
+Wardrobe: Robert in faded olive knit polo; John in dusty dark-grey denim shirt over white tee
+Audio: Diegetic only. Cardboard scraping, heavy breathing, floorboard creaks, distant cicadas
+
+[OPENING]
+MS, handheld, facing John standing frame-left, clutching a cardboard box of vinyl records tightly against his chest, glaring off-frame right at Robert near a sunlit window.
+
+[EXECUTION]
+[CAM] MS, handheld, drift-left -&gt; [ACT] John grips the box, knuckles white -&gt; John: "We can't keep everything, Dad. Just pick." -&gt; [AUDIO] Cardboard scraping.
+[CAM] MCU, low-angle on Robert near window -&gt; [ACT] Robert points an accusatory finger, chest heaving -&gt; Robert: "That's my life in those boxes!" -&gt; [AUDIO] Cicadas buzzing.
+[CAM] OTS behind Robert looking at John -&gt; [ACT] John steps closer, jaw tight with resentment -&gt; John: "You didn't care about this house for ten years!" -&gt; [AUDIO] Heavy breathing.
+[CAM] CU, tracking Robert -&gt; [ACT] Robert opens his mouth to yell, but freezes. His pointing hand stays suspended, his angry gaze suddenly shifting to a hollow, terrifying blankness -&gt; [AUDIO] Floorboard creak.</code></pre>
+<div class="callout callout-style-simple callout-tip">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Notice how clean this is</strong>: - <code>[OPENING]</code> anchors the starting frame so the AI doesn’t hallucinate character placement. - Line 1 starts moving from that anchor. - Line 2 (cut to Robert) automatically inherits the room, sunlight, and emotional tension without needing to repeat wardrobe or palette descriptions.</p>
+</div>
+</div>
+</div>
 <hr>
 </section>
 <section id="knowledge-base-modular-explorer" class="level2">
 <h2 class="anchored" data-anchor-id="knowledge-base-modular-explorer">🗂️ Knowledge Base Modular Explorer</h2>
-<div class="quarto-layout-panel" data-layout-ncol="3">
-<div class="quarto-layout-row">
-<section id="core-theory-grammar" class="level3 quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="grid">
+<div class="g-col-12 g-col-md-4">
+<section id="core-theory-grammar" class="level3 kb-card">
 <h3 class="anchored" data-anchor-id="core-theory-grammar">🧠 <a href="./core/01_conceptual_model.html">1. Core Theory &amp; Grammar</a></h3>
-<p>Foundational state grammar, block orthogonality, camera persistence, visual blocking, 180° axis discipline, and the Script Supervisor Audit Engine.</p>
-</section>
-<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<p>Foundational state grammar, block orthogonality, camera persistence, visual blocking, and 180° axis discipline.</p>
 <ul>
 <li><a href="./core/01_conceptual_model.html">01. Conceptual Model</a></li>
 <li><a href="./core/02_block_rules.html">02. Block Grammar &amp; Rules</a></li>
 <li><a href="./core/03_execution_director.html">03. Execution Director</a></li>
-<li><a href="./core/04_tag_taxonomy.html">04. Tag Taxonomy</a></li>
+<li><a href="./core/04_tag_taxonomy.html">04. Tag Taxonomy Overview</a></li>
 <li><a href="./core/05_directorial_workflows.html">05. Directorial Workflows</a></li>
 <li><a href="./core/06_script_supervisor_audit.html">06. Script Supervisor Audit</a></li>
 </ul>
-</div>
-<section id="macro-block-specifications" class="level3 quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
-<h3 class="anchored" data-anchor-id="macro-block-specifications">📦 <a href="./core/blocks/01_intent.html">2. Macro-Block Specifications</a></h3>
-<p>1-to-1 dedicated specifications defining the 5 foundational Macro-Block containers and custom block protocols.</p>
 </section>
 </div>
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="g-col-12 g-col-md-4">
+<section id="macro-block-specs" class="level3 kb-card">
+<h3 class="anchored" data-anchor-id="macro-block-specs">📦 <a href="./core/blocks/01_intent.html">2. Macro-Block Specs</a></h3>
+<p>Dedicated specifications defining the 5 foundational Macro-Block containers and custom block protocols.</p>
 <ul>
 <li><a href="./core/blocks/01_intent.html"><code>[INTENT]</code> Global Objective</a></li>
 <li><a href="./core/blocks/02_logic.html"><code>[LOGIC]</code> Physical Guardrails</a></li>
@@ -789,47 +867,40 @@ S_n &amp;= f(S_{n-1} \mid \text{STAGING}) \\
 <li><a href="./core/blocks/04_opening.html"><code>[OPENING]</code> First-Frame Canvas <span class="math inline">\(S_0\)</span></a></li>
 <li><a href="./core/blocks/05_execution.html"><code>[EXECUTION]</code> Timeline Engine</a></li>
 </ul>
-</div>
-<section id="sub-state-coordinates" class="level3 quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
-<h3 class="anchored" data-anchor-id="sub-state-coordinates">🎯 <a href="./core/substates/00_substate_grammar.html">3. Sub-State Coordinates</a></h3>
-<p>1-to-1 specifications for atomic, single-dimension coordinate tags chained within Macro-State lines.</p>
 </section>
-<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+</div>
+<div class="g-col-12 g-col-md-4">
+<section id="sub-state-coordinates" class="level3 kb-card">
+<h3 class="anchored" data-anchor-id="sub-state-coordinates">🎯 <a href="./core/substates/00_substate_grammar.html">3. Sub-State Coordinates</a></h3>
+<p>Specifications for atomic, single-dimension coordinate tags chained within Macro-State execution lines.</p>
 <ul>
 <li><a href="./core/substates/00_substate_grammar.html">00. Sub-State Grammar</a></li>
 <li><a href="./core/substates/tag_cam.html"><code>[CAM]</code> Optics &amp; Moves</a></li>
 <li><a href="./core/substates/tag_act.html"><code>[ACT]</code> Physical Performance</a></li>
 <li><a href="./core/substates/tag_dialogue.html"><code>[DIAL]</code> Spoken Dialogue</a></li>
+<li><a href="./core/substates/tag_audio.html"><code>[AUDIO]</code> Tactile Foley</a></li>
 <li><a href="./core/substates/tag_focus.html"><code>[FOCUS]</code> Depth &amp; Rack Focus</a></li>
 <li><a href="./core/substates/tag_light.html"><code>[LIGHT]</code> Dynamic Illumination</a></li>
-<li><a href="./core/substates/tag_prop.html"><code>[PROP]</code> Hardware Mechanics</a></li>
-<li><a href="./core/substates/tag_crowd.html"><code>[CROWD]</code> Extras Choreography</a></li>
-<li><a href="./core/substates/00_substate_grammar.html">View All 18 Tag Specs…</a></li>
+<li><a href="./core/substates/00_substate_grammar.html">View All 18 Coordinate Tags…</a></li>
 </ul>
-</div>
-</div>
-</div>
-<div class="quarto-layout-panel" data-layout-ncol="2">
-<div class="quarto-layout-row">
-<section id="platform-extension-adapters" class="level3 quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<h3 class="anchored" data-anchor-id="platform-extension-adapters">🔌 <a href="./extensions/ex_character_reference.html">4. Platform Extension Adapters</a></h3>
-<p>Modular deltas for platform runtimes, multimodal bindings, and continuation pipelines.</p>
 </section>
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+</div>
+<div class="g-col-12 g-col-md-6">
+<section id="platform-extension-adapters" class="level3 kb-card">
+<h3 class="anchored" data-anchor-id="platform-extension-adapters">🔌 <a href="./extensions/ex_character_reference.html">4. Platform Extension Adapters</a></h3>
+<p>Modular deltas for platform runtimes, multimodal character references, and continuation pipelines.</p>
 <ul>
-<li><a href="./extensions/ex_character_reference.html">Character Reference (<code>@actor</code>)</a></li>
+<li><a href="./extensions/ex_character_reference.html">Character Reference Binding (<code>@actor</code>)</a></li>
 <li><a href="./extensions/ex_seedance25_syntax.html">Seedance 2.5 Syntax (<code>{ }</code>, <code>&lt; &gt;</code>, <code>( )</code>)</a></li>
 <li><a href="./extensions/ex_token_mapping.html">Token Mapping (<code>LOC01</code>, <code>EV01</code>)</a></li>
 <li><a href="./extensions/ex_video_continuation.html">Multi-Clip Video Continuation (<code>@video1</code>)</a></li>
 </ul>
-</div>
-</div>
-<div class="quarto-layout-row">
-<section id="reference-examples-gallery" class="level3 quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<h3 class="anchored" data-anchor-id="reference-examples-gallery">🎬 <a href="./examples/00_rules_of_thumb_and_patterns.html">5. Reference Examples Gallery</a></h3>
-<p>Verified production exhibits with verbatim prompts and detailed directorial theory breakdowns.</p>
 </section>
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+</div>
+<div class="g-col-12 g-col-md-6">
+<section id="reference-examples-gallery" class="level3 kb-card">
+<h3 class="anchored" data-anchor-id="reference-examples-gallery">🎬 <a href="./examples/00_rules_of_thumb_and_patterns.html">5. Reference Examples Gallery</a></h3>
+<p>Verified production exhibits with verbatim prompts and detailed directorial breakdowns.</p>
 <ul>
 <li><a href="./examples/00_rules_of_thumb_and_patterns.html">Rules of Thumb &amp; Line Patterns</a></li>
 <li><a href="./examples/01_baseline_cinema_script.html">Baseline Cinema Script (Horror POV)</a></li>
@@ -837,32 +908,32 @@ S_n &amp;= f(S_{n-1} \mid \text{STAGING}) \\
 <li><a href="./examples/03_video_continuation_script.html">Video Continuation Script (Auditorium)</a></li>
 <li><a href="./examples/04_token_mapping_script.html">Token Mapping Script (Symmetrical Comedy)</a></li>
 </ul>
-</div>
+</section>
 </div>
 </div>
 <hr>
 </section>
-<section id="directorial-invariants-the-non-negotiables" class="level2">
-<h2 class="anchored" data-anchor-id="directorial-invariants-the-non-negotiables">🎯 Directorial Invariants (The Non-Negotiables)</h2>
+<section id="core-rules-of-thumb-directorial-intuitions" class="level2">
+<h2 class="anchored" data-anchor-id="core-rules-of-thumb-directorial-intuitions">💡 Core Rules of Thumb &amp; Directorial Intuitions</h2>
 <ol type="1">
-<li><strong>Human Pre-Visualization First</strong>: Macro-State lines (<span class="math inline">\(S_n\)</span>) serve as cognitive pacing units, allowing the human director to mentally visualize camera optics, character blocking, held props, and sound before dispatching to generation.</li>
-<li><strong>Boundaries, Not Handcuffs</strong>: Establish structural boundary conditions (<span class="math inline">\(S_{n-1} \mapsto S_n\)</span>) rather than micro-managing timestamps; delegate fluid physical motion and natural acting arcs to the visual reasoning layer.</li>
-<li><strong>State Inheritance</strong>: Every moment inherits the exact posture, hand grip, held prop, and camera geometry of the preceding beat (<span class="math inline">\(S_n = f(S_{n-1} \mid \text{STAGING})\)</span>).</li>
-<li><strong>Block Extension Principle (Orthogonality)</strong>: Each block extends preceding context without redundant restatement (wardrobe defined in <code>[AESTHETIC]</code> must never be repeated in <code>[OPENING]</code>).</li>
+<li><strong>Human Pre-Visualization First</strong>: If you struggle to mentally visualize the scene when reading your script, the AI’s reasoning layer will struggle to render it too. Read every line to verify the flow.</li>
+<li><strong>Boundaries, Not Handcuffs</strong>: Set clear structural boundary conditions (<span class="math inline">\(S_{n-1} \mapsto S_n\)</span>); delegate organic physical motion and micro-timing to the visual reasoning layer.</li>
+<li><strong>Physical Baggage &amp; State Carryover</strong>: Every moment inherits the exact posture, hand grip, held prop, and camera geometry of the preceding beat (<span class="math inline">\(S_n = f(S_{n-1})\)</span>).</li>
+<li><strong>Block Extension Principle (Orthogonality)</strong>: Each block extends preceding context without redundant restatement. Wardrobe defined in <code>[AESTHETIC]</code> must never be repeated in <code>[OPENING]</code>.</li>
 <li><strong>Camera Persistence (<code>[CAM 01]</code>)</strong>: Numbered camera identifiers preserve identical lens coverage across lines, eliminating angle drift.</li>
-<li><strong>Single-Dimension Law</strong>: Each Sub-State tag governs strictly one physical, optical, or acoustic dimension, maintaining clean separation between camera optics, physical performance, and audio.</li>
-<li><strong>Literal Over Literary</strong>: Direct visible human behavior rather than unfilmable poetic feelings—translate internal states (<em>“heartbroken”</em>, <em>“tense”</em>) into observable physical markers (wet eyes, jaw clench, shallow breath, rigid spine).</li>
+<li><strong>The Single-Dimension Law</strong>: Each Sub-State tag governs strictly one physical, optical, or acoustic dimension (<code>[CAM]</code> for optics, <code>[ACT]</code> for body anatomy, <code>[AUDIO]</code> for sound).</li>
+<li><strong>Literal Over Literary</strong>: Direct visible human behavior rather than unfilmable poetic feelings—translate internal states (<em>“heartbroken”</em>, <em>“tense”</em>) into observable physical markers (wet eyes, jaw clench, shallow breath, rigid posture).</li>
 </ol>
 <hr>
 </section>
 <section id="quick-reading-paths" class="level2">
 <h2 class="anchored" data-anchor-id="quick-reading-paths">🚀 Quick Reading Paths</h2>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">🎬 For Directors &amp; Screenwriters</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">🛠️ For Prompt Engineers &amp; Pipeline TDs</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">🤖 For AI Developers &amp; Agent Runtimes</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">🎬 For Beginners &amp; Aspiring Creators</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">🎥 For Experienced AI Filmmakers &amp; Directors</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">🛠️ For Pipeline TDs &amp; AI Developers</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <ol type="1">
-<li>Read the core philosophy in <a href="./core/01_conceptual_model.html">Conceptual Model</a> and <a href="./core/03_execution_director.html">Execution Director</a>.</li>
+<li>Start with the core mindset in <a href="./core/01_conceptual_model.html">Conceptual Model</a> and <a href="./core/03_execution_director.html">Execution Director</a>.</li>
 <li>Learn how to stage the first frame in <a href="./core/blocks/04_opening.html"><code>[OPENING]</code></a> and chain kinetic beats in <a href="./core/blocks/05_execution.html"><code>[EXECUTION]</code></a>.</li>
 <li>Study verified scene examples in the <a href="./examples/00_rules_of_thumb_and_patterns.html">Reference Gallery</a>.</li>
 </ol>
@@ -871,13 +942,13 @@ S_n &amp;= f(S_{n-1} \mid \text{STAGING}) \\
 <ol type="1">
 <li>Master the 5-block scaffold rules in <a href="./core/02_block_rules.html">Block Rules</a>.</li>
 <li>Review the full coordinate system in <a href="./core/04_tag_taxonomy.html">Tag Taxonomy</a> and <a href="./core/substates/00_substate_grammar.html">Sub-State Grammar</a>.</li>
-<li>Implement automated pre-flight quality checks using the <a href="./core/06_script_supervisor_audit.html">Script Supervisor Audit Engine</a>.</li>
+<li>Explore platform-specific overrides and multimodal bindings in <a href="./extensions/ex_character_reference.html">Platform Extensions</a>.</li>
 </ol>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
 <ol type="1">
 <li>Ingest the entire specification directory via RAG or context injection.</li>
-<li>Follow the <a href="./core/05_directorial_workflows.html">Directorial Workflows</a> for ambiguity resolution and density profiling.</li>
+<li>Implement automated pre-flight quality checks using the <a href="./core/06_script_supervisor_audit.html">Script Supervisor Audit Engine</a>.</li>
 <li>Review <a href="AGENTS.md">AGENTS.md</a> for architectural briefing and persistent agent memory.</li>
 </ol>
 </div>
@@ -886,7 +957,7 @@ S_n &amp;= f(S_{n-1} \mid \text{STAGING}) \\
 <hr>
 <blockquote class="blockquote">
 <p><strong>Author &amp; Creator</strong>: Created by <strong>Taruma Sakti</strong> (<a href="https://github.com/taruma"><span class="citation" data-cites="taruma">@taruma</span></a>)<br>
-<strong>Release</strong>: v1.0.0 (2026-08-30) • Open Specification &amp; Knowledge Base</p>
+<strong>Release</strong>: v1.0.0 (2026-08-30) • Open Specification &amp; Modular Knowledge Base</p>
 </blockquote>
 
 
