@@ -1,132 +1,246 @@
 ---
-title: "Auteur Script: Modular Knowledge Base & Open Specification"
-subtitle: "A human-centric cinematic pre-visualization framework, directorial writing tool, and platform-agnostic state-transition grammar."
-format:
-  html:
-    page-layout: full
+title: "Auteur Script"
+subtitle: "A human-centric cinematic pre-visualization framework & directorial writing blueprint for AI filmmaking."
 ---
 
-::: {.callout-note appearance="simple"}
-## Specification Status: v1.0.0 (Active)
-Auteur Script is a **writing and pre-visualization tool for the human director** to mentally simulate, pace, and verify the physical progression of a scene in their head before clicking generate ($S_0 \mapsto S_1 \dots \mapsto S_n$). It bridges creative directorial vision with rigorous spatial logic—enforcing 180° axis discipline, visual blocking, optical focus, dynamic lighting, and prop permanence in a model-agnostic format that advanced video reasoning engines can reliably infer and execute.
+::: {.hero-prologue}
+> *"Control is an illusion; intent is everything."*
+> 
+> What if AI is your very first camera, and you never went to film school?
+> 
+> When I started experimenting with advanced video reasoning models, I found myself moving away from the standard ways we talk about prompt engineering. Prompting shouldn't be about throwing random aesthetic keywords into a chatbot and hoping for the best.
+> 
+> **Auteur Script** is the personal blueprint I built out of that journey of trial, error, and discovery. It is a **writing, pre-visualization, and thinking tool for the human director**—a structured way to mentally simulate, pace, and verify the physical progression of a scene in your head before clicking generate.
 :::
 
 ---
 
-## 🏛️ The 3 Core Pillars & Two Production Phases
+## 🎬 Meeting the Machine Halfway: Boundaries, Not Handcuffs
 
-Filmmaking naturally divides into pre-production setup and active shooting. The Auteur Script mirrors this division:
+In traditional cinema, an **Auteur** is a director who maintains creative vision over every element of a film—from script and lighting to costume design and camera movement.
 
-| Production Phase | Parent Pillar | Directorial Scope | Representative Macro-Blocks ($B \in \mathcal{B}$) |
-|---|---|---|---|
-| **Phase 1: STAGING**<br>*(Pre-production setup before shooting)* | **1. INTENT** | Creative identity, narrative stakes, theme, and reasoning-layer physical guardrails. | [`[INTENT]`](core/blocks/01_intent.md), [`[GOAL]`](core/blocks/01_intent.md), [`[LOGIC]`](core/blocks/02_logic.md), [`[CONTINUITY PROTOCOL]`](extensions/ex_video_continuation.md), [`[CHARACTERS]`](extensions/ex_character_reference.md) |
-| | **2. AESTHETIC** | Audio-visual world, sensory lookbook, and initial first-frame canvas anchor ($S_0$). | [`[AESTHETIC]`](core/blocks/03_aesthetic.md), [`[OPENING]`](core/blocks/04_opening.md), `[REFERENCE]`, `[STAGE]` |
-| **Phase 2: EXECUTION**<br>*(Active camera rolling)* | **3. EXECUTION** | Beat-by-beat dynamic state progression under active camera recording ($S_1 \mapsto \dots \mapsto S_n$). | [`[EXECUTION]`](core/blocks/05_execution.md), `[TIMELINE]`, `[SHOTLIST]` |
+In AI filmmaking, Auteur Script is about **taking back creative control**. Instead of letting a video model guess the details of your scene, you provide a clear directorial blueprint:
+
+- **Not Handcuffs**: We don't try to strangle the model with micro-seconds (*"at 00:02... at 00:04..."*). Over-constraining causes video models to break.
+- **Boundaries**: We establish structural transition fences ($S_{n-1} \mapsto S_n$). We tell the model where to start, what variable to mutate, and where to land.
+- **The Skilled Crew**: Once boundaries are set, we let the AI's visual reasoning engine calculate the spatial physics, animate the performance, and render fluid motion.
+
+---
+
+## 💡 The 3 Mental Shifts (The Three Pillars)
+
+Everything in Auteur Script rests on three simple pillars that work together in harmony:
+
+```{mermaid}
+%%| fig-align: center
+flowchart TD
+    I["<b>1. INTENT (The 'Why' & Guardrails)</b><br>Narrative stakes, theme, and reasoning guardrails"] --> A["<b>2. AESTHETIC (The Sensory World & S₀ Anchor)</b><br>Lookbook, lighting, wardrobe, and first composed frame"]
+    A --> E["<b>3. EXECUTION (The Kinetic Timeline)</b><br>Play-by-play beats with [CAM] ➔ [ACT] ➔ [AUDIO]"]
+
+    style I fill:#f0f7ff,stroke:#3b82f6,stroke-width:1.5px,rx:8px,ry:8px,color:#1e40af
+    style A fill:#fdf4ff,stroke:#c084fc,stroke-width:1.5px,rx:8px,ry:8px,color:#6b21a8
+    style E fill:#f0fdf4,stroke:#22c55e,stroke-width:1.5px,rx:8px,ry:8px,color:#15803d
+```
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-4}
+::: {.pillar-card}
+[Pillar 1]{.pillar-badge}
+
+### 🎯 Intent Over Keywords
+**The "Why" & Guardrails**
+
+Direct the reasoning layer with narrative stakes, theme, and physical rules. When your intent is crystal clear, you generate less because you've already pre-visualized the scene in your mind.
+:::
+:::
+
+::: {.g-col-12 .g-col-md-4}
+::: {.pillar-card}
+[Pillar 2]{.pillar-badge}
+
+### 🎨 Stage the World First
+**The World & First Frame ($S_0$)**
+
+Set the sensory universe (palette, lighting, wardrobe, props) and freeze your first frame in `[OPENING]` before calling action. Separate static staging from kinetic motion.
+:::
+:::
+
+::: {.g-col-12 .g-col-md-4}
+::: {.pillar-card}
+[Pillar 3]{.pillar-badge}
+
+### ⏱️ Pace Beat-by-Beat
+**Play-by-Play Timeline**
+
+Write in single-beat lines where one line = one unbroken moment of screen time. Chain coordinates (`[CAM] -> [ACT] -> [AUDIO]`) so your eyes can easily scan and verify the flow.
+:::
+:::
+
+:::
+
+---
+
+## 🧠 A Coder's Intuition: Why We See Scenes as State Pipelines
+
+> *"I sometimes worry that this sounds like I’m trying to over-intellectualize a simple concept. But the reality is much simpler: this is quite literally how my brain processes and visualizes a scene. I see a series of state changes, variables shifting, and values mapping forward in real-time."*
+
+In programming, you pipe data (`|>` in R or `|` in Unix), taking the output of "State A" and passing it through a function to get "State B." In cinema, a scene unfolds the exact same way:
 
 $$\begin{aligned}
 S_0 \mapsto S_1 \mapsto S_2 \mapsto \dots \mapsto S_n
 \end{aligned}$$
 
-$$\begin{aligned}
-S_n &= f(S_{n-1} \mid \text{STAGING}) \\
-\text{STAGING} &= \langle \text{INTENT-blocks}, \text{AESTHETIC-blocks}, S_0 \rangle
-\end{aligned}$$
+- **The Anchor ($S_0$)**: Defined in `[OPENING]`, locking the starting still frame (camera angle, actor positions, prop grips).
+- **The Transitions ($S_1 \mapsto S_n$)**: Each line in `[EXECUTION]` mutates specific variables (`[CAM]`, `[ACT]`, `[AUDIO]`).
+- **Physical Baggage & State Inheritance**: Nothing resets between lines. Characters retain their body positions, held props, eye-lines, and visible wear (tears, sweat, dust) unless explicitly transformed.
+
+::: {.callout-note appearance="simple"}
+For the complete mathematical formulation, state vectors, and supervisor audit rules, explore [01. Conceptual Model & State Math](core/01_conceptual_model.md).
+:::
+
+---
+
+## 🎬 10-Second Quick Taste (The "What We Leave" Scene)
+
+Here is how an Auteur Script looks in production practice:
+
+```text
+[AESTHETIC]
+Medium: 35mm film, naturalistic grain
+Palette: Desaturated amber, dusty ochres, soft shadows
+Lighting: Direct golden afternoon light casting long window-pane shadows
+Location: Cluttered, mid-century suburban living room with stacked moving boxes
+Wardrobe: Robert in faded olive knit polo; John in dusty dark-grey denim shirt over white tee
+Audio: Diegetic only. Cardboard scraping, heavy breathing, floorboard creaks, distant cicadas
+
+[OPENING]
+MS, handheld, facing John standing frame-left, clutching a cardboard box of vinyl records tightly against his chest, glaring off-frame right at Robert near a sunlit window.
+
+[EXECUTION]
+[CAM] MS, handheld, drift-left -> [ACT] John grips the box, knuckles white -> John: "We can't keep everything, Dad. Just pick." -> [AUDIO] Cardboard scraping.
+[CAM] MCU, low-angle on Robert near window -> [ACT] Robert points an accusatory finger, chest heaving -> Robert: "That's my life in those boxes!" -> [AUDIO] Cicadas buzzing.
+[CAM] OTS behind Robert looking at John -> [ACT] John steps closer, jaw tight with resentment -> John: "You didn't care about this house for ten years!" -> [AUDIO] Heavy breathing.
+[CAM] CU, tracking Robert -> [ACT] Robert opens his mouth to yell, but freezes. His pointing hand stays suspended, his angry gaze suddenly shifting to a hollow, terrifying blankness -> [AUDIO] Floorboard creak.
+```
+
+::: {.callout-tip appearance="simple"}
+**Notice how clean this is**:
+- `[OPENING]` anchors the starting frame so the AI doesn't hallucinate character placement.
+- Line 1 starts moving from that anchor.
+- Line 2 (cut to Robert) automatically inherits the room, sunlight, and emotional tension without needing to repeat wardrobe or palette descriptions.
+:::
 
 ---
 
 ## 🗂️ Knowledge Base Modular Explorer
 
-::: {layout-ncol=3}
+::: {.grid}
 
+::: {.g-col-12 .g-col-md-4}
+::: {.kb-card}
 ### 🧠 [1. Core Theory & Grammar](core/01_conceptual_model.md)
-Foundational state grammar, block orthogonality, camera persistence, visual blocking, 180° axis discipline, and the Script Supervisor Audit Engine.
+Foundational state grammar, block orthogonality, camera persistence, visual blocking, and 180° axis discipline.
 
 - [01. Conceptual Model](core/01_conceptual_model.md)
 - [02. Block Grammar & Rules](core/02_block_rules.md)
 - [03. Execution Director](core/03_execution_director.md)
-- [04. Tag Taxonomy](core/04_tag_taxonomy.md)
+- [04. Tag Taxonomy Overview](core/04_tag_taxonomy.md)
 - [05. Directorial Workflows](core/05_directorial_workflows.md)
 - [06. Script Supervisor Audit](core/06_script_supervisor_audit.md)
+:::
+:::
 
-### 📦 [2. Macro-Block Specifications](core/blocks/01_intent.md)
-1-to-1 dedicated specifications defining the 5 foundational Macro-Block containers and custom block protocols.
+::: {.g-col-12 .g-col-md-4}
+::: {.kb-card}
+### 📦 [2. Macro-Block Specs](core/blocks/01_intent.md)
+Dedicated specifications defining the 5 foundational Macro-Block containers and custom block protocols.
 
 - [`[INTENT]` Global Objective](core/blocks/01_intent.md)
 - [`[LOGIC]` Physical Guardrails](core/blocks/02_logic.md)
 - [`[AESTHETIC]` Sensory Lookbook](core/blocks/03_aesthetic.md)
 - [`[OPENING]` First-Frame Canvas $S_0$](core/blocks/04_opening.md)
 - [`[EXECUTION]` Timeline Engine](core/blocks/05_execution.md)
+:::
+:::
 
+::: {.g-col-12 .g-col-md-4}
+::: {.kb-card}
 ### 🎯 [3. Sub-State Coordinates](core/substates/00_substate_grammar.md)
-1-to-1 specifications for atomic, single-dimension coordinate tags chained within Macro-State lines.
+Specifications for atomic, single-dimension coordinate tags chained within Macro-State execution lines.
 
 - [00. Sub-State Grammar](core/substates/00_substate_grammar.md)
 - [`[CAM]` Optics & Moves](core/substates/tag_cam.md)
 - [`[ACT]` Physical Performance](core/substates/tag_act.md)
 - [`[DIAL]` Spoken Dialogue](core/substates/tag_dialogue.md)
+- [`[AUDIO]` Tactile Foley](core/substates/tag_audio.md)
 - [`[FOCUS]` Depth & Rack Focus](core/substates/tag_focus.md)
 - [`[LIGHT]` Dynamic Illumination](core/substates/tag_light.md)
-- [`[PROP]` Hardware Mechanics](core/substates/tag_prop.md)
-- [`[CROWD]` Extras Choreography](core/substates/tag_crowd.md)
-- [View All 18 Tag Specs...](core/substates/00_substate_grammar.md)
-
+- [View All 18 Coordinate Tags...](core/substates/00_substate_grammar.md)
+:::
 :::
 
-::: {layout-ncol=2}
-
+::: {.g-col-12 .g-col-md-6}
+::: {.kb-card}
 ### 🔌 [4. Platform Extension Adapters](extensions/ex_character_reference.md)
-Modular deltas for platform runtimes, multimodal bindings, and continuation pipelines.
+Modular deltas for platform runtimes, multimodal character references, and continuation pipelines.
 
-- [Character Reference (`@actor`)](extensions/ex_character_reference.md)
+- [Character Reference Binding (`@actor`)](extensions/ex_character_reference.md)
 - [Seedance 2.5 Syntax (`{ }`, `< >`, `( )`)](extensions/ex_seedance25_syntax.md)
 - [Token Mapping (`LOC01`, `EV01`)](extensions/ex_token_mapping.md)
 - [Multi-Clip Video Continuation (`@video1`)](extensions/ex_video_continuation.md)
+:::
+:::
 
+::: {.g-col-12 .g-col-md-6}
+::: {.kb-card}
 ### 🎬 [5. Reference Examples Gallery](examples/00_rules_of_thumb_and_patterns.md)
-Verified production exhibits with verbatim prompts and detailed directorial theory breakdowns.
+Verified production exhibits with verbatim prompts and detailed directorial breakdowns.
 
 - [Rules of Thumb & Line Patterns](examples/00_rules_of_thumb_and_patterns.md)
 - [Baseline Cinema Script (Horror POV)](examples/01_baseline_cinema_script.md)
 - [Seedance 2.5 Dialogue Script (Laundromat)](examples/02_seedance25_dialogue_script.md)
 - [Video Continuation Script (Auditorium)](examples/03_video_continuation_script.md)
 - [Token Mapping Script (Symmetrical Comedy)](examples/04_token_mapping_script.md)
+:::
+:::
 
 :::
 
 ---
 
-## 🎯 Directorial Invariants (The Non-Negotiables)
+## 💡 Core Rules of Thumb & Directorial Intuitions
 
-1. **Human Pre-Visualization First**: Macro-State lines ($S_n$) serve as cognitive pacing units, allowing the human director to mentally visualize camera optics, character blocking, held props, and sound before dispatching to generation.
-2. **Boundaries, Not Handcuffs**: Establish structural boundary conditions ($S_{n-1} \mapsto S_n$) rather than micro-managing timestamps; delegate fluid physical motion and natural acting arcs to the visual reasoning layer.
-3. **State Inheritance**: Every moment inherits the exact posture, hand grip, held prop, and camera geometry of the preceding beat ($S_n = f(S_{n-1} \mid \text{STAGING})$).
-4. **Block Extension Principle (Orthogonality)**: Each block extends preceding context without redundant restatement (wardrobe defined in `[AESTHETIC]` must never be repeated in `[OPENING]`).
+1. **Human Pre-Visualization First**: If you struggle to mentally visualize the scene when reading your script, the AI's reasoning layer will struggle to render it too. Read every line to verify the flow.
+2. **Boundaries, Not Handcuffs**: Set clear structural boundary conditions ($S_{n-1} \mapsto S_n$); delegate organic physical motion and micro-timing to the visual reasoning layer.
+3. **Physical Baggage & State Carryover**: Every moment inherits the exact posture, hand grip, held prop, and camera geometry of the preceding beat ($S_n = f(S_{n-1})$).
+4. **Block Extension Principle (Orthogonality)**: Each block extends preceding context without redundant restatement. Wardrobe defined in `[AESTHETIC]` must never be repeated in `[OPENING]`.
 5. **Camera Persistence (`[CAM 01]`)**: Numbered camera identifiers preserve identical lens coverage across lines, eliminating angle drift.
-6. **Single-Dimension Law**: Each Sub-State tag governs strictly one physical, optical, or acoustic dimension, maintaining clean separation between camera optics, physical performance, and audio.
-7. **Literal Over Literary**: Direct visible human behavior rather than unfilmable poetic feelings—translate internal states (*"heartbroken"*, *"tense"*) into observable physical markers (wet eyes, jaw clench, shallow breath, rigid spine).
+6. **The Single-Dimension Law**: Each Sub-State tag governs strictly one physical, optical, or acoustic dimension (`[CAM]` for optics, `[ACT]` for body anatomy, `[AUDIO]` for sound).
+7. **Literal Over Literary**: Direct visible human behavior rather than unfilmable poetic feelings—translate internal states (*"heartbroken"*, *"tense"*) into observable physical markers (wet eyes, jaw clench, shallow breath, rigid posture).
 
 ---
 
 ## 🚀 Quick Reading Paths
 
 ::: {.panel-tabset}
-### 🎬 For Directors & Screenwriters
-1. Read the core philosophy in [Conceptual Model](core/01_conceptual_model.md) and [Execution Director](core/03_execution_director.md).
+### 🎬 For Beginners & Aspiring Creators
+1. Start with the core mindset in [Conceptual Model](core/01_conceptual_model.md) and [Execution Director](core/03_execution_director.md).
 2. Learn how to stage the first frame in [`[OPENING]`](core/blocks/04_opening.md) and chain kinetic beats in [`[EXECUTION]`](core/blocks/05_execution.md).
 3. Study verified scene examples in the [Reference Gallery](examples/00_rules_of_thumb_and_patterns.md).
 
-### 🛠️ For Prompt Engineers & Pipeline TDs
+### 🎥 For Experienced AI Filmmakers & Directors
 1. Master the 5-block scaffold rules in [Block Rules](core/02_block_rules.md).
 2. Review the full coordinate system in [Tag Taxonomy](core/04_tag_taxonomy.md) and [Sub-State Grammar](core/substates/00_substate_grammar.md).
-3. Implement automated pre-flight quality checks using the [Script Supervisor Audit Engine](core/06_script_supervisor_audit.md).
+3. Explore platform-specific overrides and multimodal bindings in [Platform Extensions](extensions/ex_character_reference.md).
 
-### 🤖 For AI Developers & Agent Runtimes
+### 🛠️ For Pipeline TDs & AI Developers
 1. Ingest the entire specification directory via RAG or context injection.
-2. Follow the [Directorial Workflows](core/05_directorial_workflows.md) for ambiguity resolution and density profiling.
+2. Implement automated pre-flight quality checks using the [Script Supervisor Audit Engine](core/06_script_supervisor_audit.md).
 3. Review [AGENTS.md](AGENTS.md) for architectural briefing and persistent agent memory.
 :::
 
 ---
 
 > **Author & Creator**: Created by **Taruma Sakti** ([@taruma](https://github.com/taruma))  
-> **Release**: v1.0.0 (2026-08-30) • Open Specification & Knowledge Base
+> **Release**: v1.0.0 (2026-08-30) • Open Specification & Modular Knowledge Base
