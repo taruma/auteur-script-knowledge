@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.0.1] - 2026-08-30
+
+### Changed
+- **Human-Centric Pre-Visualization & Platform-Agnostic Refinement**:
+  - Formalized Auteur Script primarily as a **human-first writing, cognitive staging, and pre-visualization tool** for the director to mentally simulate and pace the scene before clicking generate.
+  - Enforced strict **platform and model agnosticism** across `core/`, removing proprietary model enumerations from core definitions.
+  - Articulated Macro-State lines ($S_n$) as **Human Pre-Visualization Units** for cognitive reading and pacing.
+  - Reframed foundational directorial laws (*"Boundaries, Not Handcuffs"*, *"Literal Over Literary"*, *"Single-Dimension Law"*) as classical directorial craft principles.
+  - Positioned the Script Supervisor Audit Engine as the director's mental pre-flight checklist.
+
+---
+
 ## [1.0.0] - 2026-08-30
 
 ### Changed

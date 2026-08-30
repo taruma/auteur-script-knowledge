@@ -49,6 +49,7 @@ When collaborating with Taruma to debate, refine, or introduce new concepts, tag
 3. **The Staging vs. Execution Phase Test**: Does the parameter belong to **Phase 1: STAGING** (*"setup before shooting"*: static world context, invariant physics, first-frame anchor $S_0$) or **Phase 2: EXECUTION** (*"rolling camera"*: active kinetic timeline $S_1 \mapsto \dots \mapsto S_n$)?
 4. **The Literal-Over-Literary Test**: Does the documentation guide creators to express abstract emotions (*"tense"*, *"terrified"*) as observable physical anatomy (micro-expressions, eye darts, posture, shallow breathing, hand trembling)?
 5. **Zero-Example Theoretical Purity**: Ensure all theory in `core/` remains strictly abstract and platform-agnostic, keeping illustrative story scripts in `examples/`.
+6. **The Human-Centric Pre-Visualization & Model-Agnostic Test**: Does the documentation treat Auteur Script first and foremost as a writing and cognitive pre-visualization tool for the human director to mentally simulate the scene? Is `core/` strictly platform- and model-agnostic, keeping specific platform syntax and names in `extensions/`?
 
 ---
 

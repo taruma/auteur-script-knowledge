@@ -1,10 +1,10 @@
 # 01 — Conceptual Model, State Grammar & Terminology
 
-The Auteur Script framework is, first and foremost, a **writing, pre-visualization, and structural architecture for the human director**. It formalizes a film scene into a deterministic, state-driven progression that allows creators to mentally simulate the unfolding scene before clicking generate.
+The Auteur Script framework is, first and foremost, a **writing, pre-visualization, and cognitive staging architecture for the human director**. It formalizes a film scene into a deterministic, state-driven progression that empowers creators to mentally simulate and "play" the unfolding scene in their mind with crystal clarity before clicking generate.
 
 | Production Phase | Parent Pillar | Directorial Scope | Representative Blocks ($B \in \mathcal{B}$) |
 |---|---|---|---|
-| **Phase 1: STAGING**<br>*(Pre-production setup before shooting)* | **1. INTENT** | Creative identity, stakes, theme, and reasoning-layer guardrails | `[INTENT]`, `[GOAL]`, `[LOGIC]`, `[CONTINUITY PROTOCOL]`, `[CHARACTERS]` |
+| **Phase 1: STAGING**<br>*(Pre-production setup before shooting)* | **1. INTENT** | Creative vision, stakes, theme, and reasoning-layer physical guardrails | `[INTENT]`, `[GOAL]`, `[LOGIC]`, `[CONTINUITY PROTOCOL]`, `[CHARACTERS]` |
 | | **2. AESTHETIC** | Audio-visual world, lookbook, and the initial frame anchor ($S_0$) | `[AESTHETIC]`, `[OPENING]`, `[REFERENCE]`, `[STAGE]` |
 | **Phase 2: EXECUTION**<br>*(Active camera rolling)* | **3. EXECUTION** | Beat-by-beat dynamic state progression ($S_1 \mapsto \dots \mapsto S_n$) | `[EXECUTION]`, `[TIMELINE]`, `[SHOTLIST]` |
 
@@ -23,17 +23,20 @@ $$\text{STAGING} = \langle \text{INTENT-blocks}, \text{AESTHETIC-blocks}, S_0 \r
 ## 0. Architectural Foundations
 
 ### 0.1 The 3 Core Pillars
-Every scene fundamentally decomposes into three immutable pillars of intent:
+Every scene fundamentally decomposes into three immutable pillars of directorial intent:
 1. **INTENT (The "Why" & Invariant Rules)**: The overarching theme, tone, narrative stakes, and physical guardrails governing the reasoning layer.
-2. **AESTHETIC (The Audio-Visual World & Initial Spatial Geometry)**: The static sensory universe (palette, lighting, acoustics, wardrobe, props) and the frozen first-frame spatial anchor.
-3. **EXECUTION (The Play-by-Play Kinetic Flow)**: The dynamic timeline describing how the scene unfolds beat by beat and frame by frame.
+2. **AESTHETIC (The Audio-Visual World & Initial Spatial Geometry)**: The static sensory universe (palette, lighting, acoustics, wardrobe, props) and the frozen first-frame spatial anchor ($S_0$).
+3. **EXECUTION (The Play-by-Play Kinetic Flow)**: The dynamic timeline describing how the scene unfolds beat by beat and frame by frame under active camera recording.
 
-### 0.2 The Two Production Phases
-Filmmaking divides naturally into setup and shooting. The Auteur Script mirrors this division:
-- **Phase 1: STAGING (Pre-Production Setup)**: *"Before shooting, we setup the stage first."* All static context, invariant physics, lookbooks, and initial character placement ($S_0$) established before motion begins. Composed of blocks belonging to the INTENT and AESTHETIC pillars.
-- **Phase 2: EXECUTION (Kinetic Production / Rolling Camera)**: *"Calling Action!"* The active temporal state-transition pipeline where camera, actors, props, and audio mutate dynamically across time.
+### 0.2 The Two Production Phases (Staging vs. Execution)
+Filmmaking divides naturally into pre-production setup and active shooting. The Auteur Script mirrors this division to structure the director's cognitive workflow:
+- **Phase 1: STAGING (Pre-Production Setup)**: *"Before shooting, we setup the stage first."* All static context, invariant physics, lookbooks, and initial character placement ($S_0$) are established before motion begins. Composed of blocks belonging to the INTENT and AESTHETIC pillars.
+- **Phase 2: EXECUTION (Kinetic Production / Rolling Camera)**: *"Calling Action!"* The active temporal state-transition pipeline where camera, actors, props, and audio mutate dynamically across time ($S_1 \mapsto \dots \mapsto S_n$).
 
-### 0.3 The Open Block Principle ($B \in \mathcal{B}$)
+### 0.3 Platform & Model-Agnostic Core Theory
+The core grammar of Auteur Script is **100% universal and decoupled from any specific generative platform or AI model**. It is grounded in classical cinematography, physical mechanics, and state logic. Advanced video reasoning engines are capable of inferring and parsing this grammar precisely because it mirrors real-world physical and cinematic staging. Platform-specific syntax overrides (such as inline delimiters) are cleanly isolated into modular extensions.
+
+### 0.4 The Open Block Principle ($B \in \mathcal{B}$)
 The standard 5-Block scaffold (`[INTENT]`, `[LOGIC]`, `[AESTHETIC]`, `[OPENING]`, `[EXECUTION]`) is the **default baseline**, not a rigid constraint. The Block architecture is fully extensible:
 - Any creator can declare specialized **Macro-Blocks** ($B \in \mathcal{B}$) tailored to their production needs (e.g., `[CONTINUITY PROTOCOL]`, `[REFERENCE]`, `[CHARACTERS]`, `[STAGE]`).
 - Every declared block must map cleanly to one of the 3 Pillars and obey the **Block Extension Principle** (orthogonality: each block extends preceding context without silent contradiction or redundant restatement).
@@ -54,11 +57,15 @@ To eliminate ambiguity across the architecture:
 ### 1.1 The First-Frame Anchor ($S_0$)
 The initial composed still image locked in the `[OPENING]` block (under the AESTHETIC pillar). It establishes the visual starting geometry (camera angle, actor coordinates, prop grips, background anchors) before kinetic motion begins. Line 1 of `[EXECUTION]` inherits $S_0$ as its baseline ($S_1 = f(S_0 \mid \text{STAGING})$).
 
-### 1.2 The Macro-State ($S_n$)
+### 1.2 The Macro-State ($S_n$) — The Human Pre-Visualization Unit
 A **Macro-State** is represented by a **single, complete line** inside the `[EXECUTION]` block.
 
 - **Structure**: One line of script text = One Macro-State ($S_n$).
-- **Human Pre-Visualization Unit**: The primary purpose of dividing a scene into Macro-State lines is **human readability and cognitive pacing**. Breaking actions across lines prevents dense walls of text and allows the human eye to easily scan, evaluate, and mentally picture the progression of the scene.
+- **The Human Pre-Visualization Role**: The primary purpose of dividing a scene into Macro-State lines is **cognitive pacing and human mental simulation**. As the director reads each line, the mind naturally "plays" that beat:
+  - *Where is the camera placed and how is it moving?* (`[CAM]`)
+  - *Where are the characters positioned, and what physical action or micro-expression occurs?* (`[ACT]`)
+  - *What tactile sound effects or acoustic textures are present?* (`[AUDIO]`)
+  Breaking actions across lines prevents dense walls of text and allows the human eye to easily scan, evaluate, and verify the scene's physical logic before generation.
 - **State Vector Formulation**:
   
   $$S_n = \langle s_{\text{camera}}, s_{\text{action}}, s_{\text{audio}}, s_{\text{blocking}}, \dots \rangle$$
@@ -84,9 +91,9 @@ The sequential pipeline operator connecting Sub-States within a single Macro-Sta
 ## 2. Foundational Directorial Laws
 
 ### 2.1 Boundaries, Not Handcuffs
-> *"Stop trying to strangle the AI with second-by-second micro-management; establish structural boundary conditions and delegate rendering to the visual reasoning layer."*
+> *"Do not strangle the scene with second-by-second micro-management; establish structural boundary conditions and delegate rendering to the visual reasoning layer."*
 
-The Auteur Script does not dictate rigid timestamps (`at 00:02... at 00:04...`). Instead, it defines the starting state ($S_{n-1}$), the variable to mutate ($\tau \in \mathcal{T}$), and the destination state ($S_n$), allowing the model's spatial reasoning engine to calculate natural physics, motion smoothing, and performance arcs between boundaries.
+The Auteur Script does not dictate rigid timestamps (`at 00:02... at 00:04...`). Instead, it defines the starting state ($S_{n-1}$), the variable to mutate ($\tau \in \mathcal{T}$), and the destination state ($S_n$). This classical directorial principle defines clear dramatic and spatial boundaries while allowing natural physical momentum, weight, and acting arcs to unfold organically.
 
 ### 2.2 State Inheritance & Physical Baggage
 The foundational law of Auteur Script continuity is **forward state carryover**:
@@ -105,10 +112,10 @@ Camera configurations carry over seamlessly across Macro-State lines:
   - This locks identical lens coverage across sequential lines and eliminates angle drifting.
 
 ### 2.4 The Single-Dimension Law
-Every Sub-State tag governs **strictly one isolated dimension** of the cinematic frame. For example, `[CAM]` contains only optics and rig movements; `[ACT]` contains only character anatomy and physical action; `[LIGHT]` contains only luminance and shadow shifts. Blending multiple dimensions into a single tag is strictly prohibited.
+Every Sub-State tag governs **strictly one isolated dimension** of the cinematic frame (e.g., `[CAM]` contains only optics and rig movements; `[ACT]` contains only character anatomy and physical action; `[LIGHT]` contains only luminance and shadow shifts). Maintaining orthogonal channels gives the director clear cognitive separation across camera, performance, and sound, preventing muddy blocking.
 
 ### 2.5 The Repetition Mandate
-Generative video models lack reliable unprompted long-term spatial memory. If a continuity-critical detail remains true across beats (such as which hand holds an object, a persistent wound, or a character's seated posture), it must be **actively restated across Macro-States** until an explicit change occurs.
+Generative video engines do not possess unprompted long-term spatial memory. If a continuity-critical detail remains true across beats (such as which hand holds an object, a persistent wound, or a character's seated posture), the director must **actively carry forward and restate that detail across Macro-States** until an explicit change occurs.
 
 ---
 

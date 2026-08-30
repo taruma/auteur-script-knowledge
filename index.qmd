@@ -1,6 +1,6 @@
 ---
 title: "Auteur Script: Modular Knowledge Base & Open Specification"
-subtitle: "A platform-agnostic cinematic prompt architecture and state-transition grammar for reasoning-based video generation models."
+subtitle: "A human-centric cinematic pre-visualization framework, directorial writing tool, and platform-agnostic state-transition grammar."
 format:
   html:
     page-layout: full
@@ -8,7 +8,7 @@ format:
 
 ::: {.callout-note appearance="simple"}
 ## Specification Status: v1.0.0 (Active)
-This knowledge base formalizes film scenes into deterministic, state-driven cinematic prompts ($S_0 \mapsto S_1 \dots \mapsto S_n$). It bridges creative directorial vision with machine-executable spatial constraints across 180° axis discipline, visual blocking, optical focus, dynamic lighting, and prop permanence.
+Auteur Script is a **writing and pre-visualization tool for the human director** to mentally simulate, pace, and verify the physical progression of a scene in their head before clicking generate ($S_0 \mapsto S_1 \dots \mapsto S_n$). It bridges creative directorial vision with rigorous spatial logic—enforcing 180° axis discipline, visual blocking, optical focus, dynamic lighting, and prop permanence in a model-agnostic format that advanced video reasoning engines can reliably infer and execute.
 :::
 
 ---
@@ -97,12 +97,13 @@ Verified production exhibits with verbatim prompts and detailed directorial theo
 
 ## 🎯 Directorial Invariants (The Non-Negotiables)
 
-1. **Boundaries, Not Handcuffs**: Define the structural boundary transitions ($S_{n-1} \mapsto S_n$) and delegate fluid physics to the video model's visual reasoning layer.
-2. **State Inheritance**: Every moment inherits the exact posture, hand grip, held prop, and camera geometry of the preceding beat ($S_n = f(S_{n-1} \mid \text{STAGING})$).
-3. **Block Extension Principle (Orthogonality)**: Each block extends preceding context without redundant restatement (wardrobe defined in `[AESTHETIC]` must never be repeated in `[OPENING]`).
-4. **Camera Persistence (`[CAM 01]`)**: Numbered camera identifiers preserve identical lens coverage across lines, eliminating angle drift.
-5. **Single-Dimension Law**: Each Sub-State tag governs strictly one physical, optical, or acoustic dimension.
-6. **Literal Over Literary**: Internal feelings (*"heartbroken"*, *"tense"*) must be translated into observable physical markers (wet eyes, jaw clench, shallow breath, rigid spine).
+1. **Human Pre-Visualization First**: Macro-State lines ($S_n$) serve as cognitive pacing units, allowing the human director to mentally visualize camera optics, character blocking, held props, and sound before dispatching to generation.
+2. **Boundaries, Not Handcuffs**: Establish structural boundary conditions ($S_{n-1} \mapsto S_n$) rather than micro-managing timestamps; delegate fluid physical motion and natural acting arcs to the visual reasoning layer.
+3. **State Inheritance**: Every moment inherits the exact posture, hand grip, held prop, and camera geometry of the preceding beat ($S_n = f(S_{n-1} \mid \text{STAGING})$).
+4. **Block Extension Principle (Orthogonality)**: Each block extends preceding context without redundant restatement (wardrobe defined in `[AESTHETIC]` must never be repeated in `[OPENING]`).
+5. **Camera Persistence (`[CAM 01]`)**: Numbered camera identifiers preserve identical lens coverage across lines, eliminating angle drift.
+6. **Single-Dimension Law**: Each Sub-State tag governs strictly one physical, optical, or acoustic dimension, maintaining clean separation between camera optics, physical performance, and audio.
+7. **Literal Over Literary**: Direct visible human behavior rather than unfilmable poetic feelings—translate internal states (*"heartbroken"*, *"tense"*) into observable physical markers (wet eyes, jaw clench, shallow breath, rigid spine).
 
 ---
 

@@ -18,7 +18,7 @@ project:
 
 website:
   title: "Auteur Script"
-  description: "Modular Knowledge Base & Open Cinematic Prompt Specification for Reasoning-Based Video Generation Models"
+  description: "A Human-Centric Cinematic Pre-Visualization Framework & Platform-Agnostic State Grammar"
   site-url: "https://taruma.github.io/auteur-script"
   repo-url: "https://github.com/taruma/auteur-script"
   repo-actions: [edit, issue]

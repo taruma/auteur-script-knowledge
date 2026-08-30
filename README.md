@@ -2,15 +2,17 @@
 
 > **Version**: `1.0.0`  
 > **Status**: Active Open Specification & Knowledge Base  
-> **Domain**: Reasoning-Based Multishot Video Generation & Cinematic Prompt Architecture
+> **Domain**: Human-Centric Cinematic Pre-Visualization & Platform-Agnostic State Grammar
 
 ---
 
 ## 1. Overview & Directorial Philosophy
 
-The **Auteur Script** is a platform-agnostic, cinematic prompt architecture and knowledge base designed for reasoning-based multishot video generation models (such as Sora, Seedance 2.5, and next-generation multimodal video transformers).
+The **Auteur Script** is a **human-centric cinematic writing framework, pre-visualization mental model, and platform-agnostic state-transition grammar**.
 
-It formalizes screenplay scenes into a deterministic, state-driven progression that bridges creative directorial intention with machine-executable spatial constraints. By structuring prompts into **3 Core Pillars** (Intent, Aesthetic, Execution) and two distinct production phases (**Staging** vs. **Execution**), the framework enforces strict 180-degree axis discipline, visual blocking, camera persistence, hand-specific prop permanence, and condition accumulation without sacrificing creative fluidity.
+It is designed first and foremost as a **directorial writing and cognitive tool for humans**—giving directors and writers a clean, structured grammar to **mentally simulate, pace, and verify the physical progression of a scene in their head** before clicking generate ($S_0 \mapsto S_1 \dots \mapsto S_n$).
+
+By structuring scenes into **3 Core Pillars** (Intent, Aesthetic, Execution) and bridging classical pre-production (**Staging**) with active production (**Execution**), the framework enforces 180-degree axis discipline, visual blocking, camera persistence, hand-specific prop permanence, and condition accumulation. It establishes deterministic, physical state constraints in a universal format that advanced video reasoning engines can reliably infer, parse, and execute.
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────┐
@@ -51,15 +53,15 @@ $$\text{STAGING} = \langle \text{INTENT-blocks}, \text{AESTHETIC-blocks}, S_0 \r
 
 ## 3. Core Directorial Invariants (Foundational Laws)
 
-1. **Boundaries, Not Handcuffs**: Do not strangle the video model with rigid second-by-second rendering mandates. Establish the structural boundary conditions ($S_{n-1} \mapsto S_n$) and delegate spatial physics, motion smoothing, and natural performance to the model's visual reasoning layer.
-2. **State Inheritance**: Every new moment inherits the exact visible condition, posture, prop placement, and camera geometry of the preceding moment unless an explicit delta is commanded ($S_n = f(S_{n-1} \mid \text{STAGING})$).
-3. **Block Extension Principle (Orthogonality)**: Each block extends the context of preceding blocks. A block adds new data or alters an earlier state explicitly, but never redundantly restates static information (e.g., wardrobe defined in `[AESTHETIC]` must not be restated in `[OPENING]`).
-4. **Open Block & Open Tag Extensibility**: The standard 5-Block scaffold (`[INTENT]`, `[LOGIC]`, `[AESTHETIC]`, `[OPENING]`, `[EXECUTION]`) and Core Triad tags (`[CAM]`, `[ACT]`, `[AUDIO]`) form universal baselines. Creators may declare custom Macro-Blocks ($B \in \mathcal{B}$) or custom Sub-State Tags ($\tau \in \mathcal{T}$) to suit specialized workflows.
-5. **Camera Persistence & Named Anchors (`[CAM 01]`)**: Camera angle and lens perspective carry over across lines by default. Using numbered identifiers (`[CAM 01]`, `[CAM 02]`) locks identical coverage setups across cuts without re-typing descriptions.
-6. **Macro-State = Human Pre-Visualization Unit**: A single line in `[EXECUTION]` is a cognitive reading unit for human mental simulation. Multiple lines frequently share the same camera setup (e.g., repeating `[CAM 01]` across 3 lines) to pace out micro-actions cleanly.
+1. **Human Pre-Visualization First**: Macro-State lines ($S_n$) serve as cognitive pacing units, allowing the human director to mentally visualize camera optics, character blocking, held props, and sound before dispatching to generation.
+2. **Boundaries, Not Handcuffs**: Establish structural boundary conditions ($S_{n-1} \mapsto S_n$) rather than micro-managing timestamps; delegate fluid physical motion and natural acting arcs to the visual reasoning layer.
+3. **State Inheritance**: Every new moment inherits the exact visible condition, posture, prop placement, and camera geometry of the preceding moment unless an explicit delta is commanded ($S_n = f(S_{n-1} \mid \text{STAGING})$).
+4. **Block Extension Principle (Orthogonality)**: Each block extends the context of preceding blocks. A block adds new data or alters an earlier state explicitly, but never redundantly restates static information (e.g., wardrobe defined in `[AESTHETIC]` must not be restated in `[OPENING]`).
+5. **Open Block & Open Tag Extensibility**: The standard 5-Block scaffold (`[INTENT]`, `[LOGIC]`, `[AESTHETIC]`, `[OPENING]`, `[EXECUTION]`) and Core Triad tags (`[CAM]`, `[ACT]`, `[AUDIO]`) form universal baselines. Creators may declare custom Macro-Blocks ($B \in \mathcal{B}$) or custom Sub-State Tags ($\tau \in \mathcal{T}$) to suit specialized workflows.
+6. **Camera Persistence & Named Anchors (`[CAM 01]`)**: Camera angle and lens perspective carry over across lines by default. Using numbered identifiers (`[CAM 01]`, `[CAM 02]`) locks identical coverage setups across cuts without re-typing descriptions.
 7. **The Single-Dimension Law**: Each Sub-State tag governs strictly one isolated dimension of the cinematic frame (e.g., `[CAM]` contains only optics/moves; `[ACT]` contains only character anatomy; `[LIGHT]` contains only luminance shifts).
 8. **The Repetition Mandate for Continuity**: Video models lack unprompted long-term spatial memory. If a continuity-critical detail remains true (which hand holds an object, seated posture, wound location), it must be explicitly restated across beats until it changes.
-9. **Literal Over Literary**: Video models render physical human anatomy, not poetic abstractions. Abstract feelings (*"heartbroken"*, *"tense"*) must be translated into observable physical cues (wet eyes, jaw clench, shallow breath, rigid spine).
+9. **Literal Over Literary**: Direct visible human behavior rather than unfilmable poetic feelings—translate internal states (*"heartbroken"*, *"tense"*) into observable physical markers (wet eyes, jaw clench, shallow breath, rigid spine).
 10. **Character Reference Tag Isolation**: Multimodal tags (`@actor1`, `@image1`) are declared **exclusively in `[INTENT]`** (or an optional `[CHARACTERS]` block). Downstream blocks must strictly use canonical character names.
 11. **Platform-Agnostic Core**: The core baseline operates purely on visual logic, spatial geometry, and state transitions. Platform-specific syntax (e.g., Seedance braces `{}`) is decoupled into modular extensions.
 

@@ -1,10 +1,10 @@
 # 02 — Block Grammar, Extensibility & Extension Principle
 
-The Auteur Script structures scene parameters into modular, functional containers called **Macro-Blocks**.
+The Auteur Script structures scene parameters into modular, functional containers called **Macro-Blocks**, bridging classical filmmaking pre-production with deterministic scene execution.
 
 | Production Phase | Parent Pillar | Directorial Scope | Representative Blocks ($B \in \mathcal{B}$) |
 |---|---|---|---|
-| **Phase 1: STAGING**<br>*(Pre-production setup before shooting)* | **1. INTENT** | Creative identity, stakes, theme, and reasoning-layer guardrails | `[INTENT]`, `[GOAL]`, `[LOGIC]`, `[CONTINUITY PROTOCOL]`, `[CHARACTERS]` |
+| **Phase 1: STAGING**<br>*(Pre-production setup before shooting)* | **1. INTENT** | Creative vision, stakes, theme, and reasoning-layer physical guardrails | `[INTENT]`, `[GOAL]`, `[LOGIC]`, `[CONTINUITY PROTOCOL]`, `[CHARACTERS]` |
 | | **2. AESTHETIC** | Audio-visual world, lookbook, and initial frame anchor ($S_0$) | `[AESTHETIC]`, `[OPENING]`, `[REFERENCE]`, `[STAGE]` |
 | **Phase 2: EXECUTION**<br>*(Active camera rolling)* | **3. EXECUTION** | Beat-by-beat dynamic state progression ($S_1 \mapsto \dots \mapsto S_n$) | `[EXECUTION]`, `[TIMELINE]`, `[SHOTLIST]` |
 
@@ -26,7 +26,7 @@ The Auteur Script structures scene parameters into modular, functional container
 Every block in an Auteur Script belongs to one of the 3 Core Pillars and operates within one of two production phases:
 
 ### Phase 1: STAGING Blocks (Pre-Production Setup)
-*"Before shooting, we setup the stage first."* These blocks establish all static context, physical rules, lookbooks, and initial geometry before motion begins:
+*"Before shooting, we setup the stage first."* These blocks mirror classical pre-production (Vision $\to$ World Rules $\to$ Sensory Lookbook $\to$ First Frame Canvas $S_0$), establishing all static context, physical rules, lookbooks, and initial geometry before motion begins:
 1. **INTENT Pillar**:
    - `[INTENT]` (or alias `[GOAL]`) — High-level creative vision, thematic stakes, and narrative objective.
    - `[LOGIC]` — Reasoning-layer guardrails, spatial physics, permanence rules, and boundary constraints.

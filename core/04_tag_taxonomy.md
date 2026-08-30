@@ -1,6 +1,6 @@
 # 04 — Tag Taxonomy & Sub-State Organization
 
-Tags define categorical boundaries for Sub-States inside the `[EXECUTION]` block, guiding both human pre-visualization and machine spatial parsing.
+Tags define categorical boundaries for Sub-States inside the `[EXECUTION]` block, providing cognitive clarity for the human director's visual and auditory channels (optics, performance, staging, sound) and establishing precise physical coordinates for generative rendering.
 
 > [!NOTE]
 > **Disambiguation: Macro-Blocks vs. Sub-State Tags**  

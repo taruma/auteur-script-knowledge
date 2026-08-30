@@ -1,6 +1,6 @@
 # 03 — Execution Engine & Directorial Staging
 
-The `[EXECUTION]` block translates narrative intention into concrete, machine-readable cinematic blocking.
+The `[EXECUTION]` block translates narrative intention into concrete, verifiable cinematic blocking, enabling the director to mentally simulate and track the scene's kinetic progression beat by beat.
 
 ---
 
@@ -16,7 +16,7 @@ The `[EXECUTION]` block translates narrative intention into concrete, machine-re
 
 ## 2. The Repetition Mandate for Continuity
 
-Reasoning video models do not possess reliable unprompted long-term spatial memory.
+Generative video engines do not possess reliable unprompted long-term spatial memory. To guarantee unbroken continuity, the director explicitly carries forward critical physical states across Macro-States:
 
 - **Explicit Restatement**: If a continuity-critical detail remains true across beats, explicitly restate it until it changes:
   - *Which hand holds an object* (e.g., `"box clutched in right hand"`, `"spear in right hand"`).
@@ -35,7 +35,7 @@ Direct character positions and movements with spatial clarity:
 - **Depth Layers**: Design depth using `foreground (FG)`, `midground (MG)`, and `background (BG)`.
 - **Spatial Anchors**: Fix subjects relative to permanent environment anchors (e.g., `"near sunlit window"`, `"at hearth frame-left"`, `"behind center lecturer desk"`).
 - **Eyelines & Orientation**: Track facing directions (e.g., `"facing off-frame right"`, `"looking down toward altar"`).
-- **Directorial Duty**: If user source text has emotional dialogue but weak physical staging, the architect must supply clean visual blocking.
+- **Directorial Duty**: If user source text has emotional dialogue but weak physical staging, the director must supply clean visual blocking.
 
 ---
 
@@ -52,7 +52,7 @@ Direct character positions and movements with spatial clarity:
 
 ## 5. Performance Translation: Literal Over Literary
 
-Video models cannot film abstract literary feelings; they render physical human anatomy.
+In classical cinema, a camera cannot photograph unfilmable literary feelings—it records observable human anatomy, facial micro-expressions, posture, and physical actions.
 
 Translate internal emotional states into observable physical behavior:
 

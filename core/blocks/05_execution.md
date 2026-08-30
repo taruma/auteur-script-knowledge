@@ -11,7 +11,7 @@
 
 `[EXECUTION]` delivers the continuity-aware timeline of visual and auditory moments. It translates the static directorial staging established in Phase 1 into an unbroken sequence of **Macro-States** ($S_1 \mapsto S_2 \dots \mapsto S_n$).
 
-Under the core philosophy of **"Boundaries, Not Handcuffs,"** `[EXECUTION]` defines the structural boundary conditions for each beat, allowing the video generation model's spatial reasoning layer the creative freedom to render fluid motion, physical weight, and natural performance arcs between states without unprompted drift or hallucination.
+Under the core philosophy of **"Boundaries, Not Handcuffs,"** `[EXECUTION]` defines the structural boundary conditions for each beat, allowing the human director to mentally track pacing while giving the visual reasoning layer the creative freedom to render fluid motion, physical weight, and natural performance arcs between states without unprompted drift or hallucination.
 
 ---
 
@@ -106,4 +106,4 @@ $$\text{STAGING} = \langle \text{INTENT}, \text{LOGIC}, \text{AESTHETIC}, S_0 \r
   - **From `[LOGIC]`**: Bounded by invariant spatial rules (180° axis, prop permanence, physical degradation).
   - **From `[AESTHETIC]`**: Grounded in the static lookbook (palette, baseline lighting, room tone, wardrobe tokens).
   - **From `[OPENING]`**: Initialized directly from the frozen ground-truth frame $S_0$.
-- **Output Role**: Produces the final, continuity-locked instruction set executed by the video generation model.
+- **Output Role**: Produces the final, continuity-locked instruction sequence verified by the human director and executed by the visual reasoning engine.
