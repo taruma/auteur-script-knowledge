@@ -57,3 +57,15 @@ To maintain rock-solid spatial stability across multi-shot dialogue coverage:
 
 A single unbroken Macro-State line can chain multiple camera movements:
 `[CAM] MS, handheld -> [ACT] John steps toward table -> [CAM] Slow push-in to tight CU -> [ACT] John's knuckles whiten -> [AUDIO] Glass rattling`
+
+---
+
+## 5. Related Directorial Theory & Coordinates
+
+- [00_substate_grammar.md](00_substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
+- [04_tag_taxonomy.md](../04_tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
+- [tag_focus.md](tag_focus.md) — Optical depth of field, rack focus, and aperture mechanics decoupled from rig movement.
+- [tag_axis.md](tag_axis.md) — 180° line-of-action alignment and screen direction tracking.
+- [tag_speed.md](tag_speed.md) — Temporal capture framerate (120fps/240fps) and speed ramps.
+- [tag_trans.md](tag_trans.md) — Continuous in-camera transitions, match-on-action cuts, and whip pans.
+

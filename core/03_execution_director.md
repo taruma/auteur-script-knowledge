@@ -79,3 +79,14 @@ In the baseline Auteur Script grammar:
 - **Sound Effects & Foley**: Formatted with the `[AUDIO]` or `[SFX]` tag (e.g., `[AUDIO] Cardboard scraping on concrete`, `[SFX] Heavy wooden latch click`).
 - **Environmental Shifting**: Formatted with `[ENV]` when ambient conditions dynamically alter the scene (e.g., `[ENV] Thick frost spreads rapidly across red ferns`).
 - **Audio Persistence**: Continuous atmospheric sound (wind, rain, mechanical hums) that evolves across shots must be restated where active.
+
+---
+
+## 7. Related Directorial Specifications & Workflows
+
+- [05_execution.md](blocks/05_execution.md) — Structural block specifications and formatting rules for `[EXECUTION]`.
+- [04_tag_taxonomy.md](04_tag_taxonomy.md) — Full 3-tier taxonomy of Sub-State coordinates.
+- [05_directorial_workflows.md](05_directorial_workflows.md) — Density profiles (Full, Concise, Tagless) and workflow integration.
+- [06_script_supervisor_audit.md](06_script_supervisor_audit.md) — Pre-flight audit lenses and continuity verification.
+- [tag_block.md](substates/tag_block.md) & [tag_axis.md](substates/tag_axis.md) — Spatial blocking and 180° line-of-action coordinates.
+

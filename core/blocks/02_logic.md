@@ -98,3 +98,14 @@ Maintain absolute spatial symmetry, centered compositions, and eye-level camera 
 - **Downstream Interface**:
   - **To `[OPENING]`**: Enforces valid starting geometry ($S_0$), ensuring initial composition obeys the 180° axis and prop hand allocations.
   - **To `[EXECUTION]`**: Acts as a continuous reasoning fence during active generation, forbidding unmotivated axis flips, ghost props, spatial teleportation, or unprompted condition resets.
+
+---
+
+## 8. Related Directorial Specifications
+
+- [02_block_rules.md](../02_block_rules.md) — Macro-Block grammar, 3 pillars, and orthogonality principles.
+- [01_intent.md](01_intent.md) — Narrative stakes, global format, and objective function ($J$).
+- [03_aesthetic.md](03_aesthetic.md) — Sensory world-building, lookbook, and static state space ($\Omega$).
+- [06_script_supervisor_audit.md](../06_script_supervisor_audit.md) — Pre-flight audit lenses, scene topologies, and repair recipes.
+- [02_seedance25_dialogue_script.md](../../examples/02_seedance25_dialogue_script.md) & [04_token_mapping_script.md](../../examples/04_token_mapping_script.md) — Verified production exhibits demonstrating diegetic logic guardrails.
+

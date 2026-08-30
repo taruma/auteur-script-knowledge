@@ -100,3 +100,14 @@ To keep `[AESTHETIC]` operating as an efficient, machine-readable lookbook, stri
 - **Downstream Interface**:
   - **To `[OPENING]`**: Supplies the visual lookbook, wardrobe materials, and base lighting that materialize into the frozen starting frame ($S_0$).
   - **To `[EXECUTION]`**: Supplies persistent environmental textures, ambient acoustic tone, and wardrobe token dictionaries, protecting the timeline from lookbook bloat.
+
+---
+
+## 8. Related Directorial Specifications
+
+- [02_block_rules.md](../02_block_rules.md) — Macro-Block grammar, 3 pillars, and orthogonality principles.
+- [04_opening.md](04_opening.md) — First-frame still composition ($S_0$) inheriting `[AESTHETIC]` lookbook parameters.
+- [05_execution.md](05_execution.md) — Timeline execution engine referencing static lookbook anchors.
+- [ex_token_mapping.md](../../extensions/ex_token_mapping.md) — Token dictionary formatting in `[AESTHETIC]` (`LOC01`, `EV01`).
+- [04_token_mapping_script.md](../../examples/04_token_mapping_script.md) — Verified production exhibit using `[AESTHETIC]` token mapping.
+

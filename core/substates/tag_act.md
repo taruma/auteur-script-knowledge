@@ -53,3 +53,15 @@ Always specify which hand performs an action to maintain object permanence acros
 
 Multiple `[ACT]` tags can be chained sequentially to direct micro-beats within the same unbroken shot:
 `[CAM 01] -> [ACT] Mark pivots toward stage right -> [ACT] Mark snaps the folded paper against his thigh -> [AUDIO] Sharp paper slap`
+
+---
+
+## 6. Related Directorial Theory & Coordinates
+
+- [00_substate_grammar.md](00_substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
+- [04_tag_taxonomy.md](../04_tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
+- [tag_dialogue.md](tag_dialogue.md) — Spoken dialogue and vocal delivery modifiers.
+- [tag_block.md](tag_block.md) — Spatial placement and depth staging coordinates (`FG/MG/BG`).
+- [tag_prop.md](tag_prop.md) — Object mechanics and physical prop state transformations.
+- [tag_crowd.md](tag_crowd.md) — Secondary background extras choreography isolated from primary actors.
+

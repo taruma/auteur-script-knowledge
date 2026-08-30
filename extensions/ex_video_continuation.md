@@ -41,3 +41,13 @@ When continuing from a source video reference (`@video1`), the standard 5-block 
 ### 5. `[EXECUTION]`
 - Begins immediately from the boundary frame without a black frame, jump cut, or repositioning glitch.
 - The first Macro-State line directly moves the subjects from their `@video1` terminal coordinates.
+
+---
+
+## 4. Directorial Integration & Reference Exhibits
+
+- [01_intent.md](../core/blocks/01_intent.md) — Structural block specification for `[INTENT]` and continuation declarations.
+- [02_block_rules.md](../core/02_block_rules.md) — Open Block registry and optional `[CONTINUITY PROTOCOL]` block mapping.
+- [tag_state.md](../core/substates/tag_state.md) — Boundary condition locks (`[STATE IN]` / `[STATE OUT]`) for clip handoffs.
+- [03_video_continuation_script.md](../examples/03_video_continuation_script.md) — Complete verified production exhibit with 2-part sequence continuation.
+

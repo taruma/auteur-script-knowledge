@@ -114,3 +114,14 @@ $$\text{[OPENING]} \equiv S_0 \implies S_1 = f(S_0 \mid \text{STAGING})$$
 - **Upstream Input**: Materializes the static lookbook parameters from `[AESTHETIC]` within the spatial boundaries and 180° axis locked in `[LOGIC]`.
 - **Downstream Interface**:
   - **To `[EXECUTION]`**: Forms the direct starting baseline for Line 1 ($S_1 = f(S_0 \mid \text{STAGING})$). Execution Line 1 mutates coordinates directly from $S_0$ without spatial teleportation, angle resets, or hand-grip discrepancies.
+
+---
+
+## 10. Related Directorial Specifications
+
+- [02_block_rules.md](../02_block_rules.md) — Macro-Block grammar, staging vs. execution phases, and orthogonality.
+- [01_conceptual_model.md](../01_conceptual_model.md) — Conceptual model, first-frame anchor math ($S_0$), and state inheritance.
+- [03_aesthetic.md](03_aesthetic.md) — Static lookbook and sensory world-building preceding `[OPENING]`.
+- [05_execution.md](05_execution.md) — Dynamic execution timeline inheriting $S_0$ on Line 1.
+- [01_baseline_cinema_script.md](../../examples/01_baseline_cinema_script.md) — Verified production exhibit demonstrating `[OPENING]` anchor composition.
+

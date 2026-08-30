@@ -46,3 +46,12 @@ Custom tags inherit all baseline Sub-State grammar rules:
 1. **Single Dimension**: Must modify only the declared coordinate.
 2. **Sequential Chaining**: Chained using the `->` operator.
 3. **Tag Formatting**: Label in uppercase brackets with descriptive text following outside with a space.
+
+---
+
+## 5. Related Directorial Theory & Coordinates
+
+- [00_substate_grammar.md](00_substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and the Open Tag Principle.
+- [04_tag_taxonomy.md](../04_tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
+- [01_conceptual_model.md](../01_conceptual_model.md) — Open Block and Open Tag architecture ($\tau \in \mathcal{T}$).
+

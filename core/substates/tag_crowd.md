@@ -41,3 +41,14 @@
   `[CAM 01] MCU on Robert -> [ACT] Robert cocks the pistol O.S. -> [CROWD] lively ballroom dancers in BG instantly halt, murmuring into dead silence -> [AUDIO] sharp collective intake of breath`
 - **Secondary Vehicle / Urban Traffic**:
   `[CAM] MS, low-angle -> [ACT] Samira stands motionless on sidewalk -> [CROWD] yellow taxicabs streak past in foreground motion blur -> [AUDIO] wet tire hum and horn blast`
+
+---
+
+## 5. Related Directorial Theory & Coordinates
+
+- [00_substate_grammar.md](00_substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
+- [04_tag_taxonomy.md](../04_tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
+- [tag_act.md](tag_act.md) — Primary actor performance isolated from background crowds.
+- [tag_block.md](tag_block.md) — Spatial staging and background depth layering (`BG`).
+- [tag_env.md](tag_env.md) — Atmospheric environmental conditions and ambient physics.
+

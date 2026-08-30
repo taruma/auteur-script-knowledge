@@ -46,3 +46,14 @@ If a scene requires the camera to cross the line of action, declare the motivate
 
 Place `[AXIS]` right next to `[CAM]` at the start of the line:
 `[CAM 03] OTS MS, EYE-LEVEL, STATIC [AXIS] Over Arthur shoulder facing Evan frame-right -> Arthur: "Be straight with us."`
+
+---
+
+## 6. Related Directorial Theory & Coordinates
+
+- [00_substate_grammar.md](00_substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
+- [04_tag_taxonomy.md](../04_tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
+- [03_execution_director.md](../03_execution_director.md) — Spatial continuity, line of action, and motivated axis crossing theory.
+- [tag_cam.md](tag_cam.md) — Camera optics, vantage point, and rig placement.
+- [tag_block.md](tag_block.md) — Spatial subject staging across frame and depth layers.
+

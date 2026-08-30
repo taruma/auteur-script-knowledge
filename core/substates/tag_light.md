@@ -39,3 +39,14 @@
   `[CAM] MCU -> [ACT] Samira flips the brass toggle switch -> [LIGHT] warm vintage lamp pops on, bathing desk in golden 2700K tungsten glow -> [AUDIO] heavy switch click`
 - **As an ambient shift across an unbroken take**:
   `[CAM 01] -> [ACT] Robert stares out the glass -> [LIGHT] passing subway train casts rhythmic shuttered shadows across Robert's face -> [AUDIO] train roar fading`
+
+---
+
+## 5. Related Directorial Theory & Coordinates
+
+- [00_substate_grammar.md](00_substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
+- [04_tag_taxonomy.md](../04_tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
+- [03_aesthetic.md](../blocks/03_aesthetic.md) — Static lookbook and baseline ambient lighting.
+- [tag_env.md](tag_env.md) — Atmospheric environmental lighting and weather physics.
+- [tag_vfx.md](tag_vfx.md) — Luminescent visual effects, glowing energy discharges, and synthetic illumination.
+

@@ -38,3 +38,12 @@ Once defined in the dictionary, refer strictly to the compact token in subsequen
 1. **Token Efficiency**: Prevents repeating 30-word wardrobe or set descriptions across 10+ Macro-State lines.
 2. **Context Window Protection**: Keeps `[EXECUTION]` lines lean and highly scannable for both human pre-visualization and machine parsing.
 3. **Rigid Consistency**: Ensures the model maps the exact same visual identity to `EV01` across every shot.
+
+---
+
+## 5. Directorial Integration & Reference Exhibits
+
+- [03_aesthetic.md](../core/blocks/03_aesthetic.md) — Macro-Block specification for `[AESTHETIC]` lookbook and mapping dictionaries.
+- [02_block_rules.md](../core/02_block_rules.md) — Macro-Block grammar, lookbook isolation, and non-redundancy rules.
+- [04_token_mapping_script.md](../examples/04_token_mapping_script.md) — Complete verified production script demonstrating `LOC01`, `EV01`, `PROP01` token lookups in action.
+

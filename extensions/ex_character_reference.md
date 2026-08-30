@@ -56,3 +56,12 @@ When directing large ensembles (4+ characters) or complex character sheets with 
 2. **Cardinality Alignment**: A single-person reference image must represent only one person on screen. Use multi-person references only when the reference image itself depicts an established group.
 3. **Preserve User Reference Labels**: Never alter user-supplied reference identifiers (e.g., if user writes `@actor1`, preserve `@actor1` exactly).
 4. **Declaration of Unused Materials**: If multiple reference assets are provided but only a subset are active in the scene, list unused assets under an `[Unused Materials]` block or footnote to prevent downstream AI hallucination.
+
+---
+
+## 6. Directorial Integration & Reference Exhibits
+
+- [01_intent.md](../core/blocks/01_intent.md) — Structural block specification for `[INTENT]` and reference tag isolation.
+- [02_block_rules.md](../core/02_block_rules.md) — Open Block registry and optional `[CHARACTERS]` block placement.
+- [02_seedance25_dialogue_script.md](../examples/02_seedance25_dialogue_script.md) — Verified production script demonstrating `@actor1 as SAMIRA` and `@actor2 as FELIX` in production.
+

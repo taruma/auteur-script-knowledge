@@ -46,3 +46,15 @@ Apply `[BLOCK]` whenever:
 
 `[BLOCK]` is placed early in the Macro-State line, immediately establishing spatial coordinates before character action occurs:
 `[CAM 01] MS, eye-level -> [BLOCK] Rosa frame-left, Evan frame-right -> [ACT] Rosa takes a sharp step toward center -> <Footstep slap>`
+
+---
+
+## 5. Related Directorial Theory & Coordinates
+
+- [00_substate_grammar.md](00_substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
+- [04_tag_taxonomy.md](../04_tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
+- [03_execution_director.md](../03_execution_director.md) — Directorial staging theory, visual blocking, and screen geography.
+- [tag_axis.md](tag_axis.md) — 180° line-of-action alignment and screen direction.
+- [tag_crowd.md](tag_crowd.md) — Background crowd extras choreography and secondary staging.
+- [tag_act.md](tag_act.md) — Character physical performance executing inside the staged block.
+

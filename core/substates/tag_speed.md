@@ -40,3 +40,13 @@
   `[CAM 01] WS, locked -> [SPEED] 60fps cinematic slow-motion -> [ACT] Evan walks through falling cherry blossom petals -> [AUDIO] muffled wind sigh`
 - **Time-Lapse Setting the Stage**:
   `[CAM] WS, high-angle -> [SPEED] fast time-lapse, clouds racing across mountain ridge -> [SPEED] snap return to real-time 24fps -> [ACT] Rosa emerges from tree line`
+
+---
+
+## 5. Related Directorial Theory & Coordinates
+
+- [00_substate_grammar.md](00_substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
+- [04_tag_taxonomy.md](../04_tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
+- [tag_cam.md](tag_cam.md) — Camera optics and physical rig movements.
+- [tag_trans.md](tag_trans.md) — Continuous transitions, whip pans, and temporal match cuts.
+

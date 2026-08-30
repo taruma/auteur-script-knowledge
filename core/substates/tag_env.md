@@ -37,3 +37,14 @@ When atmospheric forces affect continuous action across shots, enforce vector co
   `[CAM 01] -> [ENV] Cold wind gusts violently -> [ACT] Evan shivers and clutches collar`
 - **At the end of a beat** as an environmental reaction to an action:
   `[CAM 01] -> [ACT] Samira remains completely still -> [ENV] Dryer drums spin continuously behind them`
+
+---
+
+## 5. Related Directorial Theory & Coordinates
+
+- [00_substate_grammar.md](00_substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
+- [04_tag_taxonomy.md](../04_tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
+- [tag_light.md](tag_light.md) — In-scene dynamic illumination and moving light beams.
+- [tag_vfx.md](tag_vfx.md) — Visual effects and supernatural particle physics.
+- [tag_audio.md](tag_audio.md) — Environmental foley and atmospheric acoustics.
+

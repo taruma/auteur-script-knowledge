@@ -42,3 +42,14 @@
   `[CAM] INS, low-angle -> [PROP] glass vial tumbles off table edge and shatters on flagstones -> [AUDIO] glass explosion and liquid splash`
 - **Prop State Handoff**:
   `[CAM 01] -> [ACT] Samira places bronze key on mahogany desk -> [PROP] key slides two inches across polished wood and comes to rest -> [AUDIO] metallic slide and tap`
+
+---
+
+## 5. Related Directorial Theory & Coordinates
+
+- [00_substate_grammar.md](00_substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
+- [04_tag_taxonomy.md](../04_tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
+- [03_aesthetic.md](../blocks/03_aesthetic.md) — Static lookbook and baseline prop descriptions.
+- [tag_act.md](tag_act.md) — Character physical grip and hand-specific prop manipulation.
+- [tag_audio.md](tag_audio.md) — Tactile foley sound impacts tied to mechanical prop behavior.
+

@@ -39,3 +39,13 @@
   `[CAM] MCU, tracking forward -> [FOCUS] focus pulls continuously with Samira's advance, keeping eyes tack-sharp -> [ACT] Samira breaks into a run`
 - **Focus Drop / Disorientation**:
   `[CAM] ECU -> [ACT] Robert clutches his temples -> [FOCUS] optical blur softens into dreamy haze -> [AUDIO] high-pitched ringing tone`
+
+---
+
+## 5. Related Directorial Theory & Coordinates
+
+- [00_substate_grammar.md](00_substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
+- [04_tag_taxonomy.md](../04_tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
+- [tag_cam.md](tag_cam.md) — Camera optics, shot sizes, and physical rig movements decoupled from focal planes.
+- [tag_block.md](tag_block.md) — Spatial depth staging (`FG/MG/BG`) targeted by rack focus.
+

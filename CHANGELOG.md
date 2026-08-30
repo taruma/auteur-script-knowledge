@@ -100,9 +100,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - **Tri-Layer Architecture**:
-  - `core/`: 100% pure theory with Macro-State transition grammar ($S_n = f(S_{n-1})$), block rules, execution staging, and 3-tier tag taxonomy.
-  - `core/blocks/`: 1-to-1 dedicated specifications for `[INTENT]`, `[LOGIC]`, `[AESTHETIC]`, `[OPENING]`, and `[EXECUTION]`.
-  - `core/substates/`: Single-dimension coordinate tags (`[CAM]`, `[ACT]`, `[AUDIO]`, `[BLOCK]`, `[AXIS]`, `[ENV]`, `[VFX]`, `[TRANS]`, `[STATE]`, `[MUSIC]`, and custom protocols).
-  - `extensions/`: Lazy-loaded platform overrides (Seedance 2.5 inline syntax, Character Reference bindings, Video Continuation, and Token Mapping).
-  - `examples/`: Passive reference gallery with verbatim production scripts and directorial theory breakdowns.
-- **Master Entry Point (`SKILL.md`) & Memory Briefing (`AGENTS.md`)**.
+  - [`core/`](core/01_conceptual_model.md): 100% pure theory with Macro-State transition grammar ($S_n = f(S_{n-1})$), [block rules](core/02_block_rules.md), [execution staging](core/03_execution_director.md), and [3-tier tag taxonomy](core/04_tag_taxonomy.md).
+  - [`core/blocks/`](core/blocks/01_intent.md): 1-to-1 dedicated specifications for [`[INTENT]`](core/blocks/01_intent.md), [`[LOGIC]`](core/blocks/02_logic.md), [`[AESTHETIC]`](core/blocks/03_aesthetic.md), [`[OPENING]`](core/blocks/04_opening.md), and [`[EXECUTION]`](core/blocks/05_execution.md).
+  - [`core/substates/`](core/substates/00_substate_grammar.md): Single-dimension coordinate tags ([`[CAM]`](core/substates/tag_cam.md), [`[ACT]`](core/substates/tag_act.md), [`[AUDIO]`](core/substates/tag_audio.md), [`[BLOCK]`](core/substates/tag_block.md), [`[AXIS]`](core/substates/tag_axis.md), [`[ENV]`](core/substates/tag_env.md), [`[VFX]`](core/substates/tag_vfx.md), [`[TRANS]`](core/substates/tag_trans.md), [`[STATE]`](core/substates/tag_state.md), [`[MUSIC]`](core/substates/tag_music.md), and [custom protocols](core/substates/tag_custom_protocol.md)).
+  - [`extensions/`](extensions/ex_character_reference.md): Platform overrides ([Seedance 2.5 inline syntax](extensions/ex_seedance25_syntax.md), [Character Reference bindings](extensions/ex_character_reference.md), [Video Continuation](extensions/ex_video_continuation.md), and [Token Mapping](extensions/ex_token_mapping.md)).
+  - [`examples/`](examples/00_rules_of_thumb_and_patterns.md): Passive reference gallery with verbatim production scripts and directorial theory breakdowns.
+- **Master Entry Point (`README.md`) & Memory Briefing (`AGENTS.md`)**.

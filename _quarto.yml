@@ -23,6 +23,9 @@ website:
   site-url: "https://taruma.github.io/auteur-script"
   repo-url: "https://github.com/taruma/auteur-script"
   repo-actions: [edit, issue]
+  page-navigation: true
+  bread-crumbs: true
+  back-to-top-navigation: true
   navbar:
     title: "Auteur Script"
     left:

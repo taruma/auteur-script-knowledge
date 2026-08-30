@@ -1,6 +1,6 @@
 # Auteur Script: Modular Knowledge Base & Open Cinematic Specification
 
-> **Version**: `1.0.0`  
+> **Version**: [`1.0.0`](CHANGELOG.md)  
 > **Status**: Active Open Specification & Knowledge Base  
 > **Domain**: Human-Centric Cinematic Pre-Visualization & Platform-Agnostic State Grammar
 

@@ -89,3 +89,14 @@ When continuing an existing clip:
   - **To `[LOGIC]`**: Supplies narrative stakes and world type, informing which physical guardrails are required.
   - **To `[AESTHETIC]`**: Sets genre, lighting mood, and character archetypes for lookbook detailing.
   - **To `[OPENING]` & `[EXECUTION]`**: Registers canonical character identities, ensuring downstream blocks inherit clean names without repeating `@actor` reference tags.
+
+---
+
+## 6. Related Directorial Specifications
+
+- [02_block_rules.md](../02_block_rules.md) — Macro-Block grammar, 3 pillars, and orthogonality principles.
+- [01_conceptual_model.md](../01_conceptual_model.md) — Foundational conceptual model and state mathematics ($S_n = f(S_{n-1} \mid \text{STAGING})$).
+- [02_logic.md](02_logic.md) — Physical guardrails and reasoning-layer constraints following `[INTENT]`.
+- [ex_character_reference.md](../../extensions/ex_character_reference.md) — Multimodal character and voice binding in `[INTENT]`.
+- [ex_video_continuation.md](../../extensions/ex_video_continuation.md) — Sequence continuation declarations and `@video1` binding.
+
