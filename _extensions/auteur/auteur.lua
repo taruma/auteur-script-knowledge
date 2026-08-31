@@ -42,8 +42,8 @@ local function extract_aesthetic_tokens(staging_blocks)
   return tokens
 end
 
--- Extract character names declared in INTENT or used as dialogue speakers
-local function extract_character_names(staging_blocks, execution_lines)
+-- Extract character labels explicitly defined as "@ref as label" across staging blocks
+local function extract_character_names(staging_blocks)
   local names = {}
   local seen = {}
   local stop_words = {
@@ -69,24 +69,12 @@ local function extract_character_names(staging_blocks, execution_lines)
     end
   end
 
-  -- 1. Look for "@actor as NAME" in INTENT
+  -- Look strictly for "@ref as LABEL" (e.g. @actor1 as Arthur, @image1 as Robert) across all staging blocks
   for _, sb in ipairs(staging_blocks) do
-    if sb.name == "INTENT" then
-      for _, line in ipairs(sb.lines) do
-        for name in line:gmatch("@[%w_%-]+%s+[aA][sS]%s+([A-Za-z0-9_%-]+)") do
-          add_name(name)
-        end
+    for _, line in ipairs(sb.lines) do
+      for name in line:gmatch("@[%w_%-]+%s+[aA][sS]%s+([A-Za-z0-9_%-]+)") do
+        add_name(name)
       end
-    end
-  end
-
-  -- 2. Look for dialogue speakers in execution lines: "NAME says" or "NAME (V.O) says"
-  for _, line in ipairs(execution_lines) do
-    for name in line:gmatch("([A-Za-z0-9_%-]+)%s*%(.-%)%s*says") do
-      add_name(name)
-    end
-    for name in line:gmatch("([A-Za-z0-9_%-]+)%s+says") do
-      add_name(name)
     end
   end
 
@@ -262,7 +250,7 @@ function CodeBlock(cb)
   local raw_script = cb.text
   local staging_blocks, execution_lines = parse_auteur_script(raw_script)
   local aesthetic_tokens = extract_aesthetic_tokens(staging_blocks)
-  local character_names = extract_character_names(staging_blocks, execution_lines)
+  local character_names = extract_character_names(staging_blocks)
 
   local html = {}
   table.insert(html, '<div class="auteur-canvas-wrapper" id="' .. block_id .. '">')
