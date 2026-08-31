@@ -249,6 +249,71 @@ body.quarto-dark .hero-prologue, .quarto-dark .hero-prologue {
   color: #d1d5db;
 }
 
+/* Workflow Pipeline Banner Component */
+.workflow-pipeline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+  background: linear-gradient(135deg, rgba(239, 246, 255, 0.85) 0%, rgba(240, 253, 244, 0.85) 100%);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 10px;
+}
+
+body.quarto-dark .workflow-pipeline {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(20, 35, 30, 0.7) 100%);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.pipeline-node {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+
+body.quarto-dark .pipeline-node {
+  background: rgba(30, 34, 42, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.pipeline-node-title {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: #1e293b;
+}
+
+body.quarto-dark .pipeline-node-title {
+  color: #f1f5f9;
+}
+
+.pipeline-node-sub {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: #64748b;
+  margin-top: 0.15rem;
+}
+
+body.quarto-dark .pipeline-node-sub {
+  color: #94a3b8;
+}
+
+.pipeline-arrow {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--as-accent-primary);
+  display: flex;
+  align-items: center;
+}
+
 .quote-highlight {
   font-family: var(--as-font-mono);
   font-size: 0.95rem;

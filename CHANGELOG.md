@@ -48,8 +48,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Master Entry Point (`README.md`), Memory Briefing & Editorial Governance (`AGENTS.md`)**:
   - Established persistent briefing, governance protocol, and master documentation router.
   - Formalized **Author Voice, Editorial Tone & Anti-Slop Guidelines** in `AGENTS.md` to preserve Taruma's authentic personal journey style while maintaining rigorous mathematical state logic and standard cinematography terminology.
+  - Codified the **Before-and-After Narrative Invariant** (§ 6.4) and **Clean Web Typography Over Heavy Display Math** standards (§ 6.5) strictly in [`AGENTS.md`](AGENTS.md).
 
 ### Changed
+- **Homepage Specification Landing Page Refactor (`index.qmd`, `custom.css`)**:
+  - Refactored `index.qmd` into a focused, noise-free technical standard landing page and specification router for AI filmmakers, creative technologists, and pipeline developers.
+  - Converted the multi-column card grid in the **Knowledge Base Modular Explorer** into a **Curated Narrative Roadmap** divided into two compact thematic layers (*1. Foundational Theory & Directorial Grammar* and *2. Platform Extensions & Production Exhibits*) with Core Triad focus (`[CAM]`, `[ACT]`, `[AUDIO]`) and an active development callout.
+  - Replaced the redundant reading pathways tabset with a streamlined **Where to Start** closing section linking directly to the Conceptual Model and Reference Examples Gallery.
+  - Added an early experimental development disclaimer and community connection callout linking to Taruma on X ([**@tarumainfo**](https://x.com/tarumainfo)) for real-time updates, questions, and insights.
+  - Replaced clunky LaTeX display equations with a responsive, modern **Workflow Pipeline Banner** component (`.workflow-pipeline`).
+  - Added seamless **before and after narrative paragraphs** to every visual card, illustration, and video exhibit.
 - **Homepage Production Exhibit Showcase (`index.qmd`, `custom.css`)**:
   - Added dual live production exhibits: **Prehistoric Survival Chase** and **Continuous POV War Survival** generated with Dreamina (Seedance 2.5).
   - Integrated native Quarto `{{{< video >}}}` playback, floating Dreamina platform link overlays, small centered captions, and collapsible interactive `.auteur` script canvas blocks with visual/plain toggle capabilities.

@@ -23,68 +23,100 @@ filters:
 :::
 
 ::: {.hero-prologue}
-> *"Control is an illusion; intent is everything."*
-> 
-> What if AI is your very first camera, and you never went to film school?
-> 
-> **Auteur Script** is an open prompt specification and cognitive pre-visualization framework designed to help creators **plan, structure, and direct cinematic scenes with clarity**. It gives you a practical way to mentally rehearse and stage a scene in your head before clicking generate—translating your creative vision into a clean, platform-agnostic blueprint that generative video models can reliably follow.
+> *"Control is an illusion; intent is everything."*  
+> — Taruma Sakti
+
+When modern video models gained reasoning layers, something fundamental shifted: prompting stopped being about fighting for pixel-level control and became a collaborative process. We provide the structural blueprint, intent, and physical constraints; the model's visual engine calculates the latent rendering.
+
+**Auteur Script** is an open prompt specification and cognitive pre-visualization framework born from that realization. It gives creators a practical way to mentally rehearse and stage a scene before spending compute—translating creative vision into a clean, platform-agnostic blueprint that generative models can reliably interpret and execute.
+:::
+
+::: {.callout-warning appearance="simple"}
+## 🚧 Early Development & Active Experimentation
+
+This specification is in **very early, experimental development**. As generative video models evolve and new techniques are discovered through continuous trial and error, concepts, tag specifications, and examples are actively shifting and being refined. You may encounter frequent changes or temporary inconsistencies across documents.
+
+To follow real-time updates, production experiments, and insights—or to ask questions and share feedback—connect with me on X: [**@tarumainfo**](https://x.com/tarumainfo){target="_blank"}.
 :::
 
 ---
 
-## 🎬 What is Auteur Script?
+## 🎬 Directorial Grammar & Workflow
 
-In classical filmmaking, an **Auteur** is a director whose personal vision guides every aspect of a production—from camera placement and lighting to actor performance and sound design.
+In early experiments with generative video, creators often hit two walls: paragraph prompts that drift into chaotic motion, and strict character limits that leave no room for real action after describing the room.
 
-In AI filmmaking, Auteur Script brings that same directorial control to your creative process:
+To solve this, Auteur Script treats a film scene like a physical production and a computational state pipeline: **stage the world first, then direct the action beat by beat.**
 
-- **A Mental Pre-Visualization Tool**: A structured way to rehearse the physical space, actor blocking, camera angles, and dramatic pacing in your mind before spending compute.
-- **A Platform-Agnostic Prompt Grammar**: A universal notation that cleanly separates **static world staging** from **kinetic timeline beats**, compatible with any advanced video generation model.
-- **Boundaries, Not Handcuffs**: We don't micro-manage models with rigid timestamps (*"at 00:02... at 00:04..."*). Instead, we set structural boundary conditions ($S_{n-1} \mapsto S_n$) and let the AI's visual engine calculate natural physical momentum and fluid motion.
+:::: {.workflow-pipeline}
 
----
+::: {.pipeline-node}
+[Phase 1: STAGING ($S_0$)]{.pipeline-node-title}  
+[Pre-Production Context]{.pipeline-node-sub}
+:::
 
-## 🧭 How Auteur Script Helps Creators Plan Better
+[➔]{.pipeline-arrow}
 
-Directing an AI video model works best when you approach it like a real film production: **stage the world first, then direct the action beat by beat.**
+::: {.pipeline-node}
+[Phase 2: EXECUTION ($S_1 \to \dots \to S_n$)]{.pipeline-node-title}  
+[Rolling Camera Timeline]{.pipeline-node-sub}
+:::
 
-### 1. Pre-Visualize in Your Head First
-When reading an Auteur Script, each line corresponds to an unbroken moment of screen time. If you can mentally "play" the scene—seeing where the camera sits, how the actor moves, and what sounds occur—the AI's visual reasoning layer will have the clarity it needs to render it.
+::::
 
-### 2. Stage the World Before Calling Action
-Filmmaking separates pre-production setup from active shooting. Auteur Script does the same:
-- **Phase 1 (Staging)**: Lock your narrative goal, environment lookbook, lighting, wardrobe, and opening still frame ($S_0$) up front.
-- **Phase 2 (Execution)**: Once the stage is set, you roll camera and direct the timeline without re-describing the room on every line.
+This two-phase separation mirrors how real sets operate. You establish the invariant context of the scene up front, and then spend your creative energy strictly on directing movement, performance, and sound.
 
-### 3. Direct Beat-by-Beat with Single-Dimension Coordinates
-Instead of crowded paragraphs, write sequential beats using clear coordinate tags:
-$$\text{[CAM Optics]} \longrightarrow \text{[ACT Performance]} \longrightarrow \text{[AUDIO Sound]}$$
-Each tag governs strictly one physical or optical dimension, keeping your script clean, readable, and easy to adjust.
+### 1. Stage the World Before Calling Action
 
-### 4. Automatic State Carryover (Physical Baggage)
-A scene unfolds as a continuous state pipeline ($S_0 \mapsto S_1 \mapsto \dots \mapsto S_n$). Every moment automatically inherits the preceding camera setup, character posture, held props, and lighting unless you explicitly command a change.
+In traditional filmmaking, you don't rebuild the set or redesign the wardrobe between every shot. You lock the environment, lighting, and character appearance in pre-production.
 
----
+Auteur Script separates static setup from active shooting:
 
-## 🧱 The Core Framework Architecture
+::::: {.grid}
 
-Every Auteur Script organizes scene parameters into two distinct production phases across three core pillars:
+:::: {.g-col-12 .g-col-md-6}
+::: {.callout-note appearance="simple" icon=false}
+#### Phase 1: STAGING (Pre-Production Setup)
+*Establish world context, physical invariants, and the opening frame ($S_0$) before motion begins.*
 
-### Phase 1: STAGING (Pre-Production Setup)
-*Set the stage, establish world rules, and lock the opening frame before motion begins.*
+- **`[INTENT]`**: The core dramatic goal, stakes, and narrative tone.
+- **`[LOGIC]`**: Hard physical guardrails, screen direction, and continuity rules.
+- **`[AESTHETIC]`**: Film stock, color palette, lighting scheme, location lookbook, and acoustic profile.
+- **`[OPENING]`**: The starting still canvas ($t = 0, S_0$) establishing camera framing and subject coordinates.
+:::
+::::
 
-- **`[INTENT]` (The "Why" & Guardrails)**: Narrative objective, dramatic stakes, tone, and physical logic rules governing the scene.
-- **`[AESTHETIC]` (The Sensory Lookbook)**: Structured attributes covering film stock/medium, color palette, lighting scheme, location, wardrobe, and acoustic environment.
-- **`[OPENING]` (The First-Frame Anchor $S_0$)**: The composed starting still image establishing initial camera framing, character placement, and spatial geometry.
+:::: {.g-col-12 .g-col-md-6}
+::: {.callout-tip appearance="simple" icon=false}
+#### Phase 2: EXECUTION (Active Rolling Camera)
+*Call action and direct the kinetic timeline beat by beat ($S_1 \dots S_n$).*
 
-### Phase 2: EXECUTION (Active Rolling Camera)
-*Call action and direct the kinetic timeline beat by beat.*
+- **`[EXECUTION]`**: Sequential Macro-State lines chaining atomic, single-dimension coordinates:  
+  `[CAM Optics]` $\to$ `[ACT Performance]` $\to$ `[AUDIO Sound]`
+- **Causal State Flow**: Motion progresses through narrative beats ($S_0 \to S_1 \to S_2$) rather than rigid artificial timestamps.
+:::
+::::
 
-- **`[EXECUTION]` (The Play-by-Play Timeline)**: The chronological sequence of Macro-State lines ($S_1 \mapsto \dots \mapsto S_n$), chaining single-dimension coordinates (`[CAM] -> [ACT] -> [AUDIO]`).
+:::::
+
+By anchoring the world lookbook and initial camera framing in pre-production, your active execution timeline remains uncluttered. You direct physical choreography beat by beat without ever needing to re-describe the room.
+
+### 2. How the Framework Operates in Practice
+
+This workflow rests on three foundational principles that reflect how a director mentally stages and visualizes a scene:
+
+1. **Cognitive Pre-Visualization (Scaffold First)**: When reading an Auteur Script, each Macro-State line ($S_n$) represents an unbroken moment of screen time. If you can mentally simulate where the camera sits, how the actor moves, and what sounds occur, the AI's reasoning layer will have the clarity it needs to render it.
+2. **Single-Dimension Orthogonality**: Each coordinate tag governs strictly one isolated physical or optical dimension. Camera optics (`[CAM]`) never describe actor emotion; character performance (`[ACT]`) never dictates lighting; spoken dialogue (`[DIAL]`) never mixes with foley sound (`[AUDIO]`).
+3. **Automatic State Carryover (Physical Baggage)**: A scene unfolds as a continuous state transition ($S_n = f(S_{n-1} \mid \text{STAGING})$). Every moment automatically inherits the preceding camera framing, character posture, held props, and lighting unless you explicitly command a transition.
+
+When you structure a scene with these clear boundaries, your script becomes an executable cognitive rehearsal. The generative model no longer has to guess where subjects start, what the lighting looks like, or how the camera moves—it simply calculates the latent motion to fulfill your intent.
 
 ---
 
 ## 🎬 See It In Action (Video & Script Showcase)
+
+To see how these concepts translate into real video generation, here are two production scenes created with Dreamina (Seedance 2.5).
+
+The first exhibit demonstrates multi-character spatial tracking and environmental destruction in a high-speed chase sequence:
 
 ::: {.video-wrapper}
 <a href="https://dreamina.capcut.com/sv2/ZSVcBGytx/" target="_blank" rel="noopener noreferrer" class="video-overlay-link" title="Open on Dreamina">
@@ -138,6 +170,10 @@ Audio: Humid atmospheric wind, foliage ripping, heavy footfalls in damp loam, pr
 [CAM 01] FS TRACKING -> [BLOCK] Arthur frame-left, Samira center, Robert frame-right sprinting screen-right -> [STATE IN] High-speed lateral splash through shallow stream -> [ACT] Robert leads Samira and Arthur through spraying water toward a dark cavern opening -> <Violent water splashing and echoed snarls> -> [STATE OUT] Trio surging past camera toward cave entrance.
 ```
 :::
+
+Notice how the script locks the dense primeval jungle and character wardrobe once in `[AESTHETIC]`, leaving each `[EXECUTION]` line free to drive fast-paced camera tracking, actor hurdles, and creature pursuit without losing visual continuity.
+
+The second exhibit demonstrates continuous camera persistence and first-person intimacy in an unbroken single-take sequence:
 
 ::: {.video-wrapper style="margin-top: 2.5rem;"}
 <a href="https://dreamina.capcut.com/sv2/ZSVcD4TPW/" target="_blank" rel="noopener noreferrer" class="video-overlay-link" title="Open on Dreamina">
@@ -194,101 +230,44 @@ ECU at low floor level, black vignette opening slightly to reveal Robert's soot-
 ```
 :::
 
+By establishing an unbroken child-POV anchor in `[OPENING]`, the execution timeline chains 18 continuous physical beats without losing camera eyelines or character geometry across heavy bombardment.
+
+These production exhibits demonstrate that structured intent scales smoothly from high-tempo multi-character action to intimate continuous-take drama.
+
 ---
 
 ## 🗂️ Knowledge Base Modular Explorer
 
-Explore the full specification across the modular knowledge base:
+::: {.callout-note appearance="simple"}
+## 🧪 Active Development & Modular Expansion
 
-::: {.grid}
-
-::: {.g-col-12 .g-col-md-4}
-::: {.kb-card}
-### 🧠 [1. Core Theory & Grammar](core/01_conceptual_model.md)
-Foundational state math, block orthogonality, camera persistence, visual blocking, and 180° axis discipline.
-
-- [01. Conceptual Model](core/01_conceptual_model.md)
-- [02. Block Grammar & Rules](core/02_block_rules.md)
-- [03. Execution Director](core/03_execution_director.md)
-- [04. Tag Taxonomy Overview](core/04_tag_taxonomy.md)
-- [05. Directorial Workflows](core/05_directorial_workflows.md)
-- [06. Script Supervisor Audit](core/06_script_supervisor_audit.md)
-:::
+The specification modules, tag taxonomies, and extension adapters below are in **active experimental development**. As new video reasoning models emerge and production workflows evolve, these modules are frequently updated and refined.
 :::
 
-::: {.g-col-12 .g-col-md-4}
-::: {.kb-card}
-### 📦 [2. Macro-Block Specs](core/blocks/01_intent.md)
-Dedicated specifications defining the 5 foundational Macro-Block containers and custom block protocols.
+Whether you are writing your first scene, auditing continuity for a complex sequence, or building platform adapters for your pipeline, the knowledge base is organized into two core layers:
 
-- [`[INTENT]` Global Objective](core/blocks/01_intent.md)
-- [`[LOGIC]` Physical Guardrails](core/blocks/02_logic.md)
-- [`[AESTHETIC]` Sensory Lookbook](core/blocks/03_aesthetic.md)
-- [`[OPENING]` First-Frame Canvas $S_0$](core/blocks/04_opening.md)
-- [`[EXECUTION]` Timeline Engine](core/blocks/05_execution.md)
-:::
-:::
+### 1. Foundational Theory & Directorial Grammar
 
-::: {.g-col-12 .g-col-md-4}
-::: {.kb-card}
-### 🎯 [3. Sub-State Coordinates](core/substates/00_substate_grammar.md)
-Specifications for atomic, single-dimension coordinate tags chained within Macro-State execution lines.
+Before writing prompts, understanding the underlying state machine and coordinate grammar helps untangle mental staging:
 
-- [00. Sub-State Grammar](core/substates/00_substate_grammar.md)
-- [`[CAM]` Optics & Moves](core/substates/tag_cam.md)
-- [`[ACT]` Physical Performance](core/substates/tag_act.md)
-- [`[DIAL]` Spoken Dialogue](core/substates/tag_dialogue.md)
-- [`[AUDIO]` Tactile Foley](core/substates/tag_audio.md)
-- [`[FOCUS]` Depth & Rack Focus](core/substates/tag_focus.md)
-- [`[LIGHT]` Dynamic Illumination](core/substates/tag_light.md)
-- [View All 18 Coordinate Tags...](core/substates/00_substate_grammar.md)
-:::
-:::
+- **State Model & Directorial Engine**: Explore the mathematical foundation ($S_n = f(S_{n-1} \mid \text{STAGING})$) in the [Conceptual Model](core/01_conceptual_model.md), understand state staging in the [Execution Director](core/03_execution_director.md), adapt your scripting density with [Directorial Workflows](core/05_directorial_workflows.md), and audit continuity with the [Script Supervisor Audit Engine](core/06_script_supervisor_audit.md).
+- **Macro-Block Containers**: Learn how to isolate pre-production setup from active shooting across the 5 core blocks—defining narrative goals in [`[INTENT]`](core/blocks/01_intent.md), physical guardrails in [`[LOGIC]`](core/blocks/02_logic.md), world lookbooks in [`[AESTHETIC]`](core/blocks/03_aesthetic.md), starting frames in [`[OPENING]`](core/blocks/04_opening.md), and timeline state engines in [`[EXECUTION]`](core/blocks/05_execution.md).
+- **Sub-State Coordinate System**: Master the atomic coordinate grammar chaining single-dimension tags. The framework centers on a foundational triad—camera optics ([`[CAM]`](core/substates/tag_cam.md)), physical actor performance ([`[ACT]`](core/substates/tag_act.md)), and tactile sound design ([`[AUDIO]`](core/substates/tag_audio.md))—with optional coordinates available when a scene requires specialized control. Explore the [Sub-State Grammar](core/substates/00_substate_grammar.md).
 
-::: {.g-col-12 .g-col-md-6}
-::: {.kb-card}
-### 🔌 [4. Platform Extension Adapters](extensions/ex_character_reference.md)
-Modular deltas for platform runtimes, multimodal character references, and continuation pipelines.
+### 2. Platform Extensions & Production Exhibits
 
-- [Character Reference Binding (`@actor`)](extensions/ex_character_reference.md)
-- [Seedance 2.5 Syntax (`{ }`, `< >`, `( )`)](extensions/ex_seedance25_syntax.md)
-- [Token Mapping (`LOC01`, `EV01`)](extensions/ex_token_mapping.md)
-- [Multi-Clip Video Continuation (`@video1`)](extensions/ex_video_continuation.md)
-:::
-:::
+Once the universal blueprint is staged, platform adapters translate the intent to specific AI video runtimes:
 
-::: {.g-col-12 .g-col-md-6}
-::: {.kb-card}
-### 🎬 [5. Reference Examples Gallery](examples/00_rules_of_thumb_and_patterns.md)
-Verified production exhibits with verbatim prompts and detailed directorial breakdowns.
+- **Platform Extensions & Runtime Adapters**: Bind multimodal character references using [Character Reference (`@actor`)](extensions/ex_character_reference.md), leverage native platform dialogue with [Seedance 2.5 Syntax (`{ }`, `< >`)](extensions/ex_seedance25_syntax.md), optimize token limits via [Aesthetic Token Mapping (`LOC01`)](extensions/ex_token_mapping.md), and chain multiple generated shots with [Video Continuation (`@video1`)](extensions/ex_video_continuation.md).
+- **Reference Examples Gallery**: Study verified production scripts with line-by-line directorial breakdowns—from foundational principles in [Rules of Thumb](examples/00_rules_of_thumb_and_patterns.md) to complete scene blueprints like the [Baseline Horror POV](examples/01_baseline_cinema_script.md) and [Laundromat Dialogue](examples/02_seedance25_dialogue_script.md).
 
-- [Rules of Thumb & Line Patterns](examples/00_rules_of_thumb_and_patterns.md)
-- [Baseline Cinema Script (Horror POV)](examples/01_baseline_cinema_script.md)
-- [Seedance 2.5 Dialogue Script (Laundromat)](examples/02_seedance25_dialogue_script.md)
-- [Video Continuation Script (Auditorium)](examples/03_video_continuation_script.md)
-- [Token Mapping Script (Symmetrical Comedy)](examples/04_token_mapping_script.md)
-:::
-:::
-
-:::
+Each module in the knowledge base is self-contained and composable. You can adopt the high-level macro-blocks immediately in your day-to-day prompting, or dive deep into the sub-state coordinates when your scene demands fine-grained physical choreography.
 
 ---
 
-## 🚀 Quick Reading Pathways
+## 🚀 Where to Start
 
-::: {.panel-tabset}
-### 🎬 For Beginners & Aspiring Creators
-1. Start with the core mindset in [Conceptual Model](core/01_conceptual_model.md) and [Execution Director](core/03_execution_director.md).
-2. Learn how to stage the first frame in [`[OPENING]`](core/blocks/04_opening.md) and chain kinetic beats in [`[EXECUTION]`](core/blocks/05_execution.md).
-3. Study verified scene examples in the [Reference Examples Gallery](examples/00_rules_of_thumb_and_patterns.md).
+If you are exploring Auteur Script for the first time:
 
-### 🎥 For Experienced AI Filmmakers & Directors
-1. Master the 5-block scaffold rules in [Block Rules](core/02_block_rules.md).
-2. Review the full coordinate system in [Tag Taxonomy](core/04_tag_taxonomy.md) and [Sub-State Grammar](core/substates/00_substate_grammar.md).
-3. Explore platform-specific overrides and multimodal bindings in [Platform Extensions](extensions/ex_character_reference.md).
-
-### 🛠️ For Pipeline TDs & AI Developers
-1. Ingest the entire specification directory via RAG or context injection.
-2. Implement automated pre-flight quality checks using the [Script Supervisor Audit Engine](core/06_script_supervisor_audit.md).
-3. Review [AGENTS.md](AGENTS.md) for architectural briefing and persistent agent memory.
-:::
+- **Understand the Mental Model**: Start with the [Conceptual Model](core/01_conceptual_model.md) to see how pre-production staging and state transitions work.
+- **See Battle-Tested Blueprints**: Jump straight into the [Reference Examples Gallery](examples/00_rules_of_thumb_and_patterns.md) to explore verified, full-length production prompts.
