@@ -55,6 +55,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Codified the **Before-and-After Narrative Invariant** (§ 6.4) and **Clean Web Typography Over Heavy Display Math** standards (§ 6.5) strictly in [`AGENTS.md`](AGENTS.md).
 
 ### Changed
+- **Website Navigation Streamlining & Direct Scene Terminology (`_quarto.yml`, `scripts/`, `README.md`)**:
+  - Streamlined the global Quarto website sidebar into 5 punchy sections: `Theory & Grammar`, `Macro-Blocks`, `Sub-State Tags`, `Modules`, and `Reference Scripts`.
+  - Removed all numerical prefixes (`01.`, `02.`, etc.) and square brackets from sidebar items, using clean em-dash styling (`CAM — Optics & Moves`, `INTENT — Global Objective`) to eliminate unnecessary multi-line text wrapping.
+  - Eliminated "Exhibit" terminology across all script documents, overview hubs, and routers in favor of direct, descriptive scene titles (`Baseline Cinema (Horror POV)`, `Seedance Dialogue (Laundromat)`, `Video Continuation (Auditorium)`, `Token Mapping (Comedy)`).
 - **6-Tier Layer Architecture & Strict Downstream Isolation Governance (`AGENTS.md`)**:
   - Codified the formal 6-Tier Layer Responsibility Matrix (Layer 0 to Layer 5 + Root Router) directly into `AGENTS.md`.
   - Enforced the **Single Source of Truth** and **Strict Downstream Isolation** invariant to eliminate duplicate maintenance across files.

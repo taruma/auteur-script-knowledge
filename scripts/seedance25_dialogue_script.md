@@ -3,7 +3,7 @@ filters:
   - auteur
 ---
 
-# Verified Script Exhibit: Seedance 2.5 Dialogue Scene
+# Seedance Dialogue (Realistic Drama)
 
 > [!NOTE]
 > **ILLUSTRATIVE DIRECTORIAL REFERENCE ONLY**  
@@ -13,7 +13,7 @@ filters:
 
 ## 1. Verbatim Production Script
 
-```{.auteur title="SCENE EXHIBIT 02: SEEDANCE 2.5 DIALOGUE"}
+```{.auteur title="SCENE: SEEDANCE 2.5 DIALOGUE"}
 [INTENT]
 Create a cinematic, melancholic drama scene set in a humid, late-night laundromat, featuring @actor1 as SAMIRA, an exhausted artist hiding deep depression, and @actor2 as FELIX, her gentle, reliable long-time friend.
 

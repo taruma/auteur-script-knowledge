@@ -62,4 +62,4 @@ To understand how these concepts operate together on a production level, explore
 | **05. [Directorial Workflows](directorial_workflows.md)** | Pre-Visualization Cycles | Demonstrates the iterative mental staging loop (Intent $\to$ Staging $\to$ Directing $\to$ Audit). |
 | **06. [Supervisor Audit Engine](script_supervisor_audit.md)** | Continuity & Quality Control | Systematic audit lenses to detect hallucination drift, axis crossing, and token bloat. |
 
-Each document in this section focuses strictly on universal, platform-agnostic theory. Narrative script exhibits and real-world prompts are housed separately in the [Reference Examples Gallery](../scripts/overview.qmd) to maintain theoretical clarity without biasing your own creative writing.
+Each document in this section focuses strictly on universal, platform-agnostic theory. Production scripts and scene breakdowns are housed separately in [Reference Scripts](../scripts/overview.qmd) to maintain theoretical clarity without biasing your own creative writing.

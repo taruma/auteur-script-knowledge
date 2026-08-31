@@ -3,7 +3,7 @@ filters:
   - auteur
 ---
 
-# Verified Script Exhibit: Multi-Clip Video Continuation
+# Video Continuation (Cinematic Suspense)
 
 > [!NOTE]
 > **ILLUSTRATIVE DIRECTORIAL REFERENCE ONLY**  

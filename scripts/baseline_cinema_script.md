@@ -3,7 +3,7 @@ filters:
   - auteur
 ---
 
-# Verified Script Exhibit: Baseline Standard Block Layout
+# Baseline Cinema (Psychological Horror POV)
 
 > [!NOTE]
 > **ILLUSTRATIVE DIRECTORIAL REFERENCE ONLY**  
@@ -13,7 +13,7 @@ filters:
 
 ## 1. Verbatim Production Script
 
-```{.auteur title="SCENE EXHIBIT 01: BASELINE POV HORROR"}
+```{.auteur title="SCENE: BASELINE POV HORROR"}
 [INTENT]
 Create a 1980s found-footage mystery horror scene set at night in a dark forest near an eerie lake, featuring three investigators confronting a massive nightmarish creature.
 
