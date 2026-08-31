@@ -45,7 +45,7 @@ When developing, auditing, or discussing Auteur Script concepts, maintain strict
 | **What can be controlled:** Isolated physical & optical dimensions. | **How to format:** Full canonical tags, concise shorthand, or natural language. |
 | **How state transforms:** Mathematical state logic ($S_n = f(S_{n-1} \mid \text{STAGING})$). | **Tag omission:** Omitting tags or dropping syntax when hitting platform character limits. |
 | **Phase separation:** Static Staging ($S_0$) vs. Kinetic Execution ($S_1 \dots S_n$). | **Workflow entry point:** Writing Execution first, Aesthetic first, or Intent first. |
-| **Platform-agnostic theory:** Keeping core concepts universal. | **Platform adapters:** Choosing specific extension tokens (`@actor`, `{dialogue}`). |
+| **Platform-agnostic theory:** Keeping core concepts universal. | **Production modules:** Choosing specific module tokens (`@actor`, `{dialogue}`). |
 
 > [!IMPORTANT]
 > Never design framework concepts to be rigid or prescriptive. The framework provides the architectural coordinates; the creator freely chooses how to navigate them.
@@ -59,7 +59,7 @@ Before introducing, altering, or resolving disputes around any block, tag, or ru
 1. **Single-Dimension Orthogonality**: Does this concept govern strictly **one** isolated physical, optical, or narrative dimension without stepping on existing tags?
 2. **2-Phase Separation**: Is the concept unambiguously classified under **Phase 1: STAGING** (static context / first-frame anchor $S_0$) or **Phase 2: EXECUTION** (kinetic temporal transition $S_1 \dots S_n$)?
 3. **Cognitive Pre-Visualization Value**: Does this concept genuinely help the human director clarify and untangle their mental picture, or is it redundant decorative jargon?
-4. **Model-Agnostic Purity**: Is the concept completely independent of specific AI model hacks or vendor syntax? (Vendor-specific tokens belong strictly in `extensions/`).
+4. **Model-Agnostic Purity**: Is the concept completely independent of specific AI model hacks or vendor syntax? (Vendor-specific tokens and specialized operational workflows belong strictly in `extensions/`).
 5. **Graceful Omission (Minimal Overhead)**: Can a creator omit this concept in a stripped-down script without breaking the coherence of the remaining scene?
 6. **Core Mathematical Consistency**: Does the concept align with foundational state equations in [`core/01_conceptual_model.md`](core/01_conceptual_model.md) ($S_n = f(S_{n-1} \mid \text{STAGING})$)?
 

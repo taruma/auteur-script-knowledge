@@ -311,7 +311,7 @@ window.Quarto = {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./extensions/ex_character_reference.html"> 
-<span class="menu-text">Extensions</span></a>
+<span class="menu-text">Production Modules</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./examples/00_rules_of_thumb_and_patterns.html"> 
@@ -565,7 +565,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
- <span class="menu-text">4. Platform Extensions</span></a>
+ <span class="menu-text">4. Production Modules</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -707,7 +707,7 @@ window.Quarto = {
 <li><a href="./core/01_conceptual_model.html"><code>core/</code></a>: Foundational theory with Macro-State transition grammar (<span class="math inline">\(S_n = f(S_{n-1} \mid \text{STAGING})\)</span>), <a href="./core/02_block_rules.html">block rules</a>, <a href="./core/03_execution_director.html">execution staging</a>, <a href="./core/04_tag_taxonomy.html">3-tier tag taxonomy</a>, <a href="./core/05_directorial_workflows.html">directorial workflows</a>, and <a href="./core/06_script_supervisor_audit.html">script supervisor audit engine</a>.</li>
 <li><a href="./core/blocks/01_intent.html"><code>core/blocks/</code></a>: 1-to-1 dedicated specifications for <a href="./core/blocks/01_intent.html"><code>[INTENT]</code></a>, <a href="./core/blocks/02_logic.html"><code>[LOGIC]</code></a>, <a href="./core/blocks/03_aesthetic.html"><code>[AESTHETIC]</code></a>, <a href="./core/blocks/04_opening.html"><code>[OPENING]</code></a>, and <a href="./core/blocks/05_execution.html"><code>[EXECUTION]</code></a>.</li>
 <li><a href="./core/substates/00_substate_grammar.html"><code>core/substates/</code></a>: Single-dimension coordinate tags (<a href="./core/substates/tag_cam.html"><code>[CAM]</code></a>, <a href="./core/substates/tag_act.html"><code>[ACT]</code></a>, <a href="./core/substates/tag_dialogue.html"><code>[DIAL]</code></a>, <a href="./core/substates/tag_audio.html"><code>[AUDIO]</code></a>, <a href="./core/substates/tag_music.html"><code>[MUSIC]</code></a>, <a href="./core/substates/tag_block.html"><code>[BLOCK]</code></a>, <a href="./core/substates/tag_axis.html"><code>[AXIS]</code></a>, <a href="./core/substates/tag_focus.html"><code>[FOCUS]</code></a>, <a href="./core/substates/tag_light.html"><code>[LIGHT]</code></a>, <a href="./core/substates/tag_speed.html"><code>[SPEED]</code></a>, <a href="./core/substates/tag_prop.html"><code>[PROP]</code></a>, <a href="./core/substates/tag_crowd.html"><code>[CROWD]</code></a>, <a href="./core/substates/tag_env.html"><code>[ENV]</code></a>, <a href="./core/substates/tag_vfx.html"><code>[VFX]</code></a>, <a href="./core/substates/tag_trans.html"><code>[TRANS]</code></a>, <a href="./core/substates/tag_state.html"><code>[STATE]</code></a>, and <a href="./core/substates/tag_custom_protocol.html">custom protocols</a>).</li>
-<li><a href="./extensions/ex_character_reference.html"><code>extensions/</code></a>: Platform overrides (<a href="./extensions/ex_seedance25_syntax.html">Seedance 2.5 inline syntax</a>, <a href="./extensions/ex_character_reference.html">Character Reference bindings</a>, <a href="./extensions/ex_video_continuation.html">Video Continuation</a>, and <a href="./extensions/ex_token_mapping.html">Token Mapping</a>).</li>
+<li><a href="./extensions/ex_character_reference.html"><code>extensions/</code></a>: Production modules extending the core specification for real-world production setups (<a href="./extensions/ex_seedance25_syntax.html">Seedance 2.5 inline syntax</a>, <a href="./extensions/ex_character_reference.html">Character Reference bindings</a>, <a href="./extensions/ex_video_continuation.html">Video Continuation</a>, and <a href="./extensions/ex_token_mapping.html">Token Mapping</a>).</li>
 <li><a href="./examples/00_rules_of_thumb_and_patterns.html"><code>examples/</code></a>: Passive reference gallery with verbatim production scripts and directorial theory breakdowns.</li>
 </ul></li>
 <li><strong>Auteur Script Visual Renderer &amp; Extension (<code>_extensions/auteur/</code>)</strong>:
@@ -760,7 +760,12 @@ window.Quarto = {
 <li><strong>Homepage Specification Landing Page Refactor (<code>index.qmd</code>, <code>custom.css</code>)</strong>:
 <ul>
 <li>Refactored <code>index.qmd</code> into a focused, noise-free technical standard landing page and specification router for AI filmmakers, creative technologists, and pipeline developers.</li>
-<li>Converted the multi-column card grid in the <strong>Knowledge Base Modular Explorer</strong> into a <strong>Curated Narrative Roadmap</strong> divided into two compact thematic layers (<em>1. Foundational Theory &amp; Directorial Grammar</em> and <em>2. Platform Extensions &amp; Production Exhibits</em>) with Core Triad focus (<code>[CAM]</code>, <code>[ACT]</code>, <code>[AUDIO]</code>) and an active development callout.</li>
+<li>Converted the multi-column card grid in the <strong>Knowledge Base Modular Explorer</strong> into a <strong>Curated Narrative Roadmap</strong> divided into two compact thematic layers (<em>1. Foundational Theory &amp; Directorial Grammar</em> and <em>2. Production Modules &amp; Reference Exhibits</em>) with Core Triad focus (<code>[CAM]</code>, <code>[ACT]</code>, <code>[AUDIO]</code>) and an active development callout.</li>
+</ul></li>
+<li><strong>Architectural Realignment: “Production Modules” Taxonomy</strong>:
+<ul>
+<li>Replaced misleading <em>“Platform Extensions”</em> and <em>“Platform Adapters”</em> terminology across navigation manifests (<code>_quarto.yml</code>), home roadmap (<code>index.qmd</code>), master router (<code>README.md</code>), intent matrix (<code>FRAMEWORK_INTENT.md</code>), and agent governance (<code>AGENTS.md</code>) with <strong>Production Modules</strong>.</li>
+<li>Formally categorized the operational layer into practical filmmaking modules (Multimodal Reference Binding <code>@actor</code>, Context Token Dictionaries <code>LOC01</code>, Multi-Clip Continuous Pipelines <code>@video1</code>, and Native Syntax Adapters) rather than narrow platform-specific hacks.</li>
 <li>Replaced the redundant reading pathways tabset with a streamlined <strong>Where to Start</strong> closing section linking directly to the Conceptual Model and Reference Examples Gallery.</li>
 <li>Added an early experimental development disclaimer and community connection callout linking to Taruma on X (<a href="https://x.com/tarumainfo"><strong><span class="citation" data-cites="tarumainfo">@tarumainfo</span></strong></a>) for real-time updates, questions, and insights.</li>
 <li>Replaced clunky LaTeX display equations with a responsive, modern <strong>Workflow Pipeline Banner</strong> component (<code>.workflow-pipeline</code>).</li>

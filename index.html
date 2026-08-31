@@ -313,7 +313,7 @@ window.Quarto = {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./extensions/ex_character_reference.html"> 
-<span class="menu-text">Extensions</span></a>
+<span class="menu-text">Production Modules</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./examples/00_rules_of_thumb_and_patterns.html"> 
@@ -567,7 +567,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
- <span class="menu-text">4. Platform Extensions</span></a>
+ <span class="menu-text">4. Production Modules</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -676,7 +676,7 @@ window.Quarto = {
   <li><a href="#knowledge-base-modular-explorer" id="toc-knowledge-base-modular-explorer" class="nav-link" data-scroll-target="#knowledge-base-modular-explorer">🗂️ Knowledge Base Modular Explorer</a>
   <ul class="collapse">
   <li><a href="#foundational-theory-directorial-grammar" id="toc-foundational-theory-directorial-grammar" class="nav-link" data-scroll-target="#foundational-theory-directorial-grammar">1. Foundational Theory &amp; Directorial Grammar</a></li>
-  <li><a href="#platform-extensions-production-exhibits" id="toc-platform-extensions-production-exhibits" class="nav-link" data-scroll-target="#platform-extensions-production-exhibits">2. Platform Extensions &amp; Production Exhibits</a></li>
+  <li><a href="#production-modules-reference-exhibits" id="toc-production-modules-reference-exhibits" class="nav-link" data-scroll-target="#production-modules-reference-exhibits">2. Production Modules &amp; Reference Exhibits</a></li>
   </ul></li>
   <li><a href="#where-to-start" id="toc-where-to-start" class="nav-link" data-scroll-target="#where-to-start">🚀 Where to Start</a></li>
   </ul>
@@ -1763,10 +1763,10 @@ ECU at low floor level, black vignette opening slightly to reveal Robert's soot-
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The specification modules, tag taxonomies, and extension adapters below are in <strong>active experimental development</strong>. As new video reasoning models emerge and production workflows evolve, these modules are frequently updated and refined.</p>
+<p>The specification modules, tag taxonomies, and production modules below are in <strong>active experimental development</strong>. As new video reasoning models emerge and production workflows evolve, these modules are frequently updated and refined.</p>
 </div>
 </div>
-<p>Whether you are writing your first scene, auditing continuity for a complex sequence, or building platform adapters for your pipeline, the knowledge base is organized into two core layers:</p>
+<p>Whether you are writing your first scene, auditing continuity for a complex sequence, or integrating production modules into your pipeline, the knowledge base is organized into two core layers:</p>
 <section id="foundational-theory-directorial-grammar" class="level3">
 <h3 class="anchored" data-anchor-id="foundational-theory-directorial-grammar">1. Foundational Theory &amp; Directorial Grammar</h3>
 <p>Before writing prompts, understanding the underlying state machine and coordinate grammar helps untangle mental staging:</p>
@@ -1776,11 +1776,11 @@ ECU at low floor level, black vignette opening slightly to reveal Robert's soot-
 <li><strong>Sub-State Coordinate System</strong>: Master the atomic coordinate grammar chaining single-dimension tags. The framework centers on a foundational triad—camera optics (<a href="./core/substates/tag_cam.html"><code>[CAM]</code></a>), physical actor performance (<a href="./core/substates/tag_act.html"><code>[ACT]</code></a>), and tactile sound design (<a href="./core/substates/tag_audio.html"><code>[AUDIO]</code></a>)—with optional coordinates available when a scene requires specialized control. Explore the <a href="./core/substates/00_substate_grammar.html">Sub-State Grammar</a>.</li>
 </ul>
 </section>
-<section id="platform-extensions-production-exhibits" class="level3">
-<h3 class="anchored" data-anchor-id="platform-extensions-production-exhibits">2. Platform Extensions &amp; Production Exhibits</h3>
-<p>Once the universal blueprint is staged, platform adapters translate the intent to specific AI video runtimes:</p>
+<section id="production-modules-reference-exhibits" class="level3">
+<h3 class="anchored" data-anchor-id="production-modules-reference-exhibits">2. Production Modules &amp; Reference Exhibits</h3>
+<p>Once the universal blueprint is staged, practical production modules extend the specification for real-world production setups:</p>
 <ul>
-<li><strong>Platform Extensions &amp; Runtime Adapters</strong>: Bind multimodal character references using <a href="./extensions/ex_character_reference.html">Character Reference (<code>@actor</code>)</a>, leverage native platform dialogue with <a href="./extensions/ex_seedance25_syntax.html">Seedance 2.5 Syntax (<code>{ }</code>, <code>&lt; &gt;</code>)</a>, optimize token limits via <a href="./extensions/ex_token_mapping.html">Aesthetic Token Mapping (<code>LOC01</code>)</a>, and chain multiple generated shots with <a href="./extensions/ex_video_continuation.html">Video Continuation (<code>@video1</code>)</a>.</li>
+<li><strong>Production Modules</strong>: Bind multimodal character references using <a href="./extensions/ex_character_reference.html">Character Reference (<code>@actor</code>)</a>, leverage native platform dialogue with <a href="./extensions/ex_seedance25_syntax.html">Seedance 2.5 Syntax (<code>{ }</code>, <code>&lt; &gt;</code>)</a>, optimize token limits via <a href="./extensions/ex_token_mapping.html">Aesthetic Token Mapping (<code>LOC01</code>)</a>, and chain multiple generated shots with <a href="./extensions/ex_video_continuation.html">Video Continuation (<code>@video1</code>)</a>.</li>
 <li><strong>Reference Examples Gallery</strong>: Study verified production scripts with line-by-line directorial breakdowns—from foundational principles in <a href="./examples/00_rules_of_thumb_and_patterns.html">Rules of Thumb</a> to complete scene blueprints like the <a href="./examples/01_baseline_cinema_script.html">Baseline Horror POV</a> and <a href="./examples/02_seedance25_dialogue_script.html">Laundromat Dialogue</a>.</li>
 </ul>
 <p>Each module in the knowledge base is self-contained and composable. You can adopt the high-level macro-blocks immediately in your day-to-day prompting, or dive deep into the sub-state coordinates when your scene demands fine-grained physical choreography.</p>

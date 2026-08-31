@@ -312,7 +312,7 @@ window.Quarto = {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../extensions/ex_character_reference.html"> 
-<span class="menu-text">Extensions</span></a>
+<span class="menu-text">Production Modules</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../examples/00_rules_of_thumb_and_patterns.html"> 
@@ -566,7 +566,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
- <span class="menu-text">4. Platform Extensions</span></a>
+ <span class="menu-text">4. Production Modules</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -677,9 +677,9 @@ window.Quarto = {
   </ul></li>
   <li><a href="#character-references-extension-boundaries" id="toc-character-references-extension-boundaries" class="nav-link" data-scroll-target="#character-references-extension-boundaries">4. Character References &amp; Extension Boundaries</a>
   <ul class="collapse">
-  <li><a href="#baseline-core-no-extensions-active" id="toc-baseline-core-no-extensions-active" class="nav-link" data-scroll-target="#baseline-core-no-extensions-active">1. Baseline Core (No Extensions Active)</a></li>
-  <li><a href="#character-reference-extension-ex_character_reference.md" id="toc-character-reference-extension-ex_character_reference.md" class="nav-link" data-scroll-target="#character-reference-extension-ex_character_reference.md">2. Character Reference Extension (ex_character_reference.md)</a></li>
-  <li><a href="#video-continuation-extension-ex_video_continuation.md" id="toc-video-continuation-extension-ex_video_continuation.md" class="nav-link" data-scroll-target="#video-continuation-extension-ex_video_continuation.md">3. Video Continuation Extension (ex_video_continuation.md)</a></li>
+  <li><a href="#baseline-core-no-production-modules-active" id="toc-baseline-core-no-production-modules-active" class="nav-link" data-scroll-target="#baseline-core-no-production-modules-active">1. Baseline Core (No Production Modules Active)</a></li>
+  <li><a href="#character-reference-module-ex_character_reference.md" id="toc-character-reference-module-ex_character_reference.md" class="nav-link" data-scroll-target="#character-reference-module-ex_character_reference.md">2. Character Reference Module (ex_character_reference.md)</a></li>
+  <li><a href="#video-continuation-module-ex_video_continuation.md" id="toc-video-continuation-module-ex_video_continuation.md" class="nav-link" data-scroll-target="#video-continuation-module-ex_video_continuation.md">3. Video Continuation Module (ex_video_continuation.md)</a></li>
   </ul></li>
   <li><a href="#system-mechanism-downstream-relations" id="toc-system-mechanism-downstream-relations" class="nav-link" data-scroll-target="#system-mechanism-downstream-relations">5. System Mechanism &amp; Downstream Relations</a></li>
   <li><a href="#related-directorial-specifications" id="toc-related-directorial-specifications" class="nav-link" data-scroll-target="#related-directorial-specifications">6. Related Directorial Specifications</a></li>
@@ -785,16 +785,16 @@ window.Quarto = {
 <section id="character-references-extension-boundaries" class="level2">
 <h2 class="anchored" data-anchor-id="character-references-extension-boundaries">4. Character References &amp; Extension Boundaries</h2>
 <p>The baseline <code>[INTENT]</code> operates purely on canonical character names and evocative archetypes. Specialized platform tags and continuation hooks are handled strictly via modular extensions:</p>
-<section id="baseline-core-no-extensions-active" class="level3">
-<h3 class="anchored" data-anchor-id="baseline-core-no-extensions-active">1. Baseline Core (No Extensions Active)</h3>
+<section id="baseline-core-no-production-modules-active" class="level3">
+<h3 class="anchored" data-anchor-id="baseline-core-no-production-modules-active">1. Baseline Core (No Production Modules Active)</h3>
 <p>Use clean, descriptive character names and archetypes without platform tags: &gt; <code>Create a 1980s found-footage mystery horror scene set at night in a dark forest near an eerie lake, featuring three investigators confronting a massive nightmarish creature.</code></p>
 </section>
-<section id="character-reference-extension-ex_character_reference.md" class="level3">
-<h3 class="anchored" data-anchor-id="character-reference-extension-ex_character_reference.md">2. Character Reference Extension (<a href="../../extensions/ex_character_reference.html">ex_character_reference.md</a>)</h3>
-<p>When the multimodal character mapping extension is explicitly activated: - <strong>Exclusive Landing Zone</strong>: Character reference tags (<code>@actor</code>, <code>@image</code>) and voice references (<code>(voice: @audio)</code>) are declared <strong>exclusively</strong> inside <code>[INTENT]</code>: <code>...featuring @actor1 as SAMIRA (voice: @audio1), an exhausted artist, and @actor2 as FELIX, her gentle friend...</code> - <strong>Optional Dedicated Block</strong>: For large ensemble casts (5+ actors) or complex unused asset lists, character bindings may be moved into a dedicated <code>[CHARACTERS]</code> block before <code>[LOGIC]</code>. - <strong>Downstream Discipline</strong>: Downstream blocks (<code>[LOGIC]</code>, <code>[AESTHETIC]</code>, <code>[OPENING]</code>, <code>[EXECUTION]</code>) strictly use canonical character names (<code>Samira</code>, <code>Felix</code>) without repeating <code>@actor</code> tags.</p>
+<section id="character-reference-module-ex_character_reference.md" class="level3">
+<h3 class="anchored" data-anchor-id="character-reference-module-ex_character_reference.md">2. Character Reference Module (<a href="../../extensions/ex_character_reference.html">ex_character_reference.md</a>)</h3>
+<p>When the multimodal character mapping module is explicitly activated: - <strong>Exclusive Landing Zone</strong>: Character reference tags (<code>@actor</code>, <code>@image</code>) and voice references (<code>(voice: @audio)</code>) are declared <strong>exclusively</strong> inside <code>[INTENT]</code>: <code>...featuring @actor1 as SAMIRA (voice: @audio1), an exhausted artist, and @actor2 as FELIX, her gentle friend...</code> - <strong>Optional Dedicated Block</strong>: For large ensemble casts (5+ actors) or complex unused asset lists, character bindings may be moved into a dedicated <code>[CHARACTERS]</code> block before <code>[LOGIC]</code>. - <strong>Downstream Discipline</strong>: Downstream blocks (<code>[LOGIC]</code>, <code>[AESTHETIC]</code>, <code>[OPENING]</code>, <code>[EXECUTION]</code>) strictly use canonical character names (<code>Samira</code>, <code>Felix</code>) without repeating <code>@actor</code> tags.</p>
 </section>
-<section id="video-continuation-extension-ex_video_continuation.md" class="level3">
-<h3 class="anchored" data-anchor-id="video-continuation-extension-ex_video_continuation.md">3. Video Continuation Extension (<a href="../../extensions/ex_video_continuation.html">ex_video_continuation.md</a>)</h3>
+<section id="video-continuation-module-ex_video_continuation.md" class="level3">
+<h3 class="anchored" data-anchor-id="video-continuation-module-ex_video_continuation.md">3. Video Continuation Module (<a href="../../extensions/ex_video_continuation.html">ex_video_continuation.md</a>)</h3>
 <p>When continuing an existing clip: - <code>[INTENT]</code> opens with the continuation declaration: <code>Create a seamless cinematic continuation of @video1 featuring Mark and Robert...</code> - Technical frame inheritance, state carryover, and terminal-frame lock rules are placed in the dedicated <strong><code>[CONTINUITY PROTOCOL]</code></strong> block.</p>
 <hr>
 </section>
