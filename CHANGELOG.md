@@ -52,7 +52,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - **Homepage Production Exhibit Showcase (`index.qmd`, `custom.css`)**:
   - Added dual live production exhibits: **Prehistoric Survival Chase** and **Continuous POV War Survival** generated with Dreamina (Seedance 2.5).
-  - Integrated native Quarto `{{< video >}}` playback, floating Dreamina platform link overlays, small centered captions, and collapsible interactive `.auteur` script canvas blocks with visual/plain toggle capabilities.
+  - Integrated native Quarto `{{{< video >}}}` playback, floating Dreamina platform link overlays, small centered captions, and collapsible interactive `.auteur` script canvas blocks with visual/plain toggle capabilities.
 - **Human-Centric Pre-Visualization & Platform-Agnostic Refinement**:
   - Formalized Auteur Script primarily as a **human-first writing, cognitive staging, and pre-visualization tool** for the director to mentally simulate and pace the scene before clicking generate.
   - Enforced strict **platform and model agnosticism** across `core/`, removing proprietary model enumerations from core definitions.
