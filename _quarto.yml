@@ -156,6 +156,7 @@ format:
         - brand
     css:
       - custom.css
+      - _extensions/auteur/auteur.css
     filters:
       - auteur
     toc: true

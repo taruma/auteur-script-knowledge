@@ -5,3 +5,7 @@ quarto-required: ">=1.4.0"
 contributes:
   filters:
     - auteur.lua
+  format:
+    html:
+      css:
+        - auteur.css

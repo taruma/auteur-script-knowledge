@@ -15,12 +15,153 @@ local function escape_html(str)
   return (str:gsub("[&<>\"']", map))
 end
 
--- Highlight [TAG] tokens with <strong>
-local function format_tags(text)
+-- Extract tokens declared in AESTHETIC block
+local function extract_aesthetic_tokens(staging_blocks)
+  local tokens = {}
+  local seen = {}
+  for _, sb in ipairs(staging_blocks) do
+    if sb.name == "AESTHETIC" then
+      for _, line in ipairs(sb.lines) do
+        for tok in line:gmatch("%-%>%s*([%w_%-]+)") do
+          if not seen[tok] then
+            seen[tok] = true
+            table.insert(tokens, tok)
+          end
+        end
+        for tok in line:gmatch("→%s*([%w_%-]+)") do
+          if not seen[tok] then
+            seen[tok] = true
+            table.insert(tokens, tok)
+          end
+        end
+      end
+    end
+  end
+  -- Sort tokens by descending length to prevent partial matches
+  table.sort(tokens, function(a, b) return #a > #b end)
+  return tokens
+end
+
+-- Extract character names declared in INTENT or used as dialogue speakers
+local function extract_character_names(staging_blocks, execution_lines)
+  local names = {}
+  local seen = {}
+  local stop_words = {
+    ["BOTH"] = true, ["ALL"] = true, ["THE"] = true, ["AND"] = true,
+    ["WITH"] = true, ["FOR"] = true, ["FROM"] = true, ["INTO"] = true,
+    ["UNDER"] = true, ["NEAR"] = true, ["SCENE"] = true, ["PART"] = true
+  }
+
+  local function add_name(raw)
+    if not raw then return end
+    local clean = raw:match("^%s*(.-)%s*$")
+    if clean and #clean >= 2 and not stop_words[clean:upper()] then
+      local upper = clean:upper()
+      local title = clean:sub(1,1):upper() .. clean:sub(2):lower()
+      if not seen[upper] then
+        seen[upper] = true
+        table.insert(names, upper)
+      end
+      if not seen[title] then
+        seen[title] = true
+        table.insert(names, title)
+      end
+    end
+  end
+
+  -- 1. Look for "@actor as NAME" in INTENT
+  for _, sb in ipairs(staging_blocks) do
+    if sb.name == "INTENT" then
+      for _, line in ipairs(sb.lines) do
+        for name in line:gmatch("@[%w_%-]+%s+[aA][sS]%s+([A-Za-z0-9_%-]+)") do
+          add_name(name)
+        end
+      end
+    end
+  end
+
+  -- 2. Look for dialogue speakers in execution lines: "NAME says" or "NAME (V.O) says"
+  for _, line in ipairs(execution_lines) do
+    for name in line:gmatch("([A-Za-z0-9_%-]+)%s*%(.-%)%s*says") do
+      add_name(name)
+    end
+    for name in line:gmatch("([A-Za-z0-9_%-]+)%s+says") do
+      add_name(name)
+    end
+  end
+
+  -- Sort by descending length
+  table.sort(names, function(a, b) return #a > #b end)
+  return names
+end
+
+-- Highlight [TAG] tokens, @ref tokens, aesthetic tokens, and character names
+local function format_tags(text, aesthetic_tokens, character_names)
   local escaped = escape_html(text)
-  -- Match bracketed coordinate tags like [CAM], [ACT], [CAM 01], [BLOCK], etc.
+  -- 1. Match bracketed coordinate tags like [CAM], [ACT], [CAM 01], [BLOCK], etc.
   local result = escaped:gsub("%[([%w%s_%-]+)%]", '<strong class="auteur-tag">[%1]</strong>')
+  -- 2. Match multimodal entity reference tokens like @actor1, @actor2, @prop_gun, etc.
+  result = result:gsub("(@[%w_%-]+)", '<strong class="auteur-ref">%1</strong>')
+  -- 3. Match declared aesthetic tokens using word boundaries (%f[%w] and %f[%W])
+  if aesthetic_tokens and #aesthetic_tokens > 0 then
+    for _, tok in ipairs(aesthetic_tokens) do
+      local esc_tok = escape_html(tok)
+      result = result:gsub("(%f[%w]" .. esc_tok .. "%f[%W])", '<strong class="auteur-token">%1</strong>')
+    end
+  end
+  -- 4. Match character names using word boundaries (%f[%a] and %f[%A])
+  if character_names and #character_names > 0 then
+    for _, name in ipairs(character_names) do
+      local esc_name = escape_html(name)
+      result = result:gsub("(%f[%a]" .. esc_name .. "%f[%A])", '<strong class="auteur-char">%1</strong>')
+    end
+  end
   return result
+end
+
+-- Format staging block content (with specialized rules for AESTHETIC and character highlighting)
+local function format_staging_content(block_name, lines, aesthetic_tokens, character_names)
+  local formatted_lines = {}
+  
+  if block_name == "AESTHETIC" then
+    for _, line in ipairs(lines) do
+      local trimmed = line:match("^%s*(.-)%s*$")
+      if trimmed ~= "" then
+        local escaped = escape_html(trimmed)
+        
+        -- 1. Format Key: at the beginning of the line (e.g. Medium:, Palette:, Location Mapping:, Wardrobe:)
+        local key, rest = escaped:match("^([%w%s_%-]+:)(.*)$")
+        if key and rest then
+          escaped = '<strong class="auteur-key">' .. key .. '</strong>' .. rest
+        end
+        
+        -- 2. Format tokenization mapping labels (e.g. -> LOC01, -> EV01)
+        escaped = escaped:gsub("(%-%&gt;%s*)([%w_%-]+)", '%1<strong class="auteur-token">%2</strong>')
+        escaped = escaped:gsub("(%-%>%s*)([%w_%-]+)", '%1<strong class="auteur-token">%2</strong>')
+        
+        -- 3. Format bracketed tags, @ref tokens, and character names
+        escaped = escaped:gsub("%[([%w%s_%-]+)%]", '<strong class="auteur-tag">[%1]</strong>')
+        escaped = escaped:gsub("(@[%w_%-]+)", '<strong class="auteur-ref">%1</strong>')
+        if character_names and #character_names > 0 then
+          for _, name in ipairs(character_names) do
+            local esc_name = escape_html(name)
+            escaped = escaped:gsub("(%f[%a]" .. esc_name .. "%f[%A])", '<strong class="auteur-char">%1</strong>')
+          end
+        end
+        
+        table.insert(formatted_lines, escaped)
+      end
+    end
+  else
+    for _, line in ipairs(lines) do
+      local trimmed = line:match("^%s*(.-)%s*$")
+      if trimmed ~= "" then
+        table.insert(formatted_lines, format_tags(trimmed, aesthetic_tokens, character_names))
+      end
+    end
+  end
+  
+  return table.concat(formatted_lines, "\n")
 end
 
 -- Split text by lines
@@ -120,6 +261,8 @@ function CodeBlock(cb)
   local title = cb.attributes["title"] or cb.attributes.title
   local raw_script = cb.text
   local staging_blocks, execution_lines = parse_auteur_script(raw_script)
+  local aesthetic_tokens = extract_aesthetic_tokens(staging_blocks)
+  local character_names = extract_character_names(staging_blocks, execution_lines)
 
   local html = {}
   table.insert(html, '<div class="auteur-canvas-wrapper" id="' .. block_id .. '">')
@@ -165,7 +308,7 @@ function CodeBlock(cb)
       table.insert(html, '          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>')
       table.insert(html, '        </div>')
       table.insert(html, '        <div class="modal-body auteur-modal-body">')
-      table.insert(html, '          <div class="auteur-modal-text">' .. escape_html(content_text) .. '</div>')
+      table.insert(html, '          <div class="auteur-modal-text">' .. format_staging_content(sb.name, sb.lines, aesthetic_tokens, character_names) .. '</div>')
       table.insert(html, '        </div>')
       table.insert(html, '        <div class="modal-footer">')
       table.insert(html, '          <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>')
@@ -184,11 +327,11 @@ function CodeBlock(cb)
       if #steps > 0 then
         table.insert(html, '    <div class="auteur-shot-card">')
         -- Root / Lead Step
-        table.insert(html, '      <div class="auteur-waterfall-lead">' .. format_tags(steps[1]) .. '</div>')
+        table.insert(html, '      <div class="auteur-waterfall-lead">' .. format_tags(steps[1], aesthetic_tokens, character_names) .. '</div>')
         -- Indented Waterfall Steps
         for s_idx = 2, #steps do
           table.insert(html, '      <div class="auteur-waterfall-step">')
-          table.insert(html, '        <span class="auteur-arrow">→</span> <span class="auteur-step-content">' .. format_tags(steps[s_idx]) .. '</span>')
+          table.insert(html, '        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">' .. format_tags(steps[s_idx], aesthetic_tokens, character_names) .. '</span>')
           table.insert(html, '      </div>')
         end
         table.insert(html, '    </div>')
