@@ -1,0 +1,40 @@
+---
+title: "Reference Examples Gallery Overview"
+subtitle: "Verified production exhibits demonstrating Auteur Script architecture in action."
+filters:
+  - auteur
+---
+
+Reading abstract grammar and state mathematics provides the theory, but seeing how those principles translate into actual screen directing requires complete, end-to-end scripts. 
+
+The **Reference Examples Gallery** houses verified production scripts across various cinematic genres and technical setups. Each exhibit demonstrates how to balance the 5 Macro-Blocks, maintain line rhythm, and apply coordinate tags during production.
+
+---
+
+## 1. Anatomy of a Reference Exhibit
+
+Every exhibit in this gallery is structured with two complementary sections:
+
+1. **Verbatim Production Script**: The exact, ready-to-execute prompt text structured across the 5 Macro-Blocks (`[INTENT]`, `[LOGIC]`, `[AESTHETIC]`, `[OPENING]`, and `[EXECUTION]`).
+2. **Directorial Analysis & Theory Breakdown**: A step-by-step examination detailing why specific camera lenses were chosen, how blocking was staged, and how state continuity was preserved across cuts.
+
+::: {.callout-note appearance="simple"}
+## Passive Reference Status
+Exhibits are provided purely as **illustrative references**. They exist to demonstrate line rhythms and structural discipline in action—not to be copied word-for-word. Adapt the patterns to your own creative storytelling.
+:::
+
+---
+
+## 2. Reference Gallery & Rules of Thumb Directory
+
+Consult the foundational line patterns guide or dive into specific production exhibits:
+
+| Exhibit / Guide | Genre / Focus Area | Key Directorial Takeaway | Link |
+|---|---|---|---|
+| **Directorial Rules of Thumb** | Foundational Line Patterns | Essential writing habits, the Core Triad baseline, and axis alignment rules. | [rules_of_thumb.md](rules_of_thumb.md) |
+| **Exhibit 1: Baseline Cinema** | Psychological Horror / POV | Directing unbroken continuous takes and claustrophobic subject-camera tracking. | [baseline_cinema_script.md](baseline_cinema_script.md) |
+| **Exhibit 2: Seedance Dialogue** | Realistic Drama / Dialogue | Two-character OTS dialogue coverage, spoken pacing, and facial micro-expressions. | [seedance25_dialogue_script.md](seedance25_dialogue_script.md) |
+| **Exhibit 3: Video Continuation** | Cinematic Suspense / Multi-Clip | Inheriting state vectors and locking boundary continuity across successive generation clips. | [video_continuation_script.md](video_continuation_script.md) |
+| **Exhibit 4: Token Mapping** | Symmetrical Comedy / Stylized | Compressing complex color palettes and production design into reusable token dictionaries. | [token_mapping_script.md](token_mapping_script.md) |
+
+Studying these examples will help you internalize how to write concise, high-impact prompt lines that give generative video models unambiguous direction while keeping human creative intent at the center.

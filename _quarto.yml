@@ -4,15 +4,20 @@ project:
   brand: _brand.yml
   render:
     - index.qmd
+    - grammar/overview.qmd
     - grammar/conceptual_model.md
     - grammar/block_rules.md
     - grammar/execution_director.md
     - grammar/tag_taxonomy.md
     - grammar/directorial_workflows.md
     - grammar/script_supervisor_audit.md
+    - grammar/macroblocks/*.qmd
     - grammar/macroblocks/*.md
+    - grammar/substates/*.qmd
     - grammar/substates/*.md
+    - modules/*.qmd
     - modules/*.md
+    - scripts/*.qmd
     - scripts/*.md
     - CHANGELOG.md
     - "!_dropbox/**"
@@ -31,15 +36,15 @@ website:
     left:
       - href: index.qmd
         text: Home
-      - href: grammar/conceptual_model.md
+      - href: grammar/overview.qmd
         text: Grammar
-      - href: grammar/macroblocks/intent.md
+      - href: grammar/macroblocks/overview.qmd
         text: Blocks
-      - href: grammar/substates/substate_grammar.md
+      - href: grammar/substates/overview.qmd
         text: Tags
-      - href: modules/character_reference.md
+      - href: modules/overview.qmd
         text: Modules
-      - href: scripts/rules_of_thumb.md
+      - href: scripts/overview.qmd
         text: Scripts
   sidebar:
     style: "floating"
@@ -50,6 +55,8 @@ website:
         href: index.qmd
       - section: "1. Core Theory & Grammar"
         contents:
+          - text: "Overview"
+            href: grammar/overview.qmd
           - text: "01. Conceptual Model & State Math"
             href: grammar/conceptual_model.md
           - text: "02. Block Grammar & Orthogonality"
@@ -64,6 +71,8 @@ website:
             href: grammar/script_supervisor_audit.md
       - section: "2. Macro-Block Specifications"
         contents:
+          - text: "Overview"
+            href: grammar/macroblocks/overview.qmd
           - text: "[INTENT] Global Objective"
             href: grammar/macroblocks/intent.md
           - text: "[LOGIC] Physical Guardrails"
@@ -76,6 +85,8 @@ website:
             href: grammar/macroblocks/execution.md
       - section: "3. Sub-State Coordinate Tags"
         contents:
+          - text: "Overview"
+            href: grammar/substates/overview.qmd
           - text: "00. Sub-State Grammar"
             href: grammar/substates/substate_grammar.md
           - text: "[CAM] Optics, Moves & Persistence"
@@ -114,6 +125,8 @@ website:
             href: grammar/substates/tag_custom_protocol.md
       - section: "4. Production Modules"
         contents:
+          - text: "Overview"
+            href: modules/overview.qmd
           - text: "Character Reference Binding (@actor)"
             href: modules/character_reference.md
           - text: "Seedance 2.5 Syntax ({dialogue}, <sfx>)"
@@ -124,6 +137,8 @@ website:
             href: modules/video_continuation.md
       - section: "5. Reference Examples Gallery"
         contents:
+          - text: "Overview"
+            href: scripts/overview.qmd
           - text: "Rules of Thumb & Line Patterns"
             href: scripts/rules_of_thumb.md
           - text: "Exhibit 1: Baseline Cinema (Horror POV)"

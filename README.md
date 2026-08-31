@@ -27,7 +27,7 @@ Auteur Script structures every scene by separating classical pre-production setu
 
 The official documentation is organized into five modular layers, hosted interactively on the [Auteur Script Documentation Website](https://taruma.github.io/auteur-script-knowledge):
 
-### 1. Core Theory & State Grammar (`grammar/`)
+### 1. Core Theory & State Grammar ([Overview](grammar/overview.qmd))
 - [01. Conceptual Model & State Math](grammar/conceptual_model.md) — Foundational state machine equations ($S_n = f(S_{n-1} \mid \text{STAGING})$), vector inheritance, and delta updates.
 - [02. Block Grammar & Orthogonality](grammar/block_rules.md) — The 3 Core Pillars, Staging vs. Execution phase separation, and the Block Extension Principle.
 - [03. Execution Engine & Directing](grammar/execution_director.md) — Cinematography standards, visual blocking zones, 180° line of action, and the repetition mandate.
@@ -35,27 +35,27 @@ The official documentation is organized into five modular layers, hosted interac
 - [05. Directorial Workflows](grammar/directorial_workflows.md) — Script density profiles (Full, Concise, Tagless) and token budget allocation.
 - [06. Script Supervisor Audit Engine](grammar/script_supervisor_audit.md) — 4 scene topologies, 5 diagnostic audit lenses, and pre-flight state ledgers.
 
-### 2. Macro-Block Specifications (`grammar/macroblocks/`)
+### 2. Macro-Block Specifications ([Overview](grammar/macroblocks/overview.qmd))
 - [`[INTENT]` Global Objective](grammar/macroblocks/intent.md) — Dramatic objective, thematic stakes, and multimodal character bindings.
 - [`[LOGIC]` Physical Guardrails](grammar/macroblocks/logic.md) — Invariant physical laws, camera permanence, and spatial continuity rules.
 - [`[AESTHETIC]` Sensory Lookbook](grammar/macroblocks/aesthetic.md) — Film stock, lighting ratios, color palettes, wardrobe, and acoustic profiles.
 - [`[OPENING]` First-Frame Canvas](grammar/macroblocks/opening.md) — Frozen $t = 0$ ($S_0$) visual anchor establishing camera framing and subject coordinates.
 - [`[EXECUTION]` Timeline Engine](grammar/macroblocks/execution.md) — Beat-by-beat dynamic timeline engine driving kinetic state transitions ($S_1 \dots S_n$).
 
-### 3. Sub-State Coordinate System (`grammar/substates/`)
+### 3. Sub-State Coordinate System ([Overview](grammar/substates/overview.qmd))
 - [Sub-State Grammar](grammar/substates/substate_grammar.md) — The Single-Dimension Law, `->` state chaining syntax, and Core Triad baseline.
 - **Core Triad**: Optics & moves in [`[CAM]`](grammar/substates/tag_cam.md), physical performance in [`[ACT]`](grammar/substates/tag_act.md), and tactile foley in [`[AUDIO]`](grammar/substates/tag_audio.md).
 - **Spoken & Musical Audio**: Character speech delivery in [`[DIAL]`](grammar/substates/tag_dialogue.md) and instrumental score in [`[MUSIC]`](grammar/substates/tag_music.md).
 - **Spatial & Optical Coordinates**: Set staging in [`[BLOCK]`](grammar/substates/tag_block.md), 180° axis in [`[AXIS]`](grammar/substates/tag_axis.md), depth of field in [`[FOCUS]`](grammar/substates/tag_focus.md), luminance in [`[LIGHT]`](grammar/substates/tag_light.md), framerate/speed ramping in [`[SPEED]`](grammar/substates/tag_speed.md), and interactive props in [`[PROP]`](grammar/substates/tag_prop.md).
 - **Atmosphere, VFX & Boundary Locks**: Extras in [`[CROWD]`](grammar/substates/tag_crowd.md), weather in [`[ENV]`](grammar/substates/tag_env.md), particles in [`[VFX]`](grammar/substates/tag_vfx.md), continuous cuts in [`[TRANS]`](grammar/substates/tag_trans.md), boundary locks in [`[STATE IN/OUT]`](grammar/substates/tag_state.md), and the [Custom Tag Declaration Protocol](grammar/substates/tag_custom_protocol.md).
 
-### 4. Production Modules (`modules/`)
+### 4. Production Modules ([Overview](modules/overview.qmd))
 - [Character Reference Binding (`@actor`)](modules/character_reference.md) — Multimodal character and voice asset binding isolated in `[INTENT]`.
 - [Seedance 2.5 Syntax (`{dialogue}`, `<sfx>`)](modules/seedance25_syntax.md) — Native platform inline overrides for spoken audio, foley, and subtitles.
 - [Aesthetic Token Mapping (`LOC01`)](modules/token_mapping.md) — Alphanumeric dictionary declarations for multi-location and ensemble scripts.
 - [Multi-Clip Video Continuation (`@video1`)](modules/video_continuation.md) — Chaining multi-clip sequences across terminal state boundaries.
 
-### 5. Reference Examples Gallery (`scripts/`)
+### 5. Reference Examples Gallery ([Overview](scripts/overview.qmd))
 - [Rules of Thumb & Line Patterns](scripts/rules_of_thumb.md) — Practical Do's & Don'ts, 5 line writing rhythms, and Before/After tag refactoring.
 - [Exhibit 1: Baseline Cinema (Horror POV)](scripts/baseline_cinema_script.md) — Verbatim horror POV blueprint with line-by-line directorial breakdown.
 - [Exhibit 2: Seedance 2.5 Dialogue (Laundromat)](scripts/seedance25_dialogue_script.md) — Multi-character dialogue sequence using native inline audio syntax.

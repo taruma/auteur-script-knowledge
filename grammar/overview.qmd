@@ -1,0 +1,65 @@
+---
+title: "Core Theory & State Grammar Overview"
+subtitle: "Mathematical foundations, block orthogonality, execution engine, and directorial audit lenses."
+filters:
+  - auteur
+---
+
+When directing generative video models, our biggest friction is rarely a lack of creative imagination; it is communicating that vision without the model hallucinating, drifting, or collapsing dramatic tension. When prompts are written as long descriptive paragraphs, the model's visual engine often blurs static background elements with momentary character actions, leading to inconsistent physics and chaotic motion.
+
+This section establishes the mathematical state foundation and cognitive principles that turn cinematic intuition into structured, reproducible direction.
+
+---
+
+## 1. The Core Staging Equation
+
+At the foundation of Auteur Script lies a simple mathematical principle: every moment in a scene is a causal transformation of the moment before it, anchored by the static physical world established before the camera started rolling.
+
+$$S_n = f(S_{n-1} \mid \text{STAGING})$$
+
+- **$\text{STAGING}$**: The static pre-production context (world rules, sensory lookbook, physical constraints, and the initial frame anchor $S_0$).
+- **$S_{n-1}$**: The preceding state immediately before the current beat.
+- **$S_n$**: The resulting state produced by executing the current directorial instruction.
+
+This recursive state formula ensures that whether a scene lasts two beats or twenty, the timeline progresses with causal continuity rather than random diffusion drift.
+
+---
+
+## 2. The Two-Phase Production Architecture
+
+In traditional film production, the stage is set, propped, and lit long before the director calls "Action!". Auteur Script mirrors this exact separation between static world context and active temporal motion.
+
+:::: {.workflow-pipeline}
+
+::: {.pipeline-node}
+[Phase 1: STAGING ($S_0$)]{.pipeline-node-title}  
+[Pre-Production Context & Lookbook]{.pipeline-node-sub}
+:::
+
+[➔]{.pipeline-arrow}
+
+::: {.pipeline-node}
+[Phase 2: EXECUTION ($S_1 \to \dots \to S_n$)]{.pipeline-node-title}  
+[Dynamic Rolling Camera Timeline]{.pipeline-node-sub}
+:::
+
+::::
+
+Separating setup from execution keeps prompts clean and modular. You define what the room looks like and what the physics rules are once during Staging, allowing you to focus your attention purely on directing motion, performance, and camera moves during Execution.
+
+---
+
+## 3. Core Theory Reading Roadmap
+
+To understand how these concepts operate together on a production level, explore the theoretical chapters in order:
+
+| Chapter | Directorial Topic | Core Focus & Key Takeaway |
+|---|---|---|
+| **01. [Conceptual Model](conceptual_model.md)** | State Math & Timeline Logic | Formulates the $S_n = f(S_{n-1} \mid \text{STAGING})$ state engine and causal transition mechanics. |
+| **02. [Block Grammar](block_rules.md)** | 3 Pillars & Orthogonality | Establishes the 3 Core Pillars (Intent, Aesthetic, Execution) and the Block Extension Principle. |
+| **03. [Execution Engine](execution_director.md)** | Timeline Execution | Governs beat-by-beat directing, vector pacing, and line rhythms inside `[EXECUTION]`. |
+| **04. [Tag Taxonomy](tag_taxonomy.md)** | Coordinate Organization | Explains the 3-tier coordinate structure and disambiguates Macro-Blocks from Sub-State tags. |
+| **05. [Directorial Workflows](directorial_workflows.md)** | Pre-Visualization Cycles | Demonstrates the iterative mental staging loop (Intent $\to$ Staging $\to$ Directing $\to$ Audit). |
+| **06. [Supervisor Audit Engine](script_supervisor_audit.md)** | Continuity & Quality Control | Systematic audit lenses to detect hallucination drift, axis crossing, and token bloat. |
+
+Each document in this section focuses strictly on universal, platform-agnostic theory. Narrative script exhibits and real-world prompts are housed separately in the [Reference Examples Gallery](../scripts/overview.qmd) to maintain theoretical clarity without biasing your own creative writing.

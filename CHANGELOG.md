@@ -10,6 +10,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.1.0] - Unreleased
 
 ### Added
+- **Standardized Section Landing Pages (`overview.qmd`) Across All Documentation Hubs**:
+  - Authored uniform Quarto overview documents in all 5 sections ([`grammar/overview.qmd`](grammar/overview.qmd), [`grammar/macroblocks/overview.qmd`](grammar/macroblocks/overview.qmd), [`grammar/substates/overview.qmd`](grammar/substates/overview.qmd), [`modules/overview.qmd`](modules/overview.qmd), and [`scripts/overview.qmd`](scripts/overview.qmd)).
+  - Each section overview establishes the directorial scope, architecture, core rules, and complete chapter/module/exhibit roadmaps with before/after narrative context bridges.
+  - Updated `_quarto.yml` navigation to anchor top navbar and sidebar sections directly to each section's dedicated `overview.qmd` landing hub.
 - **Internal Framework Intent & North Star Anchor ([`FRAMEWORK_INTENT.md`](FRAMEWORK_INTENT.md))**:
   - Established a dedicated, internal ground-truth document capturing Taruma Sakti's core intentions, philosophy, and boundaries for building the Auteur Script framework.
   - Formalized the **Human-Centric Pre-Visualization Thesis**: Auteur Script is a mental simulation scaffold for the human director before clicking generate, meeting the machine halfway rather than fighting for illusory pixel-level control.
