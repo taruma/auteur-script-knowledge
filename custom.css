@@ -260,6 +260,67 @@ body.quarto-dark .quote-highlight, .quarto-dark .quote-highlight {
   color: #60a5fa;
 }
 
+/* Specification Metadata Header Grid */
+.spec-header-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 1rem 1.25rem;
+  padding: 0.85rem 1.25rem;
+  margin: 1.25rem 0 1.75rem 0;
+  background: rgba(248, 250, 252, 0.85);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
 
+body.quarto-dark .spec-header-grid, .quarto-dark .spec-header-grid {
+  background: rgba(30, 41, 59, 0.5);
+  border: 1px solid rgba(51, 65, 85, 0.7);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.2);
+}
 
+.spec-header-item {
+  display: block;
+}
 
+.spec-header-item p {
+  margin: 0;
+}
+
+.spec-header-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748b;
+  margin-bottom: 0.2rem;
+}
+
+body.quarto-dark .spec-header-label, .quarto-dark .spec-header-label {
+  color: #94a3b8;
+}
+
+.spec-header-val {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+body.quarto-dark .spec-header-val, .quarto-dark .spec-header-val {
+  color: #f8fafc;
+}
+
+.spec-header-val a {
+  text-decoration: none;
+  color: var(--as-accent-primary);
+}
+
+body.quarto-dark .spec-header-val a {
+  color: #60a5fa;
+}
+
+.spec-header-val a:hover {
+  text-decoration: underline;
+}
