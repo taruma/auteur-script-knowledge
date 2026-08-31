@@ -21,7 +21,7 @@ This document establishes the collaboration protocol, architectural evaluation l
 
 > [!IMPORTANT]
 > **Mandatory `FRAMEWORK_INTENT.md` & `grammar/` Ground-Truth Verification**:
-> In **every interaction**, before discussing concepts, answering theoretical questions, proposing structural changes, or authoring documentation, the AI agent **MUST actively inspect and verify against [`FRAMEWORK_INTENT.md`](FRAMEWORK_INTENT.md)** (the core thesis, human pre-visualization North Star, and negative boundary matrix) and the current active theory files in **`grammar/`** (`conceptual_model.md`, `block_rules.md`, `execution_director.md`, `tag_taxonomy.md`, `directorial_workflows.md`, `script_supervisor_audit.md`).
+> In **every interaction**, before discussing concepts, answering theoretical questions, proposing structural changes, or authoring documentation, the AI agent **MUST actively inspect and verify against [`FRAMEWORK_INTENT.md`](FRAMEWORK_INTENT.md)** (the core thesis, human pre-visualization North Star, and negative boundary matrix) and the current active theory files in **`grammar/`** (`conceptual_model.qmd`, `glossary.qmd`, `block_rules.md`, `execution_director.md`, `tag_taxonomy.md`, `directorial_workflows.md`, `script_supervisor_audit.md`).
 > The framework evolves rapidly; **never rely on static assumptions, cached memory, or unverified priors.**
 
 ### 2.1 The 6-Tier Layer Responsibility Matrix

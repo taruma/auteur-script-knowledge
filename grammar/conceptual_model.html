@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>conceptual_model – Auteur Script</title>
+<title>Conceptual Model &amp; State Grammar – Auteur Script</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -36,7 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../grammar/block_rules.html" rel="next">
+<link href="../grammar/glossary.html" rel="next">
 <link href="../grammar/overview.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -379,6 +379,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../grammar/glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Master Glossary</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../grammar/block_rules.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Block Grammar &amp; Orthogonality</span></a>
   </div>
@@ -696,339 +702,248 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#conceptual-model-state-grammar-terminology" id="toc-conceptual-model-state-grammar-terminology" class="nav-link active" data-scroll-target="#conceptual-model-state-grammar-terminology">01 — Conceptual Model, State Grammar &amp; Terminology</a>
+  <li><a href="#sec-staging-equation" id="toc-sec-staging-equation" class="nav-link active" data-scroll-target="#sec-staging-equation">1. The Core Staging Equation</a></li>
+  <li><a href="#sec-three-pillars" id="toc-sec-three-pillars" class="nav-link" data-scroll-target="#sec-three-pillars">2. The 3 Directorial Pillars &amp; 2 Production Phases</a></li>
+  <li><a href="#sec-structural-units" id="toc-sec-structural-units" class="nav-link" data-scroll-target="#sec-structural-units">3. Structural Units &amp; Pre-Visualization Anatomy</a>
   <ul class="collapse">
-  <li><a href="#architectural-foundations" id="toc-architectural-foundations" class="nav-link" data-scroll-target="#architectural-foundations">0. Architectural Foundations</a>
+  <li><a href="#the-macro-state-s_n-as-the-human-pre-visualization-unit" id="toc-the-macro-state-s_n-as-the-human-pre-visualization-unit" class="nav-link" data-scroll-target="#the-macro-state-s_n-as-the-human-pre-visualization-unit">The Macro-State (<span class="math inline">\(S_n\)</span>) as the Human Pre-Visualization Unit</a></li>
+  <li><a href="#the-chaining-operator--" id="toc-the-chaining-operator--" class="nav-link" data-scroll-target="#the-chaining-operator--">The Chaining Operator (<code>-&gt;</code>)</a></li>
+  </ul></li>
+  <li><a href="#sec-directorial-laws" id="toc-sec-directorial-laws" class="nav-link" data-scroll-target="#sec-directorial-laws">4. Foundational Directorial Laws</a>
   <ul class="collapse">
-  <li><a href="#the-3-core-pillars" id="toc-the-3-core-pillars" class="nav-link" data-scroll-target="#the-3-core-pillars">0.1 The 3 Core Pillars</a></li>
-  <li><a href="#the-two-production-phases-staging-vs.-execution" id="toc-the-two-production-phases-staging-vs.-execution" class="nav-link" data-scroll-target="#the-two-production-phases-staging-vs.-execution">0.2 The Two Production Phases (Staging vs.&nbsp;Execution)</a></li>
-  <li><a href="#platform-model-agnostic-core-theory" id="toc-platform-model-agnostic-core-theory" class="nav-link" data-scroll-target="#platform-model-agnostic-core-theory">0.3 Platform &amp; Model-Agnostic Core Theory</a></li>
-  <li><a href="#the-open-block-principle-b-in-mathcalb-the-reasoning-bridge" id="toc-the-open-block-principle-b-in-mathcalb-the-reasoning-bridge" class="nav-link" data-scroll-target="#the-open-block-principle-b-in-mathcalb-the-reasoning-bridge">0.4 The Open Block Principle (<span class="math inline">\(B \in \mathcal{B}\)</span>) &amp; The Reasoning Bridge</a></li>
+  <li><a href="#boundaries-not-handcuffs" id="toc-boundaries-not-handcuffs" class="nav-link" data-scroll-target="#boundaries-not-handcuffs">4.1 Boundaries, Not Handcuffs</a></li>
+  <li><a href="#state-inheritance-physical-baggage" id="toc-state-inheritance-physical-baggage" class="nav-link" data-scroll-target="#state-inheritance-physical-baggage">4.2 State Inheritance &amp; Physical Baggage</a></li>
+  <li><a href="#camera-persistence-named-anchors-cam-01" id="toc-camera-persistence-named-anchors-cam-01" class="nav-link" data-scroll-target="#camera-persistence-named-anchors-cam-01">4.3 Camera Persistence &amp; Named Anchors (<code>[CAM 01]</code>)</a></li>
+  <li><a href="#the-single-dimension-law-orthogonality" id="toc-the-single-dimension-law-orthogonality" class="nav-link" data-scroll-target="#the-single-dimension-law-orthogonality">4.4 The Single-Dimension Law (Orthogonality)</a></li>
+  <li><a href="#the-repetition-mandate" id="toc-the-repetition-mandate" class="nav-link" data-scroll-target="#the-repetition-mandate">4.5 The Repetition Mandate</a></li>
   </ul></li>
-  <li><a href="#the-structural-units-taxonomy" id="toc-the-structural-units-taxonomy" class="nav-link" data-scroll-target="#the-structural-units-taxonomy">1. The Structural Units &amp; Taxonomy</a>
-  <ul class="collapse">
-  <li><a href="#disambiguation-macro-blocks-vs.-sub-state-tags" id="toc-disambiguation-macro-blocks-vs.-sub-state-tags" class="nav-link" data-scroll-target="#disambiguation-macro-blocks-vs.-sub-state-tags">1.0 Disambiguation: Macro-Blocks vs.&nbsp;Sub-State Tags</a></li>
-  <li><a href="#the-first-frame-anchor-s_0" id="toc-the-first-frame-anchor-s_0" class="nav-link" data-scroll-target="#the-first-frame-anchor-s_0">1.1 The First-Frame Anchor (<span class="math inline">\(S_0\)</span>)</a></li>
-  <li><a href="#the-macro-state-s_n-the-human-pre-visualization-unit" id="toc-the-macro-state-s_n-the-human-pre-visualization-unit" class="nav-link" data-scroll-target="#the-macro-state-s_n-the-human-pre-visualization-unit">1.2 The Macro-State (<span class="math inline">\(S_n\)</span>) — The Human Pre-Visualization Unit</a></li>
-  <li><a href="#the-sub-state-s_i" id="toc-the-sub-state-s_i" class="nav-link" data-scroll-target="#the-sub-state-s_i">1.3 The Sub-State (<span class="math inline">\(s_i\)</span>)</a></li>
-  <li><a href="#the-chaining-operator--" id="toc-the-chaining-operator--" class="nav-link" data-scroll-target="#the-chaining-operator--">1.4 The Chaining Operator (<code>-&gt;</code>)</a></li>
-  </ul></li>
-  <li><a href="#foundational-directorial-laws" id="toc-foundational-directorial-laws" class="nav-link" data-scroll-target="#foundational-directorial-laws">2. Foundational Directorial Laws</a>
-  <ul class="collapse">
-  <li><a href="#boundaries-not-handcuffs" id="toc-boundaries-not-handcuffs" class="nav-link" data-scroll-target="#boundaries-not-handcuffs">2.1 Boundaries, Not Handcuffs</a></li>
-  <li><a href="#state-inheritance-physical-baggage" id="toc-state-inheritance-physical-baggage" class="nav-link" data-scroll-target="#state-inheritance-physical-baggage">2.2 State Inheritance &amp; Physical Baggage</a></li>
-  <li><a href="#camera-persistence-named-anchors-cam-01" id="toc-camera-persistence-named-anchors-cam-01" class="nav-link" data-scroll-target="#camera-persistence-named-anchors-cam-01">2.3 Camera Persistence &amp; Named Anchors (<code>[CAM 01]</code>)</a></li>
-  <li><a href="#the-single-dimension-law" id="toc-the-single-dimension-law" class="nav-link" data-scroll-target="#the-single-dimension-law">2.4 The Single-Dimension Law</a></li>
-  <li><a href="#the-repetition-mandate" id="toc-the-repetition-mandate" class="nav-link" data-scroll-target="#the-repetition-mandate">2.5 The Repetition Mandate</a></li>
-  </ul></li>
-  <li><a href="#auteur-script-directorial-glossary" id="toc-auteur-script-directorial-glossary" class="nav-link" data-scroll-target="#auteur-script-directorial-glossary">3. Auteur Script Directorial Glossary</a></li>
-  </ul></li>
+  <li><a href="#framework-terminology-next-steps" id="toc-framework-terminology-next-steps" class="nav-link" data-scroll-target="#framework-terminology-next-steps">5. Framework Terminology &amp; Next Steps</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../grammar/overview.html">Theory &amp; Grammar</a></li><li class="breadcrumb-item"><a href="../grammar/conceptual_model.html">Conceptual Model &amp; State Math</a></li></ol></nav></header>
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../grammar/overview.html">Theory &amp; Grammar</a></li><li class="breadcrumb-item"><a href="../grammar/conceptual_model.html">Conceptual Model &amp; State Math</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Conceptual Model &amp; State Grammar</h1>
+<p class="subtitle lead">The cognitive pre-visualization scaffold, mathematical state transitions, and foundational directorial laws.</p>
+</div>
 
 
 
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
 
 
-<section id="conceptual-model-state-grammar-terminology" class="level1">
-<h1>01 — Conceptual Model, State Grammar &amp; Terminology</h1>
-<p>The Auteur Script framework is, first and foremost, a <strong>writing, pre-visualization, and cognitive staging architecture for the human director</strong>. It formalizes a film scene into a deterministic, state-driven progression that empowers creators to mentally simulate and “play” the unfolding scene in their mind with crystal clarity before clicking generate.</p>
+</header>
+
+
+<div class="hero-prologue">
+<blockquote class="blockquote">
+<p><em>“A film is not a collection of isolated prompts; it is a continuous chain of state transformations anchored by a physical world.”</em><br>
+— Taruma Sakti</p>
+</blockquote>
+</div>
+<p>When directing generative video models, our biggest friction is rarely a lack of creative imagination—it is communicating that vision without the model hallucinating, drifting, or collapsing dramatic tension.</p>
+<p>When prompts are written as long descriptive paragraphs, the model’s visual engine often blurs static background elements with momentary character actions. The AI tries to render everything simultaneously, leading to morphing geometry, floating props, and erratic camera movements.</p>
+<p><strong>Auteur Script</strong> solves this by treating scene creation like classical film production and a computational state machine: <strong>we stage the world first, then direct the kinetic timeline beat by beat.</strong></p>
+<hr>
+<section id="sec-staging-equation" class="level2">
+<h2 class="anchored" data-anchor-id="sec-staging-equation">1. The Core Staging Equation</h2>
+<p>At the mathematical heart of Auteur Script lies a recursive principle: every moment on screen is a causal transformation of the moment immediately before it, anchored by the static world established in pre-production.</p>
+<p><span class="math display">\[S_n = f(S_{n-1} \mid \text{STAGING}) {#eq-staging}\]</span></p>
+<p>Where:</p>
+<ul>
+<li><strong><span class="math inline">\(\text{STAGING}\)</span></strong>: The immutable pre-production context (world rules, sensory lookbook, physical constraints, and the initial frame anchor <span class="math inline">\(S_0\)</span>).</li>
+<li><strong><span class="math inline">\(S_{n-1}\)</span></strong>: The preceding visual and physical state immediately before the current beat.</li>
+<li><strong><span class="math inline">\(f\)</span></strong>: The directorial instruction (camera move, character action, prop contact, or sound cue).</li>
+<li><strong><span class="math inline">\(S_n\)</span></strong>: The resulting screen state produced by executing that instruction.</li>
+</ul>
+<p><span class="math display">\[\text{STAGING} = \langle \text{INTENT-blocks}, \text{AESTHETIC-blocks}, S_0 \rangle\]</span></p>
+<p>This recursive formulation guarantees that whether a scene lasts two beats or twenty, the timeline progresses with <strong>causal continuity</strong> rather than random latent diffusion drift.</p>
+<hr>
+</section>
+<section id="sec-three-pillars" class="level2">
+<h2 class="anchored" data-anchor-id="sec-three-pillars">2. The 3 Directorial Pillars &amp; 2 Production Phases</h2>
+<p>Filmmaking naturally divides into pre-production setup and active shooting. Auteur Script organizes every scene across <strong>3 immutable Pillars</strong> mapped into <strong>2 Production Phases</strong>:</p>
+<div class="workflow-pipeline">
+<div class="pipeline-node">
+<p><span class="pipeline-node-title">Phase 1: STAGING (<span class="math inline">\(S_0\)</span>)</span><br>
+<span class="pipeline-node-sub">Pre-Production Context &amp; Lookbook</span></p>
+</div>
+<p><span class="pipeline-arrow">➔</span></p>
+<div class="pipeline-node">
+<p><span class="pipeline-node-title">Phase 2: EXECUTION (<span class="math inline">\(S_1 \to \dots \to S_n\)</span>)</span><br>
+<span class="pipeline-node-sub">Dynamic Rolling Camera Timeline</span></p>
+</div>
+</div>
+<p>This two-phase architecture provides a clear mental checklist when planning a scene:</p>
+<div class="grid">
+<div class="g-col-12 g-col-md-6">
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Phase 1: STAGING (Pre-Production Setup)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><em>Establish world context, physical invariants, and the opening frame (<span class="math inline">\(S_0\)</span>) before motion begins.</em></p>
+<ol type="1">
+<li><strong>INTENT Pillar (The “Why” &amp; Physical Invariants)</strong>:
+<ul>
+<li><strong><code>[INTENT]</code></strong>: The core dramatic goal, stakes, and narrative tone.</li>
+<li><strong><code>[LOGIC]</code> (The Reasoning Bridge)</strong>: Physical constraints, spatial permanence, and reasoning-layer guardrails. Because execution lines are written punchy and brief, <code>[LOGIC]</code> guides the model’s visual planning and primes upstream token prediction, reducing latent variance while degrading gracefully if omitted.</li>
+</ul></li>
+<li><strong>AESTHETIC Pillar (Sensory World &amp; Canvas Anchor)</strong>:
+<ul>
+<li><strong><code>[AESTHETIC]</code></strong>: Structured lookbook defining film stock, palette, lighting ratios, wardrobe, and acoustics.</li>
+<li><strong><code>[OPENING]</code> (<span class="math inline">\(S_0\)</span>)</strong>: The composed starting still canvas (<span class="math inline">\(t = 0\)</span>), locking camera angle, actor coordinates, and prop grip before kinetic motion begins.</li>
+</ul></li>
+</ol>
+</div>
+</div>
+</div>
+<div class="g-col-12 g-col-md-6">
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Phase 2: EXECUTION (Active Rolling Camera)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><em>Call action and direct the dynamic timeline beat by beat (<span class="math inline">\(S_1 \mapsto \dots \mapsto S_n\)</span>).</em></p>
+<ol start="3" type="1">
+<li><strong>EXECUTION Pillar (The Kinetic Flow)</strong>:
+<ul>
+<li><strong><code>[EXECUTION]</code></strong>: The active timeline container where camera, actors, props, and audio mutate across time.</li>
+<li><strong>Causal State Chaining</strong>: Beats unfold sequentially (<span class="math inline">\(S_0 \to S_1 \to S_2\)</span>) using atomic coordinate tags chained with <code>-&gt;</code>:<br>
+<code>[CAM Optics] -&gt; [ACT Performance] -&gt; [AUDIO Foley]</code></li>
+<li><strong>Boundaries Over Micromanagement</strong>: The script sets structural transition fences (<span class="math inline">\(S_{n-1} \mapsto S_n\)</span>), delegating spatial physics and motion rendering to the AI’s visual reasoning engine.</li>
+</ul></li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+<hr>
+</section>
+<section id="sec-structural-units" class="level2">
+<h2 class="anchored" data-anchor-id="sec-structural-units">3. Structural Units &amp; Pre-Visualization Anatomy</h2>
+<p>To eliminate ambiguity when writing or auditing scripts, Auteur Script establishes four distinct structural units:</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
 </colgroup>
-<thead>
-<tr class="header">
-<th>Production Phase</th>
-<th>Parent Pillar</th>
-<th>Directorial Scope</th>
-<th>Representative Blocks (<span class="math inline">\(B \in \mathcal{B}\)</span>)</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>Phase 1: STAGING</strong><br><em>(Pre-production setup before shooting)</em></td>
-<td><strong>1. INTENT</strong></td>
-<td>Creative vision, stakes, theme, and reasoning-layer physical guardrails</td>
-<td><code>[INTENT]</code>, <code>[GOAL]</code>, <code>[LOGIC]</code>, <code>[CONTINUITY PROTOCOL]</code>, <code>[CHARACTERS]</code></td>
-</tr>
-<tr class="even">
-<td></td>
-<td><strong>2. AESTHETIC</strong></td>
-<td>Audio-visual world, lookbook, and the initial frame anchor (<span class="math inline">\(S_0\)</span>)</td>
-<td><code>[AESTHETIC]</code>, <code>[OPENING]</code>, <code>[REFERENCE]</code>, <code>[STAGE]</code></td>
-</tr>
-<tr class="odd">
-<td><strong>Phase 2: EXECUTION</strong><br><em>(Active camera rolling)</em></td>
-<td><strong>3. EXECUTION</strong></td>
-<td>Beat-by-beat dynamic state progression (<span class="math inline">\(S_1 \mapsto \dots \mapsto S_n\)</span>)</td>
-<td><code>[EXECUTION]</code>, <code>[TIMELINE]</code>, <code>[SHOTLIST]</code></td>
-</tr>
-</tbody>
-</table>
-<p><span class="math display">\[\begin{aligned}
-S_0 \mapsto S_1 \mapsto S_2 \mapsto \dots \mapsto S_n
-\end{aligned}\]</span></p>
-<p>Where each dynamic state transformation is governed by an instruction step <span class="math inline">\(f\)</span> conditioned upon the upstream Staging configuration:</p>
-<p><span class="math display">\[S_n = f(S_{n-1} \mid \text{STAGING})\]</span></p>
-<p><span class="math display">\[\text{STAGING} = \langle \text{INTENT-blocks}, \text{AESTHETIC-blocks}, S_0 \rangle\]</span></p>
-<hr>
-<section id="architectural-foundations" class="level2">
-<h2 class="anchored" data-anchor-id="architectural-foundations">0. Architectural Foundations</h2>
-<section id="the-3-core-pillars" class="level3">
-<h3 class="anchored" data-anchor-id="the-3-core-pillars">0.1 The 3 Core Pillars</h3>
-<p>Every scene fundamentally decomposes into three immutable pillars of directorial intent: 1. <strong>INTENT (The “Why” &amp; Invariant Rules)</strong>: The overarching theme, tone, narrative stakes, and physical guardrails governing the reasoning layer. Includes <code>[INTENT]</code> (directorial vision) and <code>[LOGIC]</code> (the reasoning bridge: physical invariance, spatial permanence, and gap-filling logic that guides the model’s visual planning and primes upstream token prediction for brief execution beats). 2. <strong>AESTHETIC (The Audio-Visual World &amp; Initial Spatial Geometry)</strong>: The static sensory universe (palette, lighting, acoustics, wardrobe, props) and the frozen first-frame spatial anchor (<span class="math inline">\(S_0\)</span> in <code>[OPENING]</code>). 3. <strong>EXECUTION (The Play-by-Play Kinetic Flow)</strong>: The dynamic timeline describing how the scene unfolds beat by beat and frame by frame under active camera recording (<span class="math inline">\(S_1 \mapsto \dots \mapsto S_n\)</span>).</p>
-</section>
-<section id="the-two-production-phases-staging-vs.-execution" class="level3">
-<h3 class="anchored" data-anchor-id="the-two-production-phases-staging-vs.-execution">0.2 The Two Production Phases (Staging vs.&nbsp;Execution)</h3>
-<p>Filmmaking divides naturally into pre-production setup and active shooting. The Auteur Script mirrors this division to structure the director’s cognitive workflow: - <strong>Phase 1: STAGING (Pre-Production Setup)</strong>: <em>“Before shooting, we setup the stage first.”</em> All static context, invariant physics, lookbooks, and initial character placement (<span class="math inline">\(S_0\)</span>) are established before motion begins. Composed of blocks belonging to the INTENT and AESTHETIC pillars. - <strong>Phase 2: EXECUTION (Kinetic Production / Rolling Camera)</strong>: <em>“Calling Action!”</em> The active temporal state-transition pipeline where camera, actors, props, and audio mutate dynamically across time (<span class="math inline">\(S_1 \mapsto \dots \mapsto S_n\)</span>).</p>
-</section>
-<section id="platform-model-agnostic-core-theory" class="level3">
-<h3 class="anchored" data-anchor-id="platform-model-agnostic-core-theory">0.3 Platform &amp; Model-Agnostic Core Theory</h3>
-<p>The core grammar of Auteur Script is <strong>100% universal and decoupled from any specific generative platform or AI model</strong>. It is grounded in classical cinematography, physical mechanics, and state logic. Advanced video reasoning engines are capable of inferring and parsing this grammar precisely because it mirrors real-world physical and cinematic staging. Platform-specific syntax overrides (such as inline delimiters) are cleanly isolated into modular extensions.</p>
-</section>
-<section id="the-open-block-principle-b-in-mathcalb-the-reasoning-bridge" class="level3">
-<h3 class="anchored" data-anchor-id="the-open-block-principle-b-in-mathcalb-the-reasoning-bridge">0.4 The Open Block Principle (<span class="math inline">\(B \in \mathcal{B}\)</span>) &amp; The Reasoning Bridge</h3>
-<p>The standard 5-Block scaffold (<code>[INTENT]</code>, <code>[LOGIC]</code>, <code>[AESTHETIC]</code>, <code>[OPENING]</code>, <code>[EXECUTION]</code>) defined in <a href="../grammar/block_rules.html">Block Grammar</a> is the <strong>default baseline</strong>, not a rigid constraint. The Block architecture is fully extensible: - <strong>The Reasoning Bridge (<code>[LOGIC]</code>)</strong>: Because <code>[EXECUTION]</code> is intentionally written brief and punchy without micro-managing every pixel, <code>[LOGIC]</code> acts as a reasoning-layer guardrail that helps the model fill visual planning gaps without taking lazy shortcuts or morphing geometry. When generating scripts with an LLM, <code>[LOGIC]</code> primes the token prediction chain for downstream blocks. In simpler scenes, <code>[LOGIC]</code> degrades gracefully and can be omitted without breaking state continuity. - <strong>Custom Macro-Blocks</strong>: Any creator can declare specialized <strong>Macro-Blocks</strong> (<span class="math inline">\(B \in \mathcal{B}\)</span>) tailored to their production needs (e.g., <code>[CONTINUITY PROTOCOL]</code>, <code>[REFERENCE]</code>, <code>[CHARACTERS]</code>, <code>[STAGE]</code>). - <strong>Orthogonality</strong>: Every declared block must map cleanly to one of the 3 Pillars and obey the <strong>Block Extension Principle</strong> (<a href="../grammar/block_rules.html#4-the-block-extension-principle-orthogonality">block_rules.md</a>: each block extends preceding context without silent contradiction or redundant restatement).</p>
-<hr>
-</section>
-</section>
-<section id="the-structural-units-taxonomy" class="level2">
-<h2 class="anchored" data-anchor-id="the-structural-units-taxonomy">1. The Structural Units &amp; Taxonomy</h2>
-<section id="disambiguation-macro-blocks-vs.-sub-state-tags" class="level3">
-<h3 class="anchored" data-anchor-id="disambiguation-macro-blocks-vs.-sub-state-tags">1.0 Disambiguation: Macro-Blocks vs.&nbsp;Sub-State Tags</h3>
-<p>To eliminate ambiguity across the architecture:</p>
-<table class="caption-top table">
 <thead>
 <tr class="header">
 <th>Structural Level</th>
 <th>Syntactic Format</th>
-<th>Operational Role</th>
-<th>Reference</th>
+<th>Directorial Role</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><strong>Macro-Block (<span class="math inline">\(B_k\)</span>)</strong></td>
-<td>Bracketed uppercase header on its own line (e.g., <code>[AESTHETIC]</code>, <code>[OPENING]</code>, <code>[EXECUTION]</code>)</td>
-<td>Full document container section that groups either static staging parameters or active timeline beats.</td>
-<td><a href="../grammar/block_rules.html">block_rules.md</a></td>
-</tr>
-<tr class="even">
-<td><strong>Macro-State (<span class="math inline">\(S_n\)</span>)</strong></td>
-<td>Single complete line inside <code>[EXECUTION]</code></td>
-<td>The human pre-visualization unit representing one unbroken beat of cinematic screen time.</td>
-<td><a href="../grammar/execution_director.html">execution_director.md</a></td>
-</tr>
-<tr class="odd">
-<td><strong>Sub-State Tag (<span class="math inline">\(\tau_i\)</span>)</strong></td>
-<td>Inline bracketed category marker chained with <code>-&gt;</code> (e.g., <code>[CAM]</code>, <code>[ACT]</code>, <code>[BLOCK]</code>, <code>[AUDIO]</code>)</td>
-<td>Micro-coordinate indicator declaring which single physical or optical dimension mutates during that step.</td>
-<td><a href="../grammar/tag_taxonomy.html">tag_taxonomy.md</a></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="the-first-frame-anchor-s_0" class="level3">
-<h3 class="anchored" data-anchor-id="the-first-frame-anchor-s_0">1.1 The First-Frame Anchor (<span class="math inline">\(S_0\)</span>)</h3>
-<p>The initial composed still image locked in the <a href="../grammar/macroblocks/opening.html"><code>[OPENING]</code></a> block (under the AESTHETIC pillar). It establishes the visual starting geometry (camera angle, actor coordinates, prop grips, background anchors) before kinetic motion begins. Line 1 of <code>[EXECUTION]</code> inherits <span class="math inline">\(S_0\)</span> as its baseline (<span class="math inline">\(S_1 = f(S_0 \mid \text{STAGING})\)</span>).</p>
-</section>
-<section id="the-macro-state-s_n-the-human-pre-visualization-unit" class="level3">
-<h3 class="anchored" data-anchor-id="the-macro-state-s_n-the-human-pre-visualization-unit">1.2 The Macro-State (<span class="math inline">\(S_n\)</span>) — The Human Pre-Visualization Unit</h3>
-<p>A <strong>Macro-State</strong> is represented by a <strong>single, complete line</strong> inside the <code>[EXECUTION]</code> block.</p>
-<ul>
-<li><p><strong>Structure</strong>: One line of script text = One Macro-State (<span class="math inline">\(S_n\)</span>).</p></li>
-<li><p><strong>The Human Pre-Visualization Role</strong>: The primary purpose of dividing a scene into Macro-State lines is <strong>cognitive pacing and human mental simulation</strong>. As the director reads each line, the mind naturally “plays” that beat:</p>
-<ul>
-<li><em>Where is the camera placed and how is it moving?</em> (<code>[CAM]</code>)</li>
-<li><em>Where are the characters positioned, and what physical action or micro-expression occurs?</em> (<code>[ACT]</code>)</li>
-<li><em>What tactile sound effects or acoustic textures are present?</em> (<code>[AUDIO]</code>) Breaking actions across lines prevents dense walls of text and allows the human eye to easily scan, evaluate, and verify the scene’s physical logic before generation.</li>
-</ul></li>
-<li><p><strong>State Vector Formulation</strong>:</p>
-<p><span class="math display">\[S_n = \langle s_{\text{camera}}, s_{\text{action}}, s_{\text{audio}}, s_{\text{blocking}}, \dots \rangle\]</span></p>
-<p>Each line coordinates the active visual, physical, and auditory dimensions of that beat.</p></li>
-<li><p><strong>Multi-Line Camera Continuity</strong>: A new line does <strong>not</strong> imply a cut. Multiple consecutive Macro-State lines frequently share the exact same camera setup (e.g., repeating <code>[CAM 01]</code> across three lines) to pace out micro-actions, subtle eye shifts, or dialogue exchanges cleanly.</p></li>
-</ul>
-</section>
-<section id="the-sub-state-s_i" class="level3">
-<h3 class="anchored" data-anchor-id="the-sub-state-s_i">1.3 The Sub-State (<span class="math inline">\(s_i\)</span>)</h3>
-<p>A <strong>Sub-State</strong> is an atomic coordinate within a Macro-State’s <code>-&gt;</code> execution chain.</p>
-<ul>
-<li><p><strong>Structure</strong>: Each Sub-State modifies <strong>strictly one dimension</strong> of the scene and begins with a bracketed category tag (e.g., <code>[CAM]</code>, <code>[ACT]</code>, <code>[AUDIO]</code>, <code>[BLOCK]</code>, <code>[FOCUS]</code>, <code>[LIGHT]</code>).</p></li>
-<li><p><strong>Chain Formulation</strong>:</p>
-<p><span class="math display">\[S_n = \langle \text{[TAG}_1\text{] } s_1 \mapsto \text{[TAG}_2\text{] } s_2 \mapsto \dots \mapsto \text{[TAG}_k\text{] } s_k \rangle\]</span></p></li>
-<li><p><strong>Purpose</strong>: Sub-States sequence the micro-dynamics within a beat, establishing the chronological order of optics, physical performance, prop physics, and acoustic cues.</p></li>
-</ul>
-</section>
-<section id="the-chaining-operator--" class="level3">
-<h3 class="anchored" data-anchor-id="the-chaining-operator--">1.4 The Chaining Operator (<code>-&gt;</code>)</h3>
-<p>The sequential pipeline operator connecting Sub-States within a single Macro-State line. It commands the temporal and causal order in which visual and auditory variables mutate during that unbroken moment.</p>
-<hr>
-</section>
-</section>
-<section id="foundational-directorial-laws" class="level2">
-<h2 class="anchored" data-anchor-id="foundational-directorial-laws">2. Foundational Directorial Laws</h2>
-<section id="boundaries-not-handcuffs" class="level3">
-<h3 class="anchored" data-anchor-id="boundaries-not-handcuffs">2.1 Boundaries, Not Handcuffs</h3>
-<blockquote class="blockquote">
-<p><em>“Do not strangle the scene with second-by-second micro-management; establish structural boundary conditions and delegate rendering to the visual reasoning layer.”</em></p>
-</blockquote>
-<p>The Auteur Script does not dictate rigid timestamps (<code>at 00:02... at 00:04...</code>). Instead, it defines the starting state (<span class="math inline">\(S_{n-1}\)</span>), the variable to mutate (<span class="math inline">\(\tau \in \mathcal{T}\)</span>), and the destination state (<span class="math inline">\(S_n\)</span>). This classical directorial principle defines clear dramatic and spatial boundaries while allowing natural physical momentum, weight, and acting arcs to unfold organically.</p>
-</section>
-<section id="state-inheritance-physical-baggage" class="level3">
-<h3 class="anchored" data-anchor-id="state-inheritance-physical-baggage">2.2 State Inheritance &amp; Physical Baggage</h3>
-<p>The foundational law of Auteur Script continuity is <strong>forward state carryover</strong>:</p>
-<ul>
-<li><strong>Inheritance Rule</strong>: The terminal Sub-State coordinates of Macro-State <span class="math inline">\(S_{n-1}\)</span> automatically form the starting physical condition for Macro-State <span class="math inline">\(S_n\)</span>.</li>
-<li><strong>Physical Baggage</strong>: Characters retain their body positions, held props, hand grips, eye-lines, emotional tension, and physical conditions (e.g., blood, ash, tears, sweat) across line breaks.</li>
-<li><strong>Explicit Delta Requirement</strong>: A state variable remains unchanged unless a subsequent Sub-State explicitly commands a transformation. Nothing resets between lines.</li>
-</ul>
-</section>
-<section id="camera-persistence-named-anchors-cam-01" class="level3">
-<h3 class="anchored" data-anchor-id="camera-persistence-named-anchors-cam-01">2.3 Camera Persistence &amp; Named Anchors (<code>[CAM 01]</code>)</h3>
-<p>Camera configurations carry over seamlessly across Macro-State lines:</p>
-<ul>
-<li><strong>Default Persistence</strong>: Unless a new <code>[CAM]</code> instruction appears, the camera maintains the angle, distance, lens perspective, and spatial orientation from the end of the previous line.</li>
-<li><strong>Named Camera Anchors (<code>[CAM 01]</code>, <code>[CAM 02]</code>)</strong>: To hold and recall specific camera setups across lines without retyping full descriptions, use numbered identifiers:
-<ul>
-<li>Initial declaration: <code>[CAM 01] MS, eye-level, fixed profile</code></li>
-<li>Subsequent lines: <code>[CAM 01] -&gt; [ACT] ...</code></li>
-<li>This locks identical lens coverage across sequential lines and eliminates angle drifting.</li>
-</ul></li>
-</ul>
-</section>
-<section id="the-single-dimension-law" class="level3">
-<h3 class="anchored" data-anchor-id="the-single-dimension-law">2.4 The Single-Dimension Law</h3>
-<p>Every Sub-State tag governs <strong>strictly one isolated dimension</strong> of the cinematic frame (e.g., <code>[CAM]</code> contains only optics and rig movements; <code>[ACT]</code> contains only character anatomy and physical action; <code>[LIGHT]</code> contains only luminance and shadow shifts). Maintaining orthogonal channels gives the director clear cognitive separation across camera, performance, and sound, preventing muddy blocking.</p>
-</section>
-<section id="the-repetition-mandate" class="level3">
-<h3 class="anchored" data-anchor-id="the-repetition-mandate">2.5 The Repetition Mandate</h3>
-<p>Generative video engines do not possess unprompted long-term spatial memory. If a continuity-critical detail remains true across beats (such as which hand holds an object, a persistent wound, or a character’s seated posture), the director must <strong>actively carry forward and restate that detail across Macro-States</strong> until an explicit change occurs.</p>
-<hr>
-</section>
-</section>
-<section id="auteur-script-directorial-glossary" class="level2">
-<h2 class="anchored" data-anchor-id="auteur-script-directorial-glossary">3. Auteur Script Directorial Glossary</h2>
-<p>A quick-lookup reference for all core terminology specific to the Auteur Script framework:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Term</th>
-<th>Definition &amp; Directorial Scope</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>The 3 Core Pillars</strong></td>
-<td>The invariant top-level ontology of any Auteur Script: <strong>Intent</strong> (Why &amp; Rules), <strong>Aesthetic</strong> (World &amp; Anchor), and <strong>Execution</strong> (Kinetic Timeline).</td>
-</tr>
-<tr class="even">
-<td><strong>Block Extension Principle</strong></td>
-<td>The law of orthogonality stating that each block extends previous blocks without redundant duplication or silent contradiction.</td>
-</tr>
-<tr class="odd">
-<td><strong>Boundaries, Not Handcuffs</strong></td>
-<td>The core philosophy of setting structural transition fences (<span class="math inline">\(S_{n-1} \mapsto S_n\)</span>) while delegating spatial physics and motion rendering to the AI.</td>
-</tr>
-<tr class="even">
-<td><strong>Camera Persistence</strong></td>
-<td>The automatic carryover of camera position, lens angle, and framing across lines unless explicitly overridden.</td>
-</tr>
-<tr class="odd">
-<td><strong>Chaining Operator (<code>-&gt;</code>)</strong></td>
-<td>The pipeline symbol used to sequence Sub-States chronologically within a single Macro-State line.</td>
-</tr>
-<tr class="even">
-<td><strong>Core Triad</strong></td>
-<td>The universal baseline coordinates (<code>[CAM]</code>, <code>[ACT]</code>, <code>[AUDIO]</code>) that form the foundation of standard cinematic beats.</td>
-</tr>
-<tr class="odd">
-<td><strong>Execution Phase</strong></td>
-<td>Phase 2 of production: The dynamic timeline (<code>[EXECUTION]</code>) where state transitions unfold under active camera recording.</td>
+<td>Bracketed uppercase header on its own line (e.g., <code>[INTENT]</code>, <code>[LOGIC]</code>, <code>[AESTHETIC]</code>, <code>[OPENING]</code>, <code>[EXECUTION]</code>)</td>
+<td>Full document container section grouping either static staging parameters or active timeline beats.</td>
 </tr>
 <tr class="even">
 <td><strong>First-Frame Anchor (<span class="math inline">\(S_0\)</span>)</strong></td>
-<td>The composed still frame defined in <code>[OPENING]</code> that acts as the ground truth starting state for the entire scene.</td>
-</tr>
-<tr class="odd">
-<td><strong>Literal Over Literary</strong></td>
-<td>The rule requiring abstract internal emotions (e.g., <em>“heartbroken”</em>) to be translated into observable physical anatomy, micro-expressions, and posture.</td>
-</tr>
-<tr class="even">
-<td><strong>Macro-Block (<span class="math inline">\(B_k\)</span>)</strong></td>
-<td>A top-level document section container (e.g., <code>[INTENT]</code>, <code>[LOGIC]</code>, <code>[AESTHETIC]</code>, <code>[OPENING]</code>, <code>[EXECUTION]</code>).</td>
+<td>Composed still image locked in <code>[OPENING]</code></td>
+<td>The ground-truth starting canvas at <span class="math inline">\(t = 0\)</span>. Line 1 of <code>[EXECUTION]</code> inherits <span class="math inline">\(S_0\)</span> as its baseline (<span class="math inline">\(S_1 = f(S_0 \mid \text{STAGING})\)</span>).</td>
 </tr>
 <tr class="odd">
 <td><strong>Macro-State (<span class="math inline">\(S_n\)</span>)</strong></td>
-<td>A single line in <code>[EXECUTION]</code> representing one continuous stretch of screen time and acting as the human pre-visualization unit.</td>
+<td>Single complete line inside <code>[EXECUTION]</code></td>
+<td>The <strong>human pre-visualization unit</strong> representing one unbroken beat of screen time.</td>
 </tr>
 <tr class="even">
-<td><strong>Named Camera Anchor</strong></td>
-<td>A labeled camera setup (e.g., <code>[CAM 01]</code>) that locks and recalls specific optics across multiple Macro-State lines.</td>
-</tr>
-<tr class="odd">
-<td><strong>Open Block Principle (<span class="math inline">\(B \in \mathcal{B}\)</span>)</strong></td>
-<td>The architectural standard allowing creators to declare any custom Macro-Block container (<code>[CONTINUITY PROTOCOL]</code>, <code>[REFERENCE]</code>, <code>[CHARACTERS]</code>) under the 3 Pillars.</td>
-</tr>
-<tr class="even">
-<td><strong>Open Tag Principle (<span class="math inline">\(\tau \in \mathcal{T}\)</span>)</strong></td>
-<td>The architectural standard allowing creators to define any custom domain tag (<code>[MOTION]</code>, <code>[TYPO]</code>, <code>[ASSEMBLY]</code>) using the single-dimension law.</td>
-</tr>
-<tr class="odd">
-<td><strong>Physical Baggage</strong></td>
-<td>The accumulated physical state (held props, sweat, blood, hand grips, eye directions) that carries over from <span class="math inline">\(S_{n-1}\)</span> to <span class="math inline">\(S_n\)</span>.</td>
-</tr>
-<tr class="even">
-<td><strong>Pre-Flight State Ledger</strong></td>
-<td>The mental simulation ledger constructed by the director before writing to track topology, 180° axis, props, and physical wear.</td>
-</tr>
-<tr class="odd">
-<td><strong>Pre-Visualization Unit</strong></td>
-<td>The conceptual role of a Macro-State line, allowing the human director to mentally simulate the pacing and visual flow of the scene before generation.</td>
-</tr>
-<tr class="even">
-<td><strong>Repetition Mandate</strong></td>
-<td>The requirement to explicitly restate continuity-critical details (e.g., hand allocation, posture) until they change.</td>
-</tr>
-<tr class="odd">
-<td><strong>Single-Dimension Law</strong></td>
-<td>The grammatical rule requiring each Sub-State tag to modify exactly one coordinate of the frame.</td>
-</tr>
-<tr class="even">
-<td><strong>Staging Phase</strong></td>
-<td>Phase 1 of production: The static pre-production setup (“before shooting, we setup first”) encompassing all blocks under the Intent and Aesthetic pillars.</td>
-</tr>
-<tr class="odd">
-<td><strong>State Inheritance (<span class="math inline">\(S_n = f(S_{n-1})\)</span>)</strong></td>
-<td>The mathematical principle that every moment builds directly upon the visible condition of the moment immediately preceding it.</td>
-</tr>
-<tr class="even">
-<td><strong>State Vector (<span class="math inline">\(S_n\)</span>)</strong></td>
-<td>The multi-dimensional mathematical representation of a frame coordinate <span class="math inline">\(\langle s_{\text{camera}}, s_{\text{action}}, s_{\text{audio}}, \dots \rangle\)</span>.</td>
-</tr>
-<tr class="odd">
 <td><strong>Sub-State (<span class="math inline">\(s_i\)</span>)</strong></td>
-<td>An atomic, bracket-tagged segment within a Macro-State line modifying a single dimension of the scene.</td>
-</tr>
-<tr class="even">
-<td><strong>Sub-State Tag (<span class="math inline">\(\tau_i\)</span>)</strong></td>
-<td>An inline bracketed category label inside <code>[EXECUTION]</code> (e.g., <code>[CAM]</code>, <code>[ACT]</code>, <code>[BLOCK]</code>) indicating the specific dimension mutating in that sub-state.</td>
+<td>Inline bracketed category coordinate chained with <code>-&gt;</code> (e.g., <code>[CAM]</code>, <code>[ACT]</code>, <code>[AUDIO]</code>)</td>
+<td>Micro-coordinate indicator declaring which single physical or optical dimension mutates during that step.</td>
 </tr>
 </tbody>
 </table>
-
-
+<section id="the-macro-state-s_n-as-the-human-pre-visualization-unit" class="level3">
+<h3 class="anchored" data-anchor-id="the-macro-state-s_n-as-the-human-pre-visualization-unit">The Macro-State (<span class="math inline">\(S_n\)</span>) as the Human Pre-Visualization Unit</h3>
+<p>A single line in the <code>[EXECUTION]</code> block corresponds to one Macro-State (<span class="math inline">\(S_n\)</span>).</p>
+<p>The primary purpose of structuring beats into discrete lines is <strong>cognitive pacing</strong>. As you read each line, your mind naturally “plays” that cinematic beat:</p>
+<pre class="text"><code>[CAM 01] MS, eye-level, fixed side profile -&gt; [ACT] Samira retrieves brass keys with right hand -&gt; [AUDIO] faint metallic jingle</code></pre>
+<ul>
+<li><em>Where is the camera placed and how is it moving?</em> (<code>[CAM]</code>)</li>
+<li><em>Where are the characters positioned, and what physical action or micro-expression occurs?</em> (<code>[ACT]</code>)</li>
+<li><em>What tactile sound effects anchor the contact?</em> (<code>[AUDIO]</code>)</li>
+</ul>
+<p>Breaking actions across lines prevents dense walls of text and allows the human eye to easily scan, evaluate, and verify the scene’s physical logic before generation.</p>
 </section>
+<section id="the-chaining-operator--" class="level3">
+<h3 class="anchored" data-anchor-id="the-chaining-operator--">The Chaining Operator (<code>-&gt;</code>)</h3>
+<p>The <code>-&gt;</code> operator connects Sub-States within a single Macro-State line. It commands the temporal and causal order in which visual, physical, and acoustic variables mutate during that unbroken moment.</p>
+<hr>
+</section>
+</section>
+<section id="sec-directorial-laws" class="level2">
+<h2 class="anchored" data-anchor-id="sec-directorial-laws">4. Foundational Directorial Laws</h2>
+<p>Five classical filmmaking laws govern the stability and realism of every Auteur Script:</p>
+<section id="boundaries-not-handcuffs" class="level3">
+<h3 class="anchored" data-anchor-id="boundaries-not-handcuffs">4.1 Boundaries, Not Handcuffs</h3>
+<blockquote class="blockquote">
+<p><em>“Do not strangle the scene with second-by-second micro-management; establish structural boundary conditions and delegate rendering to the visual reasoning layer.”</em></p>
+</blockquote>
+<p>Auteur Script avoids rigid timestamps (<code>at 00:02... at 00:04...</code>). Timestamps are unnatural for human pre-visualization and often cause AI models to stutter. Instead, we define the starting state (<span class="math inline">\(S_{n-1}\)</span>), the variable to mutate (<span class="math inline">\(\tau \in \mathcal{T}\)</span>), and the destination state (<span class="math inline">\(S_n\)</span>), allowing natural physical weight, momentum, and acting arcs to unfold organically.</p>
+</section>
+<section id="state-inheritance-physical-baggage" class="level3">
+<h3 class="anchored" data-anchor-id="state-inheritance-physical-baggage">4.2 State Inheritance &amp; Physical Baggage</h3>
+<p>The core law of temporal continuity is <strong>forward state carryover</strong>: - <strong>Inheritance</strong>: The ending physical coordinates of Macro-State <span class="math inline">\(S_{n-1}\)</span> automatically become the starting condition for Macro-State <span class="math inline">\(S_n\)</span>. - <strong>Physical Baggage</strong>: Characters retain their body positions, held props, hand grips, eyelines, and physical conditions (e.g., sweat, tears, blood, damp fabric) across line breaks. - <strong>Explicit Delta</strong>: A variable remains unchanged unless a subsequent Sub-State explicitly commands a transformation. Nothing resets between lines.</p>
+</section>
+<section id="camera-persistence-named-anchors-cam-01" class="level3">
+<h3 class="anchored" data-anchor-id="camera-persistence-named-anchors-cam-01">4.3 Camera Persistence &amp; Named Anchors (<code>[CAM 01]</code>)</h3>
+<p>Camera configurations carry over seamlessly across Macro-State lines: - <strong>Default Persistence</strong>: Unless a new <code>[CAM]</code> instruction appears, the camera maintains the angle, lens perspective, and framing from the previous line. A new line does <strong>not</strong> imply a camera cut. - <strong>Named Camera Anchors (<code>[CAM 01]</code>, <code>[CAM 02]</code>)</strong>: Numbered identifiers lock and recall specific camera setups across lines: - Initial declaration: <code>[CAM 01] MS, eye-level, fixed profile</code> - Subsequent lines: <code>[CAM 01] -&gt; [ACT] ...</code> - This guarantees identical optical coverage across sequential beats and eliminates angle drifting.</p>
+</section>
+<section id="the-single-dimension-law-orthogonality" class="level3">
+<h3 class="anchored" data-anchor-id="the-single-dimension-law-orthogonality">4.4 The Single-Dimension Law (Orthogonality)</h3>
+<p>Every Sub-State tag modifies <strong>strictly one isolated physical or optical dimension</strong> (e.g., <code>[CAM]</code> governs only optics/moves; <code>[ACT]</code> governs only character anatomy and physical action; <code>[LIGHT]</code> governs only luminance shifts). Keeping channels orthogonal prevents the model from conflating camera moves with actor choreography.</p>
+</section>
+<section id="the-repetition-mandate" class="level3">
+<h3 class="anchored" data-anchor-id="the-repetition-mandate">4.5 The Repetition Mandate</h3>
+<p>Generative video engines do not possess unprompted long-term spatial memory. If a continuity-critical detail remains true across beats (such as which hand holds a weapon or a character’s seated posture), the director must <strong>actively restate that detail across Macro-States</strong> until an explicit change occurs.</p>
+<hr>
+</section>
+</section>
+<section id="framework-terminology-next-steps" class="level2">
+<h2 class="anchored" data-anchor-id="framework-terminology-next-steps">5. Framework Terminology &amp; Next Steps</h2>
+<p>To explore the formal definitions of every term used across the framework, consult the master dictionary:</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Master Framework Dictionary
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Explore the complete, categorized reference guide to all framework terminology in the dedicated <a href="../grammar/glossary.html">Master Glossary</a>.</p>
+</div>
+</div>
+<p>To see how Macro-Blocks organize document containers and enforce orthogonality, proceed to <a href="../grammar/block_rules.html">Block Grammar &amp; Orthogonality</a>.</p>
+
+
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
@@ -1452,8 +1367,8 @@ S_0 \mapsto S_1 \mapsto S_2 \mapsto \dots \mapsto S_n
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../grammar/block_rules.html" class="pagination-link" aria-label="Block Grammar &amp; Orthogonality">
-        <span class="nav-page-text">Block Grammar &amp; Orthogonality</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../grammar/glossary.html" class="pagination-link" aria-label="Master Glossary">
+        <span class="nav-page-text">Master Glossary</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

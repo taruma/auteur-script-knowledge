@@ -378,6 +378,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./grammar/glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Master Glossary</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./grammar/block_rules.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Block Grammar &amp; Orthogonality</span></a>
   </div>
@@ -723,6 +729,11 @@ window.Quarto = {
 <section id="added" class="level3">
 <h3 class="anchored" data-anchor-id="added">Added</h3>
 <ul>
+<li><strong>Master Framework Glossary Hub (<a href="./grammar/glossary.html"><code>grammar/glossary.qmd</code></a>)</strong>:
+<ul>
+<li>Authored a dedicated standalone glossary document organizing 25+ framework terms into 4 functional domains (<em>Foundations &amp; Pillars</em>, <em>Structural Units</em>, <em>Directorial Laws</em>, <em>Extensibility &amp; Protocols</em>).</li>
+<li>Integrated native cross-references linking directly to theoretical definitions across <code>grammar/</code> chapters.</li>
+</ul></li>
 <li><strong>Standardized Section Landing Pages (<code>overview.qmd</code>) Across All Documentation Hubs</strong>:
 <ul>
 <li>Authored uniform Quarto overview documents in all 5 sections (<a href="./grammar/overview.html"><code>grammar/overview.qmd</code></a>, <a href="./grammar/macroblocks/overview.html"><code>grammar/macroblocks/overview.qmd</code></a>, <a href="./grammar/substates/overview.html"><code>grammar/substates/overview.qmd</code></a>, <a href="./modules/overview.html"><code>modules/overview.qmd</code></a>, and <a href="./scripts/overview.html"><code>scripts/overview.qmd</code></a>).</li>
@@ -740,7 +751,7 @@ window.Quarto = {
 </ul></li>
 <li><strong>Tri-Layer Architecture &amp; Modular Knowledge Base</strong>:
 <ul>
-<li><a href="./grammar/conceptual_model.html"><code>grammar/</code></a>: Foundational theory with Macro-State transition grammar (<span class="math inline">\(S_n = f(S_{n-1} \mid \text{STAGING})\)</span>), <a href="./grammar/block_rules.html">block rules</a>, <a href="./grammar/execution_director.html">execution staging</a>, <a href="./grammar/tag_taxonomy.html">3-tier tag taxonomy</a>, <a href="./grammar/directorial_workflows.html">directorial workflows</a>, and <a href="./grammar/script_supervisor_audit.html">script supervisor audit engine</a>.</li>
+<li><a href="./grammar/conceptual_model.html"><code>grammar/</code></a>: Foundational theory with Macro-State transition grammar (<span class="math inline">\(S_n = f(S_{n-1} \mid \text{STAGING})\)</span>), <a href="./grammar/glossary.html">glossary</a>, <a href="./grammar/block_rules.html">block rules</a>, <a href="./grammar/execution_director.html">execution staging</a>, <a href="./grammar/tag_taxonomy.html">3-tier tag taxonomy</a>, <a href="./grammar/directorial_workflows.html">directorial workflows</a>, and <a href="./grammar/script_supervisor_audit.html">script supervisor audit engine</a>.</li>
 <li><a href="./grammar/macroblocks/intent.html"><code>grammar/macroblocks/</code></a>: 1-to-1 dedicated specifications for <a href="./grammar/macroblocks/intent.html"><code>[INTENT]</code></a>, <a href="./grammar/macroblocks/logic.html"><code>[LOGIC]</code></a>, <a href="./grammar/macroblocks/aesthetic.html"><code>[AESTHETIC]</code></a>, <a href="./grammar/macroblocks/opening.html"><code>[OPENING]</code></a>, and <a href="./grammar/macroblocks/execution.html"><code>[EXECUTION]</code></a>.</li>
 <li><a href="./grammar/substates/substate_grammar.html"><code>grammar/substates/</code></a>: Single-dimension coordinate tags (<a href="./grammar/substates/tag_cam.html"><code>[CAM]</code></a>, <a href="./grammar/substates/tag_act.html"><code>[ACT]</code></a>, <a href="./grammar/substates/tag_dialogue.html"><code>[DIAL]</code></a>, <a href="./grammar/substates/tag_audio.html"><code>[AUDIO]</code></a>, <a href="./grammar/substates/tag_music.html"><code>[MUSIC]</code></a>, <a href="./grammar/substates/tag_block.html"><code>[BLOCK]</code></a>, <a href="./grammar/substates/tag_axis.html"><code>[AXIS]</code></a>, <a href="./grammar/substates/tag_focus.html"><code>[FOCUS]</code></a>, <a href="./grammar/substates/tag_light.html"><code>[LIGHT]</code></a>, <a href="./grammar/substates/tag_speed.html"><code>[SPEED]</code></a>, <a href="./grammar/substates/tag_prop.html"><code>[PROP]</code></a>, <a href="./grammar/substates/tag_crowd.html"><code>[CROWD]</code></a>, <a href="./grammar/substates/tag_env.html"><code>[ENV]</code></a>, <a href="./grammar/substates/tag_vfx.html"><code>[VFX]</code></a>, <a href="./grammar/substates/tag_trans.html"><code>[TRANS]</code></a>, <a href="./grammar/substates/tag_state.html"><code>[STATE]</code></a>, and <a href="./grammar/substates/tag_custom_protocol.html">custom protocols</a>).</li>
 <li><a href="./modules/character_reference.html"><code>modules/</code></a>: Production modules extending the core specification for real-world production setups (<a href="./modules/seedance25_syntax.html">Seedance 2.5 inline syntax</a>, <a href="./modules/character_reference.html">Character Reference bindings</a>, <a href="./modules/video_continuation.html">Video Continuation</a>, and <a href="./modules/token_mapping.html">Token Mapping</a>).</li>
@@ -753,11 +764,11 @@ window.Quarto = {
 <li><strong>Visual Design Tokens (<code>_extensions/auteur/auteur.css</code>)</strong>: Capsule badge pills, dashed shot cards, bold <code>[TAG]</code> coordinate formatting, blue character entity highlight (<code>.auteur-char</code>) scoped strictly to explicit <code>@ref as &lt;label&gt;</code> staging declarations, and copy-script toolbar with light/dark theme parity.</li>
 <li><strong>Examples Gallery Integration</strong>: Upgraded Exhibits 1–4 to use the visual renderer while keeping plain-text scripts 100% copyable and toggleable.</li>
 </ul></li>
-<li><strong>The 3 Core Pillars (Meta-Ontology) (<code>grammar/conceptual_model.md</code>, <code>grammar/block_rules.md</code>)</strong>:
+<li><strong>The 3 Core Pillars (Meta-Ontology) (<code>grammar/conceptual_model.qmd</code>, <code>grammar/block_rules.md</code>)</strong>:
 <ul>
 <li>Unified all blocks under <strong>Intent</strong> (The “Why” &amp; Rules), <strong>Aesthetic</strong> (The World &amp; Anchor), and <strong>Execution</strong> (The Kinetic Flow).</li>
 </ul></li>
-<li><strong>Two Production Phases Architecture (<code>grammar/conceptual_model.md</code>, <code>grammar/block_rules.md</code>)</strong>:
+<li><strong>Two Production Phases Architecture (<code>grammar/conceptual_model.qmd</code>, <code>grammar/block_rules.md</code>)</strong>:
 <ul>
 <li><strong>Phase 1: STAGING (Pre-Production Setup)</strong>: <em>“Before shooting, we setup the stage first.”</em> All setup blocks (<code>[INTENT]</code>, <code>[LOGIC]</code>, <code>[AESTHETIC]</code>, <code>[OPENING]</code>, <code>[CHARACTERS]</code>, <code>[STAGE]</code>) before motion begins.</li>
 <li><strong>Phase 2: EXECUTION (Kinetic Production / Rolling Camera)</strong>: Active timeline blocks (<code>[EXECUTION]</code>, <code>[CONTINUITY PROTOCOL]</code>) where state transitions unfold (<span class="math inline">\(S_n = f(S_{n-1} \mid \text{STAGING})\)</span>).</li>
@@ -766,7 +777,7 @@ window.Quarto = {
 <ul>
 <li>Formalized that the 5-Block scaffold and Core Triad tags are baseline defaults, allowing creators to declare custom Macro-Blocks (<span class="math inline">\(B \in \mathcal{B}\)</span>) or custom Sub-State tags (<span class="math inline">\(\tau \in \mathcal{T}\)</span>).</li>
 </ul></li>
-<li><strong>Macro-Block vs.&nbsp;Sub-State Tag Disambiguation (<code>grammar/conceptual_model.md</code>, <code>grammar/block_rules.md</code>, <code>grammar/tag_taxonomy.md</code>, <code>grammar/substates/tag_block.md</code>)</strong>:
+<li><strong>Macro-Block vs.&nbsp;Sub-State Tag Disambiguation (<code>grammar/conceptual_model.qmd</code>, <code>grammar/block_rules.md</code>, <code>grammar/tag_taxonomy.md</code>, <code>grammar/substates/tag_block.md</code>)</strong>:
 <ul>
 <li>Formalized clear distinction between <strong>Macro-Blocks</strong> (standalone section headers) and <strong>Sub-State Tags</strong> (inline beat markers), explicitly disambiguating the spatial staging tag <code>[BLOCK]</code> from Macro-Block containers.</li>
 </ul></li>
@@ -793,10 +804,16 @@ window.Quarto = {
 <section id="changed" class="level3">
 <h3 class="anchored" data-anchor-id="changed">Changed</h3>
 <ul>
+<li><strong>Conceptual Model Quarto Migration &amp; Practitioner Voice (<code>grammar/conceptual_model.qmd</code>)</strong>:
+<ul>
+<li>Migrated <code>grammar/conceptual_model.md</code> to <code>grammar/conceptual_model.qmd</code> with native Quarto cross-references (<code>@sec-staging-equation</code>, <code>@sec-three-pillars</code>, <code>@sec-structural-units</code>, <code>@sec-directorial-laws</code>).</li>
+<li>Rewrote the narrative flow in Taruma’s authentic practitioner voice (matching <code>index.qmd</code>), opening with the cognitive pre-visualization challenge and embedding the interactive <code>.workflow-pipeline</code> banner and 2-column feature grid (<code>::::: {.grid}</code>).</li>
+<li>Extracted the 25-row glossary dictionary out of the chapter body into the dedicated <code>grammar/glossary.qmd</code> hub.</li>
+</ul></li>
 <li><strong>Layer 1 Pure Theory Alignment &amp; The Reasoning Bridge (<code>grammar/</code>)</strong>:
 <ul>
-<li>Aligned all 7 core theory documents in <code>grammar/</code> with <code>FRAMEWORK_INTENT.md</code> and verified architectural ground truth.</li>
-<li>Formalized the <strong>Reasoning Bridge role of <code>[LOGIC]</code></strong> in <code>conceptual_model.md</code> and <code>block_rules.md</code>: guides model visual planning for brief execution beats and primes upstream LLM token prediction, reducing latent variance while degrading gracefully if omitted.</li>
+<li>Aligned all core theory documents in <code>grammar/</code> with <code>FRAMEWORK_INTENT.md</code> and verified architectural ground truth.</li>
+<li>Formalized the <strong>Reasoning Bridge role of <code>[LOGIC]</code></strong> in <code>conceptual_model.qmd</code> and <code>block_rules.md</code>: guides model visual planning for brief execution beats and primes upstream LLM token prediction, reducing latent variance while degrading gracefully if omitted.</li>
 <li>Re-anchored <code>[OPENING]</code> strictly under the <strong>AESTHETIC Pillar</strong> in <strong>Phase 1: STAGING</strong> as the static first-frame canvas (<span class="math inline">\(S_0\)</span>) with zero kinetic progression.</li>
 <li>Calibrated the Script Supervisor Audit check (<code>script_supervisor_audit.md</code>) for <code>[INTENT]</code> to treat the 1-sentence formula as the recommended anti-bloat baseline rather than a rigid disqualifier.</li>
 <li>Validated the 4 Narrative Scene Topologies, 4 Script Density Profiles, and the 100% strict Single-Dimension Law.</li>
