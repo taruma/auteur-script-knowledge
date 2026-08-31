@@ -10,6 +10,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.1.0] - Unreleased
 
 ### Added
+- **Internal Framework Intent & North Star Anchor ([`FRAMEWORK_INTENT.md`](FRAMEWORK_INTENT.md))**:
+  - Established a dedicated, internal ground-truth document capturing Taruma Sakti's core intentions, philosophy, and boundaries for building the Auteur Script framework.
+  - Formalized the **Human-Centric Pre-Visualization Thesis**: Auteur Script is a mental simulation scaffold for the human director before clicking generate, meeting the machine halfway rather than fighting for illusory pixel-level control.
+  - Codified the **Causal Beats vs. Artificial Timestamps** principle: sequence transitions ($S_0 \mapsto S_1 \dots$) match human cognitive pacing and eliminate unnatural second-guessing.
+  - Defined the **Dual Function**: pre-generation mental staging and post-generation root-cause diagnostics (script ambiguity vs latent AI variance).
+  - Established the **6-Point Concept Litmus Test** and **Intent & Negative Boundary Matrix** to evaluate new or contested concepts.
+  - Updated [`AGENTS.md`](AGENTS.md) to bind `FRAMEWORK_INTENT.md` as mandatory Step 0 verification before any architectural discussions.
 - **Tri-Layer Architecture & Modular Knowledge Base**:
   - [`core/`](core/01_conceptual_model.md): Foundational theory with Macro-State transition grammar ($S_n = f(S_{n-1} \mid \text{STAGING})$), [block rules](core/02_block_rules.md), [execution staging](core/03_execution_director.md), [3-tier tag taxonomy](core/04_tag_taxonomy.md), [directorial workflows](core/05_directorial_workflows.md), and [script supervisor audit engine](core/06_script_supervisor_audit.md).
   - [`core/blocks/`](core/blocks/01_intent.md): 1-to-1 dedicated specifications for [`[INTENT]`](core/blocks/01_intent.md), [`[LOGIC]`](core/blocks/02_logic.md), [`[AESTHETIC]`](core/blocks/03_aesthetic.md), [`[OPENING]`](core/blocks/04_opening.md), and [`[EXECUTION]`](core/blocks/05_execution.md).

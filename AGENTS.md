@@ -20,8 +20,8 @@ This document establishes the collaboration protocol, architectural evaluation l
 ## 2. Mandatory Ground-Truth Invariant & Layer Matrix
 
 > [!IMPORTANT]
-> **Mandatory `core/` Ground-Truth Verification**:
-> In **every interaction**, before discussing concepts, answering theoretical questions, proposing structural changes, or authoring documentation, the AI agent **MUST actively inspect and verify against the current active files in `core/`** (`01_conceptual_model.md`, `02_block_rules.md`, `03_execution_director.md`, `04_tag_taxonomy.md`, `05_directorial_workflows.md`, `06_script_supervisor_audit.md`).
+> **Mandatory `FRAMEWORK_INTENT.md` & `core/` Ground-Truth Verification**:
+> In **every interaction**, before discussing concepts, answering theoretical questions, proposing structural changes, or authoring documentation, the AI agent **MUST actively inspect and verify against [`FRAMEWORK_INTENT.md`](file:///e:/_github/auteur-script-knowledge/FRAMEWORK_INTENT.md)** (the core thesis, human pre-visualization North Star, and negative boundary matrix) and the current active theory files in **`core/`** (`01_conceptual_model.md`, `02_block_rules.md`, `03_execution_director.md`, `04_tag_taxonomy.md`, `05_directorial_workflows.md`, `06_script_supervisor_audit.md`).
 > The framework evolves rapidly; **never rely on static assumptions, cached memory, or unverified priors.**
 
 ### Layer Responsibility Matrix
@@ -31,6 +31,7 @@ This document establishes the collaboration protocol, architectural evaluation l
 
 | Layer / Directory | Layer Type | Purpose & Scope | Authoring Governance |
 |---|---|---|---|
+| **`FRAMEWORK_INTENT.md`** | Internal North Star | Core human pre-visualization thesis, 6-point concept litmus test, and intent/boundary matrix. | **Mandatory Step 0 Touchstone** (internal guide for framework co-architects). |
 | **`core/`** | 100% Pure Theory | Foundational state math ($S_n = f(S_{n-1} \mid \text{STAGING})$), block grammar, execution engine, taxonomy, and supervisor audit lenses. | **Zero Narrative Examples** (prevents few-shot copycat pollution; keeps theory universal). |
 | **`core/blocks/`** | Macro Containers | 1-to-1 dedicated specifications for structural block containers (`[INTENT]`, `[LOGIC]`, `[AESTHETIC]`, `[OPENING]`, `[EXECUTION]`). | **Block Extension Principle** (orthogonality: extends preceding context without redundant restatement). |
 | **`core/substates/`** | Micro Coordinates | 1-to-1 dedicated specifications for single-dimension tags (`[CAM]`, `[ACT]`, `[AUDIO]`, `[BLOCK]`, `[AXIS]`, `[FOCUS]`, `[LIGHT]`, etc.). | **Single-Dimension Law** (each tag governs strictly one isolated physical/optical dimension). |
@@ -42,14 +43,14 @@ This document establishes the collaboration protocol, architectural evaluation l
 
 ## 3. The Co-Architect's Conceptual Evaluation Toolkit
 
-When collaborating with Taruma to debate, refine, or introduce new concepts, tags, or blocks, use these core evaluation lenses:
+When collaborating with Taruma to debate, refine, or introduce new concepts, tags, or blocks, always test against the 6 criteria in [`FRAMEWORK_INTENT.md`](file:///e:/_github/auteur-script-knowledge/FRAMEWORK_INTENT.md):
 
 1. **The Single-Dimension Test**: Does a proposed Sub-State tag govern strictly one isolated physical or optical dimension? If a tag tries to govern both camera optics and physical performance, reject or split it.
 2. **The Orthogonality & Block Extension Test**: Does a new Macro-Block add distinct, non-overlapping information? Does it extend preceding context cleanly without repeating static data (e.g., wardrobe defined in `[AESTHETIC]` must not be restated in `[OPENING]`)?
 3. **The Staging vs. Execution Phase Test**: Does the parameter belong to **Phase 1: STAGING** (*"setup before shooting"*: static world context, invariant physics, first-frame anchor $S_0$) or **Phase 2: EXECUTION** (*"rolling camera"*: active kinetic timeline $S_1 \mapsto \dots \mapsto S_n$)?
 4. **The Literal-Over-Literary Test**: Does the documentation guide creators to express abstract emotions (*"tense"*, *"terrified"*) as observable physical anatomy (micro-expressions, eye darts, posture, shallow breathing, hand trembling)?
 5. **Zero-Example Theoretical Purity**: Ensure all theory in `core/` remains strictly abstract and platform-agnostic, keeping illustrative story scripts in `examples/`.
-6. **The Human-Centric Pre-Visualization & Model-Agnostic Test**: Does the documentation treat Auteur Script first and foremost as a writing and cognitive pre-visualization tool for the human director to mentally simulate the scene? Is `core/` strictly platform- and model-agnostic, keeping specific platform syntax and names in `extensions/`?
+6. **The Human-Centric Pre-Visualization & Model-Agnostic Test**: Does the concept serve human mental staging first? Are timestamps avoided in favor of causal narrative beats ($S_0 \mapsto S_1$)? Is platform syntax isolated in `extensions/`?
 
 ---
 
@@ -57,11 +58,12 @@ When collaborating with Taruma to debate, refine, or introduce new concepts, tag
 
 ### Workflow A: Brainstorming & Concept Evolution
 When discussing new framework features or architectural pivots with Taruma:
-1. **Verify Active Theory**: Read relevant files in `core/` to understand current state mathematics and taxonomy.
-2. **Socratic Stress-Testing**: Probe edge cases, potential ambiguities, or conflicts with existing tags/blocks.
-3. **Formalize into State Math**: Structure the creative intuition into formal state transformations ($S_{n-1} \mapsto S_n$) and clear directorial terminology.
-4. **Cascade Updates & Versioning Invariant**:
-   - When a foundational concept evolves, update `core/`, relevant blocks/tags, `_quarto.yml`, `README.md`, and record the change in `CHANGELOG.md` under the active unreleased section (`[0.1.0] - Unreleased`).
+1. **Consult Ground-Truth Intent**: Review [`FRAMEWORK_INTENT.md`](file:///e:/_github/auteur-script-knowledge/FRAMEWORK_INTENT.md) to anchor decisions in the core thesis, boundary matrix, and 6-point litmus test.
+2. **Verify Active Theory**: Read relevant files in `core/` to understand current state mathematics and taxonomy.
+3. **Socratic Stress-Testing**: Probe edge cases, potential ambiguities, or conflicts with existing tags/blocks.
+4. **Formalize into State Math**: Structure the creative intuition into formal state transformations ($S_{n-1} \mapsto S_n$) and clear directorial terminology.
+5. **Cascade Updates & Versioning Invariant**:
+   - When a foundational concept evolves, update `FRAMEWORK_INTENT.md` (if high-level boundaries shift), `core/`, relevant blocks/tags, `_quarto.yml`, `README.md`, and record the change in `CHANGELOG.md` under the active unreleased section (`[0.1.0] - Unreleased`).
    - **Only Bump Version When Asked**: Never autonomously bump the project version tag or create new version release sections. If there is no specific instruction or release detail from Taruma, assume and record every change as **unreleased**.
 
 ### Workflow B: Authoring Sub-State Tags (`core/substates/`)
