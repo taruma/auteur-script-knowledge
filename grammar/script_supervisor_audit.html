@@ -917,7 +917,7 @@ window.Quarto = {
 <section id="lens-5-block-grammar-orthogonality" class="level3">
 <h3 class="anchored" data-anchor-id="lens-5-block-grammar-orthogonality">Lens 5: Block &amp; Grammar Orthogonality</h3>
 <ul class="task-list">
-<li><label><input type="checkbox"><strong>1-Sentence Intent Discipline</strong>: Is <code>[INTENT]</code> written as strictly <strong>one single flowing sentence</strong> (25–45 words) adhering to the standard formula without plot essays or backstories?</label></li>
+<li><label><input type="checkbox"><strong>Intent Discipline &amp; Anti-Bloat</strong>: Does <code>[INTENT]</code> focus purely on directorial vision, theme, and stakes (ideally adhering to the recommended 1-sentence baseline formula: <em>“Format + Location + Characters + Stakes”</em>) while strictly avoiding novelistic backstories or play-by-play camera moves?</label></li>
 <li><label><input type="checkbox"><strong>Staging-to-Execution Conditioning</strong>: Does <code>[EXECUTION]</code> strictly operate within the physical constraints of <code>[LOGIC]</code> and the static lookbook of <code>[AESTHETIC]</code> (<span class="math inline">\(S_n = f(S_{n-1} \mid \text{STAGING})\)</span>)?</label></li>
 <li><label><input type="checkbox"><strong>State Machine Initialization (<span class="math inline">\(S_0 \to S_1\)</span>)</strong>: Does line 1 of <code>[EXECUTION]</code> inherit the exact camera angle, subject coordinates, and prop hand allocations from <code>[OPENING]</code> (<span class="math inline">\(S_0\)</span>) without teleportation or angle jumps?</label></li>
 <li><label><input type="checkbox"><strong>Entity Identity Inheritance</strong>: Are canonical character names bound in <code>[INTENT]</code> used consistently across all downstream blocks without raw <code>@actor</code> reference tag leaks?</label></li>
@@ -958,8 +958,8 @@ window.Quarto = {
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>Verbose / Multi-Sentence Intent</strong></td>
-<td>Condense <code>[INTENT]</code> into the canonical 1-sentence formula: <code>"Create a [Format / Tone] scene set in [Location], featuring [Characters] [Core Stakes]."</code></td>
+<td><strong>Plot Dump / Play-by-Play Intent</strong></td>
+<td>Strip play-by-play camera moves or novelistic backstories from <code>[INTENT]</code>, condensing it toward the recommended 1-sentence baseline formula: <code>"Create a [Format / Tone] scene set in [Location], featuring [Characters] [Core Stakes]."</code></td>
 </tr>
 <tr class="even">
 <td><strong>Staging Disconnect (<span class="math inline">\(S_0 \not\to S_1\)</span>)</strong></td>
