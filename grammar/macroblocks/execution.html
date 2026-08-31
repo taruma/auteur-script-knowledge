@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>directorial_workflows – Auteur Script</title>
+<title>execution – Auteur Script</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -29,29 +29,29 @@ ul.task-list li input[type="checkbox"] {
 </style>
 
 
-<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="../site_libs/quarto-nav/headroom.min.js"></script>
-<script src="../site_libs/clipboard/clipboard.min.js"></script>
-<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="../site_libs/quarto-search/fuse.min.js"></script>
-<script src="../site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="../">
-<link href="../grammar/06_script_supervisor_audit.html" rel="next">
-<link href="../grammar/04_tag_taxonomy.html" rel="prev">
-<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
-<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/popper.min.js"></script>
-<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="../site_libs/quarto-html/anchor.min.js"></script>
-<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-9b13294eb98a7ccc9837366643235be5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-ad7a70ee837950f74c3137b2b7f1bb4b.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-9b13294eb98a7ccc9837366643235be5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
-<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
-<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-7b1a2bed5accdcb4ea68d6ff4736fd6c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-dd34f528e143854290ba4173427ce349.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-7b1a2bed5accdcb4ea68d6ff4736fd6c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../grammar/substates/substate_grammar.html" rel="next">
+<link href="../../grammar/macroblocks/opening.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-9b13294eb98a7ccc9837366643235be5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-ad7a70ee837950f74c3137b2b7f1bb4b.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-9b13294eb98a7ccc9837366643235be5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-7b1a2bed5accdcb4ea68d6ff4736fd6c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-dd34f528e143854290ba4173427ce349.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-7b1a2bed5accdcb4ea68d6ff4736fd6c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -81,9 +81,38 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
-<link rel="stylesheet" href="../custom.css">
-<link rel="stylesheet" href="../site_libs/quarto-contrib/quarto-project/auteur/auteur.css">
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../custom.css">
+<link rel="stylesheet" href="../../site_libs/quarto-contrib/quarto-project/auteur/auteur.css">
 </head>
 
 <body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -255,7 +284,7 @@ ul.task-list li input[type="checkbox"] {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="../index.html">
+    <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">Auteur Script</span>
     </a>
   </div>
@@ -266,28 +295,28 @@ ul.task-list li input[type="checkbox"] {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link active" href="../index.html" aria-current="page"> 
+    <a class="nav-link active" href="../../index.html" aria-current="page"> 
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../grammar/01_conceptual_model.html"> 
-<span class="menu-text">Core Theory</span></a>
+    <a class="nav-link" href="../../grammar/conceptual_model.html"> 
+<span class="menu-text">Grammar</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../grammar/macroblocks/01_intent.html"> 
-<span class="menu-text">Macro-Blocks</span></a>
+    <a class="nav-link" href="../../grammar/macroblocks/intent.html"> 
+<span class="menu-text">Blocks</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../grammar/substates/00_substate_grammar.html"> 
-<span class="menu-text">Sub-State Tags</span></a>
+    <a class="nav-link" href="../../grammar/substates/substate_grammar.html"> 
+<span class="menu-text">Tags</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../modules/character_reference.html"> 
-<span class="menu-text">Production Modules</span></a>
+    <a class="nav-link" href="../../modules/character_reference.html"> 
+<span class="menu-text">Modules</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../scripts/00_rules_of_thumb_and_patterns.html"> 
-<span class="menu-text">Examples</span></a>
+    <a class="nav-link" href="../../scripts/rules_of_thumb.html"> 
+<span class="menu-text">Scripts</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -301,7 +330,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../grammar/01_conceptual_model.html">1. Core Theory &amp; Grammar</a></li><li class="breadcrumb-item"><a href="../grammar/05_directorial_workflows.html">05. Directorial Workflows</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../grammar/macroblocks/intent.html">2. Macro-Block Specifications</a></li><li class="breadcrumb-item"><a href="../../grammar/macroblocks/execution.html">[EXECUTION] Timeline Engine</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -323,52 +352,52 @@ ul.task-list li input[type="checkbox"] {
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../index.html" class="sidebar-item-text sidebar-link">
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Overview &amp; Index</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
  <span class="menu-text">1. Core Theory &amp; Grammar</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../grammar/01_conceptual_model.html" class="sidebar-item-text sidebar-link">
+  <a href="../../grammar/conceptual_model.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">01. Conceptual Model &amp; State Math</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../grammar/02_block_rules.html" class="sidebar-item-text sidebar-link">
+  <a href="../../grammar/block_rules.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">02. Block Grammar &amp; Orthogonality</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../grammar/03_execution_director.html" class="sidebar-item-text sidebar-link">
+  <a href="../../grammar/execution_director.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">03. Execution Engine &amp; Directing</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../grammar/04_tag_taxonomy.html" class="sidebar-item-text sidebar-link">
+  <a href="../../grammar/tag_taxonomy.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">04. Tag Taxonomy Overview</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../grammar/05_directorial_workflows.html" class="sidebar-item-text sidebar-link active">
+  <a href="../../grammar/directorial_workflows.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">05. Directorial Workflows</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../grammar/06_script_supervisor_audit.html" class="sidebar-item-text sidebar-link">
+  <a href="../../grammar/script_supervisor_audit.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">06. Script Supervisor Audit Engine</span></a>
   </div>
 </li>
@@ -376,40 +405,40 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
  <span class="menu-text">2. Macro-Block Specifications</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../grammar/macroblocks/01_intent.html" class="sidebar-item-text sidebar-link">
+  <a href="../../grammar/macroblocks/intent.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">[INTENT] Global Objective</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../grammar/macroblocks/02_logic.html" class="sidebar-item-text sidebar-link">
+  <a href="../../grammar/macroblocks/logic.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">[LOGIC] Physical Guardrails</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../grammar/macroblocks/03_aesthetic.html" class="sidebar-item-text sidebar-link">
+  <a href="../../grammar/macroblocks/aesthetic.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">[AESTHETIC] Sensory Lookbook</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../grammar/macroblocks/04_opening.html" class="sidebar-item-text sidebar-link">
+  <a href="../../grammar/macroblocks/opening.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">[OPENING] First-Frame Canvas</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../grammar/macroblocks/05_execution.html" class="sidebar-item-text sidebar-link">
+  <a href="../../grammar/macroblocks/execution.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">[EXECUTION] Timeline Engine</span></a>
   </div>
 </li>
@@ -426,109 +455,109 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../grammar/substates/00_substate_grammar.html" class="sidebar-item-text sidebar-link">
+  <a href="../../grammar/substates/substate_grammar.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">00. Sub-State Grammar</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../grammar/substates/tag_cam.html" class="sidebar-item-text sidebar-link">
+  <a href="../../grammar/substates/tag_cam.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">[CAM] Optics, Moves &amp; Persistence</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../grammar/substates/tag_act.html" class="sidebar-item-text sidebar-link">
+  <a href="../../grammar/substates/tag_act.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">[ACT] Physical Performance</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../grammar/substates/tag_dialogue.html" class="sidebar-item-text sidebar-link">
+  <a href="../../grammar/substates/tag_dialogue.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">[DIAL] Spoken Dialogue &amp; Delivery</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../grammar/substates/tag_audio.html" class="sidebar-item-text sidebar-link">
+  <a href="../../grammar/substates/tag_audio.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">[AUDIO] / [SFX] Tactile Foley</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../grammar/substates/tag_music.html" class="sidebar-item-text sidebar-link">
+  <a href="../../grammar/substates/tag_music.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">[MUSIC] Instrumental Score</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../grammar/substates/tag_block.html" class="sidebar-item-text sidebar-link">
+  <a href="../../grammar/substates/tag_block.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">[BLOCK] Spatial Staging</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../grammar/substates/tag_axis.html" class="sidebar-item-text sidebar-link">
+  <a href="../../grammar/substates/tag_axis.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">[AXIS] 180° Line of Action</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../grammar/substates/tag_focus.html" class="sidebar-item-text sidebar-link">
+  <a href="../../grammar/substates/tag_focus.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">[FOCUS] Optical Depth of Field</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../grammar/substates/tag_light.html" class="sidebar-item-text sidebar-link">
+  <a href="../../grammar/substates/tag_light.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">[LIGHT] Dynamic Illumination</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../grammar/substates/tag_speed.html" class="sidebar-item-text sidebar-link">
+  <a href="../../grammar/substates/tag_speed.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">[SPEED] Temporal Dynamics</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../grammar/substates/tag_prop.html" class="sidebar-item-text sidebar-link">
+  <a href="../../grammar/substates/tag_prop.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">[PROP] Object Mechanics</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../grammar/substates/tag_crowd.html" class="sidebar-item-text sidebar-link">
+  <a href="../../grammar/substates/tag_crowd.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">[CROWD] Background Extras</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../grammar/substates/tag_env.html" class="sidebar-item-text sidebar-link">
+  <a href="../../grammar/substates/tag_env.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">[ENV] Atmospheric Physics</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../grammar/substates/tag_vfx.html" class="sidebar-item-text sidebar-link">
+  <a href="../../grammar/substates/tag_vfx.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">[VFX] Visual Effects</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../grammar/substates/tag_trans.html" class="sidebar-item-text sidebar-link">
+  <a href="../../grammar/substates/tag_trans.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">[TRANS] Continuous Transitions</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../grammar/substates/tag_state.html" class="sidebar-item-text sidebar-link">
+  <a href="../../grammar/substates/tag_state.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">[STATE IN / OUT] Boundary Locks</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../grammar/substates/tag_custom_protocol.html" class="sidebar-item-text sidebar-link">
+  <a href="../../grammar/substates/tag_custom_protocol.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Custom Tag Declaration Protocol</span></a>
   </div>
 </li>
@@ -545,25 +574,25 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../modules/character_reference.html" class="sidebar-item-text sidebar-link">
+  <a href="../../modules/character_reference.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Character Reference Binding (<span class="citation" data-cites="actor">@actor</span>)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../modules/seedance25_syntax.html" class="sidebar-item-text sidebar-link">
+  <a href="../../modules/seedance25_syntax.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Seedance 2.5 Syntax ({dialogue}, <sfx>)</sfx></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../modules/token_mapping.html" class="sidebar-item-text sidebar-link">
+  <a href="../../modules/token_mapping.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Aesthetic Token Mapping (LOC01)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../modules/video_continuation.html" class="sidebar-item-text sidebar-link">
+  <a href="../../modules/video_continuation.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Multi-Clip Video Continuation (<span class="citation" data-cites="video1">@video1</span>)</span></a>
   </div>
 </li>
@@ -580,31 +609,31 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../scripts/00_rules_of_thumb_and_patterns.html" class="sidebar-item-text sidebar-link">
+  <a href="../../scripts/rules_of_thumb.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Rules of Thumb &amp; Line Patterns</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../scripts/01_baseline_cinema_script.html" class="sidebar-item-text sidebar-link">
+  <a href="../../scripts/baseline_cinema_script.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Exhibit 1: Baseline Cinema (Horror POV)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../scripts/02_seedance25_dialogue_script.html" class="sidebar-item-text sidebar-link">
+  <a href="../../scripts/seedance25_dialogue_script.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Exhibit 2: Seedance 2.5 Dialogue (Laundromat)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../scripts/03_video_continuation_script.html" class="sidebar-item-text sidebar-link">
+  <a href="../../scripts/video_continuation_script.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Exhibit 3: Video Continuation (Auditorium)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../scripts/04_token_mapping_script.html" class="sidebar-item-text sidebar-link">
+  <a href="../../scripts/token_mapping_script.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Exhibit 4: Token Mapping (Symmetrical Comedy)</span></a>
   </div>
 </li>
@@ -621,7 +650,7 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../CHANGELOG.html" class="sidebar-item-text sidebar-link">
+  <a href="../../CHANGELOG.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Changelog (v0.1.0)</span></a>
   </div>
 </li>
@@ -637,139 +666,160 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#directorial-workflows-density-profiles-pipeline-standards" id="toc-directorial-workflows-density-profiles-pipeline-standards" class="nav-link active" data-scroll-target="#directorial-workflows-density-profiles-pipeline-standards">05 — Directorial Workflows, Density Profiles &amp; Pipeline Standards</a>
+  <li><a href="#block-specification-execution" id="toc-block-specification-execution" class="nav-link active" data-scroll-target="#block-specification-execution">Block Specification: [EXECUTION]</a>
   <ul class="collapse">
-  <li><a href="#directorial-specification-ambiguity-resolution" id="toc-directorial-specification-ambiguity-resolution" class="nav-link" data-scroll-target="#directorial-specification-ambiguity-resolution">1. Directorial Specification &amp; Ambiguity Resolution</a>
-  <ul class="collapse">
-  <li><a href="#the-directorial-decision-threshold" id="toc-the-directorial-decision-threshold" class="nav-link" data-scroll-target="#the-directorial-decision-threshold">The Directorial Decision Threshold</a></li>
-  </ul></li>
-  <li><a href="#script-density-profiles-compilation-modes" id="toc-script-density-profiles-compilation-modes" class="nav-link" data-scroll-target="#script-density-profiles-compilation-modes">2. Script Density Profiles &amp; Compilation Modes</a>
-  <ul class="collapse">
-  <li><a href="#profile-specifications" id="toc-profile-specifications" class="nav-link" data-scroll-target="#profile-specifications">Profile Specifications:</a></li>
-  </ul></li>
-  <li><a href="#pipeline-integration-pre-flight-verification" id="toc-pipeline-integration-pre-flight-verification" class="nav-link" data-scroll-target="#pipeline-integration-pre-flight-verification">3. Pipeline Integration &amp; Pre-Flight Verification</a></li>
+  <li><a href="#purpose-functional-role" id="toc-purpose-functional-role" class="nav-link" data-scroll-target="#purpose-functional-role">1. Purpose &amp; Functional Role</a></li>
+  <li><a href="#formatting-line-architecture" id="toc-formatting-line-architecture" class="nav-link" data-scroll-target="#formatting-line-architecture">2. Formatting &amp; Line Architecture</a></li>
+  <li><a href="#the-first-macro-state-anchor-rule-s_0-to-s_1" id="toc-the-first-macro-state-anchor-rule-s_0-to-s_1" class="nav-link" data-scroll-target="#the-first-macro-state-anchor-rule-s_0-to-s_1">3. The First Macro-State Anchor Rule (<span class="math inline">\(S_0 \to S_1\)</span>)</a></li>
+  <li><a href="#timeline-mechanics-forward-state-flow" id="toc-timeline-mechanics-forward-state-flow" class="nav-link" data-scroll-target="#timeline-mechanics-forward-state-flow">4. Timeline Mechanics &amp; Forward State Flow</a></li>
+  <li><a href="#detail-inference-levels" id="toc-detail-inference-levels" class="nav-link" data-scroll-target="#detail-inference-levels">5. Detail Inference Levels</a></li>
+  <li><a href="#dedicated-execution-subsystem-companion-specifications" id="toc-dedicated-execution-subsystem-companion-specifications" class="nav-link" data-scroll-target="#dedicated-execution-subsystem-companion-specifications">6. Dedicated Execution Subsystem &amp; Companion Specifications</a></li>
+  <li><a href="#prohibited-anti-patterns-what-to-avoid" id="toc-prohibited-anti-patterns-what-to-avoid" class="nav-link" data-scroll-target="#prohibited-anti-patterns-what-to-avoid">7. Prohibited Anti-Patterns &amp; What to Avoid</a></li>
+  <li><a href="#system-mechanism-upstream-relations" id="toc-system-mechanism-upstream-relations" class="nav-link" data-scroll-target="#system-mechanism-upstream-relations">8. System Mechanism &amp; Upstream Relations</a></li>
   </ul></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../grammar/01_conceptual_model.html">1. Core Theory &amp; Grammar</a></li><li class="breadcrumb-item"><a href="../grammar/05_directorial_workflows.html">05. Directorial Workflows</a></li></ol></nav></header>
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../grammar/macroblocks/intent.html">2. Macro-Block Specifications</a></li><li class="breadcrumb-item"><a href="../../grammar/macroblocks/execution.html">[EXECUTION] Timeline Engine</a></li></ol></nav></header>
 
 
 
 
 
-<section id="directorial-workflows-density-profiles-pipeline-standards" class="level1">
-<h1>05 — Directorial Workflows, Density Profiles &amp; Pipeline Standards</h1>
-<p>This module governs production workflows, ambiguity resolution thresholds, script density profiles, and pipeline integration standards for the Auteur Script framework.</p>
+<section id="block-specification-execution" class="level1">
+<h1>Block Specification: [EXECUTION]</h1>
+<p><strong>Block Header</strong>: <code>[EXECUTION]</code><br>
+<strong>Parent Pillar</strong>: EXECUTION (The Kinetic Flow)<br>
+<strong>Production Phase</strong>: Phase 2: EXECUTION (Kinetic Production / Rolling Camera)<br>
+<strong>Placement</strong>: Block 5 (The Temporal State-Transition Engine)</p>
 <hr>
-<section id="directorial-specification-ambiguity-resolution" class="level2">
-<h2 class="anchored" data-anchor-id="directorial-specification-ambiguity-resolution">1. Directorial Specification &amp; Ambiguity Resolution</h2>
-<p>When transforming rough narrative treatments, treatments, or screenplays into production-ready Auteur Scripts, creators and automated prompt compilers must balance precise spatial specifications against unnecessary creative friction.</p>
-<section id="the-directorial-decision-threshold" class="level3">
-<h3 class="anchored" data-anchor-id="the-directorial-decision-threshold">The Directorial Decision Threshold</h3>
-<p>Resolve creative ambiguities using the following decision matrix:</p>
+<section id="purpose-functional-role" class="level2">
+<h2 class="anchored" data-anchor-id="purpose-functional-role">1. Purpose &amp; Functional Role</h2>
+<p><code>[EXECUTION]</code> delivers the continuity-aware timeline of visual and auditory moments. It translates the static directorial staging established in Phase 1 into an unbroken sequence of <strong>Macro-States</strong> (<span class="math inline">\(S_1 \mapsto S_2 \dots \mapsto S_n\)</span>).</p>
+<p>Under the core philosophy of <strong>“Boundaries, Not Handcuffs,”</strong> <code>[EXECUTION]</code> defines the structural boundary conditions for each beat, allowing the human director to mentally track pacing while giving the visual reasoning layer the creative freedom to render fluid motion, physical weight, and natural performance arcs between states without unprompted drift or hallucination.</p>
+<hr>
+</section>
+<section id="formatting-line-architecture" class="level2">
+<h2 class="anchored" data-anchor-id="formatting-line-architecture">2. Formatting &amp; Line Architecture</h2>
+<ul>
+<li><strong>Header</strong>: <code>[EXECUTION]</code> on its own line.</li>
+<li><strong>Line Structure</strong>: Exactly <strong>one Macro-State per line</strong>.</li>
+<li><strong>Human Pre-Visualization Unit</strong>: Line breaks represent cognitive reading units for human mental simulation. Breaking actions across lines prevents dense walls of text and allows creators to mentally simulate the pacing of the scene line-by-line before generation.</li>
+<li><strong>Chaining Operator (<code>-&gt;</code>)</strong>: Micro-events occurring chronologically within a single Macro-State are chained from left to right using <code>-&gt;</code>.</li>
+<li><strong>Tag Discipline</strong>:
+<ul>
+<li>Sub-States begin with a single-dimension coordinate tag (e.g., <code>[CAM]</code>, <code>[BLOCK]</code>, <code>[ACT]</code>, <code>[AUDIO]</code>).</li>
+<li>Tags are labels only; descriptive text follows outside the bracket with a single space.</li>
+<li>Square-bracket tags are mandatory by default and may only be omitted if the user explicitly commands <code>"tagless"</code> or <code>"strip tags"</code>.</li>
+</ul></li>
+</ul>
+<hr>
+</section>
+<section id="the-first-macro-state-anchor-rule-s_0-to-s_1" class="level2">
+<h2 class="anchored" data-anchor-id="the-first-macro-state-anchor-rule-s_0-to-s_1">3. The First Macro-State Anchor Rule (<span class="math inline">\(S_0 \to S_1\)</span>)</h2>
+<p>The very first line of <code>[EXECUTION]</code> (<span class="math inline">\(S_1\)</span>) is <strong>strictly bound to the ground-truth canvas established in <code>[OPENING]</code> (<span class="math inline">\(S_0\)</span>)</strong>:</p>
+<p><span class="math display">\[\text{[OPENING]} \equiv S_0 \implies S_1 = f(S_0 \mid \text{STAGING})\]</span></p>
+<blockquote class="blockquote">
+<p>[!IMPORTANT] <strong>The Zero-Jump Law</strong>: 1. <strong>Initial Tag Declaration</strong>: Because <code>[OPENING]</code> is written in tagless prose, Line 1 of <code>[EXECUTION]</code> must open with a bracketed <code>[CAM]</code> tag (or named anchor <code>[CAM 01]</code>) declaring the <strong>exact shot size, lens angle, and perspective established in <code>[OPENING]</code></strong>. 2. <strong>Zero Spatial or Optical Jump</strong>: Line 1 cannot jump-cut to a new angle, change camera distance, or swap character frame coordinates relative to <span class="math inline">\(S_0\)</span>. 3. <strong>Prop Grip Continuity</strong>: Any held object established in <span class="math inline">\(S_0\)</span> (e.g., <em>“holding key in right hand”</em>) must serve as the physical origin point for kinetic actions on Line 1. 4. <strong>Posture &amp; Eyeline Lock</strong>: Initial body postures (seated, standing, slouched) and gaze directions on Line 1 must inherit directly from <span class="math inline">\(S_0\)</span>.</p>
+</blockquote>
+<hr>
+</section>
+<section id="timeline-mechanics-forward-state-flow" class="level2">
+<h2 class="anchored" data-anchor-id="timeline-mechanics-forward-state-flow">4. Timeline Mechanics &amp; Forward State Flow</h2>
+<p><span class="math display">\[\begin{aligned}
+S_0 \ (\text{[OPENING]}) &amp;\implies S_1 \ (\text{Execution Line 1}) \\
+S_1 &amp;\implies S_2 \ (\text{Execution Line 2}) \\
+&amp;\ \ \vdots \\
+S_{n-1} &amp;\implies S_n \ (\text{Execution Line } n)
+\end{aligned}\]</span></p>
 <ol type="1">
-<li><strong>Explicit Specification Required</strong>: Explicitly define and lock parameters only when ambiguity would directly break visual continuity or spatial reasoning:
-<ul>
-<li><em>Spatial Geography &amp; Layout</em>: Relative positions of key set pieces, doors, and permanent landmarks.</li>
-<li><em>Character Count &amp; Relationships</em>: Active participants vs.&nbsp;off-screen entities.</li>
-<li><em>Key Prop Lifecycle</em>: Critical held objects, hand allocations (left vs.&nbsp;right), and handoffs.</li>
-<li><em>Primary 180-Degree Line of Action</em>: The imaginary axis between interacting subjects.</li>
-<li><em>Target Format / Medium</em>: Visual medium, film stock, or aspect ratio feel.</li>
-</ul></li>
-<li><strong>Cinematic Default Inference</strong>: If parameters are unspecified and non-critical, safely infer standard cinematic defaults rather than stalling pre-production:
-<ul>
-<li>Eye-level lens perspective with natural focal falloff.</li>
-<li>Grounded, motivated three-point lighting consistent with the environment.</li>
-<li>Natural, restrained physical acting adhering to the “Literal Over Literary” mandate.</li>
-<li>Realistic spatial separation across <code>frame-left</code>, <code>frame-center</code>, and <code>frame-right</code>.</li>
-</ul></li>
+<li><strong>Sequential State Inheritance</strong>: Each subsequent Macro-State line inherits the terminal visible condition, held objects, and camera position of the preceding line unless an explicit transformation is commanded.</li>
+<li><strong>Same-Camera Multi-Line Pacing</strong>: Multiple consecutive Macro-State lines frequently share the same camera setup (e.g., repeating <code>[CAM 01]</code> across 2–4 lines) to pace out micro-actions, subtle eye shifts, or dialogue exchanges cleanly.</li>
+<li><strong>Camera Transitions &amp; Cuts</strong>: Declare a new camera coordinate (e.g., <code>[CAM 02]</code>) only when changing lens framing, switching coverage, or executing a motivated cut.</li>
 </ol>
 <hr>
 </section>
+<section id="detail-inference-levels" class="level2">
+<h2 class="anchored" data-anchor-id="detail-inference-levels">5. Detail Inference Levels</h2>
+<p>Select the appropriate line density based on scene complexity:</p>
+<ul>
+<li><strong>Default Format</strong> (Core Triad): For standard single-subject or simple kinetic beats:<br>
+<code>[CAM] ... -&gt; [ACT] ... -&gt; [AUDIO] ...</code></li>
+<li><strong>Hybrid Format</strong> (Spatial &amp; Axis Anchoring): For multi-character dialogue and strict screen direction tracking:<br>
+<code>[CAM] ... [AXIS] ... -&gt; [BLOCK] ... -&gt; [ACT] ... -&gt; [AUDIO] ...</code></li>
+<li><strong>Expanded Format</strong> (State-Locked): For critical prop transfers, continuous physical transformations, or high-stakes continuity pivots:<br>
+<code>[CAM] ... [AXIS] ... [STATE IN] ... -&gt; [BLOCK] ... -&gt; [ACT] ... -&gt; [STATE OUT] ... -&gt; [AUDIO] ...</code></li>
+</ul>
+<hr>
 </section>
-<section id="script-density-profiles-compilation-modes" class="level2">
-<h2 class="anchored" data-anchor-id="script-density-profiles-compilation-modes">2. Script Density Profiles &amp; Compilation Modes</h2>
-<p>The framework supports multiple script density profiles tailored to different stages of production, context window budgets, or rendering pipelines:</p>
+<section id="dedicated-execution-subsystem-companion-specifications" class="level2">
+<h2 class="anchored" data-anchor-id="dedicated-execution-subsystem-companion-specifications">6. Dedicated Execution Subsystem &amp; Companion Specifications</h2>
+<p><code>[EXECUTION]</code> serves as the Macro-Block container for Phase 2. The internal craft, visual blocking, taxonomy, and atomic coordinate rules are modularly specified across dedicated companion documents:</p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
 <thead>
 <tr class="header">
-<th>Density Profile</th>
-<th>Directorial Scope &amp; Characteristics</th>
-<th>Ideal Use Case</th>
+<th>Directorial Dimension</th>
+<th>Dedicated Specification Document</th>
+<th>Directorial Scope</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>Full Expanded Profile</strong></td>
-<td>Maximum structural precision. Deploys explicit <code>[BLOCK]</code>, <code>[AXIS]</code>, and <code>[STATE IN/OUT]</code> tags across all key beats.</td>
-<td>Complex multi-character scenes, high-stakes prop transfers, or strict continuity coverage.</td>
+<td><strong>Macro-Block Rules &amp; Grammar</strong></td>
+<td><a href="../../grammar/block_rules.html">block_rules.md</a></td>
+<td>3 Core Pillars, Staging vs.&nbsp;Execution phases, and the Block Extension Principle.</td>
 </tr>
 <tr class="even">
-<td><strong>Standard Baseline Profile</strong></td>
-<td>Balanced Core Triad pacing (<code>[CAM] -&gt; [ACT] -&gt; [AUDIO]</code>) with selective Tier 2 tags (<code>[BLOCK]</code>, <code>[LIGHT]</code>, <code>[FOCUS]</code>).</td>
-<td>General dramatic scenes, action beats, and standard cinematic sequences.</td>
+<td><strong>Directorial Theory &amp; Staging</strong></td>
+<td><a href="../../grammar/execution_director.html">execution_director.md</a></td>
+<td>Screen geography (<code>Frame-L/C/R</code>, <code>FG/MG/BG</code>), 180° axis, Literal Over Literary performance translation, and the Repetition Mandate for continuity.</td>
 </tr>
 <tr class="odd">
-<td><strong>Concise / Compressed Profile</strong></td>
-<td>Condensed <code>[AESTHETIC]</code> descriptors and merged action beats into streamlined Macro-States.</td>
-<td>Rapid prototyping, early ideation, or token-constrained pipelines.</td>
+<td><strong>Tag Taxonomy &amp; Hierarchy</strong></td>
+<td><a href="../../grammar/tag_taxonomy.html">tag_taxonomy.md</a></td>
+<td>3-tier tag hierarchy overview, Macro-Block vs.&nbsp;Sub-State disambiguation, and tag routing.</td>
 </tr>
 <tr class="even">
-<td><strong>Tagless Profile</strong></td>
-<td>Strips square-bracket category labels while preserving the exact sequential <code>-&gt;</code> timeline flow.</td>
-<td>Minimalist pipelines or human screenplay reading formats.</td>
+<td><strong>Atomic Sub-State Grammar</strong></td>
+<td><a href="../../grammar/substates/substate_grammar.html">substate_grammar.md</a></td>
+<td>Single-dimension law, chaining syntax, and atomic tag standards.</td>
 </tr>
 <tr class="odd">
-<td><strong>Diagnostic Audit Mode</strong></td>
-<td>Compiles the complete Auteur Script paired with an explicit <strong>Script Supervisor Audit Report</strong> evaluating the 5 audit lenses.</td>
-<td>Pre-flight quality gates, automated testing, and continuity auditing.</td>
+<td><strong>Individual Tag Specifications</strong></td>
+<td><a href="../../grammar/substates/substate_grammar.html">grammar/substates/</a></td>
+<td>1-to-1 dedicated coordinate specs (<code>tag_cam.md</code>, <code>tag_act.md</code>, <code>tag_dialogue.md</code>, <code>tag_audio.md</code>, <code>tag_block.md</code>, <code>tag_prop.md</code>, etc.).</td>
 </tr>
 </tbody>
 </table>
-<section id="profile-specifications" class="level3">
-<h3 class="anchored" data-anchor-id="profile-specifications">Profile Specifications:</h3>
-<section id="full-expanded-profile" class="level4">
-<h4 class="anchored" data-anchor-id="full-expanded-profile">1. Full Expanded Profile</h4>
-<pre class="text"><code>[CAM 01] MS, eye-level, fixed side profile [AXIS] screen-left [STATE IN] Samira seated frame-left -&gt; [BLOCK] Samira frame-left, Felix frame-right -&gt; [ACT] Samira retrieves brass keys with right hand -&gt; [STATE OUT] keys resting over Felix's open palm -&gt; [AUDIO] faint metallic jingle</code></pre>
-</section>
-<section id="standard-baseline-profile-core-triad" class="level4">
-<h4 class="anchored" data-anchor-id="standard-baseline-profile-core-triad">2. Standard Baseline Profile (Core Triad)</h4>
-<pre class="text"><code>[CAM 01] MS, eye-level, fixed side profile -&gt; [ACT] Samira retrieves brass keys with right hand -&gt; [AUDIO] faint metallic jingle</code></pre>
-</section>
-<section id="tagless-profile" class="level4">
-<h4 class="anchored" data-anchor-id="tagless-profile">3. Tagless Profile</h4>
-<pre class="text"><code>MCU, eye-level, fixed side profile -&gt; Samira stares blankly forward -&gt; Dryer drums spin continuously behind them.
-MCU, eye-level, fixed side profile -&gt; Samira shifts her head slightly -&gt; SAMIRA: "It feels so quiet in here." -&gt; Samira blinks slowly at the spinning laundry.</code></pre>
-</section>
-<section id="sub-state-compression-mode" class="level4">
-<h4 class="anchored" data-anchor-id="sub-state-compression-mode">4. Sub-State Compression Mode</h4>
-<p>Merges multiple adjacent Sub-States of the same category within a single Macro-State line into denser, unified expressions without altering other dimensions.</p>
 <hr>
 </section>
-</section>
-</section>
-<section id="pipeline-integration-pre-flight-verification" class="level2">
-<h2 class="anchored" data-anchor-id="pipeline-integration-pre-flight-verification">3. Pipeline Integration &amp; Pre-Flight Verification</h2>
-<p>Prior to dispatching an Auteur Script to a reasoning-based video generation engine:</p>
-<ol type="1">
-<li><strong>Pre-Flight State Ledger Construction</strong>: Internally map the scene topology (Continuous Real-Time, Cross-Cut, Montage, Spatial Journey), 180° line of action, and prop matrix as defined in <a href="../grammar/06_script_supervisor_audit.html">06_script_supervisor_audit.md</a>.</li>
-<li><strong>Automated Audit Execution</strong>: Verify the script against the <strong>5 Script Supervisor Audit Lenses</strong>:
+<section id="prohibited-anti-patterns-what-to-avoid" class="level2">
+<h2 class="anchored" data-anchor-id="prohibited-anti-patterns-what-to-avoid">7. Prohibited Anti-Patterns &amp; What to Avoid</h2>
 <ul>
-<li><em>Lens 1: Spatial Geography, Axis &amp; Optics</em></li>
-<li><em>Lens 2: Temporal Logic, Framerate &amp; Physical Degradation</em></li>
-<li><em>Lens 3: Prop &amp; Inventory State Machine</em></li>
-<li><em>Lens 4: Acoustic &amp; Dialogue Architecture</em></li>
-<li><em>Lens 5: Block &amp; Grammar Orthogonality</em></li>
+<li>❌ <strong>Unanchored First Line</strong>: Never open Line 1 with a camera angle, character position, or prop allocation that contradicts <code>[OPENING]</code>.</li>
+<li>❌ <strong>Meta-Prompt Bleed</strong>: Never include instructions about video length, script formatting, or pacing advice inside execution lines (e.g., avoid <em>“Shot 1 lasts 4 seconds”</em> or <em>“Make this scene dramatic”</em>).</li>
+<li>❌ <strong>Dense Wall-of-Text Paragraphs</strong>: Never combine multiple distinct camera setups or unrelated action beats into a single unformatted block of text.</li>
+<li>❌ <strong>Prop Ghosting &amp; Hand Amnesia</strong>: Never assume the model remembers which hand holds an object across cuts; explicitly re-state critical held props across shots until they are set down.</li>
+<li>❌ <strong>Abstract Literary Feelings</strong>: Avoid directing non-observable emotions (e.g., <em>“Samira feels betrayed”</em>); direct observable physical anatomy, micro-expressions, posture, and breath rate.</li>
+</ul>
+<hr>
+</section>
+<section id="system-mechanism-upstream-relations" class="level2">
+<h2 class="anchored" data-anchor-id="system-mechanism-upstream-relations">8. System Mechanism &amp; Upstream Relations</h2>
+<p><span class="math display">\[S_n = f(S_{n-1} \mid \text{STAGING})\]</span></p>
+<p><span class="math display">\[\text{STAGING} = \langle \text{INTENT}, \text{LOGIC}, \text{AESTHETIC}, S_0 \rangle\]</span></p>
+<ul>
+<li><strong>State System Role</strong>: Acts as the <strong>Dynamic State-Transition Trajectory (<span class="math inline">\(S_1 \mapsto \dots \mapsto S_n\)</span>)</strong>, driving the temporal evolution of the scene frame-by-frame.</li>
+<li><strong>Upstream Input</strong>:
+<ul>
+<li><strong>From <code>[INTENT]</code></strong>: Inherits dramatic stakes, tone, and canonical character identities.</li>
+<li><strong>From <code>[LOGIC]</code></strong>: Bounded by invariant spatial rules (180° axis, prop permanence, physical degradation).</li>
+<li><strong>From <code>[AESTHETIC]</code></strong>: Grounded in the static lookbook (palette, baseline lighting, room tone, wardrobe tokens).</li>
+<li><strong>From <code>[OPENING]</code></strong>: Initialized directly from the frozen ground-truth frame <span class="math inline">\(S_0\)</span>.</li>
 </ul></li>
-<li><strong>Format Integrity Lock</strong>: Ensure the script payload is formatted in pure plain text, with block headers on their own lines, Sub-States chained with <code>-&gt;</code>, and zero Markdown formatting embedded inside the script payload.</li>
-</ol>
+<li><strong>Output Role</strong>: Produces the final, continuity-locked instruction sequence verified by the human director and executed by the visual reasoning engine.</li>
+</ul>
 
 
 </section>
@@ -1191,13 +1241,13 @@ MCU, eye-level, fixed side profile -&gt; Samira shifts her head slightly -&gt; S
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../grammar/04_tag_taxonomy.html" class="pagination-link" aria-label="04. Tag Taxonomy Overview">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">04. Tag Taxonomy Overview</span>
+      <a href="../../grammar/macroblocks/opening.html" class="pagination-link" aria-label="[OPENING] First-Frame Canvas">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">[OPENING] First-Frame Canvas</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../grammar/06_script_supervisor_audit.html" class="pagination-link" aria-label="06. Script Supervisor Audit Engine">
-        <span class="nav-page-text">06. Script Supervisor Audit Engine</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../../grammar/substates/substate_grammar.html" class="pagination-link" aria-label="00. Sub-State Grammar">
+        <span class="nav-page-text">00. Sub-State Grammar</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1206,5 +1256,5 @@ MCU, eye-level, fixed side profile -&gt; Samira shifts her head slightly -&gt; S
 
 
 
-<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

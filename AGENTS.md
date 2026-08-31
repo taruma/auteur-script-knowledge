@@ -21,7 +21,7 @@ This document establishes the collaboration protocol, architectural evaluation l
 
 > [!IMPORTANT]
 > **Mandatory `FRAMEWORK_INTENT.md` & `grammar/` Ground-Truth Verification**:
-> In **every interaction**, before discussing concepts, answering theoretical questions, proposing structural changes, or authoring documentation, the AI agent **MUST actively inspect and verify against [`FRAMEWORK_INTENT.md`](FRAMEWORK_INTENT.md)** (the core thesis, human pre-visualization North Star, and negative boundary matrix) and the current active theory files in **`grammar/`** (`01_conceptual_model.md`, `02_block_rules.md`, `03_execution_director.md`, `04_tag_taxonomy.md`, `05_directorial_workflows.md`, `06_script_supervisor_audit.md`).
+> In **every interaction**, before discussing concepts, answering theoretical questions, proposing structural changes, or authoring documentation, the AI agent **MUST actively inspect and verify against [`FRAMEWORK_INTENT.md`](FRAMEWORK_INTENT.md)** (the core thesis, human pre-visualization North Star, and negative boundary matrix) and the current active theory files in **`grammar/`** (`conceptual_model.md`, `block_rules.md`, `execution_director.md`, `tag_taxonomy.md`, `directorial_workflows.md`, `script_supervisor_audit.md`).
 > The framework evolves rapidly; **never rely on static assumptions, cached memory, or unverified priors.**
 
 ### Layer Responsibility Matrix
@@ -74,19 +74,19 @@ When adding a new specialized coordinate tag `tag_<name>.md`:
    - Delimiter & Parameter Grammar (e.g., chaining `->`, values, syntax)
    - Good vs. Bad Directorial Practice (Before & After comparison)
    - Interaction & Isolation with Other Coordinates
-   - Relative Links to `00_substate_grammar.md` and `../04_tag_taxonomy.md`
-2. **Register Manifests**: Link in `grammar/04_tag_taxonomy.md`, `README.md`, and add to `_quarto.yml` under `3. Sub-State Coordinate Tags`.
+   - Relative Links to `substate_grammar.md` and `../tag_taxonomy.md`
+2. **Register Manifests**: Link in `grammar/tag_taxonomy.md`, `README.md`, and add to `_quarto.yml` under `3. Sub-State Coordinate Tags`.
 
 ### Workflow C: Authoring Macro-Blocks (`grammar/macroblocks/`)
-When declaring a new structural container `0X_<name>.md`:
+When declaring a new structural container `<name>.md`:
 1. **Mandatory Block Document Structure**:
-   - Title: `# 0X — [BLOCK_NAME] Specifications`
+   - Title: `# Block Specification: [BLOCK_NAME]`
    - Parent Pillar (Intent, Aesthetic, or Execution) & Phase Assignment (Staging vs. Execution)
    - Directorial Purpose & Objective Function
    - Block Extension Principle (Orthogonality guardrails)
    - Syntax Specification & Field Structure
    - Common Anti-Patterns & Repair Recipes
-2. **Register Manifests**: Link in `grammar/02_block_rules.md`, `README.md`, and add to `_quarto.yml` under `2. Macro-Block Specifications`.
+2. **Register Manifests**: Link in `grammar/block_rules.md`, `README.md`, and add to `_quarto.yml` under `2. Macro-Block Specifications`.
 
 ### Workflow D: Authoring Production Modules (`modules/`)
 When documenting a production module `<name>.md`:
@@ -125,7 +125,7 @@ When adding a verified production script exhibit:
    - Breakdown of Staging vs. Execution techniques.
    - Relative Markdown links to relevant `../grammar/macroblocks/*`, `../grammar/substates/*`, or `../modules/*` files.
    ```
-2. **Register Manifests**: Add to `scripts/00_rules_of_thumb_and_patterns.md`, `_quarto.yml` under `5. Reference Examples Gallery`, and `README.md`.
+2. **Register Manifests**: Add to `scripts/rules_of_thumb.md`, `_quarto.yml` under `5. Reference Examples Gallery`, and `README.md`.
 
 ---
 
@@ -133,7 +133,7 @@ When adding a verified production script exhibit:
 
 When editing or creating documentation files:
 1. **Consult Workspace Skills**: Consult `.agents/skills/quarto-authoring` for Quarto markup, callout boxes (`> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`), cross-references, Mermaid diagrams, and LaTeX math formatting.
-2. **Preserve Relative Markdown Links**: Intra-document links must strictly use relative markdown paths (e.g., `[tag_cam.md](grammar/substates/tag_cam.md)` or `[01_intent.md](grammar/macroblocks/01_intent.md)`). Quarto automatically resolves these to valid HTML paths during compilation.
+2. **Preserve Relative Markdown Links**: Intra-document links must strictly use relative markdown paths (e.g., `[tag_cam.md](grammar/substates/tag_cam.md)` or `[intent.md](grammar/macroblocks/intent.md)`). Quarto automatically resolves these to valid HTML paths during compilation.
 3. **CLI & Build Verification Policy**:
    - **Do NOT run full site render automatically**: Never run `quarto render` or `quarto render --to html` across the whole site on routine file edits.
    - **Targeted Single-File Check (If needed)**: If validating LaTeX math, complex callouts, or layout for an edited document, compile only that specific file (e.g., `quarto render path/to/file.md`).
