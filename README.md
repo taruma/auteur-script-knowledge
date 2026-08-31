@@ -28,7 +28,8 @@ Auteur Script structures every scene by separating classical pre-production setu
 The official documentation is organized into five modular layers, hosted interactively on the [Auteur Script Documentation Website](https://taruma.github.io/auteur-script-knowledge):
 
 ### 1. Theory & Grammar ([Overview](grammar/overview.qmd))
-- [Conceptual Model & State Math](grammar/conceptual_model.md) — Foundational state machine equations ($S_n = f(S_{n-1} \mid \text{STAGING})$), vector inheritance, and delta updates.
+- [Conceptual Model & State Math](grammar/conceptual_model.qmd) — Foundational state machine equations ($S_n = f(S_{n-1} \mid \text{STAGING})$), vector inheritance, and delta updates.
+- [Master Glossary](grammar/glossary.qmd) — Comprehensive master dictionary and definitions across all 4 framework categories.
 - [Block Grammar & Orthogonality](grammar/block_rules.md) — The 3 Core Pillars, Staging vs. Execution phase separation, and the Block Extension Principle.
 - [Execution Engine & Directing](grammar/execution_director.md) — Cinematography standards, visual blocking zones, 180° line of action, and the repetition mandate.
 - [Tag Taxonomy Overview](grammar/tag_taxonomy.md) — 3-Tier classification system and Block vs. Tag disambiguation.

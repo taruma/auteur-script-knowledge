@@ -95,7 +95,7 @@ When continuing an existing clip:
 ## 6. Related Directorial Specifications
 
 - [block_rules.md](../block_rules.md) — Macro-Block grammar, 3 pillars, and orthogonality principles.
-- [conceptual_model.md](../conceptual_model.md) — Foundational conceptual model and state mathematics ($S_n = f(S_{n-1} \mid \text{STAGING})$).
+- [conceptual_model.qmd](../conceptual_model.qmd) — Foundational conceptual model and state mathematics ($S_n = f(S_{n-1} \mid \text{STAGING})$).
 - [logic.md](logic.md) — Physical guardrails and reasoning-layer constraints following `[INTENT]`.
 - [character_reference.md](../../modules/character_reference.md) — Multimodal character and voice binding in `[INTENT]`.
 - [video_continuation.md](../../modules/video_continuation.md) — Sequence continuation declarations and `@video1` binding.

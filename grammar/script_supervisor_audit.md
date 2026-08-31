@@ -154,7 +154,8 @@ When the creator explicitly requests an audit using commands such as *"Audit"*, 
 
 ## 6. Related Directorial Theory & Reference Exhibits
 
-- [conceptual_model.md](conceptual_model.md) — Foundational state math ($S_n = f(S_{n-1})$) and directorial terminology.
+- [conceptual_model.qmd](conceptual_model.qmd) — Foundational state math ($S_n = f(S_{n-1})$) and directorial terminology.
+- [glossary.qmd](glossary.qmd) — Master framework dictionary and definitions.
 - [block_rules.md](block_rules.md) — Macro-Block grammar, staging vs. execution phases, and orthogonality principles.
 - [execution_director.md](execution_director.md) — Directorial staging, repetition mandate, and literal-over-literary translation.
 - [directorial_workflows.md](directorial_workflows.md) — Script density profiles and diagnostic audit execution.

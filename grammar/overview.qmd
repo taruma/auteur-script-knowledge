@@ -55,11 +55,12 @@ To understand how these concepts operate together on a production level, explore
 
 | Chapter | Directorial Topic | Core Focus & Key Takeaway |
 |---|---|---|
-| **01. [Conceptual Model](conceptual_model.md)** | State Math & Timeline Logic | Formulates the $S_n = f(S_{n-1} \mid \text{STAGING})$ state engine and causal transition mechanics. |
-| **02. [Block Grammar](block_rules.md)** | 3 Pillars & Orthogonality | Establishes the 3 Core Pillars (Intent, Aesthetic, Execution) and the Block Extension Principle. |
-| **03. [Execution Engine](execution_director.md)** | Timeline Execution | Governs beat-by-beat directing, vector pacing, and line rhythms inside `[EXECUTION]`. |
-| **04. [Tag Taxonomy](tag_taxonomy.md)** | Coordinate Organization | Explains the 3-tier coordinate structure and disambiguates Macro-Blocks from Sub-State tags. |
-| **05. [Directorial Workflows](directorial_workflows.md)** | Pre-Visualization Cycles | Demonstrates the iterative mental staging loop (Intent $\to$ Staging $\to$ Directing $\to$ Audit). |
-| **06. [Supervisor Audit Engine](script_supervisor_audit.md)** | Continuity & Quality Control | Systematic audit lenses to detect hallucination drift, axis crossing, and token bloat. |
+| **01. [Conceptual Model](conceptual_model.qmd)** | State Math & Timeline Logic | Formulates the $S_n = f(S_{n-1} \mid \text{STAGING})$ state engine and causal transition mechanics. |
+| **02. [Master Glossary](glossary.qmd)** | Terminology & Scopes | Comprehensive, categorized master dictionary of all framework concepts and definitions. |
+| **03. [Block Grammar](block_rules.md)** | 3 Pillars & Orthogonality | Establishes the 3 Core Pillars (Intent, Aesthetic, Execution) and the Block Extension Principle. |
+| **04. [Execution Engine](execution_director.md)** | Timeline Execution | Governs beat-by-beat directing, vector pacing, and line rhythms inside `[EXECUTION]`. |
+| **05. [Tag Taxonomy](tag_taxonomy.md)** | Coordinate Organization | Explains the 3-tier coordinate structure and disambiguates Macro-Blocks from Sub-State tags. |
+| **06. [Directorial Workflows](directorial_workflows.md)** | Pre-Visualization Cycles | Demonstrates the iterative mental staging loop (Intent $\to$ Staging $\to$ Directing $\to$ Audit). |
+| **07. [Supervisor Audit Engine](script_supervisor_audit.md)** | Continuity & Quality Control | Systematic audit lenses to detect hallucination drift, axis crossing, and token bloat. |
 
 Each document in this section focuses strictly on universal, platform-agnostic theory. Production scripts and scene breakdowns are housed separately in [Reference Scripts](../scripts/overview.qmd) to maintain theoretical clarity without biasing your own creative writing.

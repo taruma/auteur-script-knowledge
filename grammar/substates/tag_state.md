@@ -48,7 +48,7 @@ Do not force `[STATE IN]` or `[STATE OUT]` on simple, single-subject beats. Depl
 
 - [substate_grammar.md](substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
 - [tag_taxonomy.md](../tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
-- [conceptual_model.md](../conceptual_model.md) — Mathematical state transitions ($S_n = f(S_{n-1})$) and state inheritance.
+- [conceptual_model.qmd](../conceptual_model.qmd) — Mathematical state transitions ($S_n = f(S_{n-1})$) and state inheritance.
 - [tag_trans.md](tag_trans.md) — In-camera continuous transitions and match cuts.
 - [video_continuation.md](../../modules/video_continuation.md) — Multi-clip video continuation protocol relying on boundary state handoffs.
 

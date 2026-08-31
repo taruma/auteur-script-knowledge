@@ -96,4 +96,4 @@ This 2-part sequence demonstrates how to direct **multi-clip narrative continuit
 
 ### 4. Boundary State Handoff (`[STATE OUT]`)
 - **Pattern**: Part 1 concludes with: `[CAM 01] -> ... Mark freezes in place stage left, paper lowered to his hip -> Robert steps back slightly stage right -> <Wooden metronome clicking>`. Part 2 picks up from that exact physical configuration in Line 1.
-- **Theory Connection**: See [tag_state.md](../grammar/substates/tag_state.md) and the mathematical state-transition model in [conceptual_model.md](../grammar/conceptual_model.md).
+- **Theory Connection**: See [tag_state.md](../grammar/substates/tag_state.md) and the mathematical state-transition model in [conceptual_model.qmd](../grammar/conceptual_model.qmd).

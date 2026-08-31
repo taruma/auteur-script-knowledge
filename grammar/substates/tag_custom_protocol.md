@@ -53,5 +53,5 @@ Custom tags inherit all baseline Sub-State grammar rules:
 
 - [substate_grammar.md](substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and the Open Tag Principle.
 - [tag_taxonomy.md](../tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
-- [conceptual_model.md](../conceptual_model.md) — Open Block and Open Tag architecture ($\tau \in \mathcal{T}$).
+- [conceptual_model.qmd](../conceptual_model.qmd) — Open Block and Open Tag architecture ($\tau \in \mathcal{T}$).
 

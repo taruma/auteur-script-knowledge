@@ -308,7 +308,7 @@ Whether you are writing your first scene, auditing continuity for a complex sequ
 
 Before writing prompts, understanding the underlying state machine and coordinate grammar helps untangle mental staging:
 
-- **State Model & Directorial Engine**: Explore the mathematical foundation ($S_n = f(S_{n-1} \mid \text{STAGING})$) in the [Conceptual Model](grammar/conceptual_model.md), understand state staging in the [Execution Director](grammar/execution_director.md), adapt your scripting density with [Directorial Workflows](grammar/directorial_workflows.md), and audit continuity with the [Script Supervisor Audit Engine](grammar/script_supervisor_audit.md).
+- **State Model & Directorial Engine**: Explore the mathematical foundation ($S_n = f(S_{n-1} \mid \text{STAGING})$) in the [Conceptual Model](grammar/conceptual_model.qmd), explore terminology in the [Master Glossary](grammar/glossary.qmd), understand state staging in the [Execution Director](grammar/execution_director.md), adapt your scripting density with [Directorial Workflows](grammar/directorial_workflows.md), and audit continuity with the [Script Supervisor Audit Engine](grammar/script_supervisor_audit.md).
 - **Macro-Block Containers**: Learn how to isolate pre-production setup from active shooting across the 5 core blocks—defining narrative goals in [`[INTENT]`](grammar/macroblocks/intent.md), physical guardrails in [`[LOGIC]`](grammar/macroblocks/logic.md), world lookbooks in [`[AESTHETIC]`](grammar/macroblocks/aesthetic.md), starting frames in [`[OPENING]`](grammar/macroblocks/opening.md), and timeline state engines in [`[EXECUTION]`](grammar/macroblocks/execution.md).
 - **Sub-State Coordinate System**: Master the atomic coordinate grammar chaining single-dimension tags. The framework centers on a foundational triad—camera optics ([`[CAM]`](grammar/substates/tag_cam.md)), physical actor performance ([`[ACT]`](grammar/substates/tag_act.md)), and tactile sound design ([`[AUDIO]`](grammar/substates/tag_audio.md))—with optional coordinates available when a scene requires specialized control. Explore the [Sub-State Grammar](grammar/substates/substate_grammar.md).
 
@@ -327,5 +327,5 @@ Each module in the knowledge base is self-contained and composable. You can adop
 
 If you are exploring Auteur Script for the first time:
 
-- **Understand the Mental Model**: Start with the [Conceptual Model](grammar/conceptual_model.md) to see how pre-production staging and state transitions work.
+- **Understand the Mental Model**: Start with the [Conceptual Model](grammar/conceptual_model.qmd) or check definitions in the [Master Glossary](grammar/glossary.qmd) to see how pre-production staging and state transitions work.
 - **See Battle-Tested Blueprints**: Jump straight into the [Reference Examples Gallery](scripts/rules_of_thumb.md) to explore verified, full-length production prompts.

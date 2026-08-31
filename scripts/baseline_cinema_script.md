@@ -59,4 +59,4 @@ This script exemplifies the **foundational 5-block architecture** working in com
 
 ### Block 5: `[EXECUTION]` — The State-Transition Timeline
 - **Role**: Commences time ($t > 0$). Execution Line 1 ($S_1$) inherits the framing and character positions from `[OPENING]`, then initiates continuous camera movement and physical flashlight tracking.
-- **Theory Connection**: See [execution.md](../grammar/macroblocks/execution.md) and the state-transition mathematical model in [conceptual_model.md](../grammar/conceptual_model.md).
+- **Theory Connection**: See [execution.md](../grammar/macroblocks/execution.md) and the state-transition mathematical model in [conceptual_model.qmd](../grammar/conceptual_model.qmd).

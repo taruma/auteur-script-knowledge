@@ -38,7 +38,7 @@
 
 - **What It Is**: A precision boundary-locked line for high-stakes continuity transitions, emotional turning points, or prop handovers.
 - **Why It Works**: `[STATE IN]` explicitly re-anchors the inherited physical posture at $t = 0$, while `[STATE OUT]` locks the resulting terminal posture at the end of the line for the next Macro-State ($S_{n+1}$) to inherit.
-- **Theory Connection**: See [tag_state.md](../grammar/substates/tag_state.md) for boundary condition locks and [conceptual_model.md](../grammar/conceptual_model.md) for forward state inheritance ($S_n = f(S_{n-1})$).
+- **Theory Connection**: See [tag_state.md](../grammar/substates/tag_state.md) for boundary condition locks and [conceptual_model.qmd](../grammar/conceptual_model.qmd) for forward state inheritance ($S_n = f(S_{n-1})$).
 
 ---
 
@@ -64,7 +64,7 @@
 
 - **What It Is**: Multi-line same-camera coverage using persistent named anchors (`[CAM 01]`).
 - **Why It Works**: Breaks a continuous moment across multiple lines for **human visual scanning and cognitive pre-visualization** without triggering an unwanted camera cut or angle drifting.
-- **Theory Connection**: See [conceptual_model.md](../grammar/conceptual_model.md) for Camera Persistence and the Pre-Visualization Imperative.
+- **Theory Connection**: See [conceptual_model.qmd](../grammar/conceptual_model.qmd) for Camera Persistence and the Pre-Visualization Imperative.
 
 ---
 

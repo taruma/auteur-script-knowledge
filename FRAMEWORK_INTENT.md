@@ -61,7 +61,7 @@ Before introducing, altering, or resolving disputes around any block, tag, or ru
 3. **Cognitive Pre-Visualization Value**: Does this concept genuinely help the human director clarify and untangle their mental picture, or is it redundant decorative jargon?
 4. **Model-Agnostic Purity**: Is the concept completely independent of specific AI model hacks or vendor syntax? (Vendor-specific tokens and specialized operational workflows belong strictly in `modules/`).
 5. **Graceful Omission (Minimal Overhead)**: Can a creator omit this concept in a stripped-down script without breaking the coherence of the remaining scene?
-6. **Core Mathematical Consistency**: Does the concept align with foundational state equations in [`grammar/conceptual_model.md`](grammar/conceptual_model.md) ($S_n = f(S_{n-1} \mid \text{STAGING})$)?
+6. **Core Mathematical Consistency**: Does the concept align with foundational state equations in [`grammar/conceptual_model.qmd`](grammar/conceptual_model.qmd) ($S_n = f(S_{n-1} \mid \text{STAGING})$)?
 
 ---
 

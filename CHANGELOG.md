@@ -10,6 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.1.0] - Unreleased
 
 ### Added
+- **Master Framework Glossary Hub ([`grammar/glossary.qmd`](grammar/glossary.qmd))**:
+  - Authored a dedicated standalone glossary document organizing 25+ framework terms into 4 functional domains (*Foundations & Pillars*, *Structural Units*, *Directorial Laws*, *Extensibility & Protocols*).
+  - Integrated native cross-references linking directly to theoretical definitions across `grammar/` chapters.
 - **Standardized Section Landing Pages (`overview.qmd`) Across All Documentation Hubs**:
   - Authored uniform Quarto overview documents in all 5 sections ([`grammar/overview.qmd`](grammar/overview.qmd), [`grammar/macroblocks/overview.qmd`](grammar/macroblocks/overview.qmd), [`grammar/substates/overview.qmd`](grammar/substates/overview.qmd), [`modules/overview.qmd`](modules/overview.qmd), and [`scripts/overview.qmd`](scripts/overview.qmd)).
   - Each section overview establishes the directorial scope, architecture, core rules, and complete chapter/module/exhibit roadmaps with before/after narrative context bridges.
@@ -22,7 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Established the **6-Point Concept Litmus Test** and **Intent & Negative Boundary Matrix** to evaluate new or contested concepts.
   - Updated [`AGENTS.md`](AGENTS.md) to bind `FRAMEWORK_INTENT.md` as mandatory Step 0 verification before any architectural discussions.
 - **Tri-Layer Architecture & Modular Knowledge Base**:
-  - [`grammar/`](grammar/conceptual_model.md): Foundational theory with Macro-State transition grammar ($S_n = f(S_{n-1} \mid \text{STAGING})$), [block rules](grammar/block_rules.md), [execution staging](grammar/execution_director.md), [3-tier tag taxonomy](grammar/tag_taxonomy.md), [directorial workflows](grammar/directorial_workflows.md), and [script supervisor audit engine](grammar/script_supervisor_audit.md).
+  - [`grammar/`](grammar/conceptual_model.qmd): Foundational theory with Macro-State transition grammar ($S_n = f(S_{n-1} \mid \text{STAGING})$), [glossary](grammar/glossary.qmd), [block rules](grammar/block_rules.md), [execution staging](grammar/execution_director.md), [3-tier tag taxonomy](grammar/tag_taxonomy.md), [directorial workflows](grammar/directorial_workflows.md), and [script supervisor audit engine](grammar/script_supervisor_audit.md).
   - [`grammar/macroblocks/`](grammar/macroblocks/intent.md): 1-to-1 dedicated specifications for [`[INTENT]`](grammar/macroblocks/intent.md), [`[LOGIC]`](grammar/macroblocks/logic.md), [`[AESTHETIC]`](grammar/macroblocks/aesthetic.md), [`[OPENING]`](grammar/macroblocks/opening.md), and [`[EXECUTION]`](grammar/macroblocks/execution.md).
   - [`grammar/substates/`](grammar/substates/substate_grammar.md): Single-dimension coordinate tags ([`[CAM]`](grammar/substates/tag_cam.md), [`[ACT]`](grammar/substates/tag_act.md), [`[DIAL]`](grammar/substates/tag_dialogue.md), [`[AUDIO]`](grammar/substates/tag_audio.md), [`[MUSIC]`](grammar/substates/tag_music.md), [`[BLOCK]`](grammar/substates/tag_block.md), [`[AXIS]`](grammar/substates/tag_axis.md), [`[FOCUS]`](grammar/substates/tag_focus.md), [`[LIGHT]`](grammar/substates/tag_light.md), [`[SPEED]`](grammar/substates/tag_speed.md), [`[PROP]`](grammar/substates/tag_prop.md), [`[CROWD]`](grammar/substates/tag_crowd.md), [`[ENV]`](grammar/substates/tag_env.md), [`[VFX]`](grammar/substates/tag_vfx.md), [`[TRANS]`](grammar/substates/tag_trans.md), [`[STATE]`](grammar/substates/tag_state.md), and [custom protocols](grammar/substates/tag_custom_protocol.md)).
   - [`modules/`](modules/character_reference.md): Production modules extending the core specification for real-world production setups ([Seedance 2.5 inline syntax](modules/seedance25_syntax.md), [Character Reference bindings](modules/character_reference.md), [Video Continuation](modules/video_continuation.md), and [Token Mapping](modules/token_mapping.md)).
@@ -32,14 +35,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - **Interactive Plain / Visual Toggle**: Built-in floating action button (`<i class="bi bi-code-slash"></i>`) allowing instant client-side switching between the interactive Visual Canvas and the raw Plain Script across all ```` ```auteur ```` blocks.
   - **Visual Design Tokens (`_extensions/auteur/auteur.css`)**: Capsule badge pills, dashed shot cards, bold `[TAG]` coordinate formatting, blue character entity highlight (`.auteur-char`) scoped strictly to explicit `@ref as <label>` staging declarations, and copy-script toolbar with light/dark theme parity.
   - **Examples Gallery Integration**: Upgraded Exhibits 1–4 to use the visual renderer while keeping plain-text scripts 100% copyable and toggleable.
-- **The 3 Core Pillars (Meta-Ontology) (`grammar/conceptual_model.md`, `grammar/block_rules.md`)**:
+- **The 3 Core Pillars (Meta-Ontology) (`grammar/conceptual_model.qmd`, `grammar/block_rules.md`)**:
   - Unified all blocks under **Intent** (The "Why" & Rules), **Aesthetic** (The World & Anchor), and **Execution** (The Kinetic Flow).
-- **Two Production Phases Architecture (`grammar/conceptual_model.md`, `grammar/block_rules.md`)**:
+- **Two Production Phases Architecture (`grammar/conceptual_model.qmd`, `grammar/block_rules.md`)**:
   - **Phase 1: STAGING (Pre-Production Setup)**: *"Before shooting, we setup the stage first."* All setup blocks (`[INTENT]`, `[LOGIC]`, `[AESTHETIC]`, `[OPENING]`, `[CHARACTERS]`, `[STAGE]`) before motion begins.
   - **Phase 2: EXECUTION (Kinetic Production / Rolling Camera)**: Active timeline blocks (`[EXECUTION]`, `[CONTINUITY PROTOCOL]`) where state transitions unfold ($S_n = f(S_{n-1} \mid \text{STAGING})$).
 - **The Open Block Principle ($B \in \mathcal{B}$) & Open Tag Extensibility**:
   - Formalized that the 5-Block scaffold and Core Triad tags are baseline defaults, allowing creators to declare custom Macro-Blocks ($B \in \mathcal{B}$) or custom Sub-State tags ($\tau \in \mathcal{T}$).
-- **Macro-Block vs. Sub-State Tag Disambiguation (`grammar/conceptual_model.md`, `grammar/block_rules.md`, `grammar/tag_taxonomy.md`, `grammar/substates/tag_block.md`)**:
+- **Macro-Block vs. Sub-State Tag Disambiguation (`grammar/conceptual_model.qmd`, `grammar/block_rules.md`, `grammar/tag_taxonomy.md`, `grammar/substates/tag_block.md`)**:
   - Formalized clear distinction between **Macro-Blocks** (standalone section headers) and **Sub-State Tags** (inline beat markers), explicitly disambiguating the spatial staging tag `[BLOCK]` from Macro-Block containers.
 - **Dedicated Script Supervisor Audit Engine (`grammar/script_supervisor_audit.md`)**:
   - **4 Scene Topologies**: Context-aware continuity rules for *Continuous Real-Time*, *Parallel Cross-Cutting / Intercut*, *Discontinuous Montage / Trailer*, and *Spatial Journey / Portal*.
@@ -55,9 +58,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Codified the **Before-and-After Narrative Invariant** (§ 6.4) and **Clean Web Typography Over Heavy Display Math** standards (§ 6.5) strictly in [`AGENTS.md`](AGENTS.md).
 
 ### Changed
+- **Conceptual Model Quarto Migration & Practitioner Voice (`grammar/conceptual_model.qmd`)**:
+  - Migrated `grammar/conceptual_model.md` to `grammar/conceptual_model.qmd` with native Quarto cross-references (`@sec-staging-equation`, `@sec-three-pillars`, `@sec-structural-units`, `@sec-directorial-laws`).
+  - Rewrote the narrative flow in Taruma's authentic practitioner voice (matching `index.qmd`), opening with the cognitive pre-visualization challenge and embedding the interactive `.workflow-pipeline` banner and 2-column feature grid (`::::: {.grid}`).
+  - Extracted the 25-row glossary dictionary out of the chapter body into the dedicated `grammar/glossary.qmd` hub.
 - **Layer 1 Pure Theory Alignment & The Reasoning Bridge (`grammar/`)**:
-  - Aligned all 7 core theory documents in `grammar/` with `FRAMEWORK_INTENT.md` and verified architectural ground truth.
-  - Formalized the **Reasoning Bridge role of `[LOGIC]`** in `conceptual_model.md` and `block_rules.md`: guides model visual planning for brief execution beats and primes upstream LLM token prediction, reducing latent variance while degrading gracefully if omitted.
+  - Aligned all core theory documents in `grammar/` with `FRAMEWORK_INTENT.md` and verified architectural ground truth.
+  - Formalized the **Reasoning Bridge role of `[LOGIC]`** in `conceptual_model.qmd` and `block_rules.md`: guides model visual planning for brief execution beats and primes upstream LLM token prediction, reducing latent variance while degrading gracefully if omitted.
   - Re-anchored `[OPENING]` strictly under the **AESTHETIC Pillar** in **Phase 1: STAGING** as the static first-frame canvas ($S_0$) with zero kinetic progression.
   - Calibrated the Script Supervisor Audit check (`script_supervisor_audit.md`) for `[INTENT]` to treat the 1-sentence formula as the recommended anti-bloat baseline rather than a rigid disqualifier.
   - Validated the 4 Narrative Scene Topologies, 4 Script Density Profiles, and the 100% strict Single-Dimension Law.

@@ -5,7 +5,8 @@ project:
   render:
     - index.qmd
     - grammar/overview.qmd
-    - grammar/conceptual_model.md
+    - grammar/conceptual_model.qmd
+    - grammar/glossary.qmd
     - grammar/block_rules.md
     - grammar/execution_director.md
     - grammar/tag_taxonomy.md
@@ -58,7 +59,9 @@ website:
           - text: "Overview"
             href: grammar/overview.qmd
           - text: "Conceptual Model & State Math"
-            href: grammar/conceptual_model.md
+            href: grammar/conceptual_model.qmd
+          - text: "Master Glossary"
+            href: grammar/glossary.qmd
           - text: "Block Grammar & Orthogonality"
             href: grammar/block_rules.md
           - text: "Execution Engine & Directing"
