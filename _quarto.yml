@@ -23,8 +23,6 @@ website:
   title: "Auteur Script"
   description: "A Human-Centric Cinematic Pre-Visualization Framework & Platform-Agnostic State Grammar"
   site-url: "https://taruma.github.io/auteur-script"
-  repo-url: "https://github.com/taruma/auteur-script"
-  repo-actions: [edit, issue]
   page-navigation: true
   bread-crumbs: true
   back-to-top-navigation: true
@@ -43,12 +41,8 @@ website:
         text: Extensions
       - href: examples/00_rules_of_thumb_and_patterns.md
         text: Examples
-    right:
-      - icon: github
-        href: https://github.com/taruma/auteur-script
-        aria-label: GitHub Repository
   sidebar:
-    style: "docked"
+    style: "floating"
     search: true
     collapse-level: 1
     contents:
