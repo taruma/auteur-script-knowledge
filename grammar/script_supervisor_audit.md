@@ -88,7 +88,7 @@ Every script is inspected through 5 specialized audit lenses prior to finalizati
 - [ ] **Ambient Persistence**: Are continuous environmental sound textures (rain on tin, engine drone, room tone) sustained where active?
 
 ### Lens 5: Block & Grammar Orthogonality
-- [ ] **1-Sentence Intent Discipline**: Is `[INTENT]` written as strictly **one single flowing sentence** (25–45 words) adhering to the standard formula without plot essays or backstories?
+- [ ] **Intent Discipline & Anti-Bloat**: Does `[INTENT]` focus purely on directorial vision, theme, and stakes (ideally adhering to the recommended 1-sentence baseline formula: *"Format + Location + Characters + Stakes"*) while strictly avoiding novelistic backstories or play-by-play camera moves?
 - [ ] **Staging-to-Execution Conditioning**: Does `[EXECUTION]` strictly operate within the physical constraints of `[LOGIC]` and the static lookbook of `[AESTHETIC]` ($S_n = f(S_{n-1} \mid \text{STAGING})$)?
 - [ ] **State Machine Initialization ($S_0 \to S_1$)**: Does line 1 of `[EXECUTION]` inherit the exact camera angle, subject coordinates, and prop hand allocations from `[OPENING]` ($S_0$) without teleportation or angle jumps?
 - [ ] **Entity Identity Inheritance**: Are canonical character names bound in `[INTENT]` used consistently across all downstream blocks without raw `@actor` reference tag leaks?
@@ -122,7 +122,7 @@ When the audit detects a continuity or grammar flaw, execute the corresponding d
 
 | Detected Flaw | Script Supervisor Directorial Repair |
 |---|---|
-| **Verbose / Multi-Sentence Intent** | Condense `[INTENT]` into the canonical 1-sentence formula: `"Create a [Format / Tone] scene set in [Location], featuring [Characters] [Core Stakes]."` |
+| **Plot Dump / Play-by-Play Intent** | Strip play-by-play camera moves or novelistic backstories from `[INTENT]`, condensing it toward the recommended 1-sentence baseline formula: `"Create a [Format / Tone] scene set in [Location], featuring [Characters] [Core Stakes]."` |
 | **Staging Disconnect ($S_0 \not\to S_1$)** | Re-anchor Line 1 of `[EXECUTION]` to mutate directly from the exact framing, body posture, and prop grips locked in `[OPENING]`. |
 | **Accidental 180° Axis Break** | Insert a neutral buffer shot (direct frontal CU, over-the-shoulder shift, or POV) or specify an explicit arcing camera movement across the line. |
 | **Ghost Prop / Vanishing Object** | Inject an explicit hand-tracking Sub-State (e.g., `[ACT] clutches bronze key in right fist`) or item physics (`[PROP]`) to re-anchor the item before the cut. |

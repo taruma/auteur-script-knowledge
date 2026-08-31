@@ -55,6 +55,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Codified the **Before-and-After Narrative Invariant** (§ 6.4) and **Clean Web Typography Over Heavy Display Math** standards (§ 6.5) strictly in [`AGENTS.md`](AGENTS.md).
 
 ### Changed
+- **Layer 1 Pure Theory Alignment & The Reasoning Bridge (`grammar/`)**:
+  - Aligned all 7 core theory documents in `grammar/` with `FRAMEWORK_INTENT.md` and verified architectural ground truth.
+  - Formalized the **Reasoning Bridge role of `[LOGIC]`** in `conceptual_model.md` and `block_rules.md`: guides model visual planning for brief execution beats and primes upstream LLM token prediction, reducing latent variance while degrading gracefully if omitted.
+  - Re-anchored `[OPENING]` strictly under the **AESTHETIC Pillar** in **Phase 1: STAGING** as the static first-frame canvas ($S_0$) with zero kinetic progression.
+  - Calibrated the Script Supervisor Audit check (`script_supervisor_audit.md`) for `[INTENT]` to treat the 1-sentence formula as the recommended anti-bloat baseline rather than a rigid disqualifier.
+  - Validated the 4 Narrative Scene Topologies, 4 Script Density Profiles, and the 100% strict Single-Dimension Law.
 - **Website Navigation Streamlining & Direct Scene Terminology (`_quarto.yml`, `scripts/`, `README.md`)**:
   - Streamlined the global Quarto website sidebar into 5 punchy sections: `Theory & Grammar`, `Macro-Blocks`, `Sub-State Tags`, `Modules`, and `Reference Scripts`.
   - Removed all numerical prefixes (`01.`, `02.`, etc.) and square brackets from sidebar items, using clean em-dash styling (`CAM — Optics & Moves`, `INTENT — Global Objective`) to eliminate unnecessary multi-line text wrapping.

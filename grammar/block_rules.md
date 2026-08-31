@@ -29,12 +29,12 @@ Every block in an Auteur Script belongs to one of the 3 Core Pillars and operate
 *"Before shooting, we setup the stage first."* These blocks mirror classical pre-production (Vision $\to$ World Rules $\to$ Sensory Lookbook $\to$ First Frame Canvas $S_0$), establishing all static context, physical rules, lookbooks, and initial geometry before motion begins:
 1. **INTENT Pillar**:
    - `[INTENT]` (or alias `[GOAL]`) — High-level creative vision, thematic stakes, and narrative objective.
-   - `[LOGIC]` — Reasoning-layer guardrails, spatial physics, permanence rules, and boundary constraints.
+   - `[LOGIC]` — Reasoning-layer guardrails and gap-filling logic (spatial physics, permanence rules, and boundary constraints that guide the model's visual planning and prime downstream token prediction for brief execution beats).
    - `[CONTINUITY PROTOCOL]` *(Optional)* — Multi-clip boundary inheritance rules, `@video1` ground truth locks, and transition vectors.
    - `[CHARACTERS]` *(Optional)* — Explicit multimodal actor bindings and unused reference exclusion.
 2. **AESTHETIC Pillar**:
    - `[AESTHETIC]` — Structured `label: value` lookbook (palette, lighting, acoustics, wardrobe, props).
-   - `[OPENING]` — The composed first-frame still anchor ($S_0$), freezing the spatial starting geometry.
+   - `[OPENING]` — The composed first-frame still anchor ($S_0$), freezing the spatial starting geometry before kinetic motion begins.
    - `[REFERENCE]` / `[STAGE]` *(Optional)* — Static asset mappings, environment blueprints, or spatial diagrams.
 
 ### Phase 2: EXECUTION Blocks (Kinetic Timeline / Rolling Camera)

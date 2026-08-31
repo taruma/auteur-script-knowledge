@@ -24,9 +24,9 @@ $$\text{STAGING} = \langle \text{INTENT-blocks}, \text{AESTHETIC-blocks}, S_0 \r
 
 ### 0.1 The 3 Core Pillars
 Every scene fundamentally decomposes into three immutable pillars of directorial intent:
-1. **INTENT (The "Why" & Invariant Rules)**: The overarching theme, tone, narrative stakes, and physical guardrails governing the reasoning layer.
-2. **AESTHETIC (The Audio-Visual World & Initial Spatial Geometry)**: The static sensory universe (palette, lighting, acoustics, wardrobe, props) and the frozen first-frame spatial anchor ($S_0$).
-3. **EXECUTION (The Play-by-Play Kinetic Flow)**: The dynamic timeline describing how the scene unfolds beat by beat and frame by frame under active camera recording.
+1. **INTENT (The "Why" & Invariant Rules)**: The overarching theme, tone, narrative stakes, and physical guardrails governing the reasoning layer. Includes `[INTENT]` (directorial vision) and `[LOGIC]` (the reasoning bridge: physical invariance, spatial permanence, and gap-filling logic that guides the model's visual planning and primes upstream token prediction for brief execution beats).
+2. **AESTHETIC (The Audio-Visual World & Initial Spatial Geometry)**: The static sensory universe (palette, lighting, acoustics, wardrobe, props) and the frozen first-frame spatial anchor ($S_0$ in `[OPENING]`).
+3. **EXECUTION (The Play-by-Play Kinetic Flow)**: The dynamic timeline describing how the scene unfolds beat by beat and frame by frame under active camera recording ($S_1 \mapsto \dots \mapsto S_n$).
 
 ### 0.2 The Two Production Phases (Staging vs. Execution)
 Filmmaking divides naturally into pre-production setup and active shooting. The Auteur Script mirrors this division to structure the director's cognitive workflow:
@@ -36,10 +36,11 @@ Filmmaking divides naturally into pre-production setup and active shooting. The 
 ### 0.3 Platform & Model-Agnostic Core Theory
 The core grammar of Auteur Script is **100% universal and decoupled from any specific generative platform or AI model**. It is grounded in classical cinematography, physical mechanics, and state logic. Advanced video reasoning engines are capable of inferring and parsing this grammar precisely because it mirrors real-world physical and cinematic staging. Platform-specific syntax overrides (such as inline delimiters) are cleanly isolated into modular extensions.
 
-### 0.4 The Open Block Principle ($B \in \mathcal{B}$)
+### 0.4 The Open Block Principle ($B \in \mathcal{B}$) & The Reasoning Bridge
 The standard 5-Block scaffold (`[INTENT]`, `[LOGIC]`, `[AESTHETIC]`, `[OPENING]`, `[EXECUTION]`) defined in [Block Grammar](block_rules.md) is the **default baseline**, not a rigid constraint. The Block architecture is fully extensible:
-- Any creator can declare specialized **Macro-Blocks** ($B \in \mathcal{B}$) tailored to their production needs (e.g., `[CONTINUITY PROTOCOL]`, `[REFERENCE]`, `[CHARACTERS]`, `[STAGE]`).
-- Every declared block must map cleanly to one of the 3 Pillars and obey the **Block Extension Principle** ([block_rules.md](block_rules.md#4-the-block-extension-principle-orthogonality): each block extends preceding context without silent contradiction or redundant restatement).
+- **The Reasoning Bridge (`[LOGIC]`)**: Because `[EXECUTION]` is intentionally written brief and punchy without micro-managing every pixel, `[LOGIC]` acts as a reasoning-layer guardrail that helps the model fill visual planning gaps without taking lazy shortcuts or morphing geometry. When generating scripts with an LLM, `[LOGIC]` primes the token prediction chain for downstream blocks. In simpler scenes, `[LOGIC]` degrades gracefully and can be omitted without breaking state continuity.
+- **Custom Macro-Blocks**: Any creator can declare specialized **Macro-Blocks** ($B \in \mathcal{B}$) tailored to their production needs (e.g., `[CONTINUITY PROTOCOL]`, `[REFERENCE]`, `[CHARACTERS]`, `[STAGE]`).
+- **Orthogonality**: Every declared block must map cleanly to one of the 3 Pillars and obey the **Block Extension Principle** ([block_rules.md](block_rules.md#4-the-block-extension-principle-orthogonality): each block extends preceding context without silent contradiction or redundant restatement).
 
 ---
 
