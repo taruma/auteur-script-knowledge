@@ -72,7 +72,7 @@ $$\text{STAGING} = \langle \text{INTENT-blocks}, \text{AESTHETIC-blocks}, S_0 \r
 The knowledge base is structured into **Core Theory & Grammar**, **Macro-Block Specifications**, **Sub-State Coordinate Specifications**, **Production Modules**, and a **Passive Examples Gallery**:
 
 ```
-auteur-script/
+auteur-script-knowledge/
 ├── README.md                                # Master Overview, Architecture & Document Router
 ├── CHANGELOG.md                             # Version History & Release Notes
 ├── AGENTS.md                                # Persistent Workspace Briefing & AI Agent Context

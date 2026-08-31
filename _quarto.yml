@@ -22,7 +22,7 @@ filters:
 website:
   title: "Auteur Script"
   description: "A Human-Centric Cinematic Pre-Visualization Framework & Platform-Agnostic State Grammar"
-  site-url: "https://taruma.github.io/auteur-script"
+  site-url: "https://taruma.github.io/auteur-script-knowledge"
   page-navigation: true
   bread-crumbs: true
   back-to-top-navigation: true
