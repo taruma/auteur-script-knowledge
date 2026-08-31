@@ -723,11 +723,9 @@ POV HANDHELD MS, eye-level, tracking forward through damp boughs toward a pitch-
 [EXECUTION]
 [CAM] POV HANDHELD TRACKING -&gt; [ACT] Arthur swings his light beam left -&gt; [AUDIO] heavy wet footsteps in shallow mud
 [CAM] POV PAN LEFT -&gt; [ACT] Rosa turns, clutching her collar -&gt; [AUDIO] low wood-snapping vibration</textarea>
-  <div class="auteur-canvas-toolbar">
-    <button type="button" class="btn btn-sm auteur-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.auteur-canvas-wrapper').querySelector('.auteur-raw-script').value); const btn=this; btn.innerHTML='<i class=&quot;bi bi-check2&quot;></i> Copied!'; setTimeout(() => btn.innerHTML='<i class=&quot;bi bi-clipboard&quot;></i> Copy Script', 2000);" title="Copy raw Auteur Script">
-      <i class="bi bi-clipboard"></i> Copy Script
-    </button>
-  </div>
+  <button type="button" class="btn btn-sm auteur-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.auteur-canvas-wrapper').querySelector('.auteur-raw-script').value); const btn=this; btn.innerHTML='<i class=&quot;bi bi-check-lg&quot;></i>'; btn.classList.add('copied'); setTimeout(() => { btn.innerHTML='<i class=&quot;bi bi-clipboard&quot;></i>'; btn.classList.remove('copied'); }, 2000);" title="Copy raw script" aria-label="Copy raw script">
+    <i class="bi bi-clipboard"></i>
+  </button>
   <div class="auteur-part-header">
     <span class="auteur-header-line"></span>
     <span class="auteur-header-title">SCENE EXHIBIT 01: BASELINE POV HORROR</span>
@@ -747,17 +745,15 @@ POV HANDHELD MS, eye-level, tracking forward through damp boughs toward a pitch-
       <span class="auteur-pill-icon">ⓘ</span> OPENING
     </button>
   </div>
-  <div class="modal fade auteur-modal" id="auteur-1-modal-1" tabindex="-1" aria-labelledby="auteur-1-modal-1-label">
+  <div class="modal auteur-modal" id="auteur-1-modal-1" tabindex="-1" aria-labelledby="auteur-1-modal-1-label">
     <div class="modal-dialog modal-dialog-centered modal-lg">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title anchored" id="auteur-1-modal-1-label">
-            <span class="auteur-modal-badge">[INTENT]</span> Global Objective
-          </h5>
+          <h5 class="modal-title anchored" id="auteur-1-modal-1-label">STAGING: INTENT</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-        <div class="modal-body">
-          <pre class="auteur-modal-pre"><code>Create a 1980s found-footage mystery horror scene set at night in a dark forest near an eerie lake, featuring three investigators confronting a massive nightmarish creature.</code></pre>
+        <div class="modal-body auteur-modal-body">
+          <div class="auteur-modal-text">Create a 1980s found-footage mystery horror scene set at night in a dark forest near an eerie lake, featuring three investigators confronting a massive nightmarish creature.</div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
@@ -765,17 +761,15 @@ POV HANDHELD MS, eye-level, tracking forward through damp boughs toward a pitch-
       </div>
     </div>
   </div>
-  <div class="modal fade auteur-modal" id="auteur-1-modal-2" tabindex="-1" aria-labelledby="auteur-1-modal-2-label">
+  <div class="modal auteur-modal" id="auteur-1-modal-2" tabindex="-1" aria-labelledby="auteur-1-modal-2-label">
     <div class="modal-dialog modal-dialog-centered modal-lg">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title anchored" id="auteur-1-modal-2-label">
-            <span class="auteur-modal-badge">[LOGIC]</span> Physical Guardrails &amp; Invariants
-          </h5>
+          <h5 class="modal-title anchored" id="auteur-1-modal-2-label">STAGING: LOGIC</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-        <div class="modal-body">
-          <pre class="auteur-modal-pre"><code>Ensure continuous first-person point-of-view without cuts, preserving spatial geography in the dark woodland. Maintain physical light beam behavior from vintage flashlights. Keep prop continuity and grounded performances.</code></pre>
+        <div class="modal-body auteur-modal-body">
+          <div class="auteur-modal-text">Ensure continuous first-person point-of-view without cuts, preserving spatial geography in the dark woodland. Maintain physical light beam behavior from vintage flashlights. Keep prop continuity and grounded performances.</div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
@@ -783,21 +777,19 @@ POV HANDHELD MS, eye-level, tracking forward through damp boughs toward a pitch-
       </div>
     </div>
   </div>
-  <div class="modal fade auteur-modal" id="auteur-1-modal-3" tabindex="-1" aria-labelledby="auteur-1-modal-3-label">
+  <div class="modal auteur-modal" id="auteur-1-modal-3" tabindex="-1" aria-labelledby="auteur-1-modal-3-label">
     <div class="modal-dialog modal-dialog-centered modal-lg">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title anchored" id="auteur-1-modal-3-label">
-            <span class="auteur-modal-badge">[AESTHETIC]</span> Sensory Lookbook &amp; Tokens
-          </h5>
+          <h5 class="modal-title anchored" id="auteur-1-modal-3-label">STAGING: AESTHETIC</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-        <div class="modal-body">
-          <pre class="auteur-modal-pre"><code>Medium: 1980s analog magnetic tape, subtle horizontal tracking noise, soft grain
+        <div class="modal-body auteur-modal-body">
+          <div class="auteur-modal-text">Medium: 1980s analog magnetic tape, subtle horizontal tracking noise, soft grain
 Palette: pitch black, damp pine green, cold moonlight silver, tungsten yellow
 Lighting: narrow direct flashlight beams, soft cold moonlight through canopy
 Location: mist-choked evergreen forest, damp pine needles, black lake shore
-Wardrobe: Evan in mustard yellow parka; Rosa in navy blue flannel shirt; Arthur in dark denim jacket</code></pre>
+Wardrobe: Evan in mustard yellow parka; Rosa in navy blue flannel shirt; Arthur in dark denim jacket</div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
@@ -805,17 +797,15 @@ Wardrobe: Evan in mustard yellow parka; Rosa in navy blue flannel shirt; Arthur 
       </div>
     </div>
   </div>
-  <div class="modal fade auteur-modal" id="auteur-1-modal-4" tabindex="-1" aria-labelledby="auteur-1-modal-4-label">
+  <div class="modal auteur-modal" id="auteur-1-modal-4" tabindex="-1" aria-labelledby="auteur-1-modal-4-label">
     <div class="modal-dialog modal-dialog-centered modal-lg">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title anchored" id="auteur-1-modal-4-label">
-            <span class="auteur-modal-badge">[OPENING]</span> First-Frame Canvas (S0)
-          </h5>
+          <h5 class="modal-title anchored" id="auteur-1-modal-4-label">STAGING: OPENING</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-        <div class="modal-body">
-          <pre class="auteur-modal-pre"><code>POV HANDHELD MS, eye-level, tracking forward through damp boughs toward a pitch-black lake shore. Frame-right, Arthur stands in profile aiming a yellow light beam into swirling fog. Frame-left, Rosa pauses, looking back toward the trees.</code></pre>
+        <div class="modal-body auteur-modal-body">
+          <div class="auteur-modal-text">POV HANDHELD MS, eye-level, tracking forward through damp boughs toward a pitch-black lake shore. Frame-right, Arthur stands in profile aiming a yellow light beam into swirling fog. Frame-left, Rosa pauses, looking back toward the trees.</div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>

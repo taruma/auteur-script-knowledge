@@ -710,11 +710,9 @@ Establishing shot from auditorium floor looking up at the wide, fully lit stage.
 [CAM 02] -&gt; Mark watching center desk, brow deeply furrowed -&gt; [ACT] Mark rests his left palm onto desk edge -&gt; Mark says (weary tone) {A shared floor does not transmit information, Robert.} -&gt; [ACT] Mark's eyes narrow as he tracks Robert's hands on desk -&gt; [STATE OUT] Mark leaning heavily over desk edge
 [CAM 04] -&gt; Metronome stationary on oak wood, Robert's fingers releasing pendulum tip -&gt; Robert says O.S. {It transmits vibration. That is enough.} -&gt; [ACT] Pendulum swings left to right across wooden casing -&gt; &lt;Sharp wood-on-metal click&gt; -&gt; &lt;Sharp wood-on-metal click&gt;
 [CAM 01] -&gt; Pendulum swinging at center desk, emitting steady acoustic rhythm -&gt; [ACT] Mark freezes in place stage left, paper lowered to his hip -&gt; [ACT] Robert steps back slightly stage right, arms relaxed by his sides -&gt; &lt;Wooden metronome clicking amplifies across hall&gt;</textarea>
-  <div class="auteur-canvas-toolbar">
-    <button type="button" class="btn btn-sm auteur-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.auteur-canvas-wrapper').querySelector('.auteur-raw-script').value); const btn=this; btn.innerHTML='<i class=&quot;bi bi-check2&quot;></i> Copied!'; setTimeout(() => btn.innerHTML='<i class=&quot;bi bi-clipboard&quot;></i> Copy Script', 2000);" title="Copy raw Auteur Script">
-      <i class="bi bi-clipboard"></i> Copy Script
-    </button>
-  </div>
+  <button type="button" class="btn btn-sm auteur-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.auteur-canvas-wrapper').querySelector('.auteur-raw-script').value); const btn=this; btn.innerHTML='<i class=&quot;bi bi-check-lg&quot;></i>'; btn.classList.add('copied'); setTimeout(() => { btn.innerHTML='<i class=&quot;bi bi-clipboard&quot;></i>'; btn.classList.remove('copied'); }, 2000);" title="Copy raw script" aria-label="Copy raw script">
+    <i class="bi bi-clipboard"></i>
+  </button>
   <div class="auteur-part-header">
     <span class="auteur-header-line"></span>
     <span class="auteur-header-title">PART 1: FRESH GENERATION</span>
@@ -734,17 +732,15 @@ Establishing shot from auditorium floor looking up at the wide, fully lit stage.
       <span class="auteur-pill-icon">ⓘ</span> OPENING
     </button>
   </div>
-  <div class="modal fade auteur-modal" id="auteur-1-modal-1" tabindex="-1" aria-labelledby="auteur-1-modal-1-label">
+  <div class="modal auteur-modal" id="auteur-1-modal-1" tabindex="-1" aria-labelledby="auteur-1-modal-1-label">
     <div class="modal-dialog modal-dialog-centered modal-lg">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title anchored" id="auteur-1-modal-1-label">
-            <span class="auteur-modal-badge">[INTENT]</span> Global Objective
-          </h5>
+          <h5 class="modal-title anchored" id="auteur-1-modal-1-label">STAGING: INTENT</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-        <div class="modal-body">
-          <pre class="auteur-modal-pre"><code>Create a cinematic, dialogue-driven academic drama scene featuring @image1 as MARK (voice: @audio1, a frustrated mathematician, and @image2 as ROBERT (voice: @audio2), his composed senior mentor, inside a vast university auditorium as an ideological clash over system control is challenged by a simple mechanical metronome.</code></pre>
+        <div class="modal-body auteur-modal-body">
+          <div class="auteur-modal-text">Create a cinematic, dialogue-driven academic drama scene featuring @image1 as MARK (voice: @audio1, a frustrated mathematician, and @image2 as ROBERT (voice: @audio2), his composed senior mentor, inside a vast university auditorium as an ideological clash over system control is challenged by a simple mechanical metronome.</div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
@@ -752,17 +748,15 @@ Establishing shot from auditorium floor looking up at the wide, fully lit stage.
       </div>
     </div>
   </div>
-  <div class="modal fade auteur-modal" id="auteur-1-modal-2" tabindex="-1" aria-labelledby="auteur-1-modal-2-label">
+  <div class="modal auteur-modal" id="auteur-1-modal-2" tabindex="-1" aria-labelledby="auteur-1-modal-2-label">
     <div class="modal-dialog modal-dialog-centered modal-lg">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title anchored" id="auteur-1-modal-2-label">
-            <span class="auteur-modal-badge">[LOGIC]</span> Physical Guardrails &amp; Invariants
-          </h5>
+          <h5 class="modal-title anchored" id="auteur-1-modal-2-label">STAGING: LOGIC</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-        <div class="modal-body">
-          <pre class="auteur-modal-pre"><code>Ensure rigid spatial continuity across four distinct camera setups on the auditorium stage, maintaining Mark strictly on stage left and Robert on stage right relative to the center desk axis. Preserve object permanence and hand placement for the folded paper manuscript and mechanical wooden metronome across all cuts. Prioritize grounded eye lines, authentic physical performance, and match-on-action transitions, preventing sudden jumps in character location or body orientation.</code></pre>
+        <div class="modal-body auteur-modal-body">
+          <div class="auteur-modal-text">Ensure rigid spatial continuity across four distinct camera setups on the auditorium stage, maintaining Mark strictly on stage left and Robert on stage right relative to the center desk axis. Preserve object permanence and hand placement for the folded paper manuscript and mechanical wooden metronome across all cuts. Prioritize grounded eye lines, authentic physical performance, and match-on-action transitions, preventing sudden jumps in character location or body orientation.</div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
@@ -770,23 +764,21 @@ Establishing shot from auditorium floor looking up at the wide, fully lit stage.
       </div>
     </div>
   </div>
-  <div class="modal fade auteur-modal" id="auteur-1-modal-3" tabindex="-1" aria-labelledby="auteur-1-modal-3-label">
+  <div class="modal auteur-modal" id="auteur-1-modal-3" tabindex="-1" aria-labelledby="auteur-1-modal-3-label">
     <div class="modal-dialog modal-dialog-centered modal-lg">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title anchored" id="auteur-1-modal-3-label">
-            <span class="auteur-modal-badge">[AESTHETIC]</span> Sensory Lookbook &amp; Tokens
-          </h5>
+          <h5 class="modal-title anchored" id="auteur-1-modal-3-label">STAGING: AESTHETIC</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-        <div class="modal-body">
-          <pre class="auteur-modal-pre"><code>Medium: 35mm film texture, cinematic academic drama aesthetic.
+        <div class="modal-body auteur-modal-body">
+          <div class="auteur-modal-text">Medium: 35mm film texture, cinematic academic drama aesthetic.
 Palette: Deep navy blue, rich mahogany dark oak, charcoal grey, warm amber tungsten tones.
 Lighting: Overhead tungsten auditorium grid lighting, soft directional key light from stage left.
 Location: Mid-century university auditorium stage with dark mahogany wood paneling and a large slate chalkboard displaying faint white chalk equations.
 Wardrobe: Mark wears a rumpled navy blue oxford button-down shirt with rolled-up sleeves and charcoal dress trousers. Robert wears a rich burgundy wool crewneck sweater over a white collared dress shirt, dark navy trousers, and prominent thick-rimmed tortoiseshell aviator glasses.
 Key Props: Heavy dark-oak lecturer desk, vintage green-glass brass desk lamp, dark mahogany mechanical wooden metronome, folded paper manuscript.
-Ambience: Soft hollow hall acoustics, faint low ventilation hum, gentle atmospheric dust motes.</code></pre>
+Ambience: Soft hollow hall acoustics, faint low ventilation hum, gentle atmospheric dust motes.</div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
@@ -794,17 +786,15 @@ Ambience: Soft hollow hall acoustics, faint low ventilation hum, gentle atmosphe
       </div>
     </div>
   </div>
-  <div class="modal fade auteur-modal" id="auteur-1-modal-4" tabindex="-1" aria-labelledby="auteur-1-modal-4-label">
+  <div class="modal auteur-modal" id="auteur-1-modal-4" tabindex="-1" aria-labelledby="auteur-1-modal-4-label">
     <div class="modal-dialog modal-dialog-centered modal-lg">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title anchored" id="auteur-1-modal-4-label">
-            <span class="auteur-modal-badge">[OPENING]</span> First-Frame Canvas (S0)
-          </h5>
+          <h5 class="modal-title anchored" id="auteur-1-modal-4-label">STAGING: OPENING</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-        <div class="modal-body">
-          <pre class="auteur-modal-pre"><code>Establishing shot from auditorium floor looking up at the wide, fully lit stage. At center stage sits a heavy dark-oak lecturer desk topped with stacked paper manuscripts and a glowing green brass desk lamp. Mark stands stage left in his rumpled navy shirt, pacing along a narrow corridor while gripping a folded sheet of paper near his torso. Robert stands stationary stage right in a burgundy sweater, holding a dark wooden metronome with both hands near his stomach. Deep mahogany wall paneling and chalk-covered slates frame the background behind them.</code></pre>
+        <div class="modal-body auteur-modal-body">
+          <div class="auteur-modal-text">Establishing shot from auditorium floor looking up at the wide, fully lit stage. At center stage sits a heavy dark-oak lecturer desk topped with stacked paper manuscripts and a glowing green brass desk lamp. Mark stands stage left in his rumpled navy shirt, pacing along a narrow corridor while gripping a folded sheet of paper near his torso. Robert stands stationary stage right in a burgundy sweater, holding a dark wooden metronome with both hands near his stomach. Deep mahogany wall paneling and chalk-covered slates frame the background behind them.</div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
@@ -1022,11 +1012,9 @@ Ensure strict, unbroken continuity extending directly from the final frame of @v
 [CAM 01] -&gt; Both figures visible on stage with the desk centered between them -&gt; Robert says (gentle, steady delivery) {But people work the exact same way. You don't force agreement, Mark.} -&gt; [ACT] Mark stands motionless stage left, absorbing the statement in complete silence -&gt; &lt;Mechanical pendulum knock&gt;
 [CAM 02] -&gt; Mark standing motionless, looking across the desk with a clear, reflective expression -&gt; Robert says O.S. {You just hold the frequency.} -&gt; [ACT] Mark gives a single, quiet nod of understanding as he loosely holds the manuscript by his side -&gt; [STATE OUT] Mark standing relaxed in deep contemplation
 [CAM 01] -&gt; Pendulum continuing its steady swing atop the desk between both professors -&gt; [ACT] Robert steps back slightly stage right while Mark stays anchored stage left, both men sharing a quiet moment of mutual understanding -&gt; &lt;Steady mechanical metronome click echoes in hall&gt; -&gt; [STATE OUT] Wide stage composition locked in peaceful stillness</textarea>
-  <div class="auteur-canvas-toolbar">
-    <button type="button" class="btn btn-sm auteur-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.auteur-canvas-wrapper').querySelector('.auteur-raw-script').value); const btn=this; btn.innerHTML='<i class=&quot;bi bi-check2&quot;></i> Copied!'; setTimeout(() => btn.innerHTML='<i class=&quot;bi bi-clipboard&quot;></i> Copy Script', 2000);" title="Copy raw Auteur Script">
-      <i class="bi bi-clipboard"></i> Copy Script
-    </button>
-  </div>
+  <button type="button" class="btn btn-sm auteur-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.auteur-canvas-wrapper').querySelector('.auteur-raw-script').value); const btn=this; btn.innerHTML='<i class=&quot;bi bi-check-lg&quot;></i>'; btn.classList.add('copied'); setTimeout(() => { btn.innerHTML='<i class=&quot;bi bi-clipboard&quot;></i>'; btn.classList.remove('copied'); }, 2000);" title="Copy raw script" aria-label="Copy raw script">
+    <i class="bi bi-clipboard"></i>
+  </button>
   <div class="auteur-part-header">
     <span class="auteur-header-line"></span>
     <span class="auteur-header-title">PART 2: CONTINUATION FROM @VIDEO1</span>
@@ -1040,17 +1028,15 @@ Ensure strict, unbroken continuity extending directly from the final frame of @v
       <span class="auteur-pill-icon">ⓘ</span> CONTINUITY PROTOCOL
     </button>
   </div>
-  <div class="modal fade auteur-modal" id="auteur-2-modal-1" tabindex="-1" aria-labelledby="auteur-2-modal-1-label">
+  <div class="modal auteur-modal" id="auteur-2-modal-1" tabindex="-1" aria-labelledby="auteur-2-modal-1-label">
     <div class="modal-dialog modal-dialog-centered modal-lg">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title anchored" id="auteur-2-modal-1-label">
-            <span class="auteur-modal-badge">[INTENT]</span> Global Objective
-          </h5>
+          <h5 class="modal-title anchored" id="auteur-2-modal-1-label">STAGING: INTENT</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-        <div class="modal-body">
-          <pre class="auteur-modal-pre"><code>Create a seamless cinematic continuation of @video1 featuring @image1 as MARK (voice: @audio1), a frustrated junior mathematics professor, and @image2 as ROBERT (voice: @Audio 2), his composed senior mentor, inside a grand university lecture hall as their heated ideological clash over system control dissolves into a quiet, contemplative breakthrough.</code></pre>
+        <div class="modal-body auteur-modal-body">
+          <div class="auteur-modal-text">Create a seamless cinematic continuation of @video1 featuring @image1 as MARK (voice: @audio1), a frustrated junior mathematics professor, and @image2 as ROBERT (voice: @Audio 2), his composed senior mentor, inside a grand university lecture hall as their heated ideological clash over system control dissolves into a quiet, contemplative breakthrough.</div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
@@ -1058,17 +1044,15 @@ Ensure strict, unbroken continuity extending directly from the final frame of @v
       </div>
     </div>
   </div>
-  <div class="modal fade auteur-modal" id="auteur-2-modal-2" tabindex="-1" aria-labelledby="auteur-2-modal-2-label">
+  <div class="modal auteur-modal" id="auteur-2-modal-2" tabindex="-1" aria-labelledby="auteur-2-modal-2-label">
     <div class="modal-dialog modal-dialog-centered modal-lg">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title anchored" id="auteur-2-modal-2-label">
-            <span class="auteur-modal-badge">[CONTINUITY PROTOCOL]</span> Macro-Block Specification
-          </h5>
+          <h5 class="modal-title anchored" id="auteur-2-modal-2-label">STAGING: CONTINUITY PROTOCOL</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-        <div class="modal-body">
-          <pre class="auteur-modal-pre"><code>Ensure strict, unbroken continuity extending directly from the final frame of @video1. Maintain Mark positioned stage left holding the folded paper manuscript lowered near his hip and Robert grounded stage right. Preserve exact matching across all four established camera setups, lighting conditions, acoustic hall acoustics, wardrobe textures, character postures, and the physical placement of the mechanical wooden metronome atop the mahogany desk. Enforce strict 180-degree axis discipline, spatial object permanence, and grounded eye-lines across all camera transitions.</code></pre>
+        <div class="modal-body auteur-modal-body">
+          <div class="auteur-modal-text">Ensure strict, unbroken continuity extending directly from the final frame of @video1. Maintain Mark positioned stage left holding the folded paper manuscript lowered near his hip and Robert grounded stage right. Preserve exact matching across all four established camera setups, lighting conditions, acoustic hall acoustics, wardrobe textures, character postures, and the physical placement of the mechanical wooden metronome atop the mahogany desk. Enforce strict 180-degree axis discipline, spatial object permanence, and grounded eye-lines across all camera transitions.</div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
