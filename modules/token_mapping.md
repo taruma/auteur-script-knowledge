@@ -43,7 +43,7 @@ Once defined in the dictionary, refer strictly to the compact token in subsequen
 
 ## 5. Directorial Integration & Reference Exhibits
 
-- [03_aesthetic.md](../core/blocks/03_aesthetic.md) — Macro-Block specification for `[AESTHETIC]` lookbook and mapping dictionaries.
-- [02_block_rules.md](../core/02_block_rules.md) — Macro-Block grammar, lookbook isolation, and non-redundancy rules.
-- [04_token_mapping_script.md](../examples/04_token_mapping_script.md) — Complete verified production script demonstrating `LOC01`, `EV01`, `PROP01` token lookups in action.
+- [03_aesthetic.md](../grammar/macroblocks/03_aesthetic.md) — Macro-Block specification for `[AESTHETIC]` lookbook and mapping dictionaries.
+- [02_block_rules.md](../grammar/02_block_rules.md) — Macro-Block grammar, lookbook isolation, and non-redundancy rules.
+- [04_token_mapping_script.md](../scripts/04_token_mapping_script.md) — Complete verified production script demonstrating `LOC01`, `EV01`, `PROP01` token lookups in action.
 

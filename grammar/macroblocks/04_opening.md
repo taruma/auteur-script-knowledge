@@ -123,5 +123,5 @@ $$\text{[OPENING]} \equiv S_0 \implies S_1 = f(S_0 \mid \text{STAGING})$$
 - [01_conceptual_model.md](../01_conceptual_model.md) — Conceptual model, first-frame anchor math ($S_0$), and state inheritance.
 - [03_aesthetic.md](03_aesthetic.md) — Static lookbook and sensory world-building preceding `[OPENING]`.
 - [05_execution.md](05_execution.md) — Dynamic execution timeline inheriting $S_0$ on Line 1.
-- [01_baseline_cinema_script.md](../../examples/01_baseline_cinema_script.md) — Verified production exhibit demonstrating `[OPENING]` anchor composition.
+- [01_baseline_cinema_script.md](../../scripts/01_baseline_cinema_script.md) — Verified production exhibit demonstrating `[OPENING]` anchor composition.
 

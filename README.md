@@ -69,14 +69,14 @@ $$\text{STAGING} = \langle \text{INTENT-blocks}, \text{AESTHETIC-blocks}, S_0 \r
 
 ## 4. Master Knowledge Base Directory & Document Router
 
-The knowledge base is structured into **Core Theory & Grammar**, **Macro-Block Specifications**, **Sub-State Coordinate Specifications**, **Production Modules**, and a **Passive Examples Gallery**:
+The knowledge base is structured into **Foundational Grammar**, **Macro-Block Specifications**, **Sub-State Coordinate Specifications**, **Production Modules**, and a **Passive Reference Gallery**:
 
 ```
 auteur-script-knowledge/
 ├── README.md                                # Master Overview, Architecture & Document Router
 ├── CHANGELOG.md                             # Version History & Release Notes
 ├── AGENTS.md                                # Persistent Workspace Briefing & AI Agent Context
-├── core/                                    # ◄◄ 100% PURE THEORY & GRAMMAR
+├── grammar/                                 # ◄◄ 100% PURE THEORY & GRAMMAR
 │   ├── 01_conceptual_model.md               # S_n state vectors, s_i sub-states, inheritance S_n = f(S_{n-1} | STAGING)
 │   ├── 02_block_rules.md                    # 3 Pillars, Staging/Execution phases, Open Block Principle (B ∈ B)
 │   ├── 03_execution_director.md             # Visual blocking, 180° axis, continuity mandate, performance
@@ -84,7 +84,7 @@ auteur-script-knowledge/
 │   ├── 05_directorial_workflows.md          # Directorial workflows, density profiles, pipeline integration
 │   ├── 06_script_supervisor_audit.md        # 4 Scene topologies, 5 audit lenses, pre-flight state ledger, repair recipes
 │   │
-│   ├── blocks/                              # ◄◄ MACRO CONTAINERS (1-to-1 Dedicated Block Specs)
+│   ├── macroblocks/                         # ◄◄ MACRO CONTAINERS (1-to-1 Dedicated Block Specs)
 │   │   ├── 01_intent.md                     # Comprehensive specs for [INTENT] / [GOAL]
 │   │   ├── 02_logic.md                      # Comprehensive specs for [LOGIC] guardrails
 │   │   ├── 03_aesthetic.md                  # Comprehensive specs for [AESTHETIC] lookbook
@@ -110,12 +110,12 @@ auteur-script-knowledge/
 │       ├── tag_trans.md                     # [TRANS]: Continuous in-camera transitions, whip pans
 │       ├── tag_state.md                     # [STATE IN] & [STATE OUT]: Boundary condition locks
 │       └── tag_custom_protocol.md           # Declaration standard for custom task tags ([MOTION], [TYPO])
-├── extensions/                              # ◄◄ PRODUCTION MODULES (Asset Bindings, Dictionaries & Multi-Clip)
-│   ├── ex_character_reference.md            # Multimodal binding: @actor isolation in [INTENT]
-│   ├── ex_seedance25_syntax.md              # Native inline overrides: {dialogue}, <sfx>, (music), 【subtitles】
-│   ├── ex_token_mapping.md                  # Shorthand dictionaries: description -> TOKEN in [AESTHETIC]
-│   └── ex_video_continuation.md             # Multi-clip continuation: @video1, [CONTINUITY PROTOCOL]
-└── examples/                                # ◄◄ PASSIVE REFERENCE GALLERY (Verbatim + Theory Analysis)
+├── modules/                                 # ◄◄ PRODUCTION MODULES (Asset Bindings, Dictionaries & Multi-Clip)
+│   ├── character_reference.md               # Multimodal binding: @actor isolation in [INTENT]
+│   ├── seedance25_syntax.md                 # Native inline overrides: {dialogue}, <sfx>, (music), 【subtitles】
+│   ├── token_mapping.md                     # Shorthand dictionaries: description -> TOKEN in [AESTHETIC]
+│   └── video_continuation.md                # Multi-clip continuation: @video1, [CONTINUITY PROTOCOL]
+└── scripts/                                 # ◄◄ PASSIVE REFERENCE GALLERY (Verbatim + Theory Analysis)
     ├── 00_rules_of_thumb_and_patterns.md    # Do's & Don'ts: Tag syntax, Before/After writing, 5 line rhythms
     ├── 01_baseline_cinema_script.md         # Verbatim baseline script (Found-footage horror) + theory breakdown
     ├── 02_seedance25_dialogue_script.md     # Verbatim SD25 script ({dialogue}, <sfx>, (music)) + analysis
@@ -131,21 +131,21 @@ Production modules extend the platform-agnostic core baseline for multimodal inp
 
 | Production Module | Scope & Purpose | Syntax / Architectural Override | File Reference |
 |---|---|---|---|
-| **Character Reference** | Multimodal character & voice asset binding. | Binds `@actor1 as NAME`, `@image1`, and `(voice: @audio1)` exclusively in `[INTENT]` or `[CHARACTERS]`. Downstream blocks use canonical character names. | [ex_character_reference.md](extensions/ex_character_reference.md) |
-| **Seedance 2.5 Syntax** | Native inline delimiter overrides. | Replaces square-bracket audio tags with `{dialogue}`, `<sfx>`, `(music)`, and `【subtitles】`. | [ex_seedance25_syntax.md](extensions/ex_seedance25_syntax.md) |
-| **Token Mapping** | Shorthand alphanumeric dictionaries for multi-location/ensemble scenes. | Declares `description -> TOKEN` (e.g., `LOC01`, `EV01`) in `[AESTHETIC]`. Downstream lines reference compact tokens. | [ex_token_mapping.md](extensions/ex_token_mapping.md) |
-| **Video Continuation** | Seamless multi-clip sequence chaining. | Adapts scaffold to `[INTENT] -> [CONTINUITY PROTOCOL] -> [AESTHETIC] -> [OPENING] -> [EXECUTION]`, inheriting `@video1` terminal frames. | [ex_video_continuation.md](extensions/ex_video_continuation.md) |
+| **Character Reference** | Multimodal character & voice asset binding. | Binds `@actor1 as NAME`, `@image1`, and `(voice: @audio1)` exclusively in `[INTENT]` or `[CHARACTERS]`. Downstream blocks use canonical character names. | [character_reference.md](modules/character_reference.md) |
+| **Seedance 2.5 Syntax** | Native inline delimiter overrides. | Replaces square-bracket audio tags with `{dialogue}`, `<sfx>`, `(music)`, and `【subtitles】`. | [seedance25_syntax.md](modules/seedance25_syntax.md) |
+| **Token Mapping** | Shorthand alphanumeric dictionaries for multi-location/ensemble scenes. | Declares `description -> TOKEN` (e.g., `LOC01`, `EV01`) in `[AESTHETIC]`. Downstream lines reference compact tokens. | [token_mapping.md](modules/token_mapping.md) |
+| **Video Continuation** | Seamless multi-clip sequence chaining. | Adapts scaffold to `[INTENT] -> [CONTINUITY PROTOCOL] -> [AESTHETIC] -> [OPENING] -> [EXECUTION]`, inheriting `@video1` terminal frames. | [video_continuation.md](modules/video_continuation.md) |
 
 ---
 
 ## 6. Directorial Workflows & Script Density Profiles
 
-As specified in [05_directorial_workflows.md](core/05_directorial_workflows.md), the framework supports distinct script density profiles depending on production requirements:
+As specified in [05_directorial_workflows.md](grammar/05_directorial_workflows.md), the framework supports distinct script density profiles depending on production requirements:
 
 - **Full Expanded Profile**: Uses explicit `[BLOCK]`, `[AXIS]`, and `[STATE IN/OUT]` tracking on all key beats for high-stakes continuity, complex spatial staging, or multi-character dialogue scenes.
 - **Concise Profile**: Condensed `[AESTHETIC]` descriptors and streamlined Macro-States for rapid prototyping.
 - **Tagless Profile**: Strips square brackets while preserving the exact `->` chronological pipeline flow.
-- **Diagnostic Audit Mode**: Delivers the script alongside an explicit **Script Supervisor Audit Report** evaluating the 4 scene topologies and 5 audit lenses defined in [06_script_supervisor_audit.md](core/06_script_supervisor_audit.md).
+- **Diagnostic Audit Mode**: Delivers the script alongside an explicit **Script Supervisor Audit Report** evaluating the 4 scene topologies and 5 audit lenses defined in [06_script_supervisor_audit.md](grammar/06_script_supervisor_audit.md).
 
 ---
 

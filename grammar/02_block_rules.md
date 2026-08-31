@@ -79,26 +79,26 @@ Each block extends the context established in preceding blocks without redundant
 
 ## 5. Dedicated Block Specifications Directory
 
-For the comprehensive, audit-ready specification of each individual baseline block, refer to the dedicated documents in `blocks/`:
+For the comprehensive, audit-ready specification of each individual baseline block, refer to the dedicated documents in `macroblocks/`:
 
-- [01_intent.md](blocks/01_intent.md) — Specifications for `[INTENT]` / `[GOAL]`.
-- [02_logic.md](blocks/02_logic.md) — Specifications for `[LOGIC]` guardrails.
-- [03_aesthetic.md](blocks/03_aesthetic.md) — Specifications for `[AESTHETIC]` lookbook and `label: value` syntax.
-- [04_opening.md](blocks/04_opening.md) — Specifications for `[OPENING]` first-frame anchor ($S_0$).
-- [05_execution.md](blocks/05_execution.md) — Specifications for `[EXECUTION]` state-transition timeline.
+- [01_intent.md](macroblocks/01_intent.md) — Specifications for `[INTENT]` / `[GOAL]`.
+- [02_logic.md](macroblocks/02_logic.md) — Specifications for `[LOGIC]` guardrails.
+- [03_aesthetic.md](macroblocks/03_aesthetic.md) — Specifications for `[AESTHETIC]` lookbook and `label: value` syntax.
+- [04_opening.md](macroblocks/04_opening.md) — Specifications for `[OPENING]` first-frame anchor ($S_0$).
+- [05_execution.md](macroblocks/05_execution.md) — Specifications for `[EXECUTION]` state-transition timeline.
 
 ---
 
 ## 6. Optional & Custom Block Registry
 
-The following blocks extend the standard 5-block scaffold under the Open Block Principle ($B \in \mathcal{B}$). Each optional block maps to its parent Pillar and production phase, with its full specification defined in the corresponding extension module.
+The following blocks extend the standard 5-block scaffold under the Open Block Principle ($B \in \mathcal{B}$). Each optional block maps to its parent Pillar and production phase, with its full specification defined in the corresponding production module.
 
 ### Phase 1: STAGING — INTENT Pillar
 
 | Block | Specification Source | Activation Trigger |
 |---|---|---|
-| `[CHARACTERS]` | [ex_character_reference.md](../extensions/ex_character_reference.md) (§4, Dedicated Block Approach) | *"Use character reference mapping"*, *"Bind actor references"* |
-| `[CONTINUITY PROTOCOL]` | [ex_video_continuation.md](../extensions/ex_video_continuation.md) (§3.2) | *"Extend video"*, *"Continue from video reference"* |
+| `[CHARACTERS]` | [character_reference.md](../modules/character_reference.md) (§4, Dedicated Block Approach) | *"Use character reference mapping"*, *"Bind actor references"* |
+| `[CONTINUITY PROTOCOL]` | [video_continuation.md](../modules/video_continuation.md) (§3.2) | *"Extend video"*, *"Continue from video reference"* |
 
 ### Phase 1: STAGING — AESTHETIC Pillar
 

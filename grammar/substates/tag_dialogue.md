@@ -44,10 +44,10 @@ Interweave dialogue directly between physical action Sub-States using `->` to ac
 
 ---
 
-## 5. Interaction with Syntax Extensions
+## 5. Interaction with Syntax Modules
 
-When the **Seedance 2.5 Syntax Extension** is active, standard quotation marks are replaced by `{dialogue}` braces:
-`Samira says (soft sigh) {It feels so quiet in here—}` (Refer to `extensions/ex_seedance25_syntax.md`).
+When the **Seedance 2.5 Syntax Module** is active, standard quotation marks are replaced by `{dialogue}` braces:
+`Samira says (soft sigh) {It feels so quiet in here—}` (Refer to `modules/seedance25_syntax.md`).
 
 ---
 
@@ -57,5 +57,5 @@ When the **Seedance 2.5 Syntax Extension** is active, standard quotation marks a
 - [04_tag_taxonomy.md](../04_tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
 - [tag_act.md](tag_act.md) — Character physical performance and micro-expression synchronization.
 - [tag_audio.md](tag_audio.md) — Tactile foley sound effects and acoustic layering.
-- [ex_seedance25_syntax.md](../../extensions/ex_seedance25_syntax.md) — Native delimiter syntax overrides for dialogue (`{dialogue}`) and foley (`<sfx>`).
+- [seedance25_syntax.md](../../modules/seedance25_syntax.md) — Native delimiter syntax overrides for dialogue (`{dialogue}`) and foley (`<sfx>`).
 

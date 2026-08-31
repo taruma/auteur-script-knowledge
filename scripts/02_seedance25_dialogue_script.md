@@ -59,11 +59,11 @@ This script is a masterclass in **subtle dramatic dialogue coverage, camera pers
 ### 1. Multimodal Binding Isolation
 - **Pattern**: `@actor1 as SAMIRA` and `@actor2 as FELIX` are declared strictly in the opening sentence.
 - **Directorial Rule**: Downstream in `[LOGIC]`, `[AESTHETIC]`, `[OPENING]`, and `[EXECUTION]`, only the established names (`Samira`, `Felix`) appear. Reference tags are never redundantly repeated.
-- **Theory Connection**: See [ex_character_reference.md](../extensions/ex_character_reference.md).
+- **Theory Connection**: See [character_reference.md](../modules/character_reference.md).
 
 ### 2. Seedance 2.5 Syntax Overrides
 - **Pattern**: Dialogue is rendered with curly braces `SAMIRA says (soft sigh) {Spoken line—}` and audio cues are formatted inline without baseline `[AUDIO]` tags.
-- **Theory Connection**: See [ex_seedance25_syntax.md](../extensions/ex_seedance25_syntax.md) and [tag_dialogue.md](../core/substates/tag_dialogue.md).
+- **Theory Connection**: See [seedance25_syntax.md](../modules/seedance25_syntax.md) and [tag_dialogue.md](../grammar/substates/tag_dialogue.md).
 
 ### 3. Named Camera Persistence (`[CAM 01]`, `[CAM 02]`, `[CAM 03]`)
 - **Pattern**: Three distinct spatial camera angles are established and reused across 16 lines:
@@ -71,9 +71,9 @@ This script is a masterclass in **subtle dramatic dialogue coverage, camera pers
   - `[CAM 02]`: Low-angle close-up focused on hands and the key transfer.
   - `[CAM 03]`: Over-the-shoulder reverse looking past Felix to Samira.
 - **Why It Works**: Numbered camera anchors hold lens perspective and spatial placement across edits, eliminating angle drifting.
-- **Theory Connection**: See [tag_cam.md](../core/substates/tag_cam.md) and [01_conceptual_model.md](../core/01_conceptual_model.md).
+- **Theory Connection**: See [tag_cam.md](../grammar/substates/tag_cam.md) and [01_conceptual_model.md](../grammar/01_conceptual_model.md).
 
 ### 4. Multi-Line Cognitive Pacing
 - **Pattern**: Multiple consecutive lines share `[CAM 01]` to pace out silent emotional beats (staring forward $\to$ sighing $\to$ blinking $\to$ posture shift).
 - **Why It Works**: Breaks subtle micro-expressions into digestible lines for **human visual pre-visualization** without forcing unwanted camera cuts.
-- **Theory Connection**: See [01_conceptual_model.md](../core/01_conceptual_model.md) and [05_execution.md](../core/blocks/05_execution.md).
+- **Theory Connection**: See [01_conceptual_model.md](../grammar/01_conceptual_model.md) and [05_execution.md](../grammar/macroblocks/05_execution.md).

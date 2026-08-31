@@ -62,7 +62,7 @@ Any tag can appear multiple times within a single Macro-State line to describe e
 
 - [04_tag_taxonomy.md](../04_tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
 - [03_execution_director.md](../03_execution_director.md) — Directorial staging, 180° axis, and execution principles.
-- [05_execution.md](../blocks/05_execution.md) — Macro-Block specification for `[EXECUTION]`.
+- [05_execution.md](../macroblocks/05_execution.md) — Macro-Block specification for `[EXECUTION]`.
 - [tag_cam.md](tag_cam.md), [tag_act.md](tag_act.md), [tag_audio.md](tag_audio.md) — Core Triad dedicated coordinate specifications.
 - [tag_custom_protocol.md](tag_custom_protocol.md) — Protocol for declaring custom domain tags under the Open Tag Principle.
 

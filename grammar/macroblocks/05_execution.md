@@ -81,7 +81,7 @@ Select the appropriate line density based on scene complexity:
 | **Directorial Theory & Staging** | [03_execution_director.md](../03_execution_director.md) | Screen geography (`Frame-L/C/R`, `FG/MG/BG`), 180° axis, Literal Over Literary performance translation, and the Repetition Mandate for continuity. |
 | **Tag Taxonomy & Hierarchy** | [04_tag_taxonomy.md](../04_tag_taxonomy.md) | 3-tier tag hierarchy overview, Macro-Block vs. Sub-State disambiguation, and tag routing. |
 | **Atomic Sub-State Grammar** | [00_substate_grammar.md](../substates/00_substate_grammar.md) | Single-dimension law, chaining syntax, and atomic tag standards. |
-| **Individual Tag Specifications** | [core/substates/](../substates/00_substate_grammar.md) | 1-to-1 dedicated coordinate specs (`tag_cam.md`, `tag_act.md`, `tag_dialogue.md`, `tag_audio.md`, `tag_block.md`, `tag_prop.md`, etc.). |
+| **Individual Tag Specifications** | [grammar/substates/](../substates/00_substate_grammar.md) | 1-to-1 dedicated coordinate specs (`tag_cam.md`, `tag_act.md`, `tag_dialogue.md`, `tag_audio.md`, `tag_block.md`, `tag_prop.md`, etc.). |
 
 ---
 

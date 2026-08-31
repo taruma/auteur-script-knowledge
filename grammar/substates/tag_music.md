@@ -35,10 +35,10 @@ Place `[MUSIC]` at the exact moment in the timeline where the score enters, swel
 
 ---
 
-## 5. Interaction with Syntax Extensions
+## 5. Interaction with Syntax Modules
 
-When the **Seedance 2.5 Syntax Extension** is active, `[MUSIC]` is expressed directly inside parentheses `(music description)`:
-`(Distant piano melody)` (Refer to `extensions/ex_seedance25_syntax.md`).
+When the **Seedance 2.5 Syntax Module** is active, `[MUSIC]` is expressed directly inside parentheses `(music description)`:
+`(Distant piano melody)` (Refer to `modules/seedance25_syntax.md`).
 
 ---
 
@@ -47,5 +47,5 @@ When the **Seedance 2.5 Syntax Extension** is active, `[MUSIC]` is expressed dir
 - [00_substate_grammar.md](00_substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
 - [04_tag_taxonomy.md](../04_tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
 - [tag_audio.md](tag_audio.md) — Tactile foley sound effects and physical impacts.
-- [ex_seedance25_syntax.md](../../extensions/ex_seedance25_syntax.md) — Native delimiter syntax overrides for music `(music)` and dialogue `{dialogue}`.
+- [seedance25_syntax.md](../../modules/seedance25_syntax.md) — Native delimiter syntax overrides for music `(music)` and dialogue `{dialogue}`.
 

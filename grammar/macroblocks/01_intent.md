@@ -66,14 +66,14 @@ The baseline `[INTENT]` operates purely on canonical character names and evocati
 Use clean, descriptive character names and archetypes without platform tags:
 > `Create a 1980s found-footage mystery horror scene set at night in a dark forest near an eerie lake, featuring three investigators confronting a massive nightmarish creature.`
 
-### 2. Character Reference Module ([ex_character_reference.md](../../extensions/ex_character_reference.md))
+### 2. Character Reference Module ([character_reference.md](../../modules/character_reference.md))
 When the multimodal character mapping module is explicitly activated:
 - **Exclusive Landing Zone**: Character reference tags (`@actor`, `@image`) and voice references (`(voice: @audio)`) are declared **exclusively** inside `[INTENT]`:
   `...featuring @actor1 as SAMIRA (voice: @audio1), an exhausted artist, and @actor2 as FELIX, her gentle friend...`
 - **Optional Dedicated Block**: For large ensemble casts (5+ actors) or complex unused asset lists, character bindings may be moved into a dedicated `[CHARACTERS]` block before `[LOGIC]`.
 - **Downstream Discipline**: Downstream blocks (`[LOGIC]`, `[AESTHETIC]`, `[OPENING]`, `[EXECUTION]`) strictly use canonical character names (`Samira`, `Felix`) without repeating `@actor` tags.
 
-### 3. Video Continuation Module ([ex_video_continuation.md](../../extensions/ex_video_continuation.md))
+### 3. Video Continuation Module ([video_continuation.md](../../modules/video_continuation.md))
 When continuing an existing clip:
 - `[INTENT]` opens with the continuation declaration:
   `Create a seamless cinematic continuation of @video1 featuring Mark and Robert...`
@@ -97,6 +97,6 @@ When continuing an existing clip:
 - [02_block_rules.md](../02_block_rules.md) — Macro-Block grammar, 3 pillars, and orthogonality principles.
 - [01_conceptual_model.md](../01_conceptual_model.md) — Foundational conceptual model and state mathematics ($S_n = f(S_{n-1} \mid \text{STAGING})$).
 - [02_logic.md](02_logic.md) — Physical guardrails and reasoning-layer constraints following `[INTENT]`.
-- [ex_character_reference.md](../../extensions/ex_character_reference.md) — Multimodal character and voice binding in `[INTENT]`.
-- [ex_video_continuation.md](../../extensions/ex_video_continuation.md) — Sequence continuation declarations and `@video1` binding.
+- [character_reference.md](../../modules/character_reference.md) — Multimodal character and voice binding in `[INTENT]`.
+- [video_continuation.md](../../modules/video_continuation.md) — Sequence continuation declarations and `@video1` binding.
 

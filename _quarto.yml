@@ -4,16 +4,16 @@ project:
   brand: _brand.yml
   render:
     - index.qmd
-    - core/01_conceptual_model.md
-    - core/02_block_rules.md
-    - core/03_execution_director.md
-    - core/04_tag_taxonomy.md
-    - core/05_directorial_workflows.md
-    - core/06_script_supervisor_audit.md
-    - core/blocks/*.md
-    - core/substates/*.md
-    - extensions/*.md
-    - examples/*.md
+    - grammar/01_conceptual_model.md
+    - grammar/02_block_rules.md
+    - grammar/03_execution_director.md
+    - grammar/04_tag_taxonomy.md
+    - grammar/05_directorial_workflows.md
+    - grammar/06_script_supervisor_audit.md
+    - grammar/macroblocks/*.md
+    - grammar/substates/*.md
+    - modules/*.md
+    - scripts/*.md
     - CHANGELOG.md
     - "!_dropbox/**"
 filters:
@@ -31,15 +31,15 @@ website:
     left:
       - href: index.qmd
         text: Home
-      - href: core/01_conceptual_model.md
+      - href: grammar/01_conceptual_model.md
         text: Core Theory
-      - href: core/blocks/01_intent.md
+      - href: grammar/macroblocks/01_intent.md
         text: Macro-Blocks
-      - href: core/substates/00_substate_grammar.md
+      - href: grammar/substates/00_substate_grammar.md
         text: Sub-State Tags
-      - href: extensions/ex_character_reference.md
+      - href: modules/character_reference.md
         text: Production Modules
-      - href: examples/00_rules_of_thumb_and_patterns.md
+      - href: scripts/00_rules_of_thumb_and_patterns.md
         text: Examples
   sidebar:
     style: "floating"
@@ -51,89 +51,89 @@ website:
       - section: "1. Core Theory & Grammar"
         contents:
           - text: "01. Conceptual Model & State Math"
-            href: core/01_conceptual_model.md
+            href: grammar/01_conceptual_model.md
           - text: "02. Block Grammar & Orthogonality"
-            href: core/02_block_rules.md
+            href: grammar/02_block_rules.md
           - text: "03. Execution Engine & Directing"
-            href: core/03_execution_director.md
+            href: grammar/03_execution_director.md
           - text: "04. Tag Taxonomy Overview"
-            href: core/04_tag_taxonomy.md
+            href: grammar/04_tag_taxonomy.md
           - text: "05. Directorial Workflows"
-            href: core/05_directorial_workflows.md
+            href: grammar/05_directorial_workflows.md
           - text: "06. Script Supervisor Audit Engine"
-            href: core/06_script_supervisor_audit.md
+            href: grammar/06_script_supervisor_audit.md
       - section: "2. Macro-Block Specifications"
         contents:
           - text: "[INTENT] Global Objective"
-            href: core/blocks/01_intent.md
+            href: grammar/macroblocks/01_intent.md
           - text: "[LOGIC] Physical Guardrails"
-            href: core/blocks/02_logic.md
+            href: grammar/macroblocks/02_logic.md
           - text: "[AESTHETIC] Sensory Lookbook"
-            href: core/blocks/03_aesthetic.md
+            href: grammar/macroblocks/03_aesthetic.md
           - text: "[OPENING] First-Frame Canvas"
-            href: core/blocks/04_opening.md
+            href: grammar/macroblocks/04_opening.md
           - text: "[EXECUTION] Timeline Engine"
-            href: core/blocks/05_execution.md
+            href: grammar/macroblocks/05_execution.md
       - section: "3. Sub-State Coordinate Tags"
         contents:
           - text: "00. Sub-State Grammar"
-            href: core/substates/00_substate_grammar.md
+            href: grammar/substates/00_substate_grammar.md
           - text: "[CAM] Optics, Moves & Persistence"
-            href: core/substates/tag_cam.md
+            href: grammar/substates/tag_cam.md
           - text: "[ACT] Physical Performance"
-            href: core/substates/tag_act.md
+            href: grammar/substates/tag_act.md
           - text: "[DIAL] Spoken Dialogue & Delivery"
-            href: core/substates/tag_dialogue.md
+            href: grammar/substates/tag_dialogue.md
           - text: "[AUDIO] / [SFX] Tactile Foley"
-            href: core/substates/tag_audio.md
+            href: grammar/substates/tag_audio.md
           - text: "[MUSIC] Instrumental Score"
-            href: core/substates/tag_music.md
+            href: grammar/substates/tag_music.md
           - text: "[BLOCK] Spatial Staging"
-            href: core/substates/tag_block.md
+            href: grammar/substates/tag_block.md
           - text: "[AXIS] 180° Line of Action"
-            href: core/substates/tag_axis.md
+            href: grammar/substates/tag_axis.md
           - text: "[FOCUS] Optical Depth of Field"
-            href: core/substates/tag_focus.md
+            href: grammar/substates/tag_focus.md
           - text: "[LIGHT] Dynamic Illumination"
-            href: core/substates/tag_light.md
+            href: grammar/substates/tag_light.md
           - text: "[SPEED] Temporal Dynamics"
-            href: core/substates/tag_speed.md
+            href: grammar/substates/tag_speed.md
           - text: "[PROP] Object Mechanics"
-            href: core/substates/tag_prop.md
+            href: grammar/substates/tag_prop.md
           - text: "[CROWD] Background Extras"
-            href: core/substates/tag_crowd.md
+            href: grammar/substates/tag_crowd.md
           - text: "[ENV] Atmospheric Physics"
-            href: core/substates/tag_env.md
+            href: grammar/substates/tag_env.md
           - text: "[VFX] Visual Effects"
-            href: core/substates/tag_vfx.md
+            href: grammar/substates/tag_vfx.md
           - text: "[TRANS] Continuous Transitions"
-            href: core/substates/tag_trans.md
+            href: grammar/substates/tag_trans.md
           - text: "[STATE IN / OUT] Boundary Locks"
-            href: core/substates/tag_state.md
+            href: grammar/substates/tag_state.md
           - text: "Custom Tag Declaration Protocol"
-            href: core/substates/tag_custom_protocol.md
+            href: grammar/substates/tag_custom_protocol.md
       - section: "4. Production Modules"
         contents:
           - text: "Character Reference Binding (@actor)"
-            href: extensions/ex_character_reference.md
+            href: modules/character_reference.md
           - text: "Seedance 2.5 Syntax ({dialogue}, <sfx>)"
-            href: extensions/ex_seedance25_syntax.md
+            href: modules/seedance25_syntax.md
           - text: "Aesthetic Token Mapping (LOC01)"
-            href: extensions/ex_token_mapping.md
+            href: modules/token_mapping.md
           - text: "Multi-Clip Video Continuation (@video1)"
-            href: extensions/ex_video_continuation.md
+            href: modules/video_continuation.md
       - section: "5. Reference Examples Gallery"
         contents:
           - text: "Rules of Thumb & Line Patterns"
-            href: examples/00_rules_of_thumb_and_patterns.md
+            href: scripts/00_rules_of_thumb_and_patterns.md
           - text: "Exhibit 1: Baseline Cinema (Horror POV)"
-            href: examples/01_baseline_cinema_script.md
+            href: scripts/01_baseline_cinema_script.md
           - text: "Exhibit 2: Seedance 2.5 Dialogue (Laundromat)"
-            href: examples/02_seedance25_dialogue_script.md
+            href: scripts/02_seedance25_dialogue_script.md
           - text: "Exhibit 3: Video Continuation (Auditorium)"
-            href: examples/03_video_continuation_script.md
+            href: scripts/03_video_continuation_script.md
           - text: "Exhibit 4: Token Mapping (Symmetrical Comedy)"
-            href: examples/04_token_mapping_script.md
+            href: scripts/04_token_mapping_script.md
       - section: "Release Notes"
         contents:
           - text: "Changelog (v0.1.0)"

@@ -55,7 +55,7 @@
 
 By default, `[AESTHETIC]` uses direct sensory descriptions. 
 
-When the **Aesthetic Token Mapping Module** ([ex_token_mapping.md](../../extensions/ex_token_mapping.md)) is explicitly activated by the user (*"Use token mapping"*, *"Enable aesthetic dictionary"*):
+When the **Aesthetic Token Mapping Module** ([token_mapping.md](../../modules/token_mapping.md)) is explicitly activated by the user (*"Use token mapping"*, *"Enable aesthetic dictionary"*):
 - `[AESTHETIC]` acts as the primary lookup dictionary declaration engine (`description -> TOKEN`).
 - Downstream blocks (`[OPENING]`, `[EXECUTION]`) reference shorthand alphanumeric tokens (e.g., `LOC01`, `EV02`, `PROP01`) instead of re-typing lengthy descriptions across every line, locking visual consistency across multi-location, multi-wardrobe scenes.
 
@@ -108,6 +108,6 @@ To keep `[AESTHETIC]` operating as an efficient, machine-readable lookbook, stri
 - [02_block_rules.md](../02_block_rules.md) — Macro-Block grammar, 3 pillars, and orthogonality principles.
 - [04_opening.md](04_opening.md) — First-frame still composition ($S_0$) inheriting `[AESTHETIC]` lookbook parameters.
 - [05_execution.md](05_execution.md) — Timeline execution engine referencing static lookbook anchors.
-- [ex_token_mapping.md](../../extensions/ex_token_mapping.md) — Token dictionary formatting in `[AESTHETIC]` (`LOC01`, `EV01`).
-- [04_token_mapping_script.md](../../examples/04_token_mapping_script.md) — Verified production exhibit using `[AESTHETIC]` token mapping.
+- [token_mapping.md](../../modules/token_mapping.md) — Token dictionary formatting in `[AESTHETIC]` (`LOC01`, `EV01`).
+- [04_token_mapping_script.md](../../scripts/04_token_mapping_script.md) — Verified production exhibit using `[AESTHETIC]` token mapping.
 

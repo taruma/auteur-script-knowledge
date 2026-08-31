@@ -38,10 +38,10 @@ Foley cues typically immediately follow the physical action or camera move that 
 
 ---
 
-## 5. Interaction with Syntax Extensions
+## 5. Interaction with Syntax Modules
 
-When the **Seedance 2.5 Syntax Extension** is active, `[AUDIO]` and `[SFX]` tags are replaced by angle brackets `<sound effect>`:
-`<Cardboard scraping>` or `<Metallic latch click>` (Refer to `extensions/ex_seedance25_syntax.md`).
+When the **Seedance 2.5 Syntax Module** is active, `[AUDIO]` and `[SFX]` tags are replaced by angle brackets `<sound effect>`:
+`<Cardboard scraping>` or `<Metallic latch click>` (Refer to `modules/seedance25_syntax.md`).
 
 ---
 
@@ -52,5 +52,5 @@ When the **Seedance 2.5 Syntax Extension** is active, `[AUDIO]` and `[SFX]` tags
 - [tag_music.md](tag_music.md) — Non-diegetic score and instrumental motifs isolated from tactile foley.
 - [tag_dialogue.md](tag_dialogue.md) — Spoken character dialogue and vocal delivery.
 - [tag_env.md](tag_env.md) — Atmospheric environmental acoustics (wind, rain, thunder).
-- [ex_seedance25_syntax.md](../../extensions/ex_seedance25_syntax.md) — Native delimiter syntax overrides for foley (`<sfx>`) and music (`(music)`).
+- [seedance25_syntax.md](../../modules/seedance25_syntax.md) — Native delimiter syntax overrides for foley (`<sfx>`) and music (`(music)`).
 

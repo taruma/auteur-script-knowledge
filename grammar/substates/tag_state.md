@@ -50,5 +50,5 @@ Do not force `[STATE IN]` or `[STATE OUT]` on simple, single-subject beats. Depl
 - [04_tag_taxonomy.md](../04_tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
 - [01_conceptual_model.md](../01_conceptual_model.md) — Mathematical state transitions ($S_n = f(S_{n-1})$) and state inheritance.
 - [tag_trans.md](tag_trans.md) — In-camera continuous transitions and match cuts.
-- [ex_video_continuation.md](../../extensions/ex_video_continuation.md) — Multi-clip video continuation protocol relying on boundary state handoffs.
+- [video_continuation.md](../../modules/video_continuation.md) — Multi-clip video continuation protocol relying on boundary state handoffs.
 

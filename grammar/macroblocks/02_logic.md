@@ -77,13 +77,13 @@ When generating an Auteur Script:
 - Dialogue should be kept short and natural.
 ```
 
-### ✅ Exhibit 1: Intimate Drama Scene (`examples/02_seedance25_dialogue_script.md`):
+### ✅ Exhibit 1: Intimate Drama Scene (`scripts/02_seedance25_dialogue_script.md`):
 ```text
 [LOGIC]
 Ensure strict spatial continuity on the bench, maintaining a clear 180-degree axis, consistent eye lines, and precise prop transfer tracking from Samira's coat pocket into Felix's hand.
 ```
 
-### ✅ Exhibit 2: Rapid Multi-Location Ensemble Teaser (`examples/04_token_mapping_script.md`):
+### ✅ Exhibit 2: Rapid Multi-Location Ensemble Teaser (`scripts/04_token_mapping_script.md`):
 ```text
 [LOGIC]
 Maintain absolute spatial symmetry, centered compositions, and eye-level camera placements throughout. Preserve rigid 180-degree axis discipline, crisp match-on-action cuts, and deadpan facial immobility between edits, ensuring props and wardrobe items remain locked across location transitions.
@@ -107,5 +107,5 @@ Maintain absolute spatial symmetry, centered compositions, and eye-level camera 
 - [01_intent.md](01_intent.md) — Narrative stakes, global format, and objective function ($J$).
 - [03_aesthetic.md](03_aesthetic.md) — Sensory world-building, lookbook, and static state space ($\Omega$).
 - [06_script_supervisor_audit.md](../06_script_supervisor_audit.md) — Pre-flight audit lenses, scene topologies, and repair recipes.
-- [02_seedance25_dialogue_script.md](../../examples/02_seedance25_dialogue_script.md) & [04_token_mapping_script.md](../../examples/04_token_mapping_script.md) — Verified production exhibits demonstrating diegetic logic guardrails.
+- [02_seedance25_dialogue_script.md](../../scripts/02_seedance25_dialogue_script.md) & [04_token_mapping_script.md](../../scripts/04_token_mapping_script.md) — Verified production exhibits demonstrating diegetic logic guardrails.
 

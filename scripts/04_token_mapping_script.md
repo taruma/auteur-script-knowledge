@@ -55,14 +55,14 @@ This script demonstrates how to direct a **highly complex multi-character, multi
 ### 1. The `Description -> TOKEN` Lookup Dictionary
 - **Pattern**: 3 distinct environments (`LOC01`, `LOC02`, `LOC03`) and 10 costume setups (`EV01`, `EV02`, `RO01`, etc.) are declared once in `[AESTHETIC]`.
 - **Why It Works**: Establishes a clean mapping table so that downstream in `[OPENING]` and `[EXECUTION]`, the director writes `LOC01` and `EV02` instead of repeating 20-word environmental descriptions.
-- **Theory Connection**: See [ex_token_mapping.md](../extensions/ex_token_mapping.md) and [03_aesthetic.md](../core/blocks/03_aesthetic.md).
+- **Theory Connection**: See [token_mapping.md](../modules/token_mapping.md) and [03_aesthetic.md](../grammar/macroblocks/03_aesthetic.md).
 
 ### 2. High-Velocity Location Transitions
 - **Pattern**: The script cuts rapidly between the bowling alley (`LOC01`), taxidermy library (`LOC02`), and greenhouse (`LOC03`) across 12 short beats.
 - **Directorial Precision**: Because the location tokens are locked in `[AESTHETIC]`, the model's visual reasoning layer switches environments instantaneously while holding character wardrobe items (`RO01`, `RS02`) perfectly consistent.
-- **Theory Connection**: See [tag_trans.md](../core/substates/tag_trans.md) and [05_execution.md](../core/blocks/05_execution.md).
+- **Theory Connection**: See [tag_trans.md](../grammar/substates/tag_trans.md) and [05_execution.md](../grammar/macroblocks/05_execution.md).
 
 ### 3. Spatial Staging & Symmetrical Blocking
 - **Pattern**: `[CAM] WS, wide group symmetry (5 characters) -> [ACT] Evan in EV02, Robert in RO01, Rosa in RS02, Sarah in SA01, Gabriel in GA01 stand shoulder-to-shoulder...`
 - **Why It Works**: Commands precise spatial geometry and unified simultaneous choreography for a 5-character ensemble lineup.
-- **Theory Connection**: See [tag_block.md](../core/substates/tag_block.md) and [03_execution_director.md](../core/03_execution_director.md).
+- **Theory Connection**: See [tag_block.md](../grammar/substates/tag_block.md) and [03_execution_director.md](../grammar/03_execution_director.md).

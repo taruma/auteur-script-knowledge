@@ -55,7 +55,7 @@ To eliminate ambiguity across the architecture:
 | **Sub-State Tag ($\tau_i$)** | Inline bracketed category marker chained with `->` (e.g., `[CAM]`, `[ACT]`, `[BLOCK]`, `[AUDIO]`) | Micro-coordinate indicator declaring which single physical or optical dimension mutates during that step. | [04_tag_taxonomy.md](04_tag_taxonomy.md) |
 
 ### 1.1 The First-Frame Anchor ($S_0$)
-The initial composed still image locked in the [`[OPENING]`](blocks/04_opening.md) block (under the AESTHETIC pillar). It establishes the visual starting geometry (camera angle, actor coordinates, prop grips, background anchors) before kinetic motion begins. Line 1 of `[EXECUTION]` inherits $S_0$ as its baseline ($S_1 = f(S_0 \mid \text{STAGING})$).
+The initial composed still image locked in the [`[OPENING]`](macroblocks/04_opening.md) block (under the AESTHETIC pillar). It establishes the visual starting geometry (camera angle, actor coordinates, prop grips, background anchors) before kinetic motion begins. Line 1 of `[EXECUTION]` inherits $S_0$ as its baseline ($S_1 = f(S_0 \mid \text{STAGING})$).
 
 ### 1.2 The Macro-State ($S_n$) — The Human Pre-Visualization Unit
 A **Macro-State** is represented by a **single, complete line** inside the `[EXECUTION]` block.

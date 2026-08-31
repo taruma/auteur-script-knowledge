@@ -158,4 +158,4 @@ When the creator explicitly requests an audit using commands such as *"Audit"*, 
 - [02_block_rules.md](02_block_rules.md) — Macro-Block grammar, staging vs. execution phases, and orthogonality principles.
 - [03_execution_director.md](03_execution_director.md) — Directorial staging, repetition mandate, and literal-over-literary translation.
 - [05_directorial_workflows.md](05_directorial_workflows.md) — Script density profiles and diagnostic audit execution.
-- [00_rules_of_thumb_and_patterns.md](../examples/00_rules_of_thumb_and_patterns.md) — Practical directorial rules of thumb and verified pattern library.
+- [00_rules_of_thumb_and_patterns.md](../scripts/00_rules_of_thumb_and_patterns.md) — Practical directorial rules of thumb and verified pattern library.
