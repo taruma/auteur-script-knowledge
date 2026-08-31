@@ -166,3 +166,13 @@ To preserve the authenticity, readability, and human connection of the documenta
 - **Banned AI Vocabulary**: Strictly avoid generic LLM buzzwords (*delve, seamless, tapestry, pivotal, harness, elevate, revolutionize, game-changer, testament, holistic, foster, myriad*).
 - **Literal-Over-Literary Invariant**: Use concrete nouns, precise physical actions, and explicit parameters rather than vague evocative adjectives.
 - **Peer-to-Peer Dialogue**: In agent-to-user conversation, communicate directly, concisely, and transparently without synthetic flattering or boilerplate sign-offs.
+
+### 6.4 Visual & Narrative Flow Invariant (The "Before & After" Rule)
+To maintain reading flow and prevent documentation from feeling like a pile of disconnected widgets:
+- **Preceding Context Bridge ("Before Paragraph")**: Every visual card, callout grid, workflow diagram, video player, or script exhibit MUST be preceded by a concise paragraph explaining *why* the concept or exhibit is needed and what creative problem it solves.
+- **Succeeding Takeaway Bridge ("After Paragraph")**: Every visual element MUST be followed by an analytical takeaway that summarizes what the element achieved (e.g., isolating aesthetic parameters, preserving camera eyelines) and bridges smoothly into the next topic.
+- **Zero Naked Components**: Never drop a card, table, video, or script in isolated silence without before/after narrative glue.
+
+### 6.5 Web Typography & Clean Notation Over Heavy Display Math
+- **Prioritize Clean Web Components**: Use responsive HTML/CSS components (such as `.workflow-pipeline` banners and styled inline badge tags `[CAM Optics] -> [ACT Performance]`) rather than heavy LaTeX display equations with `\underbrace` brackets or multi-line MathJax blocks that break sans-serif typography and vertical rhythm.
+- **Keep Math Inline & Readable**: Use clean inline math ($S_n = f(S_{n-1} \mid \text{STAGING})$ or $S_0 \to S_1$) to mirror how creators practically write scripts in production.
