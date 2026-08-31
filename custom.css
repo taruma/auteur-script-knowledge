@@ -324,3 +324,66 @@ body.quarto-dark .spec-header-val a {
 .spec-header-val a:hover {
   text-decoration: underline;
 }
+
+/* Video Wrapper & Top-Right Overlay Link */
+.video-wrapper {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: #000;
+  margin: 1.5rem auto 0.5rem auto;
+}
+
+body.quarto-dark .video-wrapper,
+.quarto-dark .video-wrapper {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+}
+
+.video-wrapper p {
+  margin: 0;
+}
+
+.video-wrapper .quarto-video {
+  margin-bottom: 0;
+}
+
+.video-wrapper video {
+  border-radius: 12px;
+  display: block;
+  width: 100%;
+}
+
+.video-overlay-link {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--as-font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  padding: 0.25rem 0.6rem;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.video-overlay-link:hover {
+  background: rgba(0, 0, 0, 0.85);
+  color: #ffffff;
+  border-color: rgba(59, 130, 246, 0.6);
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+
