@@ -37,8 +37,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Official Posit Brand YAML (`_brand.yml`) & Quarto Website Integration**:
   - Established project-level `_brand.yml` defining metadata, cinematic color palette (Sapphire blue `#3b82f6`, Amber gold `#f59e0b`, Emerald, Slate), light/dark modes, and Google Fonts typography (`Inter`, `JetBrains Mono`).
   - Configured `brand: _brand.yml` in `_quarto.yml` with dual light (`cosmo` + `brand`) and dark (`darkly` + `brand`) theme layering.
-- **Master Entry Point (`README.md`) & Memory Briefing (`AGENTS.md`)**:
+- **Master Entry Point (`README.md`), Memory Briefing & Editorial Governance (`AGENTS.md`)**:
   - Established persistent briefing, governance protocol, and master documentation router.
+  - Formalized **Author Voice, Editorial Tone & Anti-Slop Guidelines** in `AGENTS.md` to preserve Taruma's authentic personal journey style while maintaining rigorous mathematical state logic and standard cinematography terminology.
 
 ### Changed
 - **Human-Centric Pre-Visualization & Platform-Agnostic Refinement**:

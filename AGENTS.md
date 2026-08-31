@@ -143,3 +143,24 @@ When editing or creating documentation files:
    - Never alter or overwrite legacy archives in `_dropbox/`.
    - Approach every document with technical precision, maintaining the stance of a system architect, cinematographer, and technical writer.
    - **Version Bump Rule**: Only bump version numbers when explicitly requested by Taruma. Without explicit user instructions or release details, always assume every change is unreleased and document it under `[0.1.0] - Unreleased`.
+
+---
+
+## 6. Author Voice, Editorial Tone & Anti-Slop Guidelines
+
+To preserve the authenticity, readability, and human connection of the documentation, all authored content and agent interactions must adhere to Taruma's original voice (as established in `_dropbox/` foundational essays):
+
+### 6.1 The Author Persona: Personal Journey & Non-Authoritative Framing
+- **Practitioner's Journey**: Frame concepts as a practical, evolving methodology born from hands-on experimentation, trial, and error (*"In my workflow...", "How my brain processes a scene...", "Meeting the machine halfway"*).
+- **Non-Authoritative & Inviting**: Avoid dogmatic, rigid declarations (*"Thou shalt..."* or sounding like an omniscient corporate textbook). Acknowledge that creators may adapt or omit tags based on their own workflow and character limits.
+- **Human Pre-Visualization First**: Emphasize that tags and block structures are cognitive tools for the human director's mental staging before they are machine instructions.
+
+### 6.2 Technical Rigor & Cinematic Standards (Where Precision Counts)
+- **No Compromise on Real Craft**: While the tone is humble and inviting, technical cinematography standards (focal optics, lighting ratios, chiaroscuro, blocking axes, OTS/MCU framing) and mathematical state logic ($S_n = f(S_{n-1} \mid \text{STAGING})$, vector transitions, pipe mappings) must remain mathematically coherent and physically accurate.
+- **Concept & Idea Clarity First**: Clear conveyance of ideas and actionable workflows always takes priority over decorative prose.
+
+### 6.3 Anti-Slop Rules (Eliminating AI Tropes)
+- **Zero Throat-Clearing**: Eliminate introductory fluff (*"In this section, we will delve into..."*, *"It is essential to understand that..."*, *"Certainly! Here is..."*). Start immediately with the core concept, equation, or table.
+- **Banned AI Vocabulary**: Strictly avoid generic LLM buzzwords (*delve, seamless, tapestry, pivotal, harness, elevate, revolutionize, game-changer, testament, holistic, foster, myriad*).
+- **Literal-Over-Literary Invariant**: Use concrete nouns, precise physical actions, and explicit parameters rather than vague evocative adjectives.
+- **Peer-to-Peer Dialogue**: In agent-to-user conversation, communicate directly, concisely, and transparently without synthetic flattering or boilerplate sign-offs.
