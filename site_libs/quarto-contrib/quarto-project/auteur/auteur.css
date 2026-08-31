@@ -336,14 +336,14 @@ body.quarto-dark .auteur-token, .quarto-dark .auteur-token {
   color: #fbbf24;
 }
 
-/* Character Name Entities (Samira, Felix, Robert, etc.) */
+/* Character Name Entities (@ref as Label) */
 .auteur-char {
   font-weight: 700 !important;
-  color: #059669;
+  color: #2563eb;
 }
 
 body.quarto-dark .auteur-char, .quarto-dark .auteur-char {
-  color: #34d399;
+  color: #60a5fa;
 }
 
 /* Modals Refinement for Staging Blocks */
