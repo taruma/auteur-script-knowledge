@@ -17,27 +17,47 @@ This document establishes the collaboration protocol, architectural evaluation l
 
 ---
 
-## 2. Mandatory Ground-Truth Invariant & Layer Matrix
+## 2. 6-Tier Architecture, Single Source of Truth & Strict Downstream Isolation
 
 > [!IMPORTANT]
 > **Mandatory `FRAMEWORK_INTENT.md` & `grammar/` Ground-Truth Verification**:
 > In **every interaction**, before discussing concepts, answering theoretical questions, proposing structural changes, or authoring documentation, the AI agent **MUST actively inspect and verify against [`FRAMEWORK_INTENT.md`](FRAMEWORK_INTENT.md)** (the core thesis, human pre-visualization North Star, and negative boundary matrix) and the current active theory files in **`grammar/`** (`conceptual_model.md`, `block_rules.md`, `execution_director.md`, `tag_taxonomy.md`, `directorial_workflows.md`, `script_supervisor_audit.md`).
 > The framework evolves rapidly; **never rely on static assumptions, cached memory, or unverified priors.**
 
-### Layer Responsibility Matrix
+### 2.1 The 6-Tier Layer Responsibility Matrix
 
 > [!TIP]
 > **Canonical Manifests**: For complete file listings and sidebar navigation, refer to `_quarto.yml` (website navigation) and `README.md` (specification router). Do not maintain exhaustive file lists here to prevent documentation drift.
 
-| Layer / Directory | Layer Type | Purpose & Scope | Authoring Governance |
-|---|---|---|---|
-| **`FRAMEWORK_INTENT.md`** | Internal North Star | Core human pre-visualization thesis, 6-point concept litmus test, and intent/boundary matrix. | **Mandatory Step 0 Touchstone** (internal guide for framework co-architects). |
-| **`grammar/`** | 100% Pure Theory | Foundational state math ($S_n = f(S_{n-1} \mid \text{STAGING})$), block grammar, execution engine, taxonomy, and supervisor audit lenses. | **Zero Narrative Examples** (prevents few-shot copycat pollution; keeps theory universal). |
-| **`grammar/macroblocks/`** | Macro Containers | 1-to-1 dedicated specifications for structural block containers (`[INTENT]`, `[LOGIC]`, `[AESTHETIC]`, `[OPENING]`, `[EXECUTION]`). | **Block Extension Principle** (orthogonality: extends preceding context without redundant restatement). |
-| **`grammar/substates/`** | Micro Coordinates | 1-to-1 dedicated specifications for single-dimension tags (`[CAM]`, `[ACT]`, `[AUDIO]`, `[BLOCK]`, `[AXIS]`, `[FOCUS]`, `[LIGHT]`, etc.). | **Single-Dimension Law** (each tag governs strictly one isolated physical/optical dimension). |
-| **`modules/`** | Production Modules | Operational extensions for real-world production setups (multimodal asset binding, token mapping dictionaries, multi-clip continuation pipelines, and platform syntax overrides). | **Decoupled Architecture** (operational extensions stay cleanly isolated from platform-agnostic core theory). |
-| **`scripts/`** | Reference Gallery | Verified production exhibits with complete directorial theory breakdowns. | **Passive Reference Only** (verbatim scripts + analytical theory breakdowns). |
-| **`.agents/skills/`** | Workspace Skills | Local authoring aids (`quarto-authoring`, `alt-text`, `brand-yml`). | **Consult Before Authoring** (adhere to skill instructions for Quarto markup, callouts, and math). |
+| Layer / Tier | Directory / File | Layer Type | Purpose & Scope | Authoring Governance |
+|---|---|---|---|---|
+| **Layer 0** | **`FRAMEWORK_INTENT.md`**<br>`AGENTS.md` | Internal North Star & Governance | Core human pre-visualization thesis, 6-point concept litmus test, negative boundary matrix, and agent protocols. | **Mandatory Step 0 Touchstone** (internal guide for framework co-architects). |
+| **Layer 1** | **`grammar/`** | 100% Pure Theory | Foundational state math ($S_n = f(S_{n-1} \mid \text{STAGING})$), block grammar, execution engine, taxonomy, and supervisor audit lenses. | **Zero Narrative Examples** (prevents few-shot copycat pollution; keeps theory universal). |
+| **Layer 2** | **`grammar/macroblocks/`** | Macro Containers | 1-to-1 dedicated specifications for structural block containers (`[INTENT]`, `[LOGIC]`, `[AESTHETIC]`, `[OPENING]`, `[EXECUTION]`). | **Block Extension Principle** (orthogonality: extends preceding context without redundant restatement). |
+| **Layer 3** | **`grammar/substates/`** | Micro Coordinates | 1-to-1 dedicated specifications for single-dimension tags (`[CAM]`, `[ACT]`, `[AUDIO]`, `[BLOCK]`, `[AXIS]`, `[FOCUS]`, `[LIGHT]`, etc.). | **Single-Dimension Law** (each tag governs strictly one isolated physical/optical dimension). |
+| **Layer 4** | **`modules/`** | Production Modules | Operational extensions for real-world production setups (multimodal asset binding, token mapping dictionaries, multi-clip continuation pipelines, and platform syntax overrides). | **Decoupled Architecture** (operational extensions stay cleanly isolated from platform-agnostic core theory). |
+| **Layer 5** | **`scripts/`** | Reference Gallery | Verified production exhibits with complete directorial theory breakdowns and line rhythms. | **Passive Reference Only** (verbatim scripts + analytical theory breakdowns). |
+| **Root Router** | **`README.md`** | GitHub Storefront & Router | High-level hook, pure-prose staging/execution overview, minimal layer links, and build commands. | **Zero Theory Duplication** (never contains LaTeX state math, invariant lists, or density breakdowns). |
+
+### 2.2 Strict Downstream Isolation & Single Source of Truth
+
+To prevent double-checking friction and documentation drift across the repository:
+1. **Theory Lives Exclusively in `grammar/`**: Mathematical derivations ($S_n = f(S_{n-1} \mid \text{STAGING})$), axis rules, and supervisor audit lenses must never be copied into `README.md` or other root documents.
+2. **Intent Lives Exclusively in `FRAMEWORK_INTENT.md`**: Core philosophy, negative boundaries, and concept litmus tests are governed strictly in Layer 0.
+3. **`README.md` Is a Pure Router**: Modifying theory in Layer 0 or Layer 1 requires **zero edits to `README.md`**.
+
+### 2.3 Change Cascade Matrix (What to Touch & What NOT to Touch)
+
+When editing or introducing concepts at any layer, follow this strict isolation table:
+
+| When You Modify... | Files Touched (Required) | Files That Must NOT Be Touched |
+|---|---|---|
+| **Layer 0 (`FRAMEWORK_INTENT.md`)** | `FRAMEWORK_INTENT.md`, `CHANGELOG.md` | `README.md`, `grammar/*`, `modules/*`, `scripts/*` |
+| **Layer 1 (`grammar/*.md` theory)** | Specific `grammar/*.md` file, `CHANGELOG.md` | `README.md`, `grammar/macroblocks/*`, `scripts/*` |
+| **Layer 2 (`macroblocks/*.md`)** | Specific `macroblocks/*.md` file, `_quarto.yml` (if new block), `CHANGELOG.md` | `README.md` (unless renaming core blocks), other blocks |
+| **Layer 3 (`substates/tag_*.md`)** | Specific `tag_*.md` file, `tag_taxonomy.md`, `_quarto.yml` (if new tag), `CHANGELOG.md` | `README.md`, other tag files |
+| **Layer 4 (`modules/*.md`)** | Specific `modules/*.md` file, `_quarto.yml` (if new module), `CHANGELOG.md` | `grammar/*`, `README.md` |
+| **Layer 5 (`scripts/*.md`)** | Specific `scripts/*.md` file, `_quarto.yml` (if new exhibit), `CHANGELOG.md` | `grammar/*`, `README.md` |
 
 ---
 

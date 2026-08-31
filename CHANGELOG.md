@@ -51,6 +51,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Codified the **Before-and-After Narrative Invariant** (§ 6.4) and **Clean Web Typography Over Heavy Display Math** standards (§ 6.5) strictly in [`AGENTS.md`](AGENTS.md).
 
 ### Changed
+- **6-Tier Layer Architecture & Strict Downstream Isolation Governance (`AGENTS.md`)**:
+  - Codified the formal 6-Tier Layer Responsibility Matrix (Layer 0 to Layer 5 + Root Router) directly into `AGENTS.md`.
+  - Enforced the **Single Source of Truth** and **Strict Downstream Isolation** invariant to eliminate duplicate maintenance across files.
+  - Added the **Change Cascade Matrix** defining exactly which files must be touched—and which must remain untouched—when modifying any documentation layer.
+- **Lean Specification Router & GitHub Landing Page Refactor (`README.md`)**:
+  - Refactored `README.md` into a lean, pure-prose specification router and GitHub landing page, eliminating duplicate LaTeX state math, redundant invariant lists, and ASCII boxes to enforce **Strict Downstream Isolation**.
+  - Established a single source of truth where pure theory lives in `grammar/` and internal governance lives in `FRAMEWORK_INTENT.md`, preventing cross-document drift when updating core concepts.
 - **Prefix-Free Semantic File Naming & Directory Restructuring (`grammar/`, `modules/`, `scripts/`)**:
   - Standardized the entire repository on 100% prefix-free semantic file naming:
     - `grammar/` (`conceptual_model.md`, `block_rules.md`, `execution_director.md`, `tag_taxonomy.md`, `directorial_workflows.md`, `script_supervisor_audit.md`).
