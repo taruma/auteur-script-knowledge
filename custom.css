@@ -421,6 +421,28 @@ body.quarto-dark .video-wrapper,
   width: 100%;
 }
 
+.video-overlay-badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--as-font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  padding: 0.25rem 0.55rem;
+  user-select: none;
+}
+
 .video-overlay-link {
   position: absolute;
   top: 0.75rem;
@@ -450,5 +472,22 @@ body.quarto-dark .video-wrapper,
   transform: translateY(-1px);
   text-decoration: none;
 }
+
+@media (max-width: 576px) {
+  .video-overlay-badge,
+  .video-overlay-link {
+    top: 0.5rem;
+    font-size: 0.68rem;
+    padding: 0.2rem 0.45rem;
+    gap: 0.25rem;
+  }
+  .video-overlay-badge {
+    left: 0.5rem;
+  }
+  .video-overlay-link {
+    right: 0.5rem;
+  }
+}
+
 
 

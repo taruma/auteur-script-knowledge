@@ -114,11 +114,14 @@ When you structure a scene with these clear boundaries, your script becomes an e
 
 ## 🎬 See It In Action (Video & Script Showcase)
 
-To see how these concepts translate into real video generation, here are two production scenes created with Dreamina (Seedance 2.5).
+To see how these concepts translate into real video generation, here are production scenes created with Dreamina across Seedance 2.0 and Seedance 2.5 models.
 
 The first exhibit demonstrates multi-character spatial tracking and environmental destruction in a high-speed chase sequence:
 
 ::: {.video-wrapper}
+<span class="video-overlay-badge" title="Model: Seedance 2.5">
+  <i class="bi bi-cpu"></i> Seedance 2.5
+</span>
 <a href="https://dreamina.capcut.com/sv2/ZSVcBGytx/" target="_blank" rel="noopener noreferrer" class="video-overlay-link" title="Open on Dreamina">
   <i class="bi bi-box-arrow-up-right"></i> Dreamina
 </a>
@@ -127,7 +130,7 @@ The first exhibit demonstrates multi-character spatial tracking and environmenta
 :::
 
 ::: {.text-center .text-muted .small .mt-2 .mb-3}
-*Prehistoric Survival Chase &bull; Generated with Dreamina (Seedance 2.5)*
+*Prehistoric Survival Chase*
 :::
 
 ::: {.callout-note collapse="true"}
@@ -176,6 +179,9 @@ Notice how the script locks the dense primeval jungle and character wardrobe onc
 The second exhibit demonstrates continuous camera persistence and first-person intimacy in an unbroken single-take sequence:
 
 ::: {.video-wrapper style="margin-top: 2.5rem;"}
+<span class="video-overlay-badge" title="Model: Seedance 2.5">
+  <i class="bi bi-cpu"></i> Seedance 2.5
+</span>
 <a href="https://dreamina.capcut.com/sv2/ZSVcD4TPW/" target="_blank" rel="noopener noreferrer" class="video-overlay-link" title="Open on Dreamina">
   <i class="bi bi-box-arrow-up-right"></i> Dreamina
 </a>
@@ -184,7 +190,7 @@ The second exhibit demonstrates continuous camera persistence and first-person i
 :::
 
 ::: {.text-center .text-muted .small .mt-2 .mb-3}
-*Continuous POV War Survival &bull; Generated with Dreamina (Seedance 2.5)*
+*Continuous POV War Survival*
 :::
 
 ::: {.callout-note collapse="true"}
@@ -232,7 +238,57 @@ ECU at low floor level, black vignette opening slightly to reveal Robert's soot-
 
 By establishing an unbroken child-POV anchor in `[OPENING]`, the execution timeline chains 18 continuous physical beats without losing camera eyelines or character geometry across heavy bombardment.
 
-These production exhibits demonstrate that structured intent scales smoothly from high-tempo multi-character action to intimate continuous-take drama.
+The third exhibit demonstrates multi-location temporal montage, shifting wardrobe, and conversational intimacy across diverse Dutch landscapes:
+
+::: {.video-wrapper style="margin-top: 2.5rem;"}
+<span class="video-overlay-badge" title="Model: Seedance 2.0">
+  <i class="bi bi-cpu"></i> Seedance 2.0
+</span>
+<a href="https://dreamina.capcut.com/sv2/ZSVc4ne3C/" target="_blank" rel="noopener noreferrer" class="video-overlay-link" title="Open on Dreamina">
+  <i class="bi bi-box-arrow-up-right"></i> Dreamina
+</a>
+
+{{< video https://videos.files.wordpress.com/O6EOcUjZ/dreamina-2026-07-18-3868.mp4 >}}
+:::
+
+::: {.text-center .text-muted .small .mt-2 .mb-3}
+*Netherlands Vacation Montage*
+:::
+
+::: {.callout-note collapse="true"}
+## 📜 View Full Auteur Script Blueprint (Netherlands Vacation Montage)
+
+```{.auteur title="NETHERLANDS VACATION MONTAGE"}
+[INTENT]
+Create a cinematic vacation montage of @actor1 as ARTHUR and @actor2 as RUBY traveling through the Netherlands, capturing an emotional journey.
+
+[LOGIC]
+Ensure smooth visual continuity despite shifting locations, times, and wardrobe. Maintain the physical acting cues and spatial relationship of the couple in every composition. Prioritize naturalistic, candid movements over posed acting, allowing the environment to shape the framing. Keep camera movement motivated by the characters actions.
+
+[AESTHETIC]
+Sound: Diegetic atmosphere of canal ripples, distant bicycle bells, cobblestone footsteps, soft chatter, wind rustling through trees. No background music.
+Texture: 35mm film grain, high dynamic range, rich contrast.
+
+[OPENING]
+Arthur and Ruby stand on a historic stone bridge over a quiet canal in Utrecht under soft morning light.
+
+[EXECUTION]
+[CAM] MCU, static lockoff -> [ACT] Arthur wears a navy trench coat and knitted grey scarf, and Ruby wears a mustard wool coat and dark green beret -> [ENV] Misty morning over an Utrecht canal with brick townhouses -> [ACT] Arthur playfully snatches Ruby's beret and puts it on his own head, making her laugh.
+[CAM] WS, tracking left -> [ACT] Ruby runs joyfully through a vibrant red tulip field, looking back over her shoulder -> [ENV] Sunlit flat landscape with towering green trees on the horizon -> [ACT] Arthur chases after her, laughing as he tries to catch up.
+[CAM] MCU, OTS of Ruby -> [ACT] Inside a warm, wooden Amsterdam cafe with amber lighting -> [ENV] Steam rises from two coffee cups on a small round table -> [ACT] Arthur balances a golden stroopwafel on his nose, winking -> [AUDIO] RUBY: "You are absolutely ridiculous, Arthur." -> [ACT] Ruby laughs, leaning forward to grab the waffle.
+[CAM] MS, low angle -> [ACT] Outside the grand brick courtyard of the Rijksmuseum under overcast afternoon light -> [ACT] Arthur now wears a brown leather bomber jacket, and Ruby wears a cream turtleneck and red headband -> [ACT] Arthur raises a vintage film camera to his eye to take her photo, but Ruby playfully steps forward and covers the lens with her palm.
+[CAM] EWS, slow dolly in -> [ACT] Along a dusty path in Zaanse Schans at purple dusk -> [ENV] Towering historic windmills silhouetted against a deep violet sky -> [ACT] Arthur and Ruby walk hand-in-hand away from the camera toward the mills.
+[CAM] CU, handheld tracking -> [ACT] Inside a cozy candlelit restaurant with dark wood panelling -> [ENV] Flickering candles and warm reflections on wet glass windows -> [ACT] Ruby holds a warm glass of gluhwein in both hands, her eyes glittering -> [AUDIO] ARTHUR: "...best decision we ever made." -> [ACT] Arthur smiles warmly from across the table.
+[CAM] MCU, high angle looking down -> [ACT] Arthur now wears a black overcoat and grey beanie, and Ruby wears an emerald green coat and white wool earmuffs -> [ENV] Wet cobblestone street in Amsterdam at night under warm streetlamps -> [ACT] They huddle closely under a single black umbrella, watching raindrops ripple on the dark canal water.
+[CAM] MS, interior tram lockoff -> [ACT] Inside a moving historic tram with warm interior lights and wet windows -> [ENV] Blurred neon lights of the night city pass by outside -> [ACT] In their third outfits, Ruby rests her head on Arthur's shoulder as he wraps his arm around her.
+[CAM] WS, static -> [ACT] At a misty lakeside harbor in Volendam during the pale blue dawn -> [ENV] Traditional wooden boats docked in still water with a thick morning fog -> [ACT] Wearing their third outfits, Arthur looks out over the harbor while Ruby stands close, hugging his arm -> [AUDIO] RUBY (O.S.): "Where to next?" -> [ACT] Arthur turns his head slightly toward her.
+[CAM] MS, slow crane up -> [ACT] At a bustling morning flower market with vibrant tulips and blooms -> [ENV] Sunlight piercing through the canvas canopy of the market stalls -> [ACT] Arthur points toward a colorful display of yellow flowers, and they walk together into the crowd, blending in with the locals.
+```
+:::
+
+By defining core character dynamics in `[INTENT]` and physical naturalism in `[LOGIC]`, the execution timeline freely steps through rapid environmental transitions (`[ENV]`) and costume shifts while maintaining unbroken emotional chemistry and character continuity.
+
+These production exhibits demonstrate that structured intent scales smoothly across varied storytelling modes—from high-tempo multi-character action to continuous-take survival and multi-location character journeys.
 
 ---
 
