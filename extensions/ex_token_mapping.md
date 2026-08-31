@@ -1,4 +1,4 @@
-# Extension: Aesthetic Token Mapping Dictionary
+# Module: Aesthetic Token Mapping Dictionary
 
 ## 1. Activation & Scope
 

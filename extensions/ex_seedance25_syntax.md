@@ -1,4 +1,4 @@
-# Extension: Seedance 2.5 Audio, Dialogue & Text Syntax
+# Module: Seedance 2.5 Audio, Dialogue & Text Syntax
 
 ## 1. Activation & Scope
 
@@ -10,7 +10,7 @@
 
 ## 2. Inline Delimiter Syntax Table
 
-When this extension is active, do not use `[AUDIO]`, `[SFX]`, `[MUSIC]`, or `[SUBTITLE]` tags. Express auditory and textual dimensions directly inside the Macro-State `->` chain using these symbols:
+When this module is active, do not use `[AUDIO]`, `[SFX]`, `[MUSIC]`, or `[SUBTITLE]` tags. Express auditory and textual dimensions directly inside the Macro-State `->` chain using these symbols:
 
 | Dimension | Syntax Symbol | Structural Rule | Example Snippet |
 |---|---|---|---|

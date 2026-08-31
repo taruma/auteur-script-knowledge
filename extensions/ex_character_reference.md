@@ -1,4 +1,4 @@
-# Extension: Character & Multimodal Reference Binding
+# Module: Character & Multimodal Reference Binding
 
 ## 1. Activation & Scope
 

@@ -51,11 +51,11 @@
 
 ---
 
-## 4. Extension Integration: Aesthetic Token Mapping
+## 4. Module Integration: Aesthetic Token Mapping
 
 By default, `[AESTHETIC]` uses direct sensory descriptions. 
 
-When the **Aesthetic Token Mapping Extension** ([ex_token_mapping.md](../../extensions/ex_token_mapping.md)) is explicitly activated by the user (*"Use token mapping"*, *"Enable aesthetic dictionary"*):
+When the **Aesthetic Token Mapping Module** ([ex_token_mapping.md](../../extensions/ex_token_mapping.md)) is explicitly activated by the user (*"Use token mapping"*, *"Enable aesthetic dictionary"*):
 - `[AESTHETIC]` acts as the primary lookup dictionary declaration engine (`description -> TOKEN`).
 - Downstream blocks (`[OPENING]`, `[EXECUTION]`) reference shorthand alphanumeric tokens (e.g., `LOC01`, `EV02`, `PROP01`) instead of re-typing lengthy descriptions across every line, locking visual consistency across multi-location, multi-wardrobe scenes.
 

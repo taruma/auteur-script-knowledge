@@ -1,4 +1,4 @@
-# Extension: Multi-Clip Video Continuation & Extension
+# Module: Multi-Clip Video Continuation & Extension
 
 ## 1. Activation & Scope
 

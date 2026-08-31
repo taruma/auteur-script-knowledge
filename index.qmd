@@ -241,10 +241,10 @@ These production exhibits demonstrate that structured intent scales smoothly fro
 ::: {.callout-note appearance="simple"}
 ## 🧪 Active Development & Modular Expansion
 
-The specification modules, tag taxonomies, and extension adapters below are in **active experimental development**. As new video reasoning models emerge and production workflows evolve, these modules are frequently updated and refined.
+The specification modules, tag taxonomies, and production modules below are in **active experimental development**. As new video reasoning models emerge and production workflows evolve, these modules are frequently updated and refined.
 :::
 
-Whether you are writing your first scene, auditing continuity for a complex sequence, or building platform adapters for your pipeline, the knowledge base is organized into two core layers:
+Whether you are writing your first scene, auditing continuity for a complex sequence, or integrating production modules into your pipeline, the knowledge base is organized into two core layers:
 
 ### 1. Foundational Theory & Directorial Grammar
 
@@ -254,11 +254,11 @@ Before writing prompts, understanding the underlying state machine and coordinat
 - **Macro-Block Containers**: Learn how to isolate pre-production setup from active shooting across the 5 core blocks—defining narrative goals in [`[INTENT]`](core/blocks/01_intent.md), physical guardrails in [`[LOGIC]`](core/blocks/02_logic.md), world lookbooks in [`[AESTHETIC]`](core/blocks/03_aesthetic.md), starting frames in [`[OPENING]`](core/blocks/04_opening.md), and timeline state engines in [`[EXECUTION]`](core/blocks/05_execution.md).
 - **Sub-State Coordinate System**: Master the atomic coordinate grammar chaining single-dimension tags. The framework centers on a foundational triad—camera optics ([`[CAM]`](core/substates/tag_cam.md)), physical actor performance ([`[ACT]`](core/substates/tag_act.md)), and tactile sound design ([`[AUDIO]`](core/substates/tag_audio.md))—with optional coordinates available when a scene requires specialized control. Explore the [Sub-State Grammar](core/substates/00_substate_grammar.md).
 
-### 2. Platform Extensions & Production Exhibits
+### 2. Production Modules & Reference Exhibits
 
-Once the universal blueprint is staged, platform adapters translate the intent to specific AI video runtimes:
+Once the universal blueprint is staged, practical production modules extend the specification for real-world production setups:
 
-- **Platform Extensions & Runtime Adapters**: Bind multimodal character references using [Character Reference (`@actor`)](extensions/ex_character_reference.md), leverage native platform dialogue with [Seedance 2.5 Syntax (`{ }`, `< >`)](extensions/ex_seedance25_syntax.md), optimize token limits via [Aesthetic Token Mapping (`LOC01`)](extensions/ex_token_mapping.md), and chain multiple generated shots with [Video Continuation (`@video1`)](extensions/ex_video_continuation.md).
+- **Production Modules**: Bind multimodal character references using [Character Reference (`@actor`)](extensions/ex_character_reference.md), leverage native platform dialogue with [Seedance 2.5 Syntax (`{ }`, `< >`)](extensions/ex_seedance25_syntax.md), optimize token limits via [Aesthetic Token Mapping (`LOC01`)](extensions/ex_token_mapping.md), and chain multiple generated shots with [Video Continuation (`@video1`)](extensions/ex_video_continuation.md).
 - **Reference Examples Gallery**: Study verified production scripts with line-by-line directorial breakdowns—from foundational principles in [Rules of Thumb](examples/00_rules_of_thumb_and_patterns.md) to complete scene blueprints like the [Baseline Horror POV](examples/01_baseline_cinema_script.md) and [Laundromat Dialogue](examples/02_seedance25_dialogue_script.md).
 
 Each module in the knowledge base is self-contained and composable. You can adopt the high-level macro-blocks immediately in your day-to-day prompting, or dive deep into the sub-state coordinates when your scene demands fine-grained physical choreography.

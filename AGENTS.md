@@ -35,7 +35,7 @@ This document establishes the collaboration protocol, architectural evaluation l
 | **`core/`** | 100% Pure Theory | Foundational state math ($S_n = f(S_{n-1} \mid \text{STAGING})$), block grammar, execution engine, taxonomy, and supervisor audit lenses. | **Zero Narrative Examples** (prevents few-shot copycat pollution; keeps theory universal). |
 | **`core/blocks/`** | Macro Containers | 1-to-1 dedicated specifications for structural block containers (`[INTENT]`, `[LOGIC]`, `[AESTHETIC]`, `[OPENING]`, `[EXECUTION]`). | **Block Extension Principle** (orthogonality: extends preceding context without redundant restatement). |
 | **`core/substates/`** | Micro Coordinates | 1-to-1 dedicated specifications for single-dimension tags (`[CAM]`, `[ACT]`, `[AUDIO]`, `[BLOCK]`, `[AXIS]`, `[FOCUS]`, `[LIGHT]`, etc.). | **Single-Dimension Law** (each tag governs strictly one isolated physical/optical dimension). |
-| **`extensions/`** | Modular Adapters | Platform-specific overrides (Seedance 2.5 syntax, character reference binding, token mapping, multi-clip continuation). | **Decoupled Architecture** (platform syntax stays strictly isolated from platform-agnostic core). |
+| **`extensions/`** | Production Modules | Operational extensions for real-world production setups (multimodal asset binding, token mapping dictionaries, multi-clip continuation pipelines, and platform syntax overrides). | **Decoupled Architecture** (operational extensions stay cleanly isolated from platform-agnostic core theory). |
 | **`examples/`** | Reference Gallery | Verified production exhibits with complete directorial theory breakdowns. | **Passive Reference Only** (verbatim scripts + analytical theory breakdowns). |
 | **`.agents/skills/`** | Workspace Skills | Local authoring aids (`quarto-authoring`, `alt-text`, `brand-yml`). | **Consult Before Authoring** (adhere to skill instructions for Quarto markup, callouts, and math). |
 
@@ -50,7 +50,7 @@ When collaborating with Taruma to debate, refine, or introduce new concepts, tag
 3. **The Staging vs. Execution Phase Test**: Does the parameter belong to **Phase 1: STAGING** (*"setup before shooting"*: static world context, invariant physics, first-frame anchor $S_0$) or **Phase 2: EXECUTION** (*"rolling camera"*: active kinetic timeline $S_1 \mapsto \dots \mapsto S_n$)?
 4. **The Literal-Over-Literary Test**: Does the documentation guide creators to express abstract emotions (*"tense"*, *"terrified"*) as observable physical anatomy (micro-expressions, eye darts, posture, shallow breathing, hand trembling)?
 5. **Zero-Example Theoretical Purity**: Ensure all theory in `core/` remains strictly abstract and platform-agnostic, keeping illustrative story scripts in `examples/`.
-6. **The Human-Centric Pre-Visualization & Model-Agnostic Test**: Does the concept serve human mental staging first? Are timestamps avoided in favor of causal narrative beats ($S_0 \mapsto S_1$)? Is platform syntax isolated in `extensions/`?
+6. **The Human-Centric Pre-Visualization & Model-Agnostic Test**: Does the concept serve human mental staging first? Are timestamps avoided in favor of causal narrative beats ($S_0 \mapsto S_1$)? Are vendor-specific tokens and specialized workflows isolated in `extensions/`?
 
 ---
 
@@ -88,16 +88,16 @@ When declaring a new structural container `0X_<name>.md`:
    - Common Anti-Patterns & Repair Recipes
 2. **Register Manifests**: Link in `core/02_block_rules.md`, `README.md`, and add to `_quarto.yml` under `2. Macro-Block Specifications`.
 
-### Workflow D: Authoring Platform Extensions (`extensions/`)
-When documenting a platform adapter `ex_<name>.md`:
-1. **Mandatory Extension Document Structure**:
-   - Title: `# Extension: [Platform Name] [Feature]`
-   - Target Platform Runtime & Architectural Purpose
-   - Syntax & Delimiter Overrides (native delimiters, multimodal tags)
+### Workflow D: Authoring Production Modules (`extensions/`)
+When documenting a production module `ex_<name>.md`:
+1. **Mandatory Module Document Structure**:
+   - Title: `# Module: [Module Name / Scope]`
+   - Scope & Directorial Purpose
+   - Syntax & Delimiter Overrides (native delimiters, multimodal tags, token dictionaries)
    - Explicit Activation Trigger Command
    - Invariant Conflict Resolution
    - Reference Exhibit Link
-2. **Register Manifests**: Add to `_quarto.yml` under `4. Platform Extensions` and update `README.md`.
+2. **Register Manifests**: Add to `_quarto.yml` under `4. Production Modules` and update `README.md`.
 
 ### Workflow E: Authoring Reference Exhibits (`examples/`)
 When adding a verified production script exhibit:

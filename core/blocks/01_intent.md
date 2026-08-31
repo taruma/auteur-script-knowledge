@@ -62,18 +62,18 @@ Rather than enforcing a rigid fill-in-the-blank formula, the AI director has ful
 
 The baseline `[INTENT]` operates purely on canonical character names and evocative archetypes. Specialized platform tags and continuation hooks are handled strictly via modular extensions:
 
-### 1. Baseline Core (No Extensions Active)
+### 1. Baseline Core (No Production Modules Active)
 Use clean, descriptive character names and archetypes without platform tags:
 > `Create a 1980s found-footage mystery horror scene set at night in a dark forest near an eerie lake, featuring three investigators confronting a massive nightmarish creature.`
 
-### 2. Character Reference Extension ([ex_character_reference.md](../../extensions/ex_character_reference.md))
-When the multimodal character mapping extension is explicitly activated:
+### 2. Character Reference Module ([ex_character_reference.md](../../extensions/ex_character_reference.md))
+When the multimodal character mapping module is explicitly activated:
 - **Exclusive Landing Zone**: Character reference tags (`@actor`, `@image`) and voice references (`(voice: @audio)`) are declared **exclusively** inside `[INTENT]`:
   `...featuring @actor1 as SAMIRA (voice: @audio1), an exhausted artist, and @actor2 as FELIX, her gentle friend...`
 - **Optional Dedicated Block**: For large ensemble casts (5+ actors) or complex unused asset lists, character bindings may be moved into a dedicated `[CHARACTERS]` block before `[LOGIC]`.
 - **Downstream Discipline**: Downstream blocks (`[LOGIC]`, `[AESTHETIC]`, `[OPENING]`, `[EXECUTION]`) strictly use canonical character names (`Samira`, `Felix`) without repeating `@actor` tags.
 
-### 3. Video Continuation Extension ([ex_video_continuation.md](../../extensions/ex_video_continuation.md))
+### 3. Video Continuation Module ([ex_video_continuation.md](../../extensions/ex_video_continuation.md))
 When continuing an existing clip:
 - `[INTENT]` opens with the continuation declaration:
   `Create a seamless cinematic continuation of @video1 featuring Mark and Robert...`

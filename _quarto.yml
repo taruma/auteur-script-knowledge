@@ -38,7 +38,7 @@ website:
       - href: core/substates/00_substate_grammar.md
         text: Sub-State Tags
       - href: extensions/ex_character_reference.md
-        text: Extensions
+        text: Production Modules
       - href: examples/00_rules_of_thumb_and_patterns.md
         text: Examples
   sidebar:
@@ -112,7 +112,7 @@ website:
             href: core/substates/tag_state.md
           - text: "Custom Tag Declaration Protocol"
             href: core/substates/tag_custom_protocol.md
-      - section: "4. Platform Extensions"
+      - section: "4. Production Modules"
         contents:
           - text: "Character Reference Binding (@actor)"
             href: extensions/ex_character_reference.md

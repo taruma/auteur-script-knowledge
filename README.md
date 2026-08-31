@@ -63,13 +63,13 @@ $$\text{STAGING} = \langle \text{INTENT-blocks}, \text{AESTHETIC-blocks}, S_0 \r
 8. **The Repetition Mandate for Continuity**: Video models lack unprompted long-term spatial memory. If a continuity-critical detail remains true (which hand holds an object, seated posture, wound location), it must be explicitly restated across beats until it changes.
 9. **Literal Over Literary**: Direct visible human behavior rather than unfilmable poetic feelings—translate internal states (*"heartbroken"*, *"tense"*) into observable physical markers (wet eyes, jaw clench, shallow breath, rigid spine).
 10. **Character Reference Tag Isolation**: Multimodal tags (`@actor1`, `@image1`) are declared **exclusively in `[INTENT]`** (or an optional `[CHARACTERS]` block). Downstream blocks must strictly use canonical character names.
-11. **Platform-Agnostic Core**: The core baseline operates purely on visual logic, spatial geometry, and state transitions. Platform-specific syntax (e.g., Seedance braces `{}`) is decoupled into modular extensions.
+11. **Platform-Agnostic Core**: The core baseline operates purely on visual logic, spatial geometry, and state transitions. Specialized syntax and operational tools are decoupled into modular production modules.
 
 ---
 
 ## 4. Master Knowledge Base Directory & Document Router
 
-The knowledge base is structured into **Core Theory & Grammar**, **Macro-Block Specifications**, **Sub-State Coordinate Specifications**, **Platform Extensions**, and a **Passive Examples Gallery**:
+The knowledge base is structured into **Core Theory & Grammar**, **Macro-Block Specifications**, **Sub-State Coordinate Specifications**, **Production Modules**, and a **Passive Examples Gallery**:
 
 ```
 auteur-script/
@@ -110,7 +110,7 @@ auteur-script/
 │       ├── tag_trans.md                     # [TRANS]: Continuous in-camera transitions, whip pans
 │       ├── tag_state.md                     # [STATE IN] & [STATE OUT]: Boundary condition locks
 │       └── tag_custom_protocol.md           # Declaration standard for custom task tags ([MOTION], [TYPO])
-├── extensions/                              # ◄◄ DELTAS & PLATFORM OVERRIDES (Modular Adapters)
+├── extensions/                              # ◄◄ PRODUCTION MODULES (Asset Bindings, Dictionaries & Multi-Clip)
 │   ├── ex_character_reference.md            # Multimodal binding: @actor isolation in [INTENT]
 │   ├── ex_seedance25_syntax.md              # Native inline overrides: {dialogue}, <sfx>, (music), 【subtitles】
 │   ├── ex_token_mapping.md                  # Shorthand dictionaries: description -> TOKEN in [AESTHETIC]
@@ -125,11 +125,11 @@ auteur-script/
 
 ---
 
-## 5. Platform Extensions Registry
+## 5. Production Modules Registry
 
-Extensions adapt the platform-agnostic core baseline for specific model runtimes, multimodal inputs, or multi-clip pipelines:
+Production modules extend the platform-agnostic core baseline for multimodal inputs, multi-clip pipelines, shorthand dictionaries, and native platform syntax:
 
-| Extension Module | Scope & Purpose | Syntax / Architectural Override | File Reference |
+| Production Module | Scope & Purpose | Syntax / Architectural Override | File Reference |
 |---|---|---|---|
 | **Character Reference** | Multimodal character & voice asset binding. | Binds `@actor1 as NAME`, `@image1`, and `(voice: @audio1)` exclusively in `[INTENT]` or `[CHARACTERS]`. Downstream blocks use canonical character names. | [ex_character_reference.md](extensions/ex_character_reference.md) |
 | **Seedance 2.5 Syntax** | Native inline delimiter overrides. | Replaces square-bracket audio tags with `{dialogue}`, `<sfx>`, `(music)`, and `【subtitles】`. | [ex_seedance25_syntax.md](extensions/ex_seedance25_syntax.md) |

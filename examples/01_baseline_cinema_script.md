@@ -39,7 +39,7 @@ POV HANDHELD MS, eye-level, tracking forward through damp boughs toward a pitch-
 
 ## 2. Directorial Analysis & Theory Connections
 
-This script exemplifies the **foundational 5-block architecture** working in complete harmony without requiring any platform extensions or complex token dictionaries:
+This script exemplifies the **foundational 5-block architecture** working in complete harmony without requiring any production modules or complex token dictionaries:
 
 ### Block 1: `[INTENT]` — The Directorial North Star
 - **Role**: Establishes the high-level identity, tone, genre, medium era (1980s analog), and core narrative goal in flowing prose.
