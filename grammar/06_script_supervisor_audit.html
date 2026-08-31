@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>script_supervisor_audit – Auteur Script</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../grammar/macroblocks/01_intent.html" rel="next">
+<link href="../grammar/05_directorial_workflows.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-9b13294eb98a7ccc9837366643235be5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-ad7a70ee837950f74c3137b2b7f1bb4b.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-9b13294eb98a7ccc9837366643235be5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-7b1a2bed5accdcb4ea68d6ff4736fd6c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-dd34f528e143854290ba4173427ce349.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-7b1a2bed5accdcb4ea68d6ff4736fd6c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../custom.css">
+<link rel="stylesheet" href="../site_libs/quarto-contrib/quarto-project/auteur/auteur.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Auteur Script</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../grammar/01_conceptual_model.html"> 
+<span class="menu-text">Core Theory</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../grammar/macroblocks/01_intent.html"> 
+<span class="menu-text">Macro-Blocks</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../grammar/substates/00_substate_grammar.html"> 
+<span class="menu-text">Sub-State Tags</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../modules/character_reference.html"> 
+<span class="menu-text">Production Modules</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../scripts/00_rules_of_thumb_and_patterns.html"> 
+<span class="menu-text">Examples</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../grammar/01_conceptual_model.html">1. Core Theory &amp; Grammar</a></li><li class="breadcrumb-item"><a href="../grammar/06_script_supervisor_audit.html">06. Script Supervisor Audit Engine</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview &amp; Index</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">1. Core Theory &amp; Grammar</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grammar/01_conceptual_model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">01. Conceptual Model &amp; State Math</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grammar/02_block_rules.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">02. Block Grammar &amp; Orthogonality</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grammar/03_execution_director.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">03. Execution Engine &amp; Directing</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grammar/04_tag_taxonomy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">04. Tag Taxonomy Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grammar/05_directorial_workflows.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">05. Directorial Workflows</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grammar/06_script_supervisor_audit.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">06. Script Supervisor Audit Engine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">2. Macro-Block Specifications</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grammar/macroblocks/01_intent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">[INTENT] Global Objective</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grammar/macroblocks/02_logic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">[LOGIC] Physical Guardrails</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grammar/macroblocks/03_aesthetic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">[AESTHETIC] Sensory Lookbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grammar/macroblocks/04_opening.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">[OPENING] First-Frame Canvas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grammar/macroblocks/05_execution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">[EXECUTION] Timeline Engine</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">3. Sub-State Coordinate Tags</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grammar/substates/00_substate_grammar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">00. Sub-State Grammar</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grammar/substates/tag_cam.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">[CAM] Optics, Moves &amp; Persistence</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grammar/substates/tag_act.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">[ACT] Physical Performance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grammar/substates/tag_dialogue.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">[DIAL] Spoken Dialogue &amp; Delivery</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grammar/substates/tag_audio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">[AUDIO] / [SFX] Tactile Foley</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grammar/substates/tag_music.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">[MUSIC] Instrumental Score</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grammar/substates/tag_block.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">[BLOCK] Spatial Staging</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grammar/substates/tag_axis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">[AXIS] 180° Line of Action</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grammar/substates/tag_focus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">[FOCUS] Optical Depth of Field</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grammar/substates/tag_light.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">[LIGHT] Dynamic Illumination</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grammar/substates/tag_speed.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">[SPEED] Temporal Dynamics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grammar/substates/tag_prop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">[PROP] Object Mechanics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grammar/substates/tag_crowd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">[CROWD] Background Extras</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grammar/substates/tag_env.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">[ENV] Atmospheric Physics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grammar/substates/tag_vfx.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">[VFX] Visual Effects</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grammar/substates/tag_trans.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">[TRANS] Continuous Transitions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grammar/substates/tag_state.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">[STATE IN / OUT] Boundary Locks</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../grammar/substates/tag_custom_protocol.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Custom Tag Declaration Protocol</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">4. Production Modules</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../modules/character_reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Character Reference Binding (<span class="citation" data-cites="actor">@actor</span>)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../modules/seedance25_syntax.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Seedance 2.5 Syntax ({dialogue}, <sfx>)</sfx></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../modules/token_mapping.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Aesthetic Token Mapping (LOC01)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../modules/video_continuation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Multi-Clip Video Continuation (<span class="citation" data-cites="video1">@video1</span>)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+ <span class="menu-text">5. Reference Examples Gallery</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../scripts/00_rules_of_thumb_and_patterns.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Rules of Thumb &amp; Line Patterns</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../scripts/01_baseline_cinema_script.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exhibit 1: Baseline Cinema (Horror POV)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../scripts/02_seedance25_dialogue_script.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exhibit 2: Seedance 2.5 Dialogue (Laundromat)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../scripts/03_video_continuation_script.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exhibit 3: Video Continuation (Auditorium)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../scripts/04_token_mapping_script.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exhibit 4: Token Mapping (Symmetrical Comedy)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
+ <span class="menu-text">Release Notes</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../CHANGELOG.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Changelog (v0.1.0)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="2">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#script-supervisor-audit-engine" id="toc-script-supervisor-audit-engine" class="nav-link active" data-scroll-target="#script-supervisor-audit-engine">06 — Script Supervisor Audit Engine</a>
+  <ul class="collapse">
+  <li><a href="#context-aware-auditing-the-4-scene-topologies" id="toc-context-aware-auditing-the-4-scene-topologies" class="nav-link" data-scroll-target="#context-aware-auditing-the-4-scene-topologies">1. Context-Aware Auditing: The 4 Scene Topologies</a>
+  <ul class="collapse">
+  <li><a href="#topology-1-continuous-real-time-scene-linear-s_0-mapsto-s_1-dots-mapsto-s_n" id="toc-topology-1-continuous-real-time-scene-linear-s_0-mapsto-s_1-dots-mapsto-s_n" class="nav-link" data-scroll-target="#topology-1-continuous-real-time-scene-linear-s_0-mapsto-s_1-dots-mapsto-s_n">Topology 1: Continuous Real-Time Scene (Linear <span class="math inline">\(S_0 \mapsto S_1 \dots \mapsto S_n\)</span>)</a></li>
+  <li><a href="#topology-2-parallel-cross-cutting-intercut-dual-stream-a_k-parallel-b_k" id="toc-topology-2-parallel-cross-cutting-intercut-dual-stream-a_k-parallel-b_k" class="nav-link" data-scroll-target="#topology-2-parallel-cross-cutting-intercut-dual-stream-a_k-parallel-b_k">Topology 2: Parallel Cross-Cutting / Intercut (Dual Stream <span class="math inline">\(A_k \parallel B_k\)</span>)</a></li>
+  <li><a href="#topology-3-discontinuous-montage-trailer-elliptical-time" id="toc-topology-3-discontinuous-montage-trailer-elliptical-time" class="nav-link" data-scroll-target="#topology-3-discontinuous-montage-trailer-elliptical-time">Topology 3: Discontinuous / Montage / Trailer (Elliptical Time)</a></li>
+  <li><a href="#topology-4-spatial-journey-portal-transition-unbroken-environment-shift" id="toc-topology-4-spatial-journey-portal-transition-unbroken-environment-shift" class="nav-link" data-scroll-target="#topology-4-spatial-journey-portal-transition-unbroken-environment-shift">Topology 4: Spatial Journey / Portal Transition (Unbroken Environment Shift)</a></li>
+  </ul></li>
+  <li><a href="#the-5-script-supervisor-audit-lenses" id="toc-the-5-script-supervisor-audit-lenses" class="nav-link" data-scroll-target="#the-5-script-supervisor-audit-lenses">2. The 5 Script Supervisor Audit Lenses</a>
+  <ul class="collapse">
+  <li><a href="#lens-1-spatial-geography-axis-optics" id="toc-lens-1-spatial-geography-axis-optics" class="nav-link" data-scroll-target="#lens-1-spatial-geography-axis-optics">Lens 1: Spatial Geography, Axis &amp; Optics</a></li>
+  <li><a href="#lens-2-temporal-logic-framerate-physical-degradation" id="toc-lens-2-temporal-logic-framerate-physical-degradation" class="nav-link" data-scroll-target="#lens-2-temporal-logic-framerate-physical-degradation">Lens 2: Temporal Logic, Framerate &amp; Physical Degradation</a></li>
+  <li><a href="#lens-3-prop-inventory-state-machine" id="toc-lens-3-prop-inventory-state-machine" class="nav-link" data-scroll-target="#lens-3-prop-inventory-state-machine">Lens 3: Prop &amp; Inventory State Machine</a></li>
+  <li><a href="#lens-4-acoustic-dialogue-architecture" id="toc-lens-4-acoustic-dialogue-architecture" class="nav-link" data-scroll-target="#lens-4-acoustic-dialogue-architecture">Lens 4: Acoustic &amp; Dialogue Architecture</a></li>
+  <li><a href="#lens-5-block-grammar-orthogonality" id="toc-lens-5-block-grammar-orthogonality" class="nav-link" data-scroll-target="#lens-5-block-grammar-orthogonality">Lens 5: Block &amp; Grammar Orthogonality</a></li>
+  </ul></li>
+  <li><a href="#pre-flight-state-ledger-internal-mental-simulation" id="toc-pre-flight-state-ledger-internal-mental-simulation" class="nav-link" data-scroll-target="#pre-flight-state-ledger-internal-mental-simulation">3. Pre-Flight State Ledger (Internal Mental Simulation)</a></li>
+  <li><a href="#automated-directorial-repair-recipes" id="toc-automated-directorial-repair-recipes" class="nav-link" data-scroll-target="#automated-directorial-repair-recipes">4. Automated Directorial Repair Recipes</a></li>
+  <li><a href="#diagnostic-audit-report-mode" id="toc-diagnostic-audit-report-mode" class="nav-link" data-scroll-target="#diagnostic-audit-report-mode">5. Diagnostic Audit Report Mode</a></li>
+  <li><a href="#related-directorial-theory-reference-exhibits" id="toc-related-directorial-theory-reference-exhibits" class="nav-link" data-scroll-target="#related-directorial-theory-reference-exhibits">6. Related Directorial Theory &amp; Reference Exhibits</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../grammar/01_conceptual_model.html">1. Core Theory &amp; Grammar</a></li><li class="breadcrumb-item"><a href="../grammar/06_script_supervisor_audit.html">06. Script Supervisor Audit Engine</a></li></ol></nav></header>
+
+
+
+
+
+<section id="script-supervisor-audit-engine" class="level1">
+<h1>06 — Script Supervisor Audit Engine</h1>
+<p>The <strong>Script Supervisor Audit Engine</strong> is the director’s mental pre-flight checklist and verification gate for the Auteur Script framework. It enables the writer/director to systematically evaluate the structural integrity, spatial geometry, prop lifecycles, and temporal continuity of a scene before dispatching to generation.</p>
+<hr>
+<section id="context-aware-auditing-the-4-scene-topologies" class="level2">
+<h2 class="anchored" data-anchor-id="context-aware-auditing-the-4-scene-topologies">1. Context-Aware Auditing: The 4 Scene Topologies</h2>
+<p>A script supervisor adapts continuity rules to the narrative topology of the scene. Applying linear continuity to a trailer or montage is an error, just as allowing jump-cuts in a real-time dialogue is an error.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Topology Type</th>
+<th>Structural Formula</th>
+<th>Directorial Scope &amp; Invariant Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1. Continuous Real-Time</strong></td>
+<td><span class="math inline">\(S_0 \mapsto S_1 \mapsto \dots \mapsto S_n\)</span></td>
+<td>Single unbroken takes or real-time coverage. Strict 180° axis, prop hand-tracking, matching eyelines, and physical state accumulation.</td>
+</tr>
+<tr class="even">
+<td><strong>2. Parallel Cross-Cutting</strong></td>
+<td><span class="math inline">\(A_k \parallel B_k\)</span></td>
+<td>Intercut scenes in separate locations (e.g., phone calls, dual perspectives). Dual independent State Ledgers with zero cross-stream bleeding.</td>
+</tr>
+<tr class="odd">
+<td><strong>3. Discontinuous / Montage</strong></td>
+<td><span class="math inline">\(S_a \xrightarrow{\text{CUT}} S_b \xrightarrow{\text{CUT}} S_c\)</span></td>
+<td>Elliptical time, trailers, flashforwards, and memory montages. Explicit cut tags (<code>[HARD CUT]</code>, <code>[MATCH CUT]</code>) to eliminate AI morphing risks.</td>
+</tr>
+<tr class="even">
+<td><strong>4. Spatial Journey / Portal</strong></td>
+<td><span class="math inline">\(S_{n} \xrightarrow{\text{traverse}} S_{n+1}\)</span></td>
+<td>Continuous subject tracking across spatial thresholds (e.g., street <span class="math inline">\(\to\)</span> speakeasy). Lighting and acoustic modulation at boundary thresholds.</td>
+</tr>
+</tbody>
+</table>
+<section id="topology-1-continuous-real-time-scene-linear-s_0-mapsto-s_1-dots-mapsto-s_n" class="level3">
+<h3 class="anchored" data-anchor-id="topology-1-continuous-real-time-scene-linear-s_0-mapsto-s_1-dots-mapsto-s_n">Topology 1: Continuous Real-Time Scene (Linear <span class="math inline">\(S_0 \mapsto S_1 \dots \mapsto S_n\)</span>)</h3>
+<ul>
+<li><strong>Scope</strong>: Unbroken takes, standard dialogue coverage, room-scale scenes, continuous action choreography.</li>
+<li><strong>Continuity Mandate</strong>: Complete state inheritance (<span class="math inline">\(S_n = f(S_{n-1})\)</span>).</li>
+<li><strong>Enforced Rules</strong>:
+<ol type="1">
+<li>Strict 180-degree axis discipline and matching eyelines across reverse angles.</li>
+<li>Persistent prop hand-tracking (which hand holds an object across cuts).</li>
+<li>Progressive condition accumulation (dirt, sweat, tears, blood, fabric damage persist).</li>
+<li>Stable Screen-L / Screen-C / Screen-R placement relative to environment anchors.</li>
+</ol></li>
+</ul>
+</section>
+<section id="topology-2-parallel-cross-cutting-intercut-dual-stream-a_k-parallel-b_k" class="level3">
+<h3 class="anchored" data-anchor-id="topology-2-parallel-cross-cutting-intercut-dual-stream-a_k-parallel-b_k">Topology 2: Parallel Cross-Cutting / Intercut (Dual Stream <span class="math inline">\(A_k \parallel B_k\)</span>)</h3>
+<ul>
+<li><strong>Scope</strong>: Intercut scenes occurring simultaneously in distinct physical spaces (e.g., telephone calls, dual perspectives, heist coordination, countdowns).</li>
+<li><strong>Continuity Mandate</strong>: Dual independent State Ledgers.</li>
+<li><strong>Enforced Rules</strong>:
+<ol type="1">
+<li><strong>Cross-Stream Isolation</strong>: State <span class="math inline">\(A_{k}\)</span> inherits strictly from <span class="math inline">\(A_{k-1}\)</span>, never from <span class="math inline">\(B_{k-1}\)</span>. Environmental attributes from Location A (rain, darkness) must not bleed into Location B.</li>
+<li><strong>Temporal Synchronization</strong>: Elapsed physical action in Location A must correspond realistically with elapsed time in Location B.</li>
+<li><strong>Acoustic Bridge Discipline</strong>: Clearly separate local room acoustics from off-screen sound bridges or telephone audio filters.</li>
+</ol></li>
+</ul>
+</section>
+<section id="topology-3-discontinuous-montage-trailer-elliptical-time" class="level3">
+<h3 class="anchored" data-anchor-id="topology-3-discontinuous-montage-trailer-elliptical-time">Topology 3: Discontinuous / Montage / Trailer (Elliptical Time)</h3>
+<ul>
+<li><strong>Scope</strong>: Movie trailers, training montages, music video rapid cuts, memory flashbacks, dream sequences.</li>
+<li><strong>Continuity Mandate</strong>: Decoupled spatial continuity with strict boundary demarcation.</li>
+<li><strong>Enforced Rules</strong>:
+<ol type="1">
+<li><strong>Suppressed Checks</strong>: Disable cross-cut spatial position matching, prop persistence, and axis locks across scene boundaries.</li>
+<li><strong>Hard-Cut Demarcation</strong>: Enforce explicit transition tags (<code>[HARD CUT]</code>, <code>[SMASH CUT]</code>, <code>[MATCH CUT]</code>, <code>[FLASH]</code>) to prevent AI video generation models from morphing or blending scenes together.</li>
+<li><strong>Self-Contained Micro-Anchors</strong>: Every individual vignette must establish its own standalone subject, lighting, and environment coordinates.</li>
+<li><strong>Pacing &amp; Audio Cues</strong>: Audit rhythmic audio impacts, braams, music drops, and sound risers aligned to visual cut points.</li>
+</ol></li>
+</ul>
+</section>
+<section id="topology-4-spatial-journey-portal-transition-unbroken-environment-shift" class="level3">
+<h3 class="anchored" data-anchor-id="topology-4-spatial-journey-portal-transition-unbroken-environment-shift">Topology 4: Spatial Journey / Portal Transition (Unbroken Environment Shift)</h3>
+<ul>
+<li><strong>Scope</strong>: Continuous tracking shots that traverse distinct spatial thresholds (e.g., exterior street <span class="math inline">\(\to\)</span> doorway <span class="math inline">\(\to\)</span> interior hall <span class="math inline">\(\to\)</span> stage).</li>
+<li><strong>Continuity Mandate</strong>: Subject persistence with dynamic background and lighting modulation.</li>
+<li><strong>Enforced Rules</strong>:
+<ol type="1">
+<li><strong>Threshold Modulation</strong>: Explicitly shift environmental lighting (<code>[ENV]</code>) and acoustic properties (<code>[AUDIO]</code>) at physical portal boundaries.</li>
+<li><strong>Anchor Re-establishment</strong>: Subject remains unbroken while background anchors dynamically update.</li>
+</ol></li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="the-5-script-supervisor-audit-lenses" class="level2">
+<h2 class="anchored" data-anchor-id="the-5-script-supervisor-audit-lenses">2. The 5 Script Supervisor Audit Lenses</h2>
+<p>Every script is inspected through 5 specialized audit lenses prior to finalization:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Lens</th>
+<th>Audit Domain</th>
+<th>Core Inspection Focus</th>
+<th>Key Rule Verified</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Lens 1</strong></td>
+<td><strong>Spatial &amp; Optics</strong></td>
+<td>180° Axis, eyelines, Screen-L/R anchors, optical depth (<code>[FOCUS]</code>)</td>
+<td>No unmotivated axis flips; stable spatial geography.</td>
+</tr>
+<tr class="even">
+<td><strong>Lens 2</strong></td>
+<td><strong>Temporal &amp; Wear</strong></td>
+<td>Physical degradation (sweat, tears, soot, blood), elapsed time, framerate (<code>[SPEED]</code>)</td>
+<td>No unprompted resets of physical wear or injury.</td>
+</tr>
+<tr class="odd">
+<td><strong>Lens 3</strong></td>
+<td><strong>Props &amp; Inventory</strong></td>
+<td>Hand allocation, item permanence, autonomous mechanics (<code>[PROP]</code>)</td>
+<td>No vanishing objects; consistent hand-tracking.</td>
+</tr>
+<tr class="even">
+<td><strong>Lens 4</strong></td>
+<td><strong>Acoustics &amp; Voice</strong></td>
+<td>Foley, room sound, score (<code>[MUSIC]</code>), <code>(O.S.)</code> / <code>(V.O.)</code> status</td>
+<td>Clear separation of diegetic sound from score and voiceover.</td>
+</tr>
+<tr class="odd">
+<td><strong>Lens 5</strong></td>
+<td><strong>Blocks &amp; Grammar</strong></td>
+<td>Block orthogonality, Single-Dimension Law, character isolation</td>
+<td>No redundant lookbook text in <code>[EXECUTION]</code>; tag purity.</td>
+</tr>
+</tbody>
+</table>
+<section id="lens-1-spatial-geography-axis-optics" class="level3">
+<h3 class="anchored" data-anchor-id="lens-1-spatial-geography-axis-optics">Lens 1: Spatial Geography, Axis &amp; Optics</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"><strong>First-Frame Anchor</strong>: Does <code>[OPENING]</code> establish a stable static composition, and does line 1 of <code>[EXECUTION]</code> inherit those exact coordinates?</label></li>
+<li><label><input type="checkbox"><strong>180° Line of Action</strong>: Is the imaginary axis between subjects maintained?</label></li>
+<li><label><input type="checkbox"><strong>Axis Crossing Protocol</strong>: If the camera crosses the line, is it accompanied by an explicit neutral buffer shot (POV, direct frontal CU) or a continuous tracking arc?</label></li>
+<li><label><input type="checkbox"><strong>Screen Direction &amp; Eyelines</strong>: Do subjects on Frame-Left look Screen-Right, and subjects on Frame-Right look Screen-Left?</label></li>
+<li><label><input type="checkbox"><strong>Screen Position Stability</strong>: Are characters anchored consistently to Frame-Left, Frame-Center, or Frame-Right across cuts?</label></li>
+<li><label><input type="checkbox"><strong>Optical Depth &amp; Focal Plane (<code>[FOCUS]</code>)</strong>: When rack focusing, is the depth transition between foreground, midground, and background clearly separated from camera rig motion?</label></li>
+</ul>
+</section>
+<section id="lens-2-temporal-logic-framerate-physical-degradation" class="level3">
+<h3 class="anchored" data-anchor-id="lens-2-temporal-logic-framerate-physical-degradation">Lens 2: Temporal Logic, Framerate &amp; Physical Degradation</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"><strong>State Accumulation</strong>: Do physical conditions (sweat-sheen, tears, soot, blood, damp fabric, shivering) persist without unprompted resets?</label></li>
+<li><label><input type="checkbox"><strong>Physical Action Plausibility</strong>: Are described character movements humanly achievable within the shot duration without instantaneous teleportation?</label></li>
+<li><label><input type="checkbox"><strong>Framerate &amp; Temporal Ramping (<code>[SPEED]</code>)</strong>: Are high-speed capture (120fps/240fps) or speed ramps anchored cleanly to physical impacts or atmospheric beats?</label></li>
+<li><label><input type="checkbox"><strong>Elapsed Time Integrity</strong>: Do dynamic elements (candle burn, dripping water, melting ice, burning fires) progress forward logically?</label></li>
+</ul>
+</section>
+<section id="lens-3-prop-inventory-state-machine" class="level3">
+<h3 class="anchored" data-anchor-id="lens-3-prop-inventory-state-machine">Lens 3: Prop &amp; Inventory State Machine</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"><strong>Hand Allocation</strong>: Is the specific hand (left hand, right hand, both hands) explicitly tracked for held items?</label></li>
+<li><label><input type="checkbox"><strong>Prop Lifecycle Integrity</strong>: Does every prop follow a valid state transition (<code>Stored</code> <span class="math inline">\(\to\)</span> <code>Drawn/Held</code> <span class="math inline">\(\to\)</span> <code>Used</code> <span class="math inline">\(\to\)</span> <code>Put Down/Holstered/Dropped</code>)?</label></li>
+<li><label><input type="checkbox"><strong>Hardware &amp; Mechanical State (<code>[PROP]</code>)</strong>: Are internal object mechanisms, clockwork gears, or weapon actions clearly isolated from character anatomy?</label></li>
+<li><label><input type="checkbox"><strong>Zero Ghost Props</strong>: Do items avoid spontaneously appearing in hands or vanishing from surfaces without explicit action?</label></li>
+</ul>
+</section>
+<section id="lens-4-acoustic-dialogue-architecture" class="level3">
+<h3 class="anchored" data-anchor-id="lens-4-acoustic-dialogue-architecture">Lens 4: Acoustic &amp; Dialogue Architecture</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"><strong>Dialogue Staging</strong>: Are dialogue lines correctly flagged with <code>(O.S.)</code> for off-screen characters and <code>(V.O.)</code> for narration?</label></li>
+<li><label><input type="checkbox"><strong>Foley Synchronization</strong>: Does every significant physical impact in <code>[ACT]</code> or <code>[PROP]</code> correspond to an explicit <code>[AUDIO]</code> or <code>[SFX]</code> foley cue?</label></li>
+<li><label><input type="checkbox"><strong>Ambient Persistence</strong>: Are continuous environmental sound textures (rain on tin, engine drone, room tone) sustained where active?</label></li>
+</ul>
+</section>
+<section id="lens-5-block-grammar-orthogonality" class="level3">
+<h3 class="anchored" data-anchor-id="lens-5-block-grammar-orthogonality">Lens 5: Block &amp; Grammar Orthogonality</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"><strong>1-Sentence Intent Discipline</strong>: Is <code>[INTENT]</code> written as strictly <strong>one single flowing sentence</strong> (25–45 words) adhering to the standard formula without plot essays or backstories?</label></li>
+<li><label><input type="checkbox"><strong>Staging-to-Execution Conditioning</strong>: Does <code>[EXECUTION]</code> strictly operate within the physical constraints of <code>[LOGIC]</code> and the static lookbook of <code>[AESTHETIC]</code> (<span class="math inline">\(S_n = f(S_{n-1} \mid \text{STAGING})\)</span>)?</label></li>
+<li><label><input type="checkbox"><strong>State Machine Initialization (<span class="math inline">\(S_0 \to S_1\)</span>)</strong>: Does line 1 of <code>[EXECUTION]</code> inherit the exact camera angle, subject coordinates, and prop hand allocations from <code>[OPENING]</code> (<span class="math inline">\(S_0\)</span>) without teleportation or angle jumps?</label></li>
+<li><label><input type="checkbox"><strong>Entity Identity Inheritance</strong>: Are canonical character names bound in <code>[INTENT]</code> used consistently across all downstream blocks without raw <code>@actor</code> reference tag leaks?</label></li>
+<li><label><input type="checkbox"><strong>Zero Lookbook Bleed</strong>: Are static wardrobe, lighting, and camera specs defined in <code>[AESTHETIC]</code> kept out of <code>[OPENING]</code> and <code>[EXECUTION]</code>?</label></li>
+<li><label><input type="checkbox"><strong>Dynamic Light Separation (<code>[LIGHT]</code>)</strong>: Are active real-time lighting changes (headlights, flickers, shadows) governed by <code>[LIGHT]</code> without duplicating static lookbook lighting?</label></li>
+<li><label><input type="checkbox"><strong>Background Extras Isolation (<code>[CROWD]</code>)</strong>: Are secondary bystanders, crowds, and traffic cleanly governed by <code>[CROWD]</code> to prevent morphing with primary characters in <code>[ACT]</code>?</label></li>
+<li><label><input type="checkbox"><strong>Single-Dimension Tag Purity</strong>: Does every Sub-State tag govern strictly one dimension (e.g., <code>[CAM]</code> contains only optics/moves; <code>[ACT]</code> contains only physical performance)?</label></li>
+<li><label><input type="checkbox"><strong>Platform Syntax Integrity</strong>: When extensions are inactive, is baseline plain-text syntax preserved with zero accidental platform braces (<code>{}</code>) or tokens?</label></li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="pre-flight-state-ledger-internal-mental-simulation" class="level2">
+<h2 class="anchored" data-anchor-id="pre-flight-state-ledger-internal-mental-simulation">3. Pre-Flight State Ledger (Internal Mental Simulation)</h2>
+<p>Before generating output lines, the architect mentally constructs an <strong>Internal State Ledger</strong> to anchor all coordinates:</p>
+<pre><code>[INTERNAL SPATIAL LEDGER]
+• Topology: [Continuous | Cross-Cut | Montage/Trailer | Spatial Journey]
+• Staging Setup: [INTENT: Objective J | LOGIC: Constraint Matrix C | AESTHETIC: World State Ω | OPENING: Initial Vector S_0]
+• Primary Axis: [Subject A (Frame-L) &lt;─── Line of Action ───&gt; Subject B (Frame-R)]
+• Active Props: [Prop 1: Held in Subject A Right Hand | Prop 2: On Center Table]
+• Physical Conditions: [Subject A: Rain-soaked collar | Subject B: Dry]
+• Background Anchors: [Frame-L: Open window | Frame-R: Oak door | BG: Stone hearth]</code></pre>
+<hr>
+</section>
+<section id="automated-directorial-repair-recipes" class="level2">
+<h2 class="anchored" data-anchor-id="automated-directorial-repair-recipes">4. Automated Directorial Repair Recipes</h2>
+<p>When the audit detects a continuity or grammar flaw, execute the corresponding deterministic repair:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Detected Flaw</th>
+<th>Script Supervisor Directorial Repair</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Verbose / Multi-Sentence Intent</strong></td>
+<td>Condense <code>[INTENT]</code> into the canonical 1-sentence formula: <code>"Create a [Format / Tone] scene set in [Location], featuring [Characters] [Core Stakes]."</code></td>
+</tr>
+<tr class="even">
+<td><strong>Staging Disconnect (<span class="math inline">\(S_0 \not\to S_1\)</span>)</strong></td>
+<td>Re-anchor Line 1 of <code>[EXECUTION]</code> to mutate directly from the exact framing, body posture, and prop grips locked in <code>[OPENING]</code>.</td>
+</tr>
+<tr class="odd">
+<td><strong>Accidental 180° Axis Break</strong></td>
+<td>Insert a neutral buffer shot (direct frontal CU, over-the-shoulder shift, or POV) or specify an explicit arcing camera movement across the line.</td>
+</tr>
+<tr class="even">
+<td><strong>Ghost Prop / Vanishing Object</strong></td>
+<td>Inject an explicit hand-tracking Sub-State (e.g., <code>[ACT] clutches bronze key in right fist</code>) or item physics (<code>[PROP]</code>) to re-anchor the item before the cut.</td>
+</tr>
+<tr class="odd">
+<td><strong>Lookbook Bleed / Static Redundancy</strong></td>
+<td>Strip static color, wardrobe, and lens descriptions out of <code>[OPENING]</code> and <code>[EXECUTION]</code>, leaving only active spatial staging.</td>
+</tr>
+<tr class="even">
+<td><strong>AI Morphing Risk in Hard Cuts</strong></td>
+<td>Insert explicit hard-cut tags (<code>[HARD CUT]</code>, <code>[SMASH CUT]</code>, <code>[MATCH CUT]</code>) and supply a self-contained micro-anchor (subject + lighting) on the new line.</td>
+</tr>
+<tr class="odd">
+<td><strong>Primary Actor &amp; Crowd Blending</strong></td>
+<td>Isolate background extras into a dedicated <code>[CROWD]</code> tag, keeping <code>[ACT]</code> strictly restricted to primary named subjects.</td>
+</tr>
+<tr class="even">
+<td><strong>Blended / Multi-Dimensional Tag</strong></td>
+<td>Split the blended tag into orthogonal single-dimension Sub-States (e.g., convert <code>[CAM] Zooms in as John falls</code> into <code>[CAM] PUSH-IN CU -&gt; [ACT] John stumbles forward</code>).</td>
+</tr>
+<tr class="odd">
+<td><strong>Multimodal Reference Leakage</strong></td>
+<td>Move <code>@actor</code> / <code>@image</code> declarations into <code>[INTENT]</code> and replace downstream occurrences with canonical character names.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="diagnostic-audit-report-mode" class="level2">
+<h2 class="anchored" data-anchor-id="diagnostic-audit-report-mode">5. Diagnostic Audit Report Mode</h2>
+<p>When the creator explicitly requests an audit using commands such as <em>“Audit”</em>, <em>“Check continuity”</em>, <em>“Script supervisor report”</em>, or <em>“Diagnostic”</em>, output the script followed by an explicit <strong>Script Supervisor Audit Report</strong>:</p>
+<pre><code>=== SCRIPT SUPERVISOR AUDIT REPORT ===
+• Scene Topology: [Continuous Real-Time / Cross-Cut / Discontinuous Montage / Spatial Journey]
+• Staging &amp; Block Pipeline: [Verified: INTENT (J) -&gt; LOGIC (C) -&gt; AESTHETIC (Ω) -&gt; OPENING (S_0)]
+• 180° Axis Health: [Verified / Repaired with neutral buffer shot]
+• Prop &amp; Hand Ledger: [Tracked: Item A (Right Hand), Item B (Table Surface)]
+• State Inheritance: [Verified: S_0 -&gt; S_1 ... -&gt; S_n unbroken condition carryover]
+• Block Orthogonality: [Verified: Zero lookbook redundancy in EXECUTION]
+• Grammar &amp; Tag Purity: [Verified: Single-dimension tags, clean extension isolation]
+=======================================</code></pre>
+<hr>
+</section>
+<section id="related-directorial-theory-reference-exhibits" class="level2">
+<h2 class="anchored" data-anchor-id="related-directorial-theory-reference-exhibits">6. Related Directorial Theory &amp; Reference Exhibits</h2>
+<ul>
+<li><a href="../grammar/01_conceptual_model.html">01_conceptual_model.md</a> — Foundational state math (<span class="math inline">\(S_n = f(S_{n-1})\)</span>) and directorial terminology.</li>
+<li><a href="../grammar/02_block_rules.html">02_block_rules.md</a> — Macro-Block grammar, staging vs.&nbsp;execution phases, and orthogonality principles.</li>
+<li><a href="../grammar/03_execution_director.html">03_execution_director.md</a> — Directorial staging, repetition mandate, and literal-over-literary translation.</li>
+<li><a href="../grammar/05_directorial_workflows.html">05_directorial_workflows.md</a> — Script density profiles and diagnostic audit execution.</li>
+<li><a href="../scripts/00_rules_of_thumb_and_patterns.html">00_rules_of_thumb_and_patterns.md</a> — Practical directorial rules of thumb and verified pattern library.</li>
+</ul>
+
+
+</section>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/taruma\.github\.io\/auteur-script-knowledge");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../grammar/05_directorial_workflows.html" class="pagination-link" aria-label="05. Directorial Workflows">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">05. Directorial Workflows</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../grammar/macroblocks/01_intent.html" class="pagination-link" aria-label="[INTENT] Global Objective">
+        <span class="nav-page-text">[INTENT] Global Objective</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

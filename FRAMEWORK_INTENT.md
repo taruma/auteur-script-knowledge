@@ -54,14 +54,14 @@ When developing, auditing, or discussing Auteur Script concepts, maintain strict
 
 ## 3. The 6-Point Concept Litmus Test
 
-Before introducing, altering, or resolving disputes around any block, tag, or rule in `core/`, evaluate it against these six non-negotiable criteria:
+Before introducing, altering, or resolving disputes around any block, tag, or rule in `grammar/`, evaluate it against these six non-negotiable criteria:
 
 1. **Single-Dimension Orthogonality**: Does this concept govern strictly **one** isolated physical, optical, or narrative dimension without stepping on existing tags?
 2. **2-Phase Separation**: Is the concept unambiguously classified under **Phase 1: STAGING** (static context / first-frame anchor $S_0$) or **Phase 2: EXECUTION** (kinetic temporal transition $S_1 \dots S_n$)?
 3. **Cognitive Pre-Visualization Value**: Does this concept genuinely help the human director clarify and untangle their mental picture, or is it redundant decorative jargon?
-4. **Model-Agnostic Purity**: Is the concept completely independent of specific AI model hacks or vendor syntax? (Vendor-specific tokens and specialized operational workflows belong strictly in `extensions/`).
+4. **Model-Agnostic Purity**: Is the concept completely independent of specific AI model hacks or vendor syntax? (Vendor-specific tokens and specialized operational workflows belong strictly in `modules/`).
 5. **Graceful Omission (Minimal Overhead)**: Can a creator omit this concept in a stripped-down script without breaking the coherence of the remaining scene?
-6. **Core Mathematical Consistency**: Does the concept align with foundational state equations in [`core/01_conceptual_model.md`](core/01_conceptual_model.md) ($S_n = f(S_{n-1} \mid \text{STAGING})$)?
+6. **Core Mathematical Consistency**: Does the concept align with foundational state equations in [`grammar/01_conceptual_model.md`](grammar/01_conceptual_model.md) ($S_n = f(S_{n-1} \mid \text{STAGING})$)?
 
 ---
 

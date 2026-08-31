@@ -13,15 +13,15 @@ This document establishes the collaboration protocol, architectural evaluation l
   - Your purpose **IS** to help Taruma brainstorm, formalize, structure, audit, and document the evolving cinematic state architecture, keeping documentation clear, modular, mathematically coherent, and strictly verified.
 - **The `_dropbox/` Archive**:
   - Contains Taruma's early foundational essays, early articles, Seedance 2.5 research notes, and legacy chat histories.
-  - **Status**: Read-only inspiration and reference archive. Materials in `_dropbox/` represent early exploratory drafts and **might be outdated** relative to the official `v0.1.0+` Knowledge Base in `core/`. **Never edit, delete, or overwrite files inside `_dropbox/`.**
+  - **Status**: Read-only inspiration and reference archive. Materials in `_dropbox/` represent early exploratory drafts and **might be outdated** relative to the official `v0.1.0+` Knowledge Base in `grammar/`. **Never edit, delete, or overwrite files inside `_dropbox/`.**
 
 ---
 
 ## 2. Mandatory Ground-Truth Invariant & Layer Matrix
 
 > [!IMPORTANT]
-> **Mandatory `FRAMEWORK_INTENT.md` & `core/` Ground-Truth Verification**:
-> In **every interaction**, before discussing concepts, answering theoretical questions, proposing structural changes, or authoring documentation, the AI agent **MUST actively inspect and verify against [`FRAMEWORK_INTENT.md`](FRAMEWORK_INTENT.md)** (the core thesis, human pre-visualization North Star, and negative boundary matrix) and the current active theory files in **`core/`** (`01_conceptual_model.md`, `02_block_rules.md`, `03_execution_director.md`, `04_tag_taxonomy.md`, `05_directorial_workflows.md`, `06_script_supervisor_audit.md`).
+> **Mandatory `FRAMEWORK_INTENT.md` & `grammar/` Ground-Truth Verification**:
+> In **every interaction**, before discussing concepts, answering theoretical questions, proposing structural changes, or authoring documentation, the AI agent **MUST actively inspect and verify against [`FRAMEWORK_INTENT.md`](FRAMEWORK_INTENT.md)** (the core thesis, human pre-visualization North Star, and negative boundary matrix) and the current active theory files in **`grammar/`** (`01_conceptual_model.md`, `02_block_rules.md`, `03_execution_director.md`, `04_tag_taxonomy.md`, `05_directorial_workflows.md`, `06_script_supervisor_audit.md`).
 > The framework evolves rapidly; **never rely on static assumptions, cached memory, or unverified priors.**
 
 ### Layer Responsibility Matrix
@@ -32,11 +32,11 @@ This document establishes the collaboration protocol, architectural evaluation l
 | Layer / Directory | Layer Type | Purpose & Scope | Authoring Governance |
 |---|---|---|---|
 | **`FRAMEWORK_INTENT.md`** | Internal North Star | Core human pre-visualization thesis, 6-point concept litmus test, and intent/boundary matrix. | **Mandatory Step 0 Touchstone** (internal guide for framework co-architects). |
-| **`core/`** | 100% Pure Theory | Foundational state math ($S_n = f(S_{n-1} \mid \text{STAGING})$), block grammar, execution engine, taxonomy, and supervisor audit lenses. | **Zero Narrative Examples** (prevents few-shot copycat pollution; keeps theory universal). |
-| **`core/blocks/`** | Macro Containers | 1-to-1 dedicated specifications for structural block containers (`[INTENT]`, `[LOGIC]`, `[AESTHETIC]`, `[OPENING]`, `[EXECUTION]`). | **Block Extension Principle** (orthogonality: extends preceding context without redundant restatement). |
-| **`core/substates/`** | Micro Coordinates | 1-to-1 dedicated specifications for single-dimension tags (`[CAM]`, `[ACT]`, `[AUDIO]`, `[BLOCK]`, `[AXIS]`, `[FOCUS]`, `[LIGHT]`, etc.). | **Single-Dimension Law** (each tag governs strictly one isolated physical/optical dimension). |
-| **`extensions/`** | Production Modules | Operational extensions for real-world production setups (multimodal asset binding, token mapping dictionaries, multi-clip continuation pipelines, and platform syntax overrides). | **Decoupled Architecture** (operational extensions stay cleanly isolated from platform-agnostic core theory). |
-| **`examples/`** | Reference Gallery | Verified production exhibits with complete directorial theory breakdowns. | **Passive Reference Only** (verbatim scripts + analytical theory breakdowns). |
+| **`grammar/`** | 100% Pure Theory | Foundational state math ($S_n = f(S_{n-1} \mid \text{STAGING})$), block grammar, execution engine, taxonomy, and supervisor audit lenses. | **Zero Narrative Examples** (prevents few-shot copycat pollution; keeps theory universal). |
+| **`grammar/macroblocks/`** | Macro Containers | 1-to-1 dedicated specifications for structural block containers (`[INTENT]`, `[LOGIC]`, `[AESTHETIC]`, `[OPENING]`, `[EXECUTION]`). | **Block Extension Principle** (orthogonality: extends preceding context without redundant restatement). |
+| **`grammar/substates/`** | Micro Coordinates | 1-to-1 dedicated specifications for single-dimension tags (`[CAM]`, `[ACT]`, `[AUDIO]`, `[BLOCK]`, `[AXIS]`, `[FOCUS]`, `[LIGHT]`, etc.). | **Single-Dimension Law** (each tag governs strictly one isolated physical/optical dimension). |
+| **`modules/`** | Production Modules | Operational extensions for real-world production setups (multimodal asset binding, token mapping dictionaries, multi-clip continuation pipelines, and platform syntax overrides). | **Decoupled Architecture** (operational extensions stay cleanly isolated from platform-agnostic core theory). |
+| **`scripts/`** | Reference Gallery | Verified production exhibits with complete directorial theory breakdowns. | **Passive Reference Only** (verbatim scripts + analytical theory breakdowns). |
 | **`.agents/skills/`** | Workspace Skills | Local authoring aids (`quarto-authoring`, `alt-text`, `brand-yml`). | **Consult Before Authoring** (adhere to skill instructions for Quarto markup, callouts, and math). |
 
 ---
@@ -49,8 +49,8 @@ When collaborating with Taruma to debate, refine, or introduce new concepts, tag
 2. **The Orthogonality & Block Extension Test**: Does a new Macro-Block add distinct, non-overlapping information? Does it extend preceding context cleanly without repeating static data (e.g., wardrobe defined in `[AESTHETIC]` must not be restated in `[OPENING]`)?
 3. **The Staging vs. Execution Phase Test**: Does the parameter belong to **Phase 1: STAGING** (*"setup before shooting"*: static world context, invariant physics, first-frame anchor $S_0$) or **Phase 2: EXECUTION** (*"rolling camera"*: active kinetic timeline $S_1 \mapsto \dots \mapsto S_n$)?
 4. **The Literal-Over-Literary Test**: Does the documentation guide creators to express abstract emotions (*"tense"*, *"terrified"*) as observable physical anatomy (micro-expressions, eye darts, posture, shallow breathing, hand trembling)?
-5. **Zero-Example Theoretical Purity**: Ensure all theory in `core/` remains strictly abstract and platform-agnostic, keeping illustrative story scripts in `examples/`.
-6. **The Human-Centric Pre-Visualization & Model-Agnostic Test**: Does the concept serve human mental staging first? Are timestamps avoided in favor of causal narrative beats ($S_0 \mapsto S_1$)? Are vendor-specific tokens and specialized workflows isolated in `extensions/`?
+5. **Zero-Example Theoretical Purity**: Ensure all theory in `grammar/` remains strictly abstract and platform-agnostic, keeping illustrative story scripts in `scripts/`.
+6. **The Human-Centric Pre-Visualization & Model-Agnostic Test**: Does the concept serve human mental staging first? Are timestamps avoided in favor of causal narrative beats ($S_0 \mapsto S_1$)? Are vendor-specific tokens and specialized workflows isolated in `modules/`?
 
 ---
 
@@ -59,14 +59,14 @@ When collaborating with Taruma to debate, refine, or introduce new concepts, tag
 ### Workflow A: Brainstorming & Concept Evolution
 When discussing new framework features or architectural pivots with Taruma:
 1. **Consult Ground-Truth Intent**: Review [`FRAMEWORK_INTENT.md`](FRAMEWORK_INTENT.md) to anchor decisions in the core thesis, boundary matrix, and 6-point litmus test.
-2. **Verify Active Theory**: Read relevant files in `core/` to understand current state mathematics and taxonomy.
+2. **Verify Active Theory**: Read relevant files in `grammar/` to understand current state mathematics and taxonomy.
 3. **Socratic Stress-Testing**: Probe edge cases, potential ambiguities, or conflicts with existing tags/blocks.
 4. **Formalize into State Math**: Structure the creative intuition into formal state transformations ($S_{n-1} \mapsto S_n$) and clear directorial terminology.
 5. **Cascade Updates & Versioning Invariant**:
-   - When a foundational concept evolves, update `FRAMEWORK_INTENT.md` (if high-level boundaries shift), `core/`, relevant blocks/tags, `_quarto.yml`, `README.md`, and record the change in `CHANGELOG.md` under the active unreleased section (`[0.1.0] - Unreleased`).
+   - When a foundational concept evolves, update `FRAMEWORK_INTENT.md` (if high-level boundaries shift), `grammar/`, relevant blocks/tags, `_quarto.yml`, `README.md`, and record the change in `CHANGELOG.md` under the active unreleased section (`[0.1.0] - Unreleased`).
    - **Only Bump Version When Asked**: Never autonomously bump the project version tag or create new version release sections. If there is no specific instruction or release detail from Taruma, assume and record every change as **unreleased**.
 
-### Workflow B: Authoring Sub-State Tags (`core/substates/`)
+### Workflow B: Authoring Sub-State Tags (`grammar/substates/`)
 When adding a new specialized coordinate tag `tag_<name>.md`:
 1. **Mandatory Tag Document Structure**:
    - Title: `# [TAG_NAME] — [Dimension Description]`
@@ -75,9 +75,9 @@ When adding a new specialized coordinate tag `tag_<name>.md`:
    - Good vs. Bad Directorial Practice (Before & After comparison)
    - Interaction & Isolation with Other Coordinates
    - Relative Links to `00_substate_grammar.md` and `../04_tag_taxonomy.md`
-2. **Register Manifests**: Link in `core/04_tag_taxonomy.md`, `README.md`, and add to `_quarto.yml` under `3. Sub-State Coordinate Tags`.
+2. **Register Manifests**: Link in `grammar/04_tag_taxonomy.md`, `README.md`, and add to `_quarto.yml` under `3. Sub-State Coordinate Tags`.
 
-### Workflow C: Authoring Macro-Blocks (`core/blocks/`)
+### Workflow C: Authoring Macro-Blocks (`grammar/macroblocks/`)
 When declaring a new structural container `0X_<name>.md`:
 1. **Mandatory Block Document Structure**:
    - Title: `# 0X — [BLOCK_NAME] Specifications`
@@ -86,10 +86,10 @@ When declaring a new structural container `0X_<name>.md`:
    - Block Extension Principle (Orthogonality guardrails)
    - Syntax Specification & Field Structure
    - Common Anti-Patterns & Repair Recipes
-2. **Register Manifests**: Link in `core/02_block_rules.md`, `README.md`, and add to `_quarto.yml` under `2. Macro-Block Specifications`.
+2. **Register Manifests**: Link in `grammar/02_block_rules.md`, `README.md`, and add to `_quarto.yml` under `2. Macro-Block Specifications`.
 
-### Workflow D: Authoring Production Modules (`extensions/`)
-When documenting a production module `ex_<name>.md`:
+### Workflow D: Authoring Production Modules (`modules/`)
+When documenting a production module `<name>.md`:
 1. **Mandatory Module Document Structure**:
    - Title: `# Module: [Module Name / Scope]`
    - Scope & Directorial Purpose
@@ -99,7 +99,7 @@ When documenting a production module `ex_<name>.md`:
    - Reference Exhibit Link
 2. **Register Manifests**: Add to `_quarto.yml` under `4. Production Modules` and update `README.md`.
 
-### Workflow E: Authoring Reference Exhibits (`examples/`)
+### Workflow E: Authoring Reference Exhibits (`scripts/`)
 When adding a verified production script exhibit:
 1. **Mandatory Exhibit Document Structure**:
    ```markdown
@@ -123,9 +123,9 @@ When adding a verified production script exhibit:
 
    ## 2. Directorial Analysis & Theory Breakdown
    - Breakdown of Staging vs. Execution techniques.
-   - Relative Markdown links to relevant `../core/blocks/*`, `../core/substates/*`, or `../extensions/*` files.
+   - Relative Markdown links to relevant `../grammar/macroblocks/*`, `../grammar/substates/*`, or `../modules/*` files.
    ```
-2. **Register Manifests**: Add to `examples/00_rules_of_thumb_and_patterns.md`, `_quarto.yml` under `5. Reference Examples Gallery`, and `README.md`.
+2. **Register Manifests**: Add to `scripts/00_rules_of_thumb_and_patterns.md`, `_quarto.yml` under `5. Reference Examples Gallery`, and `README.md`.
 
 ---
 
@@ -133,7 +133,7 @@ When adding a verified production script exhibit:
 
 When editing or creating documentation files:
 1. **Consult Workspace Skills**: Consult `.agents/skills/quarto-authoring` for Quarto markup, callout boxes (`> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`), cross-references, Mermaid diagrams, and LaTeX math formatting.
-2. **Preserve Relative Markdown Links**: Intra-document links must strictly use relative markdown paths (e.g., `[tag_cam.md](core/substates/tag_cam.md)` or `[01_intent.md](core/blocks/01_intent.md)`). Quarto automatically resolves these to valid HTML paths during compilation.
+2. **Preserve Relative Markdown Links**: Intra-document links must strictly use relative markdown paths (e.g., `[tag_cam.md](grammar/substates/tag_cam.md)` or `[01_intent.md](grammar/macroblocks/01_intent.md)`). Quarto automatically resolves these to valid HTML paths during compilation.
 3. **CLI & Build Verification Policy**:
    - **Do NOT run full site render automatically**: Never run `quarto render` or `quarto render --to html` across the whole site on routine file edits.
    - **Targeted Single-File Check (If needed)**: If validating LaTeX math, complex callouts, or layout for an edited document, compile only that specific file (e.g., `quarto render path/to/file.md`).
@@ -141,7 +141,7 @@ When editing or creating documentation files:
    - **Live Preview**: Use `quarto preview` when running an interactive local dev server.
 4. **Design System Integrity**: Maintain `custom.css` with clean typography (Inter, JetBrains Mono) and ensure light (`cosmo`) / dark (`darkly`) theme parity.
 5. **Editorial Standards & Versioning Governance**:
-   - Maintain 1-to-1 file separation across `core/blocks/` and `core/substates/`.
+   - Maintain 1-to-1 file separation across `grammar/macroblocks/` and `grammar/substates/`.
    - Never alter or overwrite legacy archives in `_dropbox/`.
    - Approach every document with technical precision, maintaining the stance of a system architect, cinematographer, and technical writer.
    - **Version Bump Rule**: Only bump version numbers when explicitly requested by Taruma. Without explicit user instructions or release details, always assume every change is unreleased and document it under `[0.1.0] - Unreleased`.

@@ -2,162 +2,162 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://taruma.github.io/auteur-script-knowledge/CHANGELOG.html</loc>
-    <lastmod>2026-08-31T06:17:16.975Z</lastmod>
+    <lastmod>2026-08-31T08:32:04.666Z</lastmod>
   </url>
   <url>
-    <loc>https://taruma.github.io/auteur-script-knowledge/examples/03_video_continuation_script.html</loc>
-    <lastmod>2026-08-31T06:17:16.977Z</lastmod>
+    <loc>https://taruma.github.io/auteur-script-knowledge/scripts/03_video_continuation_script.html</loc>
+    <lastmod>2026-08-31T08:32:04.669Z</lastmod>
   </url>
   <url>
-    <loc>https://taruma.github.io/auteur-script-knowledge/examples/01_baseline_cinema_script.html</loc>
-    <lastmod>2026-08-31T06:17:16.977Z</lastmod>
+    <loc>https://taruma.github.io/auteur-script-knowledge/scripts/01_baseline_cinema_script.html</loc>
+    <lastmod>2026-08-31T08:32:04.669Z</lastmod>
   </url>
   <url>
-    <loc>https://taruma.github.io/auteur-script-knowledge/extensions/ex_video_continuation.html</loc>
-    <lastmod>2026-08-31T06:17:16.977Z</lastmod>
+    <loc>https://taruma.github.io/auteur-script-knowledge/modules/video_continuation.html</loc>
+    <lastmod>2026-08-31T08:32:04.669Z</lastmod>
   </url>
   <url>
-    <loc>https://taruma.github.io/auteur-script-knowledge/extensions/ex_seedance25_syntax.html</loc>
-    <lastmod>2026-08-31T06:17:16.977Z</lastmod>
+    <loc>https://taruma.github.io/auteur-script-knowledge/modules/seedance25_syntax.html</loc>
+    <lastmod>2026-08-31T08:32:04.669Z</lastmod>
   </url>
   <url>
-    <loc>https://taruma.github.io/auteur-script-knowledge/core/substates/tag_vfx.html</loc>
-    <lastmod>2026-08-31T06:17:16.976Z</lastmod>
+    <loc>https://taruma.github.io/auteur-script-knowledge/grammar/substates/tag_vfx.html</loc>
+    <lastmod>2026-08-31T08:32:04.668Z</lastmod>
   </url>
   <url>
-    <loc>https://taruma.github.io/auteur-script-knowledge/core/substates/tag_state.html</loc>
-    <lastmod>2026-08-31T06:17:16.976Z</lastmod>
+    <loc>https://taruma.github.io/auteur-script-knowledge/grammar/substates/tag_state.html</loc>
+    <lastmod>2026-08-31T08:32:04.668Z</lastmod>
   </url>
   <url>
-    <loc>https://taruma.github.io/auteur-script-knowledge/core/substates/tag_prop.html</loc>
-    <lastmod>2026-08-31T06:17:16.976Z</lastmod>
+    <loc>https://taruma.github.io/auteur-script-knowledge/grammar/substates/tag_prop.html</loc>
+    <lastmod>2026-08-31T08:32:04.668Z</lastmod>
   </url>
   <url>
-    <loc>https://taruma.github.io/auteur-script-knowledge/core/substates/tag_light.html</loc>
-    <lastmod>2026-08-31T06:17:16.976Z</lastmod>
+    <loc>https://taruma.github.io/auteur-script-knowledge/grammar/substates/tag_light.html</loc>
+    <lastmod>2026-08-31T08:32:04.668Z</lastmod>
   </url>
   <url>
-    <loc>https://taruma.github.io/auteur-script-knowledge/core/substates/tag_env.html</loc>
-    <lastmod>2026-08-31T06:17:16.976Z</lastmod>
+    <loc>https://taruma.github.io/auteur-script-knowledge/grammar/substates/tag_env.html</loc>
+    <lastmod>2026-08-31T08:32:04.668Z</lastmod>
   </url>
   <url>
-    <loc>https://taruma.github.io/auteur-script-knowledge/core/substates/tag_custom_protocol.html</loc>
-    <lastmod>2026-08-31T06:17:16.976Z</lastmod>
+    <loc>https://taruma.github.io/auteur-script-knowledge/grammar/substates/tag_custom_protocol.html</loc>
+    <lastmod>2026-08-31T08:32:04.668Z</lastmod>
   </url>
   <url>
-    <loc>https://taruma.github.io/auteur-script-knowledge/core/substates/tag_cam.html</loc>
-    <lastmod>2026-08-31T06:17:16.976Z</lastmod>
+    <loc>https://taruma.github.io/auteur-script-knowledge/grammar/substates/tag_cam.html</loc>
+    <lastmod>2026-08-31T08:32:04.668Z</lastmod>
   </url>
   <url>
-    <loc>https://taruma.github.io/auteur-script-knowledge/core/substates/tag_axis.html</loc>
-    <lastmod>2026-08-31T06:17:16.976Z</lastmod>
+    <loc>https://taruma.github.io/auteur-script-knowledge/grammar/substates/tag_axis.html</loc>
+    <lastmod>2026-08-31T08:32:04.668Z</lastmod>
   </url>
   <url>
-    <loc>https://taruma.github.io/auteur-script-knowledge/core/substates/tag_act.html</loc>
-    <lastmod>2026-08-31T06:17:16.976Z</lastmod>
+    <loc>https://taruma.github.io/auteur-script-knowledge/grammar/substates/tag_act.html</loc>
+    <lastmod>2026-08-31T08:32:04.668Z</lastmod>
   </url>
   <url>
-    <loc>https://taruma.github.io/auteur-script-knowledge/core/blocks/05_execution.html</loc>
-    <lastmod>2026-08-31T06:17:16.976Z</lastmod>
+    <loc>https://taruma.github.io/auteur-script-knowledge/grammar/macroblocks/05_execution.html</loc>
+    <lastmod>2026-08-31T08:32:04.668Z</lastmod>
   </url>
   <url>
-    <loc>https://taruma.github.io/auteur-script-knowledge/core/blocks/03_aesthetic.html</loc>
-    <lastmod>2026-08-31T06:17:16.976Z</lastmod>
+    <loc>https://taruma.github.io/auteur-script-knowledge/grammar/macroblocks/03_aesthetic.html</loc>
+    <lastmod>2026-08-31T08:32:04.668Z</lastmod>
   </url>
   <url>
-    <loc>https://taruma.github.io/auteur-script-knowledge/core/blocks/01_intent.html</loc>
-    <lastmod>2026-08-31T06:17:16.976Z</lastmod>
+    <loc>https://taruma.github.io/auteur-script-knowledge/grammar/macroblocks/01_intent.html</loc>
+    <lastmod>2026-08-31T08:32:04.667Z</lastmod>
   </url>
   <url>
-    <loc>https://taruma.github.io/auteur-script-knowledge/core/05_directorial_workflows.html</loc>
-    <lastmod>2026-08-31T06:17:16.976Z</lastmod>
+    <loc>https://taruma.github.io/auteur-script-knowledge/grammar/05_directorial_workflows.html</loc>
+    <lastmod>2026-08-31T08:32:04.667Z</lastmod>
   </url>
   <url>
-    <loc>https://taruma.github.io/auteur-script-knowledge/core/03_execution_director.html</loc>
-    <lastmod>2026-08-31T06:17:16.976Z</lastmod>
+    <loc>https://taruma.github.io/auteur-script-knowledge/grammar/03_execution_director.html</loc>
+    <lastmod>2026-08-31T08:32:04.667Z</lastmod>
   </url>
   <url>
-    <loc>https://taruma.github.io/auteur-script-knowledge/core/01_conceptual_model.html</loc>
-    <lastmod>2026-08-31T06:17:16.975Z</lastmod>
+    <loc>https://taruma.github.io/auteur-script-knowledge/grammar/01_conceptual_model.html</loc>
+    <lastmod>2026-08-31T08:32:04.667Z</lastmod>
   </url>
   <url>
     <loc>https://taruma.github.io/auteur-script-knowledge/index.html</loc>
-    <lastmod>2026-08-31T06:17:16.977Z</lastmod>
+    <lastmod>2026-08-31T08:32:04.668Z</lastmod>
   </url>
   <url>
-    <loc>https://taruma.github.io/auteur-script-knowledge/core/02_block_rules.html</loc>
-    <lastmod>2026-08-31T06:17:16.976Z</lastmod>
+    <loc>https://taruma.github.io/auteur-script-knowledge/grammar/02_block_rules.html</loc>
+    <lastmod>2026-08-31T08:32:04.667Z</lastmod>
   </url>
   <url>
-    <loc>https://taruma.github.io/auteur-script-knowledge/core/04_tag_taxonomy.html</loc>
-    <lastmod>2026-08-31T06:17:16.976Z</lastmod>
+    <loc>https://taruma.github.io/auteur-script-knowledge/grammar/04_tag_taxonomy.html</loc>
+    <lastmod>2026-08-31T08:32:04.667Z</lastmod>
   </url>
   <url>
-    <loc>https://taruma.github.io/auteur-script-knowledge/core/06_script_supervisor_audit.html</loc>
-    <lastmod>2026-08-31T06:17:16.976Z</lastmod>
+    <loc>https://taruma.github.io/auteur-script-knowledge/grammar/06_script_supervisor_audit.html</loc>
+    <lastmod>2026-08-31T08:32:04.667Z</lastmod>
   </url>
   <url>
-    <loc>https://taruma.github.io/auteur-script-knowledge/core/blocks/02_logic.html</loc>
-    <lastmod>2026-08-31T06:17:16.976Z</lastmod>
+    <loc>https://taruma.github.io/auteur-script-knowledge/grammar/macroblocks/02_logic.html</loc>
+    <lastmod>2026-08-31T08:32:04.668Z</lastmod>
   </url>
   <url>
-    <loc>https://taruma.github.io/auteur-script-knowledge/core/blocks/04_opening.html</loc>
-    <lastmod>2026-08-31T06:17:16.976Z</lastmod>
+    <loc>https://taruma.github.io/auteur-script-knowledge/grammar/macroblocks/04_opening.html</loc>
+    <lastmod>2026-08-31T08:32:04.668Z</lastmod>
   </url>
   <url>
-    <loc>https://taruma.github.io/auteur-script-knowledge/core/substates/00_substate_grammar.html</loc>
-    <lastmod>2026-08-31T06:17:16.976Z</lastmod>
+    <loc>https://taruma.github.io/auteur-script-knowledge/grammar/substates/00_substate_grammar.html</loc>
+    <lastmod>2026-08-31T08:32:04.668Z</lastmod>
   </url>
   <url>
-    <loc>https://taruma.github.io/auteur-script-knowledge/core/substates/tag_audio.html</loc>
-    <lastmod>2026-08-31T06:17:16.976Z</lastmod>
+    <loc>https://taruma.github.io/auteur-script-knowledge/grammar/substates/tag_audio.html</loc>
+    <lastmod>2026-08-31T08:32:04.668Z</lastmod>
   </url>
   <url>
-    <loc>https://taruma.github.io/auteur-script-knowledge/core/substates/tag_block.html</loc>
-    <lastmod>2026-08-31T06:17:16.976Z</lastmod>
+    <loc>https://taruma.github.io/auteur-script-knowledge/grammar/substates/tag_block.html</loc>
+    <lastmod>2026-08-31T08:32:04.668Z</lastmod>
   </url>
   <url>
-    <loc>https://taruma.github.io/auteur-script-knowledge/core/substates/tag_crowd.html</loc>
-    <lastmod>2026-08-31T06:17:16.976Z</lastmod>
+    <loc>https://taruma.github.io/auteur-script-knowledge/grammar/substates/tag_crowd.html</loc>
+    <lastmod>2026-08-31T08:32:04.668Z</lastmod>
   </url>
   <url>
-    <loc>https://taruma.github.io/auteur-script-knowledge/core/substates/tag_dialogue.html</loc>
-    <lastmod>2026-08-31T06:17:16.976Z</lastmod>
+    <loc>https://taruma.github.io/auteur-script-knowledge/grammar/substates/tag_dialogue.html</loc>
+    <lastmod>2026-08-31T08:32:04.668Z</lastmod>
   </url>
   <url>
-    <loc>https://taruma.github.io/auteur-script-knowledge/core/substates/tag_focus.html</loc>
-    <lastmod>2026-08-31T06:17:16.976Z</lastmod>
+    <loc>https://taruma.github.io/auteur-script-knowledge/grammar/substates/tag_focus.html</loc>
+    <lastmod>2026-08-31T08:32:04.668Z</lastmod>
   </url>
   <url>
-    <loc>https://taruma.github.io/auteur-script-knowledge/core/substates/tag_music.html</loc>
-    <lastmod>2026-08-31T06:17:16.976Z</lastmod>
+    <loc>https://taruma.github.io/auteur-script-knowledge/grammar/substates/tag_music.html</loc>
+    <lastmod>2026-08-31T08:32:04.668Z</lastmod>
   </url>
   <url>
-    <loc>https://taruma.github.io/auteur-script-knowledge/core/substates/tag_speed.html</loc>
-    <lastmod>2026-08-31T06:17:16.976Z</lastmod>
+    <loc>https://taruma.github.io/auteur-script-knowledge/grammar/substates/tag_speed.html</loc>
+    <lastmod>2026-08-31T08:32:04.668Z</lastmod>
   </url>
   <url>
-    <loc>https://taruma.github.io/auteur-script-knowledge/core/substates/tag_trans.html</loc>
-    <lastmod>2026-08-31T06:17:16.976Z</lastmod>
+    <loc>https://taruma.github.io/auteur-script-knowledge/grammar/substates/tag_trans.html</loc>
+    <lastmod>2026-08-31T08:32:04.668Z</lastmod>
   </url>
   <url>
-    <loc>https://taruma.github.io/auteur-script-knowledge/extensions/ex_character_reference.html</loc>
-    <lastmod>2026-08-31T06:17:16.977Z</lastmod>
+    <loc>https://taruma.github.io/auteur-script-knowledge/modules/character_reference.html</loc>
+    <lastmod>2026-08-31T08:32:04.668Z</lastmod>
   </url>
   <url>
-    <loc>https://taruma.github.io/auteur-script-knowledge/extensions/ex_token_mapping.html</loc>
-    <lastmod>2026-08-31T06:17:16.977Z</lastmod>
+    <loc>https://taruma.github.io/auteur-script-knowledge/modules/token_mapping.html</loc>
+    <lastmod>2026-08-31T08:32:04.669Z</lastmod>
   </url>
   <url>
-    <loc>https://taruma.github.io/auteur-script-knowledge/examples/00_rules_of_thumb_and_patterns.html</loc>
-    <lastmod>2026-08-31T06:17:16.976Z</lastmod>
+    <loc>https://taruma.github.io/auteur-script-knowledge/scripts/00_rules_of_thumb_and_patterns.html</loc>
+    <lastmod>2026-08-31T08:32:04.669Z</lastmod>
   </url>
   <url>
-    <loc>https://taruma.github.io/auteur-script-knowledge/examples/02_seedance25_dialogue_script.html</loc>
-    <lastmod>2026-08-31T06:17:16.977Z</lastmod>
+    <loc>https://taruma.github.io/auteur-script-knowledge/scripts/02_seedance25_dialogue_script.html</loc>
+    <lastmod>2026-08-31T08:32:04.669Z</lastmod>
   </url>
   <url>
-    <loc>https://taruma.github.io/auteur-script-knowledge/examples/04_token_mapping_script.html</loc>
-    <lastmod>2026-08-31T06:17:16.977Z</lastmod>
+    <loc>https://taruma.github.io/auteur-script-knowledge/scripts/04_token_mapping_script.html</loc>
+    <lastmod>2026-08-31T08:32:04.669Z</lastmod>
   </url>
 </urlset>
