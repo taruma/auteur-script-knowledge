@@ -697,255 +697,294 @@ Centered medium wide shot in LOC01 retro bowling alley. Robert stands dead-cente
 [CAM] WS, wide center lane track -&gt; [ACT] Gabriel in GA02 slides across polished bowling lane in LOC01 holding silver trophy, keeping total upper body stillness -&gt; &lt;Wood floor slide friction&gt; -&gt; (Dramatic string crescendo rises.)
 [CAM] WS, wide group symmetry (5 characters) -&gt; [ACT] Evan in EV02, Robert in RO01, Rosa in RS02, Sarah in SA01, Gabriel in GA01 stand shoulder-to-shoulder in tight centered lineup inside LOC03, turning heads simultaneously to camera-left -&gt; &lt;Unified shoe pivot click&gt; -&gt; (Abrupt orchestral hit followed by brief silent pause.)
 [CAM] MS, static centered lockoff -&gt; [ENV] Centered title card over deep teal textured backdrop in LOC02 -&gt; [VFX] Bold mustard yellow serif letters "THE SUPER-ORDINARY-PECULIAR SYNDICATE" pop into frame with animated shadow drop -&gt; &lt;Mechanical typewriter hammer strike&gt; -&gt; (Energetic final pizzicato chord flourish concludes.)</textarea>
-  <button type="button" class="btn btn-sm auteur-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.auteur-canvas-wrapper').querySelector('.auteur-raw-script').value); const btn=this; btn.innerHTML='<i class=&quot;bi bi-check-lg&quot;></i>'; btn.classList.add('copied'); setTimeout(() => { btn.innerHTML='<i class=&quot;bi bi-clipboard&quot;></i>'; btn.classList.remove('copied'); }, 2000);" title="Copy raw script" aria-label="Copy raw script">
-    <i class="bi bi-clipboard"></i>
-  </button>
+  <div class="auteur-action-group">
+    <button type="button" class="btn btn-sm auteur-action-btn auteur-toggle-btn" onclick="const w=this.closest('.auteur-canvas-wrapper'); w.classList.toggle('plain-mode'); const isPlain=w.classList.contains('plain-mode'); this.title=isPlain?'Switch to Visual Canvas':'Switch to Plain Script'; this.setAttribute('aria-label', this.title); const icon=this.querySelector('i'); if(isPlain){ icon.className='bi bi-layout-text-window-reverse'; } else { icon.className='bi bi-code-slash'; }" title="Switch to Plain Script" aria-label="Switch to Plain Script">
+      <i class="bi bi-code-slash"></i>
+    </button>
+    <button type="button" class="btn btn-sm auteur-action-btn auteur-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.auteur-canvas-wrapper').querySelector('.auteur-raw-script').value); const btn=this; btn.innerHTML='<i class=&quot;bi bi-check-lg&quot;></i>'; btn.classList.add('copied'); setTimeout(() => { btn.innerHTML='<i class=&quot;bi bi-clipboard&quot;></i>'; btn.classList.remove('copied'); }, 2000);" title="Copy raw script" aria-label="Copy raw script">
+      <i class="bi bi-clipboard"></i>
+    </button>
+  </div>
   <div class="auteur-part-header">
     <span class="auteur-header-line"></span>
     <span class="auteur-header-title">SCENE EXHIBIT 04: TOKEN MAPPING TEASER</span>
     <span class="auteur-header-line"></span>
   </div>
-  <div class="auteur-pill-bar">
-    <button type="button" class="btn btn-sm auteur-pill" data-bs-toggle="modal" data-bs-target="#auteur-1-modal-1">
-      <span class="auteur-pill-icon">ⓘ</span> INTENT
-    </button>
-    <button type="button" class="btn btn-sm auteur-pill" data-bs-toggle="modal" data-bs-target="#auteur-1-modal-2">
-      <span class="auteur-pill-icon">ⓘ</span> LOGIC
-    </button>
-    <button type="button" class="btn btn-sm auteur-pill" data-bs-toggle="modal" data-bs-target="#auteur-1-modal-3">
-      <span class="auteur-pill-icon">ⓘ</span> AESTHETIC
-    </button>
-    <button type="button" class="btn btn-sm auteur-pill" data-bs-toggle="modal" data-bs-target="#auteur-1-modal-4">
-      <span class="auteur-pill-icon">ⓘ</span> OPENING
-    </button>
+  <div class="auteur-plain-view">
+    <pre class="auteur-plain-pre"><code>[INTENT]
+Create a dry, eccentric comedy ensemble teaser featuring @actor1 as EVAN, @actor2 as ROBERT, @actor3 as ROSA, @actor4 as SARAH, and @actor5 as GABRIEL, showcasing stylized moments across distinct environments with deadpan performances, theatrical symmetry, and vintage cinematic texture.
+
+[LOGIC]
+Maintain absolute spatial symmetry, centered compositions, and eye-level camera placements throughout. Preserve rigid 180-degree axis discipline, crisp match-on-action cuts, and deadpan facial immobility between edits, ensuring props and wardrobe items remain locked across location transitions.
+
+[AESTHETIC]
+Medium: 35mm film grain, anamorphic lenses, pastel saturated tones, flat theatrical lighting.
+Palette: Mustard yellow, mint green, dusty coral, faded burgundy, dark teal.
+Lighting: High-key soft overhead light, flat frontal fills, minimal shadows, crisp geometric rim lights.
+Location Mapping: vintage retro bowling alley with polished maple lanes and analog scoreboards -&gt; LOC01; symmetrical taxidermy library with yellow patterned wallpaper and brass ladders -&gt; LOC02; sunlit botanical greenhouse filled with geometric glass panes and layered ferns -&gt; LOC03.
+Wardrobe: mustard yellow track jacket and red sweatband -&gt; EV01; tweed vest and knitted wool beanie -&gt; EV02; burgundy velvet blazer and gold monocle -&gt; RO01; silk floral robe and ascot tie -&gt; RO02; teak safari shirt and yellow beret -&gt; RS01; emerald jumpsuit and oversized wire glasses -&gt; RS02; plaid pleated coat and pearl headband -&gt; SA01; lavender cardigan and silk headscarf -&gt; SA02; olive flight jacket and leather aviator cap -&gt; GA01; denim overalls and red bandana headwrap -&gt; GA02.
+Music: Full Orchestra throughout the teaser, Dry staccato harpsichord, plucked cello ensemble, and whimsical woodwind rhythms.
+
+[OPENING]
+Centered medium wide shot in LOC01 retro bowling alley. Robert stands dead-center in RO01 holding a heavy marble bowling ball at chest height, staring directly into the camera lens with unblinking deadpan intensity under soft pastel lighting.
+
+[EXECUTION]
+[CAM] MS, centered lockoff -&gt; [ACT] Robert in RO01 holds marble bowling ball at chest height -&gt; Robert (V.O) says {We never agreed on the terms.} -&gt; &lt;Bowling ball resin clink&gt; -&gt; (Dry staccato harpsichord plucks opening theme.)
+[CAM] WS, dead-center perspective -&gt; [ACT] Evan in EV01 sits frozen in mid-bowling pose down lane in LOC01, turning only his eyes toward camera -&gt; (Low cello pluck accents the motionless freeze.)
+[CAM] MCU, straight-on framing -&gt; [ACT] Rosa in RS01 stands against mustard wallpaper in LOC02, hands resting on brass ladder -&gt; Rosa says {The parrot died of natural causes.} -&gt; &lt;Squeaky shoe leather pivot&gt; -&gt; (Whimsical bassoon thud.)
+[CAM] MS, symmetrical side angle -&gt; [ACT] Sarah in SA01 methodically stamps vintage library cards at wooden desk in LOC02 -&gt; Robert (V.O) says {And yet, the evidence suggests otherwise.} -&gt; &lt;Rhythmic ink stamp thump&gt; -&gt; (Crisp flute arpeggio plays.)
+[CAM] MCU, centered composition -&gt; [ACT] Gabriel in GA01 trims miniature bonsai tree with tiny shears inside LOC03, expression unblinking -&gt; &lt;Sharp scissor snip&gt; -&gt; (Tense staccato cello rhythm continues.)
+[CAM] MS, eye-level lockoff -&gt; [ACT] Evan in EV02 sits at LOC01 counter drinking milk through bendy straw -&gt; Evan says {I have an airtight alibi.} -&gt; &lt;Glass straw slurping sound&gt; -&gt; (Upbeat pizzicato tempo accelerates.)
+[CAM] INS, static macro shot -&gt; [ACT] Sarah in SA02 adjusts brass magnifying glass over green fern leaf in LOC03 -&gt; &lt;Brass rim metallic tap&gt; -&gt; (Fast harpsichord cadence.)
+[CAM] MS, theatrical centered setup -&gt; [ACT] Robert in RO02 sits behind mahogany desk in LOC02 pressing heavy brass seal into red wax -&gt; Robert says {Case officially reopened.} -&gt; &lt;Warm wax stamp compression&gt; -&gt; (Sudden sharp harpsichord chord strikes.)
+[CAM] MCU, eye-level static -&gt; [ACT] Rosa in RS02 holds vintage cream rotary phone among tropical leaves in LOC03 -&gt; &lt;Rotary dial wheel click&gt; -&gt; (Rhythmic woodblock tick-tock beat.)
+[CAM] WS, wide center lane track -&gt; [ACT] Gabriel in GA02 slides across polished bowling lane in LOC01 holding silver trophy, keeping total upper body stillness -&gt; &lt;Wood floor slide friction&gt; -&gt; (Dramatic string crescendo rises.)
+[CAM] WS, wide group symmetry (5 characters) -&gt; [ACT] Evan in EV02, Robert in RO01, Rosa in RS02, Sarah in SA01, Gabriel in GA01 stand shoulder-to-shoulder in tight centered lineup inside LOC03, turning heads simultaneously to camera-left -&gt; &lt;Unified shoe pivot click&gt; -&gt; (Abrupt orchestral hit followed by brief silent pause.)
+[CAM] MS, static centered lockoff -&gt; [ENV] Centered title card over deep teal textured backdrop in LOC02 -&gt; [VFX] Bold mustard yellow serif letters "THE SUPER-ORDINARY-PECULIAR SYNDICATE" pop into frame with animated shadow drop -&gt; &lt;Mechanical typewriter hammer strike&gt; -&gt; (Energetic final pizzicato chord flourish concludes.)</code></pre>
   </div>
-  <div class="modal auteur-modal" id="auteur-1-modal-1" tabindex="-1" aria-labelledby="auteur-1-modal-1-label">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title anchored" id="auteur-1-modal-1-label">STAGING: INTENT</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body auteur-modal-body">
-          <div class="auteur-modal-text">Create a dry, eccentric comedy ensemble teaser featuring <strong class="auteur-ref">@actor1</strong> as <strong class="auteur-char">EVAN</strong>, <strong class="auteur-ref">@actor2</strong> as <strong class="auteur-char">ROBERT</strong>, <strong class="auteur-ref">@actor3</strong> as <strong class="auteur-char">ROSA</strong>, <strong class="auteur-ref">@actor4</strong> as <strong class="auteur-char">SARAH</strong>, and <strong class="auteur-ref">@actor5</strong> as <strong class="auteur-char">GABRIEL</strong>, showcasing stylized moments across distinct environments with deadpan performances, theatrical symmetry, and vintage cinematic texture.</div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+  <div class="auteur-visual-view">
+    <div class="auteur-pill-bar">
+      <button type="button" class="btn btn-sm auteur-pill" data-bs-toggle="modal" data-bs-target="#auteur-1-modal-1">
+        <span class="auteur-pill-icon">ⓘ</span> INTENT
+      </button>
+      <button type="button" class="btn btn-sm auteur-pill" data-bs-toggle="modal" data-bs-target="#auteur-1-modal-2">
+        <span class="auteur-pill-icon">ⓘ</span> LOGIC
+      </button>
+      <button type="button" class="btn btn-sm auteur-pill" data-bs-toggle="modal" data-bs-target="#auteur-1-modal-3">
+        <span class="auteur-pill-icon">ⓘ</span> AESTHETIC
+      </button>
+      <button type="button" class="btn btn-sm auteur-pill" data-bs-toggle="modal" data-bs-target="#auteur-1-modal-4">
+        <span class="auteur-pill-icon">ⓘ</span> OPENING
+      </button>
+    </div>
+    <div class="modal auteur-modal" id="auteur-1-modal-1" tabindex="-1" aria-labelledby="auteur-1-modal-1-label">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title anchored" id="auteur-1-modal-1-label">STAGING: INTENT</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body auteur-modal-body">
+            <div class="auteur-modal-text">Create a dry, eccentric comedy ensemble teaser featuring <strong class="auteur-ref">@actor1</strong> as <strong class="auteur-char">EVAN</strong>, <strong class="auteur-ref">@actor2</strong> as <strong class="auteur-char">ROBERT</strong>, <strong class="auteur-ref">@actor3</strong> as <strong class="auteur-char">ROSA</strong>, <strong class="auteur-ref">@actor4</strong> as <strong class="auteur-char">SARAH</strong>, and <strong class="auteur-ref">@actor5</strong> as <strong class="auteur-char">GABRIEL</strong>, showcasing stylized moments across distinct environments with deadpan performances, theatrical symmetry, and vintage cinematic texture.</div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-  <div class="modal auteur-modal" id="auteur-1-modal-2" tabindex="-1" aria-labelledby="auteur-1-modal-2-label">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title anchored" id="auteur-1-modal-2-label">STAGING: LOGIC</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body auteur-modal-body">
-          <div class="auteur-modal-text">Maintain absolute spatial symmetry, centered compositions, and eye-level camera placements throughout. Preserve rigid 180-degree axis discipline, crisp match-on-action cuts, and deadpan facial immobility between edits, ensuring props and wardrobe items remain locked across location transitions.</div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+    <div class="modal auteur-modal" id="auteur-1-modal-2" tabindex="-1" aria-labelledby="auteur-1-modal-2-label">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title anchored" id="auteur-1-modal-2-label">STAGING: LOGIC</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body auteur-modal-body">
+            <div class="auteur-modal-text">Maintain absolute spatial symmetry, centered compositions, and eye-level camera placements throughout. Preserve rigid 180-degree axis discipline, crisp match-on-action cuts, and deadpan facial immobility between edits, ensuring props and wardrobe items remain locked across location transitions.</div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-  <div class="modal auteur-modal" id="auteur-1-modal-3" tabindex="-1" aria-labelledby="auteur-1-modal-3-label">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title anchored" id="auteur-1-modal-3-label">STAGING: AESTHETIC</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body auteur-modal-body">
-          <div class="auteur-modal-text"><strong class="auteur-key">Medium:</strong> 35mm film grain, anamorphic lenses, pastel saturated tones, flat theatrical lighting.
+    <div class="modal auteur-modal" id="auteur-1-modal-3" tabindex="-1" aria-labelledby="auteur-1-modal-3-label">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title anchored" id="auteur-1-modal-3-label">STAGING: AESTHETIC</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body auteur-modal-body">
+            <div class="auteur-modal-text"><strong class="auteur-key">Medium:</strong> 35mm film grain, anamorphic lenses, pastel saturated tones, flat theatrical lighting.
 <strong class="auteur-key">Palette:</strong> Mustard yellow, mint green, dusty coral, faded burgundy, dark teal.
 <strong class="auteur-key">Lighting:</strong> High-key soft overhead light, flat frontal fills, minimal shadows, crisp geometric rim lights.
 <strong class="auteur-key">Location Mapping:</strong> vintage retro bowling alley with polished maple lanes and analog scoreboards -&gt; <strong class="auteur-token">LOC01</strong>; symmetrical taxidermy library with yellow patterned wallpaper and brass ladders -&gt; <strong class="auteur-token">LOC02</strong>; sunlit botanical greenhouse filled with geometric glass panes and layered ferns -&gt; <strong class="auteur-token">LOC03</strong>.
 <strong class="auteur-key">Wardrobe:</strong> mustard yellow track jacket and red sweatband -&gt; <strong class="auteur-token">EV01</strong>; tweed vest and knitted wool beanie -&gt; <strong class="auteur-token">EV02</strong>; burgundy velvet blazer and gold monocle -&gt; <strong class="auteur-token">RO01</strong>; silk floral robe and ascot tie -&gt; <strong class="auteur-token">RO02</strong>; teak safari shirt and yellow beret -&gt; <strong class="auteur-token">RS01</strong>; emerald jumpsuit and oversized wire glasses -&gt; <strong class="auteur-token">RS02</strong>; plaid pleated coat and pearl headband -&gt; <strong class="auteur-token">SA01</strong>; lavender cardigan and silk headscarf -&gt; <strong class="auteur-token">SA02</strong>; olive flight jacket and leather aviator cap -&gt; <strong class="auteur-token">GA01</strong>; denim overalls and red bandana headwrap -&gt; <strong class="auteur-token">GA02</strong>.
 <strong class="auteur-key">Music:</strong> Full Orchestra throughout the teaser, Dry staccato harpsichord, plucked cello ensemble, and whimsical woodwind rhythms.</div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="modal auteur-modal" id="auteur-1-modal-4" tabindex="-1" aria-labelledby="auteur-1-modal-4-label">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title anchored" id="auteur-1-modal-4-label">STAGING: OPENING</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body auteur-modal-body">
-          <div class="auteur-modal-text">Centered medium wide shot in <strong class="auteur-token">LOC01</strong> retro bowling alley. <strong class="auteur-char">Robert</strong> stands dead-center in <strong class="auteur-token">RO01</strong> holding a heavy marble bowling ball at chest height, staring directly into the camera lens with unblinking deadpan intensity under soft pastel lighting.</div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-  <div class="auteur-execution-container">
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> MS, centered lockoff</div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> in <strong class="auteur-token">RO01</strong> holds marble bowling ball at chest height</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">Robert</strong> (V.O) says {We never agreed on the terms.}</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Bowling ball resin clink&gt;</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">(Dry staccato harpsichord plucks opening theme.)</span>
-      </div>
-    </div>
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> WS, dead-center perspective</div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Evan</strong> in <strong class="auteur-token">EV01</strong> sits frozen in mid-bowling pose down lane in <strong class="auteur-token">LOC01</strong>, turning only his eyes toward camera</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">(Low cello pluck accents the motionless freeze.)</span>
+    <div class="modal auteur-modal" id="auteur-1-modal-4" tabindex="-1" aria-labelledby="auteur-1-modal-4-label">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title anchored" id="auteur-1-modal-4-label">STAGING: OPENING</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body auteur-modal-body">
+            <div class="auteur-modal-text">Centered medium wide shot in <strong class="auteur-token">LOC01</strong> retro bowling alley. <strong class="auteur-char">Robert</strong> stands dead-center in <strong class="auteur-token">RO01</strong> holding a heavy marble bowling ball at chest height, staring directly into the camera lens with unblinking deadpan intensity under soft pastel lighting.</div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> MCU, straight-on framing</div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Rosa</strong> in <strong class="auteur-token">RS01</strong> stands against mustard wallpaper in <strong class="auteur-token">LOC02</strong>, hands resting on brass ladder</span>
+    <div class="auteur-execution-container">
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> MS, centered lockoff</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> in <strong class="auteur-token">RO01</strong> holds marble bowling ball at chest height</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">Robert</strong> (V.O) says {We never agreed on the terms.}</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Bowling ball resin clink&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">(Dry staccato harpsichord plucks opening theme.)</span>
+        </div>
       </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">Rosa</strong> says {The parrot died of natural causes.}</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> WS, dead-center perspective</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Evan</strong> in <strong class="auteur-token">EV01</strong> sits frozen in mid-bowling pose down lane in <strong class="auteur-token">LOC01</strong>, turning only his eyes toward camera</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">(Low cello pluck accents the motionless freeze.)</span>
+        </div>
       </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Squeaky shoe leather pivot&gt;</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> MCU, straight-on framing</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Rosa</strong> in <strong class="auteur-token">RS01</strong> stands against mustard wallpaper in <strong class="auteur-token">LOC02</strong>, hands resting on brass ladder</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">Rosa</strong> says {The parrot died of natural causes.}</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Squeaky shoe leather pivot&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">(Whimsical bassoon thud.)</span>
+        </div>
       </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">(Whimsical bassoon thud.)</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> MS, symmetrical side angle</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Sarah</strong> in <strong class="auteur-token">SA01</strong> methodically stamps vintage library cards at wooden desk in <strong class="auteur-token">LOC02</strong></span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">Robert</strong> (V.O) says {And yet, the evidence suggests otherwise.}</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Rhythmic ink stamp thump&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">(Crisp flute arpeggio plays.)</span>
+        </div>
       </div>
-    </div>
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> MS, symmetrical side angle</div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Sarah</strong> in <strong class="auteur-token">SA01</strong> methodically stamps vintage library cards at wooden desk in <strong class="auteur-token">LOC02</strong></span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> MCU, centered composition</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Gabriel</strong> in <strong class="auteur-token">GA01</strong> trims miniature bonsai tree with tiny shears inside <strong class="auteur-token">LOC03</strong>, expression unblinking</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Sharp scissor snip&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">(Tense staccato cello rhythm continues.)</span>
+        </div>
       </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">Robert</strong> (V.O) says {And yet, the evidence suggests otherwise.}</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> MS, eye-level lockoff</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Evan</strong> in <strong class="auteur-token">EV02</strong> sits at <strong class="auteur-token">LOC01</strong> counter drinking milk through bendy straw</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">Evan</strong> says {I have an airtight alibi.}</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Glass straw slurping sound&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">(Upbeat pizzicato tempo accelerates.)</span>
+        </div>
       </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Rhythmic ink stamp thump&gt;</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> INS, static macro shot</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Sarah</strong> in <strong class="auteur-token">SA02</strong> adjusts brass magnifying glass over green fern leaf in <strong class="auteur-token">LOC03</strong></span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Brass rim metallic tap&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">(Fast harpsichord cadence.)</span>
+        </div>
       </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">(Crisp flute arpeggio plays.)</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> MS, theatrical centered setup</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> in <strong class="auteur-token">RO02</strong> sits behind mahogany desk in <strong class="auteur-token">LOC02</strong> pressing heavy brass seal into red wax</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">Robert</strong> says {Case officially reopened.}</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Warm wax stamp compression&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">(Sudden sharp harpsichord chord strikes.)</span>
+        </div>
       </div>
-    </div>
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> MCU, centered composition</div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Gabriel</strong> in <strong class="auteur-token">GA01</strong> trims miniature bonsai tree with tiny shears inside <strong class="auteur-token">LOC03</strong>, expression unblinking</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> MCU, eye-level static</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Rosa</strong> in <strong class="auteur-token">RS02</strong> holds vintage cream rotary phone among tropical leaves in <strong class="auteur-token">LOC03</strong></span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Rotary dial wheel click&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">(Rhythmic woodblock tick-tock beat.)</span>
+        </div>
       </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Sharp scissor snip&gt;</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> WS, wide center lane track</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Gabriel</strong> in <strong class="auteur-token">GA02</strong> slides across polished bowling lane in <strong class="auteur-token">LOC01</strong> holding silver trophy, keeping total upper body stillness</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Wood floor slide friction&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">(Dramatic string crescendo rises.)</span>
+        </div>
       </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">(Tense staccato cello rhythm continues.)</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> WS, wide group symmetry (5 characters)</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Evan</strong> in <strong class="auteur-token">EV02</strong>, <strong class="auteur-char">Robert</strong> in <strong class="auteur-token">RO01</strong>, <strong class="auteur-char">Rosa</strong> in <strong class="auteur-token">RS02</strong>, <strong class="auteur-char">Sarah</strong> in <strong class="auteur-token">SA01</strong>, <strong class="auteur-char">Gabriel</strong> in <strong class="auteur-token">GA01</strong> stand shoulder-to-shoulder in tight centered lineup inside <strong class="auteur-token">LOC03</strong>, turning heads simultaneously to camera-left</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Unified shoe pivot click&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">(Abrupt orchestral hit followed by brief silent pause.)</span>
+        </div>
       </div>
-    </div>
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> MS, eye-level lockoff</div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Evan</strong> in <strong class="auteur-token">EV02</strong> sits at <strong class="auteur-token">LOC01</strong> counter drinking milk through bendy straw</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">Evan</strong> says {I have an airtight alibi.}</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Glass straw slurping sound&gt;</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">(Upbeat pizzicato tempo accelerates.)</span>
-      </div>
-    </div>
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> INS, static macro shot</div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Sarah</strong> in <strong class="auteur-token">SA02</strong> adjusts brass magnifying glass over green fern leaf in <strong class="auteur-token">LOC03</strong></span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Brass rim metallic tap&gt;</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">(Fast harpsichord cadence.)</span>
-      </div>
-    </div>
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> MS, theatrical centered setup</div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> in <strong class="auteur-token">RO02</strong> sits behind mahogany desk in <strong class="auteur-token">LOC02</strong> pressing heavy brass seal into red wax</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">Robert</strong> says {Case officially reopened.}</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Warm wax stamp compression&gt;</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">(Sudden sharp harpsichord chord strikes.)</span>
-      </div>
-    </div>
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> MCU, eye-level static</div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Rosa</strong> in <strong class="auteur-token">RS02</strong> holds vintage cream rotary phone among tropical leaves in <strong class="auteur-token">LOC03</strong></span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Rotary dial wheel click&gt;</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">(Rhythmic woodblock tick-tock beat.)</span>
-      </div>
-    </div>
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> WS, wide center lane track</div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Gabriel</strong> in <strong class="auteur-token">GA02</strong> slides across polished bowling lane in <strong class="auteur-token">LOC01</strong> holding silver trophy, keeping total upper body stillness</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Wood floor slide friction&gt;</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">(Dramatic string crescendo rises.)</span>
-      </div>
-    </div>
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> WS, wide group symmetry (5 characters)</div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Evan</strong> in <strong class="auteur-token">EV02</strong>, <strong class="auteur-char">Robert</strong> in <strong class="auteur-token">RO01</strong>, <strong class="auteur-char">Rosa</strong> in <strong class="auteur-token">RS02</strong>, <strong class="auteur-char">Sarah</strong> in <strong class="auteur-token">SA01</strong>, <strong class="auteur-char">Gabriel</strong> in <strong class="auteur-token">GA01</strong> stand shoulder-to-shoulder in tight centered lineup inside <strong class="auteur-token">LOC03</strong>, turning heads simultaneously to camera-left</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Unified shoe pivot click&gt;</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">(Abrupt orchestral hit followed by brief silent pause.)</span>
-      </div>
-    </div>
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> MS, static centered lockoff</div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ENV]</strong> Centered title card over deep teal textured backdrop in <strong class="auteur-token">LOC02</strong></span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[VFX]</strong> Bold mustard yellow serif letters "THE SUPER-ORDINARY-PECULIAR SYNDICATE" pop into frame with animated shadow drop</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Mechanical typewriter hammer strike&gt;</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">(Energetic final pizzicato chord flourish concludes.)</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> MS, static centered lockoff</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ENV]</strong> Centered title card over deep teal textured backdrop in <strong class="auteur-token">LOC02</strong></span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[VFX]</strong> Bold mustard yellow serif letters "THE SUPER-ORDINARY-PECULIAR SYNDICATE" pop into frame with animated shadow drop</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Mechanical typewriter hammer strike&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">(Energetic final pizzicato chord flourish concludes.)</span>
+        </div>
       </div>
     </div>
   </div>

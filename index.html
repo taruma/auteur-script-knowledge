@@ -838,394 +838,869 @@ Audio: Humid atmospheric wind, foliage ripping, heavy footfalls in damp loam, pr
 [CAM 02] FS FRONTAL TRACKING -&gt; [BLOCK] Robert foreground, Samira midground, Arthur background -&gt; [STATE IN] Plunging down muddy slope -&gt; [ACT] Trio slides down slick gradient, churning loose soil forward -&gt; Arthur says (screaming) {-keep going!-} -&gt; &lt;Wet earth sliding and roaring breath&gt; -&gt; [STATE OUT] Trio reaching base of slope.
 [CAM 03] FS REAR TRACKING -&gt; [BLOCK] Arthur foreground, Samira midground, Robert background sprinting -&gt; [STATE IN] Wet rocky creek bed sprint -&gt; [ACT] DIN02 dives from upper mist while DIN01 leaps down slope in pursuit -&gt; &lt;Distant bellows and rushing wind&gt; -&gt; [STATE OUT] Predators rapidly closing distance behind trio.
 [CAM 01] FS TRACKING -&gt; [BLOCK] Arthur frame-left, Samira center, Robert frame-right sprinting screen-right -&gt; [STATE IN] High-speed lateral splash through shallow stream -&gt; [ACT] Robert leads Samira and Arthur through spraying water toward a dark cavern opening -&gt; &lt;Violent water splashing and echoed snarls&gt; -&gt; [STATE OUT] Trio surging past camera toward cave entrance.</textarea>
-  <button type="button" class="btn btn-sm auteur-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.auteur-canvas-wrapper').querySelector('.auteur-raw-script').value); const btn=this; btn.innerHTML='<i class=&quot;bi bi-check-lg&quot;></i>'; btn.classList.add('copied'); setTimeout(() => { btn.innerHTML='<i class=&quot;bi bi-clipboard&quot;></i>'; btn.classList.remove('copied'); }, 2000);" title="Copy raw script" aria-label="Copy raw script">
-    <i class="bi bi-clipboard"></i>
-  </button>
+  <div class="auteur-action-group">
+    <button type="button" class="btn btn-sm auteur-action-btn auteur-toggle-btn" onclick="const w=this.closest('.auteur-canvas-wrapper'); w.classList.toggle('plain-mode'); const isPlain=w.classList.contains('plain-mode'); this.title=isPlain?'Switch to Visual Canvas':'Switch to Plain Script'; this.setAttribute('aria-label', this.title); const icon=this.querySelector('i'); if(isPlain){ icon.className='bi bi-layout-text-window-reverse'; } else { icon.className='bi bi-code-slash'; }" title="Switch to Plain Script" aria-label="Switch to Plain Script">
+      <i class="bi bi-code-slash"></i>
+    </button>
+    <button type="button" class="btn btn-sm auteur-action-btn auteur-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.auteur-canvas-wrapper').querySelector('.auteur-raw-script').value); const btn=this; btn.innerHTML='<i class=&quot;bi bi-check-lg&quot;></i>'; btn.classList.add('copied'); setTimeout(() => { btn.innerHTML='<i class=&quot;bi bi-clipboard&quot;></i>'; btn.classList.remove('copied'); }, 2000);" title="Copy raw script" aria-label="Copy raw script">
+      <i class="bi bi-clipboard"></i>
+    </button>
+  </div>
   <div class="auteur-part-header">
     <span class="auteur-header-line"></span>
     <span class="auteur-header-title">PREHISTORIC SURVIVAL CHASE</span>
     <span class="auteur-header-line"></span>
   </div>
-  <div class="auteur-pill-bar">
-    <button type="button" class="btn btn-sm auteur-pill" data-bs-toggle="modal" data-bs-target="#auteur-1-modal-1">
-      <span class="auteur-pill-icon">ⓘ</span> INTENT
-    </button>
-    <button type="button" class="btn btn-sm auteur-pill" data-bs-toggle="modal" data-bs-target="#auteur-1-modal-2">
-      <span class="auteur-pill-icon">ⓘ</span> LOGIC
-    </button>
-    <button type="button" class="btn btn-sm auteur-pill" data-bs-toggle="modal" data-bs-target="#auteur-1-modal-3">
-      <span class="auteur-pill-icon">ⓘ</span> AESTHETIC
-    </button>
-    <button type="button" class="btn btn-sm auteur-pill" data-bs-toggle="modal" data-bs-target="#auteur-1-modal-4">
-      <span class="auteur-pill-icon">ⓘ</span> OPENING
-    </button>
+  <div class="auteur-plain-view">
+    <pre class="auteur-plain-pre"><code>[INTENT]
+Create a high-octane prehistoric survival chase sequence featuring @image1 as Robert, @image2 as Samira, and @image3 as Arthur sprinting for their lives through a dense primeval jungle pursued by relentless prehistoric predators.
+
+[LOGIC]
+Maintain strict left-to-right screen direction across all tracking setups. Preserve spatial order with Robert leading, Samira centered, and Arthur trailing in rear position. Ensure continuous physical environmental destruction from pursuers while keeping distressed wardrobe and mud-splatter continuity persistent across shots.
+
+[AESTHETIC]
+Medium: 35mm cinematic film, grounded realism, gritty naturalism.
+Palette: Deep olive foliage, dark volcanic soil, misty slate, muted warm highlights.
+Lighting: Dappled canopy sunlight, high-contrast jungle shadows, atmospheric mist shafts.
+World: Primeval jungle with towering scale-bark conifers, colossal ferns, dense root networks, and shattered ancient trunks.
+Creature: Agile feathered bipedal hunter with serrated head-crest -&gt; DIN01, broad-winged leathery glider with narrow predatory beak -&gt; DIN02, pack of three low-slung quadrupedal scavengers -&gt; DIN03
+Wardrobe: Robert in distressed tactical vest and sweatband; Samira in dirt-streaked utility tunic and leather head-strap; Arthur in torn heavy oilskin jacket.
+Audio: Humid atmospheric wind, foliage ripping, heavy footfalls in damp loam, predator bellows.
+
+[OPENING]
+[CAM 01] FS, TRACKING. Primeval jungle corridor of giant ferns and mossy roots. Arthur sprints in rear position frame-left, Samira pushes forward in midground center, and Robert leads at frame-right, all moving at full speed toward screen-right as foliage shatters behind them.
+
+[EXECUTION]
+[CAM 01] FS TRACKING -&gt; [BLOCK] Arthur frame-left, Samira center, Robert frame-right -&gt; [STATE IN] Trio in full lateral sprint -&gt; [ACT] Robert hurdles a fallen log while Samira navigates around giant ferns -&gt; Robert says (gasping) {-keep pushing, don't look back!-} -&gt; &lt;Violent branch snapping&gt; -&gt; [STATE OUT] Robert clears log, Arthur pushes behind.
+[CAM 02] MS FRONTAL TRACKING -&gt; [BLOCK] Robert foreground, Samira midground, Arthur background -&gt; [STATE IN] Robert leading sprint directly forward -&gt; [ACT] Robert checks behind his shoulder while pumping arms -&gt; Samira says (panting) {-they're right behind us!-} -&gt; &lt;Heavy bipedal footfalls crunching damp moss&gt; -&gt; [STATE OUT] Robert faces forward, accelerating.
+[CAM 04] MS HANDHELD TRACKING -&gt; [BLOCK] Samira center-right, Robert far-right, foliage whipping past frame-left -&gt; [STATE IN] Rapid turbulent lateral sprint -&gt; [ACT] DIN01 crashes through background tree ferns, snapping jaws near Arthur -&gt; &lt;Splintering wood and guttural screech&gt; -&gt; [STATE OUT] DIN01 lunging through shattered brush.
+[CAM 03] FS REAR TRACKING -&gt; [BLOCK] Arthur foreground, Samira midground, Robert distant background -&gt; [STATE IN] Chasing trio from behind down narrow corridor -&gt; [ACT] Arthur shoulders through snapping bamboo stalks and glances upward -&gt; Arthur says (straining) {-heads up, above us!-} -&gt; &lt;Heavy wing beats overhead&gt; -&gt; [STATE OUT] Upper canopy foliage shaking violently.
+[CAM 02] MCU FRONTAL TRACKING -&gt; [BLOCK] Samira foreground left, Robert foreground right, Arthur visible behind -&gt; [STATE IN] Trio running head-on into camera -&gt; [ACT] Samira ducks low as a large shadow sweeps across her face -&gt; Arthur says O.S. (yelling) {-duck down!-} -&gt; &lt;Piercing aerial shriek&gt; -&gt; [STATE OUT] Samira recovering running posture.
+[CAM 01] MS TRACKING -&gt; [BLOCK] Arthur frame-left, Samira center, Robert frame-right -&gt; [STATE IN] Lateral sprint across open moss bank -&gt; [ACT] DIN02 swoops low through tree gap, raking talons across branch above Samira -&gt; &lt;Air displacement and foliage tearing&gt; -&gt; [STATE OUT] DIN02 banking hard upward into canopy.
+[CAM 04] MS HANDHELD TRACKING -&gt; [BLOCK] Arthur foreground left, stumbling slightly, Samira midground -&gt; [STATE IN] Rough uneven terrain sprint -&gt; [ACT] Arthur regains stride, churning through thick mud -&gt; Arthur says (wheezing) {-I can't outrun these things!-} -&gt; &lt;Wet mud squelching and rapid scuttling&gt; -&gt; [STATE OUT] Arthur matching group cadence.
+[CAM 02] FS FRONTAL TRACKING -&gt; [BLOCK] Robert foreground, Samira midground, Arthur background -&gt; [STATE IN] Linear dash toward camera -&gt; [ACT] Pack of DIN03 bursts from underbrush flanking Arthur's boots -&gt; &lt;Aggressive hissing and rustling dry leaves&gt; -&gt; [STATE OUT] DIN03 snapping at trailing heels.
+[CAM 01] FS TRACKING -&gt; [BLOCK] Arthur frame-left kicking outward, Samira center, Robert frame-right -&gt; [STATE IN] Fast lateral retreat -&gt; [ACT] Arthur kicks out his boot at approaching DIN03 while maintaining forward motion -&gt; Robert says O.S. (shouting) {-into the ravine path!-} -&gt; &lt;Jaws snapping on empty air&gt; -&gt; [STATE OUT] DIN03 scattering momentarily.
+[CAM 03] MS REAR TRACKING -&gt; [BLOCK] Arthur foreground, Samira midground, Robert leading ahead -&gt; [STATE IN] Approaching narrow tree cleft -&gt; [ACT] Robert directs group between two colossal mossy trunks -&gt; Robert says (grunting) {-squeeze through, now!-} -&gt; &lt;Heavy impact against tree base&gt; -&gt; [STATE OUT] Robert slipping through narrow gap.
+[CAM 04] MCU HANDHELD TRACKING -&gt; [BLOCK] Samira center, Robert exiting frame-right -&gt; [STATE IN] Squeezing past splintered bark -&gt; [ACT] Samira throws a wide-eyed glance backward while gasping -&gt; Samira says (gasping) {-it's too close!-} -&gt; &lt;Deafening predatory roar&gt; -&gt; [STATE OUT] Samira pushing hard through opening.
+[CAM 01] MS TRACKING -&gt; [BLOCK] Arthur frame-left, Samira center, Robert frame-right descending slope -&gt; [STATE IN] Downhill momentum -&gt; [ACT] DIN01 smashes through the narrow timber gap behind Arthur -&gt; &lt;Massive wood fracture and falling debris&gt; -&gt; [STATE OUT] Timber fragments showering behind Arthur.
+[CAM 02] FS FRONTAL TRACKING -&gt; [BLOCK] Robert foreground, Samira midground, Arthur background -&gt; [STATE IN] Plunging down muddy slope -&gt; [ACT] Trio slides down slick gradient, churning loose soil forward -&gt; Arthur says (screaming) {-keep going!-} -&gt; &lt;Wet earth sliding and roaring breath&gt; -&gt; [STATE OUT] Trio reaching base of slope.
+[CAM 03] FS REAR TRACKING -&gt; [BLOCK] Arthur foreground, Samira midground, Robert background sprinting -&gt; [STATE IN] Wet rocky creek bed sprint -&gt; [ACT] DIN02 dives from upper mist while DIN01 leaps down slope in pursuit -&gt; &lt;Distant bellows and rushing wind&gt; -&gt; [STATE OUT] Predators rapidly closing distance behind trio.
+[CAM 01] FS TRACKING -&gt; [BLOCK] Arthur frame-left, Samira center, Robert frame-right sprinting screen-right -&gt; [STATE IN] High-speed lateral splash through shallow stream -&gt; [ACT] Robert leads Samira and Arthur through spraying water toward a dark cavern opening -&gt; &lt;Violent water splashing and echoed snarls&gt; -&gt; [STATE OUT] Trio surging past camera toward cave entrance.</code></pre>
   </div>
-  <div class="modal auteur-modal" id="auteur-1-modal-1" tabindex="-1" aria-labelledby="auteur-1-modal-1-label">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title anchored" id="auteur-1-modal-1-label">STAGING: INTENT</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body auteur-modal-body">
-          <div class="auteur-modal-text">Create a high-octane prehistoric survival chase sequence featuring <strong class="auteur-ref">@image1</strong> as <strong class="auteur-char">Robert</strong>, <strong class="auteur-ref">@image2</strong> as <strong class="auteur-char">Samira</strong>, and <strong class="auteur-ref">@image3</strong> as <strong class="auteur-char">Arthur</strong> sprinting for their lives through a dense primeval jungle pursued by relentless prehistoric predators.</div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+  <div class="auteur-visual-view">
+    <div class="auteur-pill-bar">
+      <button type="button" class="btn btn-sm auteur-pill" data-bs-toggle="modal" data-bs-target="#auteur-1-modal-1">
+        <span class="auteur-pill-icon">ⓘ</span> INTENT
+      </button>
+      <button type="button" class="btn btn-sm auteur-pill" data-bs-toggle="modal" data-bs-target="#auteur-1-modal-2">
+        <span class="auteur-pill-icon">ⓘ</span> LOGIC
+      </button>
+      <button type="button" class="btn btn-sm auteur-pill" data-bs-toggle="modal" data-bs-target="#auteur-1-modal-3">
+        <span class="auteur-pill-icon">ⓘ</span> AESTHETIC
+      </button>
+      <button type="button" class="btn btn-sm auteur-pill" data-bs-toggle="modal" data-bs-target="#auteur-1-modal-4">
+        <span class="auteur-pill-icon">ⓘ</span> OPENING
+      </button>
+    </div>
+    <div class="modal auteur-modal" id="auteur-1-modal-1" tabindex="-1" aria-labelledby="auteur-1-modal-1-label">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title anchored" id="auteur-1-modal-1-label">STAGING: INTENT</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body auteur-modal-body">
+            <div class="auteur-modal-text">Create a high-octane prehistoric survival chase sequence featuring <strong class="auteur-ref">@image1</strong> as <strong class="auteur-char">Robert</strong>, <strong class="auteur-ref">@image2</strong> as <strong class="auteur-char">Samira</strong>, and <strong class="auteur-ref">@image3</strong> as <strong class="auteur-char">Arthur</strong> sprinting for their lives through a dense primeval jungle pursued by relentless prehistoric predators.</div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-  <div class="modal auteur-modal" id="auteur-1-modal-2" tabindex="-1" aria-labelledby="auteur-1-modal-2-label">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title anchored" id="auteur-1-modal-2-label">STAGING: LOGIC</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body auteur-modal-body">
-          <div class="auteur-modal-text">Maintain strict left-to-right screen direction across all tracking setups. Preserve spatial order with <strong class="auteur-char">Robert</strong> leading, <strong class="auteur-char">Samira</strong> centered, and <strong class="auteur-char">Arthur</strong> trailing in rear position. Ensure continuous physical environmental destruction from pursuers while keeping distressed wardrobe and mud-splatter continuity persistent across shots.</div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+    <div class="modal auteur-modal" id="auteur-1-modal-2" tabindex="-1" aria-labelledby="auteur-1-modal-2-label">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title anchored" id="auteur-1-modal-2-label">STAGING: LOGIC</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body auteur-modal-body">
+            <div class="auteur-modal-text">Maintain strict left-to-right screen direction across all tracking setups. Preserve spatial order with <strong class="auteur-char">Robert</strong> leading, <strong class="auteur-char">Samira</strong> centered, and <strong class="auteur-char">Arthur</strong> trailing in rear position. Ensure continuous physical environmental destruction from pursuers while keeping distressed wardrobe and mud-splatter continuity persistent across shots.</div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-  <div class="modal auteur-modal" id="auteur-1-modal-3" tabindex="-1" aria-labelledby="auteur-1-modal-3-label">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title anchored" id="auteur-1-modal-3-label">STAGING: AESTHETIC</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body auteur-modal-body">
-          <div class="auteur-modal-text"><strong class="auteur-key">Medium:</strong> 35mm cinematic film, grounded realism, gritty naturalism.
+    <div class="modal auteur-modal" id="auteur-1-modal-3" tabindex="-1" aria-labelledby="auteur-1-modal-3-label">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title anchored" id="auteur-1-modal-3-label">STAGING: AESTHETIC</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body auteur-modal-body">
+            <div class="auteur-modal-text"><strong class="auteur-key">Medium:</strong> 35mm cinematic film, grounded realism, gritty naturalism.
 <strong class="auteur-key">Palette:</strong> Deep olive foliage, dark volcanic soil, misty slate, muted warm highlights.
 <strong class="auteur-key">Lighting:</strong> Dappled canopy sunlight, high-contrast jungle shadows, atmospheric mist shafts.
 <strong class="auteur-key">World:</strong> Primeval jungle with towering scale-bark conifers, colossal ferns, dense root networks, and shattered ancient trunks.
 <strong class="auteur-key">Creature:</strong> Agile feathered bipedal hunter with serrated head-crest -&gt; <strong class="auteur-token">DIN01</strong>, broad-winged leathery glider with narrow predatory beak -&gt; <strong class="auteur-token">DIN02</strong>, pack of three low-slung quadrupedal scavengers -&gt; <strong class="auteur-token">DIN03</strong>
 <strong class="auteur-key">Wardrobe:</strong> <strong class="auteur-char">Robert</strong> in distressed tactical vest and sweatband; <strong class="auteur-char">Samira</strong> in dirt-streaked utility tunic and leather head-strap; <strong class="auteur-char">Arthur</strong> in torn heavy oilskin jacket.
 <strong class="auteur-key">Audio:</strong> Humid atmospheric wind, foliage ripping, heavy footfalls in damp loam, predator bellows.</div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
         </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+    <div class="modal auteur-modal" id="auteur-1-modal-4" tabindex="-1" aria-labelledby="auteur-1-modal-4-label">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title anchored" id="auteur-1-modal-4-label">STAGING: OPENING</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body auteur-modal-body">
+            <div class="auteur-modal-text"><strong class="auteur-tag">[CAM 01]</strong> FS, TRACKING. Primeval jungle corridor of giant ferns and mossy roots. <strong class="auteur-char">Arthur</strong> sprints in rear position frame-left, <strong class="auteur-char">Samira</strong> pushes forward in midground center, and <strong class="auteur-char">Robert</strong> leads at frame-right, all moving at full speed toward screen-right as foliage shatters behind them.</div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="auteur-execution-container">
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 01]</strong> FS TRACKING</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[BLOCK]</strong> <strong class="auteur-char">Arthur</strong> frame-left, <strong class="auteur-char">Samira</strong> center, <strong class="auteur-char">Robert</strong> frame-right</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE IN]</strong> Trio in full lateral sprint</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> hurdles a fallen log while <strong class="auteur-char">Samira</strong> navigates around giant ferns</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">Robert</strong> says (gasping) {-keep pushing, don't look back!-}</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Violent branch snapping&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE OUT]</strong> <strong class="auteur-char">Robert</strong> clears log, <strong class="auteur-char">Arthur</strong> pushes behind.</span>
+        </div>
+      </div>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 02]</strong> MS FRONTAL TRACKING</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[BLOCK]</strong> <strong class="auteur-char">Robert</strong> foreground, <strong class="auteur-char">Samira</strong> midground, <strong class="auteur-char">Arthur</strong> background</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE IN]</strong> <strong class="auteur-char">Robert</strong> leading sprint directly forward</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> checks behind his shoulder while pumping arms</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">Samira</strong> says (panting) {-they're right behind us!-}</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Heavy bipedal footfalls crunching damp moss&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE OUT]</strong> <strong class="auteur-char">Robert</strong> faces forward, accelerating.</span>
+        </div>
+      </div>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 04]</strong> MS HANDHELD TRACKING</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[BLOCK]</strong> <strong class="auteur-char">Samira</strong> center-right, <strong class="auteur-char">Robert</strong> far-right, foliage whipping past frame-left</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE IN]</strong> Rapid turbulent lateral sprint</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-token">DIN01</strong> crashes through background tree ferns, snapping jaws near <strong class="auteur-char">Arthur</strong></span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Splintering wood and guttural screech&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE OUT]</strong> <strong class="auteur-token">DIN01</strong> lunging through shattered brush.</span>
+        </div>
+      </div>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 03]</strong> FS REAR TRACKING</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[BLOCK]</strong> <strong class="auteur-char">Arthur</strong> foreground, <strong class="auteur-char">Samira</strong> midground, <strong class="auteur-char">Robert</strong> distant background</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE IN]</strong> Chasing trio from behind down narrow corridor</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Arthur</strong> shoulders through snapping bamboo stalks and glances upward</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">Arthur</strong> says (straining) {-heads up, above us!-}</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Heavy wing beats overhead&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE OUT]</strong> Upper canopy foliage shaking violently.</span>
+        </div>
+      </div>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 02]</strong> MCU FRONTAL TRACKING</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[BLOCK]</strong> <strong class="auteur-char">Samira</strong> foreground left, <strong class="auteur-char">Robert</strong> foreground right, <strong class="auteur-char">Arthur</strong> visible behind</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE IN]</strong> Trio running head-on into camera</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> ducks low as a large shadow sweeps across her face</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">Arthur</strong> says O.S. (yelling) {-duck down!-}</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Piercing aerial shriek&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE OUT]</strong> <strong class="auteur-char">Samira</strong> recovering running posture.</span>
+        </div>
+      </div>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 01]</strong> MS TRACKING</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[BLOCK]</strong> <strong class="auteur-char">Arthur</strong> frame-left, <strong class="auteur-char">Samira</strong> center, <strong class="auteur-char">Robert</strong> frame-right</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE IN]</strong> Lateral sprint across open moss bank</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-token">DIN02</strong> swoops low through tree gap, raking talons across branch above <strong class="auteur-char">Samira</strong></span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Air displacement and foliage tearing&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE OUT]</strong> <strong class="auteur-token">DIN02</strong> banking hard upward into canopy.</span>
+        </div>
+      </div>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 04]</strong> MS HANDHELD TRACKING</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[BLOCK]</strong> <strong class="auteur-char">Arthur</strong> foreground left, stumbling slightly, <strong class="auteur-char">Samira</strong> midground</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE IN]</strong> Rough uneven terrain sprint</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Arthur</strong> regains stride, churning through thick mud</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">Arthur</strong> says (wheezing) {-I can't outrun these things!-}</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Wet mud squelching and rapid scuttling&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE OUT]</strong> <strong class="auteur-char">Arthur</strong> matching group cadence.</span>
+        </div>
+      </div>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 02]</strong> FS FRONTAL TRACKING</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[BLOCK]</strong> <strong class="auteur-char">Robert</strong> foreground, <strong class="auteur-char">Samira</strong> midground, <strong class="auteur-char">Arthur</strong> background</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE IN]</strong> Linear dash toward camera</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> Pack of <strong class="auteur-token">DIN03</strong> bursts from underbrush flanking <strong class="auteur-char">Arthur</strong>'s boots</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Aggressive hissing and rustling dry leaves&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE OUT]</strong> <strong class="auteur-token">DIN03</strong> snapping at trailing heels.</span>
+        </div>
+      </div>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 01]</strong> FS TRACKING</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[BLOCK]</strong> <strong class="auteur-char">Arthur</strong> frame-left kicking outward, <strong class="auteur-char">Samira</strong> center, <strong class="auteur-char">Robert</strong> frame-right</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE IN]</strong> Fast lateral retreat</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Arthur</strong> kicks out his boot at approaching <strong class="auteur-token">DIN03</strong> while maintaining forward motion</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">Robert</strong> says O.S. (shouting) {-into the ravine path!-}</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Jaws snapping on empty air&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE OUT]</strong> <strong class="auteur-token">DIN03</strong> scattering momentarily.</span>
+        </div>
+      </div>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 03]</strong> MS REAR TRACKING</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[BLOCK]</strong> <strong class="auteur-char">Arthur</strong> foreground, <strong class="auteur-char">Samira</strong> midground, <strong class="auteur-char">Robert</strong> leading ahead</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE IN]</strong> Approaching narrow tree cleft</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> directs group between two colossal mossy trunks</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">Robert</strong> says (grunting) {-squeeze through, now!-}</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Heavy impact against tree base&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE OUT]</strong> <strong class="auteur-char">Robert</strong> slipping through narrow gap.</span>
+        </div>
+      </div>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 04]</strong> MCU HANDHELD TRACKING</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[BLOCK]</strong> <strong class="auteur-char">Samira</strong> center, <strong class="auteur-char">Robert</strong> exiting frame-right</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE IN]</strong> Squeezing past splintered bark</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> throws a wide-eyed glance backward while gasping</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">Samira</strong> says (gasping) {-it's too close!-}</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Deafening predatory roar&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE OUT]</strong> <strong class="auteur-char">Samira</strong> pushing hard through opening.</span>
+        </div>
+      </div>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 01]</strong> MS TRACKING</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[BLOCK]</strong> <strong class="auteur-char">Arthur</strong> frame-left, <strong class="auteur-char">Samira</strong> center, <strong class="auteur-char">Robert</strong> frame-right descending slope</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE IN]</strong> Downhill momentum</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-token">DIN01</strong> smashes through the narrow timber gap behind <strong class="auteur-char">Arthur</strong></span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Massive wood fracture and falling debris&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE OUT]</strong> Timber fragments showering behind <strong class="auteur-char">Arthur</strong>.</span>
+        </div>
+      </div>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 02]</strong> FS FRONTAL TRACKING</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[BLOCK]</strong> <strong class="auteur-char">Robert</strong> foreground, <strong class="auteur-char">Samira</strong> midground, <strong class="auteur-char">Arthur</strong> background</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE IN]</strong> Plunging down muddy slope</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> Trio slides down slick gradient, churning loose soil forward</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">Arthur</strong> says (screaming) {-keep going!-}</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Wet earth sliding and roaring breath&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE OUT]</strong> Trio reaching base of slope.</span>
+        </div>
+      </div>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 03]</strong> FS REAR TRACKING</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[BLOCK]</strong> <strong class="auteur-char">Arthur</strong> foreground, <strong class="auteur-char">Samira</strong> midground, <strong class="auteur-char">Robert</strong> background sprinting</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE IN]</strong> Wet rocky creek bed sprint</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-token">DIN02</strong> dives from upper mist while <strong class="auteur-token">DIN01</strong> leaps down slope in pursuit</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Distant bellows and rushing wind&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE OUT]</strong> Predators rapidly closing distance behind trio.</span>
+        </div>
+      </div>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 01]</strong> FS TRACKING</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[BLOCK]</strong> <strong class="auteur-char">Arthur</strong> frame-left, <strong class="auteur-char">Samira</strong> center, <strong class="auteur-char">Robert</strong> frame-right sprinting screen-right</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE IN]</strong> High-speed lateral splash through shallow stream</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> leads <strong class="auteur-char">Samira</strong> and <strong class="auteur-char">Arthur</strong> through spraying water toward a dark cavern opening</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Violent water splashing and echoed snarls&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE OUT]</strong> Trio surging past camera toward cave entrance.</span>
         </div>
       </div>
     </div>
   </div>
-  <div class="modal auteur-modal" id="auteur-1-modal-4" tabindex="-1" aria-labelledby="auteur-1-modal-4-label">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title anchored" id="auteur-1-modal-4-label">STAGING: OPENING</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body auteur-modal-body">
-          <div class="auteur-modal-text"><strong class="auteur-tag">[CAM 01]</strong> FS, TRACKING. Primeval jungle corridor of giant ferns and mossy roots. <strong class="auteur-char">Arthur</strong> sprints in rear position frame-left, <strong class="auteur-char">Samira</strong> pushes forward in midground center, and <strong class="auteur-char">Robert</strong> leads at frame-right, all moving at full speed toward screen-right as foliage shatters behind them.</div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
-        </div>
-      </div>
-    </div>
+</div>
+</div>
+</div>
+</div>
+<div class="video-wrapper" style="margin-top: 2.5rem;">
+<p><a href="https://dreamina.capcut.com/sv2/ZSVcD4TPW/" target="_blank" rel="noopener noreferrer" class="video-overlay-link" title="Open on Dreamina"> <i class="bi bi-box-arrow-up-right"></i> Dreamina </a></p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video2" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title=""><source src="https://videos.files.wordpress.com/aEMlRCTD/dreamina-2026-08-17-1599.mp4"></video></div>
+</div>
+<div class="text-center text-muted small mt-2 mb-3">
+<p><em>Continuous POV War Survival • Generated with Dreamina (Seedance 2.5)</em></p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>📜 View Full Auteur Script Blueprint (Continuous POV War Survival)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="auteur-canvas-wrapper" id="auteur-2">
+  <textarea class="auteur-raw-script" style="display:none;">[INTENT]
+Create a continuous-take first-person POV war-survival scene following @actor1 as Robert, a determined father guiding a child through a collapsing, dust-choked apartment building under heavy bombardment.
+
+[LOGIC]
+Maintain an unbroken first-person child eye-level perspective across all 18 beats without cuts. Ensure strict spatial continuity relative to Robert's position, preserving consistent destruction, drifting dust, and directional exterior lighting.
+
+[AESTHETIC]
+Medium: Cinematic 35mm film, visceral handheld texture, shallow depth of field.
+Palette: Desaturated concrete greys, soot black, cold blue shadows pierced by warm blast flashes.
+Lighting: Chiaroscuro key light through breached walls with intermittent muzzle strobing.
+Location: Ruined high-rise interior with pulverized drywall, hanging rebar, and shattered concrete.
+Wardrobe: Robert wearing a weathered charcoal canvas field jacket over a torn olive-drab Henley; Child wearing a dirt-streaked oversized navy wool knit sweater.
+Sound: Diegetic only with concussive bass rumbles, muffled distant gunfire, crunching debris, and labored breathing.
+
+[OPENING]
+ECU at low floor level, black vignette opening slightly to reveal Robert's soot-streaked face leaning close over the lens, illuminated by flickering ambient fire through cracked concrete.
+
+[EXECUTION]
+[CAM] ECU, handheld low tilt up -&gt; [ACT] Blurry black vignette blinks open revealing Robert's face inches from the lens -&gt; Robert says (whispering) {Hey... wake up.} -&gt; &lt;Muffled high-pitch tinnitus tone&gt; -&gt; [ACT] Robert places a steadying hand beside the lens frame.
+[CAM] ECU, violent shockwave shake -&gt; [ACT] Plaster cascades from above as Robert winces and shields the lens with his forearm -&gt; &lt;Distant concussive explosion thud&gt; -&gt; [ACT] Robert leans closer, locking direct eye contact.
+[CAM] CU, handheld low angle -&gt; [ACT] Robert maintains firm eye contact -&gt; Robert says (tense, broken breath) {Easy... Stay calm. Follow me. Understand?} -&gt; &lt;Rattling automatic gunfire through concrete&gt; -&gt; [ACT] Camera tilts up and down in a trembling nod.
+[CAM] CU tracking upward to low standing height -&gt; [ACT] Robert extends his right hand toward the lens, pulling the perspective up to a low standing posture -&gt; &lt;Scraping masonry under shifting weight&gt; -&gt; [ACT] Robert turns his torso toward the doorway.
+[CAM] MS, low handheld forward tracking -&gt; [ACT] Robert moves forward in a low crouch, sweeping hanging rebar aside with his left arm -&gt; &lt;Crunch of pulverized concrete under boots&gt; -&gt; [ACT] Robert halts at the threshold of the damaged doorway.
+[CAM] MS, low angle -&gt; [ACT] Robert presses his back flat against the doorframe, surveying the smoke-filled corridor -&gt; &lt;Whistling shell overhead&gt; -&gt; [ACT] Robert pulls back against the wall, signaling low with his left hand.
+[CAM] MCU, low angle -&gt; [ACT] Robert turns his head down toward the lens with urgent focus -&gt; Robert says (firm, urgent) {Ready? Eyes on me.} -&gt; &lt;Sharp crackle of secondary detonation&gt; -&gt; [ACT] Robert shifts his grip on the doorframe.
+[CAM] MCU to MS low angle -&gt; [ACT] Camera nods with a swift tilt down and up -&gt; Robert says (low breath) {Move.} -&gt; &lt;Muffled thuds of falling debris&gt; -&gt; [ACT] Robert pivots out into the smoke-choked hallway.
+[CAM] MS, low tracking shot behind subject -&gt; [ACT] Robert sprints in a deep crouch through drifting grey smoke, glance-checking over his left shoulder -&gt; &lt;Fast rhythmic boot scuffs on grit&gt; -&gt; [ACT] Robert slides to a sudden halt beside a collapsed pillar.
+[CAM] MS, violent jolt and tilt down -&gt; [ACT] A blast flash illuminates the corridor as Robert dives across the frame, throwing his coat over the camera lens to shield the POV -&gt; &lt;Deafening wall collapse and shockwave roar&gt; -&gt; [ACT] Robert stays braced over the camera.
+[CAM] CU, low upward angle -&gt; [ACT] Robert lifts his torso off the camera, coughing through falling dust and wiping plaster from his brow -&gt; &lt;Persistent ringing and heavy coughing&gt; -&gt; [ACT] Robert inspects the child's head with a quick scan.
+[CAM] MCU, low angle -&gt; [ACT] Robert points forward toward a breached stairwell arch -&gt; Robert says (hoarse, determined) {Almost there. Don't look down.} -&gt; &lt;Metallic creak of exposed rebar&gt; -&gt; [ACT] Robert tightens his jaw and begins to rise.
+[CAM] MS, low forward chase tracking -&gt; [ACT] Robert scrambles across cracked floorboards toward the dark threshold -&gt; &lt;Rapid scraping footsteps on broken drywall&gt; -&gt; [ACT] Robert plants both boots at the edge of a fallen timber beam.
+[CAM] MS, low angle looking up -&gt; [ACT] Robert vaults over the charred beam, landing on the far side, then turns and reaches both arms down toward the camera -&gt; &lt;Heavy boot landing on floor grit&gt; -&gt; [ACT] Robert's hands grip the frame sides.
+[CAM] Tilt up and swing forward -&gt; [ACT] POV perspective surges upward over the timber beam into the stairwell, landing in a low crouch next to Robert's knee -&gt; &lt;Scuff of clothing against rough timber&gt; -&gt; [ACT] Robert pulls the camera close against the interior wall.
+[CAM] MCU, low angle -&gt; [ACT] Orange tracer light flickers through a wall breach across Robert's face as he raises a finger to his lips -&gt; &lt;Distant automatic rifle bursts echoing&gt; -&gt; [ACT] Robert glances down the descending stairwell.
+[CAM] CU, low upward tilt -&gt; [ACT] Robert leans close to the lens, eyes steady amidst the dim amber glow -&gt; Robert says (soft whisper) {Straight to the basement. Step for step.} -&gt; &lt;Deep rumble of shifting structural foundations&gt; -&gt; [ACT] Robert reaches back to take the child's wrist.
+[CAM] MS, low angle downward tracking -&gt; [ACT] Robert steps down into the darkened stairwell, leading the camera downward into the dusty shadows -&gt; &lt;Slow descending footfalls on concrete steps&gt; -&gt; [ACT] Robert turns the stair corner, guiding the camera into the gloom.</textarea>
+  <div class="auteur-action-group">
+    <button type="button" class="btn btn-sm auteur-action-btn auteur-toggle-btn" onclick="const w=this.closest('.auteur-canvas-wrapper'); w.classList.toggle('plain-mode'); const isPlain=w.classList.contains('plain-mode'); this.title=isPlain?'Switch to Visual Canvas':'Switch to Plain Script'; this.setAttribute('aria-label', this.title); const icon=this.querySelector('i'); if(isPlain){ icon.className='bi bi-layout-text-window-reverse'; } else { icon.className='bi bi-code-slash'; }" title="Switch to Plain Script" aria-label="Switch to Plain Script">
+      <i class="bi bi-code-slash"></i>
+    </button>
+    <button type="button" class="btn btn-sm auteur-action-btn auteur-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.auteur-canvas-wrapper').querySelector('.auteur-raw-script').value); const btn=this; btn.innerHTML='<i class=&quot;bi bi-check-lg&quot;></i>'; btn.classList.add('copied'); setTimeout(() => { btn.innerHTML='<i class=&quot;bi bi-clipboard&quot;></i>'; btn.classList.remove('copied'); }, 2000);" title="Copy raw script" aria-label="Copy raw script">
+      <i class="bi bi-clipboard"></i>
+    </button>
   </div>
-  <div class="auteur-execution-container">
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 01]</strong> FS TRACKING</div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[BLOCK]</strong> <strong class="auteur-char">Arthur</strong> frame-left, <strong class="auteur-char">Samira</strong> center, <strong class="auteur-char">Robert</strong> frame-right</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE IN]</strong> Trio in full lateral sprint</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> hurdles a fallen log while <strong class="auteur-char">Samira</strong> navigates around giant ferns</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">Robert</strong> says (gasping) {-keep pushing, don't look back!-}</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Violent branch snapping&gt;</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE OUT]</strong> <strong class="auteur-char">Robert</strong> clears log, <strong class="auteur-char">Arthur</strong> pushes behind.</span>
+  <div class="auteur-part-header">
+    <span class="auteur-header-line"></span>
+    <span class="auteur-header-title">CONTINUOUS POV WAR SURVIVAL</span>
+    <span class="auteur-header-line"></span>
+  </div>
+  <div class="auteur-plain-view">
+    <pre class="auteur-plain-pre"><code>[INTENT]
+Create a continuous-take first-person POV war-survival scene following @actor1 as Robert, a determined father guiding a child through a collapsing, dust-choked apartment building under heavy bombardment.
+
+[LOGIC]
+Maintain an unbroken first-person child eye-level perspective across all 18 beats without cuts. Ensure strict spatial continuity relative to Robert's position, preserving consistent destruction, drifting dust, and directional exterior lighting.
+
+[AESTHETIC]
+Medium: Cinematic 35mm film, visceral handheld texture, shallow depth of field.
+Palette: Desaturated concrete greys, soot black, cold blue shadows pierced by warm blast flashes.
+Lighting: Chiaroscuro key light through breached walls with intermittent muzzle strobing.
+Location: Ruined high-rise interior with pulverized drywall, hanging rebar, and shattered concrete.
+Wardrobe: Robert wearing a weathered charcoal canvas field jacket over a torn olive-drab Henley; Child wearing a dirt-streaked oversized navy wool knit sweater.
+Sound: Diegetic only with concussive bass rumbles, muffled distant gunfire, crunching debris, and labored breathing.
+
+[OPENING]
+ECU at low floor level, black vignette opening slightly to reveal Robert's soot-streaked face leaning close over the lens, illuminated by flickering ambient fire through cracked concrete.
+
+[EXECUTION]
+[CAM] ECU, handheld low tilt up -&gt; [ACT] Blurry black vignette blinks open revealing Robert's face inches from the lens -&gt; Robert says (whispering) {Hey... wake up.} -&gt; &lt;Muffled high-pitch tinnitus tone&gt; -&gt; [ACT] Robert places a steadying hand beside the lens frame.
+[CAM] ECU, violent shockwave shake -&gt; [ACT] Plaster cascades from above as Robert winces and shields the lens with his forearm -&gt; &lt;Distant concussive explosion thud&gt; -&gt; [ACT] Robert leans closer, locking direct eye contact.
+[CAM] CU, handheld low angle -&gt; [ACT] Robert maintains firm eye contact -&gt; Robert says (tense, broken breath) {Easy... Stay calm. Follow me. Understand?} -&gt; &lt;Rattling automatic gunfire through concrete&gt; -&gt; [ACT] Camera tilts up and down in a trembling nod.
+[CAM] CU tracking upward to low standing height -&gt; [ACT] Robert extends his right hand toward the lens, pulling the perspective up to a low standing posture -&gt; &lt;Scraping masonry under shifting weight&gt; -&gt; [ACT] Robert turns his torso toward the doorway.
+[CAM] MS, low handheld forward tracking -&gt; [ACT] Robert moves forward in a low crouch, sweeping hanging rebar aside with his left arm -&gt; &lt;Crunch of pulverized concrete under boots&gt; -&gt; [ACT] Robert halts at the threshold of the damaged doorway.
+[CAM] MS, low angle -&gt; [ACT] Robert presses his back flat against the doorframe, surveying the smoke-filled corridor -&gt; &lt;Whistling shell overhead&gt; -&gt; [ACT] Robert pulls back against the wall, signaling low with his left hand.
+[CAM] MCU, low angle -&gt; [ACT] Robert turns his head down toward the lens with urgent focus -&gt; Robert says (firm, urgent) {Ready? Eyes on me.} -&gt; &lt;Sharp crackle of secondary detonation&gt; -&gt; [ACT] Robert shifts his grip on the doorframe.
+[CAM] MCU to MS low angle -&gt; [ACT] Camera nods with a swift tilt down and up -&gt; Robert says (low breath) {Move.} -&gt; &lt;Muffled thuds of falling debris&gt; -&gt; [ACT] Robert pivots out into the smoke-choked hallway.
+[CAM] MS, low tracking shot behind subject -&gt; [ACT] Robert sprints in a deep crouch through drifting grey smoke, glance-checking over his left shoulder -&gt; &lt;Fast rhythmic boot scuffs on grit&gt; -&gt; [ACT] Robert slides to a sudden halt beside a collapsed pillar.
+[CAM] MS, violent jolt and tilt down -&gt; [ACT] A blast flash illuminates the corridor as Robert dives across the frame, throwing his coat over the camera lens to shield the POV -&gt; &lt;Deafening wall collapse and shockwave roar&gt; -&gt; [ACT] Robert stays braced over the camera.
+[CAM] CU, low upward angle -&gt; [ACT] Robert lifts his torso off the camera, coughing through falling dust and wiping plaster from his brow -&gt; &lt;Persistent ringing and heavy coughing&gt; -&gt; [ACT] Robert inspects the child's head with a quick scan.
+[CAM] MCU, low angle -&gt; [ACT] Robert points forward toward a breached stairwell arch -&gt; Robert says (hoarse, determined) {Almost there. Don't look down.} -&gt; &lt;Metallic creak of exposed rebar&gt; -&gt; [ACT] Robert tightens his jaw and begins to rise.
+[CAM] MS, low forward chase tracking -&gt; [ACT] Robert scrambles across cracked floorboards toward the dark threshold -&gt; &lt;Rapid scraping footsteps on broken drywall&gt; -&gt; [ACT] Robert plants both boots at the edge of a fallen timber beam.
+[CAM] MS, low angle looking up -&gt; [ACT] Robert vaults over the charred beam, landing on the far side, then turns and reaches both arms down toward the camera -&gt; &lt;Heavy boot landing on floor grit&gt; -&gt; [ACT] Robert's hands grip the frame sides.
+[CAM] Tilt up and swing forward -&gt; [ACT] POV perspective surges upward over the timber beam into the stairwell, landing in a low crouch next to Robert's knee -&gt; &lt;Scuff of clothing against rough timber&gt; -&gt; [ACT] Robert pulls the camera close against the interior wall.
+[CAM] MCU, low angle -&gt; [ACT] Orange tracer light flickers through a wall breach across Robert's face as he raises a finger to his lips -&gt; &lt;Distant automatic rifle bursts echoing&gt; -&gt; [ACT] Robert glances down the descending stairwell.
+[CAM] CU, low upward tilt -&gt; [ACT] Robert leans close to the lens, eyes steady amidst the dim amber glow -&gt; Robert says (soft whisper) {Straight to the basement. Step for step.} -&gt; &lt;Deep rumble of shifting structural foundations&gt; -&gt; [ACT] Robert reaches back to take the child's wrist.
+[CAM] MS, low angle downward tracking -&gt; [ACT] Robert steps down into the darkened stairwell, leading the camera downward into the dusty shadows -&gt; &lt;Slow descending footfalls on concrete steps&gt; -&gt; [ACT] Robert turns the stair corner, guiding the camera into the gloom.</code></pre>
+  </div>
+  <div class="auteur-visual-view">
+    <div class="auteur-pill-bar">
+      <button type="button" class="btn btn-sm auteur-pill" data-bs-toggle="modal" data-bs-target="#auteur-2-modal-1">
+        <span class="auteur-pill-icon">ⓘ</span> INTENT
+      </button>
+      <button type="button" class="btn btn-sm auteur-pill" data-bs-toggle="modal" data-bs-target="#auteur-2-modal-2">
+        <span class="auteur-pill-icon">ⓘ</span> LOGIC
+      </button>
+      <button type="button" class="btn btn-sm auteur-pill" data-bs-toggle="modal" data-bs-target="#auteur-2-modal-3">
+        <span class="auteur-pill-icon">ⓘ</span> AESTHETIC
+      </button>
+      <button type="button" class="btn btn-sm auteur-pill" data-bs-toggle="modal" data-bs-target="#auteur-2-modal-4">
+        <span class="auteur-pill-icon">ⓘ</span> OPENING
+      </button>
+    </div>
+    <div class="modal auteur-modal" id="auteur-2-modal-1" tabindex="-1" aria-labelledby="auteur-2-modal-1-label">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title anchored" id="auteur-2-modal-1-label">STAGING: INTENT</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body auteur-modal-body">
+            <div class="auteur-modal-text">Create a continuous-take first-person POV war-survival scene following <strong class="auteur-ref">@actor1</strong> as <strong class="auteur-char">Robert</strong>, a determined father guiding a child through a collapsing, dust-choked apartment building under heavy bombardment.</div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 02]</strong> MS FRONTAL TRACKING</div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[BLOCK]</strong> <strong class="auteur-char">Robert</strong> foreground, <strong class="auteur-char">Samira</strong> midground, <strong class="auteur-char">Arthur</strong> background</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE IN]</strong> <strong class="auteur-char">Robert</strong> leading sprint directly forward</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> checks behind his shoulder while pumping arms</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">Samira</strong> says (panting) {-they're right behind us!-}</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Heavy bipedal footfalls crunching damp moss&gt;</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE OUT]</strong> <strong class="auteur-char">Robert</strong> faces forward, accelerating.</span>
+    <div class="modal auteur-modal" id="auteur-2-modal-2" tabindex="-1" aria-labelledby="auteur-2-modal-2-label">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title anchored" id="auteur-2-modal-2-label">STAGING: LOGIC</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body auteur-modal-body">
+            <div class="auteur-modal-text">Maintain an unbroken first-person child eye-level perspective across all 18 beats without cuts. Ensure strict spatial continuity relative to <strong class="auteur-char">Robert</strong>'s position, preserving consistent destruction, drifting dust, and directional exterior lighting.</div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 04]</strong> MS HANDHELD TRACKING</div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[BLOCK]</strong> <strong class="auteur-char">Samira</strong> center-right, <strong class="auteur-char">Robert</strong> far-right, foliage whipping past frame-left</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE IN]</strong> Rapid turbulent lateral sprint</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-token">DIN01</strong> crashes through background tree ferns, snapping jaws near <strong class="auteur-char">Arthur</strong></span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Splintering wood and guttural screech&gt;</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE OUT]</strong> <strong class="auteur-token">DIN01</strong> lunging through shattered brush.</span>
-      </div>
-    </div>
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 03]</strong> FS REAR TRACKING</div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[BLOCK]</strong> <strong class="auteur-char">Arthur</strong> foreground, <strong class="auteur-char">Samira</strong> midground, <strong class="auteur-char">Robert</strong> distant background</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE IN]</strong> Chasing trio from behind down narrow corridor</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Arthur</strong> shoulders through snapping bamboo stalks and glances upward</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">Arthur</strong> says (straining) {-heads up, above us!-}</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Heavy wing beats overhead&gt;</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE OUT]</strong> Upper canopy foliage shaking violently.</span>
+    <div class="modal auteur-modal" id="auteur-2-modal-3" tabindex="-1" aria-labelledby="auteur-2-modal-3-label">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title anchored" id="auteur-2-modal-3-label">STAGING: AESTHETIC</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body auteur-modal-body">
+            <div class="auteur-modal-text"><strong class="auteur-key">Medium:</strong> Cinematic 35mm film, visceral handheld texture, shallow depth of field.
+<strong class="auteur-key">Palette:</strong> Desaturated concrete greys, soot black, cold blue shadows pierced by warm blast flashes.
+<strong class="auteur-key">Lighting:</strong> Chiaroscuro key light through breached walls with intermittent muzzle strobing.
+<strong class="auteur-key">Location:</strong> Ruined high-rise interior with pulverized drywall, hanging rebar, and shattered concrete.
+<strong class="auteur-key">Wardrobe:</strong> <strong class="auteur-char">Robert</strong> wearing a weathered charcoal canvas field jacket over a torn olive-drab Henley; Child wearing a dirt-streaked oversized navy wool knit sweater.
+<strong class="auteur-key">Sound:</strong> Diegetic only with concussive bass rumbles, muffled distant gunfire, crunching debris, and labored breathing.</div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 02]</strong> MCU FRONTAL TRACKING</div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[BLOCK]</strong> <strong class="auteur-char">Samira</strong> foreground left, <strong class="auteur-char">Robert</strong> foreground right, <strong class="auteur-char">Arthur</strong> visible behind</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE IN]</strong> Trio running head-on into camera</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> ducks low as a large shadow sweeps across her face</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">Arthur</strong> says O.S. (yelling) {-duck down!-}</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Piercing aerial shriek&gt;</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE OUT]</strong> <strong class="auteur-char">Samira</strong> recovering running posture.</span>
+    <div class="modal auteur-modal" id="auteur-2-modal-4" tabindex="-1" aria-labelledby="auteur-2-modal-4-label">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title anchored" id="auteur-2-modal-4-label">STAGING: OPENING</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body auteur-modal-body">
+            <div class="auteur-modal-text">ECU at low floor level, black vignette opening slightly to reveal <strong class="auteur-char">Robert</strong>'s soot-streaked face leaning close over the lens, illuminated by flickering ambient fire through cracked concrete.</div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 01]</strong> MS TRACKING</div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[BLOCK]</strong> <strong class="auteur-char">Arthur</strong> frame-left, <strong class="auteur-char">Samira</strong> center, <strong class="auteur-char">Robert</strong> frame-right</span>
+    <div class="auteur-execution-container">
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> ECU, handheld low tilt up</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> Blurry black vignette blinks open revealing <strong class="auteur-char">Robert</strong>'s face inches from the lens</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">Robert</strong> says (whispering) {Hey... wake up.}</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Muffled high-pitch tinnitus tone&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> places a steadying hand beside the lens frame.</span>
+        </div>
       </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE IN]</strong> Lateral sprint across open moss bank</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> ECU, violent shockwave shake</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> Plaster cascades from above as <strong class="auteur-char">Robert</strong> winces and shields the lens with his forearm</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Distant concussive explosion thud&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> leans closer, locking direct eye contact.</span>
+        </div>
       </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-token">DIN02</strong> swoops low through tree gap, raking talons across branch above <strong class="auteur-char">Samira</strong></span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> CU, handheld low angle</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> maintains firm eye contact</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">Robert</strong> says (tense, broken breath) {Easy... Stay calm. Follow me. Understand?}</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Rattling automatic gunfire through concrete&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> Camera tilts up and down in a trembling nod.</span>
+        </div>
       </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Air displacement and foliage tearing&gt;</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> CU tracking upward to low standing height</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> extends his right hand toward the lens, pulling the perspective up to a low standing posture</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Scraping masonry under shifting weight&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> turns his torso toward the doorway.</span>
+        </div>
       </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE OUT]</strong> <strong class="auteur-token">DIN02</strong> banking hard upward into canopy.</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> MS, low handheld forward tracking</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> moves forward in a low crouch, sweeping hanging rebar aside with his left arm</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Crunch of pulverized concrete under boots&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> halts at the threshold of the damaged doorway.</span>
+        </div>
       </div>
-    </div>
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 04]</strong> MS HANDHELD TRACKING</div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[BLOCK]</strong> <strong class="auteur-char">Arthur</strong> foreground left, stumbling slightly, <strong class="auteur-char">Samira</strong> midground</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> MS, low angle</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> presses his back flat against the doorframe, surveying the smoke-filled corridor</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Whistling shell overhead&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> pulls back against the wall, signaling low with his left hand.</span>
+        </div>
       </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE IN]</strong> Rough uneven terrain sprint</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> MCU, low angle</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> turns his head down toward the lens with urgent focus</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">Robert</strong> says (firm, urgent) {Ready? Eyes on me.}</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Sharp crackle of secondary detonation&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> shifts his grip on the doorframe.</span>
+        </div>
       </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Arthur</strong> regains stride, churning through thick mud</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> MCU to MS low angle</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> Camera nods with a swift tilt down and up</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">Robert</strong> says (low breath) {Move.}</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Muffled thuds of falling debris&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> pivots out into the smoke-choked hallway.</span>
+        </div>
       </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">Arthur</strong> says (wheezing) {-I can't outrun these things!-}</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> MS, low tracking shot behind subject</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> sprints in a deep crouch through drifting grey smoke, glance-checking over his left shoulder</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Fast rhythmic boot scuffs on grit&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> slides to a sudden halt beside a collapsed pillar.</span>
+        </div>
       </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Wet mud squelching and rapid scuttling&gt;</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> MS, violent jolt and tilt down</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> A blast flash illuminates the corridor as <strong class="auteur-char">Robert</strong> dives across the frame, throwing his coat over the camera lens to shield the POV</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Deafening wall collapse and shockwave roar&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> stays braced over the camera.</span>
+        </div>
       </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE OUT]</strong> <strong class="auteur-char">Arthur</strong> matching group cadence.</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> CU, low upward angle</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> lifts his torso off the camera, coughing through falling dust and wiping plaster from his brow</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Persistent ringing and heavy coughing&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> inspects the child's head with a quick scan.</span>
+        </div>
       </div>
-    </div>
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 02]</strong> FS FRONTAL TRACKING</div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[BLOCK]</strong> <strong class="auteur-char">Robert</strong> foreground, <strong class="auteur-char">Samira</strong> midground, <strong class="auteur-char">Arthur</strong> background</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> MCU, low angle</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> points forward toward a breached stairwell arch</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">Robert</strong> says (hoarse, determined) {Almost there. Don't look down.}</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Metallic creak of exposed rebar&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> tightens his jaw and begins to rise.</span>
+        </div>
       </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE IN]</strong> Linear dash toward camera</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> MS, low forward chase tracking</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> scrambles across cracked floorboards toward the dark threshold</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Rapid scraping footsteps on broken drywall&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> plants both boots at the edge of a fallen timber beam.</span>
+        </div>
       </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> Pack of <strong class="auteur-token">DIN03</strong> bursts from underbrush flanking <strong class="auteur-char">Arthur</strong>'s boots</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> MS, low angle looking up</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> vaults over the charred beam, landing on the far side, then turns and reaches both arms down toward the camera</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Heavy boot landing on floor grit&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong>'s hands grip the frame sides.</span>
+        </div>
       </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Aggressive hissing and rustling dry leaves&gt;</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> Tilt up and swing forward</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> POV perspective surges upward over the timber beam into the stairwell, landing in a low crouch next to <strong class="auteur-char">Robert</strong>'s knee</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Scuff of clothing against rough timber&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> pulls the camera close against the interior wall.</span>
+        </div>
       </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE OUT]</strong> <strong class="auteur-token">DIN03</strong> snapping at trailing heels.</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> MCU, low angle</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> Orange tracer light flickers through a wall breach across <strong class="auteur-char">Robert</strong>'s face as he raises a finger to his lips</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Distant automatic rifle bursts echoing&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> glances down the descending stairwell.</span>
+        </div>
       </div>
-    </div>
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 01]</strong> FS TRACKING</div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[BLOCK]</strong> <strong class="auteur-char">Arthur</strong> frame-left kicking outward, <strong class="auteur-char">Samira</strong> center, <strong class="auteur-char">Robert</strong> frame-right</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> CU, low upward tilt</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> leans close to the lens, eyes steady amidst the dim amber glow</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">Robert</strong> says (soft whisper) {Straight to the basement. Step for step.}</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Deep rumble of shifting structural foundations&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> reaches back to take the child's wrist.</span>
+        </div>
       </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE IN]</strong> Fast lateral retreat</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Arthur</strong> kicks out his boot at approaching <strong class="auteur-token">DIN03</strong> while maintaining forward motion</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">Robert</strong> says O.S. (shouting) {-into the ravine path!-}</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Jaws snapping on empty air&gt;</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE OUT]</strong> <strong class="auteur-token">DIN03</strong> scattering momentarily.</span>
-      </div>
-    </div>
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 03]</strong> MS REAR TRACKING</div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[BLOCK]</strong> <strong class="auteur-char">Arthur</strong> foreground, <strong class="auteur-char">Samira</strong> midground, <strong class="auteur-char">Robert</strong> leading ahead</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE IN]</strong> Approaching narrow tree cleft</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> directs group between two colossal mossy trunks</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">Robert</strong> says (grunting) {-squeeze through, now!-}</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Heavy impact against tree base&gt;</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE OUT]</strong> <strong class="auteur-char">Robert</strong> slipping through narrow gap.</span>
-      </div>
-    </div>
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 04]</strong> MCU HANDHELD TRACKING</div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[BLOCK]</strong> <strong class="auteur-char">Samira</strong> center, <strong class="auteur-char">Robert</strong> exiting frame-right</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE IN]</strong> Squeezing past splintered bark</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> throws a wide-eyed glance backward while gasping</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">Samira</strong> says (gasping) {-it's too close!-}</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Deafening predatory roar&gt;</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE OUT]</strong> <strong class="auteur-char">Samira</strong> pushing hard through opening.</span>
-      </div>
-    </div>
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 01]</strong> MS TRACKING</div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[BLOCK]</strong> <strong class="auteur-char">Arthur</strong> frame-left, <strong class="auteur-char">Samira</strong> center, <strong class="auteur-char">Robert</strong> frame-right descending slope</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE IN]</strong> Downhill momentum</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-token">DIN01</strong> smashes through the narrow timber gap behind <strong class="auteur-char">Arthur</strong></span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Massive wood fracture and falling debris&gt;</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE OUT]</strong> Timber fragments showering behind <strong class="auteur-char">Arthur</strong>.</span>
-      </div>
-    </div>
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 02]</strong> FS FRONTAL TRACKING</div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[BLOCK]</strong> <strong class="auteur-char">Robert</strong> foreground, <strong class="auteur-char">Samira</strong> midground, <strong class="auteur-char">Arthur</strong> background</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE IN]</strong> Plunging down muddy slope</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> Trio slides down slick gradient, churning loose soil forward</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">Arthur</strong> says (screaming) {-keep going!-}</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Wet earth sliding and roaring breath&gt;</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE OUT]</strong> Trio reaching base of slope.</span>
-      </div>
-    </div>
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 03]</strong> FS REAR TRACKING</div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[BLOCK]</strong> <strong class="auteur-char">Arthur</strong> foreground, <strong class="auteur-char">Samira</strong> midground, <strong class="auteur-char">Robert</strong> background sprinting</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE IN]</strong> Wet rocky creek bed sprint</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-token">DIN02</strong> dives from upper mist while <strong class="auteur-token">DIN01</strong> leaps down slope in pursuit</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Distant bellows and rushing wind&gt;</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE OUT]</strong> Predators rapidly closing distance behind trio.</span>
-      </div>
-    </div>
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 01]</strong> FS TRACKING</div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[BLOCK]</strong> <strong class="auteur-char">Arthur</strong> frame-left, <strong class="auteur-char">Samira</strong> center, <strong class="auteur-char">Robert</strong> frame-right sprinting screen-right</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE IN]</strong> High-speed lateral splash through shallow stream</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> leads <strong class="auteur-char">Samira</strong> and <strong class="auteur-char">Arthur</strong> through spraying water toward a dark cavern opening</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Violent water splashing and echoed snarls&gt;</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[STATE OUT]</strong> Trio surging past camera toward cave entrance.</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> MS, low angle downward tracking</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> steps down into the darkened stairwell, leading the camera downward into the dusty shadows</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">&lt;Slow descending footfalls on concrete steps&gt;</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> turns the stair corner, guiding the camera into the gloom.</span>
+        </div>
       </div>
     </div>
   </div>
@@ -1767,6 +2242,7 @@ Audio: Humid atmospheric wind, foliage ripping, heavy footfalls in damp loam, pr
 </nav>
 </div> <!-- /content -->
 <script>videojs(video_shortcode_videojs_video1);</script>
+<script>videojs(video_shortcode_videojs_video2);</script>
 
 
 

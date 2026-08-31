@@ -731,253 +731,296 @@ MCU, eye-level, fixed side profile. Samira sits frame-left on a blue plastic ben
 [CAM 01] -&gt; [ACT] Samira keeps her eyes closed peacefully -&gt; [ENV] Rain streams down the exterior glass door.
 [CAM 03] MCU, over-the-shoulder view -&gt; [ACT] Samira swallows hard -&gt; SAMIRA says (shaky breath) {Don't forget this.} -&gt; [ACT] Samira rests silently against his chest.
 [CAM 01] MCU, wide bench composition -&gt; [ACT] Felix smiles calmly while Samira rests motionless on his shoulder -&gt; FELIX says {Never, Sam.} -&gt; [ACT] Both sit together as laundry tumbles endlessly in background.</textarea>
-  <button type="button" class="btn btn-sm auteur-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.auteur-canvas-wrapper').querySelector('.auteur-raw-script').value); const btn=this; btn.innerHTML='<i class=&quot;bi bi-check-lg&quot;></i>'; btn.classList.add('copied'); setTimeout(() => { btn.innerHTML='<i class=&quot;bi bi-clipboard&quot;></i>'; btn.classList.remove('copied'); }, 2000);" title="Copy raw script" aria-label="Copy raw script">
-    <i class="bi bi-clipboard"></i>
-  </button>
+  <div class="auteur-action-group">
+    <button type="button" class="btn btn-sm auteur-action-btn auteur-toggle-btn" onclick="const w=this.closest('.auteur-canvas-wrapper'); w.classList.toggle('plain-mode'); const isPlain=w.classList.contains('plain-mode'); this.title=isPlain?'Switch to Visual Canvas':'Switch to Plain Script'; this.setAttribute('aria-label', this.title); const icon=this.querySelector('i'); if(isPlain){ icon.className='bi bi-layout-text-window-reverse'; } else { icon.className='bi bi-code-slash'; }" title="Switch to Plain Script" aria-label="Switch to Plain Script">
+      <i class="bi bi-code-slash"></i>
+    </button>
+    <button type="button" class="btn btn-sm auteur-action-btn auteur-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.auteur-canvas-wrapper').querySelector('.auteur-raw-script').value); const btn=this; btn.innerHTML='<i class=&quot;bi bi-check-lg&quot;></i>'; btn.classList.add('copied'); setTimeout(() => { btn.innerHTML='<i class=&quot;bi bi-clipboard&quot;></i>'; btn.classList.remove('copied'); }, 2000);" title="Copy raw script" aria-label="Copy raw script">
+      <i class="bi bi-clipboard"></i>
+    </button>
+  </div>
   <div class="auteur-part-header">
     <span class="auteur-header-line"></span>
     <span class="auteur-header-title">SCENE EXHIBIT 02: SEEDANCE 2.5 DIALOGUE</span>
     <span class="auteur-header-line"></span>
   </div>
-  <div class="auteur-pill-bar">
-    <button type="button" class="btn btn-sm auteur-pill" data-bs-toggle="modal" data-bs-target="#auteur-1-modal-1">
-      <span class="auteur-pill-icon">ⓘ</span> INTENT
-    </button>
-    <button type="button" class="btn btn-sm auteur-pill" data-bs-toggle="modal" data-bs-target="#auteur-1-modal-2">
-      <span class="auteur-pill-icon">ⓘ</span> LOGIC
-    </button>
-    <button type="button" class="btn btn-sm auteur-pill" data-bs-toggle="modal" data-bs-target="#auteur-1-modal-3">
-      <span class="auteur-pill-icon">ⓘ</span> AESTHETIC
-    </button>
-    <button type="button" class="btn btn-sm auteur-pill" data-bs-toggle="modal" data-bs-target="#auteur-1-modal-4">
-      <span class="auteur-pill-icon">ⓘ</span> OPENING
-    </button>
+  <div class="auteur-plain-view">
+    <pre class="auteur-plain-pre"><code>[INTENT]
+Create a cinematic, melancholic drama scene set in a humid, late-night laundromat, featuring @actor1 as SAMIRA, an exhausted artist hiding deep depression, and @actor2 as FELIX, her gentle, reliable long-time friend.
+
+[LOGIC]
+Ensure strict spatial continuity on the bench, maintaining a clear 180-degree axis, consistent eye lines, and precise prop transfer tracking from Samira's coat pocket into Felix's hand.
+
+[AESTHETIC]
+Medium: 35mm film, pronounced grain, shallow depth of field
+Palette: Desaturated teal, harsh neon green reflections, dark slate blue
+Lighting: Overhead flickering fluorescent tubes, soft rain-filtered street lighting
+Location: Gritty 24-hour urban laundromat, row of spinning dryer drums, steamed glass storefront
+Wardrobe Samira: Oversized navy woolen trench coat, dark ribbed beanie, charcoal sweater, worn leather boots
+Wardrobe Felix: Dark maroon hooded sweatshirt, waxed canvas jacket, dark relaxed denim
+Audio: Heavy rain against glass, low rhythmic dryer hum, coin tumbling diegetics, soft breathing
+
+[OPENING]
+MCU, eye-level, fixed side profile. Samira sits frame-left on a blue plastic bench, head resting softly on Felix's shoulder frame-right, staring blankly at the spinning dryer drums under flickering fluorescent light.
+
+[EXECUTION]
+[CAM 01] MCU, eye-level, fixed side profile -&gt; [ACT] Samira stares blankly forward -&gt; [ENV] Dryer drums spin continuously behind them.
+[CAM 01] -&gt; [ACT] Samira shifts her head slightly -&gt; SAMIRA says (soft sigh) {It feels so quiet in here—} -&gt; [ACT] Samira blinks slowly at the spinning laundry.
+[CAM 01] -&gt; [ACT] Samira adjusts her posture subtly -&gt; SAMIRA says {—like time just stopped.} -&gt; [ACT] Felix tilts his head gently toward her.
+[CAM 02] CU, low-angle, focused on bench seating -&gt; [ACT] Samira slides her right hand slowly into her coat pocket
+[CAM 02] -&gt; [ACT] Samira retrieves a brass key ring -&gt; SAMIRA says {I won't be needing these—} -&gt; [ACT] Samira holds the keys over Felix's open palm.
+[CAM 02] -&gt; [ACT] Samira presses the brass keys gently into his palm -&gt; FELIX says (soft laugh) {For your new place?} -&gt; [ACT] Felix closes his fingers securely over the keys.
+[CAM 02] -&gt; [ACT] Samira squeezes his closed fist firmly with both hands
+[CAM 03] MCU, over-the-shoulder, looking past Felix to Samira -&gt; [ACT] Samira closes her eyes tightly -&gt; SAMIRA says (trembling exhale) {Yeah— a fresh start.} -&gt; [ACT] Samira rests her cheek deeper against his shoulder.
+[CAM 03] -&gt; [ACT] Samira tightens her fingers around his jacket sleeve -&gt; SAMIRA says {Thank you for staying tonight.} -&gt; [ACT] Felix gazes warmly across the empty room.
+[CAM 03] -&gt; [ACT] Felix rests his chin gently atop her beanie
+[CAM 01] MCU, eye-level, fixed side profile -&gt; [ACT] Samira inhales a deep breath slowly -&gt; SAMIRA says (muffled whisper) {Just stay like this—} -&gt; [ACT] Samira remains completely still against his side.
+[CAM 01] -&gt; [ACT] Samira relaxes her shoulders completely -&gt; SAMIRA says {—for one last minute.} -&gt; [ACT] Felix pats her hand reassuringly.
+[CAM 01] -&gt; [ACT] Samira keeps her eyes closed peacefully -&gt; [ENV] Rain streams down the exterior glass door.
+[CAM 03] MCU, over-the-shoulder view -&gt; [ACT] Samira swallows hard -&gt; SAMIRA says (shaky breath) {Don't forget this.} -&gt; [ACT] Samira rests silently against his chest.
+[CAM 01] MCU, wide bench composition -&gt; [ACT] Felix smiles calmly while Samira rests motionless on his shoulder -&gt; FELIX says {Never, Sam.} -&gt; [ACT] Both sit together as laundry tumbles endlessly in background.</code></pre>
   </div>
-  <div class="modal auteur-modal" id="auteur-1-modal-1" tabindex="-1" aria-labelledby="auteur-1-modal-1-label">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title anchored" id="auteur-1-modal-1-label">STAGING: INTENT</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body auteur-modal-body">
-          <div class="auteur-modal-text">Create a cinematic, melancholic drama scene set in a humid, late-night laundromat, featuring <strong class="auteur-ref">@actor1</strong> as <strong class="auteur-char">SAMIRA</strong>, an exhausted artist hiding deep depression, and <strong class="auteur-ref">@actor2</strong> as <strong class="auteur-char">FELIX</strong>, her gentle, reliable long-time friend.</div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+  <div class="auteur-visual-view">
+    <div class="auteur-pill-bar">
+      <button type="button" class="btn btn-sm auteur-pill" data-bs-toggle="modal" data-bs-target="#auteur-1-modal-1">
+        <span class="auteur-pill-icon">ⓘ</span> INTENT
+      </button>
+      <button type="button" class="btn btn-sm auteur-pill" data-bs-toggle="modal" data-bs-target="#auteur-1-modal-2">
+        <span class="auteur-pill-icon">ⓘ</span> LOGIC
+      </button>
+      <button type="button" class="btn btn-sm auteur-pill" data-bs-toggle="modal" data-bs-target="#auteur-1-modal-3">
+        <span class="auteur-pill-icon">ⓘ</span> AESTHETIC
+      </button>
+      <button type="button" class="btn btn-sm auteur-pill" data-bs-toggle="modal" data-bs-target="#auteur-1-modal-4">
+        <span class="auteur-pill-icon">ⓘ</span> OPENING
+      </button>
+    </div>
+    <div class="modal auteur-modal" id="auteur-1-modal-1" tabindex="-1" aria-labelledby="auteur-1-modal-1-label">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title anchored" id="auteur-1-modal-1-label">STAGING: INTENT</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body auteur-modal-body">
+            <div class="auteur-modal-text">Create a cinematic, melancholic drama scene set in a humid, late-night laundromat, featuring <strong class="auteur-ref">@actor1</strong> as <strong class="auteur-char">SAMIRA</strong>, an exhausted artist hiding deep depression, and <strong class="auteur-ref">@actor2</strong> as <strong class="auteur-char">FELIX</strong>, her gentle, reliable long-time friend.</div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-  <div class="modal auteur-modal" id="auteur-1-modal-2" tabindex="-1" aria-labelledby="auteur-1-modal-2-label">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title anchored" id="auteur-1-modal-2-label">STAGING: LOGIC</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body auteur-modal-body">
-          <div class="auteur-modal-text">Ensure strict spatial continuity on the bench, maintaining a clear 180-degree axis, consistent eye lines, and precise prop transfer tracking from <strong class="auteur-char">Samira</strong>'s coat pocket into <strong class="auteur-char">Felix</strong>'s hand.</div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+    <div class="modal auteur-modal" id="auteur-1-modal-2" tabindex="-1" aria-labelledby="auteur-1-modal-2-label">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title anchored" id="auteur-1-modal-2-label">STAGING: LOGIC</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body auteur-modal-body">
+            <div class="auteur-modal-text">Ensure strict spatial continuity on the bench, maintaining a clear 180-degree axis, consistent eye lines, and precise prop transfer tracking from <strong class="auteur-char">Samira</strong>'s coat pocket into <strong class="auteur-char">Felix</strong>'s hand.</div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-  <div class="modal auteur-modal" id="auteur-1-modal-3" tabindex="-1" aria-labelledby="auteur-1-modal-3-label">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title anchored" id="auteur-1-modal-3-label">STAGING: AESTHETIC</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body auteur-modal-body">
-          <div class="auteur-modal-text"><strong class="auteur-key">Medium:</strong> 35mm film, pronounced grain, shallow depth of field
+    <div class="modal auteur-modal" id="auteur-1-modal-3" tabindex="-1" aria-labelledby="auteur-1-modal-3-label">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title anchored" id="auteur-1-modal-3-label">STAGING: AESTHETIC</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body auteur-modal-body">
+            <div class="auteur-modal-text"><strong class="auteur-key">Medium:</strong> 35mm film, pronounced grain, shallow depth of field
 <strong class="auteur-key">Palette:</strong> Desaturated teal, harsh neon green reflections, dark slate blue
 <strong class="auteur-key">Lighting:</strong> Overhead flickering fluorescent tubes, soft rain-filtered street lighting
 <strong class="auteur-key">Location:</strong> Gritty 24-hour urban laundromat, row of spinning dryer drums, steamed glass storefront
 <strong class="auteur-key">Wardrobe <strong class="auteur-char">Samira</strong>:</strong> Oversized navy woolen trench coat, dark ribbed beanie, charcoal sweater, worn leather boots
 <strong class="auteur-key">Wardrobe <strong class="auteur-char">Felix</strong>:</strong> Dark maroon hooded sweatshirt, waxed canvas jacket, dark relaxed denim
 <strong class="auteur-key">Audio:</strong> Heavy rain against glass, low rhythmic dryer hum, coin tumbling diegetics, soft breathing</div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="modal auteur-modal" id="auteur-1-modal-4" tabindex="-1" aria-labelledby="auteur-1-modal-4-label">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title anchored" id="auteur-1-modal-4-label">STAGING: OPENING</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body auteur-modal-body">
-          <div class="auteur-modal-text">MCU, eye-level, fixed side profile. <strong class="auteur-char">Samira</strong> sits frame-left on a blue plastic bench, head resting softly on <strong class="auteur-char">Felix</strong>'s shoulder frame-right, staring blankly at the spinning dryer drums under flickering fluorescent light.</div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-  <div class="auteur-execution-container">
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 01]</strong> MCU, eye-level, fixed side profile</div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> stares blankly forward</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ENV]</strong> Dryer drums spin continuously behind them.</span>
-      </div>
-    </div>
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 01]</strong></div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> shifts her head slightly</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">SAMIRA</strong> says (soft sigh) {It feels so quiet in here—}</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> blinks slowly at the spinning laundry.</span>
+    <div class="modal auteur-modal" id="auteur-1-modal-4" tabindex="-1" aria-labelledby="auteur-1-modal-4-label">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title anchored" id="auteur-1-modal-4-label">STAGING: OPENING</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body auteur-modal-body">
+            <div class="auteur-modal-text">MCU, eye-level, fixed side profile. <strong class="auteur-char">Samira</strong> sits frame-left on a blue plastic bench, head resting softly on <strong class="auteur-char">Felix</strong>'s shoulder frame-right, staring blankly at the spinning dryer drums under flickering fluorescent light.</div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 01]</strong></div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> adjusts her posture subtly</span>
+    <div class="auteur-execution-container">
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 01]</strong> MCU, eye-level, fixed side profile</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> stares blankly forward</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ENV]</strong> Dryer drums spin continuously behind them.</span>
+        </div>
       </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">SAMIRA</strong> says {—like time just stopped.}</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 01]</strong></div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> shifts her head slightly</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">SAMIRA</strong> says (soft sigh) {It feels so quiet in here—}</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> blinks slowly at the spinning laundry.</span>
+        </div>
       </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Felix</strong> tilts his head gently toward her.</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 01]</strong></div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> adjusts her posture subtly</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">SAMIRA</strong> says {—like time just stopped.}</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Felix</strong> tilts his head gently toward her.</span>
+        </div>
       </div>
-    </div>
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 02]</strong> CU, low-angle, focused on bench seating</div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> slides her right hand slowly into her coat pocket</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 02]</strong> CU, low-angle, focused on bench seating</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> slides her right hand slowly into her coat pocket</span>
+        </div>
       </div>
-    </div>
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 02]</strong></div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> retrieves a brass key ring</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 02]</strong></div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> retrieves a brass key ring</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">SAMIRA</strong> says {I won't be needing these—}</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> holds the keys over <strong class="auteur-char">Felix</strong>'s open palm.</span>
+        </div>
       </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">SAMIRA</strong> says {I won't be needing these—}</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 02]</strong></div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> presses the brass keys gently into his palm</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">FELIX</strong> says (soft laugh) {For your new place?}</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Felix</strong> closes his fingers securely over the keys.</span>
+        </div>
       </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> holds the keys over <strong class="auteur-char">Felix</strong>'s open palm.</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 02]</strong></div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> squeezes his closed fist firmly with both hands</span>
+        </div>
       </div>
-    </div>
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 02]</strong></div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> presses the brass keys gently into his palm</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 03]</strong> MCU, over-the-shoulder, looking past <strong class="auteur-char">Felix</strong> to <strong class="auteur-char">Samira</strong></div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> closes her eyes tightly</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">SAMIRA</strong> says (trembling exhale) {Yeah— a fresh start.}</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> rests her cheek deeper against his shoulder.</span>
+        </div>
       </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">FELIX</strong> says (soft laugh) {For your new place?}</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 03]</strong></div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> tightens her fingers around his jacket sleeve</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">SAMIRA</strong> says {Thank you for staying tonight.}</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Felix</strong> gazes warmly across the empty room.</span>
+        </div>
       </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Felix</strong> closes his fingers securely over the keys.</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 03]</strong></div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Felix</strong> rests his chin gently atop her beanie</span>
+        </div>
       </div>
-    </div>
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 02]</strong></div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> squeezes his closed fist firmly with both hands</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 01]</strong> MCU, eye-level, fixed side profile</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> inhales a deep breath slowly</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">SAMIRA</strong> says (muffled whisper) {Just stay like this—}</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> remains completely still against his side.</span>
+        </div>
       </div>
-    </div>
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 03]</strong> MCU, over-the-shoulder, looking past <strong class="auteur-char">Felix</strong> to <strong class="auteur-char">Samira</strong></div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> closes her eyes tightly</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 01]</strong></div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> relaxes her shoulders completely</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">SAMIRA</strong> says {—for one last minute.}</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Felix</strong> pats her hand reassuringly.</span>
+        </div>
       </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">SAMIRA</strong> says (trembling exhale) {Yeah— a fresh start.}</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 01]</strong></div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> keeps her eyes closed peacefully</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ENV]</strong> Rain streams down the exterior glass door.</span>
+        </div>
       </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> rests her cheek deeper against his shoulder.</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 03]</strong> MCU, over-the-shoulder view</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> swallows hard</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">SAMIRA</strong> says (shaky breath) {Don't forget this.}</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> rests silently against his chest.</span>
+        </div>
       </div>
-    </div>
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 03]</strong></div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> tightens her fingers around his jacket sleeve</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">SAMIRA</strong> says {Thank you for staying tonight.}</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Felix</strong> gazes warmly across the empty room.</span>
-      </div>
-    </div>
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 03]</strong></div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Felix</strong> rests his chin gently atop her beanie</span>
-      </div>
-    </div>
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 01]</strong> MCU, eye-level, fixed side profile</div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> inhales a deep breath slowly</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">SAMIRA</strong> says (muffled whisper) {Just stay like this—}</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> remains completely still against his side.</span>
-      </div>
-    </div>
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 01]</strong></div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> relaxes her shoulders completely</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">SAMIRA</strong> says {—for one last minute.}</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Felix</strong> pats her hand reassuringly.</span>
-      </div>
-    </div>
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 01]</strong></div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> keeps her eyes closed peacefully</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ENV]</strong> Rain streams down the exterior glass door.</span>
-      </div>
-    </div>
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 03]</strong> MCU, over-the-shoulder view</div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> swallows hard</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">SAMIRA</strong> says (shaky breath) {Don't forget this.}</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Samira</strong> rests silently against his chest.</span>
-      </div>
-    </div>
-    <div class="auteur-shot-card">
-      <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 01]</strong> MCU, wide bench composition</div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Felix</strong> smiles calmly while <strong class="auteur-char">Samira</strong> rests motionless on his shoulder</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">FELIX</strong> says {Never, Sam.}</span>
-      </div>
-      <div class="auteur-waterfall-step">
-        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> Both sit together as laundry tumbles endlessly in background.</span>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 01]</strong> MCU, wide bench composition</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Felix</strong> smiles calmly while <strong class="auteur-char">Samira</strong> rests motionless on his shoulder</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">FELIX</strong> says {Never, Sam.}</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> Both sit together as laundry tumbles endlessly in background.</span>
+        </div>
       </div>
     </div>
   </div>
