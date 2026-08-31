@@ -101,15 +101,6 @@ local function parse_auteur_script(text)
   return staging_blocks, execution_lines
 end
 
--- Known macro-block descriptive labels
-local BLOCK_LABELS = {
-  INTENT = "Global Objective",
-  LOGIC = "Physical Guardrails & Invariants",
-  AESTHETIC = "Sensory Lookbook & Tokens",
-  OPENING = "First-Frame Canvas (S0)",
-  STAGING = "Static World Context"
-}
-
 function CodeBlock(cb)
   local is_auteur = false
   for _, c in ipairs(cb.classes) do
@@ -136,12 +127,10 @@ function CodeBlock(cb)
   -- Hidden textarea for copy functionality
   table.insert(html, '  <textarea class="auteur-raw-script" style="display:none;">' .. escape_html(raw_script) .. '</textarea>')
 
-  -- Top Toolbar (Copy button)
-  table.insert(html, '  <div class="auteur-canvas-toolbar">')
-  table.insert(html, '    <button type="button" class="btn btn-sm auteur-copy-btn" onclick="navigator.clipboard.writeText(this.closest(\'.auteur-canvas-wrapper\').querySelector(\'.auteur-raw-script\').value); const btn=this; btn.innerHTML=\'<i class=&quot;bi bi-check2&quot;></i> Copied!\'; setTimeout(() => btn.innerHTML=\'<i class=&quot;bi bi-clipboard&quot;></i> Copy Script\', 2000);" title="Copy raw Auteur Script">')
-  table.insert(html, '      <i class="bi bi-clipboard"></i> Copy Script')
-  table.insert(html, '    </button>')
-  table.insert(html, '  </div>')
+  -- Floating Overlay Copy Button (Icon-only, visible on hover)
+  table.insert(html, '  <button type="button" class="btn btn-sm auteur-copy-btn" onclick="navigator.clipboard.writeText(this.closest(\'.auteur-canvas-wrapper\').querySelector(\'.auteur-raw-script\').value); const btn=this; btn.innerHTML=\'<i class=&quot;bi bi-check-lg&quot;></i>\'; btn.classList.add(\'copied\'); setTimeout(() => { btn.innerHTML=\'<i class=&quot;bi bi-clipboard&quot;></i>\'; btn.classList.remove(\'copied\'); }, 2000);" title="Copy raw script" aria-label="Copy raw script">')
+  table.insert(html, '    <i class="bi bi-clipboard"></i>')
+  table.insert(html, '  </button>')
 
   -- Centered Part / Title Header (if provided)
   if title and title ~= "" then
@@ -166,20 +155,17 @@ function CodeBlock(cb)
     -- Modals for each Staging block
     for idx, sb in ipairs(staging_blocks) do
       local modal_id = block_id .. "-modal-" .. idx
-      local label = BLOCK_LABELS[sb.name] or "Macro-Block Specification"
       local content_text = table.concat(sb.lines, "\n"):match("^%s*(.-)%s*$") or ""
       
-      table.insert(html, '  <div class="modal fade auteur-modal" id="' .. modal_id .. '" tabindex="-1" aria-labelledby="' .. modal_id .. '-label">')
+      table.insert(html, '  <div class="modal auteur-modal" id="' .. modal_id .. '" tabindex="-1" aria-labelledby="' .. modal_id .. '-label">')
       table.insert(html, '    <div class="modal-dialog modal-dialog-centered modal-lg">')
       table.insert(html, '      <div class="modal-content">')
       table.insert(html, '        <div class="modal-header">')
-      table.insert(html, '          <h5 class="modal-title" id="' .. modal_id .. '-label">')
-      table.insert(html, '            <span class="auteur-modal-badge">[' .. escape_html(sb.name) .. ']</span> ' .. escape_html(label))
-      table.insert(html, '          </h5>')
+      table.insert(html, '          <h5 class="modal-title" id="' .. modal_id .. '-label">STAGING: ' .. escape_html(sb.name) .. '</h5>')
       table.insert(html, '          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>')
       table.insert(html, '        </div>')
-      table.insert(html, '        <div class="modal-body">')
-      table.insert(html, '          <pre class="auteur-modal-pre"><code>' .. escape_html(content_text) .. '</code></pre>')
+      table.insert(html, '        <div class="modal-body auteur-modal-body">')
+      table.insert(html, '          <div class="auteur-modal-text">' .. escape_html(content_text) .. '</div>')
       table.insert(html, '        </div>')
       table.insert(html, '        <div class="modal-footer">')
       table.insert(html, '          <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>')

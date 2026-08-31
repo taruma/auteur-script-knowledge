@@ -242,45 +242,76 @@ div.sourceCode, pre.sourceCode {
    ========================================================================== */
 
 .auteur-canvas-wrapper {
-  margin: 1.25rem 0 1.5rem 0;
+  margin: 1.5rem auto 2rem auto;
   position: relative;
   width: 100%;
-}
-
-.auteur-canvas-toolbar {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 0.35rem;
+  max-width: 660px;
 }
 
 .auteur-copy-btn {
-  font-family: var(--as-font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
+  position: absolute;
+  top: 0.15rem;
+  right: 0.15rem;
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
   color: #64748b;
-  background: rgba(0, 0, 0, 0.03);
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 0, 0, 0.12);
   border-radius: 6px;
-  padding: 0.15rem 0.5rem;
-  transition: all 0.15s ease;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  transition: opacity 0.2s ease, transform 0.15s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  transform: translateY(2px);
+}
+
+.auteur-canvas-wrapper:hover .auteur-copy-btn,
+.auteur-copy-btn:focus-visible,
+.auteur-copy-btn.copied {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
 }
 
 .auteur-copy-btn:hover {
-  background: rgba(59, 130, 246, 0.08);
-  border-color: rgba(59, 130, 246, 0.3);
+  background: #ffffff;
+  border-color: rgba(59, 130, 246, 0.45);
   color: #2563eb;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.15);
+}
+
+.auteur-copy-btn.copied {
+  background: rgba(34, 197, 94, 0.12);
+  border-color: rgba(34, 197, 94, 0.45);
+  color: #16a34a;
 }
 
 .dark .auteur-copy-btn {
   color: #94a3b8;
-  background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(255, 255, 255, 0.08);
+  background: rgba(30, 34, 42, 0.9);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 }
 
 .dark .auteur-copy-btn:hover {
-  background: rgba(96, 165, 250, 0.12);
-  border-color: rgba(96, 165, 250, 0.3);
+  background: rgba(45, 50, 60, 0.95);
+  border-color: rgba(96, 165, 250, 0.45);
   color: #93c5fd;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+.dark .auteur-copy-btn.copied {
+  background: rgba(34, 197, 94, 0.2);
+  border-color: rgba(34, 197, 94, 0.5);
+  color: #4ade80;
 }
 
 /* Centered Part / Scene Header */
@@ -476,38 +507,35 @@ div.sourceCode, pre.sourceCode {
   box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
 }
 
-.auteur-modal-badge {
+.auteur-modal .modal-title {
   font-family: var(--as-font-mono);
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   font-weight: 700;
-  padding: 0.2rem 0.45rem;
-  border-radius: 5px;
-  background: rgba(59, 130, 246, 0.1);
-  color: #2563eb;
-  margin-right: 0.45rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #1e293b;
 }
 
-.dark .auteur-modal-badge {
-  background: rgba(59, 130, 246, 0.22);
-  color: #93c5fd;
+.dark .auteur-modal .modal-title {
+  color: #f8fafc;
 }
 
-.auteur-modal-pre {
-  background: rgba(0, 0, 0, 0.03);
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  border-radius: 8px;
-  padding: 0.85rem 1rem;
-  margin: 0;
+.auteur-modal-body {
+  padding: 1.15rem 1.35rem;
+}
+
+.auteur-modal-text {
   font-family: var(--as-font-mono);
-  font-size: 0.82rem;
-  line-height: 1.5;
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: #334155;
   white-space: pre-wrap;
   word-break: break-word;
-  color: inherit;
+  overflow-wrap: break-word;
 }
 
-.dark .auteur-modal-pre {
-  background: rgba(0, 0, 0, 0.35);
-  border-color: rgba(255, 255, 255, 0.06);
+.dark .auteur-modal-text {
+  color: #cbd5e1;
 }
+
 
