@@ -32,7 +32,7 @@ When modern video models gained reasoning layers, something fundamental shifted:
 :::
 
 ::: {.callout-warning appearance="simple"}
-## 🚧 Early Development & Active Experimentation
+## Early Development & Active Experimentation
 
 This specification is in **very early, experimental development**. As generative video models evolve and new techniques are discovered through continuous trial and error, concepts, tag specifications, and examples are actively shifting and being refined. You may encounter frequent changes or temporary inconsistencies across documents.
 
@@ -41,7 +41,7 @@ To follow real-time updates, production experiments, and insights—or to ask qu
 
 ---
 
-## 🎬 Directorial Grammar & Workflow
+## Directorial Grammar & Workflow
 
 In early experiments with generative video, creators often hit two walls: paragraph prompts that drift into chaotic motion, and strict character limits that leave no room for real action after describing the room.
 
@@ -112,7 +112,7 @@ When you structure a scene with these clear boundaries, your script becomes an e
 
 ---
 
-## 🎬 See It In Action (Video & Script Showcase)
+## See It In Action (Video & Script Showcase)
 
 To see how these concepts translate into real video generation, here are production scenes created with Dreamina across Seedance 2.0 and Seedance 2.5 models.
 
@@ -134,7 +134,7 @@ The first exhibit demonstrates multi-character spatial tracking and environmenta
 :::
 
 ::: {.callout-note collapse="true"}
-## 📜 View Full Auteur Script Blueprint (Prehistoric Survival Chase)
+## View Full Auteur Script Blueprint (Prehistoric Survival Chase)
 
 ```{.auteur title="PREHISTORIC SURVIVAL CHASE"}
 [INTENT]
@@ -194,7 +194,7 @@ The second exhibit demonstrates continuous camera persistence and first-person i
 :::
 
 ::: {.callout-note collapse="true"}
-## 📜 View Full Auteur Script Blueprint (Continuous POV War Survival)
+## View Full Auteur Script Blueprint (Continuous POV War Survival)
 
 ```{.auteur title="CONTINUOUS POV WAR SURVIVAL"}
 [INTENT]
@@ -256,7 +256,7 @@ The third exhibit demonstrates multi-location temporal montage, shifting wardrob
 :::
 
 ::: {.callout-note collapse="true"}
-## 📜 View Full Auteur Script Blueprint (Netherlands Vacation Montage)
+## View Full Auteur Script Blueprint (Netherlands Vacation Montage)
 
 ```{.auteur title="NETHERLANDS VACATION MONTAGE"}
 [INTENT]
@@ -292,10 +292,10 @@ These production exhibits demonstrate that structured intent scales smoothly acr
 
 ---
 
-## 🗂️ Knowledge Base Modular Explorer
+## Knowledge Base Modular Explorer
 
 ::: {.callout-note appearance="simple"}
-## 🧪 Active Development & Modular Expansion
+## Active Development & Modular Expansion
 
 The specification modules, tag taxonomies, and production modules below are in **active experimental development**. As new video reasoning models emerge and production workflows evolve, these modules are frequently updated and refined.
 :::
@@ -321,7 +321,7 @@ Each module in the knowledge base is self-contained and composable. You can adop
 
 ---
 
-## 🚀 Where to Start
+## Where to Start
 
 If you are exploring Auteur Script for the first time:
 
