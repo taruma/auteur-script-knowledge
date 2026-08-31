@@ -139,6 +139,61 @@ Audio: Humid atmospheric wind, foliage ripping, heavy footfalls in damp loam, pr
 ```
 :::
 
+::: {.video-wrapper style="margin-top: 2.5rem;"}
+<a href="https://dreamina.capcut.com/sv2/ZSVcD4TPW/" target="_blank" rel="noopener noreferrer" class="video-overlay-link" title="Open on Dreamina">
+  <i class="bi bi-box-arrow-up-right"></i> Dreamina
+</a>
+
+{{< video https://videos.files.wordpress.com/aEMlRCTD/dreamina-2026-08-17-1599.mp4 >}}
+:::
+
+::: {.text-center .text-muted .small .mt-2 .mb-3}
+*Continuous POV War Survival &bull; Generated with Dreamina (Seedance 2.5)*
+:::
+
+::: {.callout-note collapse="true"}
+## 📜 View Full Auteur Script Blueprint (Continuous POV War Survival)
+
+```{.auteur title="CONTINUOUS POV WAR SURVIVAL"}
+[INTENT]
+Create a continuous-take first-person POV war-survival scene following @actor1 as Robert, a determined father guiding a child through a collapsing, dust-choked apartment building under heavy bombardment.
+
+[LOGIC]
+Maintain an unbroken first-person child eye-level perspective across all 18 beats without cuts. Ensure strict spatial continuity relative to Robert's position, preserving consistent destruction, drifting dust, and directional exterior lighting.
+
+[AESTHETIC]
+Medium: Cinematic 35mm film, visceral handheld texture, shallow depth of field.
+Palette: Desaturated concrete greys, soot black, cold blue shadows pierced by warm blast flashes.
+Lighting: Chiaroscuro key light through breached walls with intermittent muzzle strobing.
+Location: Ruined high-rise interior with pulverized drywall, hanging rebar, and shattered concrete.
+Wardrobe: Robert wearing a weathered charcoal canvas field jacket over a torn olive-drab Henley; Child wearing a dirt-streaked oversized navy wool knit sweater.
+Sound: Diegetic only with concussive bass rumbles, muffled distant gunfire, crunching debris, and labored breathing.
+
+[OPENING]
+ECU at low floor level, black vignette opening slightly to reveal Robert's soot-streaked face leaning close over the lens, illuminated by flickering ambient fire through cracked concrete.
+
+[EXECUTION]
+[CAM] ECU, handheld low tilt up -> [ACT] Blurry black vignette blinks open revealing Robert's face inches from the lens -> Robert says (whispering) {Hey... wake up.} -> <Muffled high-pitch tinnitus tone> -> [ACT] Robert places a steadying hand beside the lens frame.
+[CAM] ECU, violent shockwave shake -> [ACT] Plaster cascades from above as Robert winces and shields the lens with his forearm -> <Distant concussive explosion thud> -> [ACT] Robert leans closer, locking direct eye contact.
+[CAM] CU, handheld low angle -> [ACT] Robert maintains firm eye contact -> Robert says (tense, broken breath) {Easy... Stay calm. Follow me. Understand?} -> <Rattling automatic gunfire through concrete> -> [ACT] Camera tilts up and down in a trembling nod.
+[CAM] CU tracking upward to low standing height -> [ACT] Robert extends his right hand toward the lens, pulling the perspective up to a low standing posture -> <Scraping masonry under shifting weight> -> [ACT] Robert turns his torso toward the doorway.
+[CAM] MS, low handheld forward tracking -> [ACT] Robert moves forward in a low crouch, sweeping hanging rebar aside with his left arm -> <Crunch of pulverized concrete under boots> -> [ACT] Robert halts at the threshold of the damaged doorway.
+[CAM] MS, low angle -> [ACT] Robert presses his back flat against the doorframe, surveying the smoke-filled corridor -> <Whistling shell overhead> -> [ACT] Robert pulls back against the wall, signaling low with his left hand.
+[CAM] MCU, low angle -> [ACT] Robert turns his head down toward the lens with urgent focus -> Robert says (firm, urgent) {Ready? Eyes on me.} -> <Sharp crackle of secondary detonation> -> [ACT] Robert shifts his grip on the doorframe.
+[CAM] MCU to MS low angle -> [ACT] Camera nods with a swift tilt down and up -> Robert says (low breath) {Move.} -> <Muffled thuds of falling debris> -> [ACT] Robert pivots out into the smoke-choked hallway.
+[CAM] MS, low tracking shot behind subject -> [ACT] Robert sprints in a deep crouch through drifting grey smoke, glance-checking over his left shoulder -> <Fast rhythmic boot scuffs on grit> -> [ACT] Robert slides to a sudden halt beside a collapsed pillar.
+[CAM] MS, violent jolt and tilt down -> [ACT] A blast flash illuminates the corridor as Robert dives across the frame, throwing his coat over the camera lens to shield the POV -> <Deafening wall collapse and shockwave roar> -> [ACT] Robert stays braced over the camera.
+[CAM] CU, low upward angle -> [ACT] Robert lifts his torso off the camera, coughing through falling dust and wiping plaster from his brow -> <Persistent ringing and heavy coughing> -> [ACT] Robert inspects the child's head with a quick scan.
+[CAM] MCU, low angle -> [ACT] Robert points forward toward a breached stairwell arch -> Robert says (hoarse, determined) {Almost there. Don't look down.} -> <Metallic creak of exposed rebar> -> [ACT] Robert tightens his jaw and begins to rise.
+[CAM] MS, low forward chase tracking -> [ACT] Robert scrambles across cracked floorboards toward the dark threshold -> <Rapid scraping footsteps on broken drywall> -> [ACT] Robert plants both boots at the edge of a fallen timber beam.
+[CAM] MS, low angle looking up -> [ACT] Robert vaults over the charred beam, landing on the far side, then turns and reaches both arms down toward the camera -> <Heavy boot landing on floor grit> -> [ACT] Robert's hands grip the frame sides.
+[CAM] Tilt up and swing forward -> [ACT] POV perspective surges upward over the timber beam into the stairwell, landing in a low crouch next to Robert's knee -> <Scuff of clothing against rough timber> -> [ACT] Robert pulls the camera close against the interior wall.
+[CAM] MCU, low angle -> [ACT] Orange tracer light flickers through a wall breach across Robert's face as he raises a finger to his lips -> <Distant automatic rifle bursts echoing> -> [ACT] Robert glances down the descending stairwell.
+[CAM] CU, low upward tilt -> [ACT] Robert leans close to the lens, eyes steady amidst the dim amber glow -> Robert says (soft whisper) {Straight to the basement. Step for step.} -> <Deep rumble of shifting structural foundations> -> [ACT] Robert reaches back to take the child's wrist.
+[CAM] MS, low angle downward tracking -> [ACT] Robert steps down into the darkened stairwell, leading the camera downward into the dusty shadows -> <Slow descending footfalls on concrete steps> -> [ACT] Robert turns the stair corner, guiding the camera into the gloom.
+```
+:::
+
 ---
 
 ## 🗂️ Knowledge Base Modular Explorer
