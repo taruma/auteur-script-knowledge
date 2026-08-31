@@ -757,6 +757,17 @@ window.Quarto = {
 <section id="changed" class="level3">
 <h3 class="anchored" data-anchor-id="changed">Changed</h3>
 <ul>
+<li><strong>6-Tier Layer Architecture &amp; Strict Downstream Isolation Governance (<code>AGENTS.md</code>)</strong>:
+<ul>
+<li>Codified the formal 6-Tier Layer Responsibility Matrix (Layer 0 to Layer 5 + Root Router) directly into <code>AGENTS.md</code>.</li>
+<li>Enforced the <strong>Single Source of Truth</strong> and <strong>Strict Downstream Isolation</strong> invariant to eliminate duplicate maintenance across files.</li>
+<li>Added the <strong>Change Cascade Matrix</strong> defining exactly which files must be touched—and which must remain untouched—when modifying any documentation layer.</li>
+</ul></li>
+<li><strong>Lean Specification Router &amp; GitHub Landing Page Refactor (<code>README.md</code>)</strong>:
+<ul>
+<li>Refactored <code>README.md</code> into a lean, pure-prose specification router and GitHub landing page, eliminating duplicate LaTeX state math, redundant invariant lists, and ASCII boxes to enforce <strong>Strict Downstream Isolation</strong>.</li>
+<li>Established a single source of truth where pure theory lives in <code>grammar/</code> and internal governance lives in <code>FRAMEWORK_INTENT.md</code>, preventing cross-document drift when updating core concepts.</li>
+</ul></li>
 <li><strong>Prefix-Free Semantic File Naming &amp; Directory Restructuring (<code>grammar/</code>, <code>modules/</code>, <code>scripts/</code>)</strong>:
 <ul>
 <li>Standardized the entire repository on 100% prefix-free semantic file naming:
