@@ -37,9 +37,9 @@ Filmmaking divides naturally into pre-production setup and active shooting. The 
 The core grammar of Auteur Script is **100% universal and decoupled from any specific generative platform or AI model**. It is grounded in classical cinematography, physical mechanics, and state logic. Advanced video reasoning engines are capable of inferring and parsing this grammar precisely because it mirrors real-world physical and cinematic staging. Platform-specific syntax overrides (such as inline delimiters) are cleanly isolated into modular extensions.
 
 ### 0.4 The Open Block Principle ($B \in \mathcal{B}$)
-The standard 5-Block scaffold (`[INTENT]`, `[LOGIC]`, `[AESTHETIC]`, `[OPENING]`, `[EXECUTION]`) defined in [02. Block Grammar](02_block_rules.md) is the **default baseline**, not a rigid constraint. The Block architecture is fully extensible:
+The standard 5-Block scaffold (`[INTENT]`, `[LOGIC]`, `[AESTHETIC]`, `[OPENING]`, `[EXECUTION]`) defined in [Block Grammar](block_rules.md) is the **default baseline**, not a rigid constraint. The Block architecture is fully extensible:
 - Any creator can declare specialized **Macro-Blocks** ($B \in \mathcal{B}$) tailored to their production needs (e.g., `[CONTINUITY PROTOCOL]`, `[REFERENCE]`, `[CHARACTERS]`, `[STAGE]`).
-- Every declared block must map cleanly to one of the 3 Pillars and obey the **Block Extension Principle** ([02_block_rules.md](02_block_rules.md#4-the-block-extension-principle-orthogonality): each block extends preceding context without silent contradiction or redundant restatement).
+- Every declared block must map cleanly to one of the 3 Pillars and obey the **Block Extension Principle** ([block_rules.md](block_rules.md#4-the-block-extension-principle-orthogonality): each block extends preceding context without silent contradiction or redundant restatement).
 
 ---
 
@@ -50,12 +50,12 @@ To eliminate ambiguity across the architecture:
 
 | Structural Level | Syntactic Format | Operational Role | Reference |
 |---|---|---|---|
-| **Macro-Block ($B_k$)** | Bracketed uppercase header on its own line (e.g., `[AESTHETIC]`, `[OPENING]`, `[EXECUTION]`) | Full document container section that groups either static staging parameters or active timeline beats. | [02_block_rules.md](02_block_rules.md) |
-| **Macro-State ($S_n$)** | Single complete line inside `[EXECUTION]` | The human pre-visualization unit representing one unbroken beat of cinematic screen time. | [03_execution_director.md](03_execution_director.md) |
-| **Sub-State Tag ($\tau_i$)** | Inline bracketed category marker chained with `->` (e.g., `[CAM]`, `[ACT]`, `[BLOCK]`, `[AUDIO]`) | Micro-coordinate indicator declaring which single physical or optical dimension mutates during that step. | [04_tag_taxonomy.md](04_tag_taxonomy.md) |
+| **Macro-Block ($B_k$)** | Bracketed uppercase header on its own line (e.g., `[AESTHETIC]`, `[OPENING]`, `[EXECUTION]`) | Full document container section that groups either static staging parameters or active timeline beats. | [block_rules.md](block_rules.md) |
+| **Macro-State ($S_n$)** | Single complete line inside `[EXECUTION]` | The human pre-visualization unit representing one unbroken beat of cinematic screen time. | [execution_director.md](execution_director.md) |
+| **Sub-State Tag ($\tau_i$)** | Inline bracketed category marker chained with `->` (e.g., `[CAM]`, `[ACT]`, `[BLOCK]`, `[AUDIO]`) | Micro-coordinate indicator declaring which single physical or optical dimension mutates during that step. | [tag_taxonomy.md](tag_taxonomy.md) |
 
 ### 1.1 The First-Frame Anchor ($S_0$)
-The initial composed still image locked in the [`[OPENING]`](macroblocks/04_opening.md) block (under the AESTHETIC pillar). It establishes the visual starting geometry (camera angle, actor coordinates, prop grips, background anchors) before kinetic motion begins. Line 1 of `[EXECUTION]` inherits $S_0$ as its baseline ($S_1 = f(S_0 \mid \text{STAGING})$).
+The initial composed still image locked in the [`[OPENING]`](macroblocks/opening.md) block (under the AESTHETIC pillar). It establishes the visual starting geometry (camera angle, actor coordinates, prop grips, background anchors) before kinetic motion begins. Line 1 of `[EXECUTION]` inherits $S_0$ as its baseline ($S_1 = f(S_0 \mid \text{STAGING})$).
 
 ### 1.2 The Macro-State ($S_n$) — The Human Pre-Visualization Unit
 A **Macro-State** is represented by a **single, complete line** inside the `[EXECUTION]` block.

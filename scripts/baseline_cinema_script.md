@@ -43,20 +43,20 @@ This script exemplifies the **foundational 5-block architecture** working in com
 
 ### Block 1: `[INTENT]` — The Directorial North Star
 - **Role**: Establishes the high-level identity, tone, genre, medium era (1980s analog), and core narrative goal in flowing prose.
-- **Theory Connection**: See [01_intent.md](../grammar/macroblocks/01_intent.md).
+- **Theory Connection**: See [intent.md](../grammar/macroblocks/intent.md).
 
 ### Block 2: `[LOGIC]` — Reasoning-Layer Guardrails
 - **Role**: Directly instructs the model's reasoning engine to maintain continuous first-person point-of-view (POV) without cuts, ground the light beam physics in the dark forest, and prevent spatial teleportation.
-- **Theory Connection**: See [02_logic.md](../grammar/macroblocks/02_logic.md).
+- **Theory Connection**: See [logic.md](../grammar/macroblocks/logic.md).
 
 ### Block 3: `[AESTHETIC]` — The Lookbook Specification
 - **Role**: Structures the visual and auditory world into clean `label: value` lines. Wardrobes and color palettes established here are forward-inherited across the entire scene without needing redundant repetition downstream.
-- **Theory Connection**: See [03_aesthetic.md](../grammar/macroblocks/03_aesthetic.md) and the Block Extension Principle in [02_block_rules.md](../grammar/02_block_rules.md).
+- **Theory Connection**: See [aesthetic.md](../grammar/macroblocks/aesthetic.md) and the Block Extension Principle in [block_rules.md](../grammar/block_rules.md).
 
 ### Block 4: `[OPENING]` — The Composed Still Anchor ($S_0$)
 - **Role**: Locks the exact visual frame at $t = 0$ (velocity = 0). It places Arthur on frame-right and Rosa on frame-left, establishing the physical geography before any motion unfolds.
-- **Theory Connection**: See [04_opening.md](../grammar/macroblocks/04_opening.md).
+- **Theory Connection**: See [opening.md](../grammar/macroblocks/opening.md).
 
 ### Block 5: `[EXECUTION]` — The State-Transition Timeline
 - **Role**: Commences time ($t > 0$). Execution Line 1 ($S_1$) inherits the framing and character positions from `[OPENING]`, then initiates continuous camera movement and physical flashlight tracking.
-- **Theory Connection**: See [05_execution.md](../grammar/macroblocks/05_execution.md) and the state-transition mathematical model in [01_conceptual_model.md](../grammar/01_conceptual_model.md).
+- **Theory Connection**: See [execution.md](../grammar/macroblocks/execution.md) and the state-transition mathematical model in [conceptual_model.md](../grammar/conceptual_model.md).

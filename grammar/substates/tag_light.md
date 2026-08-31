@@ -44,9 +44,9 @@
 
 ## 5. Related Directorial Theory & Coordinates
 
-- [00_substate_grammar.md](00_substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
-- [04_tag_taxonomy.md](../04_tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
-- [03_aesthetic.md](../macroblocks/03_aesthetic.md) — Static lookbook and baseline ambient lighting.
+- [substate_grammar.md](substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
+- [tag_taxonomy.md](../tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
+- [aesthetic.md](../macroblocks/aesthetic.md) — Static lookbook and baseline ambient lighting.
 - [tag_env.md](tag_env.md) — Atmospheric environmental lighting and weather physics.
 - [tag_vfx.md](tag_vfx.md) — Luminescent visual effects, glowing energy discharges, and synthetic illumination.
 

@@ -58,8 +58,8 @@ Audio memory is not persistent in the model. If an ambient sound or musical moti
 
 ## 7. Directorial Integration & Reference Exhibits
 
-- [05_execution.md](../grammar/macroblocks/05_execution.md) — Macro-Block specification for timeline execution.
+- [execution.md](../grammar/macroblocks/execution.md) — Macro-Block specification for timeline execution.
 - [tag_dialogue.md](../grammar/substates/tag_dialogue.md) — Baseline dialogue delivery, speaker tags, and `(O.S.)` positioning.
 - [tag_audio.md](../grammar/substates/tag_audio.md) & [tag_music.md](../grammar/substates/tag_music.md) — Baseline audio foley and musical cues replaced by `<sfx>` and `(music)`.
-- [02_seedance25_dialogue_script.md](../scripts/02_seedance25_dialogue_script.md) — Complete verified production exhibit written entirely in Seedance 2.5 syntax.
+- [seedance25_dialogue_script.md](../scripts/seedance25_dialogue_script.md) — Complete verified production exhibit written entirely in Seedance 2.5 syntax.
 

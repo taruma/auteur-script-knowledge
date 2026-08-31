@@ -45,8 +45,8 @@
 
 ## 5. Related Directorial Theory & Coordinates
 
-- [00_substate_grammar.md](00_substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
-- [04_tag_taxonomy.md](../04_tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
+- [substate_grammar.md](substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
+- [tag_taxonomy.md](../tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
 - [tag_cam.md](tag_cam.md) — Camera optics and physical rig movements.
 - [tag_trans.md](tag_trans.md) — Continuous transitions, whip pans, and temporal match cuts.
 

@@ -44,8 +44,8 @@ When the **Seedance 2.5 Syntax Module** is active, `[MUSIC]` is expressed direct
 
 ## 6. Related Directorial Theory & Coordinates
 
-- [00_substate_grammar.md](00_substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
-- [04_tag_taxonomy.md](../04_tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
+- [substate_grammar.md](substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
+- [tag_taxonomy.md](../tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
 - [tag_audio.md](tag_audio.md) — Tactile foley sound effects and physical impacts.
 - [seedance25_syntax.md](../../modules/seedance25_syntax.md) — Native delimiter syntax overrides for music `(music)` and dialogue `{dialogue}`.
 

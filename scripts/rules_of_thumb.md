@@ -14,7 +14,7 @@
 
 - **What It Is**: The standard linear beat following the universal Core Triad: Camera Optics $\to$ Physical Action $\to$ Foley Impact.
 - **Why It Works**: Directs the camera where to look, commands what the performer physically does, and anchors the action with tactile acoustic physics.
-- **Theory Connection**: See [00_substate_grammar.md](../grammar/substates/00_substate_grammar.md) for the Core Triad and [tag_act.md](../grammar/substates/tag_act.md) for kinetic phrasing. Any tag may appear multiple times and in any order—this demonstrates a foundational baseline rhythm.
+- **Theory Connection**: See [substate_grammar.md](../grammar/substates/substate_grammar.md) for the Core Triad and [tag_act.md](../grammar/substates/tag_act.md) for kinetic phrasing. Any tag may appear multiple times and in any order—this demonstrates a foundational baseline rhythm.
 
 ---
 
@@ -38,7 +38,7 @@
 
 - **What It Is**: A precision boundary-locked line for high-stakes continuity transitions, emotional turning points, or prop handovers.
 - **Why It Works**: `[STATE IN]` explicitly re-anchors the inherited physical posture at $t = 0$, while `[STATE OUT]` locks the resulting terminal posture at the end of the line for the next Macro-State ($S_{n+1}$) to inherit.
-- **Theory Connection**: See [tag_state.md](../grammar/substates/tag_state.md) for boundary condition locks and [01_conceptual_model.md](../grammar/01_conceptual_model.md) for forward state inheritance ($S_n = f(S_{n-1})$).
+- **Theory Connection**: See [tag_state.md](../grammar/substates/tag_state.md) for boundary condition locks and [conceptual_model.md](../grammar/conceptual_model.md) for forward state inheritance ($S_n = f(S_{n-1})$).
 
 ---
 
@@ -50,7 +50,7 @@
 
 - **What It Is**: A single unbroken shot where the camera dynamically reframes mid-action without a cut.
 - **Why It Works**: Chains multiple `[CAM]` and `[ACT]` tags sequentially with `->`, showing how a continuous mobile camera evolves dynamically alongside character choreography.
-- **Theory Connection**: See [tag_cam.md](../grammar/substates/tag_cam.md) for dynamic camera reframing and [05_execution.md](../grammar/macroblocks/05_execution.md) for multi-dimensional sequential chaining.
+- **Theory Connection**: See [tag_cam.md](../grammar/substates/tag_cam.md) for dynamic camera reframing and [execution.md](../grammar/macroblocks/execution.md) for multi-dimensional sequential chaining.
 
 ---
 
@@ -64,7 +64,7 @@
 
 - **What It Is**: Multi-line same-camera coverage using persistent named anchors (`[CAM 01]`).
 - **Why It Works**: Breaks a continuous moment across multiple lines for **human visual scanning and cognitive pre-visualization** without triggering an unwanted camera cut or angle drifting.
-- **Theory Connection**: See [01_conceptual_model.md](../grammar/01_conceptual_model.md) for Camera Persistence and the Pre-Visualization Imperative.
+- **Theory Connection**: See [conceptual_model.md](../grammar/conceptual_model.md) for Camera Persistence and the Pre-Visualization Imperative.
 
 ---
 
@@ -78,7 +78,7 @@ Video generation models process punchy, visual instructions far better than conv
 - **After (Direct / Punchy)**:
   `[ACT] John grips the heavy cardboard box with his right hand`
 - **Directorial Rule**: Eliminate passive descriptions (`"slowly reaches out and begins taking"`). Use strong, active transitive verbs (`"grips"`, `"slams"`, `"pivots"`).
-- **Theory Connection**: See [03_execution_director.md](../grammar/03_execution_director.md) for the "Literal over Literary" translation mandate.
+- **Theory Connection**: See [execution_director.md](../grammar/execution_director.md) for the "Literal over Literary" translation mandate.
 
 ---
 
@@ -103,4 +103,4 @@ Video engines cannot render internal concepts; they render visible anatomy and m
 - **Incorrect**:
   `[CAM: MS, HANDHELD, camera-right of axis]`
 - **Directorial Rule**: Square-bracket tags are categorical labels only. Descriptive text must always follow **outside** the closing bracket with a space, never inside with a colon.
-- **Theory Connection**: See [04_tag_taxonomy.md](../grammar/04_tag_taxonomy.md) and [00_substate_grammar.md](../grammar/substates/00_substate_grammar.md).
+- **Theory Connection**: See [tag_taxonomy.md](../grammar/tag_taxonomy.md) and [substate_grammar.md](../grammar/substates/substate_grammar.md).

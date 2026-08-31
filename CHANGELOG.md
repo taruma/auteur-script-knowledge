@@ -18,26 +18,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Established the **6-Point Concept Litmus Test** and **Intent & Negative Boundary Matrix** to evaluate new or contested concepts.
   - Updated [`AGENTS.md`](AGENTS.md) to bind `FRAMEWORK_INTENT.md` as mandatory Step 0 verification before any architectural discussions.
 - **Tri-Layer Architecture & Modular Knowledge Base**:
-  - [`grammar/`](grammar/01_conceptual_model.md): Foundational theory with Macro-State transition grammar ($S_n = f(S_{n-1} \mid \text{STAGING})$), [block rules](grammar/02_block_rules.md), [execution staging](grammar/03_execution_director.md), [3-tier tag taxonomy](grammar/04_tag_taxonomy.md), [directorial workflows](grammar/05_directorial_workflows.md), and [script supervisor audit engine](grammar/06_script_supervisor_audit.md).
-  - [`grammar/macroblocks/`](grammar/macroblocks/01_intent.md): 1-to-1 dedicated specifications for [`[INTENT]`](grammar/macroblocks/01_intent.md), [`[LOGIC]`](grammar/macroblocks/02_logic.md), [`[AESTHETIC]`](grammar/macroblocks/03_aesthetic.md), [`[OPENING]`](grammar/macroblocks/04_opening.md), and [`[EXECUTION]`](grammar/macroblocks/05_execution.md).
-  - [`grammar/substates/`](grammar/substates/00_substate_grammar.md): Single-dimension coordinate tags ([`[CAM]`](grammar/substates/tag_cam.md), [`[ACT]`](grammar/substates/tag_act.md), [`[DIAL]`](grammar/substates/tag_dialogue.md), [`[AUDIO]`](grammar/substates/tag_audio.md), [`[MUSIC]`](grammar/substates/tag_music.md), [`[BLOCK]`](grammar/substates/tag_block.md), [`[AXIS]`](grammar/substates/tag_axis.md), [`[FOCUS]`](grammar/substates/tag_focus.md), [`[LIGHT]`](grammar/substates/tag_light.md), [`[SPEED]`](grammar/substates/tag_speed.md), [`[PROP]`](grammar/substates/tag_prop.md), [`[CROWD]`](grammar/substates/tag_crowd.md), [`[ENV]`](grammar/substates/tag_env.md), [`[VFX]`](grammar/substates/tag_vfx.md), [`[TRANS]`](grammar/substates/tag_trans.md), [`[STATE]`](grammar/substates/tag_state.md), and [custom protocols](grammar/substates/tag_custom_protocol.md)).
+  - [`grammar/`](grammar/conceptual_model.md): Foundational theory with Macro-State transition grammar ($S_n = f(S_{n-1} \mid \text{STAGING})$), [block rules](grammar/block_rules.md), [execution staging](grammar/execution_director.md), [3-tier tag taxonomy](grammar/tag_taxonomy.md), [directorial workflows](grammar/directorial_workflows.md), and [script supervisor audit engine](grammar/script_supervisor_audit.md).
+  - [`grammar/macroblocks/`](grammar/macroblocks/intent.md): 1-to-1 dedicated specifications for [`[INTENT]`](grammar/macroblocks/intent.md), [`[LOGIC]`](grammar/macroblocks/logic.md), [`[AESTHETIC]`](grammar/macroblocks/aesthetic.md), [`[OPENING]`](grammar/macroblocks/opening.md), and [`[EXECUTION]`](grammar/macroblocks/execution.md).
+  - [`grammar/substates/`](grammar/substates/substate_grammar.md): Single-dimension coordinate tags ([`[CAM]`](grammar/substates/tag_cam.md), [`[ACT]`](grammar/substates/tag_act.md), [`[DIAL]`](grammar/substates/tag_dialogue.md), [`[AUDIO]`](grammar/substates/tag_audio.md), [`[MUSIC]`](grammar/substates/tag_music.md), [`[BLOCK]`](grammar/substates/tag_block.md), [`[AXIS]`](grammar/substates/tag_axis.md), [`[FOCUS]`](grammar/substates/tag_focus.md), [`[LIGHT]`](grammar/substates/tag_light.md), [`[SPEED]`](grammar/substates/tag_speed.md), [`[PROP]`](grammar/substates/tag_prop.md), [`[CROWD]`](grammar/substates/tag_crowd.md), [`[ENV]`](grammar/substates/tag_env.md), [`[VFX]`](grammar/substates/tag_vfx.md), [`[TRANS]`](grammar/substates/tag_trans.md), [`[STATE]`](grammar/substates/tag_state.md), and [custom protocols](grammar/substates/tag_custom_protocol.md)).
   - [`modules/`](modules/character_reference.md): Production modules extending the core specification for real-world production setups ([Seedance 2.5 inline syntax](modules/seedance25_syntax.md), [Character Reference bindings](modules/character_reference.md), [Video Continuation](modules/video_continuation.md), and [Token Mapping](modules/token_mapping.md)).
-  - [`scripts/`](scripts/00_rules_of_thumb_and_patterns.md): Passive reference gallery with verbatim production scripts and directorial theory breakdowns.
+  - [`scripts/`](scripts/rules_of_thumb.md): Passive reference gallery with verbatim production scripts and directorial theory breakdowns.
 - **Auteur Script Visual Renderer & Extension (`_extensions/auteur/`)**:
   - **Pandoc / Quarto Lua Filter (`_extensions/auteur/auteur.lua`)**: Converts raw ```` ```{.auteur} ```` code blocks into visual shooting boards with interactive Bootstrap 5 Staging modals (`[INTENT]`, `[LOGIC]`, `[AESTHETIC]`, `[OPENING]`), optional centered scene titles with rules, and dashed waterfall Execution shot cards ($1\text{ line} = 1\text{ macro-state card}$).
   - **Interactive Plain / Visual Toggle**: Built-in floating action button (`<i class="bi bi-code-slash"></i>`) allowing instant client-side switching between the interactive Visual Canvas and the raw Plain Script across all ```` ```auteur ```` blocks.
   - **Visual Design Tokens (`_extensions/auteur/auteur.css`)**: Capsule badge pills, dashed shot cards, bold `[TAG]` coordinate formatting, blue character entity highlight (`.auteur-char`) scoped strictly to explicit `@ref as <label>` staging declarations, and copy-script toolbar with light/dark theme parity.
   - **Examples Gallery Integration**: Upgraded Exhibits 1–4 to use the visual renderer while keeping plain-text scripts 100% copyable and toggleable.
-- **The 3 Core Pillars (Meta-Ontology) (`grammar/01_conceptual_model.md`, `grammar/02_block_rules.md`)**:
+- **The 3 Core Pillars (Meta-Ontology) (`grammar/conceptual_model.md`, `grammar/block_rules.md`)**:
   - Unified all blocks under **Intent** (The "Why" & Rules), **Aesthetic** (The World & Anchor), and **Execution** (The Kinetic Flow).
-- **Two Production Phases Architecture (`grammar/01_conceptual_model.md`, `grammar/02_block_rules.md`)**:
+- **Two Production Phases Architecture (`grammar/conceptual_model.md`, `grammar/block_rules.md`)**:
   - **Phase 1: STAGING (Pre-Production Setup)**: *"Before shooting, we setup the stage first."* All setup blocks (`[INTENT]`, `[LOGIC]`, `[AESTHETIC]`, `[OPENING]`, `[CHARACTERS]`, `[STAGE]`) before motion begins.
   - **Phase 2: EXECUTION (Kinetic Production / Rolling Camera)**: Active timeline blocks (`[EXECUTION]`, `[CONTINUITY PROTOCOL]`) where state transitions unfold ($S_n = f(S_{n-1} \mid \text{STAGING})$).
 - **The Open Block Principle ($B \in \mathcal{B}$) & Open Tag Extensibility**:
   - Formalized that the 5-Block scaffold and Core Triad tags are baseline defaults, allowing creators to declare custom Macro-Blocks ($B \in \mathcal{B}$) or custom Sub-State tags ($\tau \in \mathcal{T}$).
-- **Macro-Block vs. Sub-State Tag Disambiguation (`grammar/01_conceptual_model.md`, `grammar/02_block_rules.md`, `grammar/04_tag_taxonomy.md`, `grammar/substates/tag_block.md`)**:
+- **Macro-Block vs. Sub-State Tag Disambiguation (`grammar/conceptual_model.md`, `grammar/block_rules.md`, `grammar/tag_taxonomy.md`, `grammar/substates/tag_block.md`)**:
   - Formalized clear distinction between **Macro-Blocks** (standalone section headers) and **Sub-State Tags** (inline beat markers), explicitly disambiguating the spatial staging tag `[BLOCK]` from Macro-Block containers.
-- **Dedicated Script Supervisor Audit Engine (`grammar/06_script_supervisor_audit.md`)**:
+- **Dedicated Script Supervisor Audit Engine (`grammar/script_supervisor_audit.md`)**:
   - **4 Scene Topologies**: Context-aware continuity rules for *Continuous Real-Time*, *Parallel Cross-Cutting / Intercut*, *Discontinuous Montage / Trailer*, and *Spatial Journey / Portal*.
   - **5 Script Supervisor Audit Lenses**: Rigorous verification covering *Spatial & Axis*, *Temporal & State Progression*, *Prop & Inventory State Machine*, *Acoustic & Dialogue Architecture*, and *Block & Grammar Orthogonality*.
   - **Pre-Flight State Ledger**: Mental pre-visualization staging protocol for LLMs before line-by-line token generation.
@@ -51,11 +51,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Codified the **Before-and-After Narrative Invariant** (§ 6.4) and **Clean Web Typography Over Heavy Display Math** standards (§ 6.5) strictly in [`AGENTS.md`](AGENTS.md).
 
 ### Changed
-- **Directory Hierarchy Restructuring (`grammar/`, `modules/`, `scripts/`)**:
-  - Restructured repository folder hierarchy to align with directorial craft and modular state grammar:
-    - Renamed `core/` $\to$ `grammar/` (with `grammar/macroblocks/` and `grammar/substates/`).
-    - Renamed `extensions/` $\to$ `modules/` (dropping `ex_` file prefixes to `character_reference.md`, `seedance25_syntax.md`, `token_mapping.md`, `video_continuation.md`).
-    - Renamed `examples/` $\to$ `scripts/` (and pruned stale build artifacts in `examples/test_auteur_files/`).
+- **Prefix-Free Semantic File Naming & Directory Restructuring (`grammar/`, `modules/`, `scripts/`)**:
+  - Standardized the entire repository on 100% prefix-free semantic file naming:
+    - `grammar/` (`conceptual_model.md`, `block_rules.md`, `execution_director.md`, `tag_taxonomy.md`, `directorial_workflows.md`, `script_supervisor_audit.md`).
+    - `grammar/macroblocks/` (`intent.md`, `logic.md`, `aesthetic.md`, `opening.md`, `execution.md`).
+    - `grammar/substates/` (`substate_grammar.md`, `tag_*.md`).
+    - `modules/` (`character_reference.md`, `seedance25_syntax.md`, `token_mapping.md`, `video_continuation.md`).
+    - `scripts/` (`rules_of_thumb.md`, `baseline_cinema_script.md`, `seedance25_dialogue_script.md`, `video_continuation_script.md`, `token_mapping_script.md`).
+  - Streamlined Quarto navbar titles to compact labels (*Grammar*, *Blocks*, *Tags*, *Modules*, *Scripts*).
   - Synchronized all navigation trees in `_quarto.yml`, website landing page (`index.qmd`), master router (`README.md`), governance protocols (`AGENTS.md`, `FRAMEWORK_INTENT.md`), and intra-document relative links across all files.
 - **Homepage Specification Landing Page Refactor (`index.qmd`, `custom.css`)**:
   - Refactored `index.qmd` into a focused, noise-free technical standard landing page and specification router for AI filmmakers, creative technologists, and pipeline developers.

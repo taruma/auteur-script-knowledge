@@ -77,22 +77,22 @@ auteur-script-knowledge/
 ├── CHANGELOG.md                             # Version History & Release Notes
 ├── AGENTS.md                                # Persistent Workspace Briefing & AI Agent Context
 ├── grammar/                                 # ◄◄ 100% PURE THEORY & GRAMMAR
-│   ├── 01_conceptual_model.md               # S_n state vectors, s_i sub-states, inheritance S_n = f(S_{n-1} | STAGING)
-│   ├── 02_block_rules.md                    # 3 Pillars, Staging/Execution phases, Open Block Principle (B ∈ B)
-│   ├── 03_execution_director.md             # Visual blocking, 180° axis, continuity mandate, performance
-│   ├── 04_tag_taxonomy.md                   # 3-Tier taxonomy overview & Block vs. Tag disambiguation
-│   ├── 05_directorial_workflows.md          # Directorial workflows, density profiles, pipeline integration
-│   ├── 06_script_supervisor_audit.md        # 4 Scene topologies, 5 audit lenses, pre-flight state ledger, repair recipes
+│   ├── conceptual_model.md                  # S_n state vectors, s_i sub-states, inheritance S_n = f(S_{n-1} | STAGING)
+│   ├── block_rules.md                       # 3 Pillars, Staging/Execution phases, Open Block Principle (B ∈ B)
+│   ├── execution_director.md                # Visual blocking, 180° axis, continuity mandate, performance
+│   ├── tag_taxonomy.md                      # 3-Tier taxonomy overview & Block vs. Tag disambiguation
+│   ├── directorial_workflows.md             # Directorial workflows, density profiles, pipeline integration
+│   ├── script_supervisor_audit.md           # 4 Scene topologies, 5 audit lenses, pre-flight state ledger, repair recipes
 │   │
 │   ├── macroblocks/                         # ◄◄ MACRO CONTAINERS (1-to-1 Dedicated Block Specs)
-│   │   ├── 01_intent.md                     # Comprehensive specs for [INTENT] / [GOAL]
-│   │   ├── 02_logic.md                      # Comprehensive specs for [LOGIC] guardrails
-│   │   ├── 03_aesthetic.md                  # Comprehensive specs for [AESTHETIC] lookbook
-│   │   ├── 04_opening.md                    # Comprehensive specs for [OPENING] S_0 frame
-│   │   └── 05_execution.md                  # Comprehensive specs for [EXECUTION] timeline
+│   │   ├── intent.md                        # Comprehensive specs for [INTENT] / [GOAL]
+│   │   ├── logic.md                         # Comprehensive specs for [LOGIC] guardrails
+│   │   ├── aesthetic.md                     # Comprehensive specs for [AESTHETIC] lookbook
+│   │   ├── opening.md                       # Comprehensive specs for [OPENING] S_0 frame
+│   │   └── execution.md                     # Comprehensive specs for [EXECUTION] timeline
 │   │
 │   └── substates/                           # ◄◄ MICRO COORDINATES (1-to-1 Dedicated Tag Specs)
-│       ├── 00_substate_grammar.md           # Single-dimension law, chaining `->`, Core Triad & Open Tag Principle
+│       ├── substate_grammar.md              # Single-dimension law, chaining `->`, Core Triad & Open Tag Principle
 │       ├── tag_cam.md                       # [CAM]: Optics, shot sizes, moves, persistence ([CAM 01])
 │       ├── tag_act.md                       # [ACT]: Physical performance, micro-expressions, literal over literary
 │       ├── tag_dialogue.md                  # Spoken Dialogue: Speaker delivery, (O.S.)/(V.O.), [DIAL] optionality
@@ -116,11 +116,11 @@ auteur-script-knowledge/
 │   ├── token_mapping.md                     # Shorthand dictionaries: description -> TOKEN in [AESTHETIC]
 │   └── video_continuation.md                # Multi-clip continuation: @video1, [CONTINUITY PROTOCOL]
 └── scripts/                                 # ◄◄ PASSIVE REFERENCE GALLERY (Verbatim + Theory Analysis)
-    ├── 00_rules_of_thumb_and_patterns.md    # Do's & Don'ts: Tag syntax, Before/After writing, 5 line rhythms
-    ├── 01_baseline_cinema_script.md         # Verbatim baseline script (Found-footage horror) + theory breakdown
-    ├── 02_seedance25_dialogue_script.md     # Verbatim SD25 script ({dialogue}, <sfx>, (music)) + analysis
-    ├── 03_video_continuation_script.md      # Verbatim 2-Part multi-clip extension (@video1 continuation) + analysis
-    └── 04_token_mapping_script.md           # Verbatim script using LOC01, EV01 token lookups + analysis
+    ├── rules_of_thumb.md                    # Do's & Don'ts: Tag syntax, Before/After writing, 5 line rhythms
+    ├── baseline_cinema_script.md            # Verbatim baseline script (Found-footage horror) + theory breakdown
+    ├── seedance25_dialogue_script.md        # Verbatim SD25 script ({dialogue}, <sfx>, (music)) + analysis
+    ├── video_continuation_script.md         # Verbatim 2-Part multi-clip extension (@video1 continuation) + analysis
+    └── token_mapping_script.md              # Verbatim script using LOC01, EV01 token lookups + analysis
 ```
 
 ---
@@ -140,12 +140,12 @@ Production modules extend the platform-agnostic core baseline for multimodal inp
 
 ## 6. Directorial Workflows & Script Density Profiles
 
-As specified in [05_directorial_workflows.md](grammar/05_directorial_workflows.md), the framework supports distinct script density profiles depending on production requirements:
+As specified in [directorial_workflows.md](grammar/directorial_workflows.md), the framework supports distinct script density profiles depending on production requirements:
 
 - **Full Expanded Profile**: Uses explicit `[BLOCK]`, `[AXIS]`, and `[STATE IN/OUT]` tracking on all key beats for high-stakes continuity, complex spatial staging, or multi-character dialogue scenes.
 - **Concise Profile**: Condensed `[AESTHETIC]` descriptors and streamlined Macro-States for rapid prototyping.
 - **Tagless Profile**: Strips square brackets while preserving the exact `->` chronological pipeline flow.
-- **Diagnostic Audit Mode**: Delivers the script alongside an explicit **Script Supervisor Audit Report** evaluating the 4 scene topologies and 5 audit lenses defined in [06_script_supervisor_audit.md](grammar/06_script_supervisor_audit.md).
+- **Diagnostic Audit Mode**: Delivers the script alongside an explicit **Script Supervisor Audit Report** evaluating the 4 scene topologies and 5 audit lenses defined in [script_supervisor_audit.md](grammar/script_supervisor_audit.md).
 
 ---
 

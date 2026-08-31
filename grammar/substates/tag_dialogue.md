@@ -53,8 +53,8 @@ When the **Seedance 2.5 Syntax Module** is active, standard quotation marks are 
 
 ## 6. Related Directorial Theory & Coordinates
 
-- [00_substate_grammar.md](00_substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
-- [04_tag_taxonomy.md](../04_tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
+- [substate_grammar.md](substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
+- [tag_taxonomy.md](../tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
 - [tag_act.md](tag_act.md) — Character physical performance and micro-expression synchronization.
 - [tag_audio.md](tag_audio.md) — Tactile foley sound effects and acoustic layering.
 - [seedance25_syntax.md](../../modules/seedance25_syntax.md) — Native delimiter syntax overrides for dialogue (`{dialogue}`) and foley (`<sfx>`).

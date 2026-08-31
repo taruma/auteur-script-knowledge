@@ -4,12 +4,12 @@ project:
   brand: _brand.yml
   render:
     - index.qmd
-    - grammar/01_conceptual_model.md
-    - grammar/02_block_rules.md
-    - grammar/03_execution_director.md
-    - grammar/04_tag_taxonomy.md
-    - grammar/05_directorial_workflows.md
-    - grammar/06_script_supervisor_audit.md
+    - grammar/conceptual_model.md
+    - grammar/block_rules.md
+    - grammar/execution_director.md
+    - grammar/tag_taxonomy.md
+    - grammar/directorial_workflows.md
+    - grammar/script_supervisor_audit.md
     - grammar/macroblocks/*.md
     - grammar/substates/*.md
     - modules/*.md
@@ -31,16 +31,16 @@ website:
     left:
       - href: index.qmd
         text: Home
-      - href: grammar/01_conceptual_model.md
-        text: Core Theory
-      - href: grammar/macroblocks/01_intent.md
-        text: Macro-Blocks
-      - href: grammar/substates/00_substate_grammar.md
-        text: Sub-State Tags
+      - href: grammar/conceptual_model.md
+        text: Grammar
+      - href: grammar/macroblocks/intent.md
+        text: Blocks
+      - href: grammar/substates/substate_grammar.md
+        text: Tags
       - href: modules/character_reference.md
-        text: Production Modules
-      - href: scripts/00_rules_of_thumb_and_patterns.md
-        text: Examples
+        text: Modules
+      - href: scripts/rules_of_thumb.md
+        text: Scripts
   sidebar:
     style: "floating"
     search: true
@@ -51,33 +51,33 @@ website:
       - section: "1. Core Theory & Grammar"
         contents:
           - text: "01. Conceptual Model & State Math"
-            href: grammar/01_conceptual_model.md
+            href: grammar/conceptual_model.md
           - text: "02. Block Grammar & Orthogonality"
-            href: grammar/02_block_rules.md
+            href: grammar/block_rules.md
           - text: "03. Execution Engine & Directing"
-            href: grammar/03_execution_director.md
+            href: grammar/execution_director.md
           - text: "04. Tag Taxonomy Overview"
-            href: grammar/04_tag_taxonomy.md
+            href: grammar/tag_taxonomy.md
           - text: "05. Directorial Workflows"
-            href: grammar/05_directorial_workflows.md
+            href: grammar/directorial_workflows.md
           - text: "06. Script Supervisor Audit Engine"
-            href: grammar/06_script_supervisor_audit.md
+            href: grammar/script_supervisor_audit.md
       - section: "2. Macro-Block Specifications"
         contents:
           - text: "[INTENT] Global Objective"
-            href: grammar/macroblocks/01_intent.md
+            href: grammar/macroblocks/intent.md
           - text: "[LOGIC] Physical Guardrails"
-            href: grammar/macroblocks/02_logic.md
+            href: grammar/macroblocks/logic.md
           - text: "[AESTHETIC] Sensory Lookbook"
-            href: grammar/macroblocks/03_aesthetic.md
+            href: grammar/macroblocks/aesthetic.md
           - text: "[OPENING] First-Frame Canvas"
-            href: grammar/macroblocks/04_opening.md
+            href: grammar/macroblocks/opening.md
           - text: "[EXECUTION] Timeline Engine"
-            href: grammar/macroblocks/05_execution.md
+            href: grammar/macroblocks/execution.md
       - section: "3. Sub-State Coordinate Tags"
         contents:
           - text: "00. Sub-State Grammar"
-            href: grammar/substates/00_substate_grammar.md
+            href: grammar/substates/substate_grammar.md
           - text: "[CAM] Optics, Moves & Persistence"
             href: grammar/substates/tag_cam.md
           - text: "[ACT] Physical Performance"
@@ -125,15 +125,15 @@ website:
       - section: "5. Reference Examples Gallery"
         contents:
           - text: "Rules of Thumb & Line Patterns"
-            href: scripts/00_rules_of_thumb_and_patterns.md
+            href: scripts/rules_of_thumb.md
           - text: "Exhibit 1: Baseline Cinema (Horror POV)"
-            href: scripts/01_baseline_cinema_script.md
+            href: scripts/baseline_cinema_script.md
           - text: "Exhibit 2: Seedance 2.5 Dialogue (Laundromat)"
-            href: scripts/02_seedance25_dialogue_script.md
+            href: scripts/seedance25_dialogue_script.md
           - text: "Exhibit 3: Video Continuation (Auditorium)"
-            href: scripts/03_video_continuation_script.md
+            href: scripts/video_continuation_script.md
           - text: "Exhibit 4: Token Mapping (Symmetrical Comedy)"
-            href: scripts/04_token_mapping_script.md
+            href: scripts/token_mapping_script.md
       - section: "Release Notes"
         contents:
           - text: "Changelog (v0.1.0)"

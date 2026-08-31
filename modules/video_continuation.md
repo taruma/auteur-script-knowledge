@@ -46,8 +46,8 @@ When continuing from a source video reference (`@video1`), the standard 5-block 
 
 ## 4. Directorial Integration & Reference Exhibits
 
-- [01_intent.md](../grammar/macroblocks/01_intent.md) — Structural block specification for `[INTENT]` and continuation declarations.
-- [02_block_rules.md](../grammar/02_block_rules.md) — Open Block registry and optional `[CONTINUITY PROTOCOL]` block mapping.
+- [intent.md](../grammar/macroblocks/intent.md) — Structural block specification for `[INTENT]` and continuation declarations.
+- [block_rules.md](../grammar/block_rules.md) — Open Block registry and optional `[CONTINUITY PROTOCOL]` block mapping.
 - [tag_state.md](../grammar/substates/tag_state.md) — Boundary condition locks (`[STATE IN]` / `[STATE OUT]`) for clip handoffs.
-- [03_video_continuation_script.md](../scripts/03_video_continuation_script.md) — Complete verified production exhibit with 2-part sequence continuation.
+- [video_continuation_script.md](../scripts/video_continuation_script.md) — Complete verified production exhibit with 2-part sequence continuation.
 

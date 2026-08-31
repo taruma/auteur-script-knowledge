@@ -154,8 +154,8 @@ When the creator explicitly requests an audit using commands such as *"Audit"*, 
 
 ## 6. Related Directorial Theory & Reference Exhibits
 
-- [01_conceptual_model.md](01_conceptual_model.md) — Foundational state math ($S_n = f(S_{n-1})$) and directorial terminology.
-- [02_block_rules.md](02_block_rules.md) — Macro-Block grammar, staging vs. execution phases, and orthogonality principles.
-- [03_execution_director.md](03_execution_director.md) — Directorial staging, repetition mandate, and literal-over-literary translation.
-- [05_directorial_workflows.md](05_directorial_workflows.md) — Script density profiles and diagnostic audit execution.
-- [00_rules_of_thumb_and_patterns.md](../scripts/00_rules_of_thumb_and_patterns.md) — Practical directorial rules of thumb and verified pattern library.
+- [conceptual_model.md](conceptual_model.md) — Foundational state math ($S_n = f(S_{n-1})$) and directorial terminology.
+- [block_rules.md](block_rules.md) — Macro-Block grammar, staging vs. execution phases, and orthogonality principles.
+- [execution_director.md](execution_director.md) — Directorial staging, repetition mandate, and literal-over-literary translation.
+- [directorial_workflows.md](directorial_workflows.md) — Script density profiles and diagnostic audit execution.
+- [rules_of_thumb.md](../scripts/rules_of_thumb.md) — Practical directorial rules of thumb and verified pattern library.

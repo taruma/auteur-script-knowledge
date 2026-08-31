@@ -47,9 +47,9 @@
 
 ## 5. Related Directorial Theory & Coordinates
 
-- [00_substate_grammar.md](00_substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
-- [04_tag_taxonomy.md](../04_tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
-- [03_aesthetic.md](../macroblocks/03_aesthetic.md) — Static lookbook and baseline prop descriptions.
+- [substate_grammar.md](substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
+- [tag_taxonomy.md](../tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
+- [aesthetic.md](../macroblocks/aesthetic.md) — Static lookbook and baseline prop descriptions.
 - [tag_act.md](tag_act.md) — Character physical grip and hand-specific prop manipulation.
 - [tag_audio.md](tag_audio.md) — Tactile foley sound impacts tied to mechanical prop behavior.
 

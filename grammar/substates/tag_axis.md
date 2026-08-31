@@ -51,9 +51,9 @@ Place `[AXIS]` right next to `[CAM]` at the start of the line:
 
 ## 6. Related Directorial Theory & Coordinates
 
-- [00_substate_grammar.md](00_substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
-- [04_tag_taxonomy.md](../04_tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
-- [03_execution_director.md](../03_execution_director.md) — Spatial continuity, line of action, and motivated axis crossing theory.
+- [substate_grammar.md](substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
+- [tag_taxonomy.md](../tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
+- [execution_director.md](../execution_director.md) — Spatial continuity, line of action, and motivated axis crossing theory.
 - [tag_cam.md](tag_cam.md) — Camera optics, vantage point, and rig placement.
 - [tag_block.md](tag_block.md) — Spatial subject staging across frame and depth layers.
 

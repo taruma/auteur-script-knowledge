@@ -51,7 +51,7 @@ Custom tags inherit all baseline Sub-State grammar rules:
 
 ## 5. Related Directorial Theory & Coordinates
 
-- [00_substate_grammar.md](00_substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and the Open Tag Principle.
-- [04_tag_taxonomy.md](../04_tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
-- [01_conceptual_model.md](../01_conceptual_model.md) — Open Block and Open Tag architecture ($\tau \in \mathcal{T}$).
+- [substate_grammar.md](substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and the Open Tag Principle.
+- [tag_taxonomy.md](../tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
+- [conceptual_model.md](../conceptual_model.md) — Open Block and Open Tag architecture ($\tau \in \mathcal{T}$).
 

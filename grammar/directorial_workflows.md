@@ -67,7 +67,7 @@ Merges multiple adjacent Sub-States of the same category within a single Macro-S
 
 Prior to dispatching an Auteur Script to a reasoning-based video generation engine:
 
-1. **Pre-Flight State Ledger Construction**: Internally map the scene topology (Continuous Real-Time, Cross-Cut, Montage, Spatial Journey), 180° line of action, and prop matrix as defined in [06_script_supervisor_audit.md](06_script_supervisor_audit.md).
+1. **Pre-Flight State Ledger Construction**: Internally map the scene topology (Continuous Real-Time, Cross-Cut, Montage, Spatial Journey), 180° line of action, and prop matrix as defined in [script_supervisor_audit.md](script_supervisor_audit.md).
 2. **Automated Audit Execution**: Verify the script against the **5 Script Supervisor Audit Lenses**:
    - *Lens 1: Spatial Geography, Axis & Optics*
    - *Lens 2: Temporal Logic, Framerate & Physical Degradation*

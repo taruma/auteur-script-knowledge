@@ -58,8 +58,8 @@ Multiple `[ACT]` tags can be chained sequentially to direct micro-beats within t
 
 ## 6. Related Directorial Theory & Coordinates
 
-- [00_substate_grammar.md](00_substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
-- [04_tag_taxonomy.md](../04_tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
+- [substate_grammar.md](substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
+- [tag_taxonomy.md](../tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
 - [tag_dialogue.md](tag_dialogue.md) — Spoken dialogue and vocal delivery modifiers.
 - [tag_block.md](tag_block.md) — Spatial placement and depth staging coordinates (`FG/MG/BG`).
 - [tag_prop.md](tag_prop.md) — Object mechanics and physical prop state transformations.

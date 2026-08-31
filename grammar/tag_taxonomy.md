@@ -23,7 +23,7 @@ Tags define categorical boundaries for Sub-States inside the `[EXECUTION]` block
 
 For the in-depth specification of each tag coordinate, refer to `substates/`:
 
-- [00_substate_grammar.md](substates/00_substate_grammar.md) — Sub-State single-dimension law, chaining `->`, Core Triad, and open tag principle.
+- [substate_grammar.md](substates/substate_grammar.md) — Sub-State single-dimension law, chaining `->`, Core Triad, and open tag principle.
 - [tag_cam.md](substates/tag_cam.md) — `[CAM]` optics, shot sizes, camera moves, and named persistence (`[CAM 01]`).
 - [tag_act.md](substates/tag_act.md) — `[ACT]` physical performance, micro-expressions, and "Literal over Literary" rules.
 - [tag_dialogue.md](substates/tag_dialogue.md) — Spoken dialogue, speaker delivery modifiers, `(O.S.)` / `(V.O.)`, and `[DIAL]` optionality.

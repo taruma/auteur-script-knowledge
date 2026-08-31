@@ -46,9 +46,9 @@ Do not force `[STATE IN]` or `[STATE OUT]` on simple, single-subject beats. Depl
 
 ## 5. Related Directorial Theory & Coordinates
 
-- [00_substate_grammar.md](00_substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
-- [04_tag_taxonomy.md](../04_tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
-- [01_conceptual_model.md](../01_conceptual_model.md) — Mathematical state transitions ($S_n = f(S_{n-1})$) and state inheritance.
+- [substate_grammar.md](substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
+- [tag_taxonomy.md](../tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
+- [conceptual_model.md](../conceptual_model.md) — Mathematical state transitions ($S_n = f(S_{n-1})$) and state inheritance.
 - [tag_trans.md](tag_trans.md) — In-camera continuous transitions and match cuts.
 - [video_continuation.md](../../modules/video_continuation.md) — Multi-clip video continuation protocol relying on boundary state handoffs.
 

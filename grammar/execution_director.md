@@ -84,9 +84,9 @@ In the baseline Auteur Script grammar:
 
 ## 7. Related Directorial Specifications & Workflows
 
-- [05_execution.md](macroblocks/05_execution.md) — Structural block specifications and formatting rules for `[EXECUTION]`.
-- [04_tag_taxonomy.md](04_tag_taxonomy.md) — Full 3-tier taxonomy of Sub-State coordinates.
-- [05_directorial_workflows.md](05_directorial_workflows.md) — Density profiles (Full, Concise, Tagless) and workflow integration.
-- [06_script_supervisor_audit.md](06_script_supervisor_audit.md) — Pre-flight audit lenses and continuity verification.
+- [execution.md](macroblocks/execution.md) — Structural block specifications and formatting rules for `[EXECUTION]`.
+- [tag_taxonomy.md](tag_taxonomy.md) — Full 3-tier taxonomy of Sub-State coordinates.
+- [directorial_workflows.md](directorial_workflows.md) — Density profiles (Full, Concise, Tagless) and workflow integration.
+- [script_supervisor_audit.md](script_supervisor_audit.md) — Pre-flight audit lenses and continuity verification.
 - [tag_block.md](substates/tag_block.md) & [tag_axis.md](substates/tag_axis.md) — Spatial blocking and 180° line-of-action coordinates.
 

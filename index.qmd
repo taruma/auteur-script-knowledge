@@ -308,16 +308,16 @@ Whether you are writing your first scene, auditing continuity for a complex sequ
 
 Before writing prompts, understanding the underlying state machine and coordinate grammar helps untangle mental staging:
 
-- **State Model & Directorial Engine**: Explore the mathematical foundation ($S_n = f(S_{n-1} \mid \text{STAGING})$) in the [Conceptual Model](grammar/01_conceptual_model.md), understand state staging in the [Execution Director](grammar/03_execution_director.md), adapt your scripting density with [Directorial Workflows](grammar/05_directorial_workflows.md), and audit continuity with the [Script Supervisor Audit Engine](grammar/06_script_supervisor_audit.md).
-- **Macro-Block Containers**: Learn how to isolate pre-production setup from active shooting across the 5 core blocks—defining narrative goals in [`[INTENT]`](grammar/macroblocks/01_intent.md), physical guardrails in [`[LOGIC]`](grammar/macroblocks/02_logic.md), world lookbooks in [`[AESTHETIC]`](grammar/macroblocks/03_aesthetic.md), starting frames in [`[OPENING]`](grammar/macroblocks/04_opening.md), and timeline state engines in [`[EXECUTION]`](grammar/macroblocks/05_execution.md).
-- **Sub-State Coordinate System**: Master the atomic coordinate grammar chaining single-dimension tags. The framework centers on a foundational triad—camera optics ([`[CAM]`](grammar/substates/tag_cam.md)), physical actor performance ([`[ACT]`](grammar/substates/tag_act.md)), and tactile sound design ([`[AUDIO]`](grammar/substates/tag_audio.md))—with optional coordinates available when a scene requires specialized control. Explore the [Sub-State Grammar](grammar/substates/00_substate_grammar.md).
+- **State Model & Directorial Engine**: Explore the mathematical foundation ($S_n = f(S_{n-1} \mid \text{STAGING})$) in the [Conceptual Model](grammar/conceptual_model.md), understand state staging in the [Execution Director](grammar/execution_director.md), adapt your scripting density with [Directorial Workflows](grammar/directorial_workflows.md), and audit continuity with the [Script Supervisor Audit Engine](grammar/script_supervisor_audit.md).
+- **Macro-Block Containers**: Learn how to isolate pre-production setup from active shooting across the 5 core blocks—defining narrative goals in [`[INTENT]`](grammar/macroblocks/intent.md), physical guardrails in [`[LOGIC]`](grammar/macroblocks/logic.md), world lookbooks in [`[AESTHETIC]`](grammar/macroblocks/aesthetic.md), starting frames in [`[OPENING]`](grammar/macroblocks/opening.md), and timeline state engines in [`[EXECUTION]`](grammar/macroblocks/execution.md).
+- **Sub-State Coordinate System**: Master the atomic coordinate grammar chaining single-dimension tags. The framework centers on a foundational triad—camera optics ([`[CAM]`](grammar/substates/tag_cam.md)), physical actor performance ([`[ACT]`](grammar/substates/tag_act.md)), and tactile sound design ([`[AUDIO]`](grammar/substates/tag_audio.md))—with optional coordinates available when a scene requires specialized control. Explore the [Sub-State Grammar](grammar/substates/substate_grammar.md).
 
 ### 2. Production Modules & Reference Exhibits
 
 Once the universal blueprint is staged, practical production modules extend the specification for real-world production setups:
 
 - **Production Modules**: Bind multimodal character references using [Character Reference (`@actor`)](modules/character_reference.md), leverage native platform dialogue with [Seedance 2.5 Syntax (`{ }`, `< >`)](modules/seedance25_syntax.md), optimize token limits via [Aesthetic Token Mapping (`LOC01`)](modules/token_mapping.md), and chain multiple generated shots with [Video Continuation (`@video1`)](modules/video_continuation.md).
-- **Reference Examples Gallery**: Study verified production scripts with line-by-line directorial breakdowns—from foundational principles in [Rules of Thumb](scripts/00_rules_of_thumb_and_patterns.md) to complete scene blueprints like the [Baseline Horror POV](scripts/01_baseline_cinema_script.md) and [Laundromat Dialogue](scripts/02_seedance25_dialogue_script.md).
+- **Reference Examples Gallery**: Study verified production scripts with line-by-line directorial breakdowns—from foundational principles in [Rules of Thumb](scripts/rules_of_thumb.md) to complete scene blueprints like the [Baseline Horror POV](scripts/baseline_cinema_script.md) and [Laundromat Dialogue](scripts/seedance25_dialogue_script.md).
 
 Each module in the knowledge base is self-contained and composable. You can adopt the high-level macro-blocks immediately in your day-to-day prompting, or dive deep into the sub-state coordinates when your scene demands fine-grained physical choreography.
 
@@ -327,5 +327,5 @@ Each module in the knowledge base is self-contained and composable. You can adop
 
 If you are exploring Auteur Script for the first time:
 
-- **Understand the Mental Model**: Start with the [Conceptual Model](grammar/01_conceptual_model.md) to see how pre-production staging and state transitions work.
-- **See Battle-Tested Blueprints**: Jump straight into the [Reference Examples Gallery](scripts/00_rules_of_thumb_and_patterns.md) to explore verified, full-length production prompts.
+- **Understand the Mental Model**: Start with the [Conceptual Model](grammar/conceptual_model.md) to see how pre-production staging and state transitions work.
+- **See Battle-Tested Blueprints**: Jump straight into the [Reference Examples Gallery](scripts/rules_of_thumb.md) to explore verified, full-length production prompts.

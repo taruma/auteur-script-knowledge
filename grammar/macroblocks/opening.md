@@ -119,9 +119,9 @@ $$\text{[OPENING]} \equiv S_0 \implies S_1 = f(S_0 \mid \text{STAGING})$$
 
 ## 10. Related Directorial Specifications
 
-- [02_block_rules.md](../02_block_rules.md) — Macro-Block grammar, staging vs. execution phases, and orthogonality.
-- [01_conceptual_model.md](../01_conceptual_model.md) — Conceptual model, first-frame anchor math ($S_0$), and state inheritance.
-- [03_aesthetic.md](03_aesthetic.md) — Static lookbook and sensory world-building preceding `[OPENING]`.
-- [05_execution.md](05_execution.md) — Dynamic execution timeline inheriting $S_0$ on Line 1.
-- [01_baseline_cinema_script.md](../../scripts/01_baseline_cinema_script.md) — Verified production exhibit demonstrating `[OPENING]` anchor composition.
+- [block_rules.md](../block_rules.md) — Macro-Block grammar, staging vs. execution phases, and orthogonality.
+- [conceptual_model.md](../conceptual_model.md) — Conceptual model, first-frame anchor math ($S_0$), and state inheritance.
+- [aesthetic.md](aesthetic.md) — Static lookbook and sensory world-building preceding `[OPENING]`.
+- [execution.md](execution.md) — Dynamic execution timeline inheriting $S_0$ on Line 1.
+- [baseline_cinema_script.md](../../scripts/baseline_cinema_script.md) — Verified production exhibit demonstrating `[OPENING]` anchor composition.
 

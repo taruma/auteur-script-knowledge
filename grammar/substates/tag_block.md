@@ -51,9 +51,9 @@ Apply `[BLOCK]` whenever:
 
 ## 5. Related Directorial Theory & Coordinates
 
-- [00_substate_grammar.md](00_substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
-- [04_tag_taxonomy.md](../04_tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
-- [03_execution_director.md](../03_execution_director.md) — Directorial staging theory, visual blocking, and screen geography.
+- [substate_grammar.md](substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
+- [tag_taxonomy.md](../tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
+- [execution_director.md](../execution_director.md) — Directorial staging theory, visual blocking, and screen geography.
 - [tag_axis.md](tag_axis.md) — 180° line-of-action alignment and screen direction.
 - [tag_crowd.md](tag_crowd.md) — Background crowd extras choreography and secondary staging.
 - [tag_act.md](tag_act.md) — Character physical performance executing inside the staged block.

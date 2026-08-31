@@ -46,8 +46,8 @@
 
 ## 5. Related Directorial Theory & Coordinates
 
-- [00_substate_grammar.md](00_substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
-- [04_tag_taxonomy.md](../04_tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
+- [substate_grammar.md](substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
+- [tag_taxonomy.md](../tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
 - [tag_act.md](tag_act.md) — Primary actor performance isolated from background crowds.
 - [tag_block.md](tag_block.md) — Spatial staging and background depth layering (`BG`).
 - [tag_env.md](tag_env.md) — Atmospheric environmental conditions and ambient physics.

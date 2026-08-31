@@ -81,11 +81,11 @@ Each block extends the context established in preceding blocks without redundant
 
 For the comprehensive, audit-ready specification of each individual baseline block, refer to the dedicated documents in `macroblocks/`:
 
-- [01_intent.md](macroblocks/01_intent.md) — Specifications for `[INTENT]` / `[GOAL]`.
-- [02_logic.md](macroblocks/02_logic.md) — Specifications for `[LOGIC]` guardrails.
-- [03_aesthetic.md](macroblocks/03_aesthetic.md) — Specifications for `[AESTHETIC]` lookbook and `label: value` syntax.
-- [04_opening.md](macroblocks/04_opening.md) — Specifications for `[OPENING]` first-frame anchor ($S_0$).
-- [05_execution.md](macroblocks/05_execution.md) — Specifications for `[EXECUTION]` state-transition timeline.
+- [intent.md](macroblocks/intent.md) — Specifications for `[INTENT]` / `[GOAL]`.
+- [logic.md](macroblocks/logic.md) — Specifications for `[LOGIC]` guardrails.
+- [aesthetic.md](macroblocks/aesthetic.md) — Specifications for `[AESTHETIC]` lookbook and `label: value` syntax.
+- [opening.md](macroblocks/opening.md) — Specifications for `[OPENING]` first-frame anchor ($S_0$).
+- [execution.md](macroblocks/execution.md) — Specifications for `[EXECUTION]` state-transition timeline.
 
 ---
 

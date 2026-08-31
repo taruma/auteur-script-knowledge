@@ -71,9 +71,9 @@ This script is a masterclass in **subtle dramatic dialogue coverage, camera pers
   - `[CAM 02]`: Low-angle close-up focused on hands and the key transfer.
   - `[CAM 03]`: Over-the-shoulder reverse looking past Felix to Samira.
 - **Why It Works**: Numbered camera anchors hold lens perspective and spatial placement across edits, eliminating angle drifting.
-- **Theory Connection**: See [tag_cam.md](../grammar/substates/tag_cam.md) and [01_conceptual_model.md](../grammar/01_conceptual_model.md).
+- **Theory Connection**: See [tag_cam.md](../grammar/substates/tag_cam.md) and [conceptual_model.md](../grammar/conceptual_model.md).
 
 ### 4. Multi-Line Cognitive Pacing
 - **Pattern**: Multiple consecutive lines share `[CAM 01]` to pace out silent emotional beats (staring forward $\to$ sighing $\to$ blinking $\to$ posture shift).
 - **Why It Works**: Breaks subtle micro-expressions into digestible lines for **human visual pre-visualization** without forcing unwanted camera cuts.
-- **Theory Connection**: See [01_conceptual_model.md](../grammar/01_conceptual_model.md) and [05_execution.md](../grammar/macroblocks/05_execution.md).
+- **Theory Connection**: See [conceptual_model.md](../grammar/conceptual_model.md) and [execution.md](../grammar/macroblocks/execution.md).

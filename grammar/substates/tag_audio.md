@@ -47,8 +47,8 @@ When the **Seedance 2.5 Syntax Module** is active, `[AUDIO]` and `[SFX]` tags ar
 
 ## 6. Related Directorial Theory & Coordinates
 
-- [00_substate_grammar.md](00_substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
-- [04_tag_taxonomy.md](../04_tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
+- [substate_grammar.md](substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
+- [tag_taxonomy.md](../tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
 - [tag_music.md](tag_music.md) — Non-diegetic score and instrumental motifs isolated from tactile foley.
 - [tag_dialogue.md](tag_dialogue.md) — Spoken character dialogue and vocal delivery.
 - [tag_env.md](tag_env.md) — Atmospheric environmental acoustics (wind, rain, thunder).
