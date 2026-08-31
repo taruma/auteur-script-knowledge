@@ -34,7 +34,9 @@ When modern video models gained reasoning layers, something fundamental shifted:
 ::: {.callout-warning appearance="simple"}
 ## Early Development & Active Experimentation
 
-This specification is in **very early, experimental development**. As generative video models evolve and new techniques are discovered through continuous trial and error, concepts, tag specifications, and examples are actively shifting and being refined. You may encounter frequent changes or temporary inconsistencies across documents.
+This specification is in **very early, experimental development**. As generative video models evolve and new techniques are discovered through continuous trial and error, concepts, tag specifications, and examples are actively shifting and being refined.
+
+Additionally, this project was originally authored as an internal AI agent skill before being transitioned into an open knowledge base. During this ongoing refactoring, you may encounter formatting structures or phrasing across some documents that reflect their agent-skill origins rather than a standard documentation site.
 
 To follow real-time updates, production experiments, and insights—or to ask questions and share feedback—connect with me on X: [**@tarumainfo**](https://x.com/tarumainfo){target="_blank"}.
 :::

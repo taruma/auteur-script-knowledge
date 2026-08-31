@@ -58,7 +58,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Replaced misleading *"Platform Extensions"* and *"Platform Adapters"* terminology across navigation manifests (`_quarto.yml`), home roadmap (`index.qmd`), master router (`README.md`), intent matrix (`FRAMEWORK_INTENT.md`), and agent governance (`AGENTS.md`) with **Production Modules**.
   - Formally categorized the operational layer into practical filmmaking modules (Multimodal Reference Binding `@actor`, Context Token Dictionaries `LOC01`, Multi-Clip Continuous Pipelines `@video1`, and Native Syntax Adapters) rather than narrow platform-specific hacks.
   - Replaced the redundant reading pathways tabset with a streamlined **Where to Start** closing section linking directly to the Conceptual Model and Reference Examples Gallery.
-  - Added an early experimental development disclaimer and community connection callout linking to Taruma on X ([**@tarumainfo**](https://x.com/tarumainfo)) for real-time updates, questions, and insights.
+  - Added an early experimental development disclaimer, skill-to-knowledge-base migration note, and community connection callout linking to Taruma on X ([**@tarumainfo**](https://x.com/tarumainfo)) for real-time updates, questions, and insights.
   - Replaced clunky LaTeX display equations with a responsive, modern **Workflow Pipeline Banner** component (`.workflow-pipeline`).
   - Added seamless **before and after narrative paragraphs** to every visual card, illustration, and video exhibit.
 - **Homepage Production Exhibit Showcase (`index.qmd`, `custom.css`)**:
