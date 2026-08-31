@@ -21,7 +21,7 @@ This document establishes the collaboration protocol, architectural evaluation l
 
 > [!IMPORTANT]
 > **Mandatory `FRAMEWORK_INTENT.md` & `core/` Ground-Truth Verification**:
-> In **every interaction**, before discussing concepts, answering theoretical questions, proposing structural changes, or authoring documentation, the AI agent **MUST actively inspect and verify against [`FRAMEWORK_INTENT.md`](file:///e:/_github/auteur-script-knowledge/FRAMEWORK_INTENT.md)** (the core thesis, human pre-visualization North Star, and negative boundary matrix) and the current active theory files in **`core/`** (`01_conceptual_model.md`, `02_block_rules.md`, `03_execution_director.md`, `04_tag_taxonomy.md`, `05_directorial_workflows.md`, `06_script_supervisor_audit.md`).
+> In **every interaction**, before discussing concepts, answering theoretical questions, proposing structural changes, or authoring documentation, the AI agent **MUST actively inspect and verify against [`FRAMEWORK_INTENT.md`](FRAMEWORK_INTENT.md)** (the core thesis, human pre-visualization North Star, and negative boundary matrix) and the current active theory files in **`core/`** (`01_conceptual_model.md`, `02_block_rules.md`, `03_execution_director.md`, `04_tag_taxonomy.md`, `05_directorial_workflows.md`, `06_script_supervisor_audit.md`).
 > The framework evolves rapidly; **never rely on static assumptions, cached memory, or unverified priors.**
 
 ### Layer Responsibility Matrix
@@ -43,7 +43,7 @@ This document establishes the collaboration protocol, architectural evaluation l
 
 ## 3. The Co-Architect's Conceptual Evaluation Toolkit
 
-When collaborating with Taruma to debate, refine, or introduce new concepts, tags, or blocks, always test against the 6 criteria in [`FRAMEWORK_INTENT.md`](file:///e:/_github/auteur-script-knowledge/FRAMEWORK_INTENT.md):
+When collaborating with Taruma to debate, refine, or introduce new concepts, tags, or blocks, always test against the 6 criteria in [`FRAMEWORK_INTENT.md`](FRAMEWORK_INTENT.md):
 
 1. **The Single-Dimension Test**: Does a proposed Sub-State tag govern strictly one isolated physical or optical dimension? If a tag tries to govern both camera optics and physical performance, reject or split it.
 2. **The Orthogonality & Block Extension Test**: Does a new Macro-Block add distinct, non-overlapping information? Does it extend preceding context cleanly without repeating static data (e.g., wardrobe defined in `[AESTHETIC]` must not be restated in `[OPENING]`)?
@@ -58,7 +58,7 @@ When collaborating with Taruma to debate, refine, or introduce new concepts, tag
 
 ### Workflow A: Brainstorming & Concept Evolution
 When discussing new framework features or architectural pivots with Taruma:
-1. **Consult Ground-Truth Intent**: Review [`FRAMEWORK_INTENT.md`](file:///e:/_github/auteur-script-knowledge/FRAMEWORK_INTENT.md) to anchor decisions in the core thesis, boundary matrix, and 6-point litmus test.
+1. **Consult Ground-Truth Intent**: Review [`FRAMEWORK_INTENT.md`](FRAMEWORK_INTENT.md) to anchor decisions in the core thesis, boundary matrix, and 6-point litmus test.
 2. **Verify Active Theory**: Read relevant files in `core/` to understand current state mathematics and taxonomy.
 3. **Socratic Stress-Testing**: Probe edge cases, potential ambiguities, or conflicts with existing tags/blocks.
 4. **Formalize into State Math**: Structure the creative intuition into formal state transformations ($S_{n-1} \mapsto S_n$) and clear directorial terminology.
