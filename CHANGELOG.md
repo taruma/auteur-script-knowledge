@@ -25,8 +25,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - [`examples/`](examples/00_rules_of_thumb_and_patterns.md): Passive reference gallery with verbatim production scripts and directorial theory breakdowns.
 - **Auteur Script Visual Renderer & Extension (`_extensions/auteur/`)**:
   - **Pandoc / Quarto Lua Filter (`_extensions/auteur/auteur.lua`)**: Converts raw ```` ```{.auteur} ```` code blocks into visual shooting boards with interactive Bootstrap 5 Staging modals (`[INTENT]`, `[LOGIC]`, `[AESTHETIC]`, `[OPENING]`), optional centered scene titles with rules, and dashed waterfall Execution shot cards ($1\text{ line} = 1\text{ macro-state card}$).
-  - **Visual Design Tokens (`custom.css`)**: Capsule badge pills, dashed shot cards, bold `[TAG]` coordinate formatting, and copy-script toolbar with light/dark theme parity.
-  - **Examples Gallery Integration**: Upgraded Exhibits 1–4 to use the visual renderer while keeping plain-text scripts 100% copyable.
+  - **Interactive Plain / Visual Toggle**: Built-in floating action button (`<i class="bi bi-code-slash"></i>`) allowing instant client-side switching between the interactive Visual Canvas and the raw Plain Script across all ```` ```auteur ```` blocks.
+  - **Visual Design Tokens (`_extensions/auteur/auteur.css`)**: Capsule badge pills, dashed shot cards, bold `[TAG]` coordinate formatting, and copy-script toolbar with light/dark theme parity.
+  - **Examples Gallery Integration**: Upgraded Exhibits 1–4 to use the visual renderer while keeping plain-text scripts 100% copyable and toggleable.
 - **The 3 Core Pillars (Meta-Ontology) (`core/01_conceptual_model.md`, `core/02_block_rules.md`)**:
   - Unified all blocks under **Intent** (The "Why" & Rules), **Aesthetic** (The World & Anchor), and **Execution** (The Kinetic Flow).
 - **Two Production Phases Architecture (`core/01_conceptual_model.md`, `core/02_block_rules.md`)**:

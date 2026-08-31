@@ -270,10 +270,15 @@ function CodeBlock(cb)
   -- Hidden textarea for copy functionality
   table.insert(html, '  <textarea class="auteur-raw-script" style="display:none;">' .. escape_html(raw_script) .. '</textarea>')
 
-  -- Floating Overlay Copy Button (Icon-only, visible on hover)
-  table.insert(html, '  <button type="button" class="btn btn-sm auteur-copy-btn" onclick="navigator.clipboard.writeText(this.closest(\'.auteur-canvas-wrapper\').querySelector(\'.auteur-raw-script\').value); const btn=this; btn.innerHTML=\'<i class=&quot;bi bi-check-lg&quot;></i>\'; btn.classList.add(\'copied\'); setTimeout(() => { btn.innerHTML=\'<i class=&quot;bi bi-clipboard&quot;></i>\'; btn.classList.remove(\'copied\'); }, 2000);" title="Copy raw script" aria-label="Copy raw script">')
-  table.insert(html, '    <i class="bi bi-clipboard"></i>')
-  table.insert(html, '  </button>')
+  -- Floating Overlay Actions Group (Toggle View & Copy Script)
+  table.insert(html, '  <div class="auteur-action-group">')
+  table.insert(html, '    <button type="button" class="btn btn-sm auteur-action-btn auteur-toggle-btn" onclick="const w=this.closest(\'.auteur-canvas-wrapper\'); w.classList.toggle(\'plain-mode\'); const isPlain=w.classList.contains(\'plain-mode\'); this.title=isPlain?\'Switch to Visual Canvas\':\'Switch to Plain Script\'; this.setAttribute(\'aria-label\', this.title); const icon=this.querySelector(\'i\'); if(isPlain){ icon.className=\'bi bi-layout-text-window-reverse\'; } else { icon.className=\'bi bi-code-slash\'; }" title="Switch to Plain Script" aria-label="Switch to Plain Script">')
+  table.insert(html, '      <i class="bi bi-code-slash"></i>')
+  table.insert(html, '    </button>')
+  table.insert(html, '    <button type="button" class="btn btn-sm auteur-action-btn auteur-copy-btn" onclick="navigator.clipboard.writeText(this.closest(\'.auteur-canvas-wrapper\').querySelector(\'.auteur-raw-script\').value); const btn=this; btn.innerHTML=\'<i class=&quot;bi bi-check-lg&quot;></i>\'; btn.classList.add(\'copied\'); setTimeout(() => { btn.innerHTML=\'<i class=&quot;bi bi-clipboard&quot;></i>\'; btn.classList.remove(\'copied\'); }, 2000);" title="Copy raw script" aria-label="Copy raw script">')
+  table.insert(html, '      <i class="bi bi-clipboard"></i>')
+  table.insert(html, '    </button>')
+  table.insert(html, '  </div>')
 
   -- Centered Part / Title Header (if provided)
   if title and title ~= "" then
@@ -284,63 +289,72 @@ function CodeBlock(cb)
     table.insert(html, '  </div>')
   end
 
+  -- Plain Script View Container (shown when in plain-mode)
+  table.insert(html, '  <div class="auteur-plain-view">')
+  table.insert(html, '    <pre class="auteur-plain-pre"><code>' .. escape_html(raw_script) .. '</code></pre>')
+  table.insert(html, '  </div>')
+
+  -- Visual Canvas Container (shown by default, hidden when in plain-mode)
+  table.insert(html, '  <div class="auteur-visual-view">')
+
   -- Staging Badges Bar
   if #staging_blocks > 0 then
-    table.insert(html, '  <div class="auteur-pill-bar">')
+    table.insert(html, '    <div class="auteur-pill-bar">')
     for idx, sb in ipairs(staging_blocks) do
       local modal_id = block_id .. "-modal-" .. idx
-      table.insert(html, '    <button type="button" class="btn btn-sm auteur-pill" data-bs-toggle="modal" data-bs-target="#' .. modal_id .. '">')
-      table.insert(html, '      <span class="auteur-pill-icon">ⓘ</span> ' .. escape_html(sb.name))
-      table.insert(html, '    </button>')
+      table.insert(html, '      <button type="button" class="btn btn-sm auteur-pill" data-bs-toggle="modal" data-bs-target="#' .. modal_id .. '">')
+      table.insert(html, '        <span class="auteur-pill-icon">ⓘ</span> ' .. escape_html(sb.name))
+      table.insert(html, '      </button>')
     end
-    table.insert(html, '  </div>')
+    table.insert(html, '    </div>')
 
     -- Modals for each Staging block
     for idx, sb in ipairs(staging_blocks) do
       local modal_id = block_id .. "-modal-" .. idx
       local content_text = table.concat(sb.lines, "\n"):match("^%s*(.-)%s*$") or ""
       
-      table.insert(html, '  <div class="modal auteur-modal" id="' .. modal_id .. '" tabindex="-1" aria-labelledby="' .. modal_id .. '-label">')
-      table.insert(html, '    <div class="modal-dialog modal-dialog-centered modal-lg">')
-      table.insert(html, '      <div class="modal-content">')
-      table.insert(html, '        <div class="modal-header">')
-      table.insert(html, '          <h5 class="modal-title" id="' .. modal_id .. '-label">STAGING: ' .. escape_html(sb.name) .. '</h5>')
-      table.insert(html, '          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>')
-      table.insert(html, '        </div>')
-      table.insert(html, '        <div class="modal-body auteur-modal-body">')
-      table.insert(html, '          <div class="auteur-modal-text">' .. format_staging_content(sb.name, sb.lines, aesthetic_tokens, character_names) .. '</div>')
-      table.insert(html, '        </div>')
-      table.insert(html, '        <div class="modal-footer">')
-      table.insert(html, '          <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>')
+      table.insert(html, '    <div class="modal auteur-modal" id="' .. modal_id .. '" tabindex="-1" aria-labelledby="' .. modal_id .. '-label">')
+      table.insert(html, '      <div class="modal-dialog modal-dialog-centered modal-lg">')
+      table.insert(html, '        <div class="modal-content">')
+      table.insert(html, '          <div class="modal-header">')
+      table.insert(html, '            <h5 class="modal-title" id="' .. modal_id .. '-label">STAGING: ' .. escape_html(sb.name) .. '</h5>')
+      table.insert(html, '            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>')
+      table.insert(html, '          </div>')
+      table.insert(html, '          <div class="modal-body auteur-modal-body">')
+      table.insert(html, '            <div class="auteur-modal-text">' .. format_staging_content(sb.name, sb.lines, aesthetic_tokens, character_names) .. '</div>')
+      table.insert(html, '          </div>')
+      table.insert(html, '          <div class="modal-footer">')
+      table.insert(html, '            <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>')
+      table.insert(html, '          </div>')
       table.insert(html, '        </div>')
       table.insert(html, '      </div>')
       table.insert(html, '    </div>')
-      table.insert(html, '  </div>')
     end
   end
 
   -- Execution Cards
   if #execution_lines > 0 then
-    table.insert(html, '  <div class="auteur-execution-container">')
+    table.insert(html, '    <div class="auteur-execution-container">')
     for _, line in ipairs(execution_lines) do
       local steps = split_steps(line)
       if #steps > 0 then
-        table.insert(html, '    <div class="auteur-shot-card">')
+        table.insert(html, '      <div class="auteur-shot-card">')
         -- Root / Lead Step
-        table.insert(html, '      <div class="auteur-waterfall-lead">' .. format_tags(steps[1], aesthetic_tokens, character_names) .. '</div>')
+        table.insert(html, '        <div class="auteur-waterfall-lead">' .. format_tags(steps[1], aesthetic_tokens, character_names) .. '</div>')
         -- Indented Waterfall Steps
         for s_idx = 2, #steps do
-          table.insert(html, '      <div class="auteur-waterfall-step">')
-          table.insert(html, '        <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">' .. format_tags(steps[s_idx], aesthetic_tokens, character_names) .. '</span>')
-          table.insert(html, '      </div>')
+          table.insert(html, '        <div class="auteur-waterfall-step">')
+          table.insert(html, '          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">' .. format_tags(steps[s_idx], aesthetic_tokens, character_names) .. '</span>')
+          table.insert(html, '        </div>')
         end
-        table.insert(html, '    </div>')
+        table.insert(html, '      </div>')
       end
     end
-    table.insert(html, '  </div>')
+    table.insert(html, '    </div>')
   end
 
-  table.insert(html, '</div>')
+  table.insert(html, '  </div>') -- End auteur-visual-view
+  table.insert(html, '</div>')   -- End auteur-canvas-wrapper
 
   return pandoc.RawBlock("html", table.concat(html, "\n"))
 end
