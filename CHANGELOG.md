@@ -49,6 +49,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Formalized **Author Voice, Editorial Tone & Anti-Slop Guidelines** in `AGENTS.md` to preserve Taruma's authentic personal journey style while maintaining rigorous mathematical state logic and standard cinematography terminology.
 
 ### Changed
+- **Homepage Production Exhibit Showcase (`index.qmd`, `custom.css`)**:
+  - Replaced the placeholder example with a live production exhibit: **Prehistoric Survival Chase** generated with Dreamina (Seedance 2.5).
+  - Integrated native HTML5 video playback with responsive metadata container, platform reference link, and full interactive `.auteur` script canvas rendering.
 - **Human-Centric Pre-Visualization & Platform-Agnostic Refinement**:
   - Formalized Auteur Script primarily as a **human-first writing, cognitive staging, and pre-visualization tool** for the director to mentally simulate and pace the scene before clicking generate.
   - Enforced strict **platform and model agnosticism** across `core/`, removing proprietary model enumerations from core definitions.

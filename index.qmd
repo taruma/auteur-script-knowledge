@@ -1,6 +1,8 @@
 ---
 title: "Auteur Script"
 subtitle: "A human-centric cinematic prompt specification & directorial pre-visualization framework for AI filmmaking."
+filters:
+  - auteur
 ---
 
 ::: {.spec-header-grid}
@@ -84,29 +86,58 @@ Every Auteur Script organizes scene parameters into two distinct production phas
 
 ## 🎬 See It In Action (Video & Script Showcase)
 
-::: {.callout-note appearance="simple"}
-### 🎥 Video Demonstration
-*(Video placeholder: Attach or embed the rendered scene demonstration video here)*
+::: {.video-wrapper}
+<a href="https://dreamina.capcut.com/sv2/ZSVcBGytx/" target="_blank" rel="noopener noreferrer" class="video-overlay-link" title="Open on Dreamina">
+  <i class="bi bi-box-arrow-up-right"></i> Dreamina
+</a>
+
+{{< video https://videos.files.wordpress.com/O4jjenjG/dreamina-2026-08-14-3438.mp4 >}}
 :::
 
-```text
+::: {.text-center .text-muted .small .mt-2 .mb-3}
+*Prehistoric Survival Chase &bull; Generated with Dreamina (Seedance 2.5)*
+:::
+
+::: {.callout-note collapse="true"}
+## 📜 View Full Auteur Script Blueprint (Prehistoric Survival Chase)
+
+```{.auteur title="PREHISTORIC SURVIVAL CHASE"}
+[INTENT]
+Create a high-octane prehistoric survival chase sequence featuring @image1 as Robert, @image2 as Samira, and @image3 as Arthur sprinting for their lives through a dense primeval jungle pursued by relentless prehistoric predators.
+
+[LOGIC]
+Maintain strict left-to-right screen direction across all tracking setups. Preserve spatial order with Robert leading, Samira centered, and Arthur trailing in rear position. Ensure continuous physical environmental destruction from pursuers while keeping distressed wardrobe and mud-splatter continuity persistent across shots.
+
 [AESTHETIC]
-Medium: 35mm film, naturalistic grain
-Palette: Desaturated amber, dusty ochres, soft shadows
-Lighting: Direct golden afternoon light casting long window-pane shadows
-Location: Cluttered, mid-century suburban living room with stacked moving boxes
-Wardrobe: Robert in faded olive knit polo; John in dusty dark-grey denim shirt over white tee
-Audio: Diegetic only. Cardboard scraping, heavy breathing, floorboard creaks, distant cicadas
+Medium: 35mm cinematic film, grounded realism, gritty naturalism.
+Palette: Deep olive foliage, dark volcanic soil, misty slate, muted warm highlights.
+Lighting: Dappled canopy sunlight, high-contrast jungle shadows, atmospheric mist shafts.
+World: Primeval jungle with towering scale-bark conifers, colossal ferns, dense root networks, and shattered ancient trunks.
+Creature: Agile feathered bipedal hunter with serrated head-crest -> DIN01, broad-winged leathery glider with narrow predatory beak -> DIN02, pack of three low-slung quadrupedal scavengers -> DIN03
+Wardrobe: Robert in distressed tactical vest and sweatband; Samira in dirt-streaked utility tunic and leather head-strap; Arthur in torn heavy oilskin jacket.
+Audio: Humid atmospheric wind, foliage ripping, heavy footfalls in damp loam, predator bellows.
 
 [OPENING]
-MS, handheld, facing John standing frame-left, clutching a cardboard box of vinyl records tightly against his chest, glaring off-frame right at Robert near a sunlit window.
+[CAM 01] FS, TRACKING. Primeval jungle corridor of giant ferns and mossy roots. Arthur sprints in rear position frame-left, Samira pushes forward in midground center, and Robert leads at frame-right, all moving at full speed toward screen-right as foliage shatters behind them.
 
 [EXECUTION]
-[CAM] MS, handheld, drift-left -> [ACT] John grips the box, knuckles white -> John: "We can't keep everything, Dad. Just pick." -> [AUDIO] Cardboard scraping.
-[CAM] MCU, low-angle on Robert near window -> [ACT] Robert points an accusatory finger, chest heaving -> Robert: "That's my life in those boxes!" -> [AUDIO] Cicadas buzzing.
-[CAM] OTS behind Robert looking at John -> [ACT] John steps closer, jaw tight with resentment -> John: "You didn't care about this house for ten years!" -> [AUDIO] Heavy breathing.
-[CAM] CU, tracking Robert -> [ACT] Robert opens his mouth to yell, but freezes. His pointing hand stays suspended, his angry gaze suddenly shifting to a hollow, terrifying blankness -> [AUDIO] Floorboard creak.
+[CAM 01] FS TRACKING -> [BLOCK] Arthur frame-left, Samira center, Robert frame-right -> [STATE IN] Trio in full lateral sprint -> [ACT] Robert hurdles a fallen log while Samira navigates around giant ferns -> Robert says (gasping) {-keep pushing, don't look back!-} -> <Violent branch snapping> -> [STATE OUT] Robert clears log, Arthur pushes behind.
+[CAM 02] MS FRONTAL TRACKING -> [BLOCK] Robert foreground, Samira midground, Arthur background -> [STATE IN] Robert leading sprint directly forward -> [ACT] Robert checks behind his shoulder while pumping arms -> Samira says (panting) {-they're right behind us!-} -> <Heavy bipedal footfalls crunching damp moss> -> [STATE OUT] Robert faces forward, accelerating.
+[CAM 04] MS HANDHELD TRACKING -> [BLOCK] Samira center-right, Robert far-right, foliage whipping past frame-left -> [STATE IN] Rapid turbulent lateral sprint -> [ACT] DIN01 crashes through background tree ferns, snapping jaws near Arthur -> <Splintering wood and guttural screech> -> [STATE OUT] DIN01 lunging through shattered brush.
+[CAM 03] FS REAR TRACKING -> [BLOCK] Arthur foreground, Samira midground, Robert distant background -> [STATE IN] Chasing trio from behind down narrow corridor -> [ACT] Arthur shoulders through snapping bamboo stalks and glances upward -> Arthur says (straining) {-heads up, above us!-} -> <Heavy wing beats overhead> -> [STATE OUT] Upper canopy foliage shaking violently.
+[CAM 02] MCU FRONTAL TRACKING -> [BLOCK] Samira foreground left, Robert foreground right, Arthur visible behind -> [STATE IN] Trio running head-on into camera -> [ACT] Samira ducks low as a large shadow sweeps across her face -> Arthur says O.S. (yelling) {-duck down!-} -> <Piercing aerial shriek> -> [STATE OUT] Samira recovering running posture.
+[CAM 01] MS TRACKING -> [BLOCK] Arthur frame-left, Samira center, Robert frame-right -> [STATE IN] Lateral sprint across open moss bank -> [ACT] DIN02 swoops low through tree gap, raking talons across branch above Samira -> <Air displacement and foliage tearing> -> [STATE OUT] DIN02 banking hard upward into canopy.
+[CAM 04] MS HANDHELD TRACKING -> [BLOCK] Arthur foreground left, stumbling slightly, Samira midground -> [STATE IN] Rough uneven terrain sprint -> [ACT] Arthur regains stride, churning through thick mud -> Arthur says (wheezing) {-I can't outrun these things!-} -> <Wet mud squelching and rapid scuttling> -> [STATE OUT] Arthur matching group cadence.
+[CAM 02] FS FRONTAL TRACKING -> [BLOCK] Robert foreground, Samira midground, Arthur background -> [STATE IN] Linear dash toward camera -> [ACT] Pack of DIN03 bursts from underbrush flanking Arthur's boots -> <Aggressive hissing and rustling dry leaves> -> [STATE OUT] DIN03 snapping at trailing heels.
+[CAM 01] FS TRACKING -> [BLOCK] Arthur frame-left kicking outward, Samira center, Robert frame-right -> [STATE IN] Fast lateral retreat -> [ACT] Arthur kicks out his boot at approaching DIN03 while maintaining forward motion -> Robert says O.S. (shouting) {-into the ravine path!-} -> <Jaws snapping on empty air> -> [STATE OUT] DIN03 scattering momentarily.
+[CAM 03] MS REAR TRACKING -> [BLOCK] Arthur foreground, Samira midground, Robert leading ahead -> [STATE IN] Approaching narrow tree cleft -> [ACT] Robert directs group between two colossal mossy trunks -> Robert says (grunting) {-squeeze through, now!-} -> <Heavy impact against tree base> -> [STATE OUT] Robert slipping through narrow gap.
+[CAM 04] MCU HANDHELD TRACKING -> [BLOCK] Samira center, Robert exiting frame-right -> [STATE IN] Squeezing past splintered bark -> [ACT] Samira throws a wide-eyed glance backward while gasping -> Samira says (gasping) {-it's too close!-} -> <Deafening predatory roar> -> [STATE OUT] Samira pushing hard through opening.
+[CAM 01] MS TRACKING -> [BLOCK] Arthur frame-left, Samira center, Robert frame-right descending slope -> [STATE IN] Downhill momentum -> [ACT] DIN01 smashes through the narrow timber gap behind Arthur -> <Massive wood fracture and falling debris> -> [STATE OUT] Timber fragments showering behind Arthur.
+[CAM 02] FS FRONTAL TRACKING -> [BLOCK] Robert foreground, Samira midground, Arthur background -> [STATE IN] Plunging down muddy slope -> [ACT] Trio slides down slick gradient, churning loose soil forward -> Arthur says (screaming) {-keep going!-} -> <Wet earth sliding and roaring breath> -> [STATE OUT] Trio reaching base of slope.
+[CAM 03] FS REAR TRACKING -> [BLOCK] Arthur foreground, Samira midground, Robert background sprinting -> [STATE IN] Wet rocky creek bed sprint -> [ACT] DIN02 dives from upper mist while DIN01 leaps down slope in pursuit -> <Distant bellows and rushing wind> -> [STATE OUT] Predators rapidly closing distance behind trio.
+[CAM 01] FS TRACKING -> [BLOCK] Arthur frame-left, Samira center, Robert frame-right sprinting screen-right -> [STATE IN] High-speed lateral splash through shallow stream -> [ACT] Robert leads Samira and Arthur through spraying water toward a dark cavern opening -> <Violent water splashing and echoed snarls> -> [STATE OUT] Trio surging past camera toward cave entrance.
 ```
+:::
 
 ---
 
