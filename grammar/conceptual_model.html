@@ -865,16 +865,17 @@ Figure&nbsp;1: <em>A script isn’t just a description — it’s a set of instr
 </section>
 <section id="the-core-staging-equation" class="level3">
 <h3 class="anchored" data-anchor-id="the-core-staging-equation">The Core Staging Equation</h3>
-<p>The progression of an entire cinematic scene is a sequence of state transformations:</p>
+<p>The progression of an entire cinematic scene is modeled as a sequence of state transformations:</p>
 <p><span class="math display">\[S_0 \mapsto S_1 \mapsto S_2 \mapsto \dots \mapsto S_n\]</span></p>
-<p>Where each dynamic transformation <span class="math inline">\(f\)</span> is conditioned directly upon the pre-production Staging setup:</p>
+<p>Where each dynamic transformation <span class="math inline">\(f\)</span> mutates the screen state across a narrative beat (<span class="math inline">\(\Delta t\)</span>), conditioned directly upon the pre-production Staging setup:</p>
 <p><span class="math display">\[S_n = f(S_{n-1} \mid \text{STAGING})\]</span></p>
 <p><span class="math display">\[\text{STAGING} = \langle \text{INTENT}, \text{LOGIC}, \text{AESTHETIC}, S_0 \rangle\]</span></p>
 <ul>
 <li><strong><span class="math inline">\(S_0\)</span></strong>: The initial visual anchor locked in <code>[OPENING]</code> (<span class="math inline">\(t = 0\)</span>).</li>
-<li><strong><span class="math inline">\(S_{n-1}\)</span></strong>: The physical state immediately preceding the current beat.</li>
-<li><strong><span class="math inline">\(f\)</span></strong>: The directorial instruction commanding the mutation.</li>
-<li><strong><span class="math inline">\(S_n\)</span></strong>: The resulting screen state.</li>
+<li><strong><span class="math inline">\(S_{n-1}\)</span></strong>: The accumulated physical state immediately preceding the current beat.</li>
+<li><strong><span class="math inline">\(\text{STAGING}\)</span></strong>: The global invariant baseline (thematic intent, physical logic, and lookbook) conditioning all mutations.</li>
+<li><strong><span class="math inline">\(f\)</span></strong>: The directional mutation operator commanding the beat’s transition across duration <span class="math inline">\(\Delta t\)</span>.</li>
+<li><strong><span class="math inline">\(S_n\)</span></strong>: The resulting screen state at the conclusion of the beat.</li>
 </ul>
 <p>Sometimes, the best way to paint a picture is to write a little math.</p>
 </section>
@@ -1180,6 +1181,7 @@ Hair/Makeup: <strong class="auteur-char">Robert</strong> (disheveled curly grey 
 <li><strong>The Macro-State (<span class="math inline">\(S_n\)</span>) — The Human Pre-Visualization Unit</strong>: A single complete line in <code>[EXECUTION]</code> represents one Macro-State (<span class="math inline">\(S_n\)</span>). The primary purpose of dividing a scene into one-line beats is <strong>cognitive pacing</strong>. As you read each line, your mind naturally plays that moment—where the camera moves, how the actors shift, and what sound anchors the contact. Breaking actions across lines prevents dense walls of text and lets your eyes scan, evaluate, and verify the scene’s physical continuity before spending compute credits.</li>
 <li><strong>The Sub-State (<span class="math inline">\(s_i\)</span>) &amp; The Chaining Operator (<code>-&gt;</code>)</strong>: Within a single line, action is sequenced into atomic Sub-States chained with <code>-&gt;</code>: <span class="math display">\[S_1 = \langle \text{[TAG}_1\text{] } s_1 \mapsto \text{[TAG}_2\text{] } s_2 \mapsto \dots \mapsto \text{[TAG}_k\text{] } s_k \rangle\]</span> Each bracketed tag (<span class="math inline">\(\tau \in \mathcal{T}\)</span>) modifies strictly <strong>one isolated physical or optical dimension</strong>: <span class="math display">\[\mathcal{T} = \{\text{CAM}, \text{ACT}, \text{DIAL}, \text{AUDIO}, \text{BLOCK}, \text{AXIS}, \text{FOCUS}, \text{LIGHT}, \text{PROP}, \dots\}\]</span></li>
 </ol>
+<p>The chaining operator (<code>-&gt;</code>) within an execution line establishes <strong>multi-modal synchronization and causal priority</strong> (e.g., optical framing <span class="math inline">\(\to\)</span> actor performance <span class="math inline">\(\to\)</span> spoken line <span class="math inline">\(\to\)</span> foley contact). Rather than forcing disjoint chronological steps, the generative model’s visual planning layer translates this ordered blueprint into a continuous, synchronized beat interval (<span class="math inline">\(\Delta t\)</span>).</p>
 <p>Sub-State tags are, strictly speaking, optional for the machine. Advanced video models operate on token attention and can infer categories without square brackets:</p>
 <p><span class="math display">\[\text{[CAM] MCU, low-angle on Robert} \equiv \text{MCU, low-angle on Robert}\]</span></p>
 <p><strong>Tags are a cognitive tool for the human director.</strong> When you type <code>[CAM]</code>, <code>[ACT]</code>, or <code>[AUDIO]</code>, it forces you to separate your creative thinking—to think like a cinematographer first, then a choreographer, then a sound designer. Once you have finished pre-visualizing your scene, you can freely strip these tags (using our <a href="../grammar/directorial_workflows.html#2-script-density-profiles--compilation-modes">Tagless Profile</a>) if you need to save character space in a prompt box.</p>
@@ -1207,14 +1209,59 @@ Hair/Makeup: <strong class="auteur-char">Robert</strong> (disheveled curly grey 
 </section>
 <section id="the-dual-role-pre-visualization-and-diagnostic-debugging" class="level3">
 <h3 class="anchored" data-anchor-id="the-dual-role-pre-visualization-and-diagnostic-debugging">The Dual Role: Pre-Visualization and Diagnostic Debugging</h3>
-<p>The structured nature of Auteur Script serves two distinct functions across the production lifecycle:</p>
-<p>Prior to generation, the script serves as a <strong>pre-visualization scaffold</strong>. By forcing yourself to define the initial anchor (<span class="math inline">\(S_0\)</span>), the physical lookbook in Staging, and the causal transitions in Execution, you mentally rehearse the entire scene before clicking generate. This mental clarity saves significant time and compute credits by catching continuity contradictions before rendering.</p>
-<p>After generation, the script becomes a <strong>diagnostic debugging tool</strong>. When a generated clip diverges from what you intended, the modular structure allows you to isolate the root cause systematically:</p>
+<p>The structured architecture of Auteur Script serves two complementary functions across the creative production lifecycle:</p>
+<div class="grid">
+<div class="g-col-12 g-col-md-6">
+<div class="pillar-card">
+<p><span class="pillar-badge">Forward Track</span></p>
+<section id="pre-visualization-scaffold" class="level4 mt-2">
+<h4 class="mt-2 anchored" data-anchor-id="pre-visualization-scaffold">Pre-Visualization Scaffold</h4>
+<p><em>Mental Staging Before Generation</em></p>
+<div class="workflow-pipeline mt-2 mb-2" style="padding: 0.75rem 0.5rem;">
+<p>:: {.pipeline-node} <span class="pipeline-node-title">Mental Cinema</span><br>
+<span class="pipeline-node-sub">Pre-visualize intent</span> ::</p>
+<p><span class="pipeline-arrow">➔</span></p>
+<p>:: {.pipeline-node} <span class="pipeline-node-title">Auteur Script</span><br>
+<span class="pipeline-node-sub">Structured scaffold</span> ::</p>
+<p><span class="pipeline-arrow">➔</span></p>
+<p>:: {.pipeline-node} <span class="pipeline-node-title">Latent Render</span><br>
+<span class="pipeline-node-sub">Generate output</span> ::</p>
+</div>
+<p>Clarifies spatial blocking, optical lenses, and acoustic environment before spending compute credits.</p>
+</section>
+</div>
+</div>
+<div class="g-col-12 g-col-md-6">
+<div class="pillar-card">
+<p><span class="pillar-badge">Feedback Track</span></p>
+<section id="diagnostic-post-mortem" class="level4 mt-2">
+<h4 class="mt-2 anchored" data-anchor-id="diagnostic-post-mortem">Diagnostic Post-Mortem</h4>
+<p><em>Root-Cause Debugger After Generation</em></p>
+<div class="workflow-pipeline mt-2 mb-2" style="padding: 0.75rem 0.5rem;">
+<p>:: {.pipeline-node} <span class="pipeline-node-title">Video Output</span><br>
+<span class="pipeline-node-sub">Evaluate divergence</span> ::</p>
+<p><span class="pipeline-arrow">➔</span></p>
+<p>:: {.pipeline-node} <span class="pipeline-node-title">Audit Scaffold</span><br>
+<span class="pipeline-node-sub">Staging vs.&nbsp;Execution</span> ::</p>
+<p><span class="pipeline-arrow">➔</span></p>
+<p>:: {.pipeline-node} <span class="pipeline-node-title">Watertight Reroll</span><br>
+<span class="pipeline-node-sub">Eliminate ambiguity</span> ::</p>
+</div>
+<p>Isolates whether output flaws stem from prompt ambiguity (missing bounds, conflicting moves) or stochastic AI variance.</p>
+</section>
+</div>
+</div>
+</div>
+<p>This dual workflow transforms prompting from an unpredictable lottery into a structured engineering discipline:</p>
+<ol type="1">
+<li><strong>Prior to generation (Pre-Visualization Scaffold)</strong>: By forcing yourself to define the initial anchor (<span class="math inline">\(S_0\)</span>), the physical lookbook in Staging, and the causal transitions in Execution, you mentally rehearse the entire scene before clicking generate. This cognitive clarity eliminates continuity contradictions before rendering.</li>
+<li><strong>After generation (Diagnostic Debugger)</strong>: When a generated clip diverges from what you intended, the modular structure allows you to isolate the root cause systematically:
 <ul>
 <li>Did the opening frame fail because <code>[OPENING]</code> lacked specific character coordinates?</li>
 <li>Did a character move through solid geometry because <code>[LOGIC]</code> missed a spatial boundary constraint?</li>
 <li>Did the camera whip unexpectedly because an <code>[EXECUTION]</code> line combined conflicting camera moves?</li>
-</ul>
+</ul></li>
+</ol>
 <p>If your script structure is verified and watertight, the divergence is simply stochastic model variance, and you can re-roll the generation with confidence.</p>
 </section>
 <section id="cultivating-directorial-intention" class="level3">
