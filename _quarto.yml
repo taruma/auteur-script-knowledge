@@ -55,7 +55,8 @@ website:
       - href: index.qmd
       - section: "Theory & Grammar"
         contents:
-          - href: grammar/overview.qmd
+          - text: "Overview"
+            href: grammar/overview.qmd
           - href: grammar/conceptual_model.qmd
           - href: grammar/glossary.qmd
           - href: grammar/block_rules.md
@@ -65,7 +66,8 @@ website:
           - href: grammar/script_supervisor_audit.md
       - section: "Macro-Blocks"
         contents:
-          - href: grammar/macroblocks/overview.qmd
+          - text: "Overview"
+            href: grammar/macroblocks/overview.qmd
           - href: grammar/macroblocks/intent.md
           - href: grammar/macroblocks/logic.md
           - href: grammar/macroblocks/aesthetic.md
@@ -73,7 +75,8 @@ website:
           - href: grammar/macroblocks/execution.md
       - section: "Sub-State Tags"
         contents:
-          - href: grammar/substates/overview.qmd
+          - text: "Overview"
+            href: grammar/substates/overview.qmd
           - href: grammar/substates/substate_grammar.md
           - href: grammar/substates/tag_cam.md
           - href: grammar/substates/tag_act.md
@@ -94,14 +97,16 @@ website:
           - href: grammar/substates/tag_custom_protocol.md
       - section: "Modules"
         contents:
-          - href: modules/overview.qmd
+          - text: "Overview"
+            href: modules/overview.qmd
           - href: modules/character_reference.md
           - href: modules/seedance25_syntax.md
           - href: modules/token_mapping.md
           - href: modules/video_continuation.md
       - section: "Reference Scripts"
         contents:
-          - href: scripts/overview.qmd
+          - text: "Overview"
+            href: scripts/overview.qmd
           - href: scripts/rules_of_thumb.md
           - href: scripts/baseline_cinema_script.md
           - href: scripts/seedance25_dialogue_script.md

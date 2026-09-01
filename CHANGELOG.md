@@ -63,9 +63,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - **Dynamic Sidebar Title Resolution (`_quarto.yml`, all documentation files)**:
-  - Removed hardcoded `text:` attributes from all article links in `_quarto.yml` sidebar navigation.
+  - Configured section landing pages (`overview.qmd`) to explicitly label as `"Overview"` in the sidebar navigation while maintaining full descriptive document titles inside each file's frontmatter.
+  - Removed hardcoded `text:` attributes from all article links in `_quarto.yml` sidebar navigation so they dynamically bind to each document's YAML `title:`.
   - Added clean YAML frontmatter `title:` metadata across all `.md` and `.qmd` documentation files.
-  - Sidebar titles now dynamically bind to document titles automatically—modifying any document's title updates the website navigation seamlessly without requiring edits to `_quarto.yml`.
+  - Editing any document title updates the sidebar navigation seamlessly without requiring edits to `_quarto.yml`.
 - **Conceptual Model Quarto Migration & Practitioner Voice (`grammar/conceptual_model.qmd`)**:
   - Migrated `grammar/conceptual_model.md` to `grammar/conceptual_model.qmd` with native Quarto cross-references (`@sec-staging-equation`, `@sec-three-pillars`, `@sec-structural-units`, `@sec-directorial-laws`).
   - Rewrote the narrative flow in Taruma's authentic practitioner voice (matching `index.qmd`), opening with the cognitive pre-visualization challenge and embedding the interactive `.workflow-pipeline` banner and 2-column feature grid (`::::: {.grid}`).
