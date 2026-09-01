@@ -5,11 +5,6 @@ filters:
   - auteur
 ---
 
-::: {.hero-prologue}
-> *"Control is an illusion; intent is everything."*  
-> — Taruma Sakti
-:::
-
 ## The Origin {#sec-origin}
 
 *How hands-on experimentation with reasoning models transformed prompt guessing into structured cinematic scripting.*

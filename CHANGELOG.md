@@ -67,6 +67,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Codified the **Dynamic Sidebar Title Resolution** pattern (§ 5.6), **Film Crew Mental Model** (§ 6.1), and **Short Section Headings with Italic Lead-In Summaries** standard (§ 6.6) in [`AGENTS.md`](AGENTS.md).
 
 ### Changed
+- **Mobile Math Display & Horizontal Overflow Fix (`custom.css`)**:
+  - Configured `max-width: 100%`, `display: block`, and horizontal touch-scrolling (`overflow-x: auto; -webkit-overflow-scrolling: touch`) across all MathJax 3 and KaTeX display containers (`.math.display`, `mjx-container[display="true"]`), preventing wide mathematical equations from clipping or overflowing past mobile viewport edges.
 - **Card Grid Spacing & Vertical Rhythm Normalization (`custom.css`)**:
   - Added global top (`1.25rem`) and bottom (`1.75rem`) margins to `.grid` containers and normalized `.pillar-card` child margins to ensure comfortable breathing room between card grids and succeeding body paragraphs across all pages.
 - **Dynamic Sidebar Title Resolution (`_quarto.yml`, all documentation files)**:

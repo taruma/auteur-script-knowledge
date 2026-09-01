@@ -125,12 +125,30 @@ body.quarto-dark div.sourceCode, body.quarto-dark pre.sourceCode,
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
 }
 
-/* Math block styling */
-.katex-display, .MathJax_Display {
-  padding: 0.75rem 0;
-  margin: 1.25rem 0;
-  overflow-x: auto;
-  overflow-y: hidden;
+/* Math block responsive styling & horizontal overflow scrolling */
+.math.display,
+span.math.display,
+div.math.display,
+.katex-display,
+.MathJax_Display,
+mjx-container[display="true"],
+mjx-container {
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+span.math.display,
+.math.display {
+  display: block !important;
+  padding: 0.5rem 0 !important;
+  margin: 1rem 0 !important;
+}
+
+mjx-container[display="true"] {
+  padding: 0.25rem 0 !important;
+  margin: 0 !important;
 }
 
 /* Landing page hero card enhancements */
