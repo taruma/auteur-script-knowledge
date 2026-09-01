@@ -367,7 +367,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./grammar/overview.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Core Theory &amp; State Grammar Overview</span></a>
+ <span class="menu-text">Overview</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -426,7 +426,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./grammar/macroblocks/overview.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Macro-Block Specifications Overview</span></a>
+ <span class="menu-text">Overview</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -473,7 +473,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./grammar/substates/overview.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Sub-State Coordinate Tags Overview</span></a>
+ <span class="menu-text">Overview</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -598,7 +598,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./modules/overview.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Production Modules Overview</span></a>
+ <span class="menu-text">Overview</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -639,7 +639,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./scripts/overview.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Reference Scripts Overview</span></a>
+ <span class="menu-text">Overview</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -821,9 +821,10 @@ window.Quarto = {
 <ul>
 <li><strong>Dynamic Sidebar Title Resolution (<code>_quarto.yml</code>, all documentation files)</strong>:
 <ul>
-<li>Removed hardcoded <code>text:</code> attributes from all article links in <code>_quarto.yml</code> sidebar navigation.</li>
+<li>Configured section landing pages (<code>overview.qmd</code>) to explicitly label as <code>"Overview"</code> in the sidebar navigation while maintaining full descriptive document titles inside each file’s frontmatter.</li>
+<li>Removed hardcoded <code>text:</code> attributes from all article links in <code>_quarto.yml</code> sidebar navigation so they dynamically bind to each document’s YAML <code>title:</code>.</li>
 <li>Added clean YAML frontmatter <code>title:</code> metadata across all <code>.md</code> and <code>.qmd</code> documentation files.</li>
-<li>Sidebar titles now dynamically bind to document titles automatically—modifying any document’s title updates the website navigation seamlessly without requiring edits to <code>_quarto.yml</code>.</li>
+<li>Editing any document title updates the sidebar navigation seamlessly without requiring edits to <code>_quarto.yml</code>.</li>
 </ul></li>
 <li><strong>Conceptual Model Quarto Migration &amp; Practitioner Voice (<code>grammar/conceptual_model.qmd</code>)</strong>:
 <ul>
