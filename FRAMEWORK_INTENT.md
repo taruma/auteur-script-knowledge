@@ -12,6 +12,10 @@
 ### 1.1 Meeting the Machine Halfway
 In early AI prompting, creators attempted to exert rigid, deterministic control over every pixel. But as video models evolved reasoning layers, modern generation became a collaborative process. We provide the structural blueprint, intent, and physical constraints; the model scans the structure and executes the latent rendering.
 
+> *"A script isn't just a description—it's a set of instructions designed to trigger an experience."*
+
+Under this paradigm, the AI acts like a **skilled film crew**: the human director establishes coordinates and boundaries in Staging and Execution, while the model's visual planning layer calculates natural physical momentum, weight, and gap-filling.
+
 Auteur Script exists to help the human creator **mentally simulate and direct the scene before clicking generate**. 
 
 ```
@@ -26,6 +30,7 @@ Modern video models can follow exact second timestamps (`00:00-00:03`), but seco
 - Humans do not instinctively imagine cinematic pacing in exact seconds.
 - Humans imagine pacing through **causal state progressions and narrative beats** ($S_0 \mapsto S_1 \mapsto S_2$).
 - State-transition chains (`->`) mirror natural human cognitive sequencing while giving the generative model explicit directional flow.
+- Within a single execution line, the chaining operator (`->`) establishes **multi-modal synchronization and causal priority** (e.g., optical framing $\to$ actor performance $\to$ spoken line $\to$ foley contact), which the model translates into a continuous synchronized beat interval ($\Delta t$).
 
 ### 1.3 The Dual Purpose: Pre-Visualization & Diagnostic Post-Mortem
 Auteur Script serves two vital functions:
@@ -74,7 +79,7 @@ Use this quick-reference matrix whenever you need to clarify *why* a concept exi
 | Block | Directorial Question | Problem / Friction It Solves | Boundary: What It NEVER Touches |
 |---|---|---|---|
 | **`[INTENT]`** | *"Why does this shot exist?"* | Directionless, generic AI output; lack of dramatic subtext. | **No technical camera moves or play-by-play actions.** |
-| **`[LOGIC]`** | *"What physical laws cannot break?"* | Morphing geometry, impossible physics, lighting drift across takes. | **No aesthetic styling, narrative prose, or timeline events.** |
+| **`[LOGIC]`** | *"What physical laws cannot break?"* | **The Reasoning Bridge:** Morphing geometry, impossible physics, lost props; primes model visual planning so execution lines can remain brief and punchy. | **No aesthetic styling, narrative prose, or timeline events.** |
 | **`[AESTHETIC]`** | *"What does the world look & feel like?"* | Inconsistent palette, vague lighting, unanchored wardrobe. | **No kinetic actions or chronological time progression.** |
 | **`[OPENING]`** | *"What is in frame at $t = 0$ ($S_0$)?"* | Ambiguous first frame; AI guessing where subjects start. | **No state transitions ($A \to B$) or chronological progression.** |
 | **`[EXECUTION]`** | *"How does the state evolve ($S_1 \dots S_n$)?"* | Temporal drift, chaotic pacing, erratic camera cuts. | **No restating static staging parameters already in $S_0$.** |

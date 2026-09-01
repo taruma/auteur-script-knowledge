@@ -56,10 +56,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Official Posit Brand YAML (`_brand.yml`) & Quarto Website Integration**:
   - Established project-level `_brand.yml` defining metadata, cinematic color palette (Sapphire blue `#3b82f6`, Amber gold `#f59e0b`, Emerald, Slate), light/dark modes, and Google Fonts typography (`Inter`, `JetBrains Mono`).
   - Configured `brand: _brand.yml` in `_quarto.yml` with dual light (`cosmo` + `brand`) and dark (`darkly` + `brand`) theme layering.
+- **Core Framework Intent Ground-Truth Deepening (`FRAMEWORK_INTENT.md`)**:
+  - Enriched § 1.1 with the **Film Crew Metaphor** and the foundational thesis: *"A script isn't just a description—it's a set of instructions designed to trigger an experience."*
+  - Clarified § 1.2 on intra-line Sub-State chaining (`->`) establishing **multi-modal causal priority** across synchronized beat intervals ($\Delta t$).
+  - Codified the **Reasoning Bridge role of `[LOGIC]`** in the § 4 Macro-Blocks matrix, guiding model visual planning for punchy execution beats.
 - **Master Entry Point (`README.md`), Memory Briefing & Editorial Governance (`AGENTS.md`)**:
   - Established persistent briefing, governance protocol, and master documentation router.
   - Formalized **Author Voice, Editorial Tone & Anti-Slop Guidelines** in `AGENTS.md` to preserve Taruma's authentic personal journey style while maintaining rigorous mathematical state logic and standard cinematography terminology.
   - Codified the **Before-and-After Narrative Invariant** (§ 6.4) and **Clean Web Typography Over Heavy Display Math** standards (§ 6.5) strictly in [`AGENTS.md`](AGENTS.md).
+  - Codified the **Dynamic Sidebar Title Resolution** pattern (§ 5.6), **Film Crew Mental Model** (§ 6.1), and **Short Section Headings with Italic Lead-In Summaries** standard (§ 6.6) in [`AGENTS.md`](AGENTS.md).
 
 ### Changed
 - **Dynamic Sidebar Title Resolution (`_quarto.yml`, all documentation files)**:
