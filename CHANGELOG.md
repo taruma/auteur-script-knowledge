@@ -67,6 +67,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Codified the **Dynamic Sidebar Title Resolution** pattern (§ 5.6), **Film Crew Mental Model** (§ 6.1), and **Short Section Headings with Italic Lead-In Summaries** standard (§ 6.6) in [`AGENTS.md`](AGENTS.md).
 
 ### Changed
+- **Card Grid Spacing & Vertical Rhythm Normalization (`custom.css`)**:
+  - Added global top (`1.25rem`) and bottom (`1.75rem`) margins to `.grid` containers and normalized `.pillar-card` child margins to ensure comfortable breathing room between card grids and succeeding body paragraphs across all pages.
 - **Dynamic Sidebar Title Resolution (`_quarto.yml`, all documentation files)**:
   - Configured section landing pages (`overview.qmd`) to explicitly label as `"Overview"` in the sidebar navigation while maintaining full descriptive document titles inside each file's frontmatter.
   - Removed hardcoded `text:` attributes from all article links in `_quarto.yml` sidebar navigation so they dynamically bind to each document's YAML `title:`.

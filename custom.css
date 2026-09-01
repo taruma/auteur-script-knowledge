@@ -206,6 +206,12 @@ body.quarto-dark .kb-card p, .quarto-dark .kb-card p {
   margin-bottom: 0.3rem;
 }
 
+/* Quarto Grid Spacing & Card Vertical Rhythm */
+.grid {
+  margin-top: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
 /* Pillar Card Styles */
 .pillar-card {
   background: linear-gradient(180deg, rgba(243, 244, 246, 0.7) 0%, rgba(255, 255, 255, 0.9) 100%);
@@ -213,6 +219,11 @@ body.quarto-dark .kb-card p, .quarto-dark .kb-card p {
   border-radius: 12px;
   padding: 1.25rem;
   height: 100%;
+}
+
+.pillar-card p:last-child,
+.pillar-card ul:last-child {
+  margin-bottom: 0;
 }
 
 body.quarto-dark .pillar-card, .quarto-dark .pillar-card {
