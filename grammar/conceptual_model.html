@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Conceptual Model &amp; State Grammar – Auteur Script</title>
+<title>The Auteur Script Blueprint – Auteur Script</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -52,6 +52,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/bootstrap/bootstrap-7b1a2bed5accdcb4ea68d6ff4736fd6c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/bootstrap/bootstrap-dark-dd34f528e143854290ba4173427ce349.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../site_libs/bootstrap/bootstrap-7b1a2bed5accdcb4ea68d6ff4736fd6c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/videojs/video.min.js"></script>
+<link href="../site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -330,7 +332,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../grammar/overview.html">Theory &amp; Grammar</a></li><li class="breadcrumb-item"><a href="../grammar/conceptual_model.html">Conceptual Model &amp; State Math</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../grammar/overview.html">Theory &amp; Grammar</a></li><li class="breadcrumb-item"><a href="../grammar/conceptual_model.html">The Auteur Script Blueprint</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -353,7 +355,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Overview &amp; Index</span></a>
+ <span class="menu-text">Auteur Script</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -368,19 +370,19 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../grammar/overview.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Overview</span></a>
+ <span class="menu-text">Core Theory &amp; State Grammar Overview</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../grammar/conceptual_model.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Conceptual Model &amp; State Math</span></a>
+ <span class="menu-text">The Auteur Script Blueprint</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../grammar/glossary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Master Glossary</span></a>
+ <span class="menu-text">Framework Master Glossary</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -427,7 +429,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../grammar/macroblocks/overview.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Overview</span></a>
+ <span class="menu-text">Macro-Block Specifications Overview</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -474,7 +476,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../grammar/substates/overview.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Overview</span></a>
+ <span class="menu-text">Sub-State Coordinate Tags Overview</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -599,7 +601,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../modules/overview.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Overview</span></a>
+ <span class="menu-text">Production Modules Overview</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -640,7 +642,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../scripts/overview.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Overview</span></a>
+ <span class="menu-text">Reference Scripts Overview</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -702,18 +704,18 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#sec-origin" id="toc-sec-origin" class="nav-link active" data-scroll-target="#sec-origin">The Origin: A Practitioner’s Learning Scaffold</a></li>
-  <li><a href="#sec-staging-scaffold" id="toc-sec-staging-scaffold" class="nav-link" data-scroll-target="#sec-staging-scaffold">The Staging Architecture: Pillars &amp; Macro-Blocks</a>
+  <li><a href="#sec-origin" id="toc-sec-origin" class="nav-link active" data-scroll-target="#sec-origin">The Origin</a></li>
+  <li><a href="#sec-staging-scaffold" id="toc-sec-staging-scaffold" class="nav-link" data-scroll-target="#sec-staging-scaffold">Staging Architecture</a>
   <ul class="collapse">
   <li><a href="#the-two-production-phases" id="toc-the-two-production-phases" class="nav-link" data-scroll-target="#the-two-production-phases">The Two Production Phases</a></li>
   </ul></li>
-  <li><a href="#sec-state-math" id="toc-sec-state-math" class="nav-link" data-scroll-target="#sec-state-math">Mapping the Motion: State Math &amp; The Piping Mindset</a>
+  <li><a href="#sec-state-math" id="toc-sec-state-math" class="nav-link" data-scroll-target="#sec-state-math">Mapping the Motion</a>
   <ul class="collapse">
   <li><a href="#the-state-vector-formulation" id="toc-the-state-vector-formulation" class="nav-link" data-scroll-target="#the-state-vector-formulation">The State Vector Formulation</a></li>
   <li><a href="#the-core-staging-equation" id="toc-the-core-staging-equation" class="nav-link" data-scroll-target="#the-core-staging-equation">The Core Staging Equation</a></li>
   <li><a href="#decomposing-the-timeline-macro-states-sub-states" id="toc-decomposing-the-timeline-macro-states-sub-states" class="nav-link" data-scroll-target="#decomposing-the-timeline-macro-states-sub-states">Decomposing the Timeline: Macro-States &amp; Sub-States</a></li>
   </ul></li>
-  <li><a href="#sec-directorial-craft" id="toc-sec-directorial-craft" class="nav-link" data-scroll-target="#sec-directorial-craft">The Directorial Craft: Boundaries &amp; Intuition</a>
+  <li><a href="#sec-directorial-craft" id="toc-sec-directorial-craft" class="nav-link" data-scroll-target="#sec-directorial-craft">Directing the Frame</a>
   <ul class="collapse">
   <li><a href="#establishing-fences-for-visual-planning" id="toc-establishing-fences-for-visual-planning" class="nav-link" data-scroll-target="#establishing-fences-for-visual-planning">Establishing Fences for Visual Planning</a></li>
   <li><a href="#state-inheritance-and-physical-baggage" id="toc-state-inheritance-and-physical-baggage" class="nav-link" data-scroll-target="#state-inheritance-and-physical-baggage">State Inheritance and Physical Baggage</a></li>
@@ -721,7 +723,7 @@ window.Quarto = {
   <li><a href="#the-dual-role-pre-visualization-and-diagnostic-debugging" id="toc-the-dual-role-pre-visualization-and-diagnostic-debugging" class="nav-link" data-scroll-target="#the-dual-role-pre-visualization-and-diagnostic-debugging">The Dual Role: Pre-Visualization and Diagnostic Debugging</a></li>
   <li><a href="#cultivating-directorial-intention" id="toc-cultivating-directorial-intention" class="nav-link" data-scroll-target="#cultivating-directorial-intention">Cultivating Directorial Intention</a></li>
   </ul></li>
-  <li><a href="#sec-next-steps" id="toc-sec-next-steps" class="nav-link" data-scroll-target="#sec-next-steps">Master Glossary &amp; Reading Roadmap</a></li>
+  <li><a href="#sec-next-steps" id="toc-sec-next-steps" class="nav-link" data-scroll-target="#sec-next-steps">Reading Roadmap</a></li>
   </ul>
 </nav>
     </div>
@@ -729,10 +731,10 @@ window.Quarto = {
 <main class="content" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../grammar/overview.html">Theory &amp; Grammar</a></li><li class="breadcrumb-item"><a href="../grammar/conceptual_model.html">Conceptual Model &amp; State Math</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../grammar/overview.html">Theory &amp; Grammar</a></li><li class="breadcrumb-item"><a href="../grammar/conceptual_model.html">The Auteur Script Blueprint</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Conceptual Model &amp; State Grammar</h1>
-<p class="subtitle lead">A human-centric pre-visualization scaffold, mathematical state transitions, and foundational directorial laws.</p>
+<h1 class="title">The Auteur Script Blueprint</h1>
+<p class="subtitle lead">From prompt guessing to cinematic state directing: a practitioner’s mental scaffold and state grammar.</p>
 </div>
 
 
@@ -756,7 +758,8 @@ window.Quarto = {
 </blockquote>
 </div>
 <section id="sec-origin" class="level2">
-<h2 class="anchored" data-anchor-id="sec-origin">The Origin: A Practitioner’s Learning Scaffold</h2>
+<h2 class="anchored" data-anchor-id="sec-origin">The Origin</h2>
+<p><em>How hands-on experimentation with reasoning models transformed prompt guessing into structured cinematic scripting.</em></p>
 <p>I didn’t come to generative video from a traditional filmmaking background. When I first started experimenting with AI video generation, I had no formal directing experience, and my editing skills were very limited. I constantly struggled with how to frame a scene, how to pace camera motion, and how to maintain spatial consistency across takes.</p>
 <p>Like most creators, I began with the standard approach: typing single-paragraph prompts into the box and hoping the AI would guess what I saw in my mind. Sometimes the result looked interesting, but more often than not, it was a lottery. When generative models introduced advanced visual planning and multi-scene understanding (starting around early 2026 with models like <em>Seedance 2.0</em>), I realized something fundamental: <strong>the model wasn’t failing because it lacked visual capability; it was failing because my instructions were unorganized.</strong></p>
 <p>I tried adopting traditional screenplay formatting. Writing full scene headings, character descriptions, and narrative paragraphs produced richer atmospheric details, but standard screenplays brought their own friction:</p>
@@ -764,12 +767,24 @@ window.Quarto = {
 <li><strong>Screenplays hide camera mechanics</strong>: Traditional screenplays deliberately avoid shot lists, lens choices, and micro-choreography to leave room for the human film crew. But generative video models <em>are</em> the crew—they need clear optical and physical coordinates.</li>
 <li><strong>The character limit wall</strong>: During a paid client collaboration, I was asked to deliver high-control prompts that fit within strict platform character limits. Verbose screenplay prose wasted hundreds of characters setting up the room, leaving almost no token budget for the actual action beats.</li>
 </ol>
-<p>I had to find a way to cram my full directorial intent into a lean, readable, high-precision format that leveraged the model’s visual planning to fill in the gaps without sacrificing creative control.</p>
-<p>I started calling this compact format <strong>“Auteur Brief.”</strong> When I shared these structured prompts with other creators, someone remarked: <em>“That’s not just a prompt; that’s a computational script.”</em></p>
-<p>That shift in perspective changed everything. While the broader AI industry was trying to move away from prompting toward black-box generation, I moved in the opposite direction: <strong>I wanted a script format that I could understand, learn from, evaluate outputs against, and use to build my own creative intuition as a director.</strong></p>
+<p>I had to find a way to cram my full directorial intent into a lean, readable, high-precision format that leveraged the model’s visual planning to fill in the gaps without sacrificing creative control. I started calling this compact format <strong>“Auteur Brief.”</strong></p>
+<p>During a discussion around that time, a friend shared an eye-opening perspective with me in a late-night conversation: <em>“A script isn’t just a description—it’s a set of instructions designed to trigger an experience.”</em></p>
+<div id="fig-script-experience" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Archival vintage photograph of a solitary silhouette tree on a hillside under moody skies with the quote: 'a script isn't just a description — it's a set of instructions designed to trigger an experience. — a friend, in a late-night conversation'" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-script-experience-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="_assets/quote_script_experience.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:65.0%" alt="Archival vintage photograph of a solitary silhouette tree on a hillside under moody skies with the quote: 'a script isn't just a description — it's a set of instructions designed to trigger an experience. — a friend, in a late-night conversation'">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-script-experience-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: <em>A script isn’t just a description — it’s a set of instructions designed to trigger an experience.</em>
+</figcaption>
+</figure>
+</div>
+<p>That realization changed everything. I realized that “Auteur Brief” wasn’t just a clever prompt hack; it was an actual script. It had clear structural rules—governing world setup in Staging and sequential beats in Execution—that stopped trying to force absolute pixel-by-pixel micro-control over the AI. Instead, the model became like a skilled film crew: we provide the structural coordinates and the creative destination, and the model’s visual planning engine figures out the natural physical momentum and gap-filling on its own.</p>
+<p>From that point on, I stopped calling these inputs “prompts.” I called them <strong>scripts</strong>—and eventually, the <strong>Auteur Script</strong>. It is simply my personal framework for structured prompting: a systematic way to organize creative intent, establish physical boundaries, and guide generative video models without micromanaging every pixel. While the broader AI industry was trying to move away from prompting toward black-box generation, I moved in the opposite direction: <strong>I wanted a script format that I could understand, learn from, evaluate outputs against, and use to build my own creative intuition as a director.</strong></p>
 </section>
 <section id="sec-staging-scaffold" class="level2">
-<h2 class="anchored" data-anchor-id="sec-staging-scaffold">The Staging Architecture: Pillars &amp; Macro-Blocks</h2>
+<h2 class="anchored" data-anchor-id="sec-staging-scaffold">Staging Architecture</h2>
+<p><em>Organizing creative vision into three fundamental pillars and two distinct production phases.</em></p>
 <p>To direct a scene with clarity, Auteur Script organizes creative intent across three fundamental pillars. These pillars separate the conceptual purpose, the physical environment, and the temporal progression into distinct cognitive layers:</p>
 <div class="grid">
 <div class="g-col-12 g-col-md-4">
@@ -835,7 +850,8 @@ window.Quarto = {
 </section>
 </section>
 <section id="sec-state-math" class="level2">
-<h2 class="anchored" data-anchor-id="sec-state-math">Mapping the Motion: State Math &amp; The Piping Mindset</h2>
+<h2 class="anchored" data-anchor-id="sec-state-math">Mapping the Motion</h2>
+<p><em>Formalizing scene progression through state vectors, recursive equations, and programming pipelines.</em></p>
 <p>When I tried to figure out how to direct complex motion without writing endless paragraphs, I looked outside filmmaking to mathematics and programming.</p>
 <p>In programming, we pipe data (<code>|&gt;</code> in R), taking the output of “State A” and passing it through a function to get “State B”:</p>
 <p><span class="math display">\[x \mapsto f(x)\]</span></p>
@@ -864,30 +880,56 @@ window.Quarto = {
 </section>
 <section id="decomposing-the-timeline-macro-states-sub-states" class="level3">
 <h3 class="anchored" data-anchor-id="decomposing-the-timeline-macro-states-sub-states">Decomposing the Timeline: Macro-States &amp; Sub-States</h3>
-<p>To see how this structural math translates into real scriptwriting, we decompose the timeline into two layers: complete lines that act as narrative beats, and atomic tags that direct individual physical coordinates.</p>
-<p>The following example demonstrates how the 5-block architecture organizes a high-tension dramatic scene into an executable state progression:</p>
+<p>To see how this structural math translates into real scriptwriting and video generation, consider <em>What Remains</em>—a production scene rendered with Seedance 2.0. In this scene, an emotional confrontation between an estranged father and son unfolds through unbroken spatial continuity and prop tracking:</p>
+<div class="video-wrapper">
+<p><span class="video-overlay-badge" title="Model: Seedance 2.0 (1080p)"> <i class="bi bi-cpu"></i> Seedance 2.0 (1080p) </span></p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title=""><source src="https://videos.files.wordpress.com/CTomf6sR/sh009.mp4"></video></div>
+</div>
+<div class="text-center text-muted small mt-2 mb-3">
+<p><em>What Remains</em></p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>View Full Auteur Script Blueprint (What Remains)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <div class="auteur-canvas-wrapper" id="auteur-1">
   <textarea class="auteur-raw-script" style="display:none;">[INTENT]
-Create a grounded indie drama scene exploring the sudden collapse of emotional composure between an estranged father and son in a cluttered suburban room.
+Create a neorealist indie drama scene featuring @ROB as Robert (an aging, weathered father) and @JOHN as John (his intense, estranged son).
 
 [LOGIC]
-Maintain spatial continuity and eyeline axes. Robert remains stationary by the window while John closes the distance. The heavy cardboard box of records must stay physically anchored in John's grip until explicitly placed on the table.
+Maintain spatial continuity in a dusty, half-packed room. Keep prop tracking consistent with a cardboard box of vinyl records. Trace Robert's transition from anger to vacant confusion.
 
 [AESTHETIC]
-Medium: 35mm naturalistic film stock, subtle grain
-Palette: desaturated amber, dusty ochre, deep mahogany shadows
-Lighting: harsh afternoon sunlight slicing through window slats
-Location: cluttered mid-century living room, half-packed cardboard boxes
-Wardrobe: Robert in faded olive knit polo; John in dusty grey denim shirt over white tee
-Audio: diegetic cardboard scraping, heavy breathing, floorboard creaks, distant cicadas
+Medium: 35mm film, naturalistic grain
+Palette: Desaturated amber, dusty ochres, soft shadows
+Lighting: Direct golden afternoon light casting long window-pane shadows
+Location: Cluttered, mid-century suburban living room with stacked moving boxes
+Hair/Makeup: Robert (disheveled curly grey hair, weathered skin); John (messy shoulder-length dirty-blond hair, sweat-sheen)
+Wardrobe: Robert wearing faded olive knit polo; John wearing dusty dark-grey denim shirt over a white tee
+Audio: Diegetic only. Cardboard scraping, heavy breathing, floorboard creaks, distant cicadas
 
 [OPENING]
-MS, handheld, facing John standing frame-left clutching a heavy cardboard box of vinyl records against his chest, glaring off-frame right at Robert standing near a sunlit window.
+MS, handheld, facing John standing frame-left, clutching a cardboard box of vinyl records tightly against his chest, glaring off-frame right at Robert near a sunlit window.
 
 [EXECUTION]
-[CAM 01] MS, handheld -&gt; [ACT] John grips the box, knuckles white -&gt; John: "We can't keep everything, Dad. Just pick." -&gt; [AUDIO] cardboard scraping
-[CAM 02] MCU, low-angle on Robert -&gt; [ACT] Robert points an accusatory finger, chest heaving -&gt; Robert: "That's my life in those boxes!" -&gt; [AUDIO] cicadas buzzing
-[CAM 01] -&gt; [ACT] John lowers the box onto the wooden table frame-left -&gt; John: "She's not coming back." -&gt; [AUDIO] dull thud of cardboard on wood</textarea>
+[CAM] MS, handheld, drift-left -&gt; [ACT] John grips the box, knuckles white -&gt; John: "We can't keep everything, Dad. Just pick." -&gt; [AUDIO] Cardboard scraping.
+[CAM] MCU, low-angle on Robert near window -&gt; [ACT] Robert points an accusatory finger, chest heaving -&gt; Robert: "That's my life in those boxes!" -&gt; [AUDIO] Cicadas buzzing.
+[CAM] OTS behind Robert looking at John -&gt; [ACT] John steps closer, jaw tight with resentment -&gt; John: "You didn't care about this house for ten years!" -&gt; [AUDIO] Heavy breathing.
+[CAM] CU, tracking Robert -&gt; [ACT] Robert opens his mouth to yell, but freezes. His pointing hand stays suspended, his angry gaze suddenly shifting to a hollow, terrifying blankness -&gt; [AUDIO] Floorboard creak.
+[CAM] INS, close-up on the box -&gt; [ACT] John's grip on the cardboard box loosens, a vinyl sleeve sliding outward slightly -&gt; [AUDIO] Paper rustling.
+[CAM] MCU, OTS behind Robert's frozen shoulder -&gt; [ACT] John's anger instantly drains, replaced by suffocating shock, his lips parting -&gt; John: "Dad...?" -&gt; [AUDIO] Sudden dead silence.
+[CAM] CU on Robert -&gt; [ACT] Robert's hand slowly drops to his side. He blinks rapidly, looking around the room as if seeing it for the first time -&gt; Robert: "Where... where is your mother?" -&gt; [AUDIO] Clock ticking faintly.
+[CAM] MS, profile tracking -&gt; [ACT] John slowly, silently lowers the heavy box onto a wooden table frame-left, keeping his eyes locked on his father -&gt; John: "She's not here, Dad." -&gt; [AUDIO] Dull thud of cardboard on wood.
+[CAM] WS, extreme low-angle -&gt; [ACT] Thick dust motes drift lazily through a bright shaft of sunlight cutting between the two men -&gt; [AUDIO] Distant wind.
+[CAM] MCU, slow push-in on John -&gt; [ACT] John's eyes well with tears. He swallows hard, staring at his father's vacant silhouette in the foreground -&gt; [AUDIO] Shaky sigh, silence.</textarea>
   <div class="auteur-action-group">
     <button type="button" class="btn btn-sm auteur-action-btn auteur-toggle-btn" onclick="const w=this.closest('.auteur-canvas-wrapper'); w.classList.toggle('plain-mode'); const isPlain=w.classList.contains('plain-mode'); this.title=isPlain?'Switch to Visual Canvas':'Switch to Plain Script'; this.setAttribute('aria-label', this.title); const icon=this.querySelector('i'); if(isPlain){ icon.className='bi bi-layout-text-window-reverse'; } else { icon.className='bi bi-code-slash'; }" title="Switch to Plain Script" aria-label="Switch to Plain Script">
       <i class="bi bi-code-slash"></i>
@@ -898,31 +940,39 @@ MS, handheld, facing John standing frame-left clutching a heavy cardboard box of
   </div>
   <div class="auteur-part-header">
     <span class="auteur-header-line"></span>
-    <span class="auteur-header-title">SCENE: THE TURNING POINT</span>
+    <span class="auteur-header-title">WHAT REMAINS</span>
     <span class="auteur-header-line"></span>
   </div>
   <div class="auteur-plain-view">
     <pre class="auteur-plain-pre"><code>[INTENT]
-Create a grounded indie drama scene exploring the sudden collapse of emotional composure between an estranged father and son in a cluttered suburban room.
+Create a neorealist indie drama scene featuring @ROB as Robert (an aging, weathered father) and @JOHN as John (his intense, estranged son).
 
 [LOGIC]
-Maintain spatial continuity and eyeline axes. Robert remains stationary by the window while John closes the distance. The heavy cardboard box of records must stay physically anchored in John's grip until explicitly placed on the table.
+Maintain spatial continuity in a dusty, half-packed room. Keep prop tracking consistent with a cardboard box of vinyl records. Trace Robert's transition from anger to vacant confusion.
 
 [AESTHETIC]
-Medium: 35mm naturalistic film stock, subtle grain
-Palette: desaturated amber, dusty ochre, deep mahogany shadows
-Lighting: harsh afternoon sunlight slicing through window slats
-Location: cluttered mid-century living room, half-packed cardboard boxes
-Wardrobe: Robert in faded olive knit polo; John in dusty grey denim shirt over white tee
-Audio: diegetic cardboard scraping, heavy breathing, floorboard creaks, distant cicadas
+Medium: 35mm film, naturalistic grain
+Palette: Desaturated amber, dusty ochres, soft shadows
+Lighting: Direct golden afternoon light casting long window-pane shadows
+Location: Cluttered, mid-century suburban living room with stacked moving boxes
+Hair/Makeup: Robert (disheveled curly grey hair, weathered skin); John (messy shoulder-length dirty-blond hair, sweat-sheen)
+Wardrobe: Robert wearing faded olive knit polo; John wearing dusty dark-grey denim shirt over a white tee
+Audio: Diegetic only. Cardboard scraping, heavy breathing, floorboard creaks, distant cicadas
 
 [OPENING]
-MS, handheld, facing John standing frame-left clutching a heavy cardboard box of vinyl records against his chest, glaring off-frame right at Robert standing near a sunlit window.
+MS, handheld, facing John standing frame-left, clutching a cardboard box of vinyl records tightly against his chest, glaring off-frame right at Robert near a sunlit window.
 
 [EXECUTION]
-[CAM 01] MS, handheld -&gt; [ACT] John grips the box, knuckles white -&gt; John: "We can't keep everything, Dad. Just pick." -&gt; [AUDIO] cardboard scraping
-[CAM 02] MCU, low-angle on Robert -&gt; [ACT] Robert points an accusatory finger, chest heaving -&gt; Robert: "That's my life in those boxes!" -&gt; [AUDIO] cicadas buzzing
-[CAM 01] -&gt; [ACT] John lowers the box onto the wooden table frame-left -&gt; John: "She's not coming back." -&gt; [AUDIO] dull thud of cardboard on wood</code></pre>
+[CAM] MS, handheld, drift-left -&gt; [ACT] John grips the box, knuckles white -&gt; John: "We can't keep everything, Dad. Just pick." -&gt; [AUDIO] Cardboard scraping.
+[CAM] MCU, low-angle on Robert near window -&gt; [ACT] Robert points an accusatory finger, chest heaving -&gt; Robert: "That's my life in those boxes!" -&gt; [AUDIO] Cicadas buzzing.
+[CAM] OTS behind Robert looking at John -&gt; [ACT] John steps closer, jaw tight with resentment -&gt; John: "You didn't care about this house for ten years!" -&gt; [AUDIO] Heavy breathing.
+[CAM] CU, tracking Robert -&gt; [ACT] Robert opens his mouth to yell, but freezes. His pointing hand stays suspended, his angry gaze suddenly shifting to a hollow, terrifying blankness -&gt; [AUDIO] Floorboard creak.
+[CAM] INS, close-up on the box -&gt; [ACT] John's grip on the cardboard box loosens, a vinyl sleeve sliding outward slightly -&gt; [AUDIO] Paper rustling.
+[CAM] MCU, OTS behind Robert's frozen shoulder -&gt; [ACT] John's anger instantly drains, replaced by suffocating shock, his lips parting -&gt; John: "Dad...?" -&gt; [AUDIO] Sudden dead silence.
+[CAM] CU on Robert -&gt; [ACT] Robert's hand slowly drops to his side. He blinks rapidly, looking around the room as if seeing it for the first time -&gt; Robert: "Where... where is your mother?" -&gt; [AUDIO] Clock ticking faintly.
+[CAM] MS, profile tracking -&gt; [ACT] John slowly, silently lowers the heavy box onto a wooden table frame-left, keeping his eyes locked on his father -&gt; John: "She's not here, Dad." -&gt; [AUDIO] Dull thud of cardboard on wood.
+[CAM] WS, extreme low-angle -&gt; [ACT] Thick dust motes drift lazily through a bright shaft of sunlight cutting between the two men -&gt; [AUDIO] Distant wind.
+[CAM] MCU, slow push-in on John -&gt; [ACT] John's eyes well with tears. He swallows hard, staring at his father's vacant silhouette in the foreground -&gt; [AUDIO] Shaky sigh, silence.</code></pre>
   </div>
   <div class="auteur-visual-view">
     <div class="auteur-pill-bar">
@@ -947,7 +997,7 @@ MS, handheld, facing John standing frame-left clutching a heavy cardboard box of
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
           <div class="modal-body auteur-modal-body">
-            <div class="auteur-modal-text">Create a grounded indie drama scene exploring the sudden collapse of emotional composure between an estranged father and son in a cluttered suburban room.</div>
+            <div class="auteur-modal-text">Create a neorealist indie drama scene featuring <strong class="auteur-ref">@ROB</strong> as <strong class="auteur-char">Robert</strong> (an aging, weathered father) and <strong class="auteur-ref">@<strong class="auteur-char">JOHN</strong></strong> as <strong class="auteur-char">John</strong> (his intense, estranged son).</div>
           </div>
           <div class="modal-footer">
             <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
@@ -963,7 +1013,7 @@ MS, handheld, facing John standing frame-left clutching a heavy cardboard box of
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
           <div class="modal-body auteur-modal-body">
-            <div class="auteur-modal-text">Maintain spatial continuity and eyeline axes. Robert remains stationary by the window while John closes the distance. The heavy cardboard box of records must stay physically anchored in John's grip until explicitly placed on the table.</div>
+            <div class="auteur-modal-text">Maintain spatial continuity in a dusty, half-packed room. Keep prop tracking consistent with a cardboard box of vinyl records. Trace <strong class="auteur-char">Robert</strong>'s transition from anger to vacant confusion.</div>
           </div>
           <div class="modal-footer">
             <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
@@ -979,12 +1029,13 @@ MS, handheld, facing John standing frame-left clutching a heavy cardboard box of
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
           <div class="modal-body auteur-modal-body">
-            <div class="auteur-modal-text"><strong class="auteur-key">Medium:</strong> 35mm naturalistic film stock, subtle grain
-<strong class="auteur-key">Palette:</strong> desaturated amber, dusty ochre, deep mahogany shadows
-<strong class="auteur-key">Lighting:</strong> harsh afternoon sunlight slicing through window slats
-<strong class="auteur-key">Location:</strong> cluttered mid-century living room, half-packed cardboard boxes
-<strong class="auteur-key">Wardrobe:</strong> Robert in faded olive knit polo; John in dusty grey denim shirt over white tee
-<strong class="auteur-key">Audio:</strong> diegetic cardboard scraping, heavy breathing, floorboard creaks, distant cicadas</div>
+            <div class="auteur-modal-text"><strong class="auteur-key">Medium:</strong> 35mm film, naturalistic grain
+<strong class="auteur-key">Palette:</strong> Desaturated amber, dusty ochres, soft shadows
+<strong class="auteur-key">Lighting:</strong> Direct golden afternoon light casting long window-pane shadows
+<strong class="auteur-key">Location:</strong> Cluttered, mid-century suburban living room with stacked moving boxes
+Hair/Makeup: <strong class="auteur-char">Robert</strong> (disheveled curly grey hair, weathered skin); <strong class="auteur-char">John</strong> (messy shoulder-length dirty-blond hair, sweat-sheen)
+<strong class="auteur-key">Wardrobe:</strong> <strong class="auteur-char">Robert</strong> wearing faded olive knit polo; <strong class="auteur-char">John</strong> wearing dusty dark-grey denim shirt over a white tee
+<strong class="auteur-key">Audio:</strong> Diegetic only. Cardboard scraping, heavy breathing, floorboard creaks, distant cicadas</div>
           </div>
           <div class="modal-footer">
             <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
@@ -1000,7 +1051,7 @@ MS, handheld, facing John standing frame-left clutching a heavy cardboard box of
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
           <div class="modal-body auteur-modal-body">
-            <div class="auteur-modal-text">MS, handheld, facing John standing frame-left clutching a heavy cardboard box of vinyl records against his chest, glaring off-frame right at Robert standing near a sunlit window.</div>
+            <div class="auteur-modal-text">MS, handheld, facing <strong class="auteur-char">John</strong> standing frame-left, clutching a cardboard box of vinyl records tightly against his chest, glaring off-frame right at <strong class="auteur-char">Robert</strong> near a sunlit window.</div>
           </div>
           <div class="modal-footer">
             <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
@@ -1010,45 +1061,120 @@ MS, handheld, facing John standing frame-left clutching a heavy cardboard box of
     </div>
     <div class="auteur-execution-container">
       <div class="auteur-shot-card">
-        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 01]</strong> MS, handheld</div>
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> MS, handheld, drift-left</div>
         <div class="auteur-waterfall-step">
-          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> John grips the box, knuckles white</span>
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">John</strong> grips the box, knuckles white</span>
         </div>
         <div class="auteur-waterfall-step">
-          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">John: "We can't keep everything, Dad. Just pick."</span>
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">John</strong>: "We can't keep everything, Dad. Just pick."</span>
         </div>
         <div class="auteur-waterfall-step">
-          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[AUDIO]</strong> cardboard scraping</span>
-        </div>
-      </div>
-      <div class="auteur-shot-card">
-        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 02]</strong> MCU, low-angle on Robert</div>
-        <div class="auteur-waterfall-step">
-          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> Robert points an accusatory finger, chest heaving</span>
-        </div>
-        <div class="auteur-waterfall-step">
-          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">Robert: "That's my life in those boxes!"</span>
-        </div>
-        <div class="auteur-waterfall-step">
-          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[AUDIO]</strong> cicadas buzzing</span>
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[AUDIO]</strong> Cardboard scraping.</span>
         </div>
       </div>
       <div class="auteur-shot-card">
-        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM 01]</strong></div>
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> MCU, low-angle on <strong class="auteur-char">Robert</strong> near window</div>
         <div class="auteur-waterfall-step">
-          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> John lowers the box onto the wooden table frame-left</span>
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> points an accusatory finger, chest heaving</span>
         </div>
         <div class="auteur-waterfall-step">
-          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">John: "She's not coming back."</span>
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">Robert</strong>: "That's my life in those boxes!"</span>
         </div>
         <div class="auteur-waterfall-step">
-          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[AUDIO]</strong> dull thud of cardboard on wood</span>
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[AUDIO]</strong> Cicadas buzzing.</span>
+        </div>
+      </div>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> OTS behind <strong class="auteur-char">Robert</strong> looking at <strong class="auteur-char">John</strong></div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">John</strong> steps closer, jaw tight with resentment</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">John</strong>: "You didn't care about this house for ten years!"</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[AUDIO]</strong> Heavy breathing.</span>
+        </div>
+      </div>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> CU, tracking <strong class="auteur-char">Robert</strong></div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong> opens his mouth to yell, but freezes. His pointing hand stays suspended, his angry gaze suddenly shifting to a hollow, terrifying blankness</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[AUDIO]</strong> Floorboard creak.</span>
+        </div>
+      </div>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> INS, close-up on the box</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">John</strong>'s grip on the cardboard box loosens, a vinyl sleeve sliding outward slightly</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[AUDIO]</strong> Paper rustling.</span>
+        </div>
+      </div>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> MCU, OTS behind <strong class="auteur-char">Robert</strong>'s frozen shoulder</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">John</strong>'s anger instantly drains, replaced by suffocating shock, his lips parting</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">John</strong>: "Dad...?"</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[AUDIO]</strong> Sudden dead silence.</span>
+        </div>
+      </div>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> CU on <strong class="auteur-char">Robert</strong></div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">Robert</strong>'s hand slowly drops to his side. He blinks rapidly, looking around the room as if seeing it for the first time</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">Robert</strong>: "Where... where is your mother?"</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[AUDIO]</strong> Clock ticking faintly.</span>
+        </div>
+      </div>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> MS, profile tracking</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">John</strong> slowly, silently lowers the heavy box onto a wooden table frame-left, keeping his eyes locked on his father</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-char">John</strong>: "She's not here, Dad."</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[AUDIO]</strong> Dull thud of cardboard on wood.</span>
+        </div>
+      </div>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> WS, extreme low-angle</div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> Thick dust motes drift lazily through a bright shaft of sunlight cutting between the two men</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[AUDIO]</strong> Distant wind.</span>
+        </div>
+      </div>
+      <div class="auteur-shot-card">
+        <div class="auteur-waterfall-lead"><strong class="auteur-tag">[CAM]</strong> MCU, slow push-in on <strong class="auteur-char">John</strong></div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[ACT]</strong> <strong class="auteur-char">John</strong>'s eyes well with tears. He swallows hard, staring at his father's vacant silhouette in the foreground</span>
+        </div>
+        <div class="auteur-waterfall-step">
+          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content"><strong class="auteur-tag">[AUDIO]</strong> Shaky sigh, silence.</span>
         </div>
       </div>
     </div>
   </div>
 </div>
-<p>By structuring the scene with this separation, the lookbook, environment, and physical rules are established upfront in Staging. When the camera begins rolling in <code>[EXECUTION]</code>, the prompt focuses entirely on kinetic momentum, line delivery, and physical handoffs.</p>
+</div>
+</div>
+</div>
+<p>By structuring the scene with this separation, the lookbook, environment, and physical rules are established upfront in Staging. When the camera begins rolling in <code>[EXECUTION]</code>, the prompt directs the emotional shift beat by beat. When Robert’s accusatory anger abruptly collapses into vacant confusion, the model preserves the spatial geography of the room and the physical anchor of the cardboard box across every cut.</p>
 <p>The timeline operates on two grammatical levels:</p>
 <ol type="1">
 <li><strong>The Macro-State (<span class="math inline">\(S_n\)</span>) — The Human Pre-Visualization Unit</strong>: A single complete line in <code>[EXECUTION]</code> represents one Macro-State (<span class="math inline">\(S_n\)</span>). The primary purpose of dividing a scene into one-line beats is <strong>cognitive pacing</strong>. As you read each line, your mind naturally plays that moment—where the camera moves, how the actors shift, and what sound anchors the contact. Breaking actions across lines prevents dense walls of text and lets your eyes scan, evaluate, and verify the scene’s physical continuity before spending compute credits.</li>
@@ -1060,7 +1186,8 @@ MS, handheld, facing John standing frame-left clutching a heavy cardboard box of
 </section>
 </section>
 <section id="sec-directorial-craft" class="level2">
-<h2 class="anchored" data-anchor-id="sec-directorial-craft">The Directorial Craft: Boundaries &amp; Intuition</h2>
+<h2 class="anchored" data-anchor-id="sec-directorial-craft">Directing the Frame</h2>
+<p><em>Setting structural boundaries, maintaining physical continuity, and cultivating creative intuition.</em></p>
 <p>Understanding the notation is only half the battle. The true craft of directing generative video lies in how we manage the relationship between our instructions and the model’s visual planning capabilities.</p>
 <section id="establishing-fences-for-visual-planning" class="level3">
 <h3 class="anchored" data-anchor-id="establishing-fences-for-visual-planning">Establishing Fences for Visual Planning</h3>
@@ -1094,10 +1221,13 @@ MS, handheld, facing John standing frame-left clutching a heavy cardboard box of
 <h3 class="anchored" data-anchor-id="cultivating-directorial-intention">Cultivating Directorial Intention</h3>
 <p>Generative AI models and platform interfaces will continue to evolve rapidly. Delimiters, prompt box limits, and tokenizer architectures will shift with every model generation. But while technology upgrades overnight, human creative intuition, visual taste, and directorial intention do not.</p>
 <p>Auteur Script is not built around hacking temporary model quirks. It is built as a learning framework to help human creators clarify their own vision, understand the mechanics of cinematic staging, and cultivate the enduring craft of visual storytelling.</p>
+<p>This framework isn’t the result of an academic laboratory study, and I haven’t run formal algorithmic benchmarks on attention weights. For all I know, my successful generations could just be pure luck! But ever since the release of reasoning-capable video models, this state-driven approach is what I use every single day, and it has consistently delivered results in my own workflow.</p>
+<p>I am not here to prescribe a rigid dogma or force my personal habits onto you. I’m simply laying out these foundational concepts so you can test them in your own creative sandbox. If this framework resonates and works for your projects, that’s wonderful. If it doesn’t, my hope is that it still sparks useful insights about how you visualize scenes, how you interact with AI models, and how your own creative process works.</p>
 </section>
 </section>
 <section id="sec-next-steps" class="level2">
-<h2 class="anchored" data-anchor-id="sec-next-steps">Master Glossary &amp; Reading Roadmap</h2>
+<h2 class="anchored" data-anchor-id="sec-next-steps">Reading Roadmap</h2>
+<p><em>Consult the master dictionary and explore block specifications to continue building your workflow.</em></p>
 <div class="callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1532,17 +1662,18 @@ MS, handheld, facing John standing frame-left clutching a heavy cardboard box of
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../grammar/overview.html" class="pagination-link" aria-label="Overview">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Overview</span>
+      <a href="../grammar/overview.html" class="pagination-link" aria-label="Core Theory &amp; State Grammar Overview">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Core Theory &amp; State Grammar Overview</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../grammar/glossary.html" class="pagination-link" aria-label="Master Glossary">
-        <span class="nav-page-text">Master Glossary</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../grammar/glossary.html" class="pagination-link" aria-label="Framework Master Glossary">
+        <span class="nav-page-text">Framework Master Glossary</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
 </div> <!-- /content -->
+<script>videojs(video_shortcode_videojs_video1);</script>
 
 
 
