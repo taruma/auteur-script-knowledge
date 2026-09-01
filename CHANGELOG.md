@@ -67,6 +67,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Removed hardcoded `text:` attributes from all article links in `_quarto.yml` sidebar navigation so they dynamically bind to each document's YAML `title:`.
   - Added clean YAML frontmatter `title:` metadata across all `.md` and `.qmd` documentation files.
   - Editing any document title updates the sidebar navigation seamlessly without requiring edits to `_quarto.yml`.
+- **Conceptual Model Theoretical Deepening & Dual-Role Visual Workflow (`grammar/conceptual_model.qmd`)**:
+  - Formalized the mathematical state equation $S_n = f(S_{n-1} \mid \text{STAGING})$ to define $S_n$ as a beat-state trajectory across duration $\Delta t$, with $\text{STAGING}$ operating as the global invariant conditioning baseline.
+  - Clarified the intra-line Sub-State chaining operator (`->`) as establishing multi-modal synchronization and causal priority (framing $\to$ action $\to$ dialogue $\to$ audio) for model visual planning.
+  - Added a responsive Quarto visual component (`::::: {.grid}` with `.workflow-pipeline` banners) illustrating the dual-loop workflow: **Pre-Visualization Scaffold** (forward mental staging) and **Diagnostic Post-Mortem** (root-cause debugger for output divergence vs. stochastic AI variance).
 - **Conceptual Model Quarto Migration & Practitioner Voice (`grammar/conceptual_model.qmd`)**:
   - Migrated `grammar/conceptual_model.md` to `grammar/conceptual_model.qmd` with native Quarto cross-references (`@sec-staging-equation`, `@sec-three-pillars`, `@sec-structural-units`, `@sec-directorial-laws`).
   - Rewrote the narrative flow in Taruma's authentic practitioner voice (matching `index.qmd`), opening with the cognitive pre-visualization challenge and embedding the interactive `.workflow-pipeline` banner and 2-column feature grid (`::::: {.grid}`).

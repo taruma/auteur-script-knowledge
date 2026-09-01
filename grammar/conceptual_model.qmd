@@ -135,20 +135,21 @@ Where camera optics, character performance, and sound design form the default co
 
 ### The Core Staging Equation
 
-The progression of an entire cinematic scene is a sequence of state transformations:
+The progression of an entire cinematic scene is modeled as a sequence of state transformations:
 
 $$S_0 \mapsto S_1 \mapsto S_2 \mapsto \dots \mapsto S_n$$
 
-Where each dynamic transformation $f$ is conditioned directly upon the pre-production Staging setup:
+Where each dynamic transformation $f$ mutates the screen state across a narrative beat ($\Delta t$), conditioned directly upon the pre-production Staging setup:
 
 $$S_n = f(S_{n-1} \mid \text{STAGING})$$
 
 $$\text{STAGING} = \langle \text{INTENT}, \text{LOGIC}, \text{AESTHETIC}, S_0 \rangle$$
 
 - **$S_0$**: The initial visual anchor locked in `[OPENING]` ($t = 0$).
-- **$S_{n-1}$**: The physical state immediately preceding the current beat.
-- **$f$**: The directorial instruction commanding the mutation.
-- **$S_n$**: The resulting screen state.
+- **$S_{n-1}$**: The accumulated physical state immediately preceding the current beat.
+- **$\text{STAGING}$**: The global invariant baseline (thematic intent, physical logic, and lookbook) conditioning all mutations.
+- **$f$**: The directional mutation operator commanding the beat's transition across duration $\Delta t$.
+- **$S_n$**: The resulting screen state at the conclusion of the beat.
 
 Sometimes, the best way to paint a picture is to write a little math.
 
@@ -214,6 +215,8 @@ The timeline operates on two grammatical levels:
    Each bracketed tag ($\tau \in \mathcal{T}$) modifies strictly **one isolated physical or optical dimension**:
    $$\mathcal{T} = \{\text{CAM}, \text{ACT}, \text{DIAL}, \text{AUDIO}, \text{BLOCK}, \text{AXIS}, \text{FOCUS}, \text{LIGHT}, \text{PROP}, \dots\}$$
 
+The chaining operator (`->`) within an execution line establishes **multi-modal synchronization and causal priority** (e.g., optical framing $\to$ actor performance $\to$ spoken line $\to$ foley contact). Rather than forcing disjoint chronological steps, the generative model's visual planning layer translates this ordered blueprint into a continuous, synchronized beat interval ($\Delta t$).
+
 Sub-State tags are, strictly speaking, optional for the machine. Advanced video models operate on token attention and can infer categories without square brackets:
 
 $$\text{[CAM] MCU, low-angle on Robert} \equiv \text{MCU, low-angle on Robert}$$
@@ -248,15 +251,85 @@ When `[CAM 01]` appears on consecutive lines, it instructs the model to hold the
 
 ### The Dual Role: Pre-Visualization and Diagnostic Debugging
 
-The structured nature of Auteur Script serves two distinct functions across the production lifecycle:
+The structured architecture of Auteur Script serves two complementary functions across the creative production lifecycle:
 
-Prior to generation, the script serves as a **pre-visualization scaffold**. By forcing yourself to define the initial anchor ($S_0$), the physical lookbook in Staging, and the causal transitions in Execution, you mentally rehearse the entire scene before clicking generate. This mental clarity saves significant time and compute credits by catching continuity contradictions before rendering.
+:::::: {.grid}
 
-After generation, the script becomes a **diagnostic debugging tool**. When a generated clip diverges from what you intended, the modular structure allows you to isolate the root cause systematically:
+::::: {.g-col-12 .g-col-md-6}
+:::: {.pillar-card}
+[Forward Track]{.pillar-badge}
 
-- Did the opening frame fail because `[OPENING]` lacked specific character coordinates?
-- Did a character move through solid geometry because `[LOGIC]` missed a spatial boundary constraint?
-- Did the camera whip unexpectedly because an `[EXECUTION]` line combined conflicting camera moves?
+#### Pre-Visualization Scaffold {.mt-2}
+
+*Mental Staging Before Generation*
+
+::: {.workflow-pipeline .mt-2 .mb-2 style="padding: 0.75rem 0.5rem;"}
+:: {.pipeline-node}
+[Mental Cinema]{.pipeline-node-title}  
+[Pre-visualize intent]{.pipeline-node-sub}
+::
+
+[➔]{.pipeline-arrow}
+
+:: {.pipeline-node}
+[Auteur Script]{.pipeline-node-title}  
+[Structured scaffold]{.pipeline-node-sub}
+::
+
+[➔]{.pipeline-arrow}
+
+:: {.pipeline-node}
+[Latent Render]{.pipeline-node-title}  
+[Generate output]{.pipeline-node-sub}
+::
+:::
+
+Clarifies spatial blocking, optical lenses, and acoustic environment before spending compute credits.
+::::
+:::::
+
+::::: {.g-col-12 .g-col-md-6}
+:::: {.pillar-card}
+[Feedback Track]{.pillar-badge}
+
+#### Diagnostic Post-Mortem {.mt-2}
+
+*Root-Cause Debugger After Generation*
+
+::: {.workflow-pipeline .mt-2 .mb-2 style="padding: 0.75rem 0.5rem;"}
+:: {.pipeline-node}
+[Video Output]{.pipeline-node-title}  
+[Evaluate divergence]{.pipeline-node-sub}
+::
+
+[➔]{.pipeline-arrow}
+
+:: {.pipeline-node}
+[Audit Scaffold]{.pipeline-node-title}  
+[Staging vs. Execution]{.pipeline-node-sub}
+::
+
+[➔]{.pipeline-arrow}
+
+:: {.pipeline-node}
+[Watertight Reroll]{.pipeline-node-title}  
+[Eliminate ambiguity]{.pipeline-node-sub}
+::
+:::
+
+Isolates whether output flaws stem from prompt ambiguity (missing bounds, conflicting moves) or stochastic AI variance.
+::::
+:::::
+
+::::::
+
+This dual workflow transforms prompting from an unpredictable lottery into a structured engineering discipline:
+
+1. **Prior to generation (Pre-Visualization Scaffold)**: By forcing yourself to define the initial anchor ($S_0$), the physical lookbook in Staging, and the causal transitions in Execution, you mentally rehearse the entire scene before clicking generate. This cognitive clarity eliminates continuity contradictions before rendering.
+2. **After generation (Diagnostic Debugger)**: When a generated clip diverges from what you intended, the modular structure allows you to isolate the root cause systematically:
+   - Did the opening frame fail because `[OPENING]` lacked specific character coordinates?
+   - Did a character move through solid geometry because `[LOGIC]` missed a spatial boundary constraint?
+   - Did the camera whip unexpectedly because an `[EXECUTION]` line combined conflicting camera moves?
 
 If your script structure is verified and watertight, the divergence is simply stochastic model variance, and you can re-roll the generation with confidence.
 
