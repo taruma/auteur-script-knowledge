@@ -1,4 +1,6 @@
-# Block Specification: [INTENT]
+---
+title: "INTENT — Global Objective"
+---
 
 **Block Header**: `[INTENT]`  
 **Alias**: `[GOAL]`  

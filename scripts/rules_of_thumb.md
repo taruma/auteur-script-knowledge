@@ -1,4 +1,6 @@
-# Directorial Rules of Thumb & Line Patterns
+---
+title: "Rules of Thumb & Line Patterns"
+---
 
 > [!NOTE]
 > **ILLUSTRATIVE DIRECTORIAL REFERENCE ONLY**  

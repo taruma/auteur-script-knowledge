@@ -1,9 +1,8 @@
 ---
+title: "Baseline Cinema (Horror POV)"
 filters:
   - auteur
 ---
-
-# Baseline Cinema (Psychological Horror POV)
 
 > [!NOTE]
 > **ILLUSTRATIVE DIRECTORIAL REFERENCE ONLY**  

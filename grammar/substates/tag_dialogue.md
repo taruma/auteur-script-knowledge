@@ -1,4 +1,6 @@
-# Sub-State Specification: Spoken Dialogue & [DIAL]
+---
+title: "DIAL — Spoken Dialogue"
+---
 
 **Coordinate Category**: Spoken Performance, Vocal Delivery & Dialogue  
 **Status**: Primary Auditory Performance Coordinate

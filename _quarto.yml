@@ -52,110 +52,64 @@ website:
     search: true
     collapse-level: 1
     contents:
-      - text: "Overview & Index"
-        href: index.qmd
+      - href: index.qmd
       - section: "Theory & Grammar"
         contents:
-          - text: "Overview"
-            href: grammar/overview.qmd
-          - text: "Conceptual Model & State Math"
-            href: grammar/conceptual_model.qmd
-          - text: "Master Glossary"
-            href: grammar/glossary.qmd
-          - text: "Block Grammar & Orthogonality"
-            href: grammar/block_rules.md
-          - text: "Execution Engine & Directing"
-            href: grammar/execution_director.md
-          - text: "Tag Taxonomy Overview"
-            href: grammar/tag_taxonomy.md
-          - text: "Directorial Workflows"
-            href: grammar/directorial_workflows.md
-          - text: "Script Supervisor Audit Engine"
-            href: grammar/script_supervisor_audit.md
+          - href: grammar/overview.qmd
+          - href: grammar/conceptual_model.qmd
+          - href: grammar/glossary.qmd
+          - href: grammar/block_rules.md
+          - href: grammar/execution_director.md
+          - href: grammar/tag_taxonomy.md
+          - href: grammar/directorial_workflows.md
+          - href: grammar/script_supervisor_audit.md
       - section: "Macro-Blocks"
         contents:
-          - text: "Overview"
-            href: grammar/macroblocks/overview.qmd
-          - text: "INTENT — Global Objective"
-            href: grammar/macroblocks/intent.md
-          - text: "LOGIC — Physical Guardrails"
-            href: grammar/macroblocks/logic.md
-          - text: "AESTHETIC — Sensory Lookbook"
-            href: grammar/macroblocks/aesthetic.md
-          - text: "OPENING — First-Frame Canvas"
-            href: grammar/macroblocks/opening.md
-          - text: "EXECUTION — Timeline Engine"
-            href: grammar/macroblocks/execution.md
+          - href: grammar/macroblocks/overview.qmd
+          - href: grammar/macroblocks/intent.md
+          - href: grammar/macroblocks/logic.md
+          - href: grammar/macroblocks/aesthetic.md
+          - href: grammar/macroblocks/opening.md
+          - href: grammar/macroblocks/execution.md
       - section: "Sub-State Tags"
         contents:
-          - text: "Overview"
-            href: grammar/substates/overview.qmd
-          - text: "Sub-State Grammar Principles"
-            href: grammar/substates/substate_grammar.md
-          - text: "CAM — Optics & Moves"
-            href: grammar/substates/tag_cam.md
-          - text: "ACT — Physical Performance"
-            href: grammar/substates/tag_act.md
-          - text: "DIAL — Spoken Dialogue"
-            href: grammar/substates/tag_dialogue.md
-          - text: "AUDIO / SFX — Tactile Foley"
-            href: grammar/substates/tag_audio.md
-          - text: "MUSIC — Instrumental Score"
-            href: grammar/substates/tag_music.md
-          - text: "BLOCK — Spatial Staging"
-            href: grammar/substates/tag_block.md
-          - text: "AXIS — 180° Line of Action"
-            href: grammar/substates/tag_axis.md
-          - text: "FOCUS — Depth of Field"
-            href: grammar/substates/tag_focus.md
-          - text: "LIGHT — Dynamic Lighting"
-            href: grammar/substates/tag_light.md
-          - text: "SPEED — Temporal Dynamics"
-            href: grammar/substates/tag_speed.md
-          - text: "PROP — Object Mechanics"
-            href: grammar/substates/tag_prop.md
-          - text: "CROWD — Background Extras"
-            href: grammar/substates/tag_crowd.md
-          - text: "ENV — Atmospheric Physics"
-            href: grammar/substates/tag_env.md
-          - text: "VFX — Visual Effects"
-            href: grammar/substates/tag_vfx.md
-          - text: "TRANS — In-Camera Transitions"
-            href: grammar/substates/tag_trans.md
-          - text: "STATE — Boundary Locks"
-            href: grammar/substates/tag_state.md
-          - text: "Custom Tag Protocol"
-            href: grammar/substates/tag_custom_protocol.md
+          - href: grammar/substates/overview.qmd
+          - href: grammar/substates/substate_grammar.md
+          - href: grammar/substates/tag_cam.md
+          - href: grammar/substates/tag_act.md
+          - href: grammar/substates/tag_dialogue.md
+          - href: grammar/substates/tag_audio.md
+          - href: grammar/substates/tag_music.md
+          - href: grammar/substates/tag_block.md
+          - href: grammar/substates/tag_axis.md
+          - href: grammar/substates/tag_focus.md
+          - href: grammar/substates/tag_light.md
+          - href: grammar/substates/tag_speed.md
+          - href: grammar/substates/tag_prop.md
+          - href: grammar/substates/tag_crowd.md
+          - href: grammar/substates/tag_env.md
+          - href: grammar/substates/tag_vfx.md
+          - href: grammar/substates/tag_trans.md
+          - href: grammar/substates/tag_state.md
+          - href: grammar/substates/tag_custom_protocol.md
       - section: "Modules"
         contents:
-          - text: "Overview"
-            href: modules/overview.qmd
-          - text: "Character Reference Binding"
-            href: modules/character_reference.md
-          - text: "Seedance 2.5 Syntax"
-            href: modules/seedance25_syntax.md
-          - text: "Aesthetic Token Mapping"
-            href: modules/token_mapping.md
-          - text: "Video Continuation Pipeline"
-            href: modules/video_continuation.md
+          - href: modules/overview.qmd
+          - href: modules/character_reference.md
+          - href: modules/seedance25_syntax.md
+          - href: modules/token_mapping.md
+          - href: modules/video_continuation.md
       - section: "Reference Scripts"
         contents:
-          - text: "Overview"
-            href: scripts/overview.qmd
-          - text: "Rules of Thumb & Line Patterns"
-            href: scripts/rules_of_thumb.md
-          - text: "Baseline Cinema (Horror POV)"
-            href: scripts/baseline_cinema_script.md
-          - text: "Seedance Dialogue (Laundromat)"
-            href: scripts/seedance25_dialogue_script.md
-          - text: "Video Continuation (Auditorium)"
-            href: scripts/video_continuation_script.md
-          - text: "Token Mapping (Comedy)"
-            href: scripts/token_mapping_script.md
+          - href: scripts/overview.qmd
+          - href: scripts/rules_of_thumb.md
+          - href: scripts/baseline_cinema_script.md
+          - href: scripts/seedance25_dialogue_script.md
+          - href: scripts/video_continuation_script.md
+          - href: scripts/token_mapping_script.md
       - section: "Release Notes"
         contents:
-          - text: "Changelog (v0.1.0)"
-            href: CHANGELOG.md
+          - href: CHANGELOG.md
 
 format:
   html:

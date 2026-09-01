@@ -1,4 +1,6 @@
-# Sub-State Specification: [LIGHT] (Dynamic Luminance & Shadow)
+---
+title: "LIGHT — Dynamic Lighting"
+---
 
 **Coordinate Category**: Dynamic Illumination & Active Lighting Physics  
 **Status**: Tier 2 Specialized Directorial Coordinate

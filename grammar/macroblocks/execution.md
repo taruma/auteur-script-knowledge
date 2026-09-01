@@ -1,4 +1,6 @@
-# Block Specification: [EXECUTION]
+---
+title: "EXECUTION — Timeline Engine"
+---
 
 **Block Header**: `[EXECUTION]`  
 **Parent Pillar**: EXECUTION (The Kinetic Flow)  

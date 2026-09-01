@@ -1,4 +1,6 @@
-# Block Specification: [LOGIC]
+---
+title: "LOGIC — Physical Guardrails"
+---
 
 **Block Header**: `[LOGIC]`  
 **Parent Pillar**: INTENT (The "Why" & Rules)  

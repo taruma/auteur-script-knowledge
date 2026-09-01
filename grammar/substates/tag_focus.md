@@ -1,4 +1,6 @@
-# Sub-State Specification: [FOCUS] (Optical Depth & Rack Focus)
+---
+title: "FOCUS — Depth of Field"
+---
 
 **Coordinate Category**: Lens Optics & Focal Plane Modulation  
 **Status**: Tier 2 Specialized Directorial Coordinate

@@ -1,4 +1,6 @@
-# Sub-State Specification: [ENV] (Dynamic Environment)
+---
+title: "ENV — Atmospheric Physics"
+---
 
 **Coordinate Category**: Atmospheric Phenomena & Environmental Physics  
 **Status**: Atmospheric Coordinate

@@ -1,4 +1,6 @@
-# Sub-State Specification: [PROP] (Object Mechanics & Hardware State)
+---
+title: "PROP — Object Mechanics"
+---
 
 **Coordinate Category**: Item Mechanics & Autonomous Object State  
 **Alias**: `[OBJ]`  

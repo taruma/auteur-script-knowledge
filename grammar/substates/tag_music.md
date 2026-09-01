@@ -1,4 +1,6 @@
-# Sub-State Specification: [MUSIC] (Score & Musical Cues)
+---
+title: "MUSIC — Instrumental Score"
+---
 
 **Coordinate Category**: Instrumental Score, Thematic Motifs & Musical Cues  
 **Status**: Specialized Auditory Coordinate

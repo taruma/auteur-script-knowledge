@@ -1,4 +1,6 @@
-# 00 — Sub-State Grammar & Extensible Tag Principles
+---
+title: "Sub-State Grammar Principles"
+---
 
 A **Sub-State** ($s_i$) is the fundamental atomic coordinate of the Auteur Script timeline.
 

@@ -1,4 +1,6 @@
-# Sub-State Specification: [CROWD] (Background Extras & Secondary Action)
+---
+title: "CROWD — Background Extras"
+---
 
 **Coordinate Category**: Secondary Choreography & Environmental Bystanders  
 **Alias**: `[BG]`  

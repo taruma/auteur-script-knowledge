@@ -1,4 +1,6 @@
-# Module: Multi-Clip Video Continuation & Extension
+---
+title: "Video Continuation Pipeline"
+---
 
 ## 1. Activation & Scope
 

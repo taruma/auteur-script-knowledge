@@ -1,4 +1,6 @@
-# Sub-State Specification: [AUDIO] & [SFX] (Foley & Sound Effects)
+---
+title: "AUDIO / SFX — Tactile Foley"
+---
 
 **Coordinate Category**: Diegetic Foley, Physical Impacts & Sound Design  
 **Status**: Primary Core Triad Coordinate

@@ -1,4 +1,6 @@
-# Sub-State Specification: [VFX] (Visual Effects)
+---
+title: "VFX — Visual Effects"
+---
 
 **Coordinate Category**: Visual Effects, Particle Physics & Optical Phenomena  
 **Status**: Visual Effects Coordinate

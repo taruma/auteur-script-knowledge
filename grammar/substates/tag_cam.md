@@ -1,4 +1,6 @@
-# Sub-State Specification: [CAM]
+---
+title: "CAM — Optics & Moves"
+---
 
 **Coordinate Category**: Camera Framing, Optics & Motion  
 **Status**: Primary Core Triad Coordinate

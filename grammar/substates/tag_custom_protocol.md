@@ -1,4 +1,6 @@
-# Sub-State Specification: Custom Tag Declaration Protocol
+---
+title: "Custom Tag Protocol"
+---
 
 **Category**: Dynamic Tag Extensibility  
 **Status**: Universal Extension Standard

@@ -1,9 +1,8 @@
 ---
+title: "Token Mapping (Comedy)"
 filters:
   - auteur
 ---
-
-# Token Mapping (Symmetrical Comedy)
 
 > [!NOTE]
 > **ILLUSTRATIVE DIRECTORIAL REFERENCE ONLY**  

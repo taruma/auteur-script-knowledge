@@ -1,4 +1,6 @@
-# Module: Aesthetic Token Mapping Dictionary
+---
+title: "Aesthetic Token Mapping"
+---
 
 ## 1. Activation & Scope
 

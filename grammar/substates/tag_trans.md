@@ -1,4 +1,6 @@
-# Sub-State Specification: [TRANS] (Continuous Transitions)
+---
+title: "TRANS — In-Camera Transitions"
+---
 
 **Coordinate Category**: In-Camera Optical & Kinetic Transitions  
 **Status**: Transition Coordinate

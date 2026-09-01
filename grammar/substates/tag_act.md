@@ -1,4 +1,6 @@
-# Sub-State Specification: [ACT]
+---
+title: "ACT — Physical Performance"
+---
 
 **Coordinate Category**: Character Physical Action & Performance  
 **Status**: Primary Core Triad Coordinate

@@ -1,4 +1,6 @@
-# Module: Seedance 2.5 Audio, Dialogue & Text Syntax
+---
+title: "Seedance 2.5 Syntax"
+---
 
 ## 1. Activation & Scope
 

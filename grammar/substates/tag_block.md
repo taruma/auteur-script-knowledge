@@ -1,4 +1,6 @@
-# Sub-State Specification: [BLOCK] (Visual Staging & Blocking)
+---
+title: "BLOCK — Spatial Staging"
+---
 
 > [!NOTE]
 > **Disambiguation**: This document defines the **Sub-State Tag `[BLOCK]`** used inside `[EXECUTION]` lines to direct spatial actor staging (horizontal position, depth planes). It is separate from top-level **Macro-Blocks** (the document container sections like `[INTENT]`, `[LOGIC]`, `[AESTHETIC]`, etc.).

@@ -1,9 +1,8 @@
 ---
+title: "Video Continuation (Auditorium)"
 filters:
   - auteur
 ---
-
-# Video Continuation (Cinematic Suspense)
 
 > [!NOTE]
 > **ILLUSTRATIVE DIRECTORIAL REFERENCE ONLY**  

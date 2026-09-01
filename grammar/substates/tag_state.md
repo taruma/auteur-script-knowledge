@@ -1,4 +1,6 @@
-# Sub-State Specification: [STATE IN] & [STATE OUT]
+---
+title: "STATE — Boundary Locks"
+---
 
 **Coordinate Category**: Boundary Continuity & State Locking  
 **Status**: Specialized Precision Coordinate

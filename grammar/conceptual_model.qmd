@@ -1,6 +1,6 @@
 ---
-title: "Conceptual Model & State Grammar"
-subtitle: "A human-centric pre-visualization scaffold, mathematical state transitions, and foundational directorial laws."
+title: "The Auteur Script Blueprint"
+subtitle: "From prompt guessing to cinematic state directing: a practitioner's mental scaffold and state grammar."
 filters:
   - auteur
 ---
@@ -10,7 +10,9 @@ filters:
 > — Taruma Sakti
 :::
 
-## The Origin: A Practitioner's Learning Scaffold {#sec-origin}
+## The Origin {#sec-origin}
+
+*How hands-on experimentation with reasoning models transformed prompt guessing into structured cinematic scripting.*
 
 I didn’t come to generative video from a traditional filmmaking background. When I first started experimenting with AI video generation, I had no formal directing experience, and my editing skills were very limited. I constantly struggled with how to frame a scene, how to pace camera motion, and how to maintain spatial consistency across takes.
 
@@ -21,13 +23,19 @@ I tried adopting traditional screenplay formatting. Writing full scene headings,
 1. **Screenplays hide camera mechanics**: Traditional screenplays deliberately avoid shot lists, lens choices, and micro-choreography to leave room for the human film crew. But generative video models *are* the crew—they need clear optical and physical coordinates.
 2. **The character limit wall**: During a paid client collaboration, I was asked to deliver high-control prompts that fit within strict platform character limits. Verbose screenplay prose wasted hundreds of characters setting up the room, leaving almost no token budget for the actual action beats.
 
-I had to find a way to cram my full directorial intent into a lean, readable, high-precision format that leveraged the model's visual planning to fill in the gaps without sacrificing creative control. 
+I had to find a way to cram my full directorial intent into a lean, readable, high-precision format that leveraged the model's visual planning to fill in the gaps without sacrificing creative control. I started calling this compact format **"Auteur Brief."**
 
-I started calling this compact format **"Auteur Brief."** When I shared these structured prompts with other creators, someone remarked: *"That's not just a prompt; that's a computational script."*
+During a discussion around that time, a friend shared an eye-opening perspective with me in a late-night conversation: *"A script isn't just a description—it's a set of instructions designed to trigger an experience."*
 
-That shift in perspective changed everything. While the broader AI industry was trying to move away from prompting toward black-box generation, I moved in the opposite direction: **I wanted a script format that I could understand, learn from, evaluate outputs against, and use to build my own creative intuition as a director.**
+![*A script isn't just a description — it's a set of instructions designed to trigger an experience.*](_assets/quote_script_experience.jpg){#fig-script-experience fig-alt="Archival vintage photograph of a solitary silhouette tree on a hillside under moody skies with the quote: 'a script isn't just a description — it's a set of instructions designed to trigger an experience. — a friend, in a late-night conversation'" fig-align="center" width="65%"}
 
-## The Staging Architecture: Pillars & Macro-Blocks {#sec-staging-scaffold}
+That realization changed everything. I realized that "Auteur Brief" wasn't just a clever prompt hack; it was an actual script. It had clear structural rules—governing world setup in Staging and sequential beats in Execution—that stopped trying to force absolute pixel-by-pixel micro-control over the AI. Instead, the model became like a skilled film crew: we provide the structural coordinates and the creative destination, and the model's visual planning engine figures out the natural physical momentum and gap-filling on its own.
+
+From that point on, I stopped calling these inputs "prompts." I called them **scripts**—and eventually, the **Auteur Script**. It is simply my personal framework for structured prompting: a systematic way to organize creative intent, establish physical boundaries, and guide generative video models without micromanaging every pixel. While the broader AI industry was trying to move away from prompting toward black-box generation, I moved in the opposite direction: **I wanted a script format that I could understand, learn from, evaluate outputs against, and use to build my own creative intuition as a director.**
+
+## Staging Architecture {#sec-staging-scaffold}
+
+*Organizing creative vision into three fundamental pillars and two distinct production phases.*
 
 To direct a scene with clarity, Auteur Script organizes creative intent across three fundamental pillars. These pillars separate the conceptual purpose, the physical environment, and the temporal progression into distinct cognitive layers:
 
@@ -103,7 +111,9 @@ This two-phase workflow mirrors how real filmmaking operates: you dress the set,
 - **Phase 2: EXECUTION (Active Rolling Camera)**: Directs the dynamic timeline beat by beat.
   5. **`[EXECUTION]`**: The active timeline container where camera, actors, props, and audio mutate sequentially across time ($S_1 \mapsto \dots \mapsto S_n$). Details locked in `[AESTHETIC]` are never redundantly restated.
 
-## Mapping the Motion: State Math & The Piping Mindset {#sec-state-math}
+## Mapping the Motion {#sec-state-math}
+
+*Formalizing scene progression through state vectors, recursive equations, and programming pipelines.*
 
 When I tried to figure out how to direct complex motion without writing endless paragraphs, I looked outside filmmaking to mathematics and programming.
 
@@ -144,35 +154,57 @@ Sometimes, the best way to paint a picture is to write a little math.
 
 ### Decomposing the Timeline: Macro-States & Sub-States
 
-To see how this structural math translates into real scriptwriting, we decompose the timeline into two layers: complete lines that act as narrative beats, and atomic tags that direct individual physical coordinates.
+To see how this structural math translates into real scriptwriting and video generation, consider *What Remains*—a production scene rendered with Seedance 2.0. In this scene, an emotional confrontation between an estranged father and son unfolds through unbroken spatial continuity and prop tracking:
 
-The following example demonstrates how the 5-block architecture organizes a high-tension dramatic scene into an executable state progression:
+::: {.video-wrapper}
+<span class="video-overlay-badge" title="Model: Seedance 2.0 (1080p)">
+  <i class="bi bi-cpu"></i> Seedance 2.0 (1080p)
+</span>
 
-```{.auteur title="SCENE: THE TURNING POINT"}
+{{< video https://videos.files.wordpress.com/CTomf6sR/sh009.mp4 >}}
+:::
+
+::: {.text-center .text-muted .small .mt-2 .mb-3}
+*What Remains*
+:::
+
+::: {.callout-note collapse="true"}
+## View Full Auteur Script Blueprint (What Remains)
+
+```{.auteur title="WHAT REMAINS"}
 [INTENT]
-Create a grounded indie drama scene exploring the sudden collapse of emotional composure between an estranged father and son in a cluttered suburban room.
+Create a neorealist indie drama scene featuring @ROB as Robert (an aging, weathered father) and @JOHN as John (his intense, estranged son).
 
 [LOGIC]
-Maintain spatial continuity and eyeline axes. Robert remains stationary by the window while John closes the distance. The heavy cardboard box of records must stay physically anchored in John's grip until explicitly placed on the table.
+Maintain spatial continuity in a dusty, half-packed room. Keep prop tracking consistent with a cardboard box of vinyl records. Trace Robert's transition from anger to vacant confusion.
 
 [AESTHETIC]
-Medium: 35mm naturalistic film stock, subtle grain
-Palette: desaturated amber, dusty ochre, deep mahogany shadows
-Lighting: harsh afternoon sunlight slicing through window slats
-Location: cluttered mid-century living room, half-packed cardboard boxes
-Wardrobe: Robert in faded olive knit polo; John in dusty grey denim shirt over white tee
-Audio: diegetic cardboard scraping, heavy breathing, floorboard creaks, distant cicadas
+Medium: 35mm film, naturalistic grain
+Palette: Desaturated amber, dusty ochres, soft shadows
+Lighting: Direct golden afternoon light casting long window-pane shadows
+Location: Cluttered, mid-century suburban living room with stacked moving boxes
+Hair/Makeup: Robert (disheveled curly grey hair, weathered skin); John (messy shoulder-length dirty-blond hair, sweat-sheen)
+Wardrobe: Robert wearing faded olive knit polo; John wearing dusty dark-grey denim shirt over a white tee
+Audio: Diegetic only. Cardboard scraping, heavy breathing, floorboard creaks, distant cicadas
 
 [OPENING]
-MS, handheld, facing John standing frame-left clutching a heavy cardboard box of vinyl records against his chest, glaring off-frame right at Robert standing near a sunlit window.
+MS, handheld, facing John standing frame-left, clutching a cardboard box of vinyl records tightly against his chest, glaring off-frame right at Robert near a sunlit window.
 
 [EXECUTION]
-[CAM 01] MS, handheld -> [ACT] John grips the box, knuckles white -> John: "We can't keep everything, Dad. Just pick." -> [AUDIO] cardboard scraping
-[CAM 02] MCU, low-angle on Robert -> [ACT] Robert points an accusatory finger, chest heaving -> Robert: "That's my life in those boxes!" -> [AUDIO] cicadas buzzing
-[CAM 01] -> [ACT] John lowers the box onto the wooden table frame-left -> John: "She's not coming back." -> [AUDIO] dull thud of cardboard on wood
+[CAM] MS, handheld, drift-left -> [ACT] John grips the box, knuckles white -> John: "We can't keep everything, Dad. Just pick." -> [AUDIO] Cardboard scraping.
+[CAM] MCU, low-angle on Robert near window -> [ACT] Robert points an accusatory finger, chest heaving -> Robert: "That's my life in those boxes!" -> [AUDIO] Cicadas buzzing.
+[CAM] OTS behind Robert looking at John -> [ACT] John steps closer, jaw tight with resentment -> John: "You didn't care about this house for ten years!" -> [AUDIO] Heavy breathing.
+[CAM] CU, tracking Robert -> [ACT] Robert opens his mouth to yell, but freezes. His pointing hand stays suspended, his angry gaze suddenly shifting to a hollow, terrifying blankness -> [AUDIO] Floorboard creak.
+[CAM] INS, close-up on the box -> [ACT] John's grip on the cardboard box loosens, a vinyl sleeve sliding outward slightly -> [AUDIO] Paper rustling.
+[CAM] MCU, OTS behind Robert's frozen shoulder -> [ACT] John's anger instantly drains, replaced by suffocating shock, his lips parting -> John: "Dad...?" -> [AUDIO] Sudden dead silence.
+[CAM] CU on Robert -> [ACT] Robert's hand slowly drops to his side. He blinks rapidly, looking around the room as if seeing it for the first time -> Robert: "Where... where is your mother?" -> [AUDIO] Clock ticking faintly.
+[CAM] MS, profile tracking -> [ACT] John slowly, silently lowers the heavy box onto a wooden table frame-left, keeping his eyes locked on his father -> John: "She's not here, Dad." -> [AUDIO] Dull thud of cardboard on wood.
+[CAM] WS, extreme low-angle -> [ACT] Thick dust motes drift lazily through a bright shaft of sunlight cutting between the two men -> [AUDIO] Distant wind.
+[CAM] MCU, slow push-in on John -> [ACT] John's eyes well with tears. He swallows hard, staring at his father's vacant silhouette in the foreground -> [AUDIO] Shaky sigh, silence.
 ```
+:::
 
-By structuring the scene with this separation, the lookbook, environment, and physical rules are established upfront in Staging. When the camera begins rolling in `[EXECUTION]`, the prompt focuses entirely on kinetic momentum, line delivery, and physical handoffs.
+By structuring the scene with this separation, the lookbook, environment, and physical rules are established upfront in Staging. When the camera begins rolling in `[EXECUTION]`, the prompt directs the emotional shift beat by beat. When Robert's accusatory anger abruptly collapses into vacant confusion, the model preserves the spatial geography of the room and the physical anchor of the cardboard box across every cut.
 
 The timeline operates on two grammatical levels:
 
@@ -188,7 +220,9 @@ $$\text{[CAM] MCU, low-angle on Robert} \equiv \text{MCU, low-angle on Robert}$$
 
 **Tags are a cognitive tool for the human director.** When you type `[CAM]`, `[ACT]`, or `[AUDIO]`, it forces you to separate your creative thinking—to think like a cinematographer first, then a choreographer, then a sound designer. Once you have finished pre-visualizing your scene, you can freely strip these tags (using our [Tagless Profile](directorial_workflows.md#2-script-density-profiles--compilation-modes)) if you need to save character space in a prompt box.
 
-## The Directorial Craft: Boundaries & Intuition {#sec-directorial-craft}
+## Directing the Frame {#sec-directorial-craft}
+
+*Setting structural boundaries, maintaining physical continuity, and cultivating creative intuition.*
 
 Understanding the notation is only half the battle. The true craft of directing generative video lies in how we manage the relationship between our instructions and the model's visual planning capabilities.
 
@@ -232,7 +266,13 @@ Generative AI models and platform interfaces will continue to evolve rapidly. De
 
 Auteur Script is not built around hacking temporary model quirks. It is built as a learning framework to help human creators clarify their own vision, understand the mechanics of cinematic staging, and cultivate the enduring craft of visual storytelling.
 
-## Master Glossary & Reading Roadmap {#sec-next-steps}
+This framework isn't the result of an academic laboratory study, and I haven't run formal algorithmic benchmarks on attention weights. For all I know, my successful generations could just be pure luck! But ever since the release of reasoning-capable video models, this state-driven approach is what I use every single day, and it has consistently delivered results in my own workflow.
+
+I am not here to prescribe a rigid dogma or force my personal habits onto you. I’m simply laying out these foundational concepts so you can test them in your own creative sandbox. If this framework resonates and works for your projects, that's wonderful. If it doesn't, my hope is that it still sparks useful insights about how you visualize scenes, how you interact with AI models, and how your own creative process works.
+
+## Reading Roadmap {#sec-next-steps}
+
+*Consult the master dictionary and explore block specifications to continue building your workflow.*
 
 ::: {.callout-note appearance="simple"}
 ### Master Framework Dictionary

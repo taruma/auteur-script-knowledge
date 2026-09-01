@@ -1,4 +1,6 @@
-# Sub-State Specification: [AXIS] (180° Line of Action)
+---
+title: "AXIS — 180° Line of Action"
+---
 
 **Coordinate Category**: Geometric Line of Action & Screen Direction  
 **Status**: Specialized Geometric Coordinate

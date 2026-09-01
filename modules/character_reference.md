@@ -1,4 +1,6 @@
-# Module: Character & Multimodal Reference Binding
+---
+title: "Character Reference Binding"
+---
 
 ## 1. Activation & Scope
 

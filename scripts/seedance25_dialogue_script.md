@@ -1,9 +1,8 @@
 ---
+title: "Seedance Dialogue (Laundromat)"
 filters:
   - auteur
 ---
-
-# Seedance Dialogue (Realistic Drama)
 
 > [!NOTE]
 > **ILLUSTRATIVE DIRECTORIAL REFERENCE ONLY**  

@@ -1,4 +1,6 @@
-# Sub-State Specification: [SPEED] (Temporal Dynamics & Framerate)
+---
+title: "SPEED — Temporal Dynamics"
+---
 
 **Coordinate Category**: Temporal Simulation & Time Dilation  
 **Alias**: `[PACE]`  

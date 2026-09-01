@@ -1,4 +1,6 @@
-# 03 — Execution Engine & Directorial Staging
+---
+title: "Execution Engine & Directing"
+---
 
 The `[EXECUTION]` block translates narrative intention into concrete, verifiable cinematic blocking, enabling the director to mentally simulate and track the scene's kinetic progression beat by beat.
 

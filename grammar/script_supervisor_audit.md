@@ -1,4 +1,6 @@
-# 06 — Script Supervisor Audit Engine
+---
+title: "Script Supervisor Audit Engine"
+---
 
 The **Script Supervisor Audit Engine** is the director's mental pre-flight checklist and verification gate for the Auteur Script framework. It enables the writer/director to systematically evaluate the structural integrity, spatial geometry, prop lifecycles, and temporal continuity of a scene before dispatching to generation.
 

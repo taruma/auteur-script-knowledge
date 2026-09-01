@@ -1,4 +1,6 @@
-# Changelog
+---
+title: "Changelog (v0.1.0)"
+---
 
 All notable changes to the **Auteur Script Knowledge Base & Open Specification** will be documented in this file.
 
@@ -10,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.1.0] - Unreleased
 
 ### Added
+- **Philosophical Epigraph Visual Asset ([`grammar/_assets/quote_script_experience.jpg`](grammar/_assets/quote_script_experience.jpg))**:
+  - Embedded the foundational archival quote image (*"a script isn't just a description — it's a set of instructions designed to trigger an experience"*) directly within the origin narrative in [`grammar/conceptual_model.qmd`](grammar/conceptual_model.qmd#fig-script-experience) with accessible alt-text and responsive layout attributes.
 - **Master Framework Glossary Hub ([`grammar/glossary.qmd`](grammar/glossary.qmd))**:
   - Authored a dedicated standalone glossary document organizing 25+ framework terms into 4 functional domains (*Foundations & Pillars*, *Structural Units*, *Directorial Laws*, *Extensibility & Protocols*).
   - Integrated native cross-references linking directly to theoretical definitions across `grammar/` chapters.
@@ -58,6 +62,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Codified the **Before-and-After Narrative Invariant** (§ 6.4) and **Clean Web Typography Over Heavy Display Math** standards (§ 6.5) strictly in [`AGENTS.md`](AGENTS.md).
 
 ### Changed
+- **Dynamic Sidebar Title Resolution (`_quarto.yml`, all documentation files)**:
+  - Removed hardcoded `text:` attributes from all article links in `_quarto.yml` sidebar navigation.
+  - Added clean YAML frontmatter `title:` metadata across all `.md` and `.qmd` documentation files.
+  - Sidebar titles now dynamically bind to document titles automatically—modifying any document's title updates the website navigation seamlessly without requiring edits to `_quarto.yml`.
 - **Conceptual Model Quarto Migration & Practitioner Voice (`grammar/conceptual_model.qmd`)**:
   - Migrated `grammar/conceptual_model.md` to `grammar/conceptual_model.qmd` with native Quarto cross-references (`@sec-staging-equation`, `@sec-three-pillars`, `@sec-structural-units`, `@sec-directorial-laws`).
   - Rewrote the narrative flow in Taruma's authentic practitioner voice (matching `index.qmd`), opening with the cognitive pre-visualization challenge and embedding the interactive `.workflow-pipeline` banner and 2-column feature grid (`::::: {.grid}`).

@@ -1,4 +1,6 @@
-# Block Specification: [OPENING]
+---
+title: "OPENING — First-Frame Canvas"
+---
 
 **Block Header**: `[OPENING]`  
 **Parent Pillar**: AESTHETIC (The World & Anchor)  

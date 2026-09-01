@@ -1,4 +1,6 @@
-# 05 — Directorial Workflows, Density Profiles & Pipeline Standards
+---
+title: "Directorial Workflows"
+---
 
 This module governs production workflows, ambiguity resolution thresholds, script density profiles, and pipeline integration standards for the Auteur Script framework.
 

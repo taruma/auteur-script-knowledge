@@ -1,4 +1,6 @@
-# 02 — Block Grammar, Extensibility & Extension Principle
+---
+title: "Block Grammar & Orthogonality"
+---
 
 The Auteur Script structures scene parameters into modular, functional containers called **Macro-Blocks**, bridging classical filmmaking pre-production with deterministic scene execution.
 

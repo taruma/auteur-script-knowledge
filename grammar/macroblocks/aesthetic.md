@@ -1,4 +1,6 @@
-# Block Specification: [AESTHETIC]
+---
+title: "AESTHETIC — Sensory Lookbook"
+---
 
 **Block Header**: `[AESTHETIC]`  
 **Parent Pillar**: AESTHETIC (The World & Anchor)  
