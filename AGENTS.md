@@ -165,6 +165,10 @@ When editing or creating documentation files:
    - Never alter or overwrite legacy archives in `_dropbox/`.
    - Approach every document with technical precision, maintaining the stance of a system architect, cinematographer, and technical writer.
    - **Version Bump Rule**: Only bump version numbers when explicitly requested by Taruma. Without explicit user instructions or release details, always assume every change is unreleased and document it under `[0.1.0] - Unreleased`.
+6. **Dynamic Sidebar Title Resolution in `_quarto.yml`**:
+   - **Landing Pages**: Explicitly define `text: "Overview"` for all section index pages (`overview.qmd`).
+   - **Article Pages**: Omit hardcoded `text:` attributes in `_quarto.yml` sidebar lists so article links dynamically inherit the document's YAML frontmatter `title:`.
+   - **YAML Frontmatter Mandate**: Every `.md` and `.qmd` document must define a clean, descriptive `title: "..."` in its frontmatter.
 
 ---
 
@@ -176,6 +180,7 @@ To preserve the authenticity, readability, and human connection of the documenta
 - **Practitioner's Journey**: Frame concepts as a practical, evolving methodology born from hands-on experimentation, trial, and error (*"In my workflow...", "How my brain processes a scene...", "Meeting the machine halfway"*).
 - **Non-Authoritative & Inviting**: Avoid dogmatic, rigid declarations (*"Thou shalt..."* or sounding like an omniscient corporate textbook). Acknowledge that creators may adapt or omit tags based on their own workflow and character limits.
 - **Human Pre-Visualization First**: Emphasize that tags and block structures are cognitive tools for the human director's mental staging before they are machine instructions.
+- **The Film Crew Mental Model**: A script is not just a description; it is a set of instructions designed to trigger an experience. The model acts like a skilled film crew: the human director establishes coordinates and boundaries in Staging and Execution, while the model's visual planning layer calculates natural momentum and gap-filling.
 
 ### 6.2 Technical Rigor & Cinematic Standards (Where Precision Counts)
 - **No Compromise on Real Craft**: While the tone is humble and inviting, technical cinematography standards (focal optics, lighting ratios, chiaroscuro, blocking axes, OTS/MCU framing) and mathematical state logic ($S_n = f(S_{n-1} \mid \text{STAGING})$, vector transitions, pipe mappings) must remain mathematically coherent and physically accurate.
@@ -196,3 +201,8 @@ To maintain reading flow and prevent documentation from feeling like a pile of d
 ### 6.5 Web Typography & Clean Notation Over Heavy Display Math
 - **Prioritize Clean Web Components**: Use responsive HTML/CSS components (such as `.workflow-pipeline` banners and styled inline badge tags `[CAM Optics] -> [ACT Performance]`) rather than heavy LaTeX display equations with `\underbrace` brackets or multi-line MathJax blocks that break sans-serif typography and vertical rhythm.
 - **Keep Math Inline & Readable**: Use clean inline math ($S_n = f(S_{n-1} \mid \text{STAGING})$ or $S_0 \to S_1$) to mirror how creators practically write scripts in production.
+
+### 6.6 Short Section Headings with Italic Lead-In Summaries
+To ensure clean, readable right-hand Table of Contents (TOC) without multi-line text wrapping:
+- **Punchy Section Titles**: Keep `## Section Headings` short and concise (e.g., `## The Origin`, `## Staging Architecture`, `## Mapping the Motion`, `## Directing the Frame`, `## Reading Roadmap`).
+- **One-Sentence Italic Summary**: Follow every major section heading immediately with a single italicized sentence summarizing the section's purpose and scope before the body prose begins.
