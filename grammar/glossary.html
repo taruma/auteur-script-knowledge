@@ -49,9 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-9b13294eb98a7ccc9837366643235be5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-7b1a2bed5accdcb4ea68d6ff4736fd6c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-dd34f528e143854290ba4173427ce349.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-7b1a2bed5accdcb4ea68d6ff4736fd6c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-0663e8f136e3f2d01609587c90bf0613.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-1ef7cfa707b24278e6f3a3af98180f1c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-0663e8f136e3f2d01609587c90bf0613.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -755,32 +755,32 @@ window.Quarto = {
 <tr class="odd">
 <td><strong>The 3 Core Pillars</strong></td>
 <td>The invariant top-level ontology of any Auteur Script: <strong>Intent</strong> (The “Why” &amp; Invariant Rules), <strong>Aesthetic</strong> (The Sensory World &amp; Initial Canvas Anchor), and <strong>Execution</strong> (The Dynamic Timeline).</td>
-<td><a href="../grammar/conceptual_model.html#sec-three-pillars">conceptual_model.qmd#sec-three-pillars</a></td>
+<td><a href="../grammar/conceptual_model.html#sec-staging-scaffold">conceptual_model.qmd#sec-staging-scaffold</a></td>
 </tr>
 <tr class="even">
 <td><strong>The 2 Production Phases</strong></td>
 <td>The foundational temporal division between <strong>Phase 1: STAGING</strong> (<em>“setup before shooting”</em>) and <strong>Phase 2: EXECUTION</strong> (<em>“rolling camera”</em>).</td>
-<td><a href="../grammar/conceptual_model.html#sec-three-pillars">conceptual_model.qmd#sec-three-pillars</a></td>
+<td><a href="../grammar/conceptual_model.html#sec-staging-scaffold">conceptual_model.qmd#sec-staging-scaffold</a></td>
 </tr>
 <tr class="odd">
 <td><strong>Phase 1: STAGING</strong></td>
 <td>The pre-production phase encompassing all static context, physical guardrails, sensory lookbooks, and the first-frame starting canvas (<span class="math inline">\(S_0\)</span>) established before motion begins.</td>
-<td><a href="../grammar/conceptual_model.html#sec-three-pillars">conceptual_model.qmd#sec-three-pillars</a></td>
+<td><a href="../grammar/conceptual_model.html#sec-staging-scaffold">conceptual_model.qmd#sec-staging-scaffold</a></td>
 </tr>
 <tr class="even">
 <td><strong>Phase 2: EXECUTION</strong></td>
 <td>The active shooting phase where temporal state transitions unfold under rolling camera recording (<span class="math inline">\(S_1 \mapsto \dots \mapsto S_n\)</span>).</td>
-<td><a href="../grammar/conceptual_model.html#sec-three-pillars">conceptual_model.qmd#sec-three-pillars</a></td>
+<td><a href="../grammar/conceptual_model.html#sec-staging-scaffold">conceptual_model.qmd#sec-staging-scaffold</a></td>
 </tr>
 <tr class="odd">
 <td><strong>First-Frame Anchor (<span class="math inline">\(S_0\)</span>)</strong></td>
 <td>The composed still image defined in <code>[OPENING]</code> (under the AESTHETIC pillar) that freezes camera angle, subject coordinates, and prop grip at <span class="math inline">\(t = 0\)</span> before kinetic motion begins.</td>
-<td><a href="../grammar/conceptual_model.html#sec-structural-units">conceptual_model.qmd#sec-structural-units</a>, <a href="../grammar/macroblocks/opening.html">macroblocks/opening.md</a></td>
+<td><a href="../grammar/conceptual_model.html#sec-state-math">conceptual_model.qmd#sec-state-math</a>, <a href="../grammar/macroblocks/opening.html">macroblocks/opening.md</a></td>
 </tr>
 <tr class="even">
 <td><strong>Core Staging Equation</strong></td>
 <td>The mathematical state formula <span class="math inline">\(S_n = f(S_{n-1} \mid \text{STAGING})\)</span>, defining every moment on screen as a causal transformation of the preceding moment conditioned on static pre-production staging.</td>
-<td><a href="../grammar/conceptual_model.html#sec-staging-equation">conceptual_model.qmd#sec-staging-equation</a></td>
+<td><a href="../grammar/conceptual_model.html#sec-state-math">conceptual_model.qmd#sec-state-math</a></td>
 </tr>
 </tbody>
 </table>
@@ -805,17 +805,17 @@ window.Quarto = {
 <tr class="even">
 <td><strong>Macro-State (<span class="math inline">\(S_n\)</span>)</strong></td>
 <td>A single complete line inside <code>[EXECUTION]</code> representing one continuous stretch of screen time and acting as the primary pre-visualization unit.</td>
-<td><a href="../grammar/conceptual_model.html#sec-structural-units">conceptual_model.qmd#sec-structural-units</a>, <a href="../grammar/execution_director.html">execution_director.md</a></td>
+<td><a href="../grammar/conceptual_model.html#sec-state-math">conceptual_model.qmd#sec-state-math</a>, <a href="../grammar/execution_director.html">execution_director.md</a></td>
 </tr>
 <tr class="odd">
 <td><strong>Pre-Visualization Unit</strong></td>
 <td>The conceptual role of a Macro-State line, allowing the human director to mentally simulate and pace the scene’s visual and physical flow before generation.</td>
-<td><a href="../grammar/conceptual_model.html#sec-structural-units">conceptual_model.qmd#sec-structural-units</a></td>
+<td><a href="../grammar/conceptual_model.html#sec-state-math">conceptual_model.qmd#sec-state-math</a></td>
 </tr>
 <tr class="even">
 <td><strong>Sub-State (<span class="math inline">\(s_i\)</span>)</strong></td>
 <td>An atomic segment within a Macro-State line modifying strictly one physical, optical, or acoustic dimension of the scene.</td>
-<td><a href="../grammar/conceptual_model.html#sec-structural-units">conceptual_model.qmd#sec-structural-units</a>, <a href="../grammar/substates/substate_grammar.html">substates/substate_grammar.md</a></td>
+<td><a href="../grammar/conceptual_model.html#sec-state-math">conceptual_model.qmd#sec-state-math</a>, <a href="../grammar/substates/substate_grammar.html">substates/substate_grammar.md</a></td>
 </tr>
 <tr class="odd">
 <td><strong>Sub-State Tag (<span class="math inline">\(\tau_i\)</span>)</strong></td>
@@ -825,7 +825,7 @@ window.Quarto = {
 <tr class="even">
 <td><strong>Chaining Operator (<code>-&gt;</code>)</strong></td>
 <td>The sequential pipeline operator used to command the temporal and causal order of Sub-State mutations within a single Macro-State line.</td>
-<td><a href="../grammar/conceptual_model.html#sec-structural-units">conceptual_model.qmd#sec-structural-units</a></td>
+<td><a href="../grammar/conceptual_model.html#sec-state-math">conceptual_model.qmd#sec-state-math</a></td>
 </tr>
 <tr class="odd">
 <td><strong>The Core Triad</strong></td>
@@ -835,7 +835,7 @@ window.Quarto = {
 <tr class="even">
 <td><strong>Named Camera Anchor</strong></td>
 <td>A labeled camera setup (e.g., <code>[CAM 01]</code>) that locks and recalls specific optics and framing across multiple Macro-State lines without retyping full descriptions.</td>
-<td><a href="../grammar/conceptual_model.html#sec-directorial-laws">conceptual_model.qmd#sec-directorial-laws</a>, <a href="../grammar/substates/tag_cam.html">substates/tag_cam.md</a></td>
+<td><a href="../grammar/conceptual_model.html#sec-directorial-craft">conceptual_model.qmd#sec-directorial-craft</a>, <a href="../grammar/substates/tag_cam.html">substates/tag_cam.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -855,37 +855,37 @@ window.Quarto = {
 <tr class="odd">
 <td><strong>Boundaries, Not Handcuffs</strong></td>
 <td>The core philosophy of setting structural transition fences (<span class="math inline">\(S_{n-1} \mapsto S_n\)</span>) while delegating micro-pixel physics and continuous motion rendering to the AI visual reasoning layer.</td>
-<td><a href="../grammar/conceptual_model.html#sec-directorial-laws">conceptual_model.qmd#sec-directorial-laws</a></td>
+<td><a href="../grammar/conceptual_model.html#sec-directorial-craft">conceptual_model.qmd#sec-directorial-craft</a></td>
 </tr>
 <tr class="even">
 <td><strong>State Inheritance</strong></td>
 <td>The mathematical law (<span class="math inline">\(S_n = f(S_{n-1})\)</span>) stating that every moment inherits the terminal physical and optical state of the moment immediately before it.</td>
-<td><a href="../grammar/conceptual_model.html#sec-directorial-laws">conceptual_model.qmd#sec-directorial-laws</a></td>
+<td><a href="../grammar/conceptual_model.html#sec-directorial-craft">conceptual_model.qmd#sec-directorial-craft</a></td>
 </tr>
 <tr class="odd">
 <td><strong>Physical Baggage</strong></td>
 <td>The accumulated physical condition (held props, hand grips, body posture, wounds, sweat, blood, eyelines) that carries forward from <span class="math inline">\(S_{n-1}\)</span> to <span class="math inline">\(S_n\)</span>.</td>
-<td><a href="../grammar/conceptual_model.html#sec-directorial-laws">conceptual_model.qmd#sec-directorial-laws</a></td>
+<td><a href="../grammar/conceptual_model.html#sec-directorial-craft">conceptual_model.qmd#sec-directorial-craft</a></td>
 </tr>
 <tr class="even">
 <td><strong>Camera Persistence</strong></td>
 <td>The automatic carryover of camera position, lens angle, and framing across lines unless explicitly overridden by a new <code>[CAM]</code> tag.</td>
-<td><a href="../grammar/conceptual_model.html#sec-directorial-laws">conceptual_model.qmd#sec-directorial-laws</a></td>
+<td><a href="../grammar/conceptual_model.html#sec-directorial-craft">conceptual_model.qmd#sec-directorial-craft</a></td>
 </tr>
 <tr class="odd">
 <td><strong>Single-Dimension Law</strong></td>
 <td>The grammatical rule requiring each Sub-State tag to modify strictly <strong>one</strong> isolated physical, optical, or acoustic dimension of the frame.</td>
-<td><a href="../grammar/conceptual_model.html#sec-directorial-laws">conceptual_model.qmd#sec-directorial-laws</a>, <a href="../grammar/substates/substate_grammar.html">substates/substate_grammar.md</a></td>
+<td><a href="../grammar/conceptual_model.html#sec-directorial-craft">conceptual_model.qmd#sec-directorial-craft</a>, <a href="../grammar/substates/substate_grammar.html">substates/substate_grammar.md</a></td>
 </tr>
 <tr class="even">
 <td><strong>The Repetition Mandate</strong></td>
 <td>The requirement to explicitly restate continuity-critical details (e.g., hand allocation, posture) across Macro-State lines until an explicit transformation occurs.</td>
-<td><a href="../grammar/conceptual_model.html#sec-directorial-laws">conceptual_model.qmd#sec-directorial-laws</a>, <a href="../grammar/execution_director.html">execution_director.md</a></td>
+<td><a href="../grammar/conceptual_model.html#sec-directorial-craft">conceptual_model.qmd#sec-directorial-craft</a>, <a href="../grammar/execution_director.html">execution_director.md</a></td>
 </tr>
 <tr class="odd">
 <td><strong>The Reasoning Bridge (<code>[LOGIC]</code>)</strong></td>
 <td>The role of <code>[LOGIC]</code> in guiding model visual planning for brief execution beats and priming upstream LLM token prediction, reducing latent variance while degrading gracefully if omitted.</td>
-<td><a href="../grammar/conceptual_model.html#sec-three-pillars">conceptual_model.qmd#sec-three-pillars</a>, <a href="../grammar/macroblocks/logic.html">macroblocks/logic.md</a></td>
+<td><a href="../grammar/conceptual_model.html#sec-staging-scaffold">conceptual_model.qmd#sec-staging-scaffold</a>, <a href="../grammar/macroblocks/logic.html">macroblocks/logic.md</a></td>
 </tr>
 <tr class="even">
 <td><strong>Block Extension Principle</strong></td>
