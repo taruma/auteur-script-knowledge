@@ -67,6 +67,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Codified the **Dynamic Sidebar Title Resolution** pattern (§ 5.6), **Film Crew Mental Model** (§ 6.1), and **Short Section Headings with Italic Lead-In Summaries** standard (§ 6.6) in [`AGENTS.md`](AGENTS.md).
 
 ### Changed
+- **Master Glossary Anchor Synchronization (`grammar/glossary.qmd`)**:
+  - Synchronized all theoretical cross-reference anchor links to point to the canonical section anchors in `grammar/conceptual_model.qmd` (`#sec-staging-scaffold`, `#sec-state-math`, and `#sec-directorial-craft`).
 - **Mobile Math Display & Horizontal Overflow Fix (`custom.css`)**:
   - Configured `max-width: 100%`, `display: block`, and horizontal touch-scrolling (`overflow-x: auto; -webkit-overflow-scrolling: touch`) across all MathJax 3 and KaTeX display containers (`.math.display`, `mjx-container[display="true"]`), preventing wide mathematical equations from clipping or overflowing past mobile viewport edges.
 - **Card Grid Spacing & Vertical Rhythm Normalization (`custom.css`)**:
