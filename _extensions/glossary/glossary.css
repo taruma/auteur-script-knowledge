@@ -129,21 +129,19 @@ body.quarto-dark .glossary-card-close:hover {
 .glossary-card-def {
   margin: 0 0 8px 0;
   color: var(--bs-body-color, inherit);
-  font-size: 0.83rem;
+  font-size: 0.84rem;
   line-height: 1.45;
+  font-weight: 400;
 }
 
-.glossary-card-brief {
-  font-weight: 500;
-  margin-bottom: 6px;
-  line-height: 1.4;
-  color: var(--bs-heading-color, inherit);
+.glossary-card-def p {
+  margin: 0;
 }
 
-.glossary-card-detail {
-  font-size: 0.80rem;
-  line-height: 1.4;
-  opacity: 0.88;
+.glossary-card-def .glossary-card-brief {
+  font-weight: 400;
+  margin-bottom: 0;
+  color: inherit;
 }
 
 .glossary-table-detail {

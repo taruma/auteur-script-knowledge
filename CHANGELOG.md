@@ -39,6 +39,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Designed card typography with distinct styling for concise definitions and detailed explanations, complete with MathJax LaTeX math rendering and master glossary jump links.
 
 #### Changed
+- **[Extension / Interaction UX] Streamlined Glanceable Term Popovers (`_extensions/glossary/`)**:
+  - Decoupled in-context reading popovers from the comprehensive Master Glossary presentation by restricting margin sidenotes and mobile folds strictly to the single-sentence `brief` definition.
+  - Omitted the extensive `detail` elaboration paragraph from inline popovers to preserve the reader's narrative flow and prevent cognitive competition with surrounding article prose.
+  - Refined `.glossary-card-def` typography to clean, unbolded body styling (`font-weight: 400`, `font-size: 0.84rem`, `line-height: 1.45`), reducing card height by ~55% and reserving in-depth breakdowns exclusively for the Master Glossary reference page.
 - **[Extension / Visual Layout] 2-Column Responsive Card Grid (`_extensions/glossary/`)**:
   - Replaced the full-width list with an ergonomic 2-column responsive card grid, reducing reading eye strain and balancing vertical line lengths.
   - Simplified symbols to clean, unboxed notation (`($S_0$)`, `($S_n = \dots$)`) baseline-aligned immediately adjacent to the term title.

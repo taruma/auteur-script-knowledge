@@ -52,14 +52,7 @@
     }
 
     function getCardBody(triggerEl) {
-      const brief = triggerEl.dataset.glossaryBrief || "";
-      const detail = triggerEl.dataset.glossaryDetail || "";
-      const legacyDef = triggerEl.dataset.glossaryDef || "";
-
-      if (brief && detail) {
-        return `<div class="glossary-card-brief">${brief}</div><div class="glossary-card-detail">${detail}</div>`;
-      }
-      return brief || legacyDef || detail;
+      return triggerEl.dataset.glossaryBrief || triggerEl.dataset.glossaryDef || triggerEl.dataset.glossaryDetail || "";
     }
 
     function positionMarginCard(triggerEl) {
