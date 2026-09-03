@@ -61,6 +61,27 @@ local function to_html(inlines)
   return html:gsub("^<p>", ""):gsub("</p>%s*$", ""):gsub("%s+$", ""):gsub("\n", " ")
 end
 
+local function shorten_doc_title(title)
+  if not title then return "" end
+  if title:match("Blueprint") or title:match("Conceptual Model") then
+    return "Blueprint"
+  elseif title:match("Overview") then
+    return "Overview"
+  elseif title:match("Block Rules") then
+    return "Block Rules"
+  elseif title:match("Execution Director") then
+    return "Execution Director"
+  elseif title:match("Taxonomy") then
+    return "Taxonomy"
+  elseif title:match("Directorial Workflows") or title:match("Workflows") then
+    return "Workflows"
+  elseif title:match("Script Supervisor") or title:match("Supervisor") then
+    return "Supervisor Audit"
+  else
+    return title:gsub("^The%s+", "")
+  end
+end
+
 -- Automated Trackback Discovery Engine:
 -- Scans project articles for [phrase]{term="key"} and {{< term key >}}
 local function build_trackbacks(meta)
@@ -101,7 +122,8 @@ local function build_trackbacks(meta)
         doc_title = fm_title:gsub("^✅%s*", ""):gsub("%s*$", "")
       end
 
-      local html_rel = "/" .. rel_path:gsub("%.qmd$", ".html"):gsub("%.md$", ".html")
+      local filename = rel_path:match("([^/]+)$")
+      local html_rel = filename:gsub("%.qmd$", ".html"):gsub("%.md$", ".html")
 
       local current_section_title = nil
       local current_section_id = nil
@@ -128,6 +150,12 @@ local function build_trackbacks(meta)
           local anchor_target = html_rel .. (current_section_id and ("#" .. current_section_id) or "")
           local label = doc_title .. " (§ " .. sec_name .. ")"
 
+          local short_doc = shorten_doc_title(doc_title)
+          local compact_label = short_doc
+          if current_section_title and current_section_title ~= doc_title and current_section_title ~= "" then
+            compact_label = short_doc .. " (§ " .. current_section_title .. ")"
+          end
+
           local exists = false
           for _, tb in ipairs(trackback_cache[term_k]) do
             if tb.url == anchor_target then
@@ -138,7 +166,9 @@ local function build_trackbacks(meta)
           if not exists then
             table.insert(trackback_cache[term_k], {
               url = anchor_target,
-              label = label
+              label = label,
+              compact_label = compact_label,
+              full_label = label
             })
           end
         end
@@ -157,6 +187,140 @@ local function build_trackbacks(meta)
   end
 
   return trackback_cache
+end
+
+local function build_dictionary_block(target_cat, data, trackbacks)
+  local target_str = nil
+  if target_cat then
+    if type(target_cat) == "string" then
+      target_str = target_cat:lower()
+    else
+      target_str = pandoc.utils.stringify(target_cat):lower()
+    end
+    if target_str == "" then target_str = nil end
+  end
+
+  local keys = {}
+  for k, v in pairs(data) do
+    if type(v) == "table" and not k:match("^_") then
+      local cat = v.category and pandoc.utils.stringify(v.category):lower() or nil
+      if not target_str or (cat and cat == target_str) then
+        table.insert(keys, k)
+      end
+    end
+  end
+
+  if #keys == 0 then
+    return pandoc.Null()
+  end
+
+  -- Sort keys alphabetically by term name
+  table.sort(keys, function(a, b)
+    local name_a = data[a].term and pandoc.utils.stringify(data[a].term) or a
+    local name_b = data[b].term and pandoc.utils.stringify(data[b].term) or b
+    return name_a:lower() < name_b:lower()
+  end)
+
+  local entry_divs = {}
+
+  for _, k in ipairs(keys) do
+    local entry = data[k]
+    local term_inlines = entry.term or { pandoc.Str(k) }
+    
+    -- Headword: Unified title link wrapping both '#' and the term name together
+    local title_link_inlines = {
+      pandoc.Span({ pandoc.Str("#") }, pandoc.Attr("", {"glossary-anchor-hash"})),
+      pandoc.Space(),
+      pandoc.Span(term_inlines, pandoc.Attr("", {"glossary-card-term"}))
+    }
+
+    local title_link = pandoc.Link(
+      title_link_inlines,
+      "#" .. k,
+      "",
+      pandoc.Attr("", {"glossary-title-link"}, {{"aria-label", "Direct link to " .. k}})
+    )
+
+    local headword_inlines = { title_link }
+
+    -- Simple Symbol (clean, baseline-aligned right beside the term)
+    if entry.symbol then
+      local sym_str = pandoc.utils.stringify(entry.symbol)
+      local has_brackets = sym_str:match("^%[.-%]$") or sym_str:match("^%(.-%)$")
+      local sym_inlines = {}
+      if not has_brackets then
+        table.insert(sym_inlines, pandoc.Str("("))
+      end
+      for _, inl in ipairs(entry.symbol) do
+        table.insert(sym_inlines, inl)
+      end
+      if not has_brackets then
+        table.insert(sym_inlines, pandoc.Str(")"))
+      end
+
+      table.insert(headword_inlines, pandoc.Space())
+      table.insert(headword_inlines, pandoc.Span(sym_inlines, pandoc.Attr("", {"glossary-symbol-simple"})))
+    end
+
+    local header_div = pandoc.Div({ pandoc.Plain(headword_inlines) }, pandoc.Attr("", {"glossary-card-header"}))
+
+    -- Body: Clean Brief and Detail text (no icons)
+    local body_children = {}
+
+    if entry.brief then
+      local brief_div = pandoc.Div({ pandoc.Plain(entry.brief) }, pandoc.Attr("", {"glossary-card-brief"}))
+      table.insert(body_children, brief_div)
+    end
+
+    local detail_content = entry.detail or entry.def
+    if detail_content then
+      local detail_div = pandoc.Div({ pandoc.Plain(detail_content) }, pandoc.Attr("", {"glossary-card-detail"}))
+      table.insert(body_children, detail_div)
+    end
+
+    local body_div = pandoc.Div(body_children, pandoc.Attr("", {"glossary-card-body"}))
+
+    -- Footer: Trackback at the bottom of the card
+    local footer_div = nil
+    local tb_list = trackbacks[k]
+    if tb_list and #tb_list > 0 then
+      local primary_tb = tb_list[1]
+      local tooltip_str = ""
+      if #tb_list == 1 then
+        tooltip_str = "Referenced in: " .. (primary_tb.full_label or primary_tb.label)
+      else
+        local refs = {}
+        for _, tb in ipairs(tb_list) do
+          table.insert(refs, tb.compact_label or tb.label)
+        end
+        tooltip_str = "Referenced in: " .. table.concat(refs, " • ")
+      end
+
+      local label_text = primary_tb.compact_label or primary_tb.label
+      local footer_inlines = {
+        pandoc.Link({
+          pandoc.RawInline("html", '<i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>'),
+          pandoc.Space(),
+          pandoc.Span({ pandoc.Str(label_text) })
+        }, primary_tb.url, "", pandoc.Attr("", {"glossary-card-trackback"}, {
+          {"title", tooltip_str},
+          {"aria-label", tooltip_str}
+        }))
+      }
+      footer_div = pandoc.Div({ pandoc.Plain(footer_inlines) }, pandoc.Attr("", {"glossary-card-footer"}))
+    end
+
+    local card_children = { header_div, body_div }
+    if footer_div then
+      table.insert(card_children, footer_div)
+    end
+
+    local card_div = pandoc.Div(card_children, pandoc.Attr(k, {"glossary-card"}))
+    table.insert(entry_divs, card_div)
+  end
+
+  local dict_div = pandoc.Div(entry_divs, pandoc.Attr("", {"glossary-dictionary"}))
+  return { dict_div }
 end
 
 return {
@@ -215,82 +379,26 @@ return {
   end,
 
   ["glossary-table"] = function(args, kwargs, meta)
-    local target_cat = kwargs.category or (args[1] and pandoc.utils.stringify(args[1])) or nil
+    local raw_cat = kwargs.category or args[1]
+    local target_cat = raw_cat and pandoc.utils.stringify(raw_cat) or nil
     local data = load_glossary(meta)
     local trackbacks = build_trackbacks(meta)
+    return build_dictionary_block(target_cat, data, trackbacks)
+  end,
 
-    local keys = {}
-    for k, v in pairs(data) do
-      if type(v) == "table" and not k:match("^_") then
-        local cat = v.category and pandoc.utils.stringify(v.category) or nil
-        if not target_cat or (cat and cat:lower() == target_cat:lower()) then
-          table.insert(keys, k)
-        end
-      end
-    end
+  ["glossary-entries"] = function(args, kwargs, meta)
+    local raw_cat = kwargs.category or args[1]
+    local target_cat = raw_cat and pandoc.utils.stringify(raw_cat) or nil
+    local data = load_glossary(meta)
+    local trackbacks = build_trackbacks(meta)
+    return build_dictionary_block(target_cat, data, trackbacks)
+  end,
 
-    if #keys == 0 then
-      return pandoc.Null()
-    end
-
-    -- Sort keys alphabetically by term name
-    table.sort(keys, function(a, b)
-      local name_a = data[a].term and pandoc.utils.stringify(data[a].term) or a
-      local name_b = data[b].term and pandoc.utils.stringify(data[b].term) or b
-      return name_a:lower() < name_b:lower()
-    end)
-
-    local md_lines = {
-      "| Term | Definition & Directorial Context | Trackback Source |",
-      "|---|---|---|"
-    }
-
-    for _, k in ipairs(keys) do
-      local entry = data[k]
-      local term_str = entry.term and pandoc.utils.stringify(entry.term) or k
-      local symbol_str = ""
-      if entry.symbol then
-        local sym_md = to_markdown(entry.symbol)
-        symbol_str = " (" .. sym_md .. ")"
-      end
-      local term_cell = string.format('<span id="%s"></span>**%s**%s', k, term_str, symbol_str)
-
-      -- 2-part definition: brief (bold lead) + detail
-      local def_parts = {}
-      if entry.brief then
-        table.insert(def_parts, "**" .. to_markdown(entry.brief) .. "**")
-      end
-      if entry.detail then
-        table.insert(def_parts, "<br><span class='glossary-table-detail'>" .. to_markdown(entry.detail) .. "</span>")
-      end
-      if #def_parts == 0 and entry.def then
-        table.insert(def_parts, to_markdown(entry.def))
-      end
-      local def_cell = table.concat(def_parts, " ")
-
-      -- Automated Trackback Lookup
-      local tb_list = trackbacks[k]
-      local anchor_cell = ""
-      if tb_list and #tb_list > 0 then
-        local links = {}
-        for _, tb in ipairs(tb_list) do
-          table.insert(links, string.format("[%s](%s)", tb.label, tb.url))
-        end
-        anchor_cell = table.concat(links, "<br>")
-      else
-        anchor_cell = "<span class='glossary-uncited'>Uncited in active chapters</span>"
-      end
-
-      -- Clean pipes and newlines for markdown table
-      term_cell = term_cell:gsub("\n", " "):gsub("|", "\\|")
-      def_cell = def_cell:gsub("\n", " "):gsub("|", "\\|")
-      anchor_cell = anchor_cell:gsub("\n", " "):gsub("|", "\\|")
-
-      table.insert(md_lines, string.format("| %s | %s | %s |", term_cell, def_cell, anchor_cell))
-    end
-
-    local table_md = table.concat(md_lines, "\n") .. "\n"
-    local parsed = pandoc.read(table_md, "markdown")
-    return parsed.blocks
+  ["glossary-dictionary"] = function(args, kwargs, meta)
+    local raw_cat = kwargs.category or args[1]
+    local target_cat = raw_cat and pandoc.utils.stringify(raw_cat) or nil
+    local data = load_glossary(meta)
+    local trackbacks = build_trackbacks(meta)
+    return build_dictionary_block(target_cat, data, trackbacks)
   end
 }

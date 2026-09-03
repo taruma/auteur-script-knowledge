@@ -30,7 +30,7 @@ All terms are sourced directly from [The Auteur Script Blueprint](conceptual_mod
 
 *Foundational pillars, pre-production setup, and the structural macro-block containers that define world invariants and initial framing.*
 
-{{< glossary-table category="staging" >}}
+{{< glossary-entries category="staging" >}}
 
 ---
 
@@ -38,7 +38,7 @@ All terms are sourced directly from [The Auteur Script Blueprint](conceptual_mod
 
 *The state vector formulation, timeline decomposition, coordinate tags, and the recursive staging equation governing screen progression.*
 
-{{< glossary-table category="math" >}}
+{{< glossary-entries category="math" >}}
 
 ---
 
@@ -46,7 +46,7 @@ All terms are sourced directly from [The Auteur Script Blueprint](conceptual_mod
 
 *The relationship between human instructions and latent priors, state inheritance, physical continuity, and post-generation diagnostics.*
 
-{{< glossary-table category="craft" >}}
+{{< glossary-entries category="craft" >}}
 
 ---
 

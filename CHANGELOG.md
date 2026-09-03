@@ -31,12 +31,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 #### Added
 - **[Extension / Trackbacks] Automated Trackback Discovery Engine (`_extensions/glossary/glossary-shortcodes.lua`)**:
-  - Implemented an automated Lua trackback scanner that traverses workspace `.qmd` and `.md` articles during Pandoc compilation to locate term citations (`term="key"` and `{{< term key >}}`).
+  - Implemented an automated Lua trackback scanner that traverses workspace `.qmd` and `.md` articles during Pandoc compilation to locate term citations (`term="key"` and `{{{< term key >}}}`).
   - Automatically derives document titles and heading anchors (`#sec-...`), generating bidirectional links back to the exact sections where terms are introduced without manual YAML anchor maintenance.
 - **[Extension / Quarto] Standalone Quarto Glossary Extension (`_extensions/glossary/`)**:
-  - Authored a fully decoupled Quarto extension providing dual authoring interfaces: native Pandoc bracketed spans (`[phrase]{term="key"}` / `[Term]{.term}`) and shortcodes (`{{< term key >}}`, `{{< glossary-table category="..." >}}`).
+  - Authored a fully decoupled Quarto extension providing dual authoring interfaces: native Pandoc bracketed spans (`[phrase]{term="key"}` / `[Term]{.term}`) and shortcodes (`{{{< term key >}}}`, `{{{< glossary-table category="..." >}}}`).
   - Implemented editorial right-margin sidenotes on desktop (>= 992px) with hover preview, click-to-pin interaction, and responsive inline fold expansion on mobile (< 992px).
   - Designed card typography with distinct styling for quick-glance definitions and nuanced directorial notes, complete with MathJax LaTeX math rendering and master glossary jump links.
+
+#### Changed
+- **[Extension / Visual Layout] 2-Column Responsive Card Grid (`_extensions/glossary/`)**:
+  - Replaced the full-width list with an ergonomic 2-column responsive card grid, reducing reading eye strain and balancing vertical line lengths.
+  - Simplified symbols to clean, unboxed notation (`($S_0$)`, `($S_n = \dots$)`) baseline-aligned immediately adjacent to the term title.
+  - Unified the persistent `#` mark and term title into a single clickable anchor link (`.glossary-title-link`), dramatically expanding the click target for term selection while keeping all body definitions selectable.
+  - Embraced pure typography by removing decorative item icons, letting bold definition leads and nuanced directorial details flow naturally.
+  - Anchored chapter trackbacks to the bottom of each card with multi-article hover tooltips.
+  - Added CSS rules in `glossary.css` for light/dark theme contrast, card hover states, target anchor highlighting (`:target`), and responsive layout across mobile and desktop.
+  - Added `{{{< glossary-entries >}}}` and `{{{< glossary-dictionary >}}}` shortcode aliases alongside `{{{< glossary-table >}}}` for backward compatibility.
 
 ---
 
