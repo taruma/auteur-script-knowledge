@@ -11,7 +11,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-*(Active manual reviews, concept refinements, and additions in progress will be recorded here.)*
+### II. Documentation Website (Quarto Platform & Extension)
+
+#### Added
+- **[Deployment / Domain] Persistent Custom Domain Configuration (`CNAME`, [`_quarto.yml`](_quarto.yml))**:
+  - Bound custom domain `auteur-script.taruma.my.id` via root `CNAME` file.
+  - Registered `CNAME` in Quarto project `resources` so it persists into `_site` across automated GitHub Actions deployments to `gh-pages`.
+  - Updated `website.site-url` to `https://auteur-script.taruma.my.id` for canonical SEO and metadata consistency.
 
 ---
 

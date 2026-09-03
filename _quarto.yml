@@ -2,6 +2,8 @@ project:
   type: website
   output-dir: _site
   brand: _brand.yml
+  resources:
+    - CNAME
   render:
     - index.qmd
     - grammar/overview.qmd
@@ -28,7 +30,7 @@ filters:
 website:
   title: "Auteur Script"
   description: "A Human-Centric Cinematic Pre-Visualization Framework & Platform-Agnostic State Grammar"
-  site-url: "https://taruma.github.io/auteur-script-knowledge"
+  site-url: "https://auteur-script.taruma.my.id"
   page-navigation: true
   bread-crumbs: true
   back-to-top-navigation: true
