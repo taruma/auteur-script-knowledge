@@ -169,14 +169,34 @@ When editing or creating documentation files:
    - **Landing Pages**: Explicitly define `text: "Overview"` for all section index pages (`overview.qmd`).
    - **Article Pages**: Omit hardcoded `text:` attributes in `_quarto.yml` sidebar lists so article links dynamically inherit the document's YAML frontmatter `title:`.
    - **YAML Frontmatter Mandate**: Every `.md` and `.qmd` document must define a clean, descriptive `title: "..."` in its frontmatter.
-7. **Changelog Governance & Release Protocol (`CHANGELOG.md`)**:
+7. **Changelog Governance & Autonomous Documentation Cascade**:
    - **Active `[Unreleased]` Anchor**: The top of `CHANGELOG.md` must always maintain an active `## [Unreleased]` section. All ongoing manual reviews, concept adjustments, and refinements must be recorded under `[Unreleased]` until Taruma explicitly requests a version release.
+   - **Autonomous Cascade Mandate**: Unless explicitly instructed otherwise (*e.g., "scratch draft only"* or *"ignore docs"*), the AI agent MUST proactively update all relevant documentation—including `CHANGELOG.md` under `## [Unreleased]`, `AGENTS.md` (if governance, workflows, or rules evolved), and manifest router files per Section 2.3—as part of the primary implementation cycle. Taruma should never have to ask the agent to document its work.
    - **Domain-First Structure**: Group changes under two primary isolated domains:
      - `### I. Framework & Theory (Auteur Script Specification)`: Core state math, macro-blocks, coordinate tags, audit engine, production modules, and reference scripts.
      - `### II. Documentation Website (Quarto Platform & Extension)`: Quarto Lua filters, visual renderers, design tokens, responsive layouts, and website components.
    - **Initial Release Purity (No `Changed`/`Fixed` in Baseline)**: In an initial baseline release (`v0.1.0`), all items must be categorized strictly under `Added`. Reserve `Changed`, `Fixed`, `Deprecated`, and `Removed` exclusively for subsequent releases (`v0.1.1`, `v0.2.0+`).
    - **Capabilities Over File-Tree Dumps**: A changelog documents *semantic capabilities and directorial features*, not file-system paths. Never dump raw directory listings or cram dozens of tag links into run-on sentences. Link to canonical section landing hubs (`overview.qmd`).
    - **Private Scaffolding Isolation**: Never leak internal developer mechanics into public release notes (e.g., internal branch file renames, single image assets, CSS margin tweaks during WIP, or internal AI prompt rules from `AGENTS.md`).
+8. **Git Operations Invariant & Proactive Commit Message Proposals**:
+   - **Strict Human-in-the-Loop Rule (Never Commit Autonomously)**: The AI agent must NEVER run `git commit` or `git push` on Taruma's behalf. Committing and pushing are strictly human-in-the-loop actions reserved for Taruma.
+   - **Proactive Semantic Commit Message**: Upon concluding every verified task or milestone, the AI agent MUST proactively provide a ready-to-copy commit message string (message text only, omitting shell command boilerplate):
+     ```text
+     <type>(<scope>): <concise intent>
+
+     [Optional bulleted body details if necessary to explain rationale or scope]
+     ```
+     This allows Taruma to easily copy-paste the message directly into a Git GUI or CLI, eliminating the friction of writing messages or relying on external generators.
+   - **Conventional Commits Standard**: Format commit suggestions using semantic prefixes (`feat:`, `fix:`, `docs:`, `refactor:`, `chore:`) aligned with the modified layer. Keep the subject line punchy; append concise bullet points only when essential context or architectural rationale cannot fit in the subject.
+   - **Ground-Truth Derivation from Actual `git diff`**: The proposed commit message must be derived strictly from the **actual code changes present in `git diff`**, never from conversational intent, discarded drafts, or unexecuted plans. The agent must verify the diff against modified files before formulating the message to ensure 100% factual alignment with what is being committed.
+9. **Version Bump Scope Matrix & Announcement Synchronization**:
+   - **Patch Releases (`v0.1.x`)**: Reserved for website UX/platform enhancements, Quarto extension tweaks, design tokens, and documentation site notices.
+   - **Minor / Major Releases (`v0.x.0`, `vX.0.0`)**: Reserved strictly for core framework theory, state math revisions, new macro-blocks, or sub-state tag updates.
+   - **Announcement Dismissal Synchronization**: Quarto's `announcement` feature strictly computes dismissal IDs from MD5 hashing of `content` (it does not support a separate `id:` config parameter). To reset dismissal banners upon release milestones, embed the release version directly in the `content` string (e.g. `**Early Experimental (v0.1.1)**:`).
+10. **Author-Verified Document Designation (`✅`)**:
+   - Only documents personally audited and verified by Taruma may include the `✅ ` prefix in their frontmatter `title:` (e.g. `title: "✅ The Auteur Script Blueprint"`).
+   - Prefixing the YAML `title:` automatically propagates the indicator across the page `<h1>`, sidebar navigation menu, breadcrumbs, search index, and browser tab with zero template overhead.
+   - The root homepage (`index.qmd`) title remains clean (`title: "Auteur Script"`).
 
 ---
 
