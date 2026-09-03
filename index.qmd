@@ -26,9 +26,9 @@ filters:
 > *"Control is an illusion; intent is everything."*  
 > — Taruma Sakti
 
-When modern video models advanced beyond simple keyword associations to leverage deep visual and temporal priors, something fundamental shifted: prompting stopped being about fighting for pixel-level control and became a collaborative process. We provide the structural blueprint, intent, and physical coordinates; the model draws upon its learned physical priors to calculate the latent rendering.
+When modern video models advanced beyond simple keyword associations to leverage deep [visual and temporal priors]{term="latent_priors"}, something fundamental shifted: prompting stopped being about fighting for pixel-level control and became a collaborative process. We provide the structural blueprint, intent, and physical coordinates; the model draws upon its learned physical priors to calculate the latent rendering.
 
-**Auteur Script** is an open prompt framework and cognitive pre-visualization scaffold born from that realization. It gives creators a practical way to mentally rehearse, stage, and evaluate a scene before spending compute—translating creative vision into a clean, platform-agnostic blueprint that collapses latent ambiguity and guides the model along a coherent cinematic path.
+[**Auteur Script**]{term="auteur_script"} is an open prompt framework and cognitive pre-visualization scaffold born from that realization. It gives creators a practical way to mentally rehearse, stage, and evaluate a scene before spending compute—translating creative vision into a clean, platform-agnostic blueprint that [collapses latent ambiguity]{term="coordinate_fences"} and guides the model along a coherent cinematic path.
 :::
 
 ::: {.callout-warning appearance="simple"}
@@ -52,14 +52,14 @@ To solve this, Auteur Script treats a film scene like a physical production and 
 :::: {.workflow-pipeline}
 
 ::: {.pipeline-node}
-[Phase 1: STAGING ($S_0$)]{.pipeline-node-title}  
+[[Phase 1: STAGING ($S_0$)]{term="phase_staging"}]{.pipeline-node-title}  
 [Pre-Production Context]{.pipeline-node-sub}
 :::
 
 [➔]{.pipeline-arrow}
 
 ::: {.pipeline-node}
-[Phase 2: EXECUTION ($S_1 \to \dots \to S_n$)]{.pipeline-node-title}  
+[[Phase 2: EXECUTION ($S_1 \to \dots \to S_n$)]{term="phase_execution"}]{.pipeline-node-title}  
 [Rolling Camera Timeline]{.pipeline-node-sub}
 :::
 
@@ -80,10 +80,10 @@ Auteur Script separates static setup from active shooting:
 #### Phase 1: STAGING (Pre-Production Setup)
 *Establish world context, physical invariants, and the opening frame ($S_0$) before motion begins.*
 
-- **`[INTENT]`**: The core dramatic goal, stakes, and narrative tone.
-- **`[LOGIC]`**: Hard physical guardrails, screen direction, and continuity rules.
-- **`[AESTHETIC]`**: Film stock, color palette, lighting scheme, location lookbook, and acoustic profile.
-- **`[OPENING]`**: The starting still canvas ($t = 0, S_0$) establishing camera framing and subject coordinates.
+- **[[INTENT]]{term="block_intent"}**: The core dramatic goal, stakes, and narrative tone.
+- **[[LOGIC]]{term="block_logic"}**: Hard physical guardrails, screen direction, and continuity rules.
+- **[[AESTHETIC]]{term="block_aesthetic"}**: Film stock, color palette, lighting scheme, location lookbook, and acoustic profile.
+- **[[OPENING]]{term="block_opening"}**: The starting still canvas ($t = 0, S_0$) establishing camera framing and subject coordinates.
 :::
 ::::
 
@@ -92,7 +92,7 @@ Auteur Script separates static setup from active shooting:
 #### Phase 2: EXECUTION (Active Rolling Camera)
 *Call action and direct the kinetic timeline beat by beat ($S_1 \dots S_n$).*
 
-- **`[EXECUTION]`**: Sequential Macro-State lines chaining atomic, single-dimension coordinates:  
+- **[[EXECUTION]]{term="block_execution"}**: Sequential Macro-State lines chaining atomic, single-dimension coordinates:  
   `[CAM Optics]` $\to$ `[ACT Performance]` $\to$ `[AUDIO Sound]`
 - **Causal State Flow**: Motion progresses through narrative beats ($S_0 \to S_1 \to S_2$) rather than rigid artificial timestamps.
 :::
@@ -106,9 +106,9 @@ By anchoring the world lookbook and initial camera framing in pre-production, yo
 
 This workflow rests on three foundational principles that reflect how a director mentally stages and visualizes a scene:
 
-1. **Cognitive Pre-Visualization (Scaffold First)**: When reading an Auteur Script, each Macro-State line ($S_n$) represents an unbroken moment of screen time. If you can mentally simulate where the camera sits, how the actor moves, and what sounds occur, you eliminate descriptive ambiguity before spending compute credits.
+1. **Cognitive Pre-Visualization (Scaffold First)**: When reading an Auteur Script, each [Macro-State line ($S_n$)]{term="macro_state"} represents an unbroken moment of screen time. If you can mentally simulate where the camera sits, how the actor moves, and what sounds occur, you eliminate descriptive ambiguity before spending compute credits.
 2. **Single-Dimension Orthogonality**: Each coordinate tag governs strictly one isolated physical or optical dimension. Camera optics (`[CAM]`) never describe actor emotion; character performance (`[ACT]`) never dictates lighting; spoken dialogue (`[DIAL]`) never mixes with foley sound (`[AUDIO]`). Isolating these dimensions prevents cross-attention vector collisions between camera motion and character anatomy.
-3. **The State Carryover Ledger (Physical Baggage)**: A scene unfolds as a continuous state transition ($S_n = f(S_{n-1} \mid \text{STAGING})$). Rather than machine code for a CPU, this equation serves as the creator's mental state ledger: every beat carries forward the preceding camera framing, character posture, and held props unless explicitly transitioned, providing an objective checklist to evaluate outputs.
+3. **The State Carryover Ledger ([Physical Baggage]{term="physical_baggage"})**: A scene unfolds as a continuous state transition ($S_n = f(S_{n-1} \mid \text{STAGING})$). Rather than machine code for a CPU, this equation serves as the creator's [mental state ledger]{term="diagnostic_ledger"}: every beat carries forward the preceding camera framing, character posture, and held props unless explicitly transitioned, providing an objective checklist to evaluate outputs.
 
 When you structure a scene with these clear boundaries, your script becomes an executable cognitive rehearsal. The generative model no longer has to guess where subjects start or what the lighting looks like—your coordinates collapse latent uncertainty, allowing the model's learned physics to fill in natural momentum smoothly.
 

@@ -21,6 +21,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### II. Documentation Website (Quarto Platform & Extension)
 
+#### Added
+- **[Interactive Annotations / Homepage] Grounded Glossary Terms ([`index.qmd`](index.qmd))**:
+  - Integrated interactive glossary term spans across the homepage hero prologue, workflow pipeline diagram, macro-block callout containers, and foundational directorial principles.
+  - Enabled instant popover definitions for first-time visitors for core concepts (`latent_priors`, `auteur_script`, `coordinate_fences`, `phase_staging`, `phase_execution`, the 5 macro-blocks, `macro_state`, `physical_baggage`, and `diagnostic_ledger`).
+
 #### Removed
 - **[CSS / Cleanup] Unused Card Explorer Styles (`custom.css`)**:
   - Purged unused `.kb-card` styles and related classes to eliminate dead CSS rules and keep the stylesheet lean.
