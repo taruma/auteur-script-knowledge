@@ -14,25 +14,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### I. Framework & Theory (Auteur Script Specification)
 
 #### Added
-- **[Theory / Single Source] Centralized Framework Dictionary (`grammar/glossary.yml`)**:
-  - Established a single source of truth defining 39 core architectural, mathematical, and directorial terms across 4 functional domains (Foundations & Pillars, Structural Containers & Coordinates, Directorial Laws & Continuity Principles, and Extensibility & Protocols).
-  - Integrated canonical mathematical symbols ($S_0$, $S_n = f(S_{n-1} \mid \text{STAGING})$, $\tau_i$, $B_k$, $\mathcal{T}$, $\mathcal{B}$), operational scopes, negative boundaries, and verified theoretical anchors.
-  - Aligned definitions with the latest human pre-visualization thesis, Thinking Notation mental model, and empirical diagnostic loop.
+- **[Theory / Glossary Grounding] Grounded Framework Dictionary (`grammar/glossary.yml`)**:
+  - Rewrote the centralized dictionary to strictly feature 26 verified terms grounded in active documentation ([`The Auteur Script Blueprint`](grammar/conceptual_model.qmd)), eliminating speculative terminology and academic jargon.
+  - Implemented a streamlined 5-field schema (`term`, `symbol`, `category`, `brief`, `detail`), separating definitions into a 1-sentence quick-glance meaning (`brief`) and practical operational context (`detail`).
+  - Categorized terms across three primary domains: *Staging Architecture* (`staging`), *State Mathematics & Timeline* (`math`), and *Directorial Craft & Continuity* (`craft`).
+- **[Theory / Interactive Annotations] Article-Level Term Grounding ([`grammar/conceptual_model.qmd`](grammar/conceptual_model.qmd))**:
+  - Grounded all 26 dictionary terms across their primary introductions in *The Auteur Script Blueprint* using native bracketed spans (`[phrase]{term="key"}`).
+  - Enabled responsive margin card popovers and mobile expansion folds for seamless reading flow.
 
 #### Changed
-- **[Theory / Glossary Hub] Dynamic Categorized Master Glossary (`grammar/glossary.qmd`)**:
-  - Refactored the Master Glossary from static manual markdown tables to dynamic single-source compilation using `{{< glossary-table category="..." >}}`.
-  - Added practitioner-framed introduction emphasizing terms as cognitive handles rather than academic jargon.
-  - Integrated interactive inline term annotations (`[phrase]{term="..."}`) within narrative prose.
+- **[Theory / Glossary Presentation] Quick-Glance Master Glossary ([`grammar/glossary.qmd`](grammar/glossary.qmd))**:
+  - Restructured the master glossary presentation into three dedicated sections mirroring *The Auteur Script Blueprint*, utilizing dynamic category rendering via `{{< glossary-table category="..." >}}`.
+  - Added introductory guidance framing the glossary as quick-glance cognitive handles and explaining interactive margin cards.
 
 ### II. Documentation Website (Quarto Platform & Extension)
 
 #### Added
+- **[Extension / Trackbacks] Automated Trackback Discovery Engine (`_extensions/glossary/glossary-shortcodes.lua`)**:
+  - Implemented an automated Lua trackback scanner that traverses workspace `.qmd` and `.md` articles during Pandoc compilation to locate term citations (`term="key"` and `{{< term key >}}`).
+  - Automatically derives document titles and heading anchors (`#sec-...`), generating bidirectional links back to the exact sections where terms are introduced without manual YAML anchor maintenance.
 - **[Extension / Quarto] Standalone Quarto Glossary Extension (`_extensions/glossary/`)**:
-  - Authored a fully decoupled, reusable Quarto extension providing dual authoring interfaces: native Pandoc bracketed spans (`[any phrase]{term="key"}` / `[Term]{.term}`) and shortcodes (`{{{< term key >}}}`, `{{{< glossary-table category="..." >}}}`).
+  - Authored a fully decoupled Quarto extension providing dual authoring interfaces: native Pandoc bracketed spans (`[phrase]{term="key"}` / `[Term]{.term}`) and shortcodes (`{{< term key >}}`, `{{< glossary-table category="..." >}}`).
   - Implemented editorial right-margin sidenotes on desktop (>= 992px) with hover preview, click-to-pin interaction, and responsive inline fold expansion on mobile (< 992px).
-  - Styled inline terms as delicate translucent highlight pills with theme parity (`cosmo` and `darkly`), leaving the primary reading column completely unobstructed.
-  - Registered `glossary` filter and format assets in `_quarto.yml`.
+  - Designed card typography with distinct styling for quick-glance definitions and nuanced directorial notes, complete with MathJax LaTeX math rendering and master glossary jump links.
 
 ---
 

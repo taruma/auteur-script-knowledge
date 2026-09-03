@@ -84,13 +84,12 @@ function Span(span)
 
   local term_title = entry.term and pandoc.utils.stringify(entry.term) or term_key
   local symbol_html = entry.symbol and (" (" .. to_html(entry.symbol) .. ")") or ""
-  local def_html = entry.def and to_html(entry.def) or ""
   
-  local raw_anchor = entry.anchor and pandoc.utils.stringify(entry.anchor) or ("grammar/glossary.html#" .. term_key)
-  local anchor_html = raw_anchor:gsub("%.qmd", ".html")
-  if not anchor_html:match("^/") and not anchor_html:match("^https?://") then
-    anchor_html = "/" .. anchor_html
-  end
+  local brief_html = entry.brief and to_html(entry.brief) or ""
+  local detail_html = entry.detail and to_html(entry.detail) or ""
+  local legacy_def = entry.def and to_html(entry.def) or ""
+
+  local anchor_html = "/grammar/glossary.html#" .. term_key
 
   -- If non-HTML output, degrade gracefully
   if not quarto.doc.is_format("html") then
@@ -101,13 +100,17 @@ function Span(span)
   end
 
   local title_attr = escape_attr(term_title .. symbol_html)
-  local def_attr = escape_attr(def_html)
+  local brief_attr = escape_attr(brief_html)
+  local detail_attr = escape_attr(detail_html)
+  local def_attr = escape_attr(legacy_def)
   local anchor_attr = escape_attr(anchor_html)
 
   local open_tag = string.format(
-    '<span class="glossary-term" tabindex="0" role="button" data-glossary-key="%s" data-glossary-title="%s" data-glossary-def="%s" data-glossary-anchor="%s">',
+    '<span class="glossary-term" tabindex="0" role="button" data-glossary-key="%s" data-glossary-title="%s" data-glossary-brief="%s" data-glossary-detail="%s" data-glossary-def="%s" data-glossary-anchor="%s">',
     escape_attr(term_key),
     title_attr,
+    brief_attr,
+    detail_attr,
     def_attr,
     anchor_attr
   )

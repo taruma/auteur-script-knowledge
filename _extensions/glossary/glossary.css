@@ -58,7 +58,7 @@ body.quarto-dark .glossary-term.glossary-term-pinned {
 
 .glossary-margin-card {
   position: absolute;
-  width: 240px;
+  width: 250px;
   background: var(--bs-body-bg, #ffffff);
   border: 1px solid rgba(0, 0, 0, 0.12);
   border-left: 3px solid var(--bs-primary, #3b82f6);
@@ -131,6 +131,32 @@ body.quarto-dark .glossary-card-close:hover {
   color: var(--bs-body-color, inherit);
   font-size: 0.83rem;
   line-height: 1.45;
+}
+
+.glossary-card-brief {
+  font-weight: 500;
+  margin-bottom: 6px;
+  line-height: 1.4;
+  color: var(--bs-heading-color, inherit);
+}
+
+.glossary-card-detail {
+  font-size: 0.80rem;
+  line-height: 1.4;
+  opacity: 0.88;
+}
+
+.glossary-table-detail {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.88rem;
+  opacity: 0.85;
+}
+
+.glossary-uncited {
+  font-size: 0.8rem;
+  font-style: italic;
+  opacity: 0.6;
 }
 
 .glossary-card-footer {

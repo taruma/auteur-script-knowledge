@@ -26,7 +26,7 @@
           <div class="glossary-card-def"></div>
         </div>
         <div class="glossary-card-footer">
-          <a href="#" class="glossary-card-link">View full reference &rarr;</a>
+          <a href="#" class="glossary-card-link">View in Master Glossary &rarr;</a>
         </div>
       `;
       document.body.appendChild(marginCard);
@@ -51,6 +51,17 @@
       }
     }
 
+    function getCardBody(triggerEl) {
+      const brief = triggerEl.dataset.glossaryBrief || "";
+      const detail = triggerEl.dataset.glossaryDetail || "";
+      const legacyDef = triggerEl.dataset.glossaryDef || "";
+
+      if (brief && detail) {
+        return `<div class="glossary-card-brief">${brief}</div><div class="glossary-card-detail">${detail}</div>`;
+      }
+      return brief || legacyDef || detail;
+    }
+
     function positionMarginCard(triggerEl) {
       const triggerRect = triggerEl.getBoundingClientRect();
       const marginSidebar = document.querySelector("#quarto-margin-sidebar");
@@ -58,16 +69,16 @@
       const contentRect = contentEl.getBoundingClientRect();
 
       let leftPos = 0;
-      let cardWidth = 240;
+      let cardWidth = 250;
 
       if (marginSidebar && window.getComputedStyle(marginSidebar).display !== "none") {
         const marginRect = marginSidebar.getBoundingClientRect();
         leftPos = marginRect.left + 4;
-        cardWidth = Math.max(200, Math.min(260, marginRect.width - 8));
+        cardWidth = Math.max(200, Math.min(270, marginRect.width - 8));
       } else {
         leftPos = contentRect.right + 20;
         const maxAvail = window.innerWidth - leftPos - 20;
-        cardWidth = Math.max(200, Math.min(250, maxAvail));
+        cardWidth = Math.max(200, Math.min(260, maxAvail));
       }
 
       if (leftPos + cardWidth > window.innerWidth - 12) {
@@ -86,11 +97,10 @@
       activeHoverTerm = triggerEl;
 
       const title = triggerEl.dataset.glossaryTitle || "";
-      const def = triggerEl.dataset.glossaryDef || "";
       const anchor = triggerEl.dataset.glossaryAnchor || "#";
 
       cardTitle.innerHTML = title;
-      cardDef.innerHTML = def;
+      cardDef.innerHTML = getCardBody(triggerEl);
       cardLink.href = anchor;
 
       typesetMath(marginCard);
@@ -153,10 +163,10 @@
           <button class="glossary-card-close" type="button" aria-label="Close note">&times;</button>
         </div>
         <div class="glossary-card-body">
-          <div class="glossary-card-def">${triggerEl.dataset.glossaryDef || ""}</div>
+          <div class="glossary-card-def">${getCardBody(triggerEl)}</div>
         </div>
         <div class="glossary-card-footer">
-          <a href="${triggerEl.dataset.glossaryAnchor || "#"}" class="glossary-card-link">View full reference &rarr;</a>
+          <a href="${triggerEl.dataset.glossaryAnchor || "#"}" class="glossary-card-link">View in Master Glossary &rarr;</a>
         </div>
       `;
 
@@ -189,9 +199,7 @@
         if (!activePinnedTerm) {
           hideTimer = setTimeout(function () {
             hideMarginCard(false);
-          }, 220);
-        } else if (term !== activePinnedTerm) {
-          term.classList.remove("glossary-term-active");
+          }, 250);
         }
       });
 
@@ -199,27 +207,36 @@
         e.preventDefault();
         e.stopPropagation();
 
-        if (!isDesktop()) {
-          toggleMobileFold(term);
-          return;
-        }
-
-        if (activePinnedTerm === term) {
-          hideMarginCard(true);
+        if (isDesktop()) {
+          if (activePinnedTerm === term) {
+            hideMarginCard(true);
+          } else {
+            showMarginCard(term, true);
+          }
         } else {
-          showMarginCard(term, true);
+          toggleMobileFold(term);
         }
       });
 
       term.addEventListener("keydown", function (e) {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          term.click();
+          if (isDesktop()) {
+            showMarginCard(term, true);
+          } else {
+            toggleMobileFold(term);
+          }
+        } else if (e.key === "Escape") {
+          if (isDesktop()) {
+            hideMarginCard(true);
+          } else {
+            closeAllMobileFolds();
+          }
         }
       });
     });
 
-    // Keep open when hovering the margin card itself
+    // Keep card visible on hover
     marginCard.addEventListener("mouseenter", function () {
       if (!isDesktop()) return;
       clearTimeout(hideTimer);
@@ -230,7 +247,7 @@
       if (!activePinnedTerm) {
         hideTimer = setTimeout(function () {
           hideMarginCard(false);
-        }, 220);
+        }, 200);
       }
     });
 
@@ -239,27 +256,26 @@
       hideMarginCard(true);
     });
 
-    // Global dismiss listeners
+    // Dismiss pinned card on outside click
     document.addEventListener("click", function (e) {
-      if (!marginCard.contains(e.target) && !e.target.closest(".glossary-term")) {
+      if (activePinnedTerm && !marginCard.contains(e.target) && !e.target.closest(".glossary-term")) {
         hideMarginCard(true);
-        if (!isDesktop()) {
-          closeAllMobileFolds();
-        }
       }
-    });
-
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") {
-        hideMarginCard(true);
+      if (!isDesktop() && !e.target.closest(".glossary-inline-note") && !e.target.closest(".glossary-term")) {
         closeAllMobileFolds();
       }
     });
 
+    // Responsive window resize handler
     window.addEventListener("resize", function () {
-      if (activePinnedTerm && isDesktop()) {
-        positionMarginCard(activePinnedTerm);
-      } else if (!isDesktop() && activePinnedTerm) {
+      if (isDesktop()) {
+        closeAllMobileFolds();
+        if (activePinnedTerm) {
+          positionMarginCard(activePinnedTerm);
+        } else if (activeHoverTerm) {
+          positionMarginCard(activeHoverTerm);
+        }
+      } else {
         hideMarginCard(true);
       }
     });

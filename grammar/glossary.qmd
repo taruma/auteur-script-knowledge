@@ -1,47 +1,56 @@
 ---
 title: "Framework Master Glossary"
-subtitle: "An exhaustive, categorized dictionary of all architectural, mathematical, and directorial terminology in Auteur Script."
+subtitle: "A quick-glance companion and terminology directory for Auteur Script."
 filters:
   - auteur
   - glossary
 ---
 
-This glossary provides formal definitions, operational scopes, and theoretical anchors for all terminology across the Auteur Script framework. Rather than academic jargon for the sake of jargon, think of these terms as practical mental handles—a shared vocabulary to help you mentally stage a scene, establish physical [coordinate fences]{term="coordinate_fences"}, and diagnose generations when outputs diverge using our [empirical diagnostic ledger]{term="diagnostic_ledger"}.
+This glossary provides a quick-glance reference for all core terminology across the Auteur Script framework. Rather than academic jargon for the sake of jargon, think of these terms as practical mental handles—a shared vocabulary to help you mentally stage a scene, establish physical [coordinate fences]{term="coordinate_fences"}, and systematically evaluate outputs using an [empirical diagnostic ledger]{term="diagnostic_ledger"}.
 
-All definitions are maintained in a single source of truth (`glossary.yml`) and categorized across four functional domains:
+Every term is structured into two parts:
 
-1. [Architectural Foundations & Pillars](#sec-glossary-foundations)
-2. [Structural Units & Coordinates](#sec-glossary-units)
-3. [Directorial Laws & Continuity Principles](#sec-glossary-laws)
-4. [Extensibility & Production Protocols](#sec-glossary-extensibility)
+1. **Brief Glance**: A single, plain-English sentence defining what the concept is.
+2. **Directorial Context**: The practical rule, continuity mechanism, or boundary explaining how it functions when directing or debugging a scene.
 
----
+::: {.callout-note appearance="simple"}
+### Interactive Reading Across the Documentation
+Every term defined in this glossary is active across all guides and specifications on this website. When you encounter an underlined term in any article, hover or tap it to inspect its brief definition and directorial note in the margin without losing your reading place.
+:::
 
-## 1. Architectural Foundations & Pillars {#sec-glossary-foundations}
+All terms are sourced directly from [The Auteur Script Blueprint](conceptual_model.qmd) and organized across three primary domains:
 
-{{< glossary-table category="foundations" >}}
-
----
-
-## 2. Structural Containers & Coordinates {#sec-glossary-units}
-
-{{< glossary-table category="units" >}}
+- [1. Staging Architecture](#sec-glossary-staging)
+- [2. State Mathematics & Timeline](#sec-glossary-math)
+- [3. Directorial Craft & Continuity](#sec-glossary-craft)
 
 ---
 
-## 3. Directorial Laws & Continuity Principles {#sec-glossary-laws}
+## 1. Staging Architecture {#sec-glossary-staging}
 
-{{< glossary-table category="laws" >}}
+*Foundational pillars, pre-production setup, and the structural macro-block containers that define world invariants and initial framing.*
+
+{{< glossary-table category="staging" >}}
 
 ---
 
-## 4. Extensibility & Production Protocols {#sec-glossary-extensibility}
+## 2. State Mathematics & Timeline {#sec-glossary-math}
 
-{{< glossary-table category="extensibility" >}}
+*The state vector formulation, timeline decomposition, coordinate tags, and the recursive staging equation governing screen progression.*
+
+{{< glossary-table category="math" >}}
+
+---
+
+## 3. Directorial Craft & Continuity {#sec-glossary-craft}
+
+*The relationship between human instructions and latent priors, state inheritance, physical continuity, and post-generation diagnostics.*
+
+{{< glossary-table category="craft" >}}
 
 ---
 
 ::: {.callout-tip appearance="simple"}
-### Navigating the Specification
-To see how these concepts integrate into an end-to-end directorial workflow, start with [The Auteur Script Blueprint](conceptual_model.qmd) or explore verified production blueprints in [Reference Scripts](../scripts/overview.qmd).
+### Exploring the Foundations
+To see how these concepts integrate into an end-to-end directorial workflow, start with [The Auteur Script Blueprint](conceptual_model.qmd) or explore verified production scenes in [Reference Scripts](../scripts/overview.qmd).
 :::

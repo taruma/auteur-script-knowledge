@@ -1,391 +1,188 @@
 # grammar/glossary.yml — Auteur Script Master Framework Dictionary
-# Single Source of Truth for all architectural, mathematical, and directorial terms.
+# Sourced directly from verified theory in grammar/conceptual_model.qmd.
+# Trackbacks are automatically computed at build-time by the glossary extension.
 
 # -----------------------------------------------------------------------------
-# 1. Architectural Foundations & Pillars (foundations)
+# 1. Staging Architecture (category: "staging")
 # -----------------------------------------------------------------------------
 
-core_pillars:
-  order: 1
-  term: "The 3 Core Pillars"
-  category: "foundations"
-  def: "The invariant top-level ontology of any Auteur Script: Intent (the 'Why' and boundary rules), Aesthetic (the audio-visual lookbook and starting anchor), and Execution (the dynamic timeline)."
-  scope: "Organizes cognitive intent across pre-production context and kinetic camera recording."
-  anchor: "/grammar/conceptual_model.qmd#sec-staging-scaffold"
-  anchor_label: "conceptual_model.qmd#sec-staging-scaffold"
-
-production_phases:
-  order: 2
-  term: "The 2 Production Phases"
-  category: "foundations"
-  def: "The foundational temporal division between Phase 1: STAGING ('setup before shooting') and Phase 2: EXECUTION ('rolling camera')."
-  scope: "Prevents mixing static context with temporal progression."
-  anchor: "/grammar/conceptual_model.qmd#sec-staging-scaffold"
-  anchor_label: "conceptual_model.qmd#sec-staging-scaffold"
-
-phase_staging:
-  order: 3
-  term: "Phase 1: STAGING"
-  category: "foundations"
-  def: "The pre-production staging phase encompassing all static context, physical guardrails, sensory lookbooks, and the first-frame starting canvas ($S_0$) established before motion begins."
-  scope: "Defines the room, invariants, and lookbook once so execution beats stay lean."
-  boundary: "Contains zero temporal transitions or chronological state progression."
-  anchor: "/grammar/conceptual_model.qmd#sec-staging-scaffold"
-  anchor_label: "conceptual_model.qmd#sec-staging-scaffold"
-
-phase_execution:
-  order: 4
-  term: "Phase 2: EXECUTION"
-  category: "foundations"
-  def: "The active shooting phase where temporal state transitions unfold under rolling camera recording ($S_1 \\mapsto \\dots \\mapsto S_n$)."
-  scope: "Directs camera moves, physical performances, and sound beat by beat."
-  boundary: "Never redundantly restates static staging parameters already locked in $S_0$."
-  anchor: "/grammar/conceptual_model.qmd#sec-staging-scaffold"
-  anchor_label: "conceptual_model.qmd#sec-staging-scaffold"
-
-first_frame_anchor:
-  order: 5
-  term: "First-Frame Anchor"
-  symbol: "$S_0$"
-  category: "foundations"
-  def: "The composed still canvas defined in [OPENING] that locks camera angle, lens optics, subject coordinates, and prop grip at $t = 0$ before kinetic motion begins."
-  scope: "Eliminates first-frame ambiguity so the model knows where every subject starts."
-  boundary: "Contains zero kinetic state mutations (A -> B) or chronological timeline events."
-  anchor: "/grammar/macroblocks/opening.md"
-  anchor_label: "macroblocks/opening.md"
-
-staging_equation:
-  order: 6
-  term: "Core Staging Equation"
-  symbol: "$S_n = f(S_{n-1} \\mid \\text{STAGING})$"
-  category: "foundations"
-  def: "The foundational mathematical state formulation modeling every moment on screen ($S_n$) as a causal transition of the preceding state ($S_{n-1}$) conditioned directly on the static pre-production staging baseline."
-  scope: "Provides a compact thinking notation to track continuity and state changes."
-  anchor: "/grammar/conceptual_model.qmd#sec-state-math"
-  anchor_label: "conceptual_model.qmd#sec-state-math"
-
-thinking_notation:
-  order: 7
-  term: "Thinking Notation"
-  category: "foundations"
-  def: "The formulation of mathematical equations and coordinate tags as a compact cognitive shorthand and mental state ledger for the human director, rather than claims that neural networks execute deterministic physics code."
-  scope: "Keeps prompts grounded in human pre-visualization while meeting the machine halfway."
-  boundary: "Never claims generative models simulate physics deterministically."
-  anchor: "/grammar/conceptual_model.qmd#sec-state-math"
-  anchor_label: "conceptual_model.qmd#sec-state-math"
+auteur_script:
+  term: "Auteur Script"
+  category: "staging"
+  brief: "A structured prompt framework that organizes cinematic intent into static pre-production staging and dynamic sequential timeline beats."
+  detail: "Replaces unstructured paragraph prompting with an explicit state ledger, allowing directors to mentally simulate scenes and systematically evaluate AI output divergence."
 
 film_crew_model:
-  order: 8
   term: "The Film Crew Mental Model"
-  category: "foundations"
-  def: "The generative AI paradigm where the human director establishes coordinates and boundaries in Staging and Execution, while the model draws upon its learned physical and visual priors to calculate natural momentum, weight, and gap-filling."
-  scope: "Shifts prompt engineering from pixel micromanagement to directorial coordination."
-  anchor: "/grammar/conceptual_model.qmd#sec-origin"
-  anchor_label: "conceptual_model.qmd#sec-origin"
+  category: "staging"
+  brief: "Treating the generative video model like a skilled film crew rather than a deterministic code interpreter."
+  detail: "The director establishes structural coordinates and physical boundaries in the script, while the AI's learned visual priors calculate natural momentum, weight, and gap-filling."
 
-diagnostic_ledger:
-  order: 9
-  term: "Empirical Diagnostic Ledger"
-  category: "foundations"
-  def: "The post-generation feedback discipline of using the explicit state ledger to systematically evaluate rendered clips, isolating whether divergence stemmed from human prompt omissions or stochastic latent variance."
-  scope: "Transforms generation from an unpredictable lottery into a structured learning loop that builds directorial intuition."
-  anchor: "/grammar/conceptual_model.qmd#sec-directorial-craft"
-  anchor_label: "conceptual_model.qmd#sec-directorial-craft"
+core_pillars:
+  term: "The 3 Core Pillars"
+  category: "staging"
+  brief: "The foundational division of an Auteur Script into Intent (purpose), Aesthetic (sensory world), and Execution (timeline)."
+  detail: "Separates conceptual stakes, world lookbooks, and kinetic screen progression into distinct cognitive layers without enforcing a rigid authoring order."
 
-# -----------------------------------------------------------------------------
-# 2. Structural Containers & Coordinates (units)
-# -----------------------------------------------------------------------------
+production_phases:
+  term: "The 2 Production Phases"
+  category: "staging"
+  brief: "The workflow separation between Phase 1: STAGING (setup before rolling) and Phase 2: EXECUTION (active rolling camera)."
+  detail: "Mirrors physical filmmaking by dressing the set, propping actors, and dialing in lighting before directing camera movement and actor performance."
 
-macro_block:
-  order: 10
-  term: "Macro-Block"
-  symbol: "$B_k$"
-  category: "units"
-  def: "A top-level document section container written as a bracketed uppercase header on its own line (e.g., [INTENT], [LOGIC], [AESTHETIC], [OPENING], [EXECUTION])."
-  scope: "Partitions the script into orthogonal pre-production and execution layers."
-  anchor: "/grammar/block_rules.md"
-  anchor_label: "block_rules.md"
+phase_staging:
+  term: "Phase 1: STAGING"
+  symbol: "$S_0$"
+  category: "staging"
+  brief: "The pre-production setup where static world rules, visual lookbooks, and the opening frame are locked before motion begins."
+  detail: "Eliminates prompt bloat by defining the room, physics invariants, and wardrobe once so kinetic execution lines stay brief and punchy. Contains zero temporal progression."
+
+phase_execution:
+  term: "Phase 2: EXECUTION"
+  symbol: "$S_1 \\to \\dots \\to S_n$"
+  category: "staging"
+  brief: "The active shooting phase where camera movement, actor choreography, and sound evolve beat by beat across screen time."
+  detail: "Governs temporal pacing and kinetic mutations. Never redundantly restates static staging details already locked in Phase 1."
 
 block_intent:
-  order: 11
   term: "[INTENT] Block"
-  category: "units"
-  def: "The pre-production container answering 'Why does this shot exist?'—establishing dramatic subtext, format constraints, and emotional stakes."
-  scope: "Guides the overall mood and directorial purpose."
-  boundary: "Never describes technical camera moves or play-by-play physical actions."
-  anchor: "/grammar/macroblocks/intent.md"
-  anchor_label: "macroblocks/intent.md"
+  category: "staging"
+  brief: "The pre-production container answering 'Why does this shot exist?'"
+  detail: "Defines the core dramatic objective, format constraints, and emotional subtext. Never describes technical camera moves or play-by-play actions."
 
 block_logic:
-  order: 12
   term: "[LOGIC] Block"
-  category: "units"
-  def: "The invariant anchor answering 'What physical laws cannot break?'—locking diegetic rules, spatial permanence, and persistent invariants so execution lines stay lean and punchy."
-  scope: "Primes learned physical priors with persistent spatial invariants, reducing morphing."
-  boundary: "Never contains aesthetic lookbook styling or timeline events."
-  anchor: "/grammar/macroblocks/logic.md"
-  anchor_label: "macroblocks/logic.md"
+  symbol: "The Invariant Anchor"
+  category: "staging"
+  brief: "The pre-production container locking down persistent physical rules and spatial permanence."
+  detail: "Primes the model's learned priors with invariant constraints (such as room geometry or object permanence) so the AI does not hallucinate impossible physical mutations during brief execution beats."
 
 block_aesthetic:
-  order: 13
   term: "[AESTHETIC] Block"
-  category: "units"
-  def: "The world-building container answering 'What does the world look & feel like?'—defining palette, lighting ratios, wardrobe, environment, and acoustics."
-  scope: "Locks sensory styling once so it does not need repeating in execution beats."
-  boundary: "Never contains kinetic actions or chronological time progression."
-  anchor: "/grammar/macroblocks/aesthetic.md"
-  anchor_label: "macroblocks/aesthetic.md"
+  category: "staging"
+  brief: "The pre-production lookbook container defining the sensory world of the scene."
+  detail: "Locks color palette, lighting ratios, wardrobe, location dressing, and acoustic environment before recording begins. Contains no chronological time progression."
 
 block_opening:
-  order: 14
   term: "[OPENING] Block"
   symbol: "$S_0$"
-  category: "units"
-  def: "The composition container answering 'What is in frame at $t = 0$?'—freezing initial camera framing, character placement, and prop grips before motion begins."
-  scope: "Acts as the physical and optical canvas for rolling camera execution."
-  boundary: "Never contains state transitions (A -> B) or chronological timeline events."
-  anchor: "/grammar/macroblocks/opening.md"
-  anchor_label: "macroblocks/opening.md"
+  category: "staging"
+  brief: "The composed starting still canvas ($t = 0$) establishing initial camera framing, character placement, and prop grips before motion begins."
+  detail: "Eliminates first-frame ambiguity so the model knows where every subject and camera starts. Contains zero kinetic state transitions ($A \\to B$)."
 
 block_execution:
-  order: 15
   term: "[EXECUTION] Block"
-  category: "units"
-  def: "The dynamic timeline container answering 'How does the state evolve?'—directing sequential beats ($S_1 \\dots S_n$) across camera moves, performances, dialogue, and sound."
-  scope: "Governs temporal pacing and kinetic mutations."
-  boundary: "Never redundantly restates static lookbook or staging details locked in Phase 1."
-  anchor: "/grammar/macroblocks/execution.md"
-  anchor_label: "macroblocks/execution.md"
+  category: "staging"
+  brief: "The dynamic timeline container directing sequential beats across rolling camera screen time."
+  detail: "Sequences camera moves, physical performances, spoken lines, and diegetic sound across time ($S_1 \\mapsto \\dots \\mapsto S_n$) without repeating static staging lookbook details."
+
+# -----------------------------------------------------------------------------
+# 2. State Mathematics & Timeline (category: "math")
+# -----------------------------------------------------------------------------
+
+thinking_notation:
+  term: "Thinking Notation"
+  category: "math"
+  brief: "Using mathematical state equations ($x \\mapsto f(x)$) as a compact cognitive shorthand for human mental staging."
+  detail: "Serves as the creator's visual state ledger to organize creative intent, explicitly avoiding claims that AI neural networks execute deterministic physics code."
 
 macro_state:
-  order: 16
   term: "Macro-State"
   symbol: "$S_n$"
-  category: "units"
-  def: "A single complete line inside [EXECUTION] representing one continuous stretch of screen time and acting as the primary human pre-visualization unit."
-  scope: "Allows the director to mentally simulate and pace the scene beat by beat."
-  anchor: "/grammar/execution_director.md"
-  anchor_label: "execution_director.md"
+  category: "math"
+  brief: "A single complete line inside [EXECUTION] representing one continuous stretch of screen time."
+  detail: "Acts as the primary human pre-visualization unit, allowing the director to mentally simulate pacing, framing, action, and sound beat by beat before generating."
 
 previs_unit:
-  order: 17
   term: "Pre-Visualization Unit"
-  category: "units"
-  def: "The cognitive role of a Macro-State line, allowing the human director to mentally rehearse camera framing, actor shifts, and audio contact before spending compute credits."
-  scope: "Eliminates dense text walls and verifies continuity before rendering."
-  anchor: "/grammar/conceptual_model.qmd#sec-state-math"
-  anchor_label: "conceptual_model.qmd#sec-state-math"
+  category: "math"
+  brief: "The cognitive role of a Macro-State line in pacing out human mental simulation."
+  detail: "Breaking a scene into one-line beats allows creators to scan, evaluate, and verify physical continuity without getting lost in dense walls of prose."
 
 sub_state:
-  order: 18
   term: "Sub-State"
   symbol: "$s_i$"
-  category: "units"
-  def: "An atomic coordinate segment within a Macro-State line modifying strictly one physical, optical, or acoustic dimension of the frame."
-  scope: "Enforces single-dimension isolation within an execution beat."
-  anchor: "/grammar/substates/substate_grammar.md"
-  anchor_label: "substates/substate_grammar.md"
+  category: "math"
+  brief: "An atomic coordinate segment within a Macro-State line that modifies strictly one physical, optical, or acoustic dimension."
+  detail: "Isolates distinct cinematic variables (such as camera optics or actor movement) to prevent instruction conflation and vector collisions."
 
 sub_state_tag:
-  order: 19
   term: "Sub-State Tag"
-  symbol: "$\\tau_i$"
-  category: "units"
-  def: "An inline bracketed category label inside [EXECUTION] (e.g., [CAM], [ACT], [AUDIO], [BLOCK], [LIGHT]) indicating which specific coordinate dimension is mutating."
-  scope: "Forces the director to separate thinking into distinct cinematic roles."
-  boundary: "Tags are cognitive tools for the director and can be omitted when character space is tight."
-  anchor: "/grammar/tag_taxonomy.md"
-  anchor_label: "tag_taxonomy.md"
+  symbol: "$\\tau \\in \\mathcal{T}$"
+  category: "math"
+  brief: "An inline bracketed category label (such as [CAM], [ACT], or [AUDIO]) indicating which coordinate dimension is mutating."
+  detail: "A cognitive tool for the director to separate thinking into cinematographer, choreographer, and sound designer roles. Can be omitted when character limits are tight."
+
+staging_equation:
+  term: "Core Staging Equation"
+  symbol: "$S_n = f(S_{n-1} \\mid \\text{STAGING})$"
+  category: "math"
+  brief: "The recursive state formula modeling each beat ($S_n$) as a transition from the previous state ($S_{n-1}$), conditioned on pre-production staging."
+  detail: "Encapsulates that every new moment on screen carries forward previous momentum, bounded by the invariant lookbook, rules, and initial anchor locked in Staging."
 
 chaining_operator:
-  order: 20
   term: "Chaining Operator"
   symbol: "`->`"
-  category: "units"
-  def: "A dual-role operator: across lines, denotes sequential temporal beats ($S_0 \\to S_1 \\to S_2$); within a single line, acts as a hierarchical layering operator synchronizing camera, action, dialogue, and sound into a single beat interval ($\\Delta t$)."
-  scope: "Maintains multi-modal synchronization and causal priority within beats."
-  anchor: "/grammar/conceptual_model.qmd#sec-state-math"
-  anchor_label: "conceptual_model.qmd#sec-state-math"
+  category: "math"
+  brief: "A dual-role syntax operator commanding temporal progression across lines and multi-modal layering within a line."
+  detail: "Across lines, denotes sequential temporal beats ($S_0 \\to S_1$). Within a line, layers camera, performance, dialogue, and sound into a single synchronized beat interval ($\\Delta t$)."
 
 core_triad:
-  order: 21
   term: "The Core Triad"
-  category: "units"
-  def: "The universal baseline coordinates ([CAM], [ACT], [AUDIO]) that form the foundation of over 90% of standard cinematic beats."
-  scope: "Covers optics, choreography, and diegetic sound in every standard line."
-  anchor: "/grammar/tag_taxonomy.md"
-  anchor_label: "tag_taxonomy.md"
-
-camera_anchor:
-  order: 22
-  term: "Named Camera Anchor"
-  category: "units"
-  def: "A labeled camera setup (e.g., [CAM 01]) that locks and recalls specific optics and framing across multiple Macro-State lines without retyping descriptions."
-  scope: "Paces out multi-beat micro-acting performances without triggering accidental cuts."
-  anchor: "/grammar/substates/tag_cam.md"
-  anchor_label: "substates/tag_cam.md"
+  category: "math"
+  brief: "The three baseline coordinate dimensions ([CAM], [ACT], [AUDIO]) directing camera optics, actor performance, and diegetic sound."
+  detail: "Covers optics, physical choreography, and diegetic contact in standard cinematic lines, expandable to custom dimensions ([LIGHT], [PROP]) as needed."
 
 # -----------------------------------------------------------------------------
-# 3. Directorial Laws & Continuity Principles (laws)
+# 3. Directorial Craft & Continuity (category: "craft")
 # -----------------------------------------------------------------------------
-
-boundaries_not_handcuffs:
-  order: 23
-  term: "Boundaries, Not Handcuffs"
-  category: "laws"
-  def: "The core philosophy of setting structural transition fences ($S_{n-1} \\mapsto S_n$) while delegating micro-pixel physics and continuous motion rendering to the model's learned visual priors."
-  scope: "Prevents over-constraining models with unnatural second-by-second timestamps."
-  anchor: "/grammar/conceptual_model.qmd#sec-directorial-craft"
-  anchor_label: "conceptual_model.qmd#sec-directorial-craft"
-
-coordinate_fences:
-  order: 24
-  term: "Coordinate Fences"
-  category: "laws"
-  def: "Structural boundaries established by the human director to collapse latent ambiguity, locking start states, mutating variables, and target destinations while leaving interpolation to the AI."
-  scope: "Gives the model clear constraints while allowing natural momentum and micro-acting to flourish."
-  anchor: "/grammar/conceptual_model.qmd#sec-directorial-craft"
-  anchor_label: "conceptual_model.qmd#sec-directorial-craft"
 
 latent_priors:
-  order: 25
   term: "Latent Priors"
-  category: "laws"
-  def: "The deep physical, anatomical, optical, and temporal distributions absorbed by modern generative video models from massive video datasets."
-  scope: "The foundation upon which gap-filling, weight, gravity, and momentum are calculated."
-  anchor: "/grammar/conceptual_model.qmd#sec-directorial-craft"
-  anchor_label: "conceptual_model.qmd#sec-directorial-craft"
+  category: "craft"
+  brief: "The deep physical, anatomical, optical, and temporal patterns absorbed by generative video models from massive datasets."
+  detail: "The underlying generative engine that calculates natural gravity, weight, muscle tension, and motion momentum when prompted with clean structural boundaries."
+
+coordinate_fences:
+  term: "Coordinate Fences"
+  category: "craft"
+  brief: "Structural boundary coordinates set in the script to eliminate latent ambiguity."
+  detail: "By locking starting positions, mutating parameters, and target destinations, creators establish clear fences while allowing the AI's learned priors to calculate natural momentum and micro-acting."
+
+boundaries_not_handcuffs:
+  term: "Boundaries, Not Handcuffs"
+  category: "craft"
+  brief: "The directorial philosophy of setting structural transition fences ($S_{n-1} \\mapsto S_n$) without over-constraining the model with artificial second-by-second timestamps."
+  detail: "Gives generative video engines the creative freedom to calculate natural momentum and micro-acting within well-defined directorial guardrails."
 
 state_inheritance:
-  order: 26
   term: "State Inheritance"
   symbol: "$S_n = f(S_{n-1})$"
-  category: "laws"
-  def: "The cognitive law stating that every execution beat inherits the terminal physical and optical state of the moment immediately preceding it."
-  scope: "Preserves props, posture, wounds, and camera positions across consecutive lines."
-  anchor: "/grammar/conceptual_model.qmd#sec-directorial-craft"
-  anchor_label: "conceptual_model.qmd#sec-directorial-craft"
+  category: "craft"
+  brief: "The continuity rule that every new beat automatically inherits the physical and optical reality of the moment immediately preceding it."
+  detail: "Ensures that held objects, arm fatigue, wounds, wardrobe conditions, and camera perspectives do not reset or vanish across cuts unless explicitly altered."
 
 physical_baggage:
-  order: 27
   term: "Physical Baggage"
-  category: "laws"
-  def: "The accumulated physical condition (held props, arm strain, body posture, wounds, sweat, eyelines) that carries forward from $S_{n-1}$ to $S_n$."
-  scope: "Ensures objects do not vanish and postures do not reset when the camera perspective changes."
-  anchor: "/grammar/conceptual_model.qmd#sec-directorial-craft"
-  anchor_label: "conceptual_model.qmd#sec-directorial-craft"
-
-camera_persistence:
-  order: 28
-  term: "Camera Persistence"
-  category: "laws"
-  def: "The automatic carryover of camera position, lens angle, and framing across lines unless explicitly overridden by a new [CAM] tag."
-  scope: "Maintains unbroken camera perspective across multiple beats of actor choreography."
-  anchor: "/grammar/conceptual_model.qmd#sec-directorial-craft"
-  anchor_label: "conceptual_model.qmd#sec-directorial-craft"
-
-single_dimension_law:
-  order: 29
-  term: "Single-Dimension Law"
-  category: "laws"
-  def: "The grammatical rule requiring each Sub-State tag to modify strictly one isolated physical, optical, or acoustic dimension of the frame."
-  scope: "Eliminates vector collisions (e.g. camera moves mixed with character actions)."
-  anchor: "/grammar/substates/substate_grammar.md"
-  anchor_label: "substates/substate_grammar.md"
+  category: "craft"
+  brief: "The accumulated physical reality (held props, strain, wounds, postures) carried forward from beat to beat."
+  detail: "Reminds creators that characters remain physically bound by their previous actions, anchoring spatial and prop continuity across shots."
 
 repetition_mandate:
-  order: 30
   term: "The Repetition Mandate"
-  category: "laws"
-  def: "The requirement to explicitly restate continuity-critical details (e.g., hand allocation, posture) across Macro-State lines until an explicit transformation occurs."
-  scope: "Compensates for token attention drift in models that lack persistent physical simulation."
-  anchor: "/grammar/execution_director.md"
-  anchor_label: "execution_director.md"
+  category: "craft"
+  brief: "The practical rule of explicitly restating continuity-critical details across consecutive beats."
+  detail: "Compensates for token attention drift in AI models by reinforcing which hand holds a prop or whether a character is seated, serving as a pre-generation checklist."
 
-reasoning_bridge:
-  order: 31
-  term: "The Reasoning Bridge"
-  symbol: "[LOGIC]"
-  category: "laws"
-  def: "The role of [LOGIC] in guiding model visual planning for brief execution beats and priming upstream token prediction, reducing latent variance while degrading gracefully if omitted."
-  scope: "Connects pre-production constraints to kinetic token generation."
-  anchor: "/grammar/macroblocks/logic.md"
-  anchor_label: "macroblocks/logic.md"
+camera_persistence:
+  term: "Camera Persistence"
+  symbol: "[CAM 01]"
+  category: "craft"
+  brief: "Holding the existing camera framing and angle across multiple lines unless explicitly changed."
+  detail: "Allows the director to pace out complex, multi-beat acting performances across multiple lines of text without triggering accidental camera cuts."
 
-block_extension_principle:
-  order: 32
-  term: "Block Extension Principle"
-  category: "laws"
-  def: "The law of orthogonality stating that each Macro-Block extends preceding context without redundant duplication or silent contradiction."
-  scope: "Maximizes token efficiency under strict prompt-box character limits."
-  anchor: "/grammar/block_rules.md"
-  anchor_label: "block_rules.md"
-
-literal_over_literary:
-  order: 33
-  term: "Literal Over Literary"
-  category: "laws"
-  def: "The directorial rule requiring abstract internal emotions ('heartbroken', 'terrified') to be translated into observable physical anatomy, micro-expressions, posture, and gaze shifts."
-  scope: "Transforms vague descriptive adjectives into concrete visual instructions that models can render."
-  anchor: "/grammar/execution_director.md"
-  anchor_label: "execution_director.md"
-
-graceful_omission:
-  order: 34
-  term: "Graceful Omission"
-  category: "laws"
-  def: "The architectural principle that tags are cognitive tools for the human director and can be omitted (Tagless Profile) without breaking model comprehension when character limits bite."
-  scope: "Guarantees that the framework scales from full structural audits down to compact prompt inputs."
-  anchor: "/grammar/directorial_workflows.md"
-  anchor_label: "directorial_workflows.md"
-
-# -----------------------------------------------------------------------------
-# 4. Extensibility & Production Protocols (extensibility)
-# -----------------------------------------------------------------------------
-
-open_block_principle:
-  order: 35
-  term: "Open Block Principle"
-  symbol: "$B \\in \\mathcal{B}$"
-  category: "extensibility"
-  def: "The architectural standard allowing creators to declare custom Macro-Block containers ([CONTINUITY PROTOCOL], [REFERENCE], [CHARACTERS], [STAGE]) mapped to the 3 Pillars."
-  scope: "Enables production scaling while preserving orthogonal pillar hierarchy."
-  anchor: "/grammar/block_rules.md"
-  anchor_label: "block_rules.md"
-
-open_tag_principle:
-  order: 36
-  term: "Open Tag Principle"
-  symbol: "$\\tau \\in \\mathcal{T}$"
-  category: "extensibility"
-  def: "The architectural standard allowing creators to define custom domain tags ([MOTION], [TYPO], [ASSEMBLY]) obeying the Single-Dimension Law."
-  scope: "Allows specialized pipelines (VFX, motion graphics) to introduce custom coordinates."
-  anchor: "/grammar/tag_taxonomy.md"
-  anchor_label: "tag_taxonomy.md"
-
-pre_flight_ledger:
-  order: 37
-  term: "Pre-Flight State Ledger"
-  category: "extensibility"
-  def: "The mental simulation ledger constructed by the director or LLM prior to generation to track scene topology, 180° axis, props, and physical wear across cuts."
-  scope: "Acts as a pre-flight checklist to catch continuity contradictions before dispatching compute."
-  anchor: "/grammar/script_supervisor_audit.md"
-  anchor_label: "script_supervisor_audit.md"
-
-supervisor_audit_engine:
-  order: 38
-  term: "Script Supervisor Audit Engine"
-  category: "extensibility"
-  def: "The 5-lens verification system (Spatial, Temporal, Props, Acoustics, Blocks/Grammar) and automated repair recipes ensuring continuity before dispatch."
-  scope: "Automates systematic prompt quality control."
-  anchor: "/grammar/script_supervisor_audit.md"
-  anchor_label: "script_supervisor_audit.md"
-
-production_modules:
-  order: 39
-  term: "Production Modules"
-  category: "extensibility"
-  def: "Decoupled operational extensions for multimodal asset binding (@actor), token dictionaries (LOC01), multi-clip pipelines (@video1), and native syntax overrides."
-  scope: "Keeps platform-specific hacks and production assets isolated from universal core theory."
-  anchor: "/modules/overview.qmd"
-  anchor_label: "modules/overview.qmd"
+diagnostic_ledger:
+  term: "Empirical Diagnostic Ledger"
+  category: "craft"
+  brief: "The post-generation practice of using explicit script coordinates to systematically isolate why an output diverged."
+  detail: "Evaluates rendered video against Staging and Execution coordinates to distinguish human prompt omission from stochastic AI variance, training directorial intuition over time."
