@@ -297,29 +297,68 @@ These production exhibits demonstrate that structured intent scales smoothly acr
 ## Knowledge Base Modular Explorer
 
 ::: {.callout-note appearance="simple"}
-## Active Development & Modular Expansion
+## Verification Status & Active Development
 
-The specification modules, tag taxonomies, and production modules below are in **active experimental development**. As new video reasoning models emerge and production workflows evolve, these modules are frequently updated and refined.
+This specification is in active, empirical development. 
+
+- **Verified Foundations (✅)**: [The Auteur Script Blueprint](grammar/conceptual_model.qmd) and the [Glossary](grammar/glossary.qmd) have been audited and verified by the author. **Start with the Blueprint first**—it establishes the core state model ($S_n = f(S_{n-1} \mid \text{STAGING})$), pre-visualization workflow, and latent coordinate fences.
+- **Working Drafts**: The specialized macro-blocks, sub-state coordinate tags, production modules, and reference scripts are active working drafts evolving through ongoing generation experiments.
 :::
 
-Whether you are writing your first scene, auditing continuity for a complex sequence, or integrating production modules into your pipeline, the knowledge base is organized into two core layers:
+The documentation website is organized into five modular sections, with a centralized glossary companion:
 
-### 1. Foundational Theory & Directorial Grammar
+### 1. Theory & State Grammar ([Overview](grammar/overview.qmd))
 
-Before writing prompts, understanding the underlying state machine and coordinate grammar helps untangle mental staging:
+The core state machine, block orthogonality rules, and directorial evaluation tools:
 
-- **State Model & Directorial Engine**: Explore the mathematical foundation ($S_n = f(S_{n-1} \mid \text{STAGING})$) in the [Conceptual Model](grammar/conceptual_model.qmd), explore terminology in the [Master Glossary](grammar/glossary.qmd), understand state staging in the [Execution Director](grammar/execution_director.md), adapt your scripting density with [Directorial Workflows](grammar/directorial_workflows.md), and audit continuity with the [Script Supervisor Audit Engine](grammar/script_supervisor_audit.md).
-- **Macro-Block Containers**: Learn how to isolate pre-production setup from active shooting across the 5 core blocks—defining narrative goals in [`[INTENT]`](grammar/macroblocks/intent.md), physical guardrails in [`[LOGIC]`](grammar/macroblocks/logic.md), world lookbooks in [`[AESTHETIC]`](grammar/macroblocks/aesthetic.md), starting frames in [`[OPENING]`](grammar/macroblocks/opening.md), and timeline state engines in [`[EXECUTION]`](grammar/macroblocks/execution.md).
-- **Sub-State Coordinate System**: Master the atomic coordinate grammar chaining single-dimension tags. The framework centers on a foundational triad—camera optics ([`[CAM]`](grammar/substates/tag_cam.md)), physical actor performance ([`[ACT]`](grammar/substates/tag_act.md)), and tactile sound design ([`[AUDIO]`](grammar/substates/tag_audio.md))—with optional coordinates available when a scene requires specialized control. Explore the [Sub-State Grammar](grammar/substates/substate_grammar.md).
+- **[The Auteur Script Blueprint](grammar/conceptual_model.qmd)** ✅: Foundational state formulation, causal transitions, and the latent prior mental model.
+- **[Block Grammar & Orthogonality](grammar/block_rules.md)**: The 3 Core Pillars (Intent, Aesthetic, Execution) and the Block Extension Principle.
+- **[Execution Engine & Directing](grammar/execution_director.md)**: Kinetic timeline directing, visual blocking zones, and line rhythms.
+- **[Tag Taxonomy](grammar/tag_taxonomy.md)**: 3-tier coordinate classification and Macro-Block vs. Sub-State tag roles.
+- **[Directorial Workflows](grammar/directorial_workflows.md)**: Script density profiles (Full, Concise, Tagless) for token and character constraints.
+- **[Script Supervisor Audit Engine](grammar/script_supervisor_audit.md)**: Systematic continuity checklists and diagnostic lenses to evaluate model generations.
 
-### 2. Production Modules & Reference Exhibits
+### 2. Macro-Blocks ([Overview](grammar/macroblocks/overview.qmd))
 
-Once the universal blueprint is staged, practical production modules extend the specification for real-world production setups:
+Dedicated specifications for the 5 fundamental scene containers that isolate pre-production staging from timeline action:
 
-- **Production Modules**: Bind multimodal character references using [Character Reference (`@actor`)](modules/character_reference.md), leverage native platform dialogue with [Seedance 2.5 Syntax (`{ }`, `< >`)](modules/seedance25_syntax.md), optimize token limits via [Aesthetic Token Mapping (`LOC01`)](modules/token_mapping.md), and chain multiple generated shots with [Video Continuation (`@video1`)](modules/video_continuation.md).
-- **Reference Examples Gallery**: Study verified production scripts with line-by-line directorial breakdowns—from foundational principles in [Rules of Thumb](scripts/rules_of_thumb.md) to complete scene blueprints like the [Baseline Horror POV](scripts/baseline_cinema_script.md) and [Laundromat Dialogue](scripts/seedance25_dialogue_script.md).
+- **[`[INTENT]`](grammar/macroblocks/intent.md)**: Core dramatic objective, emotional tone, and narrative stakes.
+- **[`[LOGIC]`](grammar/macroblocks/logic.md)**: Invariant physical laws, screen direction, and spatial permanence rules.
+- **[`[AESTHETIC]`](grammar/macroblocks/aesthetic.md)**: Sensory lookbook defining film stock, lighting ratios, wardrobe, and world details.
+- **[`[OPENING]`](grammar/macroblocks/opening.md)**: The frozen starting canvas ($t = 0, S_0$) establishing camera framing and subject coordinates.
+- **[`[EXECUTION]`](grammar/macroblocks/execution.md)**: Beat-by-beat timeline engine driving kinetic state transitions ($S_1 \dots S_n$).
 
-Each module in the knowledge base is self-contained and composable. You can adopt the high-level macro-blocks immediately in your day-to-day prompting, or dive deep into the sub-state coordinates when your scene demands fine-grained physical choreography.
+### 3. Sub-State Coordinate Tags ([Overview](grammar/substates/overview.qmd))
+
+Single-dimension micro-coordinates chained with `->` inside `[EXECUTION]` to direct movement without vector collisions:
+
+- **[Sub-State Grammar](grammar/substates/substate_grammar.md)**: The Single-Dimension Law, operator mechanics, and the Core Triad baseline.
+- **The Core Triad**: Camera optics and persistent angles in [`[CAM]`](grammar/substates/tag_cam.md), physical body language and micro-actions in [`[ACT]`](grammar/substates/tag_act.md), and tactile foley acoustics in [`[AUDIO]`](grammar/substates/tag_audio.md).
+- **Specialized Coordinates**: Spoken lines in [`[DIAL]`](grammar/substates/tag_dialogue.md), score in [`[MUSIC]`](grammar/substates/tag_music.md), screen coordinates in [`[BLOCK]`](grammar/substates/tag_block.md), 180° line-of-action in [`[AXIS]`](grammar/substates/tag_axis.md), depth of field in [`[FOCUS]`](grammar/substates/tag_focus.md), luminance shifts in [`[LIGHT]`](grammar/substates/tag_light.md), framerate simulation in [`[SPEED]`](grammar/substates/tag_speed.md), item physics in [`[PROP]`](grammar/substates/tag_prop.md), extras choreography in [`[CROWD]`](grammar/substates/tag_crowd.md), weather in [`[ENV]`](grammar/substates/tag_env.md), particles in [`[VFX]`](grammar/substates/tag_vfx.md), transitions in [`[TRANS]`](grammar/substates/tag_trans.md), boundary locks in [`[STATE IN/OUT]`](grammar/substates/tag_state.md), and the [Custom Tag Declaration Protocol](grammar/substates/tag_custom_protocol.md).
+
+### 4. Production Modules ([Overview](modules/overview.qmd))
+
+Decoupled operational extensions for specific production pipelines and studio setups:
+
+- **[Character Reference Binding](modules/character_reference.md)**: Binding multimodal image and voice assets (`@actor1`, `@image1`) cleanly in `[INTENT]`.
+- **[Seedance 2.5 Syntax Overrides](modules/seedance25_syntax.md)**: Utilizing native inline delimiters (`{spoken dialogue}`, `<sound effects>`) on Seedance platforms.
+- **[Aesthetic Token Mapping](modules/token_mapping.md)**: Shorthand dictionary lookups (`LOC01`, `PAL01`) to compress recurring descriptions under token limits.
+- **[Multi-Clip Video Continuation](modules/video_continuation.md)**: Inheriting terminal state vectors across successive video generations (`@video1`).
+
+### 5. Reference Scripts ([Overview](scripts/overview.qmd))
+
+Battle-tested scene blueprints with verbatim prompts and line-by-line directorial breakdowns:
+
+- **[Directorial Rules of Thumb](scripts/rules_of_thumb.md)**: Five practical writing patterns, common pitfalls, and line rhythm checklists.
+- **[Baseline Cinema (Horror POV)](scripts/baseline_cinema_script.md)**: Unbroken continuous-take camera tracking and claustrophobic pacing.
+- **[Seedance Dialogue (Laundromat)](scripts/seedance25_dialogue_script.md)**: Two-character shot-reverse-shot dialogue using inline audio tags.
+- **[Video Continuation (Auditorium)](scripts/video_continuation_script.md)**: Multi-part scene extension carrying physical continuity across clip boundaries.
+- **[Token Mapping (Comedy)](scripts/token_mapping_script.md)**: Multi-location ensemble scene compressed through token dictionaries.
+
+::: {.callout-tip appearance="simple"}
+### Terminology Companion: Master Glossary
+Keep the **[Glossary](grammar/glossary.qmd)** ✅ open while reading. It contains 27 verified terms categorized by staging, state mathematics, and directorial craft. In-context definitions are also accessible across the site by hovering or clicking any highlighted term.
+:::
 
 ---
 
@@ -327,5 +366,7 @@ Each module in the knowledge base is self-contained and composable. You can adop
 
 If you are exploring Auteur Script for the first time:
 
-- **Understand the Mental Model**: Start with the [Conceptual Model](grammar/conceptual_model.qmd) or check definitions in the [Master Glossary](grammar/glossary.qmd) to see how pre-production staging and state transitions work.
-- **See Battle-Tested Blueprints**: Jump straight into the [Reference Examples Gallery](scripts/rules_of_thumb.md) to explore verified, full-length production prompts.
+1. **Start with the Verified Blueprint**: Read **[The Auteur Script Blueprint](grammar/conceptual_model.qmd)** ✅ to understand the cognitive pre-visualization model and how staging isolates world context before execution.
+2. **Reference the Glossary**: Check the **[Glossary](grammar/glossary.qmd)** ✅ whenever you encounter unfamiliar notation ($S_0$, $S_n$, `->`, single-dimension tags).
+3. **Inspect Real Blueprints**: Browse the **[Reference Scripts](scripts/overview.qmd)** to see how full-length scenes balance Staging (`[INTENT]`, `[LOGIC]`, `[AESTHETIC]`, `[OPENING]`) against active timeline Execution (`[EXECUTION]`).
+

@@ -11,6 +11,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### I. Framework & Theory (Auteur Script Specification)
+
+#### Changed
+- **[Documentation / Homepage Roadmap] Modular Knowledge Base Explorer & Verified Entry Point ([`index.qmd`](index.qmd))**:
+  - Restructured the homepage modular explorer to reflect the 5 canonical sections matching the site navigation (Theory, Macro-Blocks, Sub-State Tags, Modules, Reference Scripts), linking directly to their respective landing hubs (`overview.qmd`).
+  - Highlighted *The Auteur Script Blueprint* ([`grammar/conceptual_model.qmd`](grammar/conceptual_model.qmd)) and *Glossary* ([`grammar/glossary.qmd`](grammar/glossary.qmd)) as the author-verified (`✅`) foundations to read first, framing specialized coordinates and modules as active working drafts.
+  - Re-anchored the "Where to Start" onboarding sequence with a step-by-step reading flow.
+
+### II. Documentation Website (Quarto Platform & Extension)
+
+#### Removed
+- **[CSS / Cleanup] Unused Card Explorer Styles (`custom.css`)**:
+  - Purged unused `.kb-card` styles and related classes to eliminate dead CSS rules and keep the stylesheet lean.
+
 ---
 
 ## [0.3.0] - 2026-09-03
