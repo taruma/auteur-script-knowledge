@@ -13,6 +13,66 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.3.0] - 2026-09-03
+
+### I. Framework & Theory (Auteur Script Specification)
+
+#### Added
+- **[Theory / Glossary Grounding] Grounded Framework Dictionary (`grammar/glossary.yml`)**:
+  - Rewrote the centralized dictionary to strictly feature 27 verified terms grounded in active documentation ([`The Auteur Script Blueprint`](grammar/conceptual_model.qmd)), eliminating speculative terminology and academic jargon.
+  - Implemented a streamlined 5-field schema (`term`, `symbol`, `category`, `brief`, `detail`), separating definitions into a 1-sentence quick-glance meaning (`brief`) and practical operational context (`detail`).
+  - Categorized terms across three primary domains: *Staging Architecture* (`staging`), *State Mathematics & Timeline* (`math`), and *Directorial Craft & Continuity* (`craft`).
+- **[Theory / Interactive Annotations] Article-Level Term Grounding ([`grammar/conceptual_model.qmd`](grammar/conceptual_model.qmd))**:
+  - Grounded all 27 dictionary terms across their primary introductions in *The Auteur Script Blueprint* using native bracketed spans (`[phrase]{term="key"}`).
+  - Enabled responsive margin card popovers and mobile expansion folds for seamless reading flow.
+
+#### Changed
+- **[Theory / Glossary Presentation] Quick-Glance Master Glossary ([`grammar/glossary.qmd`](grammar/glossary.qmd))**:
+  - Designated the document as author-verified (`✅ Glossary`) following comprehensive structural and terminological audit.
+  - Restructured the master glossary presentation into three dedicated sections mirroring *The Auteur Script Blueprint*, utilizing dynamic category rendering via `{{{< glossary-entries category="..." >}}}` (or `{{{< glossary-table >}}}`).
+  - Added introductory guidance framing the glossary as quick-glance cognitive handles and explaining interactive margin cards.
+
+### II. Documentation Website (Quarto Platform & Extension)
+
+#### Added
+- **[Extension / Trackbacks] Automated Trackback Discovery Engine (`_extensions/glossary/glossary-shortcodes.lua`)**:
+  - Implemented an automated Lua trackback scanner that traverses workspace `.qmd` and `.md` articles during Pandoc compilation to locate term citations (`term="key"` and `{{{< term key >}}}`).
+  - Automatically derives document titles and heading anchors (`#sec-...`), generating bidirectional links back to the exact sections where terms are introduced without manual YAML anchor maintenance.
+- **[Extension / Quarto] Standalone Quarto Glossary Extension (`_extensions/glossary/`)**:
+  - Authored a fully decoupled Quarto extension providing dual authoring interfaces: native Pandoc bracketed spans (`[phrase]{term="key"}` / `[Term]{.term}`) and shortcodes (`{{{< term key >}}}`, `{{{< glossary-table category="..." >}}}`).
+  - Implemented editorial right-margin sidenotes on desktop (>= 992px) with hover preview, click-to-pin interaction, and responsive inline fold expansion on mobile (< 992px).
+  - Designed card typography with distinct styling for concise definitions and detailed explanations, complete with MathJax LaTeX math rendering and master glossary jump links.
+
+#### Changed
+- **[Website / Information Architecture] Flat Utility Sidebar & Uninterrupted Tutorial Flow (`_quarto.yml`, [`grammar/overview.qmd`](grammar/overview.qmd))**:
+  - Decoupled the Master Glossary from the sequential `Theory & Grammar` chapter progression, repositioning `Glossary` alongside `Changelog` as flat, unnested utility links at the bottom of the sidebar.
+  - Eliminated the single-document `Release Notes` collapsible dropdown in favor of clean, direct sidebar navigation.
+  - Streamlined the sequential pagination flow so completing *The Auteur Script Blueprint* ([`grammar/conceptual_model.qmd`](grammar/conceptual_model.qmd)) directly advances the reader to *Block Grammar & Orthogonality* ([`grammar/block_rules.md`](grammar/block_rules.md)).
+  - Updated the *Core Theory Reading Roadmap* in [`grammar/overview.qmd`](grammar/overview.qmd) to a cohesive 6-chapter sequence with a dedicated callout linking to the Glossary for instant terminology reference.
+- **[Extension / Interaction UX] Streamlined Glanceable Term Popovers (`_extensions/glossary/`)**:
+  - Decoupled in-context reading popovers from the comprehensive Master Glossary presentation by restricting margin sidenotes and mobile folds strictly to the single-sentence `brief` definition.
+  - Omitted the extensive `detail` elaboration paragraph from inline popovers to preserve the reader's narrative flow and prevent cognitive competition with surrounding article prose.
+  - Refined `.glossary-card-def` typography to clean, unbolded body styling (`font-weight: 400`, `font-size: 0.84rem`, `line-height: 1.45`), reducing card height by ~55% and reserving in-depth breakdowns exclusively for the Master Glossary reference page.
+- **[Extension / Visual Layout] 2-Column Responsive Card Grid (`_extensions/glossary/`)**:
+  - Replaced the full-width list with an ergonomic 2-column responsive card grid, reducing reading eye strain and balancing vertical line lengths.
+  - Simplified symbols to clean, unboxed notation (`($S_0$)`, `($S_n = \dots$)`) baseline-aligned immediately adjacent to the term title.
+  - Unified the persistent `#` mark and term title into a single clickable anchor link (`.glossary-title-link`), dramatically expanding the click target for term selection while keeping all body definitions selectable.
+  - Embraced pure typography by removing decorative item icons, letting bold definition leads and nuanced directorial details flow naturally.
+  - Anchored chapter trackbacks to the bottom of each card with multi-article hover tooltips.
+  - Added CSS rules in `glossary.css` for light/dark theme contrast, card hover states, target anchor highlighting (`:target`), and responsive layout across mobile and desktop.
+  - Added `{{{< glossary-entries >}}}` and `{{{< glossary-dictionary >}}}` shortcode aliases alongside `{{{< glossary-table >}}}` for backward compatibility.
+- **[Documentation / Editorial] Streamlined Glossary Intro & Metadata ([`grammar/glossary.qmd`](grammar/glossary.qmd))**:
+  - Simplified document title to "Glossary" and subtitle to "A quick guide to framework terminology."
+  - Revamped introductory prose into a concise, anti-slop orientation paragraph describing terms as practical mental handles.
+  - Removed outdated labels and restrictive source claims, relying on automated trackbacks and native Quarto sidebar navigation.
+- **[Governance / Protocols] Protocol Updates on Git Diff Verification, Schema Grounding & Card UX (`AGENTS.md`)**:
+  - Mandated full working-tree diff verification via `git diff HEAD` before formulating ready-to-copy commit messages.
+  - Established strict schema field grounding rule (Section 6.7) prohibiting invented compound terminology.
+  - Codified card and anchor UX invariants: unified heading links, selectable body prose, persistent left anchors, and pure typography.
+  - Formulated Layer 0 hyperlink prohibition (Sections 5.2 and 5.7) preventing dead 404 links to unrendered governance documents in published HTML pages.
+
+---
+
 ## [0.2.0] - 2026-09-03
 
 ### I. Framework & Theory (Auteur Script Specification)

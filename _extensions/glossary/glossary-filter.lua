@@ -1,0 +1,127 @@
+-- _extensions/glossary/glossary-filter.lua
+-- Pandoc filter for native bracketed spans: [phrase]{term="key"} or [Term]{.term}
+
+local glossary_cache = nil
+
+local function add_deps()
+  -- Assets are statically registered in _quarto.yml to avoid duplicate injection
+end
+
+local function load_glossary(meta)
+  if glossary_cache then
+    return glossary_cache
+  end
+
+  local candidate_paths = {}
+  if meta and meta.glossary and meta.glossary.path then
+    table.insert(candidate_paths, pandoc.utils.stringify(meta.glossary.path))
+  end
+
+  table.insert(candidate_paths, "grammar/glossary.yml")
+  table.insert(candidate_paths, "../grammar/glossary.yml")
+  table.insert(candidate_paths, "glossary.yml")
+  table.insert(candidate_paths, "../glossary.yml")
+
+  local content = nil
+  for _, p in ipairs(candidate_paths) do
+    local f = io.open(p, "r")
+    if f then
+      content = f:read("*all")
+      f:close()
+      break
+    end
+  end
+
+  if not content then
+    quarto.log.warning("Quarto Glossary: Could not locate glossary YAML file.")
+    glossary_cache = {}
+    return glossary_cache
+  end
+
+  local doc = pandoc.read("---\n" .. content .. "\n---\n", "markdown")
+  glossary_cache = doc.meta or {}
+  return glossary_cache
+end
+
+local function escape_attr(str)
+  if not str then return "" end
+  return str:gsub('"', "&quot;")
+end
+
+local function to_html(inlines)
+  if not inlines then return "" end
+  if type(inlines) == "string" then return inlines end
+  local p = pandoc.Pandoc({pandoc.Plain(inlines)})
+  local html = pandoc.write(p, "html")
+  return html:gsub("^<p>", ""):gsub("</p>%s*$", ""):gsub("%s+$", ""):gsub("\n", " ")
+end
+
+function Meta(meta)
+  return meta
+end
+
+function Span(span)
+  local term_key = span.attributes["term"] or span.attributes["key"]
+  
+  if not term_key and span.classes:includes("term") then
+    local content_text = pandoc.utils.stringify(span.content)
+    if content_text and #content_text > 0 then
+      term_key = content_text:lower():gsub("%s+", "_"):gsub("[^%w_]", "")
+    end
+  end
+
+  if not term_key then
+    return span
+  end
+
+  local data = load_glossary(PANDOC_DOCUMENT and PANDOC_DOCUMENT.meta)
+  local entry = data[term_key]
+
+  if not entry then
+    quarto.log.warning("Quarto Glossary: Term key not found in glossary.yml: " .. term_key)
+    return span
+  end
+
+  local term_title = entry.term and pandoc.utils.stringify(entry.term) or term_key
+  local symbol_html = entry.symbol and (" (" .. to_html(entry.symbol) .. ")") or ""
+  
+  local brief_html = entry.brief and to_html(entry.brief) or ""
+  local detail_html = entry.detail and to_html(entry.detail) or ""
+  local legacy_def = entry.def and to_html(entry.def) or ""
+
+  local anchor_html = "/grammar/glossary.html#" .. term_key
+
+  -- If non-HTML output, degrade gracefully
+  if not quarto.doc.is_format("html") then
+    if #span.content == 0 then
+      return pandoc.Str(term_title)
+    end
+    return span
+  end
+
+  local title_attr = escape_attr(term_title .. symbol_html)
+  local brief_attr = escape_attr(brief_html)
+  local detail_attr = escape_attr(detail_html)
+  local def_attr = escape_attr(legacy_def)
+  local anchor_attr = escape_attr(anchor_html)
+
+  local open_tag = string.format(
+    '<span class="glossary-term" tabindex="0" role="button" data-glossary-key="%s" data-glossary-title="%s" data-glossary-brief="%s" data-glossary-detail="%s" data-glossary-def="%s" data-glossary-anchor="%s">',
+    escape_attr(term_key),
+    title_attr,
+    brief_attr,
+    detail_attr,
+    def_attr,
+    anchor_attr
+  )
+
+  local inlines = pandoc.List({pandoc.RawInline("html", open_tag)})
+  if #span.content > 0 then
+    inlines:extend(span.content)
+  else
+    inlines:insert(pandoc.Str(term_title))
+  end
+  inlines:insert(pandoc.RawInline("html", "</span>"))
+
+  return inlines
+end

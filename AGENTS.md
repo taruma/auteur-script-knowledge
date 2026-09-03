@@ -155,6 +155,7 @@ When adding a verified production script exhibit:
 When editing or creating documentation files:
 1. **Consult Workspace Skills**: Consult `.agents/skills/quarto-authoring` for Quarto markup, callout boxes (`> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`), cross-references, Mermaid diagrams, and LaTeX math formatting.
 2. **Preserve Relative Markdown Links**: Intra-document links must strictly use relative markdown paths (e.g., `[tag_cam.md](grammar/substates/tag_cam.md)` or `[intent.md](grammar/macroblocks/intent.md)`). Quarto automatically resolves these to valid HTML paths during compilation.
+   - **Layer 0 Hyperlink Prohibition**: Layer 0 files (`AGENTS.md`, `FRAMEWORK_INTENT.md`) are explicitly excluded from Quarto HTML compilation (`!AGENTS.md`, `!FRAMEWORK_INTENT.md` in `_quarto.yml`). Consequently, **never author clickable markdown links to Layer 0 files** in published documents (such as `CHANGELOG.md`, `grammar/*`, `modules/*`, or `scripts/*`). Reference them strictly as unlinked inline code (e.g., `AGENTS.md`) to prevent broken 404 links on the compiled website.
 3. **CLI & Build Verification Policy**:
    - **Do NOT run full site render automatically**: Never run `quarto render` or `quarto render --to html` across the whole site on routine file edits.
    - **Targeted Single-File Check (If needed)**: If validating LaTeX math, complex callouts, or layout for an edited document, compile only that specific file (e.g., `quarto render path/to/file.md`).
@@ -178,7 +179,7 @@ When editing or creating documentation files:
      - `### II. Documentation Website (Quarto Platform & Extension)`: Quarto Lua filters, visual renderers, design tokens, responsive layouts, and website components.
    - **Initial Release Purity (No `Changed`/`Fixed` in Baseline)**: In an initial baseline release (`v0.1.0`), all items must be categorized strictly under `Added`. Reserve `Changed`, `Fixed`, `Deprecated`, and `Removed` exclusively for subsequent releases (`v0.1.1`, `v0.2.0+`).
    - **Capabilities Over File-Tree Dumps**: A changelog documents *semantic capabilities and directorial features*, not file-system paths. Never dump raw directory listings or cram dozens of tag links into run-on sentences. Link to canonical section landing hubs (`overview.qmd`).
-   - **Private Scaffolding Isolation**: Never leak internal developer mechanics into public release notes (e.g., internal branch file renames, single image assets, CSS margin tweaks during WIP, or internal AI prompt rules from `AGENTS.md`).
+   - **Private Scaffolding Isolation & Zero Layer 0 Links**: Never leak internal developer mechanics into public release notes (e.g., internal branch file renames, single image assets, CSS margin tweaks during WIP, or internal AI prompt rules from `AGENTS.md`). While referencing governance milestones or protocol updates in `CHANGELOG.md` is permitted, always write them as unlinked inline code (`AGENTS.md`), never as clickable markdown links.
 8. **Git Operations Invariant & Proactive Commit Message Proposals**:
    - **Strict Human-in-the-Loop Rule (Never Commit Autonomously)**: The AI agent must NEVER run `git commit` or `git push` on Taruma's behalf. Committing and pushing are strictly human-in-the-loop actions reserved for Taruma.
    - **Proactive Semantic Commit Message**: Upon concluding every verified task or milestone, the AI agent MUST proactively provide a ready-to-copy commit message string (message text only, omitting shell command boilerplate):
@@ -189,7 +190,7 @@ When editing or creating documentation files:
      ```
      This allows Taruma to easily copy-paste the message directly into a Git GUI or CLI, eliminating the friction of writing messages or relying on external generators.
    - **Conventional Commits Standard**: Format commit suggestions using semantic prefixes (`feat:`, `fix:`, `docs:`, `refactor:`, `chore:`) aligned with the modified layer. Keep the subject line punchy; append concise bullet points only when essential context or architectural rationale cannot fit in the subject.
-   - **Ground-Truth Derivation from Actual `git diff`**: The proposed commit message must be derived strictly from the **actual code changes present in `git diff`**, never from conversational intent, discarded drafts, or unexecuted plans. The agent must verify the diff against modified files before formulating the message to ensure 100% factual alignment with what is being committed.
+   - **Ground-Truth Derivation from Full `git diff HEAD`**: The proposed commit message must be derived strictly from the **complete pending diff across the working tree against `HEAD`** (`git diff HEAD` or staged + unstaged changes), never from conversational recency, single-file isolation, discarded drafts, or unexecuted plans. The agent must actively run a diff command before formulating the message to ensure 100% factual alignment with everything currently being committed.
 9. **Version Bump Scope Matrix & Announcement Synchronization**:
    - **Patch Releases (`v0.1.x`)**: Reserved for website UX/platform enhancements, Quarto extension tweaks, design tokens, and documentation site notices.
    - **Minor / Major Releases (`v0.x.0`, `vX.0.0`)**: Reserved strictly for core framework theory, state math revisions, new macro-blocks, or sub-state tag updates.
@@ -236,3 +237,12 @@ To maintain reading flow and prevent documentation from feeling like a pile of d
 To ensure clean, readable right-hand Table of Contents (TOC) without multi-line text wrapping:
 - **Punchy Section Titles**: Keep `## Section Headings` short and concise (e.g., `## The Origin`, `## Staging Architecture`, `## Mapping the Motion`, `## Directing the Frame`, `## Reading Roadmap`).
 - **One-Sentence Italic Summary**: Follow every major section heading immediately with a single italicized sentence summarizing the section's purpose and scope before the body prose begins.
+
+### 6.7 Plain-English Simplicity, Schema Grounding & Card UX Invariants
+- **Strict Schema Field Grounding**: Never invent or carry forward synthetic labels or compound terms (e.g., calling explanations *"directorial notes"* when the schema strictly defines `brief` and `detail`). Always verify terminology against ground-truth data schemas.
+- **Ruthless Plain-English Simplicity**: Prefer clean, understated titles and subtitles (e.g., `"Glossary"` and `"A quick guide to framework terminology."`) over grandiose, AI-sounding phrases (*"Directorial Lexicon"*, *"Comprehensive Companion & Terminology Directory"*).
+- **Pure Typography Over Decorative Icons**: Avoid scattering decorative icons across definition lists or card bodies. Prioritize clean font weights, comfortable line heights, and balanced vertical rhythm.
+- **Interactive Card & Anchor UX Invariants**:
+  - *Never make an entire card a link* if the card contains copyable technical definitions, math formulas, or nested secondary links.
+  - *Unified Heading Click Targets*: Expand clickable targets by wrapping the heading mark and title together in a single link (`<a href="#id"># Title</a>`), ensuring effortless bookmark navigation while keeping body prose 100% selectable for copying.
+  - *Persistent Left Anchors*: Place `#` anchors intentionally on the left of headwords and render them persistently visible rather than hiding them behind hover states with invisible elements that cause ghost left-side indentations.

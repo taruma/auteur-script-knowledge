@@ -28,6 +28,7 @@ project:
     - "!AGENTS.md"
 filters:
   - auteur
+  - glossary
 
 website:
   title: "Auteur Script"
@@ -41,7 +42,7 @@ website:
     dismissable: true
     position: above-navbar
     type: warning
-    content: "**Early Experimental (v0.2.0)**: This specification is in active development. Pages marked with ✅ have been verified by the author; all others are working drafts."
+    content: "**Early Experimental (v0.3.0)**: This specification is in active development. Pages marked with ✅ have been verified by the author; all others are working drafts."
   navbar:
     title: "Auteur Script"
     left:
@@ -68,7 +69,6 @@ website:
           - text: "Overview"
             href: grammar/overview.qmd
           - href: grammar/conceptual_model.qmd
-          - href: grammar/glossary.qmd
           - href: grammar/block_rules.md
           - href: grammar/execution_director.md
           - href: grammar/tag_taxonomy.md
@@ -122,9 +122,8 @@ website:
           - href: scripts/seedance25_dialogue_script.md
           - href: scripts/video_continuation_script.md
           - href: scripts/token_mapping_script.md
-      - section: "Release Notes"
-        contents:
-          - href: CHANGELOG.md
+      - href: grammar/glossary.qmd
+      - href: CHANGELOG.md
 
 format:
   html:
@@ -138,8 +137,12 @@ format:
     css:
       - custom.css
       - _extensions/auteur/auteur.css
+      - _extensions/glossary/glossary.css
+    include-after-body:
+      - _extensions/glossary/glossary.html
     filters:
       - auteur
+      - glossary
     toc: true
     toc-depth: 3
     toc-expand: 2

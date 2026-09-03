@@ -1,0 +1,188 @@
+# grammar/glossary.yml — Auteur Script Master Framework Dictionary
+# Sourced directly from verified theory in grammar/conceptual_model.qmd.
+# Trackbacks are automatically computed at build-time by the glossary extension.
+
+# -----------------------------------------------------------------------------
+# 1. Staging Architecture (category: "staging")
+# -----------------------------------------------------------------------------
+
+auteur_script:
+  term: "Auteur Script"
+  category: "staging"
+  brief: "A structured prompt framework that organizes cinematic intent into static pre-production staging and dynamic sequential timeline beats."
+  detail: "Replaces unstructured paragraph prompting with an explicit state ledger, allowing directors to mentally simulate scenes and systematically evaluate AI output divergence."
+
+film_crew_model:
+  term: "The Film Crew Mental Model"
+  category: "staging"
+  brief: "Treating the generative video model like a skilled film crew rather than a deterministic code interpreter."
+  detail: "The director establishes structural coordinates and physical boundaries in the script, while the AI's learned visual priors calculate natural momentum, weight, and gap-filling."
+
+core_pillars:
+  term: "The 3 Core Pillars"
+  category: "staging"
+  brief: "The foundational division of an Auteur Script into Intent (purpose), Aesthetic (sensory world), and Execution (timeline)."
+  detail: "Separates conceptual stakes, world lookbooks, and kinetic screen progression into distinct cognitive layers without enforcing a rigid authoring order."
+
+production_phases:
+  term: "The 2 Production Phases"
+  category: "staging"
+  brief: "The workflow separation between Phase 1: STAGING (setup before rolling) and Phase 2: EXECUTION (active rolling camera)."
+  detail: "Mirrors physical filmmaking by dressing the set, propping actors, and dialing in lighting before directing camera movement and actor performance."
+
+phase_staging:
+  term: "Phase 1: STAGING"
+  symbol: "$S_0$"
+  category: "staging"
+  brief: "The pre-production setup where static world rules, visual lookbooks, and the opening frame are locked before motion begins."
+  detail: "Eliminates prompt bloat by defining the room, physics invariants, and wardrobe once so kinetic execution lines stay brief and punchy. Contains zero temporal progression."
+
+phase_execution:
+  term: "Phase 2: EXECUTION"
+  symbol: "$S_1 \\to \\dots \\to S_n$"
+  category: "staging"
+  brief: "The active shooting phase where camera movement, actor choreography, and sound evolve beat by beat across screen time."
+  detail: "Governs temporal pacing and kinetic mutations. Never redundantly restates static staging details already locked in Phase 1."
+
+block_intent:
+  term: "[INTENT] Block"
+  category: "staging"
+  brief: "The pre-production container answering 'Why does this shot exist?'"
+  detail: "Defines the core dramatic objective, format constraints, and emotional subtext. Never describes technical camera moves or play-by-play actions."
+
+block_logic:
+  term: "[LOGIC] Block"
+  symbol: "The Invariant Anchor"
+  category: "staging"
+  brief: "The pre-production container locking down persistent physical rules and spatial permanence."
+  detail: "Primes the model's learned priors with invariant constraints (such as room geometry or object permanence) so the AI does not hallucinate impossible physical mutations during brief execution beats."
+
+block_aesthetic:
+  term: "[AESTHETIC] Block"
+  category: "staging"
+  brief: "The pre-production lookbook container defining the sensory world of the scene."
+  detail: "Locks color palette, lighting ratios, wardrobe, location dressing, and acoustic environment before recording begins. Contains no chronological time progression."
+
+block_opening:
+  term: "[OPENING] Block"
+  symbol: "$S_0$"
+  category: "staging"
+  brief: "The composed starting still canvas ($t = 0$) establishing initial camera framing, character placement, and prop grips before motion begins."
+  detail: "Eliminates first-frame ambiguity so the model knows where every subject and camera starts. Contains zero kinetic state transitions ($A \\to B$)."
+
+block_execution:
+  term: "[EXECUTION] Block"
+  category: "staging"
+  brief: "The dynamic timeline container directing sequential beats across rolling camera screen time."
+  detail: "Sequences camera moves, physical performances, spoken lines, and diegetic sound across time ($S_1 \\mapsto \\dots \\mapsto S_n$) without repeating static staging lookbook details."
+
+# -----------------------------------------------------------------------------
+# 2. State Mathematics & Timeline (category: "math")
+# -----------------------------------------------------------------------------
+
+thinking_notation:
+  term: "Thinking Notation"
+  category: "math"
+  brief: "Using mathematical state equations ($x \\mapsto f(x)$) as a compact cognitive shorthand for human mental staging."
+  detail: "Serves as the creator's visual state ledger to organize creative intent, explicitly avoiding claims that AI neural networks execute deterministic physics code."
+
+macro_state:
+  term: "Macro-State"
+  symbol: "$S_n$"
+  category: "math"
+  brief: "A single complete line inside [EXECUTION] representing one continuous stretch of screen time."
+  detail: "Acts as the primary human pre-visualization unit, allowing the director to mentally simulate pacing, framing, action, and sound beat by beat before generating."
+
+previs_unit:
+  term: "Pre-Visualization Unit"
+  category: "math"
+  brief: "The cognitive role of a Macro-State line in pacing out human mental simulation."
+  detail: "Breaking a scene into one-line beats allows creators to scan, evaluate, and verify physical continuity without getting lost in dense walls of prose."
+
+sub_state:
+  term: "Sub-State"
+  symbol: "$s_i$"
+  category: "math"
+  brief: "An atomic coordinate segment within a Macro-State line that modifies strictly one physical, optical, or acoustic dimension."
+  detail: "Isolates distinct cinematic variables (such as camera optics or actor movement) to prevent instruction conflation and vector collisions."
+
+sub_state_tag:
+  term: "Sub-State Tag"
+  symbol: "$\\tau \\in \\mathcal{T}$"
+  category: "math"
+  brief: "An inline bracketed category label (such as [CAM], [ACT], or [AUDIO]) indicating which coordinate dimension is mutating."
+  detail: "A cognitive tool for the director to separate thinking into cinematographer, choreographer, and sound designer roles. Can be omitted when character limits are tight."
+
+staging_equation:
+  term: "Core Staging Equation"
+  symbol: "$S_n = f(S_{n-1} \\mid \\text{STAGING})$"
+  category: "math"
+  brief: "The recursive state formula modeling each beat ($S_n$) as a transition from the previous state ($S_{n-1}$), conditioned on pre-production staging."
+  detail: "Encapsulates that every new moment on screen carries forward previous momentum, bounded by the invariant lookbook, rules, and initial anchor locked in Staging."
+
+chaining_operator:
+  term: "Chaining Operator"
+  symbol: "`->`"
+  category: "math"
+  brief: "A dual-role syntax operator commanding temporal progression across lines and multi-modal layering within a line."
+  detail: "Across lines, denotes sequential temporal beats ($S_0 \\to S_1$). Within a line, layers camera, performance, dialogue, and sound into a single synchronized beat interval ($\\Delta t$)."
+
+core_triad:
+  term: "The Core Triad"
+  category: "math"
+  brief: "The three baseline coordinate dimensions ([CAM], [ACT], [AUDIO]) directing camera optics, actor performance, and diegetic sound."
+  detail: "Covers optics, physical choreography, and diegetic contact in standard cinematic lines, expandable to custom dimensions ([LIGHT], [PROP]) as needed."
+
+# -----------------------------------------------------------------------------
+# 3. Directorial Craft & Continuity (category: "craft")
+# -----------------------------------------------------------------------------
+
+latent_priors:
+  term: "Latent Priors"
+  category: "craft"
+  brief: "The deep physical, anatomical, optical, and temporal patterns absorbed by generative video models from massive datasets."
+  detail: "The underlying generative engine that calculates natural gravity, weight, muscle tension, and motion momentum when prompted with clean structural boundaries."
+
+coordinate_fences:
+  term: "Coordinate Fences"
+  category: "craft"
+  brief: "Structural boundary coordinates set in the script to eliminate latent ambiguity."
+  detail: "By locking starting positions, mutating parameters, and target destinations, creators establish clear fences while allowing the AI's learned priors to calculate natural momentum and micro-acting."
+
+boundaries_not_handcuffs:
+  term: "Boundaries, Not Handcuffs"
+  category: "craft"
+  brief: "The directorial philosophy of setting structural transition fences ($S_{n-1} \\mapsto S_n$) without over-constraining the model with artificial second-by-second timestamps."
+  detail: "Gives generative video engines the creative freedom to calculate natural momentum and micro-acting within well-defined directorial guardrails."
+
+state_inheritance:
+  term: "State Inheritance"
+  symbol: "$S_n = f(S_{n-1})$"
+  category: "craft"
+  brief: "The continuity rule that every new beat automatically inherits the physical and optical reality of the moment immediately preceding it."
+  detail: "Ensures that held objects, arm fatigue, wounds, wardrobe conditions, and camera perspectives do not reset or vanish across cuts unless explicitly altered."
+
+physical_baggage:
+  term: "Physical Baggage"
+  category: "craft"
+  brief: "The accumulated physical reality (held props, strain, wounds, postures) carried forward from beat to beat."
+  detail: "Reminds creators that characters remain physically bound by their previous actions, anchoring spatial and prop continuity across shots."
+
+repetition_mandate:
+  term: "The Repetition Mandate"
+  category: "craft"
+  brief: "The practical rule of explicitly restating continuity-critical details across consecutive beats."
+  detail: "Compensates for token attention drift in AI models by reinforcing which hand holds a prop or whether a character is seated, serving as a pre-generation checklist."
+
+camera_persistence:
+  term: "Camera Persistence"
+  symbol: "[CAM 01]"
+  category: "craft"
+  brief: "Holding the existing camera framing and angle across multiple lines unless explicitly changed."
+  detail: "Allows the director to pace out complex, multi-beat acting performances across multiple lines of text without triggering accidental camera cuts."
+
+diagnostic_ledger:
+  term: "Empirical Diagnostic Ledger"
+  category: "craft"
+  brief: "The post-generation practice of using explicit script coordinates to systematically isolate why an output diverged."
+  detail: "Evaluates rendered video against Staging and Execution coordinates to distinguish human prompt omission from stochastic AI variance, training directorial intuition over time."
