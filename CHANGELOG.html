@@ -280,6 +280,9 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
+    <div id="quarto-announcement" data-announcement-id="68b6e086aebbd0ba5923fa4a0f2cd4f4" class="alert alert-warning hidden"><i class="bi bi-cone-striped quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p><strong>Early Experimental (v0.1.1)</strong>: This specification is in active development. Pages marked with ✅ have been verified by the author; all others are working drafts.</p>
+</div><i class="bi bi-x-lg quarto-announcement-action"></i></div>
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
@@ -373,7 +376,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./grammar/conceptual_model.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">The Auteur Script Blueprint</span></a>
+ <span class="menu-text">✅ The Auteur Script Blueprint</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -702,10 +705,15 @@ window.Quarto = {
    
   <ul>
   <li><a href="#unreleased" id="toc-unreleased" class="nav-link active" data-scroll-target="#unreleased">[Unreleased]</a></li>
-  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section">[0.1.0] - 2026-09-03</a>
+  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section">[0.1.1] - 2026-09-03</a>
   <ul class="collapse">
   <li><a href="#i.-framework-theory-auteur-script-specification" id="toc-i.-framework-theory-auteur-script-specification" class="nav-link" data-scroll-target="#i.-framework-theory-auteur-script-specification">I. Framework &amp; Theory (Auteur Script Specification)</a></li>
   <li><a href="#ii.-documentation-website-quarto-platform-extension" id="toc-ii.-documentation-website-quarto-platform-extension" class="nav-link" data-scroll-target="#ii.-documentation-website-quarto-platform-extension">II. Documentation Website (Quarto Platform &amp; Extension)</a></li>
+  </ul></li>
+  <li><a href="#section-1" id="toc-section-1" class="nav-link" data-scroll-target="#section-1">[0.1.0] - 2026-09-03</a>
+  <ul class="collapse">
+  <li><a href="#i.-framework-theory-auteur-script-specification-1" id="toc-i.-framework-theory-auteur-script-specification-1" class="nav-link" data-scroll-target="#i.-framework-theory-auteur-script-specification-1">I. Framework &amp; Theory (Auteur Script Specification)</a></li>
+  <li><a href="#ii.-documentation-website-quarto-platform-extension-1" id="toc-ii.-documentation-website-quarto-platform-extension-1" class="nav-link" data-scroll-target="#ii.-documentation-website-quarto-platform-extension-1">II. Documentation Website (Quarto Platform &amp; Extension)</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -742,11 +750,40 @@ window.Quarto = {
 <hr>
 </section>
 <section id="section" class="level2">
-<h2 class="anchored" data-anchor-id="section">[0.1.0] - 2026-09-03</h2>
+<h2 class="anchored" data-anchor-id="section">[0.1.1] - 2026-09-03</h2>
 <section id="i.-framework-theory-auteur-script-specification" class="level3">
 <h3 class="anchored" data-anchor-id="i.-framework-theory-auteur-script-specification">I. Framework &amp; Theory (Auteur Script Specification)</h3>
+<section id="changed" class="level4">
+<h4 class="anchored" data-anchor-id="changed">Changed</h4>
+<ul>
+<li><strong>[Theory / State Math] Author-Verified Status Designation (<a href="./grammar/conceptual_model.html"><code>grammar/conceptual_model.qmd</code></a>)</strong>:
+<ul>
+<li>Designated The Auteur Script Blueprint as an author-verified document with the <code>✅</code> title indicator.</li>
+</ul></li>
+</ul>
+</section>
+</section>
+<section id="ii.-documentation-website-quarto-platform-extension" class="level3">
+<h3 class="anchored" data-anchor-id="ii.-documentation-website-quarto-platform-extension">II. Documentation Website (Quarto Platform &amp; Extension)</h3>
 <section id="added" class="level4">
 <h4 class="anchored" data-anchor-id="added">Added</h4>
+<ul>
+<li><strong>[Website / UX] Global Site-Wide Announcement Banner (<a href="_quarto.yml"><code>_quarto.yml</code></a>)</strong>:
+<ul>
+<li>Implemented an <code>above-navbar</code> dismissable warning banner informing visitors of early experimental development and directing attention to author-verified documents marked with <code>✅</code>.</li>
+<li>Bound announcement dismissal ID to repository release versions (<code>v0.1.1</code>), ensuring banner resets automatically upon new release milestones.</li>
+</ul></li>
+</ul>
+<hr>
+</section>
+</section>
+</section>
+<section id="section-1" class="level2">
+<h2 class="anchored" data-anchor-id="section-1">[0.1.0] - 2026-09-03</h2>
+<section id="i.-framework-theory-auteur-script-specification-1" class="level3">
+<h3 class="anchored" data-anchor-id="i.-framework-theory-auteur-script-specification-1">I. Framework &amp; Theory (Auteur Script Specification)</h3>
+<section id="added-1" class="level4">
+<h4 class="anchored" data-anchor-id="added-1">Added</h4>
 <ul>
 <li><strong>[Theory / Philosophy] Human-Centric Pre-Visualization Thesis &amp; North Star Anchor (<a href="FRAMEWORK_INTENT.md"><code>FRAMEWORK_INTENT.md</code></a>, <a href="./grammar/conceptual_model.html"><code>grammar/conceptual_model.qmd</code></a>)</strong>:
 <ul>
@@ -832,10 +869,10 @@ window.Quarto = {
 <hr>
 </section>
 </section>
-<section id="ii.-documentation-website-quarto-platform-extension" class="level3">
-<h3 class="anchored" data-anchor-id="ii.-documentation-website-quarto-platform-extension">II. Documentation Website (Quarto Platform &amp; Extension)</h3>
-<section id="added-1" class="level4">
-<h4 class="anchored" data-anchor-id="added-1">Added</h4>
+<section id="ii.-documentation-website-quarto-platform-extension-1" class="level3">
+<h3 class="anchored" data-anchor-id="ii.-documentation-website-quarto-platform-extension-1">II. Documentation Website (Quarto Platform &amp; Extension)</h3>
+<section id="added-2" class="level4">
+<h4 class="anchored" data-anchor-id="added-2">Added</h4>
 <ul>
 <li><strong>[Extension / Lua] Auteur Script Visual Renderer (<code>_extensions/auteur/</code>)</strong>:
 <ul>
