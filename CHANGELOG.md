@@ -11,6 +11,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### I. Framework & Theory (Auteur Script Specification)
+
+#### Added
+- **[Theory / Single Source] Centralized Framework Dictionary (`grammar/glossary.yml`)**:
+  - Established a single source of truth defining 39 core architectural, mathematical, and directorial terms across 4 functional domains (Foundations & Pillars, Structural Containers & Coordinates, Directorial Laws & Continuity Principles, and Extensibility & Protocols).
+  - Integrated canonical mathematical symbols ($S_0$, $S_n = f(S_{n-1} \mid \text{STAGING})$, $\tau_i$, $B_k$, $\mathcal{T}$, $\mathcal{B}$), operational scopes, negative boundaries, and verified theoretical anchors.
+  - Aligned definitions with the latest human pre-visualization thesis, Thinking Notation mental model, and empirical diagnostic loop.
+
+#### Changed
+- **[Theory / Glossary Hub] Dynamic Categorized Master Glossary (`grammar/glossary.qmd`)**:
+  - Refactored the Master Glossary from static manual markdown tables to dynamic single-source compilation using `{{< glossary-table category="..." >}}`.
+  - Added practitioner-framed introduction emphasizing terms as cognitive handles rather than academic jargon.
+  - Integrated interactive inline term annotations (`[phrase]{term="..."}`) within narrative prose.
+
+### II. Documentation Website (Quarto Platform & Extension)
+
+#### Added
+- **[Extension / Quarto] Standalone Quarto Glossary Extension (`_extensions/glossary/`)**:
+  - Authored a fully decoupled, reusable Quarto extension providing dual authoring interfaces: native Pandoc bracketed spans (`[any phrase]{term="key"}` / `[Term]{.term}`) and shortcodes (`{{{< term key >}}}`, `{{{< glossary-table category="..." >}}}`).
+  - Implemented editorial right-margin sidenotes on desktop (>= 992px) with hover preview, click-to-pin interaction, and responsive inline fold expansion on mobile (< 992px).
+  - Styled inline terms as delicate translucent highlight pills with theme parity (`cosmo` and `darkly`), leaving the primary reading column completely unobstructed.
+  - Registered `glossary` filter and format assets in `_quarto.yml`.
+
 ---
 
 ## [0.2.0] - 2026-09-03

@@ -28,6 +28,7 @@ project:
     - "!AGENTS.md"
 filters:
   - auteur
+  - glossary
 
 website:
   title: "Auteur Script"
@@ -138,8 +139,12 @@ format:
     css:
       - custom.css
       - _extensions/auteur/auteur.css
+      - _extensions/glossary/glossary.css
+    include-after-body:
+      - _extensions/glossary/glossary.html
     filters:
       - auteur
+      - glossary
     toc: true
     toc-depth: 3
     toc-expand: 2
