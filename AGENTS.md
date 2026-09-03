@@ -83,7 +83,7 @@ When discussing new framework features or architectural pivots with Taruma:
 3. **Socratic Stress-Testing**: Probe edge cases, potential ambiguities, or conflicts with existing tags/blocks.
 4. **Formalize into State Math**: Structure the creative intuition into formal state transformations ($S_{n-1} \mapsto S_n$) and clear directorial terminology.
 5. **Cascade Updates & Versioning Invariant**:
-   - When a foundational concept evolves, update `FRAMEWORK_INTENT.md` (if high-level boundaries shift), `grammar/`, relevant blocks/tags, `_quarto.yml`, `README.md`, and record the change in `CHANGELOG.md` under the active unreleased section (`[0.1.0] - Unreleased`).
+   - When a foundational concept evolves, update `FRAMEWORK_INTENT.md` (if high-level boundaries shift), `grammar/`, relevant blocks/tags, `_quarto.yml`, `README.md`, and record the change in `CHANGELOG.md` under the active unreleased section (`[Unreleased]`).
    - **Only Bump Version When Asked**: Never autonomously bump the project version tag or create new version release sections. If there is no specific instruction or release detail from Taruma, assume and record every change as **unreleased**.
 
 ### Workflow B: Authoring Sub-State Tags (`grammar/substates/`)
@@ -164,7 +164,7 @@ When editing or creating documentation files:
    - Maintain 1-to-1 file separation across `grammar/macroblocks/` and `grammar/substates/`.
    - Never alter or overwrite legacy archives in `_dropbox/`.
    - Approach every document with technical precision, maintaining the stance of a system architect, cinematographer, and technical writer.
-   - **Version Bump Rule**: Only bump version numbers when explicitly requested by Taruma. Without explicit user instructions or release details, always assume every change is unreleased and document it under `[0.1.0] - Unreleased`.
+   - **Version Bump Rule**: Only bump version numbers when explicitly requested by Taruma. Without explicit user instructions or release details, always assume every change is unreleased and document it under `[Unreleased]`.
 6. **Dynamic Sidebar Title Resolution in `_quarto.yml`**:
    - **Landing Pages**: Explicitly define `text: "Overview"` for all section index pages (`overview.qmd`).
    - **Article Pages**: Omit hardcoded `text:` attributes in `_quarto.yml` sidebar lists so article links dynamically inherit the document's YAML frontmatter `title:`.

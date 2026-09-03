@@ -1,6 +1,6 @@
 # Auteur Script: Modular Knowledge Base & Open Specification
 
-> **Version**: [`0.1.0 (Unreleased)`](CHANGELOG.md)  
+> **Version**: [`0.1.0`](CHANGELOG.md)  
 > **Status**: Active Open Specification & Knowledge Base  
 > **Documentation Website**: [https://taruma.github.io/auteur-script-knowledge](https://taruma.github.io/auteur-script-knowledge)
 
