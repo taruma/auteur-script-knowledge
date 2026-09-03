@@ -15,17 +15,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 #### Added
 - **[Theory / Glossary Grounding] Grounded Framework Dictionary (`grammar/glossary.yml`)**:
-  - Rewrote the centralized dictionary to strictly feature 26 verified terms grounded in active documentation ([`The Auteur Script Blueprint`](grammar/conceptual_model.qmd)), eliminating speculative terminology and academic jargon.
+  - Rewrote the centralized dictionary to strictly feature 27 verified terms grounded in active documentation ([`The Auteur Script Blueprint`](grammar/conceptual_model.qmd)), eliminating speculative terminology and academic jargon.
   - Implemented a streamlined 5-field schema (`term`, `symbol`, `category`, `brief`, `detail`), separating definitions into a 1-sentence quick-glance meaning (`brief`) and practical operational context (`detail`).
   - Categorized terms across three primary domains: *Staging Architecture* (`staging`), *State Mathematics & Timeline* (`math`), and *Directorial Craft & Continuity* (`craft`).
 - **[Theory / Interactive Annotations] Article-Level Term Grounding ([`grammar/conceptual_model.qmd`](grammar/conceptual_model.qmd))**:
-  - Grounded all 26 dictionary terms across their primary introductions in *The Auteur Script Blueprint* using native bracketed spans (`[phrase]{term="key"}`).
+  - Grounded all 27 dictionary terms across their primary introductions in *The Auteur Script Blueprint* using native bracketed spans (`[phrase]{term="key"}`).
   - Enabled responsive margin card popovers and mobile expansion folds for seamless reading flow.
 
 #### Changed
 - **[Theory / Glossary Presentation] Quick-Glance Master Glossary ([`grammar/glossary.qmd`](grammar/glossary.qmd))**:
   - Designated the document as author-verified (`✅ Glossary`) following comprehensive structural and terminological audit.
-  - Restructured the master glossary presentation into three dedicated sections mirroring *The Auteur Script Blueprint*, utilizing dynamic category rendering via `{{< glossary-table category="..." >}}`.
+  - Restructured the master glossary presentation into three dedicated sections mirroring *The Auteur Script Blueprint*, utilizing dynamic category rendering via `{{< glossary-entries category="..." >}}` (or `{{< glossary-table >}}`).
   - Added introductory guidance framing the glossary as quick-glance cognitive handles and explaining interactive margin cards.
 
 ### II. Documentation Website (Quarto Platform & Extension)
