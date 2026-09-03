@@ -11,6 +11,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### I. Framework & Theory (Auteur Script Specification)
+
+#### Changed
+- **[Theory / Framing] Grounding State Math as Thinking Notation & Latent Prior Fences ([`grammar/conceptual_model.qmd`](grammar/conceptual_model.qmd), [`index.qmd`](index.qmd))**:
+  - Re-anchored mathematical state formulation ($S_n = f(S_{n-1} \mid \text{STAGING})$) explicitly as the creator's personal "thinking notation" and visual shorthand, rather than formal claims about AI neural network internals.
+  - Reframed the model interaction model: generative video engines draw upon deeply learned physical and temporal priors from video datasets, where structured staging and coordinate fences collapse latent ambiguity rather than executing deterministic code.
+  - Clarified the dual role of the chaining operator (`->`): sequential temporal progression across Macro-State lines vs. hierarchical multi-modal layering (camera $\to$ action $\to$ dialogue $\to$ audio) resolving into synchronized beat intervals ($\Delta t$) within an execution line.
+  - Re-anchored the diagnostic post-mortem as an empirical learning and evaluation feedback loop for building human directorial intuition and distinguishing prompt omission from latent variance.
+  - Updated homepage status badge to "Open Research Notes & Practitioner Framework".
+
 ### II. Documentation Website (Quarto Platform & Extension)
 
 #### Added

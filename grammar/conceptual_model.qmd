@@ -120,6 +120,8 @@ I had a lightbulb moment: *Why can't we treat a film scene the exact same way?*
 
 I sometimes worry that this sounds like I’m trying to over-intellectualize a simple concept. But the reality is much simpler: this is quite literally how my brain processes and visualizes a scene. I see a series of state changes, variables shifting, and values mapping forward in real time.
 
+I don't write these mathematical expressions as formal academic proofs or claims about neural network internals. I write them because mathematics and state vectors are the cleanest, most compact thinking notation I have found to turn creative intuition into trackable coordinates. It is simply my personal visual shorthand for turning creative chaos into an organized blueprint.
+
 ### The State Vector Formulation
 
 In Auteur Script, we treat the complete screen state at any moment as a **Macro-State vector** ($S_n$):
@@ -210,7 +212,10 @@ The timeline operates on two grammatical levels:
    Each bracketed tag ($\tau \in \mathcal{T}$) modifies strictly **one isolated physical or optical dimension**:
    $$\mathcal{T} = \{\text{CAM}, \text{ACT}, \text{DIAL}, \text{AUDIO}, \text{BLOCK}, \text{AXIS}, \text{FOCUS}, \text{LIGHT}, \text{PROP}, \dots\}$$
 
-The chaining operator (`->`) within an execution line establishes **multi-modal synchronization and causal priority** (e.g., optical framing $\to$ actor performance $\to$ spoken line $\to$ foley contact). Rather than forcing disjoint chronological steps, the generative model's visual planning layer translates this ordered blueprint into a continuous, synchronized beat interval ($\Delta t$).
+The chaining operator (`->`) serves a deliberate dual role across the framework:
+
+- **Across Macro-State lines**: `->` denotes **sequential temporal beats** progressing across screen time ($S_0 \to S_1 \to S_2$).
+- **Within a single execution line**: `->` acts as a **hierarchical layering operator**. It establishes the camera perspective first, grounds the actor's physical performance within that optical frame, delivers dialogue, and anchors physical contact with diegetic audio. Rather than disjoint chronological steps, these layers resolve into a single, synchronized beat interval ($\Delta t$).
 
 Sub-State tags are, strictly speaking, optional for the machine. Advanced video models operate on token attention and can infer categories without square brackets:
 
@@ -224,11 +229,11 @@ $$\text{[CAM] MCU, low-angle on Robert} \equiv \text{MCU, low-angle on Robert}$$
 
 Understanding the notation is only half the battle. The true craft of directing generative video lies in how we manage the relationship between our instructions and the model's visual planning capabilities.
 
-### Establishing Fences for Visual Planning
+### Establishing Fences for Latent Priors
 
-In my early experiments, I often tried to micromanage every second of screen time—specifying that at two seconds the actor turns, at four seconds the camera pans, and at six seconds a tear falls. When you squeeze generative models with rigid temporal timestamps, the motion tends to stutter and look artificial. Generative video models are not deterministic animation software; they are spatial reasoning engines that calculate physics, momentum, and trajectory across latent space.
+In my early experiments, I often tried to micromanage every second of screen time—specifying that at two seconds the actor turns, at four seconds the camera pans, and at six seconds a tear falls. When you squeeze generative models with rigid temporal timestamps, the motion tends to stutter and look artificial. Generative video models are not deterministic animation software; they are high-dimensional probability engines that have absorbed deep physical, anatomical, and temporal priors from millions of hours of real footage.
 
-The Auteur Script works by establishing structural boundaries rather than rigid constraints. We tell the model where the shot begins ($S_{n-1}$), which specific variable is changing ($\tau \in \mathcal{T}$), and the destination state it must reach ($S_n$). Once those coordinates are established, we step back. We allow the model's visual planning layer to calculate natural momentum, physical weight, and micro-acting nuances to fill in the gaps smoothly.
+The Auteur Script works by establishing structural boundaries rather than rigid micro-management. We tell the model where the shot begins ($S_{n-1}$), which specific variable is changing ($\tau \in \mathcal{T}$), and the destination state it must reach ($S_n$). By locking these coordinate fences, we collapse latent ambiguity. Once those boundaries are set, we step back and allow the model's learned physical priors to interpolate natural momentum, gravity, weight, and micro-acting nuances to fill in the gaps smoothly.
 
 ### State Inheritance and Physical Baggage
 
@@ -236,7 +241,7 @@ In physical filmmaking, continuity is maintained by script supervisors who track
 
 If a character picks up a heavy cardboard box in Line 1, that box does not magically vanish in Line 2 when the camera cuts to a close-up of their face. Their arms remain occupied, their posture stays strained, and the prop remains physically anchored in the scene geography until an explicit action releases it.
 
-However, because current generative models have stochastic attention windows, directors must apply the **Repetition Mandate** for continuity-critical details. When an action hinges on a specific physical condition—such as which hand holds a prop or whether a character is seated—explicitly carrying forward and restating that detail across beats reinforces the model's spatial memory.
+However, because current generative models operate on token attention rather than persistent physical simulation, creators must apply the **Repetition Mandate** for continuity-critical details. When an action hinges on a specific physical condition—such as which hand holds a prop or whether a character is seated—explicitly carrying forward and restating that detail across beats reinforces the conditioning across the sequence. More importantly, it acts as an explicit checklist for the human director to verify continuity before dispatching compute.
 
 ### Camera Persistence Across Action Beats
 
@@ -284,15 +289,15 @@ The structured architecture of Auteur Script serves two complementary functions 
 
 :::::
 
-This dual workflow transforms prompting from an unpredictable lottery into a structured engineering discipline:
+This dual workflow transforms prompting from an unpredictable lottery into a structured learning and evaluation discipline:
 
-1. **Prior to generation (Pre-Visualization Scaffold)**: By forcing yourself to define the initial anchor ($S_0$), the physical lookbook in Staging, and the causal transitions in Execution, you mentally rehearse the entire scene before clicking generate. This cognitive clarity eliminates continuity contradictions before rendering.
+1. **Prior to generation (Pre-Visualization Scaffold)**: By forcing yourself to define the initial anchor ($S_0$), the physical lookbook in Staging, and the causal transitions in Execution, you mentally rehearse the entire scene before clicking generate. This cognitive clarity eliminates continuity contradictions and ambiguous instructions before rendering.
 2. **After generation (Diagnostic Debugger)**: When a generated clip diverges from what you intended, the modular structure allows you to isolate the root cause systematically:
    - Did the opening frame fail because `[OPENING]` lacked specific character coordinates?
-   - Did a character move through solid geometry because `[LOGIC]` missed a spatial boundary constraint?
+   - Did a character drift or drop an object because `[LOGIC]` missed a persistent physical invariant?
    - Did the camera whip unexpectedly because an `[EXECUTION]` line combined conflicting camera moves?
 
-If your script structure is verified and watertight, the divergence is simply stochastic model variance, and you can re-roll the generation with confidence.
+By maintaining an explicit state ledger, you can immediately tell whether an output failed because of an ambiguous human instruction or because of stochastic latent variance. This feedback loop is what trains your eye and builds genuine directorial intuition over time.
 
 ### Cultivating Directorial Intention
 

@@ -17,8 +17,8 @@ filters:
 :::
 
 ::: {.spec-header-item}
-[Specification]{.spec-header-label}
-[Open Standard]{.spec-header-val}
+[Status]{.spec-header-label}
+[Open Research Notes]{.spec-header-val}
 :::
 :::
 
@@ -26,9 +26,9 @@ filters:
 > *"Control is an illusion; intent is everything."*  
 > — Taruma Sakti
 
-When modern video models gained reasoning layers, something fundamental shifted: prompting stopped being about fighting for pixel-level control and became a collaborative process. We provide the structural blueprint, intent, and physical constraints; the model's visual engine calculates the latent rendering.
+When modern video models advanced beyond simple keyword associations to leverage deep visual and temporal priors, something fundamental shifted: prompting stopped being about fighting for pixel-level control and became a collaborative process. We provide the structural blueprint, intent, and physical coordinates; the model draws upon its learned physical priors to calculate the latent rendering.
 
-**Auteur Script** is an open prompt specification and cognitive pre-visualization framework born from that realization. It gives creators a practical way to mentally rehearse and stage a scene before spending compute—translating creative vision into a clean, platform-agnostic blueprint that generative models can reliably interpret and execute.
+**Auteur Script** is an open prompt framework and cognitive pre-visualization scaffold born from that realization. It gives creators a practical way to mentally rehearse, stage, and evaluate a scene before spending compute—translating creative vision into a clean, platform-agnostic blueprint that collapses latent ambiguity and guides the model along a coherent cinematic path.
 :::
 
 ::: {.callout-warning appearance="simple"}
@@ -106,11 +106,11 @@ By anchoring the world lookbook and initial camera framing in pre-production, yo
 
 This workflow rests on three foundational principles that reflect how a director mentally stages and visualizes a scene:
 
-1. **Cognitive Pre-Visualization (Scaffold First)**: When reading an Auteur Script, each Macro-State line ($S_n$) represents an unbroken moment of screen time. If you can mentally simulate where the camera sits, how the actor moves, and what sounds occur, the AI's reasoning layer will have the clarity it needs to render it.
-2. **Single-Dimension Orthogonality**: Each coordinate tag governs strictly one isolated physical or optical dimension. Camera optics (`[CAM]`) never describe actor emotion; character performance (`[ACT]`) never dictates lighting; spoken dialogue (`[DIAL]`) never mixes with foley sound (`[AUDIO]`).
-3. **Automatic State Carryover (Physical Baggage)**: A scene unfolds as a continuous state transition ($S_n = f(S_{n-1} \mid \text{STAGING})$). Every moment automatically inherits the preceding camera framing, character posture, held props, and lighting unless you explicitly command a transition.
+1. **Cognitive Pre-Visualization (Scaffold First)**: When reading an Auteur Script, each Macro-State line ($S_n$) represents an unbroken moment of screen time. If you can mentally simulate where the camera sits, how the actor moves, and what sounds occur, you eliminate descriptive ambiguity before spending compute credits.
+2. **Single-Dimension Orthogonality**: Each coordinate tag governs strictly one isolated physical or optical dimension. Camera optics (`[CAM]`) never describe actor emotion; character performance (`[ACT]`) never dictates lighting; spoken dialogue (`[DIAL]`) never mixes with foley sound (`[AUDIO]`). Isolating these dimensions prevents cross-attention vector collisions between camera motion and character anatomy.
+3. **The State Carryover Ledger (Physical Baggage)**: A scene unfolds as a continuous state transition ($S_n = f(S_{n-1} \mid \text{STAGING})$). Rather than machine code for a CPU, this equation serves as the creator's mental state ledger: every beat carries forward the preceding camera framing, character posture, and held props unless explicitly transitioned, providing an objective checklist to evaluate outputs.
 
-When you structure a scene with these clear boundaries, your script becomes an executable cognitive rehearsal. The generative model no longer has to guess where subjects start, what the lighting looks like, or how the camera moves—it simply calculates the latent motion to fulfill your intent.
+When you structure a scene with these clear boundaries, your script becomes an executable cognitive rehearsal. The generative model no longer has to guess where subjects start or what the lighting looks like—your coordinates collapse latent uncertainty, allowing the model's learned physics to fill in natural momentum smoothly.
 
 ---
 
