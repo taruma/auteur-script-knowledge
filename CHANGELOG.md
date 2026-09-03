@@ -51,6 +51,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Simplified document title to "Glossary" and subtitle to "A quick guide to framework terminology."
   - Revamped introductory prose into a concise, anti-slop orientation paragraph describing terms as practical mental handles.
   - Removed outdated labels and restrictive source claims, relying on automated trackbacks and native Quarto sidebar navigation.
+- **[Governance / Protocols] Protocol Updates on Git Diff Verification, Schema Grounding & Card UX (`AGENTS.md`)**:
+  - Mandated full working-tree diff verification via `git diff HEAD` before formulating ready-to-copy commit messages.
+  - Established strict schema field grounding rule (Section 6.7) prohibiting invented compound terminology.
+  - Codified card and anchor UX invariants: unified heading links, selectable body prose, persistent left anchors, and pure typography.
+  - Formulated Layer 0 hyperlink prohibition (Sections 5.2 and 5.7) preventing dead 404 links to unrendered governance documents in published HTML pages.
 
 ---
 
