@@ -13,7 +13,7 @@ filters:
 
 ::: {.spec-header-item}
 [Version]{.spec-header-label}
-[[v0.1.1](CHANGELOG.md)]{.spec-header-val}
+[[v0.2.0](CHANGELOG.md)]{.spec-header-val}
 :::
 
 ::: {.spec-header-item}
