@@ -42,7 +42,7 @@ website:
     dismissable: true
     position: above-navbar
     type: warning
-    content: "**Early Experimental (v0.2.0)**: This specification is in active development. Pages marked with ✅ have been verified by the author; all others are working drafts."
+    content: "**Early Experimental (v0.3.0)**: This specification is in active development. Pages marked with ✅ have been verified by the author; all others are working drafts."
   navbar:
     title: "Auteur Script"
     left:
