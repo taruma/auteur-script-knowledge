@@ -1,28 +1,17 @@
 ---
-title: "Framework Master Glossary"
-subtitle: "A quick-glance companion and terminology directory for Auteur Script."
+title: "Glossary"
+subtitle: "A quick guide to framework terminology."
 filters:
   - auteur
   - glossary
 ---
 
-This glossary provides a quick-glance reference for all core terminology across the Auteur Script framework. Rather than academic jargon for the sake of jargon, think of these terms as practical mental handles—a shared vocabulary to help you mentally stage a scene, establish physical [coordinate fences]{term="coordinate_fences"}, and systematically evaluate outputs using an [empirical diagnostic ledger]{term="diagnostic_ledger"}.
-
-Every term is structured into two parts:
-
-1. **Brief Glance**: A single, plain-English sentence defining what the concept is.
-2. **Directorial Context**: The practical rule, continuity mechanism, or boundary explaining how it functions when directing or debugging a scene.
+This glossary lists the core terminology and notation used throughout Auteur Script. Each card provides a concise definition and its practical usage, linking directly to the guides where it is explained in depth.
 
 ::: {.callout-note appearance="simple"}
 ### Interactive Reading Across the Documentation
-Every term defined in this glossary is active across all guides and specifications on this website. When you encounter an underlined term in any article, hover or tap it to inspect its brief definition and directorial note in the margin without losing your reading place.
+Every term defined in this glossary is active across all guides and specifications on this website. When you encounter an underlined term in any article, hover or tap it to view its definition in the margin without losing your reading place.
 :::
-
-All terms are sourced directly from [The Auteur Script Blueprint](conceptual_model.qmd) and organized across three primary domains:
-
-- [1. Staging Architecture](#sec-glossary-staging)
-- [2. State Mathematics & Timeline](#sec-glossary-math)
-- [3. Directorial Craft & Continuity](#sec-glossary-craft)
 
 ---
 

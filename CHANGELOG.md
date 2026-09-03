@@ -36,7 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **[Extension / Quarto] Standalone Quarto Glossary Extension (`_extensions/glossary/`)**:
   - Authored a fully decoupled Quarto extension providing dual authoring interfaces: native Pandoc bracketed spans (`[phrase]{term="key"}` / `[Term]{.term}`) and shortcodes (`{{{< term key >}}}`, `{{{< glossary-table category="..." >}}}`).
   - Implemented editorial right-margin sidenotes on desktop (>= 992px) with hover preview, click-to-pin interaction, and responsive inline fold expansion on mobile (< 992px).
-  - Designed card typography with distinct styling for quick-glance definitions and nuanced directorial notes, complete with MathJax LaTeX math rendering and master glossary jump links.
+  - Designed card typography with distinct styling for concise definitions and detailed explanations, complete with MathJax LaTeX math rendering and master glossary jump links.
 
 #### Changed
 - **[Extension / Visual Layout] 2-Column Responsive Card Grid (`_extensions/glossary/`)**:
@@ -47,6 +47,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Anchored chapter trackbacks to the bottom of each card with multi-article hover tooltips.
   - Added CSS rules in `glossary.css` for light/dark theme contrast, card hover states, target anchor highlighting (`:target`), and responsive layout across mobile and desktop.
   - Added `{{{< glossary-entries >}}}` and `{{{< glossary-dictionary >}}}` shortcode aliases alongside `{{{< glossary-table >}}}` for backward compatibility.
+- **[Documentation / Editorial] Streamlined Glossary Intro & Metadata ([`grammar/glossary.qmd`](grammar/glossary.qmd))**:
+  - Simplified document title to "Glossary" and subtitle to "A quick guide to framework terminology."
+  - Revamped introductory prose into a concise, anti-slop orientation paragraph describing terms as practical mental handles.
+  - Removed outdated labels and restrictive source claims, relying on automated trackbacks and native Quarto sidebar navigation.
 
 ---
 
