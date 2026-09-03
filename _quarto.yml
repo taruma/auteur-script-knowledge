@@ -69,7 +69,6 @@ website:
           - text: "Overview"
             href: grammar/overview.qmd
           - href: grammar/conceptual_model.qmd
-          - href: grammar/glossary.qmd
           - href: grammar/block_rules.md
           - href: grammar/execution_director.md
           - href: grammar/tag_taxonomy.md
@@ -123,9 +122,8 @@ website:
           - href: scripts/seedance25_dialogue_script.md
           - href: scripts/video_continuation_script.md
           - href: scripts/token_mapping_script.md
-      - section: "Release Notes"
-        contents:
-          - href: CHANGELOG.md
+      - href: grammar/glossary.qmd
+      - href: CHANGELOG.md
 
 format:
   html:

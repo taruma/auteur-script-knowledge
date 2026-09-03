@@ -39,6 +39,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Designed card typography with distinct styling for concise definitions and detailed explanations, complete with MathJax LaTeX math rendering and master glossary jump links.
 
 #### Changed
+- **[Website / Information Architecture] Flat Utility Sidebar & Uninterrupted Tutorial Flow (`_quarto.yml`, [`grammar/overview.qmd`](grammar/overview.qmd))**:
+  - Decoupled the Master Glossary from the sequential `Theory & Grammar` chapter progression, repositioning `Glossary` alongside `Changelog` as flat, unnested utility links at the bottom of the sidebar.
+  - Eliminated the single-document `Release Notes` collapsible dropdown in favor of clean, direct sidebar navigation.
+  - Streamlined the sequential pagination flow so completing *The Auteur Script Blueprint* ([`grammar/conceptual_model.qmd`](grammar/conceptual_model.qmd)) directly advances the reader to *Block Grammar & Orthogonality* ([`grammar/block_rules.md`](grammar/block_rules.md)).
+  - Updated the *Core Theory Reading Roadmap* in [`grammar/overview.qmd`](grammar/overview.qmd) to a cohesive 6-chapter sequence with a dedicated callout linking to the Glossary for instant terminology reference.
 - **[Extension / Interaction UX] Streamlined Glanceable Term Popovers (`_extensions/glossary/`)**:
   - Decoupled in-context reading popovers from the comprehensive Master Glossary presentation by restricting margin sidenotes and mobile folds strictly to the single-sentence `brief` definition.
   - Omitted the extensive `detail` elaboration paragraph from inline popovers to preserve the reader's narrative flow and prevent cognitive competition with surrounding article prose.
