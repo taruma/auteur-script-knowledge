@@ -24,7 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Clarified the dual role of the chaining operator (`->`): sequential temporal progression across Macro-State lines vs. hierarchical multi-modal layering (camera $\to$ action $\to$ dialogue $\to$ audio) resolving into synchronized beat intervals ($\Delta t$) within an execution line.
   - Re-anchored the diagnostic post-mortem as an empirical learning and evaluation feedback loop for building human directorial intuition and distinguishing prompt omission from latent variance.
   - Updated homepage status badge to "Open Research Notes & Practitioner Framework".
-- **[Layer 0 / Governance] Synchronizing North Star Intent & 7-Point Litmus Test ([`FRAMEWORK_INTENT.md`](FRAMEWORK_INTENT.md), [`AGENTS.md`](AGENTS.md))**:
+- **[Layer 0 / Governance] Synchronizing North Star Intent & 7-Point Litmus Test (`FRAMEWORK_INTENT.md`, `AGENTS.md`)**:
   - Replaced legacy "reasoning layers" claims with learned visual, physical, and temporal priors absorbed from video training datasets.
   - Re-anchored `[LOGIC]` block definition from "The Reasoning Bridge" to "The Invariant Anchor" (anchoring persistent spatial invariants so learned priors maintain consistency).
   - Formalized the diagnostic post-mortem as an empirical learning and evaluation feedback loop for human creators.
@@ -68,7 +68,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### I. Framework & Theory (Auteur Script Specification)
 
 #### Added
-- **[Theory / Philosophy] Human-Centric Pre-Visualization Thesis & North Star Anchor ([`FRAMEWORK_INTENT.md`](FRAMEWORK_INTENT.md), [`grammar/conceptual_model.qmd`](grammar/conceptual_model.qmd))**:
+- **[Theory / Philosophy] Human-Centric Pre-Visualization Thesis & North Star Anchor ([`grammar/conceptual_model.qmd`](grammar/conceptual_model.qmd))**:
   - Established Auteur Script as a cognitive pre-visualization scaffold for the human director to mentally simulate and direct the scene before clicking generate, meeting the generative model halfway rather than fighting for illusory pixel-level control.
   - Introduced the **Film Crew Metaphor**: the human creator establishes coordinates and physical boundaries in Staging and Execution, while the model's visual planning layer calculates natural momentum and physical gap-filling.
   - Codified the **Causal Beats vs. Artificial Timestamps** principle: pacing transitions through causal state transformations ($S_0 \mapsto S_1 \dots$) matching human cognitive sequencing.

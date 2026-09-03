@@ -24,6 +24,8 @@ project:
     - scripts/*.md
     - CHANGELOG.md
     - "!_dropbox/**"
+    - "!FRAMEWORK_INTENT.md"
+    - "!AGENTS.md"
 filters:
   - auteur
 
