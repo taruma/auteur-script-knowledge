@@ -1,5 +1,5 @@
 ---
-title: "Glossary"
+title: "✅ Glossary"
 subtitle: "A quick guide to framework terminology."
 filters:
   - auteur

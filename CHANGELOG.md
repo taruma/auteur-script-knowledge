@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 #### Changed
 - **[Theory / Glossary Presentation] Quick-Glance Master Glossary ([`grammar/glossary.qmd`](grammar/glossary.qmd))**:
+  - Designated the document as author-verified (`✅ Glossary`) following comprehensive structural and terminological audit.
   - Restructured the master glossary presentation into three dedicated sections mirroring *The Auteur Script Blueprint*, utilizing dynamic category rendering via `{{< glossary-table category="..." >}}`.
   - Added introductory guidance framing the glossary as quick-glance cognitive handles and explaining interactive margin cards.
 
