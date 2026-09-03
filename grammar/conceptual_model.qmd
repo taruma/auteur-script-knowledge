@@ -1,5 +1,5 @@
 ---
-title: "The Auteur Script Blueprint"
+title: "✅ The Auteur Script Blueprint"
 subtitle: "From prompt guessing to cinematic state directing: a practitioner's mental scaffold and state grammar."
 filters:
   - auteur

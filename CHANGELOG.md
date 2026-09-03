@@ -15,6 +15,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.1.1] - 2026-09-03
+
+### I. Framework & Theory (Auteur Script Specification)
+
+#### Changed
+- **[Theory / State Math] Author-Verified Status Designation ([`grammar/conceptual_model.qmd`](grammar/conceptual_model.qmd))**:
+  - Designated The Auteur Script Blueprint as an author-verified document with the `✅` title indicator.
+
+### II. Documentation Website (Quarto Platform & Extension)
+
+#### Added
+- **[Website / UX] Global Site-Wide Announcement Banner ([`_quarto.yml`](_quarto.yml))**:
+  - Implemented an `above-navbar` dismissable warning banner informing visitors of early experimental development and directing attention to author-verified documents marked with `✅`.
+  - Bound announcement dismissal ID to repository release versions (`v0.1.1`), ensuring banner resets automatically upon new release milestones.
+
+---
+
 ## [0.1.0] - 2026-09-03
 
 ### I. Framework & Theory (Auteur Script Specification)

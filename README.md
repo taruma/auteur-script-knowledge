@@ -1,6 +1,6 @@
 # Auteur Script: Modular Knowledge Base & Open Specification
 
-> **Version**: [`0.1.0`](CHANGELOG.md)  
+> **Version**: [`0.1.1`](CHANGELOG.md)  
 > **Status**: Active Open Specification & Knowledge Base  
 > **Documentation Website**: [https://taruma.github.io/auteur-script-knowledge](https://taruma.github.io/auteur-script-knowledge)
 
@@ -93,4 +93,4 @@ For contributors, framework co-architects, and AI agents collaborating on the sp
 
 - **Creator & Author**: **Taruma Sakti** ([@taruma](https://github.com/taruma))
 - **Connect & Feedback**: [X (@tarumainfo)](https://x.com/tarumainfo)
-- **Specification Status**: Open Cinematic Specification (`v0.1.0`)
+- **Specification Status**: Open Cinematic Specification (`v0.1.1`)

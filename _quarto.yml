@@ -32,6 +32,12 @@ website:
   page-navigation: true
   bread-crumbs: true
   back-to-top-navigation: true
+  announcement:
+    icon: cone-striped
+    dismissable: true
+    position: above-navbar
+    type: warning
+    content: "**Early Experimental (v0.1.1)**: This specification is in active development. Pages marked with ✅ have been verified by the author; all others are working drafts."
   navbar:
     title: "Auteur Script"
     left:
