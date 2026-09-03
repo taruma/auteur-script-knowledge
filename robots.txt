@@ -1,1 +1,1 @@
-Sitemap: https://taruma.github.io/auteur-script-knowledge/sitemap.xml
+Sitemap: https://auteur-script.taruma.my.id/sitemap.xml

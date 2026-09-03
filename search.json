@@ -16,7 +16,7 @@
     "href": "CHANGELOG.html#unreleased",
     "title": "Changelog",
     "section": "[Unreleased]",
-    "text": "[Unreleased]\n(Active manual reviews, concept refinements, and additions in progress will be recorded here.)",
+    "text": "[Unreleased]\n\nII. Documentation Website (Quarto Platform & Extension)\n\nAdded\n\n[Deployment / Domain] Persistent Custom Domain Configuration (CNAME, _quarto.yml):\n\nBound custom domain auteur-script.taruma.my.id via root CNAME file.\nRegistered CNAME in Quarto project resources so it persists into _site across automated GitHub Actions deployments to gh-pages.\nUpdated website.site-url to https://auteur-script.taruma.my.id for canonical SEO and metadata consistency.",
     "crumbs": [
       "Home",
       "Release Notes",
