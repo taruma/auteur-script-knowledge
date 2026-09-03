@@ -169,6 +169,14 @@ When editing or creating documentation files:
    - **Landing Pages**: Explicitly define `text: "Overview"` for all section index pages (`overview.qmd`).
    - **Article Pages**: Omit hardcoded `text:` attributes in `_quarto.yml` sidebar lists so article links dynamically inherit the document's YAML frontmatter `title:`.
    - **YAML Frontmatter Mandate**: Every `.md` and `.qmd` document must define a clean, descriptive `title: "..."` in its frontmatter.
+7. **Changelog Governance & Release Protocol (`CHANGELOG.md`)**:
+   - **Active `[Unreleased]` Anchor**: The top of `CHANGELOG.md` must always maintain an active `## [Unreleased]` section. All ongoing manual reviews, concept adjustments, and refinements must be recorded under `[Unreleased]` until Taruma explicitly requests a version release.
+   - **Domain-First Structure**: Group changes under two primary isolated domains:
+     - `### I. Framework & Theory (Auteur Script Specification)`: Core state math, macro-blocks, coordinate tags, audit engine, production modules, and reference scripts.
+     - `### II. Documentation Website (Quarto Platform & Extension)`: Quarto Lua filters, visual renderers, design tokens, responsive layouts, and website components.
+   - **Initial Release Purity (No `Changed`/`Fixed` in Baseline)**: In an initial baseline release (`v0.1.0`), all items must be categorized strictly under `Added`. Reserve `Changed`, `Fixed`, `Deprecated`, and `Removed` exclusively for subsequent releases (`v0.1.1`, `v0.2.0+`).
+   - **Capabilities Over File-Tree Dumps**: A changelog documents *semantic capabilities and directorial features*, not file-system paths. Never dump raw directory listings or cram dozens of tag links into run-on sentences. Link to canonical section landing hubs (`overview.qmd`).
+   - **Private Scaffolding Isolation**: Never leak internal developer mechanics into public release notes (e.g., internal branch file renames, single image assets, CSS margin tweaks during WIP, or internal AI prompt rules from `AGENTS.md`).
 
 ---
 
