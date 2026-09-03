@@ -2,7 +2,6 @@
 -- Pandoc filter for native bracketed spans: [phrase]{term="key"} or [Term]{.term}
 
 local glossary_cache = nil
-local deps_included = false
 
 local function add_deps()
   -- Assets are statically registered in _quarto.yml to avoid duplicate injection
@@ -49,8 +48,15 @@ local function escape_attr(str)
   return str:gsub('"', "&quot;")
 end
 
+local function to_html(inlines)
+  if not inlines then return "" end
+  if type(inlines) == "string" then return inlines end
+  local p = pandoc.Pandoc({pandoc.Plain(inlines)})
+  local html = pandoc.write(p, "html")
+  return html:gsub("^<p>", ""):gsub("</p>%s*$", ""):gsub("%s+$", ""):gsub("\n", " ")
+end
+
 function Meta(meta)
-  add_deps()
   return meta
 end
 
@@ -77,10 +83,8 @@ function Span(span)
   end
 
   local term_title = entry.term and pandoc.utils.stringify(entry.term) or term_key
-  local symbol = entry.symbol and (" " .. pandoc.utils.stringify(entry.symbol)) or ""
-  local def_text = entry.def and pandoc.utils.stringify(entry.def) or ""
-  local scope = entry.scope and ("<div class='glossary-popover-scope'><strong>Scope:</strong> " .. pandoc.utils.stringify(entry.scope) .. "</div>") or ""
-  local boundary = entry.boundary and ("<div class='glossary-popover-boundary'><strong>Boundary:</strong> " .. pandoc.utils.stringify(entry.boundary) .. "</div>") or ""
+  local symbol_html = entry.symbol and (" (" .. to_html(entry.symbol) .. ")") or ""
+  local def_html = entry.def and to_html(entry.def) or ""
   
   local raw_anchor = entry.anchor and pandoc.utils.stringify(entry.anchor) or ("grammar/glossary.html#" .. term_key)
   local anchor_html = raw_anchor:gsub("%.qmd", ".html")
@@ -96,10 +100,8 @@ function Span(span)
     return span
   end
 
-  add_deps()
-
-  local title_attr = escape_attr(term_title .. symbol)
-  local def_attr = escape_attr(def_text)
+  local title_attr = escape_attr(term_title .. symbol_html)
+  local def_attr = escape_attr(def_html)
   local anchor_attr = escape_attr(anchor_html)
 
   local open_tag = string.format(

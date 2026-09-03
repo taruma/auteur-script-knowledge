@@ -23,7 +23,7 @@
           <button class="glossary-card-close" type="button" aria-label="Close note">&times;</button>
         </div>
         <div class="glossary-card-body">
-          <p class="glossary-card-def"></p>
+          <div class="glossary-card-def"></div>
         </div>
         <div class="glossary-card-footer">
           <a href="#" class="glossary-card-link">View full reference &rarr;</a>
@@ -43,6 +43,12 @@
 
     function isDesktop() {
       return window.innerWidth >= 992;
+    }
+
+    function typesetMath(el) {
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise([el]).catch(function () {});
+      }
     }
 
     function positionMarginCard(triggerEl) {
@@ -83,9 +89,11 @@
       const def = triggerEl.dataset.glossaryDef || "";
       const anchor = triggerEl.dataset.glossaryAnchor || "#";
 
-      cardTitle.textContent = title;
-      cardDef.textContent = def;
+      cardTitle.innerHTML = title;
+      cardDef.innerHTML = def;
       cardLink.href = anchor;
+
+      typesetMath(marginCard);
 
       positionMarginCard(triggerEl);
       marginCard.classList.add("glossary-visible");
@@ -145,12 +153,14 @@
           <button class="glossary-card-close" type="button" aria-label="Close note">&times;</button>
         </div>
         <div class="glossary-card-body">
-          <p class="glossary-card-def">${triggerEl.dataset.glossaryDef || ""}</p>
+          <div class="glossary-card-def">${triggerEl.dataset.glossaryDef || ""}</div>
         </div>
         <div class="glossary-card-footer">
           <a href="${triggerEl.dataset.glossaryAnchor || "#"}" class="glossary-card-link">View full reference &rarr;</a>
         </div>
       `;
+
+      typesetMath(fold);
 
       fold.querySelector(".glossary-card-close").addEventListener("click", function (e) {
         e.stopPropagation();

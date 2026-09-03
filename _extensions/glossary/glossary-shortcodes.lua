@@ -2,11 +2,6 @@
 -- Quarto shortcodes: {{< term key >}} and {{< glossary-table category="..." >}}
 
 local glossary_cache = nil
-local deps_included = false
-
-local function add_deps()
-  -- Assets are statically registered in _quarto.yml to avoid duplicate injection
-end
 
 local function load_glossary(meta)
   if glossary_cache then
@@ -49,6 +44,22 @@ local function escape_attr(str)
   return str:gsub('"', "&quot;")
 end
 
+local function to_markdown(inlines)
+  if not inlines then return "" end
+  if type(inlines) == "string" then return inlines end
+  local p = pandoc.Pandoc({pandoc.Plain(inlines)})
+  local md = pandoc.write(p, "markdown")
+  return md:gsub("%s+$", ""):gsub("\n", " ")
+end
+
+local function to_html(inlines)
+  if not inlines then return "" end
+  if type(inlines) == "string" then return inlines end
+  local p = pandoc.Pandoc({pandoc.Plain(inlines)})
+  local html = pandoc.write(p, "html")
+  return html:gsub("^<p>", ""):gsub("</p>%s*$", ""):gsub("%s+$", ""):gsub("\n", " ")
+end
+
 return {
   ["term"] = function(args, kwargs, meta)
     local raw_key = args[1] or kwargs.key
@@ -69,10 +80,8 @@ return {
     end
 
     local term_title = entry.term and pandoc.utils.stringify(entry.term) or term_key
-    local symbol = entry.symbol and (" " .. pandoc.utils.stringify(entry.symbol)) or ""
-    local def_text = entry.def and pandoc.utils.stringify(entry.def) or ""
-    local scope = entry.scope and ("<div class='glossary-popover-scope'><strong>Scope:</strong> " .. pandoc.utils.stringify(entry.scope) .. "</div>") or ""
-    local boundary = entry.boundary and ("<div class='glossary-popover-boundary'><strong>Boundary:</strong> " .. pandoc.utils.stringify(entry.boundary) .. "</div>") or ""
+    local symbol_html = entry.symbol and (" (" .. to_html(entry.symbol) .. ")") or ""
+    local def_html = entry.def and to_html(entry.def) or ""
 
     local raw_anchor = entry.anchor and pandoc.utils.stringify(entry.anchor) or ("grammar/glossary.html#" .. term_key)
     local anchor_html = raw_anchor:gsub("%.qmd", ".html")
@@ -87,10 +96,8 @@ return {
       return pandoc.Str(label)
     end
 
-    add_deps()
-
-    local title_attr = escape_attr(term_title .. symbol)
-    local def_attr = escape_attr(def_text)
+    local title_attr = escape_attr(term_title .. symbol_html)
+    local def_attr = escape_attr(def_html)
     local anchor_attr = escape_attr(anchor_html)
 
     local raw_html = string.format(
@@ -123,8 +130,6 @@ return {
       return pandoc.Null()
     end
 
-    add_deps()
-
     -- Sort keys by order if present, else by term name
     table.sort(keys, function(a, b)
       local order_a = data[a].order and tonumber(pandoc.utils.stringify(data[a].order)) or 999
@@ -145,14 +150,18 @@ return {
     for _, k in ipairs(keys) do
       local entry = data[k]
       local term_str = entry.term and pandoc.utils.stringify(entry.term) or k
-      local symbol_str = entry.symbol and (" (" .. pandoc.utils.stringify(entry.symbol)) .. ")" or ""
+      local symbol_str = ""
+      if entry.symbol then
+        local sym_md = to_markdown(entry.symbol)
+        symbol_str = " (" .. sym_md .. ")"
+      end
       local term_cell = string.format('<span id="%s"></span>**%s**%s', k, term_str, symbol_str)
 
-      local def_str = entry.def and pandoc.utils.stringify(entry.def) or ""
-      local scope_str = entry.scope and (" *" .. pandoc.utils.stringify(entry.scope) .. "*") or ""
+      local def_str = entry.def and to_markdown(entry.def) or ""
+      local scope_str = entry.scope and (" *" .. to_markdown(entry.scope) .. "*") or ""
       local boundary_str = ""
       if entry.boundary then
-        boundary_str = "<br><span class='glossary-boundary'><strong>Boundary:</strong> " .. pandoc.utils.stringify(entry.boundary) .. "</span>"
+        boundary_str = "<br><span class='glossary-boundary'><strong>Boundary:</strong> " .. to_markdown(entry.boundary) .. "</span>"
       end
       local def_cell = def_str .. scope_str .. boundary_str
 
