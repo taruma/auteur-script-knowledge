@@ -20,6 +20,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Clarified the dual role of the chaining operator (`->`): sequential temporal progression across Macro-State lines vs. hierarchical multi-modal layering (camera $\to$ action $\to$ dialogue $\to$ audio) resolving into synchronized beat intervals ($\Delta t$) within an execution line.
   - Re-anchored the diagnostic post-mortem as an empirical learning and evaluation feedback loop for building human directorial intuition and distinguishing prompt omission from latent variance.
   - Updated homepage status badge to "Open Research Notes & Practitioner Framework".
+- **[Layer 0 / Governance] Synchronizing North Star Intent & 7-Point Litmus Test ([`FRAMEWORK_INTENT.md`](FRAMEWORK_INTENT.md), [`AGENTS.md`](AGENTS.md))**:
+  - Replaced legacy "reasoning layers" claims with learned visual, physical, and temporal priors absorbed from video training datasets.
+  - Re-anchored `[LOGIC]` block definition from "The Reasoning Bridge" to "The Invariant Anchor" (anchoring persistent spatial invariants so learned priors maintain consistency).
+  - Formalized the diagnostic post-mortem as an empirical learning and evaluation feedback loop for human creators.
+  - Added Criterion 7 ("The Thinking Notation vs. Machine Reality Test") to the concept litmus test and co-architect evaluation toolkit.
+  - Enshrined the empirical diagnostic ledger in the author persona guidelines (§6.1).
 
 ### II. Documentation Website (Quarto Platform & Extension)
 

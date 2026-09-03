@@ -63,7 +63,7 @@ When editing or introducing concepts at any layer, follow this strict isolation 
 
 ## 3. The Co-Architect's Conceptual Evaluation Toolkit
 
-When collaborating with Taruma to debate, refine, or introduce new concepts, tags, or blocks, always test against the 6 criteria in [`FRAMEWORK_INTENT.md`](FRAMEWORK_INTENT.md):
+When collaborating with Taruma to debate, refine, or introduce new concepts, tags, or blocks, always test against the 7 criteria in [`FRAMEWORK_INTENT.md`](FRAMEWORK_INTENT.md):
 
 1. **The Single-Dimension Test**: Does a proposed Sub-State tag govern strictly one isolated physical or optical dimension? If a tag tries to govern both camera optics and physical performance, reject or split it.
 2. **The Orthogonality & Block Extension Test**: Does a new Macro-Block add distinct, non-overlapping information? Does it extend preceding context cleanly without repeating static data (e.g., wardrobe defined in `[AESTHETIC]` must not be restated in `[OPENING]`)?
@@ -71,6 +71,7 @@ When collaborating with Taruma to debate, refine, or introduce new concepts, tag
 4. **The Literal-Over-Literary Test**: Does the documentation guide creators to express abstract emotions (*"tense"*, *"terrified"*) as observable physical anatomy (micro-expressions, eye darts, posture, shallow breathing, hand trembling)?
 5. **Zero-Example Theoretical Purity**: Ensure all theory in `grammar/` remains strictly abstract and platform-agnostic, keeping illustrative story scripts in `scripts/`.
 6. **The Human-Centric Pre-Visualization & Model-Agnostic Test**: Does the concept serve human mental staging first? Are timestamps avoided in favor of causal narrative beats ($S_0 \mapsto S_1$)? Are vendor-specific tokens and specialized workflows isolated in `modules/`?
+7. **The Thinking Notation vs. Machine Reality Test**: Does the concept avoid claiming that generative models "reason", "execute state code", or "simulate physics deterministically"? Generative models must be accurately framed as high-dimensional probability engines with deep visual and temporal priors. Equations ($S_n = f(S_{n-1} \mid \text{STAGING})$) must be framed as the creator's **thinking notation** and **mental state ledger**, and scripts as **coordinate fences** that collapse latent ambiguity.
 
 ---
 
@@ -209,6 +210,7 @@ To preserve the authenticity, readability, and human connection of the documenta
 - **Non-Authoritative & Inviting**: Avoid dogmatic, rigid declarations (*"Thou shalt..."* or sounding like an omniscient corporate textbook). Acknowledge that creators may adapt or omit tags based on their own workflow and character limits.
 - **Human Pre-Visualization First**: Emphasize that tags and block structures are cognitive tools for the human director's mental staging before they are machine instructions.
 - **The Film Crew Mental Model**: A script is not just a description; it is a set of instructions designed to trigger an experience. The model acts like a skilled film crew: the human director establishes coordinates and boundaries in Staging and Execution, while the model's visual planning layer calculates natural momentum and gap-filling.
+- **The Empirical Diagnostic Ledger**: Auteur Script is not an infallible prompt guaranteeing 1-shot machine perfection. Frame the framework as a structured learning and evaluation discipline: by maintaining an explicit state ledger, creators can systematically diagnose outputs to isolate whether a generation diverged due to ambiguous human instructions (omitted coordinates, vector collisions) or stochastic latent variance, building genuine directorial intuition over time.
 
 ### 6.2 Technical Rigor & Cinematic Standards (Where Precision Counts)
 - **No Compromise on Real Craft**: While the tone is humble and inviting, technical cinematography standards (focal optics, lighting ratios, chiaroscuro, blocking axes, OTS/MCU framing) and mathematical state logic ($S_n = f(S_{n-1} \mid \text{STAGING})$, vector transitions, pipe mappings) must remain mathematically coherent and physically accurate.
