@@ -14,6 +14,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### I. Framework & Theory (Auteur Script Specification)
 
 #### Changed
+- **[Theory / Block Grammar] Practitioner Narrative Refactor & Cognitive Scaffolding ([`grammar/block_rules.md`](grammar/block_rules.md))**:
+  - Rewrote the document in Taruma's first-person practitioner voice mirroring *The Auteur Script Blueprint*, framing Macro-Blocks as cognitive tools for human working memory and mental staging before prompt submission.
+  - Structured the narrative around a 5-act progression: the "Wall of Text" collapse, the Staging vs. Action two-phase division, the five foundational containers, the Block Extension Principle (orthogonality), and the Open Block Principle.
+  - Added an abstract structural script skeleton with structural placeholders, providing creators with an immediate visual template without polluting Layer 1 theory with narrative examples.
+  - Re-anchored Macro-Blocks to the core thesis of coordinate fences for learned latent priors, eliminating invalid references to "deterministic scene execution."
+  - Decoupled the foundational 5-block baseline ($B \in \mathcal{B}_0$) from optional production module extensions ($B \in \mathcal{B}_{\text{ext}}$), delegating specialized module tables to Layer 4 (`modules/`).
+  - Integrated the native `.workflow-pipeline` visual renderer and connected grounded glossary popovers (`core_pillars`, `production_phases`, `phase_staging`, `phase_execution`, `block_intent`, `block_logic`, `block_aesthetic`, `block_opening`, `block_execution`, `macro_state`, `sub_state_tag`).
 - **[Documentation / Homepage Roadmap] Modular Knowledge Base Explorer & Verified Entry Point ([`index.qmd`](index.qmd))**:
   - Restructured the homepage modular explorer to reflect the 5 canonical sections matching the site navigation (Theory, Macro-Blocks, Sub-State Tags, Modules, Reference Scripts), linking directly to their respective landing hubs (`overview.qmd`).
   - Highlighted *The Auteur Script Blueprint* ([`grammar/conceptual_model.qmd`](grammar/conceptual_model.qmd)) and *Glossary* ([`grammar/glossary.qmd`](grammar/glossary.qmd)) as the author-verified (`✅`) foundations to read first, framing specialized coordinates and modules as active working drafts.
