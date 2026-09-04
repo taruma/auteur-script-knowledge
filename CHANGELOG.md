@@ -14,13 +14,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### I. Framework & Theory (Auteur Script Specification)
 
 #### Changed
-- **[Theory / Block Grammar] Practitioner Narrative Refactor & Cognitive Scaffolding ([`grammar/block_rules.md`](grammar/block_rules.md))**:
+- **[Theory / Block Grammar] Practitioner Narrative Refactor & Migration to QMD ([`grammar/block_rules.qmd`](grammar/block_rules.qmd))**:
+  - Migrated the document from Markdown (`.md`) to Quarto Markdown (`.qmd`), enabling full Quarto engine features, native callouts, and extension compatibility.
   - Rewrote the document in Taruma's first-person practitioner voice mirroring *The Auteur Script Blueprint*, framing Macro-Blocks as cognitive tools for human working memory and mental staging before prompt submission.
   - Structured the narrative around a 5-act progression: the "Wall of Text" collapse, the Staging vs. Action two-phase division, the five foundational containers, the Block Extension Principle (orthogonality), and the Open Block Principle.
   - Added an abstract structural script skeleton with structural placeholders, providing creators with an immediate visual template without polluting Layer 1 theory with narrative examples.
   - Re-anchored Macro-Blocks to the core thesis of coordinate fences for learned latent priors, eliminating invalid references to "deterministic scene execution."
   - Decoupled the foundational 5-block baseline ($B \in \mathcal{B}_0$) from optional production module extensions ($B \in \mathcal{B}_{\text{ext}}$), delegating specialized module tables to Layer 4 (`modules/`).
   - Integrated the native `.workflow-pipeline` visual renderer and connected grounded glossary popovers (`core_pillars`, `production_phases`, `phase_staging`, `phase_execution`, `block_intent`, `block_logic`, `block_aesthetic`, `block_opening`, `block_execution`, `macro_state`, `sub_state_tag`).
+  - Cascaded `.qmd` hyperlink updates across navigation manifests (`_quarto.yml`), the glossary trackback scanner, `README.md`, `index.qmd`, and companion specifications.
 - **[Documentation / Homepage Roadmap] Modular Knowledge Base Explorer & Verified Entry Point ([`index.qmd`](index.qmd))**:
   - Restructured the homepage modular explorer to reflect the 5 canonical sections matching the site navigation (Theory, Macro-Blocks, Sub-State Tags, Modules, Reference Scripts), linking directly to their respective landing hubs (`overview.qmd`).
   - Highlighted *The Auteur Script Blueprint* ([`grammar/conceptual_model.qmd`](grammar/conceptual_model.qmd)) and *Glossary* ([`grammar/glossary.qmd`](grammar/glossary.qmd)) as the author-verified (`✅`) foundations to read first, framing specialized coordinates and modules as active working drafts.
@@ -73,7 +75,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **[Website / Information Architecture] Flat Utility Sidebar & Uninterrupted Tutorial Flow (`_quarto.yml`, [`grammar/overview.qmd`](grammar/overview.qmd))**:
   - Decoupled the Master Glossary from the sequential `Theory & Grammar` chapter progression, repositioning `Glossary` alongside `Changelog` as flat, unnested utility links at the bottom of the sidebar.
   - Eliminated the single-document `Release Notes` collapsible dropdown in favor of clean, direct sidebar navigation.
-  - Streamlined the sequential pagination flow so completing *The Auteur Script Blueprint* ([`grammar/conceptual_model.qmd`](grammar/conceptual_model.qmd)) directly advances the reader to *Block Grammar & Orthogonality* ([`grammar/block_rules.md`](grammar/block_rules.md)).
+  - Streamlined the sequential pagination flow so completing *The Auteur Script Blueprint* ([`grammar/conceptual_model.qmd`](grammar/conceptual_model.qmd)) directly advances the reader to *Block Grammar & Orthogonality* ([`grammar/block_rules.qmd`](grammar/block_rules.qmd)).
   - Updated the *Core Theory Reading Roadmap* in [`grammar/overview.qmd`](grammar/overview.qmd) to a cohesive 6-chapter sequence with a dedicated callout linking to the Glossary for instant terminology reference.
 - **[Extension / Interaction UX] Streamlined Glanceable Term Popovers (`_extensions/glossary/`)**:
   - Decoupled in-context reading popovers from the comprehensive Master Glossary presentation by restricting margin sidenotes and mobile folds strictly to the single-sentence `brief` definition.
@@ -162,9 +164,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **[Theory / State Math] Mathematical State Equation ($S_n = f(S_{n-1} \mid \text{STAGING})$) ([`grammar/conceptual_model.qmd`](grammar/conceptual_model.qmd))**:
   - Formalized the core state equation defining $S_n$ as a beat-state trajectory across duration $\Delta t$, with $\text{STAGING}$ operating as the global invariant conditioning baseline.
   - Articulated the intra-line Sub-State chaining operator (`->`) establishing multi-modal synchronization and causal priority (framing $\to$ action $\to$ dialogue $\to$ audio) for model visual planning.
-- **[Theory / Pillars] The 3 Core Pillars (Meta-Ontology) ([`grammar/conceptual_model.qmd`](grammar/conceptual_model.qmd), [`grammar/block_rules.md`](grammar/block_rules.md))**:
+- **[Theory / Pillars] The 3 Core Pillars (Meta-Ontology) ([`grammar/conceptual_model.qmd`](grammar/conceptual_model.qmd), [`grammar/block_rules.qmd`](grammar/block_rules.qmd))**:
   - Organized all scene instructions across three cognitive layers: **Intent** (The "Why" & Directorial Rules), **Aesthetic** (The Physical World & Visual Anchor), and **Execution** (The Kinetic Flow & Timeline Progression).
-- **[Theory / Phases] Two Production Phases Architecture ([`grammar/conceptual_model.qmd`](grammar/conceptual_model.qmd), [`grammar/block_rules.md`](grammar/block_rules.md))**:
+- **[Theory / Phases] Two Production Phases Architecture ([`grammar/conceptual_model.qmd`](grammar/conceptual_model.qmd), [`grammar/block_rules.qmd`](grammar/block_rules.qmd))**:
   - Formalized **Phase 1: STAGING (Pre-Production Setup)**: *"Before shooting, we setup the stage first."* All invariant setup blocks (`[INTENT]`, `[LOGIC]`, `[AESTHETIC]`, `[OPENING]`) establish the initial frame canvas ($S_0$) with zero kinetic progression.
   - Formalized **Phase 2: EXECUTION (Kinetic Production / Rolling Camera)**: Active timeline blocks (`[EXECUTION]`) where sequential state transitions unfold ($S_n = f(S_{n-1} \mid \text{STAGING})$).
 - **[Theory / Macroblocks] 5 Core Macro-Block Specifications ([`grammar/macroblocks/`](grammar/macroblocks/overview.qmd))**:

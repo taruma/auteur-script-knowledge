@@ -50,7 +50,7 @@ This script exemplifies the **foundational 5-block architecture** working in com
 
 ### Block 3: `[AESTHETIC]` — The Lookbook Specification
 - **Role**: Structures the visual and auditory world into clean `label: value` lines. Wardrobes and color palettes established here are forward-inherited across the entire scene without needing redundant repetition downstream.
-- **Theory Connection**: See [aesthetic.md](../grammar/macroblocks/aesthetic.md) and the Block Extension Principle in [block_rules.md](../grammar/block_rules.md).
+- **Theory Connection**: See [aesthetic.md](../grammar/macroblocks/aesthetic.md) and the Block Extension Principle in [block_rules.qmd](../grammar/block_rules.qmd).
 
 ### Block 4: `[OPENING]` — The Composed Still Anchor ($S_0$)
 - **Role**: Locks the exact visual frame at $t = 0$ (velocity = 0). It places Arthur on frame-right and Rosa on frame-left, establishing the physical geography before any motion unfolds.

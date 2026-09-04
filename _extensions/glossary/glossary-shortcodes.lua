@@ -94,7 +94,7 @@ local function build_trackbacks(meta)
   local candidate_files = {
     "grammar/conceptual_model.qmd",
     "grammar/overview.qmd",
-    "grammar/block_rules.md",
+    "grammar/block_rules.qmd",
     "grammar/execution_director.md",
     "grammar/tag_taxonomy.md",
     "grammar/directorial_workflows.md",

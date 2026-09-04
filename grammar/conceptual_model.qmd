@@ -318,4 +318,4 @@ I am not here to prescribe a rigid dogma or force my personal habits onto you. I
 Explore the complete, categorized reference guide to all framework terminology in the dedicated [Master Glossary](glossary.qmd).
 :::
 
-To see how the 5 Macro-Blocks enforce orthogonality and prevent prompt bloat, proceed to [Block Grammar & Orthogonality](block_rules.md).
+To see how the 5 Macro-Blocks enforce orthogonality and prevent prompt bloat, proceed to [Block Grammar & Orthogonality](block_rules.qmd).

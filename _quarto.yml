@@ -9,7 +9,7 @@ project:
     - grammar/overview.qmd
     - grammar/conceptual_model.qmd
     - grammar/glossary.qmd
-    - grammar/block_rules.md
+    - grammar/block_rules.qmd
     - grammar/execution_director.md
     - grammar/tag_taxonomy.md
     - grammar/directorial_workflows.md
@@ -69,7 +69,7 @@ website:
           - text: "Overview"
             href: grammar/overview.qmd
           - href: grammar/conceptual_model.qmd
-          - href: grammar/block_rules.md
+          - href: grammar/block_rules.qmd
           - href: grammar/execution_director.md
           - href: grammar/tag_taxonomy.md
           - href: grammar/directorial_workflows.md

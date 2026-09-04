@@ -121,7 +121,7 @@ $$\text{[OPENING]} \equiv S_0 \implies S_1 = f(S_0 \mid \text{STAGING})$$
 
 ## 10. Related Directorial Specifications
 
-- [block_rules.md](../block_rules.md) — Macro-Block grammar, staging vs. execution phases, and orthogonality.
+- [block_rules.qmd](../block_rules.qmd) — Macro-Block grammar, staging vs. execution phases, and orthogonality.
 - [conceptual_model.qmd](../conceptual_model.qmd) — Conceptual model, first-frame anchor math ($S_0$), and state inheritance.
 - [aesthetic.md](aesthetic.md) — Static lookbook and sensory world-building preceding `[OPENING]`.
 - [execution.md](execution.md) — Dynamic execution timeline inheriting $S_0$ on Line 1.

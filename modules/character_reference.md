@@ -64,6 +64,6 @@ When directing large ensembles (4+ characters) or complex character sheets with 
 ## 6. Directorial Integration & Reference Exhibits
 
 - [intent.md](../grammar/macroblocks/intent.md) — Structural block specification for `[INTENT]` and reference tag isolation.
-- [block_rules.md](../grammar/block_rules.md) — Open Block registry and optional `[CHARACTERS]` block placement.
+- [block_rules.qmd](../grammar/block_rules.qmd) — Open Block registry and optional `[CHARACTERS]` block placement.
 - [seedance25_dialogue_script.md](../scripts/seedance25_dialogue_script.md) — Verified production script demonstrating `@actor1 as SAMIRA` and `@actor2 as FELIX` in production.
 

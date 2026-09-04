@@ -312,7 +312,7 @@ The documentation website is organized into five modular sections, with a centra
 The core state machine, block orthogonality rules, and directorial evaluation tools:
 
 - **[The Auteur Script Blueprint](grammar/conceptual_model.qmd)** ✅: Foundational state formulation, causal transitions, and the latent prior mental model.
-- **[Block Grammar & Orthogonality](grammar/block_rules.md)**: The 3 Core Pillars (Intent, Aesthetic, Execution) and the Block Extension Principle.
+- **[Block Grammar & Orthogonality](grammar/block_rules.qmd)**: The 3 Core Pillars (Intent, Aesthetic, Execution) and the Block Extension Principle.
 - **[Execution Engine & Directing](grammar/execution_director.md)**: Kinetic timeline directing, visual blocking zones, and line rhythms.
 - **[Tag Taxonomy](grammar/tag_taxonomy.md)**: 3-tier coordinate classification and Macro-Block vs. Sub-State tag roles.
 - **[Directorial Workflows](grammar/directorial_workflows.md)**: Script density profiles (Full, Concise, Tagless) for token and character constraints.

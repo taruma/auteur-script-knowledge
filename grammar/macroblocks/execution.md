@@ -79,7 +79,7 @@ Select the appropriate line density based on scene complexity:
 
 | Directorial Dimension | Dedicated Specification Document | Directorial Scope |
 |---|---|---|
-| **Macro-Block Rules & Grammar** | [block_rules.md](../block_rules.md) | 3 Core Pillars, Staging vs. Execution phases, and the Block Extension Principle. |
+| **Macro-Block Rules & Grammar** | [block_rules.qmd](../block_rules.qmd) | 3 Core Pillars, Staging vs. Execution phases, and the Block Extension Principle. |
 | **Directorial Theory & Staging** | [execution_director.md](../execution_director.md) | Screen geography (`Frame-L/C/R`, `FG/MG/BG`), 180° axis, Literal Over Literary performance translation, and the Repetition Mandate for continuity. |
 | **Tag Taxonomy & Hierarchy** | [tag_taxonomy.md](../tag_taxonomy.md) | 3-tier tag hierarchy overview, Macro-Block vs. Sub-State disambiguation, and tag routing. |
 | **Atomic Sub-State Grammar** | [substate_grammar.md](../substates/substate_grammar.md) | Single-dimension law, chaining syntax, and atomic tag standards. |
