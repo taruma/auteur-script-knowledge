@@ -14,15 +14,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### I. Framework & Theory (Auteur Script Specification)
 
 #### Changed
-- **[Theory / Block Grammar] Practitioner Narrative Refactor & Migration to QMD ([`grammar/block_rules.qmd`](grammar/block_rules.qmd))**:
-  - Migrated the document from Markdown (`.md`) to Quarto Markdown (`.qmd`), enabling full Quarto engine features, native callouts, and extension compatibility.
-  - Rewrote the document in Taruma's first-person practitioner voice mirroring *The Auteur Script Blueprint*, framing Macro-Blocks as cognitive tools for human working memory and mental staging before prompt submission.
-  - Structured the narrative around a 5-act progression: the "Wall of Text" collapse, the Staging vs. Action two-phase division, the five foundational containers, the Block Extension Principle (orthogonality), and the Open Block Principle.
-  - Added an abstract structural script skeleton with structural placeholders, providing creators with an immediate visual template without polluting Layer 1 theory with narrative examples.
-  - Re-anchored Macro-Blocks to the core thesis of coordinate fences for learned latent priors, eliminating invalid references to "deterministic scene execution."
-  - Decoupled the foundational 5-block baseline ($B \in \mathcal{B}_0$) from optional production module extensions ($B \in \mathcal{B}_{\text{ext}}$), delegating specialized module tables to Layer 4 (`modules/`).
-  - Integrated the native `.workflow-pipeline` visual renderer and connected grounded glossary popovers (`core_pillars`, `production_phases`, `phase_staging`, `phase_execution`, `block_intent`, `block_logic`, `block_aesthetic`, `block_opening`, `block_execution`, `macro_state`, `sub_state_tag`).
-  - Cascaded `.qmd` hyperlink updates across navigation manifests (`_quarto.yml`), the glossary trackback scanner, `README.md`, `index.qmd`, and companion specifications.
+- **[Theory / Block Grammar] Grammatical Contracts, Orthogonality & QMD Migration ([`grammar/block_rules.qmd`](grammar/block_rules.qmd))**:
+  - Refactored the document to serve as a seamless theoretical continuation of *The Auteur Script Blueprint*, eliminating redundant origin storytelling and focusing strictly on operational block mechanics.
+  - Formulated the 5 foundational Macro-Block contracts with explicit directorial responsibilities, syntactic structures, and strict negative boundaries to prevent inter-block information bleed.
+  - Added a dedicated Macro-Block vs. Sub-State Tag disambiguation matrix clarifying document-level structural containers versus beat-level inline tokens.
+  - Articulated the Block Extension Principle (orthogonality), detailing the mechanics of forward inheritance, zero restatement (anti-bloat), and non-contradiction via native visual pipeline rendering.
+  - Established the Open Block Principle ($B \in \mathcal{B}$) through the Phase Partition Law, isolating specialized production module registries in Layer 4 (`modules/`).
+  - Added an abstract structural script skeleton with structural placeholders for rapid visual reference.
+  - Migrated the specification from Markdown (`.md`) to Quarto Markdown (`.qmd`), cascading link updates across manifests, glossary trackbacks, and companion documents.
 - **[Documentation / Homepage Roadmap] Modular Knowledge Base Explorer & Verified Entry Point ([`index.qmd`](index.qmd))**:
   - Restructured the homepage modular explorer to reflect the 5 canonical sections matching the site navigation (Theory, Macro-Blocks, Sub-State Tags, Modules, Reference Scripts), linking directly to their respective landing hubs (`overview.qmd`).
   - Highlighted *The Auteur Script Blueprint* ([`grammar/conceptual_model.qmd`](grammar/conceptual_model.qmd)) and *Glossary* ([`grammar/glossary.qmd`](grammar/glossary.qmd)) as the author-verified (`✅`) foundations to read first, framing specialized coordinates and modules as active working drafts.
