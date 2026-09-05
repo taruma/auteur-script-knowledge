@@ -14,6 +14,9 @@ This document establishes the collaboration protocol, architectural evaluation l
 - **The `_dropbox/` Archive**:
   - Contains Taruma's early foundational essays, early articles, Seedance 2.5 research notes, and legacy chat histories.
   - **Status**: Read-only inspiration and reference archive. Materials in `_dropbox/` represent early exploratory drafts and **might be outdated** relative to the official `v0.1.0+` Knowledge Base in `grammar/`. **Never edit, delete, or overwrite files inside `_dropbox/`.**
+- **The `notes/` Scratchpad Directory**:
+  - Contains ongoing experimental observations, failure-mode notes, prompt test records, and collaborative brainstorming ledgers between Taruma and the AI Co-Architect.
+  - **Status**: Local laboratory workspace, **strictly gitignored by default** in `.gitignore` and excluded from Quarto builds. Never stage, commit, or publish files in `notes/` unless explicitly requested by Taruma.
 
 ---
 
@@ -147,6 +150,13 @@ When adding a verified production script exhibit:
    - Relative Markdown links to relevant `../grammar/macroblocks/*`, `../grammar/substates/*`, or `../modules/*` files.
    ```
 2. **Register Manifests**: Add to `scripts/rules_of_thumb.md`, `_quarto.yml` under `5. Reference Examples Gallery`, and `README.md`.
+
+### Workflow F: Laboratory Scratchpads & Experimental Notes (`notes/`)
+When collaborating on raw prompt experiments, failure-mode analysis, or early brainstorming:
+1. **Local Lab Ledger**: Record ongoing session insights, empirical observations, and candidate rules in `notes/scratchpad.md` (or topic-specific notes in `notes/`).
+2. **Git & Build Isolation**: Ensure `notes/` remains gitignored in `.gitignore` and excluded from Quarto compilation in `_quarto.yml`. Never stage, commit, or publish scratch notes unless Taruma explicitly requests promoting them into official documentation.
+3. **Low-Overhead Exploration**: In Scratchpad Mode, do NOT generate formal implementation plans, do NOT touch `CHANGELOG.md`, and do NOT modify active theory in `grammar/`. Focus on structured analytical breakdowns, coordinate diagrams, and empirical diagnostic logs.
+4. **Promotion to Specification**: When an experimental finding in `notes/` is validated and Taruma decides to incorporate it into the framework, transition to Workflow A/B/C to formally update `grammar/`, `_quarto.yml`, and `CHANGELOG.md`.
 
 ---
 

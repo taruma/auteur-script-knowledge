@@ -2,6 +2,7 @@
 # Local Reference & Archive (Never commit)
 # ==============================================================================
 _dropbox/
+notes/
 
 # ==============================================================================
 # Quarto Build Outputs, Previews & Temporary Caches
