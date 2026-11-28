@@ -107,7 +107,7 @@ To keep `[AESTHETIC]` operating as an efficient, machine-readable lookbook, stri
 
 ## 8. Related Directorial Specifications
 
-- [block_rules.md](../block_rules.md) — Macro-Block grammar, 3 pillars, and orthogonality principles.
+- [block_rules.qmd](../block_rules.qmd) — Macro-Block grammar, 3 pillars, and orthogonality principles.
 - [opening.md](opening.md) — First-frame still composition ($S_0$) inheriting `[AESTHETIC]` lookbook parameters.
 - [execution.md](execution.md) — Timeline execution engine referencing static lookbook anchors.
 - [token_mapping.md](../../modules/token_mapping.md) — Token dictionary formatting in `[AESTHETIC]` (`LOC01`, `EV01`).

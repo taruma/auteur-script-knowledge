@@ -87,11 +87,11 @@ This 2-part sequence demonstrates how to direct **multi-clip narrative continuit
 ### 2. The `[CONTINUITY PROTOCOL]` Block
 - **Pattern**: `[LOGIC]` is replaced in Part 2 by `[CONTINUITY PROTOCOL]`.
 - **Role**: Instructs the model's reasoning layer to lock Mark stage-left holding the paper down, Robert stage-right near the desk, and enforce continuous mechanical oscillation of the brass pendulum.
-- **Theory Connection**: See [video_continuation.md](../modules/video_continuation.md) and [block_rules.md](../grammar/block_rules.md).
+- **Theory Connection**: See [video_continuation.md](../modules/video_continuation.md) and [block_rules.qmd](../grammar/block_rules.qmd).
 
 ### 3. Elimination of Lookbook Bloat
 - **Pattern**: Part 2 omits redundant `[AESTHETIC]` and `[OPENING]` lookbook descriptions (such as palette and set architecture) because those details are already physically locked in the generated pixels of `@video1`.
-- **Theory Connection**: See the Block Extension Principle (Orthogonality) in [block_rules.md](../grammar/block_rules.md).
+- **Theory Connection**: See the Block Extension Principle (Orthogonality) in [block_rules.qmd](../grammar/block_rules.qmd).
 
 ### 4. Boundary State Handoff (`[STATE OUT]`)
 - **Pattern**: Part 1 concludes with: `[CAM 01] -> ... Mark freezes in place stage left, paper lowered to his hip -> Robert steps back slightly stage right -> <Wooden metronome clicking>`. Part 2 picks up from that exact physical configuration in Line 1.

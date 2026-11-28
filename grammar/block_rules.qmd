@@ -1,0 +1,186 @@
+---
+title: "Block Grammar & Orthogonality"
+subtitle: "Grammatical contracts, information boundaries, and the Block Extension Principle."
+filters:
+  - auteur
+---
+
+## From Blueprint to Grammar {#sec-from-blueprint}
+
+*How modular structural boundaries eliminate downstream prompt bloat and token attention drift.*
+
+In [The Auteur Script Blueprint](conceptual_model.qmd), we established that an Auteur Script partitions scene construction into static pre-production staging and dynamic sequential timeline beats:
+
+$$\text{STAGING} = \langle \text{INTENT}, \text{LOGIC}, \text{AESTHETIC}, S_0 \rangle$$
+$$S_n = f(S_{n-1} \mid \text{STAGING})$$
+
+Dividing a scene into [Phase 1: STAGING]{term="phase_staging"} and [Phase 2: EXECUTION]{term="phase_execution"} provides the architectural blueprint. But when you actually sit down to script a scene, a practical question arises: **how do we keep these containers from leaking into each other?**
+
+Without strict structural boundaries, prompts inevitably succumb to two common forms of generative friction:
+
+1. **Downstream Token Bloat**: Repeating wardrobe colors, architectural materials, and ambient lighting descriptions inside every line of `[EXECUTION]` burns precious token limits and crowds out nuanced character direction.
+2. **Attention Drift**: When static world descriptions are repeatedly restated alongside kinetic action lines, the generative model's attention mechanism often interprets the repeated tokens as a directive to mutate or re-render them—causing lighting to flicker, fabrics to change texture, and props to vanish across takes.
+
+Macro-Blocks solve this problem through **grammatical contracts** and **orthogonality**. Each block isolates a specific directorial responsibility, adheres to a standardized syntax format, and operates within a strict negative boundary that prevents information overlap.
+
+---
+
+## Block Syntax & Disambiguation {#sec-syntax-rules}
+
+At the document level, an Auteur Script is organized through clean formatting standards designed for rapid human pre-visualization and unambiguous model parsing:
+
+- **Block Header**: An uppercase label enclosed in square brackets on its own line (e.g., `[INTENT]`, `[LOGIC]`, `[AESTHETIC]`, `[OPENING]`, `[EXECUTION]`).
+- **Block Content**: Begins immediately on the line following the header. Content may be a single flowing sentence, a structured key-value list, a dense constraint paragraph, or beat-by-beat timeline lines depending on the block's operational contract.
+- **Separation**: Blocks must be separated by exactly one blank line.
+
+### Disambiguation: Macro-Blocks vs. Sub-State Tags {#sec-disambiguation}
+
+To direct with precision, maintain a clear distinction between the two structural tiers of the framework:
+
+| Directorial Dimension | Macro-Blocks ($B \in \mathcal{B}$) | Sub-State Tags ($\tau \in \mathcal{T}$) |
+|---|---|---|
+| **Structural Scope** | Document-level structural containers | Line-level coordinate tokens |
+| **Placement** | Standalone section headers | Chained inline inside `[EXECUTION]` lines |
+| **Canonical Set** | `[INTENT]`, `[LOGIC]`, `[AESTHETIC]`, `[OPENING]`, `[EXECUTION]` | `[CAM]`, `[ACT]`, `[DIAL]`, `[AUDIO]`, `[BLOCK]`, `[LIGHT]`, `[PROP]` |
+| **Operational Role** | Partitions the stage into isolated functional layers | Layers simultaneous physical and optical dimensions within a beat |
+| **Omissibility** | Invariant architectural scaffold; baseline blocks are preserved | Cognitive shorthand for the director; can be stripped for character limits |
+
+---
+
+## The 5 Block Contracts: Scope & Negative Boundaries {#sec-block-contracts}
+
+Each of the five foundational Macro-Blocks ($B \in \mathcal{B}_0$) operates under an explicit **functional contract**: its parent pillar, its syntactic structure, its directorial objective, and its strict negative boundary.
+
+| Macro-Block | Parent Pillar & Phase | Syntactic Structure | Directorial Responsibility | Strict Negative Boundary (What It NEVER Touches) |
+|---|---|---|---|---|
+| **[[INTENT]]{term="block_intent"}** | Intent / Staging | Exactly 1 flowing sentence (25–50 words) | The creative North Star: format, genre tone, setting container, primary subjects, and dramatic stakes. | **No technical camera moves, shot lists, or play-by-play actions.** |
+| **[[LOGIC]]{term="block_logic"}** | Intent / Staging | Exactly 1 dense paragraph (30–65 words, zero bullets) | The invariant anchor: spatial permanence, 180° line of action, prop hand-allocation, and physical continuity. | **No meta-prompt instructions, shot counts, formatting commentary, or aesthetic styling.** |
+| **[[AESTHETIC]]{term="block_aesthetic"}** | Aesthetic / Staging | Structured `Label: Value` lines (4–7 lines) | The sensory lookbook: medium/texture, color palette, lighting ratios, location materials, wardrobe, and baseline acoustics. | **No kinetic actions, chronological events, or timeline progression.** |
+| **[[OPENING]]{term="block_opening"}** | Aesthetic / Staging | Single descriptive paragraph (zero bracketed tags) | The frozen starting canvas ($S_0$): shot size, camera height, horizontal subject placement (`frame-left/right`), depth planes, and garment drape at $t = 0$. | **No off-screen subjects, no motion verbs, and no state transitions ($A \to B$).** |
+| **[[EXECUTION]]{term="block_execution"}** | Execution / Rolling | One [Macro-State]{term="macro_state"} per line, chained with `->` | The dynamic timeline engine: beat-by-beat camera optics, physical performance, dialogue, and sound ($S_1 \dots S_n$). | **No restating static lookbook parameters, wardrobe colors, or room descriptions already locked in Staging.** |
+
+---
+
+## The Block Extension Principle (Orthogonality) {#sec-orthogonality}
+
+The central operational rule governing Macro-Blocks is **orthogonality**: each block extends the context established in preceding blocks without redundant duplication or silent contradiction.
+
+:::: {.workflow-pipeline}
+
+::: {.pipeline-node}
+[[INTENT]]{.pipeline-node-title}  
+[Global Why]{.pipeline-node-sub}
+:::
+
+[➔]{.pipeline-arrow}
+
+::: {.pipeline-node}
+[[LOGIC]]{.pipeline-node-title}  
+[Physical Laws]{.pipeline-node-sub}
+:::
+
+[➔]{.pipeline-arrow}
+
+::: {.pipeline-node}
+[[AESTHETIC]]{.pipeline-node-title}  
+[Sensory World]{.pipeline-node-sub}
+:::
+
+[➔]{.pipeline-arrow}
+
+::: {.pipeline-node}
+[[OPENING]]{.pipeline-node-title}  
+[Canvas Anchor $S_0$]{.pipeline-node-sub}
+:::
+
+[➔]{.pipeline-arrow}
+
+::: {.pipeline-node}
+[[EXECUTION]]{.pipeline-node-title}  
+[Timeline $S_1 \dots S_n$]{.pipeline-node-sub}
+:::
+
+::::
+
+In mathematics, two vectors are orthogonal when they describe completely independent dimensions. In an Auteur Script, orthogonality enforces that **no two blocks govern the same informational dimension**:
+
+### 1. Forward Inheritance
+Context established in an earlier block automatically cascades forward across the entire scene:
+- If `[AESTHETIC]` locks a character's wardrobe as a *charcoal wool trench coat*, that trench coat is assumed active on every frame of `[OPENING]` and throughout `[EXECUTION]`.
+- If `[LOGIC]` establishes that *brass keys remain in the protagonist's right hand across cuts*, every execution line inherits that physical hand-allocation without needing to restate it.
+
+### 2. Zero Redundancy (The Anti-Bloat Law)
+Never restate static parameters across downstream blocks:
+- **`[OPENING]` does not repeat `[AESTHETIC]`**: If lighting ratios and wardrobe are locked in `[AESTHETIC]`, `[OPENING]` focuses strictly on camera framing, subject spatial coordinates (`frame-left`, `frame-right`), and immediate physical drape in that starting frame.
+- **`[EXECUTION]` does not repeat Staging**: Execution lines command state transitions ($\Delta S$), directing only what *mutates*. Wasting token space reminding the model that the room has wooden floors or that the lighting is moody degrades prompt efficiency and distracts the model's visual planning layer.
+
+### 3. Non-Contradiction
+A downstream block must never silently override an upstream constraint:
+- If `[AESTHETIC]` establishes a rainy exterior at night, `[OPENING]` cannot casually frame bright golden sunlight unless `[LOGIC]` explicitly defines an in-world supernatural anomaly.
+- If a parameter must change during the scene, that change belongs in `[EXECUTION]` as an explicit state transformation (e.g., `[LIGHT] Desk lamp switches off -> room plunges into deep shadow`).
+
+---
+
+## Abstract Structural Skeleton {#sec-skeleton}
+
+To see how these five contracts assemble into a complete, non-redundant script without narrative distraction, consider this structural blueprint:
+
+```text
+[INTENT]
+Create a [Format/Genre] scene set in [Macro-Setting], featuring [Characters] [Core Stakes/Action].
+
+[LOGIC]
+Maintain [spatial/axis invariant]. Enforce [prop permanence and hand allocation]. Preserve [lighting/environmental consistency] across all cuts.
+
+[AESTHETIC]
+Medium: [Film stock, lens characteristics, visual texture]
+Palette: [Dominant hues, shadow tones, contrast ratio]
+Lighting: [Base illumination quality, key light angle, practical sources]
+Location: [Primary physical surfaces, architectural materials, era]
+Wardrobe: [Character garments, silhouettes, fabric textures]
+Audio: [Persistent room tone, environmental drone, ambient sound bed]
+
+[OPENING]
+[Shot size, camera angle, and lens perspective] framing [Subject coordinates: frame-left/center/right, depth planes] in [initial frozen posture and prop grip], with [practical lighting assembly and immediate set dressing].
+
+[EXECUTION]
+[CAM] [Initial setup inheriting from S0] -> [ACT] [Physical action] -> [DIAL] Character: "Line." -> [AUDIO] [Contact sound]
+[CAM] [Persisted or new angle] -> [ACT] [Choreography shift] -> [AUDIO] [Diegetic foley]
+[CAM] [Coverage angle] -> [ACT] [Terminal action or reaction] -> [AUDIO] [Resolving sound]
+```
+
+---
+
+## The Open Block Principle ($B \in \mathcal{B}$) {#sec-open-block}
+
+The five baseline blocks form the default set $\mathcal{B}_0 = \{\text{INTENT}, \text{LOGIC}, \text{AESTHETIC}, \text{OPENING}, \text{EXECUTION}\}$. However, Auteur Script is an **open grammar** ($B \in \mathcal{B}$).
+
+When directing complex or specialized production workflows, you can declare custom Macro-Blocks, provided they adhere to the **Phase Partition Law**:
+
+$$\mathcal{B} = \mathcal{B}_{\text{staging}} \cup \mathcal{B}_{\text{execution}}, \quad \mathcal{B}_{\text{staging}} \cap \mathcal{B}_{\text{execution}} = \emptyset$$
+
+Every custom block must belong unambiguously to either **Phase 1: STAGING** (static context before rolling) or **Phase 2: EXECUTION** (kinetic progression across screen time):
+
+- **Staging Extensions** (Phase 1):
+  - `[CHARACTERS]` — Dedicated multimodal reference binding for large ensemble casts (see [Character Reference Module](../modules/character_reference.md)).
+  - `[CONTINUITY PROTOCOL]` — Explicit boundary inheritance matching the final frame of prior video clips (see [Video Continuation Module](../modules/video_continuation.md)).
+  - `[STAGE]` / `[REFERENCE]` — Multi-set floorplans, spatial maps, or architectural schematics.
+- **Execution Variants** (Phase 2):
+  - `[SHOTLIST]` — Numbered multi-camera coverage for traditional production breakdowns.
+  - `[TIMELINE]` / `[BEATS]` — Alternative temporal containers for rhythm-focused sequences or animatic pre-visualization.
+
+As long as an extension block respects its phase assignment and enforces orthogonality with neighboring containers, it integrates cleanly into the Auteur Script state machine.
+
+---
+
+## Next Steps {#sec-spec-directory}
+
+With the structural contracts and orthogonality principles established, explore the dedicated 1-to-1 specifications for each container, or proceed to the dynamic execution engine:
+
+- **Macro-Block Specifications**: For comprehensive field structures, word budgets, anti-patterns, and repair recipes, consult the dedicated guides in [`grammar/macroblocks/`](macroblocks/overview.qmd):
+  - [intent.md](macroblocks/intent.md) — High-level creative goal, emotional tone, and narrative stakes.
+  - [logic.md](macroblocks/logic.md) — Spatial permanence, physical boundaries, and invariant guardrails.
+  - [aesthetic.md](macroblocks/aesthetic.md) — Structured key-value lookbook (palette, lighting, sound, wardrobe).
+  - [opening.md](macroblocks/opening.md) — Composed first-frame starting anchor ($S_0$) freezing spatial layout.
+  - [execution.md](macroblocks/execution.md) — Dynamic state-transition pipeline chaining coordinate tags with `->`.
+- **Dynamic Timeline Directing**: To see how coordinate tags sequence camera optics, physical performance, and audio across rolling screen time, proceed to [Execution Engine & Directing](execution_director.md).

@@ -105,7 +105,7 @@ Maintain absolute spatial symmetry, centered compositions, and eye-level camera 
 
 ## 8. Related Directorial Specifications
 
-- [block_rules.md](../block_rules.md) — Macro-Block grammar, 3 pillars, and orthogonality principles.
+- [block_rules.qmd](../block_rules.qmd) — Macro-Block grammar, 3 pillars, and orthogonality principles.
 - [intent.md](intent.md) — Narrative stakes, global format, and objective function ($J$).
 - [aesthetic.md](aesthetic.md) — Sensory world-building, lookbook, and static state space ($\Omega$).
 - [script_supervisor_audit.md](../script_supervisor_audit.md) — Pre-flight audit lenses, scene topologies, and repair recipes.

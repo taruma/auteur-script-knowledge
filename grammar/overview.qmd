@@ -56,7 +56,7 @@ To understand how these concepts operate together on a production level, explore
 | Chapter | Directorial Topic | Core Focus & Key Takeaway |
 |---|---|---|
 | **01. [The Auteur Script Blueprint](conceptual_model.qmd)** | State Math & Timeline Logic | Formulates the $S_n = f(S_{n-1} \mid \text{STAGING})$ state engine and causal transition mechanics. |
-| **02. [Block Grammar](block_rules.md)** | 3 Pillars & Orthogonality | Establishes the 3 Core Pillars (Intent, Aesthetic, Execution) and the Block Extension Principle. |
+| **02. [Block Grammar](block_rules.qmd)** | 3 Pillars & Orthogonality | Establishes the 3 Core Pillars (Intent, Aesthetic, Execution) and the Block Extension Principle. |
 | **03. [Execution Engine](execution_director.md)** | Timeline Execution | Governs beat-by-beat directing, vector pacing, and line rhythms inside `[EXECUTION]`. |
 | **04. [Tag Taxonomy](tag_taxonomy.md)** | Coordinate Organization | Explains the 3-tier coordinate structure and disambiguates Macro-Blocks from Sub-State tags. |
 | **05. [Directorial Workflows](directorial_workflows.md)** | Pre-Visualization Cycles | Demonstrates the iterative mental staging loop (Intent $\to$ Staging $\to$ Directing $\to$ Audit). |
