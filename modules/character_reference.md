@@ -1,69 +1,37 @@
 ---
-title: "Character Reference Binding"
+title: "Reference assets"
 ---
 
-## 1. Activation & Scope
+## Name the asset and its job {#sec-bind}
 
-- **Status**: Inactive by default.
-- **Activation Command**: Activated strictly upon explicit user command (e.g., *"Use character reference mapping"*, *"Bind actor references"*, *"Include multimodal character mapping"*).
-- **Scope**: Governs how reference tags (`@actor`, `@image`, `@audio`) are assigned, bound to narrative personas, and structured within the script without contaminating downstream prompt blocks.
+A [reference binding]{term="reference_binding"} gives a person or asset a name in Staging. The syntax pattern `@image1 as Name (voice: @audio1)` pairs appearance with a voice. The name is enough for later action or dialogue.
 
----
+Use a short binding in Intent or a separate `[REFERENCES]` section for a collection. State which properties the reference supplies. A face, a jacket, a pose and an initial composition are four different decisions even if they share an image.
 
-## 2. Reference Binding Syntax in `[INTENT]`
+## Read a reference list {#sec-scope}
 
-Bind multimodal assets directly to character personas exclusively in the opening definition:
+In [*Incompleteness*, Part 2](../scripts/no-taste.qmd#part-2), the first two images represent the two people. Image 3 sets the starting composition. Image 4 supplies the headland and clothing, while 5 and 6 give wardrobe detail. The audio sets cadence and coastal sound without asking for a replay of the prior conversation.
 
-- **Format**: `@actor1 as NAME, [brief profession / archetype / trait]` (or `@image1 as NAME...`)
-- **Examples**:
-  - `@actor1 as SAMIRA, an exhausted artist hiding deep depression`
-  - `@actor2 as FELIX, her gentle, reliable long-time friend`
-  - `@image1 as MARK (voice: @audio1), a frustrated junior mathematics professor`
-- **Mandate**: Always assign a concrete character name and a clear profession, archetype, or role to every referenced material.
+Try hiding the references and reading `S1`. You can still picture where Mark stands. Now restore the list. Which details require the actual files? A copied script preserves names and responsibilities. Sharing it does not transfer the assets.
 
----
+## Resolve a disagreement between references {#sec-ownership}
 
-## 3. Strict Scope Rule: Tag Isolation in `[INTENT]` Only
+A photograph of a coat inevitably contains a pose, a camera angle and a background. Which of those did you mean to borrow? This becomes a real question when several images show the same person.
 
-- **Intent-Only Declaration**: Use `@actor` / `@image` tags **exclusively** inside `[INTENT]`.
-- **Downstream Usage**: In all subsequent blocks—`[LOGIC]`, `[AESTHETIC]`, `[OPENING]`, and `[EXECUTION]`—refer to characters strictly by their **established character names** (e.g., `Samira`, `Felix`, `Mark`, `Robert`).
-- **Never Repeat Reference Tags**: Never write `@actor1` or `@actor2` inside `[LOGIC]`, `[AESTHETIC]`, `[OPENING]`, or `[EXECUTION]`. Once bound in `[INTENT]`, the name is the sole canonical identifier across the entire script.
+| Decision in Part 2 | Reference to inspect | What remains free |
+|---|---|---|
+| Who is Mark? | Image 1 | The stance needed in this scene |
+| Where do the two people start in the frame? | Image 3 | Later views and movement |
+| What is on the inland side of the headland? | Image 4 | The camera angle on the observatory |
+| Which coat and lanyard details belong to Mark? | Image 6 | The crop and pose of the wardrobe image |
+| How does the conversation sound? | Audio 1 | The new words |
 
----
+If two pictures disagree about the direction Mark is facing, begin with the job assigned to each picture. A wardrobe image can supply a collar without also deciding his eyeline. If two references really do claim the same job, make that choice explicit in Staging.
 
-## 4. Placement Standards
+### Try a replacement
 
-Reference declarations can be structured in one of two ways based on scene complexity:
+Imagine changing only the picture that supplies Mark’s coat. Trace the later mentions of the knit, the open coat and his pockets at the end of Part 2. A coat without usable pockets would change a performance decision. His identity and the position of the cliff can remain intact.
 
-### Standard Approach (Inline in `[INTENT]`)
-For standard scenes (1–3 characters), embed bindings directly into the flowing introductory sentence of `[INTENT]`:
-`[INTENT] Create a cinematic drama scene featuring @actor1 as SAMIRA, an exhausted painter, and @actor2 as FELIX, her loyal studio partner, inside a rain-soaked laundromat...`
+When moving material between drafts, check the bindings again. The number in a handle is local to the reference list. In Execution, use the established name so a reader can follow the action with the images closed.
 
-### Dedicated Block Approach (`[CHARACTERS]` or `[REFERENCES]`)
-When directing large ensembles (4+ characters) or complex character sheets with distinct reference attributes, insert a dedicated block **before** `[AESTHETIC]` or `[OPENING]`:
-
-```
-[CHARACTERS]
-@actor1 as EVAN: 30s explorer, weathered features, weary posture.
-@actor2 as FELIX: 20s scholar, wire-rimmed glasses, gentle demeanor.
-@image1 as THE BEAST: Colossal petrified skeletal stag with obsidian antlers.
-```
-*(Even when using a `[CHARACTERS]` block, downstream blocks `[LOGIC]`, `[AESTHETIC]`, `[OPENING]`, and `[EXECUTION]` must use only the character names `Evan`, `Felix`, `The Beast`).*
-
----
-
-## 5. Multimodal Assignment Rules
-
-1. **One Explicit Role Per Material**: Assign each reference material to exactly one narrative subject. Do not overload a single asset across multiple active characters.
-2. **Cardinality Alignment**: A single-person reference image must represent only one person on screen. Use multi-person references only when the reference image itself depicts an established group.
-3. **Preserve User Reference Labels**: Never alter user-supplied reference identifiers (e.g., if user writes `@actor1`, preserve `@actor1` exactly).
-4. **Declaration of Unused Materials**: If multiple reference assets are provided but only a subset are active in the scene, list unused assets under an `[Unused Materials]` block or footnote to prevent downstream AI hallucination.
-
----
-
-## 6. Directorial Integration & Reference Exhibits
-
-- [intent.md](../grammar/macroblocks/intent.md) — Structural block specification for `[INTENT]` and reference tag isolation.
-- [block_rules.qmd](../grammar/block_rules.qmd) — Open Block registry and optional `[CHARACTERS]` block placement.
-- [seedance25_dialogue_script.md](../scripts/seedance25_dialogue_script.md) — Verified production script demonstrating `@actor1 as SAMIRA` and `@actor2 as FELIX` in production.
-
+For a clip that also determines the starting moment, see [scene continuation](video_continuation.md).

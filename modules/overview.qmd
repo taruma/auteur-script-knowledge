@@ -1,35 +1,23 @@
 ---
-title: "Production Modules Overview"
-subtitle: "Operational extensions for real-world studio setups, multimodal bindings, and token dictionaries."
-filters:
-  - auteur
+title: "Creative workflows"
 ---
 
-While the core theory and Macro-Block architecture remain universal and platform-agnostic, real-world studio productions frequently require specialized operational tooling—such as binding image assets to character names, compressing repetitive wardrobe descriptions into short tokens, or bridging multi-clip timeline continuations.
+A script can begin as a line in a notebook. The same words can later become a complete scene, a reading copy, or a starting point for another shot. Choose the task closest to your next decision.
 
-**Production Modules** provide these capabilities as modular, decoupled extensions. They plug into the standard 5-Block framework without cluttering or altering the underlying state mathematics.
+- [Find a starting point](../grammar/directorial_workflows.md) in a voice, image, ending or world.
+- [Bind references](character_reference.md) to people, objects and sound.
+- [Name a recurring look](token_mapping.md) and follow it through a montage.
+- [Make a second edit](editing.qmd) by leaving something out or selecting one dimension.
+- [Prepare a Tagless copy](tagless.qmd) for a shorter reading.
+- [Direct a point of view](pov.qmd) as it moves through a space.
+- [Continue a scene](video_continuation.md) from a clip, a still or a target ending.
 
----
+Each workflow leaves the original script available for comparison. The [language reference](../grammar/block_rules.qmd) describes the forms they share.
 
-## 1. Decoupled Architecture & Opt-in Model
+## A second pass with another reader {#sec-partner}
 
-All production modules operate under strict governance rules to prevent prompt drift and keep workflows clean:
+Give someone just the [opening of *Museum Heist*](../grammar/macroblocks/opening.md) and ask them to draw a frame. Then give them the last line. At what point did they realize where Robert was sitting?
 
-1. **Inactive by Default**: Modules are never loaded automatically. They are activated strictly upon explicit creator command (e.g., *"Bind character references"*, *"Use Seedance syntax"*, *"Generate continuation script"*).
-2. **Platform-Agnostic Core Preservation**: Operational extensions override syntax or add mapping dictionaries, but they never modify the foundational Staging vs. Execution state logic ($S_n = f(S_{n-1} \mid \text{STAGING})$).
-3. **Strict Downstream Isolation**: Reference tags (like `@actor1`) are bound exclusively in `[INTENT]`. Downstream execution blocks use canonical character names to keep timeline writing natural.
+Try the same exercise with the full script in front of them. They now know the answer from Staging. Ask them to mark the cue where the *audience* learns it. A collaborator needs enough information to protect a surprise they already know about.
 
----
-
-## 2. Production Modules Directory
-
-Consult the dedicated documentation for each production module:
-
-| Module Name | Operational Scope | Activation Command Example | Specification Link |
-|---|---|---|---|
-| **Character Reference Binding** | Maps multimodal assets (`@actor`, `@image`, `@audio`) to concrete narrative personas. | *"Bind actor references"* | [character_reference.md](character_reference.md) |
-| **Seedance 2.5 Syntax Overrides** | Replaces standard tags with native inline delimiters (`{dialogue}`, `<sfx>`) for Seedance engines. | *"Use Seedance 2.5 syntax"* | [seedance25_syntax.md](seedance25_syntax.md) |
-| **Aesthetic Token Mapping** | Compresses long recurring lookbook definitions into shorthand tokens (`LOC01`, `PAL01`). | *"Use token mapping dictionary"* | [token_mapping.md](token_mapping.md) |
-| **Multi-Clip Video Continuation** | Handles continuity handoffs and state inheritance across successive video generation clips (`@video1`). | *"Setup video continuation pipeline"* | [video_continuation.md](video_continuation.md) |
-
-These modules ensure that as new AI video models introduce custom delimiters or reference capabilities, you can adapt your operational workflow immediately without discarding your pre-visualization discipline.
+If the two readings disagree, you have somewhere specific to start. Compare the room description, the frame edge and the pullback before rewriting the whole scene.

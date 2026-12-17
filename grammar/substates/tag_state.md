@@ -1,56 +1,21 @@
 ---
-title: "STATE — Boundary Locks"
+title: "Boundary conditions"
 ---
 
-**Coordinate Category**: Boundary Continuity & State Locking  
-**Status**: Specialized Precision Coordinate
+`[STATE IN]` and `[STATE OUT]` identify conditions at the entrance and exit of an interval. These are dedicated forms. The text supplies the condition and the subject it applies to.
 
----
+Read this as a syntax pattern with three placeholders.
 
-## 1. Purpose & Functional Role
+```{.macro-state title="Syntax pattern"}
+[STATE IN] starting condition -> [ACT] intervening action -> [STATE OUT] ending condition
+```
 
-`[STATE IN]` and `[STATE OUT]` explicitly declare the starting and terminal physical coordinates of a Macro-State beat. They act as hard continuity locks during complex physical transitions, prop exchanges, or emotional turning points.
+The two ends express what should hold. The intervening action describes how it can change. If the conditions differ, the reader still has to account for that difference.
 
----
+A [continuity section](../../modules/video_continuation.md) can describe a connection between clips at document level.
 
-## 2. Specification: `[STATE IN]`
+## Test the join from both sides {#sec-join}
 
-`[STATE IN]` captures the visible baseline condition of characters, postures, or props at the immediate beginning of a line before any new kinetic action occurs.
+In [*Under the Glass*, Part 2](../../scripts/under-the-glass.qmd#part-2), read the end of `S6` and the beginning of `S7`. Natalie needs two arms to receive Qubit. The keys have just gone into her pocket. You can describe the same condition from either side of the join. At the end of the transfer the keys are stowed. At the beginning of the next movement her hands are available.
 
-- **Placement**: Placed at the front of the Macro-State chain, immediately following `[CAM]` or `[AXIS]`.
-- **Function**: Re-anchors subtle continuity markers inherited from the previous line.
-- **Example Usage**:
-  - `[CAM 02] -> [STATE IN] Evan facing ocean, shoulders rigid -> [ACT] Evan lowers arms...`
-  - `[CAM 01] [AXIS] screen-left [STATE IN] Robert's hand resting on window frame -> [ACT] Robert turns...`
-
----
-
-## 3. Specification: `[STATE OUT]`
-
-`[STATE OUT]` locks the resulting physical configuration, posture, and prop placement at the conclusion of a Macro-State line.
-
-- **Placement**: Placed toward the end of the Macro-State chain, immediately preceding terminal audio cues.
-- **Function**: Provides an unambiguous, explicit handoff state for the next Macro-State line ($S_{n+1}$) to inherit.
-- **Example Usage**:
-  - `... -> [ACT] Robert slides brass weight down -> [STATE OUT] Robert's thumb poised over pendulum tip`
-  - `... -> [ACT] Mark lowers the paper to his thigh -> [STATE OUT] Mark standing taut, shoulders dropping`
-
----
-
-## 4. When to Deploy Boundary States
-
-Do not force `[STATE IN]` or `[STATE OUT]` on simple, single-subject beats. Deploy them specifically when:
-1. A prop changes hands between characters.
-2. A character undergoes a major posture change (standing $\to$ collapsing $\to$ seated).
-3. An emotional turning point requires precise visual stillness before a cut.
-
----
-
-## 5. Related Directorial Theory & Coordinates
-
-- [substate_grammar.md](substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
-- [tag_taxonomy.md](../tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
-- [conceptual_model.qmd](../conceptual_model.qmd) — Mathematical state transitions ($S_n = f(S_{n-1})$) and state inheritance.
-- [tag_trans.md](tag_trans.md) — In-camera continuous transitions and match cuts.
-- [video_continuation.md](../../modules/video_continuation.md) — Multi-clip video continuation protocol relying on boundary state handoffs.
-
+The source achieves this with actions. An explicit boundary could draw a collaborator’s attention to a condition worth checking across two separately written sections. It cannot perform the missing action. If the key ring were still in her palm, someone would need to decide what happens to it.

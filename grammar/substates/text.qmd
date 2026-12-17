@@ -1,0 +1,19 @@
+---
+title: "On-screen text"
+---
+
+The pattern `【text】` marks [visible words]{term="onscreen_text"} in the image. Compare the inscription with the instructions on either side of it in [*The Grand Continental*](../../scripts/the-grand-continental.qmd), `S9.2–S9.4`.
+
+```{.text title="The Grand Continental" source-id="script-9e58b61c-7652-4472-b1a7-1685bcea812a" cue="S9.2-4"}
+[ACT] Warm sunlight illuminates a gilded, hand-painted 1850s parchment title card pinned to the sage velvet seat -> 【THE GRAND CONTINENTAL】 -> [ACT] Hand-drawn ink flourishes curl outward around the serif lettering while a tiny wax seal stamps the bottom corner
+```
+
+The central cue gives only the words. The parchment and ink flourishes are separate visual decisions. The words can be revised without changing how the card appears. For words heard instead, see [voice and delivery](tag_dialogue.md).
+
+## What would have to change in translation? {#sec-reading-time}
+
+In the source line the seat and paper are already in the picture when the inscription appears. A later flourish moves, and a wax seal lands with a sound at [`S9.5`](../../scripts/the-grand-continental.qmd#auteur-1-S9.5).
+
+Imagine a version with a longer title. Selecting the inscription gives you exactly the words to replace. It leaves the illustrated card, the scale of the view and the thud intact. Now consider the lettering. Will it fit on the paper? Can you finish reading before your attention goes to the stamp?
+
+This is a small example of the difference between the scope of an edit and the [decisions it affects](../../modules/editing.qmd#sec-restore).

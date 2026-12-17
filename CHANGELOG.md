@@ -14,29 +14,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### I. Framework & Theory (Auteur Script Specification)
 
 #### Changed
-- **[Theory / Block Grammar] Grammatical Contracts, Orthogonality & QMD Migration ([`grammar/block_rules.qmd`](grammar/block_rules.qmd))**:
-  - Refactored the document to serve as a seamless theoretical continuation of *The Auteur Script Blueprint*, eliminating redundant origin storytelling and focusing strictly on operational block mechanics.
-  - Formulated the 5 foundational Macro-Block contracts with explicit directorial responsibilities, syntactic structures, and strict negative boundaries to prevent inter-block information bleed.
-  - Added a dedicated Macro-Block vs. Sub-State Tag disambiguation matrix clarifying document-level structural containers versus beat-level inline tokens.
-  - Articulated the Block Extension Principle (orthogonality), detailing the mechanics of forward inheritance, zero restatement (anti-bloat), and non-contradiction via native visual pipeline rendering.
-  - Established the Open Block Principle ($B \in \mathcal{B}$) through the Phase Partition Law, isolating specialized production module registries in Layer 4 (`modules/`).
-  - Added an abstract structural script skeleton with structural placeholders for rapid visual reference.
-  - Migrated the specification from Markdown (`.md`) to Quarto Markdown (`.qmd`), cascading link updates across manifests, glossary trackbacks, and companion documents.
-- **[Documentation / Homepage Roadmap] Modular Knowledge Base Explorer & Verified Entry Point ([`index.qmd`](index.qmd))**:
-  - Restructured the homepage modular explorer to reflect the 5 canonical sections matching the site navigation (Theory, Macro-Blocks, Sub-State Tags, Modules, Reference Scripts), linking directly to their respective landing hubs (`overview.qmd`).
-  - Highlighted *The Auteur Script Blueprint* ([`grammar/conceptual_model.qmd`](grammar/conceptual_model.qmd)) and *Glossary* ([`grammar/glossary.qmd`](grammar/glossary.qmd)) as the author-verified (`✅`) foundations to read first, framing specialized coordinates and modules as active working drafts.
-  - Re-anchored the "Where to Start" onboarding sequence with a step-by-step reading flow.
+
+- Aligned the [language reference](grammar/block_rules.qmd) with Auteur Script v0.4.0. A sketch can start with one gesture. The expanded form separates Staging from Execution and gives speech, Foley, music and visible text independent forms.
+- Revised the [Blueprint](grammar/conceptual_model.qmd) and [Glossary](grammar/glossary.qmd) to cover creative editing, camera identity, ordered cues and the different kinds of continuity. Both revisions await author review.
+- Separated [directing choices](grammar/execution_director.md) from the grammar. New [workflows](modules/overview.qmd) show how to keep the source while comparing cuts and continuing scenes.
+- Restored the practitioner’s account of [thinking through tags](grammar/conceptual_model.qmd#sec-why-tags). The [first-frame study](grammar/macroblocks/opening.md#sec-frame-study) and [camera vocabulary](grammar/substates/tag_cam.md#sec-camera-vocabulary) follow one reveal from a still image into motion.
+- Added exercises in staging, performance, sound and continuity. [Follow one interrupted drink through five review lenses](grammar/script_supervisor_audit.md#sec-worked-review), [trace the effects left in a camera instruction](modules/editing.qmd#sec-left-behind), or [compare two descriptions of the same movement](modules/video_continuation.md#sec-overlap).
 
 ### II. Documentation Website (Quarto Platform & Extension)
 
-#### Added
-- **[Interactive Annotations / Homepage] Grounded Glossary Terms ([`index.qmd`](index.qmd))**:
-  - Integrated interactive glossary term spans across the homepage hero prologue, workflow pipeline diagram, macro-block callout containers, and foundational directorial principles.
-  - Enabled instant popover definitions for first-time visitors for core concepts (`latent_priors`, `auteur_script`, `coordinate_fences`, `phase_staging`, `phase_execution`, the 5 macro-blocks, `macro_state`, `physical_baggage`, and `diagnostic_ledger`).
+#### Changed
 
-#### Removed
-- **[CSS / Cleanup] Unused Card Explorer Styles (`custom.css`)**:
-  - Purged unused `.kb-card` styles and related classes to eliminate dead CSS rules and keep the stylesheet lean.
+- Embedded seven clips and two films in the [gallery](scripts/overview.qmd) and on their script pages. Each part of [Under the Glass](scripts/under-the-glass.qmd) and [Incompleteness](scripts/no-taste.qmd) starts at a matching moment in the film. *Incompleteness* keeps its original URL under the working title *No Taste*. *The Grand Continental* remains a script-only study.
+- Reorganized navigation around [a first scene](start/first-scene.qmd), the reference, craft and practice. The [gallery](scripts/overview.qmd) now includes fifteen original scripts across ten selections, with footage alongside the scripts when available.
+- Added addresses and inline highlighting to the visual reader, expanded glossary backlinks across sections, and redirected retired guides. The history below describes earlier editions.
+- Gave [Macro-State excerpts](grammar/conceptual_model.qmd#sec-timeline-decomposition) their own reader. Each Sub-State keeps its source address, including in [filtered copies](modules/editing.qmd). Switch to the original line or copy it without labels added by the reader.
 
 ---
 

@@ -1,58 +1,28 @@
 ---
-title: "AUDIO / SFX — Tactile Foley"
+title: "Foley and physical sound"
 ---
 
-**Coordinate Category**: Diegetic Foley, Physical Impacts & Sound Design  
-**Status**: Primary Core Triad Coordinate
+The pattern `<sound>` marks a [Foley cue]{term="foley"}. The angle brackets enclose the complete sound description. A breath, contact noise or change in ambience can take its own place in the chain.
 
----
+In [*Edges in the Wind*](../../scripts/edges-in-the-wind.qmd), `S14.3` carries the change in what we hear as the skater recedes.
 
-## 1. Purpose & Functional Role
+```{.text title="Edges in the Wind" source-id="script-example-edges-in-the-wind" cue="S14.3"}
+<sustained carving blade hiss fading into howling alpine wind>
+```
 
-`[AUDIO]` and `[SFX]` direct concrete physical sound effects, mechanical prop interactions, environmental foley, and tactile impacts. They anchor the visual physics on screen with precise auditory realism.
+The sound has a time in the scene. The [lookbook](../macroblocks/aesthetic.md) can describe the overall acoustic environment. [Spoken words](tag_dialogue.md) and [music](tag_music.md) have separate forms.
 
----
+## Listen for distance {#sec-distance}
 
-## 2. Formatting & Syntax Rules
+In [*Edges in the Wind*](../../scripts/edges-in-the-wind.qmd), the sound changes even though the camera keeps the same identity.
 
-- **Tags**: Use `[AUDIO]` or `[SFX]` interchangeably for diegetic sound effects.
-- **Description Style**: Keep descriptions physical, tactile, and tied to materials:
-  - `[AUDIO] Cardboard scraping across rough concrete`
-  - `[SFX] Heavy wooden thump of dropped metronome on oak`
-  - `[SFX] Sharp metallic latch click`
-  - `[AUDIO] Wet boot footsteps splashing in shallow mud`
+| Address | Listen for | A clue about the movement |
+|---|---|---|
+| `S2.3` | Rhythmic steel taps | Repeated shifts across the ice |
+| `S3.3` | One sustained blade tone | Weight settling into a glide |
+| `S7.3` | The scrape of two blades | A moment of contact |
+| `S14.3` | Blade hiss disappearing into the wind | Growing distance |
 
----
+The wind doesn’t have to restart each time a blade makes contact. A line can name what has become prominent while the surrounding sound continues. If the audience needs to hear a sound die away, that change can be part of the cue itself.
 
-## 3. Auditory State Persistence
-
-Sound memory does not automatically carry over in video generation engines. If a physical sound effect or creature noise spans multiple Macro-State lines, restate the cue in each line where it remains active:
-
-- Line 1: `[CAM 01] -> [ACT] Evan freezes -> [AUDIO] Low guttural animal growl`
-- Line 2: `[CAM 01] -> [ACT] Evan reaches for knife -> [AUDIO] Low animal growl continues`
-
----
-
-## 4. Placement in Macro-States
-
-Foley cues typically immediately follow the physical action or camera move that motivates them:
-`[CAM 02] -> [ACT] Rosa stomps her leather boot hard against the deck -> [SFX] Heavy boot thump on concrete`
-
----
-
-## 5. Interaction with Syntax Modules
-
-When the **Seedance 2.5 Syntax Module** is active, `[AUDIO]` and `[SFX]` tags are replaced by angle brackets `<sound effect>`:
-`<Cardboard scraping>` or `<Metallic latch click>` (Refer to `modules/seedance25_syntax.md`).
-
----
-
-## 6. Related Directorial Theory & Coordinates
-
-- [substate_grammar.md](substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
-- [tag_taxonomy.md](../tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
-- [tag_music.md](tag_music.md) — Non-diegetic score and instrumental motifs isolated from tactile foley.
-- [tag_dialogue.md](tag_dialogue.md) — Spoken character dialogue and vocal delivery.
-- [tag_env.md](tag_env.md) — Atmospheric environmental acoustics (wind, rain, thunder).
-- [seedance25_syntax.md](../../modules/seedance25_syntax.md) — Native delimiter syntax overrides for foley (`<sfx>`) and music (`(music)`).
-
+In Auteur Script the [Foley]{term="foley"} form also carries breaths and ambience. A reader can isolate these cues and hear a surprisingly complete version of the skating sequence. See [how to read for timing](../execution_director.md#sec-sound).

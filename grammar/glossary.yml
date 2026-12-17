@@ -1,5 +1,5 @@
 # grammar/glossary.yml — Auteur Script Master Framework Dictionary
-# Sourced directly from verified theory in grammar/conceptual_model.qmd.
+# Stable keys for the Blueprint, language reference, gallery and craft guides.
 # Trackbacks are automatically computed at build-time by the glossary extension.
 
 # -----------------------------------------------------------------------------
@@ -9,72 +9,72 @@
 auteur_script:
   term: "Auteur Script"
   category: "staging"
-  brief: "A structured prompt framework that organizes cinematic intent into static pre-production staging and dynamic sequential timeline beats."
-  detail: "Replaces unstructured paragraph prompting with an explicit state ledger, allowing directors to mentally simulate scenes and systematically evaluate AI output divergence."
+  brief: "A human-readable, machine-parseable language for expressing, preserving and manipulating cinematic intent."
+  detail: "The script holds the idea. A creator can visualize, edit and evaluate it across different performances or renders."
 
 film_crew_model:
   term: "The Film Crew Mental Model"
   category: "staging"
-  brief: "Treating the generative video model like a skilled film crew rather than a deterministic code interpreter."
-  detail: "The director establishes structural coordinates and physical boundaries in the script, while the AI's learned visual priors calculate natural momentum, weight, and gap-filling."
+  brief: "A way to think about directing a generative model as you might brief a skilled crew."
+  detail: "Describe the decisions that matter and leave room for interpretation. Compare the result with the directions."
 
 core_pillars:
   term: "The 3 Core Pillars"
   category: "staging"
-  brief: "The foundational division of an Auteur Script into Intent (purpose), Aesthetic (sensory world), and Execution (timeline)."
-  detail: "Separates conceptual stakes, world lookbooks, and kinetic screen progression into distinct cognitive layers without enforcing a rigid authoring order."
+  brief: "Three questions about the whole scene. Why show it? What does its world feel like? What happens?"
+  detail: "Intent, Aesthetic and Execution can be imagined in any order. The five familiar Macro-Blocks give the decisions a place in the text."
 
 production_phases:
   term: "The 2 Production Phases"
   category: "staging"
-  brief: "The workflow separation between Phase 1: STAGING (setup before rolling) and Phase 2: EXECUTION (active rolling camera)."
-  detail: "Mirrors physical filmmaking by dressing the set, propping actors, and dialing in lighting before directing camera movement and actor performance."
+  brief: "Staging describes the starting situation. Execution directs what happens over time."
+  detail: "The phases organize the finished script. You can write the last action first."
 
 phase_staging:
   term: "Phase 1: STAGING"
   symbol: "$S_0$"
   category: "staging"
-  brief: "The pre-production setup where static world rules, visual lookbooks, and the opening frame are locked before motion begins."
-  detail: "Eliminates prompt bloat by defining the room, physics invariants, and wardrobe once so kinetic execution lines stay brief and punchy. Contains zero temporal progression."
+  brief: "The initial conditions and persistent context of the scene."
+  detail: "A place to record the world, its constraints and its initial view. A sketch can leave decisions open."
 
 phase_execution:
   term: "Phase 2: EXECUTION"
   symbol: "$S_1 \\to \\dots \\to S_n$"
   category: "staging"
-  brief: "The active shooting phase where camera movement, actor choreography, and sound evolve beat by beat across screen time."
-  detail: "Governs temporal pacing and kinetic mutations. Never redundantly restates static staging details already locked in Phase 1."
+  brief: "The part of the scene that unfolds in time."
+  detail: "Camera, performance and sound cues can continue or change as the scene unfolds."
 
 block_intent:
   term: "[INTENT] Block"
   category: "staging"
-  brief: "The pre-production container answering 'Why does this shot exist?'"
-  detail: "Defines the core dramatic objective, format constraints, and emotional subtext. Never describes technical camera moves or play-by-play actions."
+  brief: "The creative brief for the scene."
+  detail: "Tone, setting, people and stakes help a reader judge whether a different staging still serves the same purpose."
 
 block_logic:
   term: "[LOGIC] Block"
   symbol: "The Invariant Anchor"
   category: "staging"
-  brief: "The pre-production container locking down persistent physical rules and spatial permanence."
-  detail: "Primes the model's learned priors with invariant constraints (such as room geometry or object permanence) so the AI does not hallucinate impossible physical mutations during brief execution beats."
+  brief: "Conditions that govern the scene across changes of view."
+  detail: "For example, a hand holding a bicycle brake has consequences for which hand can reach for a bottle."
 
 block_aesthetic:
   term: "[AESTHETIC] Block"
   category: "staging"
-  brief: "The pre-production lookbook container defining the sensory world of the scene."
-  detail: "Locks color palette, lighting ratios, wardrobe, location dressing, and acoustic environment before recording begins. Contains no chronological time progression."
+  brief: "A lookbook describing the sensory world of the scene."
+  detail: "Lighting, fabrics, materials and sound can set a baseline. A later cue can change what we see or hear."
 
 block_opening:
   term: "[OPENING] Block"
   symbol: "$S_0$"
   category: "staging"
-  brief: "The composed starting still canvas ($t = 0$) establishing initial camera framing, character placement, and prop grips before motion begins."
-  detail: "Eliminates first-frame ambiguity so the model knows where every subject and camera starts. Contains zero kinetic state transitions ($A \\to B$)."
+  brief: "The first composed view of the scene."
+  detail: "It can establish a camera, visible positions and grips. A person in the room may still be outside the frame."
 
 block_execution:
   term: "[EXECUTION] Block"
   category: "staging"
-  brief: "The dynamic timeline container directing sequential beats across rolling camera screen time."
-  detail: "Sequences camera moves, physical performances, spoken lines, and diegetic sound across time ($S_1 \\mapsto \\dots \\mapsto S_n$) without repeating static staging lookbook details."
+  brief: "The Macro-Block containing the written timeline."
+  detail: "Each nonempty line is a Macro-State. Its cues can change the view, the action, or what the audience hears."
 
 # -----------------------------------------------------------------------------
 # 2. State Mathematics & Timeline (category: "math")
@@ -83,55 +83,55 @@ block_execution:
 thinking_notation:
   term: "Thinking Notation"
   category: "math"
-  brief: "Using mathematical state equations ($x \\mapsto f(x)$) as a compact cognitive shorthand for human mental staging."
-  detail: "Serves as the creator's visual state ledger to organize creative intent, explicitly avoiding claims that AI neural networks execute deterministic physics code."
+  brief: "A compact way of thinking through changes in a scene."
+  detail: "Taruma uses equations to imagine what each instruction changes. The notation describes a thought process."
 
 macro_state:
   term: "Macro-State"
   symbol: "$S_n$"
   category: "math"
-  brief: "A single complete line inside [EXECUTION] representing one continuous stretch of screen time."
-  detail: "Acts as the primary human pre-visualization unit, allowing the director to mentally simulate pacing, framing, action, and sound beat by beat before generating."
+  brief: "One nonempty line in `[EXECUTION]`."
+  detail: "A written direction for an interval of screen time. One shot can span lines and a line can include multiple views."
 
 previs_unit:
   term: "Pre-Visualization Unit"
   category: "math"
-  brief: "The cognitive role of a Macro-State line in pacing out human mental simulation."
-  detail: "Breaking a scene into one-line beats allows creators to scan, evaluate, and verify physical continuity without getting lost in dense walls of prose."
+  brief: "A stretch of screen time you can play through in your head."
+  detail: "One Macro-State gives you a convenient place to pause and check what has changed."
 
 sub_state:
   term: "Sub-State"
   symbol: "$s_i$"
   category: "math"
-  brief: "An atomic coordinate segment within a Macro-State line that modifies strictly one physical, optical, or acoustic dimension."
-  detail: "Isolates distinct cinematic variables (such as camera optics or actor movement) to prevent instruction conflation and vector collisions."
+  brief: "One unit within a Macro-State, separated from its neighbors by arrows."
+  detail: "A unit can carry a tag, speech, sound, music, visible text or another instruction. Giving it one job makes it easy to select."
 
 sub_state_tag:
   term: "Sub-State Tag"
   symbol: "$\\tau \\in \\mathcal{T}$"
   category: "math"
-  brief: "An inline bracketed category label (such as [CAM], [ACT], or [AUDIO]) indicating which coordinate dimension is mutating."
-  detail: "A cognitive tool for the director to separate thinking into cinematographer, choreographer, and sound designer roles. Can be omitted when character limits are tight."
+  brief: "An uppercase label in square brackets at the start of a tagged Sub-State."
+  detail: "`[CAM 01]` identifies a camera setup. `[ACT]` identifies a performance. Other forms such as speech use their own punctuation."
 
 staging_equation:
   term: "Core Staging Equation"
   symbol: "$S_n = f(S_{n-1} \\mid \\text{STAGING})$"
   category: "math"
-  brief: "The recursive state formula modeling each beat ($S_n$) as a transition from the previous state ($S_{n-1}$), conditioned on pre-production staging."
-  detail: "Encapsulates that every new moment on screen carries forward previous momentum, bounded by the invariant lookbook, rules, and initial anchor locked in Staging."
+  brief: "A way of imagining how a continuous scene changes under the conditions in Staging."
+  detail: "The author imagines the result of each direction. Parallel stories can have distinct histories, and montage can reset them."
 
 chaining_operator:
   term: "Chaining Operator"
   symbol: "`->`"
   category: "math"
-  brief: "A dual-role syntax operator commanding temporal progression across lines and multi-modal layering within a line."
-  detail: "Across lines, denotes sequential temporal beats ($S_0 \\to S_1$). Within a line, layers camera, performance, dialogue, and sound into a single synchronized beat interval ($\\Delta t$)."
+  brief: "An arrow separates ordered cues on one Execution line."
+  detail: "Ongoing cues can overlap. A new line starts another Macro-State. An arrow in a lookbook entry assigns a shorthand name."
 
 core_triad:
   term: "The Core Triad"
   category: "math"
-  brief: "The three baseline coordinate dimensions ([CAM], [ACT], [AUDIO]) directing camera optics, actor performance, and diegetic sound."
-  detail: "Covers optics, physical choreography, and diegetic contact in standard cinematic lines, expandable to custom dimensions ([LIGHT], [PROP]) as needed."
+  brief: "Camera, performance and sound as three disciplines to consider when directing."
+  detail: "A scene can use any combination. Speech, Foley and score each have distinct written forms."
 
 # -----------------------------------------------------------------------------
 # 3. Directorial Craft & Continuity (category: "craft")
@@ -140,49 +140,127 @@ core_triad:
 latent_priors:
   term: "Latent Priors"
   category: "craft"
-  brief: "The deep physical, anatomical, optical, and temporal patterns absorbed by generative video models from massive datasets."
-  detail: "The underlying generative engine that calculates natural gravity, weight, muscle tension, and motion momentum when prompted with clean structural boundaries."
+  brief: "Patterns a model has learned from training data."
+  detail: "A possible explanation for how a renderer fills in unspecified detail. The script cannot establish what a model has learned."
 
 coordinate_fences:
   term: "Coordinate Fences"
   category: "craft"
-  brief: "Structural boundary coordinates set in the script to eliminate latent ambiguity."
-  detail: "By locking starting positions, mutating parameters, and target destinations, creators establish clear fences while allowing the AI's learned priors to calculate natural momentum and micro-acting."
+  brief: "Explicit limits on how a scene may be interpreted."
+  detail: "A starting grip, a screen direction or a required endpoint can make an intention clearer."
 
 boundaries_not_handcuffs:
   term: "Boundaries, Not Handcuffs"
   category: "craft"
-  brief: "The directorial philosophy of setting structural transition fences ($S_{n-1} \\mapsto S_n$) without over-constraining the model with artificial second-by-second timestamps."
-  detail: "Gives generative video engines the creative freedom to calculate natural momentum and micro-acting within well-defined directorial guardrails."
+  brief: "A preference for stating the constraints that matter and leaving other choices open."
+  detail: "An exact time cue can help when the moment of a reveal matters."
 
 state_inheritance:
   term: "State Inheritance"
   symbol: "$S_n = f(S_{n-1})$"
   category: "craft"
-  brief: "The continuity rule that every new beat automatically inherits the physical and optical reality of the moment immediately preceding it."
-  detail: "Ensures that held objects, arm fatigue, wounds, wardrobe conditions, and camera perspectives do not reset or vanish across cuts unless explicitly altered."
+  brief: "The assumption that established conditions continue within a continuous scene unless something changes them."
+  detail: "A change of view alone leaves the physical situation intact. Montage can reset the context."
 
 physical_baggage:
   term: "Physical Baggage"
   category: "craft"
-  brief: "The accumulated physical reality (held props, strain, wounds, postures) carried forward from beat to beat."
-  detail: "Reminds creators that characters remain physically bound by their previous actions, anchoring spatial and prop continuity across shots."
+  brief: "What the body carries forward, including a grip, a strain or an injury."
+  detail: "A cut to someone else can hide an occupied hand. The performer still needs a way to free it."
 
 repetition_mandate:
   term: "The Repetition Mandate"
   category: "craft"
-  brief: "The practical rule of explicitly restating continuity-critical details across consecutive beats."
-  detail: "Compensates for token attention drift in AI models by reinforcing which hand holds a prop or whether a character is seated, serving as a pre-generation checklist."
+  brief: "A craft convention of restating continuity-critical details when they matter again."
+  detail: "A reminder of which hand holds a prop can help a reader spot an impossible gesture. Repetition is optional."
 
 camera_persistence:
   term: "Camera Persistence"
   symbol: "[CAM 01]"
   category: "craft"
-  brief: "Holding the existing camera framing and angle across multiple lines unless explicitly changed."
-  detail: "Allows the director to pace out complex, multi-beat acting performances across multiple lines of text without triggering accidental camera cuts."
+  brief: "Using a camera identifier to keep or revisit a setup."
+  detail: "A bare selection holds the active camera or recalls an earlier one. A movement may change framing on the same setup."
 
 diagnostic_ledger:
   term: "Empirical Diagnostic Ledger"
   category: "craft"
-  brief: "The post-generation practice of using explicit script coordinates to systematically isolate why an output diverged."
-  detail: "Evaluates rendered video against Staging and Execution coordinates to distinguish human prompt omission from stochastic AI variance, training directorial intuition over time."
+  brief: "A record of what was intended, observed and worth testing again."
+  detail: "It helps locate a discrepancy. A single comparison usually cannot establish its cause."
+
+macro_block:
+  term: "Macro-Block"
+  category: "staging"
+  brief: "A document section introduced by a standalone header such as `[LOGIC]`."
+  detail: "In Execution, square brackets label inline instructions instead."
+
+camera_slot:
+  term: "Camera slot"
+  category: "editing"
+  brief: "A number or name identifying a camera setup, such as `01` or `POV`."
+  detail: "Use it again to distinguish a hold or a return from an independent montage view."
+
+scene_topology:
+  term: "Scene topology"
+  category: "editing"
+  brief: "The way views share a history across a scene."
+  detail: "A continuous oner, coverage, parallel cross-cutting and a discontinuous montage carry different continuity assumptions."
+
+reference_binding:
+  term: "Reference binding"
+  category: "editing"
+  brief: "A link in Staging between an asset and its role."
+  detail: "A name can carry the identity into Execution without repeating the asset identifier."
+
+token_mapping:
+  term: "Token mapping"
+  category: "editing"
+  brief: "A short name assigned to a description in the lookbook."
+  detail: "Each later use refers back to its definition."
+
+inline_dimension:
+  term: "Inline dimension"
+  category: "editing"
+  brief: "The aspect of direction served by a Sub-State."
+  detail: "A tag or a delimiter identifies the form. The words supply the decision."
+
+selective_omission:
+  term: "Selective omission"
+  category: "editing"
+  brief: "Leaving chosen instructions out of a derived version."
+  detail: "A sound or reaction to the omitted event may remain."
+
+tagless:
+  term: "Tagless export"
+  category: "editing"
+  brief: "An abbreviated reading copy with inline Execution tags removed."
+  detail: "Instructions keep their bodies. Bare camera selections can disappear."
+
+extraction:
+  term: "Dimension extraction"
+  category: "editing"
+  brief: "Selecting a subset of cues to inspect or revise."
+  detail: "Keep their original addresses nearby to recover surrounding context."
+
+foley:
+  term: "Foley"
+  category: "editing"
+  brief: "A physical sound written as `<sound>`."
+  detail: "The cue can be selected separately from the action producing it."
+
+score:
+  term: "Score"
+  category: "editing"
+  brief: "An optional music cue written as `(score)`."
+  detail: "It occupies its own Sub-State. Parentheses on a vocal line describe delivery or an extension."
+
+dialogue:
+  term: "Vocal performance"
+  category: "editing"
+  brief: "Words in braces following a speaker and `says`, `sings` or `raps`."
+  detail: "Optional language and delivery information belongs before the braces."
+
+onscreen_text:
+  term: "On-screen text"
+  category: "editing"
+  brief: "Visible words enclosed in `【 】`."
+  detail: "These are the words intended to appear in the image."

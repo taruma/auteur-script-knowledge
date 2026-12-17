@@ -1,54 +1,17 @@
 ---
-title: "SPEED — Temporal Dynamics"
+title: "Speed"
 ---
 
-**Coordinate Category**: Temporal Simulation & Time Dilation  
-**Alias**: `[PACE]`  
-**Status**: Tier 2 Specialized Directorial Coordinate
+The syntax pattern `[SPEED] change in playback rate` uses the [open tagged form](tag_custom_protocol.md) to name the intended speed of the depicted movement.
 
----
+A rate change can fall inside a view. A timestamp names a point or interval on the timeline. One does not determine the other.
 
-## 1. Purpose & Functional Role
+In [*Edges in the Wind*](../../scripts/edges-in-the-wind.qmd), the skater can move faster without changing the rate of playback. In contrast, a speed ramp alters how much of that motion the viewer sees in a second. Its description carries the meaning for a collaborator. For related decisions see [timing and timestamps](../timing.qmd).
 
-`[SPEED]` (or `[PACE]`) commands the temporal rate of the scene's physical simulation—including framerate modulation (e.g., standard 24fps, high-speed 120fps/240fps slow-motion), speed ramping, freeze-frames, time-lapse acceleration, and temporal pauses.
+## Three clocks in a jump {#sec-jump}
 
----
+At [`S7`](../../scripts/edges-in-the-wind.qmd#auteur-1-S7.1) the camera sweeps around a skater, the skater turns in midair and the blades meet the ice. The source describes those movements at their own pace.
 
-## 2. Orthogonality & Scoping Boundary
+Try a thought experiment. Keep the hop exactly as performed. Stretch only the time the audience spends watching the turn. The landing scrape now has a choice of its own. Does it stretch with the picture, stay sharp at contact, or arrive early?
 
-- **In `[ACT]`**: Physical character performance and intent (e.g., `"John slowly and deliberately reaches for the letter"`).
-- **In `[SPEED]`**: The global temporal simulation rate of the entire frame (e.g., high-speed camera capture where water droplets, falling debris, and character movements all slow down proportionally according to physics).
-
----
-
-## 3. Formatting & Syntax Rules
-
-- **Header / Tag**: `[SPEED]` (or `[PACE]`) on its own Sub-State in the Macro-State `->` chain.
-- **Description Style**: State the exact framerate profile, speed ratio, or ramp transition:
-  - `[SPEED] 120fps ultra slow-motion, liquid droplets suspended in mid-air`
-  - `[SPEED] Real-time 24fps -> instantaneous speed ramp to 240fps high-speed capture at moment of impact`
-  - `[SPEED] Extreme time-lapse acceleration, shadows sweeping across set in seconds`
-  - `[SPEED] Complete temporal freeze-frame on suspended glass shards`
-
----
-
-## 4. Placement & Chaining in Macro-States
-
-`[SPEED]` is placed immediately before the kinetic action or impact it modulates:
-
-- **Speed Ramp on Impact**:
-  `[CAM] CU, tracking -> [SPEED] real-time 24fps -> [ACT] glass slips from fingers -> [SPEED] ramp to 120fps slow-motion -> [ACT] glass shatters in slow blooming trajectory -> [AUDIO] deep bass resonance`
-- **Atmospheric Time Dilation**:
-  `[CAM 01] WS, locked -> [SPEED] 60fps cinematic slow-motion -> [ACT] Evan walks through falling cherry blossom petals -> [AUDIO] muffled wind sigh`
-- **Time-Lapse Setting the Stage**:
-  `[CAM] WS, high-angle -> [SPEED] fast time-lapse, clouds racing across mountain ridge -> [SPEED] snap return to real-time 24fps -> [ACT] Rosa emerges from tree line`
-
----
-
-## 5. Related Directorial Theory & Coordinates
-
-- [substate_grammar.md](substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
-- [tag_taxonomy.md](../tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
-- [tag_cam.md](tag_cam.md) — Camera optics and physical rig movements.
-- [tag_trans.md](tag_trans.md) — Continuous transitions, whip pans, and temporal match cuts.
-
+That question separates the speed of the performer, the speed of the camera and the rate at which we watch the result. A [timestamp](../timing.qmd) can mark a desired landing time. The words still need to tell us how to get there.

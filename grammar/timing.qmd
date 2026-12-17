@@ -1,0 +1,35 @@
+---
+title: "Timing and timestamps"
+---
+
+## Order without a clock {#sec-order}
+
+Read each [arrow]{term="chaining_operator"} from left to right. It introduces the next cue. A pan, held posture or sound may continue over the next cue. Words such as *while*, *as* and *after* can specify a relationship that order alone leaves open. This is an authoring interpretation. Parsing the text preserves order without calculating durations.
+
+## Optional timing patterns {#sec-time-patterns}
+
+Choose the form that expresses the time information you have. The entries below are syntax patterns.
+
+| Form | Reading |
+|---|---|
+| `[START AT 00:06]` or `[AT 00:06]` | A landmark at six seconds |
+| `[00:06]` | A clock position |
+| `[00:00.0 - 00:02.0]` or `[0.0s:2.0s]` | An interval |
+
+A prefix followed by a space before the first instruction belongs to the whole Macro-State. Its first instruction still has address `S1.1` on line one. A timing bracket chained as a separate unit takes its own address. Within a line a prefix can also sit directly before one cue.
+
+In [*Museum Heist*](../scripts/museum-heist.qmd), `S2` and `S4` carry landmarks. The other two lines rely on the writing. The markers express the intended timing. See [pacing by ear](execution_director.md#sec-pacing) for testing whether a performance fits.
+
+## A landmark is a choice about emphasis {#sec-landmarks}
+
+Here is the start of `S4` in *Museum Heist*.
+
+```{.text title="Museum Heist" source-id="script-example-museum-heist" cue="S4.1-4"}
+[START AT 00:07] [CAM 01] -> [ACT] Mark furrows his brow and taps his right-ear earpiece twice with his gloved right hand -> Mark says in English (urgent stage whisper) {Are you there?} -> [CAM 01] PULLING BACK AND ARCING RIGHT
+```
+
+The seven-second marker belongs to the line. Mark taps the earpiece, speaks, and the camera starts to move. The marker gives no separate start time to the pullback at `S4.4`. If the first word must coincide with the start of the move, express that relationship directly.
+
+Now compare `S2`, marked at two seconds, and `S4`, marked at seven. That gives us a five-second window between the two landmarks. Mark has to make the first call, drop below the plinth, peek up and wait. `S3.3` alone asks for two seconds. Try the remaining business in the other three seconds. Which gestures can happen under speech? Where would you give the actor more time?
+
+A timing conflict can lead to a shorter line, an earlier movement or a different landmark. [Time the performance](execution_director.md#sec-clock) before choosing.

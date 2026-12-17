@@ -9,7 +9,7 @@ local function load_glossary(meta)
     return glossary_cache
   end
 
-  local candidate_paths = {}
+  local candidate_paths = {quarto.project.directory .. "/grammar/glossary.yml"}
   if meta and meta.glossary and meta.glossary.path then
     table.insert(candidate_paths, pandoc.utils.stringify(meta.glossary.path))
   end
@@ -42,7 +42,7 @@ end
 
 local function escape_attr(str)
   if not str then return "" end
-  return str:gsub('"', "&quot;")
+  return (str:gsub("&", "&amp;"):gsub('"', "&quot;"):gsub("<", "&lt;"):gsub(">", "&gt;"))
 end
 
 local function to_markdown(inlines)
@@ -91,29 +91,23 @@ local function build_trackbacks(meta)
 
   trackback_cache = {}
 
-  local candidate_files = {
-    "grammar/conceptual_model.qmd",
-    "grammar/overview.qmd",
-    "grammar/block_rules.qmd",
-    "grammar/execution_director.md",
-    "grammar/tag_taxonomy.md",
-    "grammar/directorial_workflows.md",
-    "grammar/script_supervisor_audit.md"
-  }
+  -- Discover reader pages from the navigation manifest. Do not traverse private folders.
+  local root = quarto.project.directory
+  local manifest = assert(io.open(root .. "/_quarto.yml", "r"))
+  local candidate_files, seen = {}, {}
+  for line in manifest:lines() do
+    local path = line:match("href:%s+([%w_./%-]+%.q?md)%s*$")
+    if path and not seen[path] and path ~= "grammar/glossary.qmd" then
+      table.insert(candidate_files, path)
+      seen[path] = true
+    end
+  end
+  manifest:close()
 
   for _, rel_path in ipairs(candidate_files) do
-    local content = nil
-    local prefixes = {"", "../", "../../"}
-    for _, pref in ipairs(prefixes) do
-      local test_path = pref .. rel_path
-      local f = io.open(test_path, "r")
-      if f then
-        content = f:read("*all")
-        f:close()
-        break
-      end
-    end
-
+    local f = assert(io.open(root .. "/" .. rel_path, "r"))
+    local content = f:read("*all")
+    f:close()
     if content then
       -- Extract doc title from frontmatter
       local doc_title = rel_path:match("([^/]+)$") or rel_path
@@ -123,7 +117,7 @@ local function build_trackbacks(meta)
       end
 
       local filename = rel_path:match("([^/]+)$")
-      local html_rel = filename:gsub("%.qmd$", ".html"):gsub("%.md$", ".html")
+      local html_rel = "../" .. rel_path:gsub("%.qmd$", ".html"):gsub("%.md$", ".html")
 
       local current_section_title = nil
       local current_section_id = nil
@@ -139,7 +133,7 @@ local function build_trackbacks(meta)
           else
             local clean_h = h_content:gsub("{[^}]+}", ""):gsub("^%*+", ""):gsub("%*+$", ""):gsub("%s*$", "")
             current_section_title = clean_h
-            current_section_id = clean_h:lower():gsub("%s+", "-"):gsub("[^%w%-]", "")
+            current_section_id = nil -- Only explicit IDs are stable across edits.
           end
         end
 
@@ -284,30 +278,14 @@ local function build_dictionary_block(target_cat, data, trackbacks)
     local footer_div = nil
     local tb_list = trackbacks[k]
     if tb_list and #tb_list > 0 then
-      local primary_tb = tb_list[1]
-      local tooltip_str = ""
-      if #tb_list == 1 then
-        tooltip_str = "Referenced in: " .. (primary_tb.full_label or primary_tb.label)
-      else
-        local refs = {}
-        for _, tb in ipairs(tb_list) do
-          table.insert(refs, tb.compact_label or tb.label)
-        end
-        tooltip_str = "Referenced in: " .. table.concat(refs, " • ")
+      local links = {}
+      for _, tb in ipairs(tb_list) do
+        if #links > 0 then table.insert(links, pandoc.LineBreak()) end
+        table.insert(links, pandoc.Link(
+          {pandoc.Str("↗"), pandoc.Space(), pandoc.Str(tb.compact_label)},
+          tb.url, tb.full_label, pandoc.Attr("", {"glossary-card-trackback"})))
       end
-
-      local label_text = primary_tb.compact_label or primary_tb.label
-      local footer_inlines = {
-        pandoc.Link({
-          pandoc.RawInline("html", '<i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>'),
-          pandoc.Space(),
-          pandoc.Span({ pandoc.Str(label_text) })
-        }, primary_tb.url, "", pandoc.Attr("", {"glossary-card-trackback"}, {
-          {"title", tooltip_str},
-          {"aria-label", tooltip_str}
-        }))
-      }
-      footer_div = pandoc.Div({ pandoc.Plain(footer_inlines) }, pandoc.Attr("", {"glossary-card-footer"}))
+      footer_div = pandoc.Div({pandoc.Plain(links)}, pandoc.Attr("", {"glossary-card-footer"}))
     end
 
     local card_children = { header_div, body_div }

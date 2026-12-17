@@ -1,0 +1,30 @@
+# Embedded footage for the reference gallery and individual scripts.
+footage:
+  museum-heist:
+    title: "Museum Heist"
+    src: "https://media.taruma.my.id/extras/Museum%20Heist%20-%20DR%20-%20Mark%20Robert%20-%20compressed.mp4"
+  halfway-up:
+    title: "Halfway Up"
+    src: "https://media.taruma.my.id/extras/2026.12.14%20-%20Halfway%20Up%20%5BU%5D%20-%20DR%20-%20Mark%20Robert%20-%20compressed.mp4"
+  edges-in-the-wind:
+    title: "Edges in the Wind"
+    src: "https://media.taruma.my.id/extras/Edges%20in%20the%20Wind%20-%20DR%20-%20Mark%20-%20compressed.mp4"
+    portrait: true
+  the-meridian-vault:
+    title: "The Meridian Vault"
+    src: "https://media.taruma.my.id/extras/2026.12.14%20-%20The%20Meridian%20Vault%20%5BU%5D%20-%20OA%20-%20Dave%20-%20compressed.mp4"
+  past-the-laundry-line:
+    title: "Past the Laundry Line"
+    src: "https://media.taruma.my.id/extras/Past%20the%20Laundry%20Line%20-%20DR%20-%20Mark%20Robert%20-%20compressed.mp4"
+  the-ice-ring-thread:
+    title: "The Ice-Ring Thread"
+    src: "https://media.taruma.my.id/extras/The%20Ice-Ring%20Thread%20-%20DR%20-%20Mark%20Cherry%20-%20compressed.mp4"
+  where-the-room-breaks:
+    title: "Where the Room Breaks"
+    src: "https://media.taruma.my.id/extras/Where%20the%20Room%20Breaks%20-%20DR%20-%20Mark%20-%20compressed.mp4"
+  under-the-glass:
+    title: "Under the Glass"
+    youtube: "RiZ_P44sStA"
+  no-taste:
+    title: "Incompleteness"
+    youtube: "PJ8qjM8G2Ns"

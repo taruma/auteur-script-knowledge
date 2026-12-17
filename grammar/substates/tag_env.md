@@ -1,52 +1,21 @@
 ---
-title: "ENV — Atmospheric Physics"
+title: "Environment"
 ---
 
-**Coordinate Category**: Atmospheric Phenomena & Environmental Physics  
-**Status**: Atmospheric Coordinate
+`[ENV]` is an [open label](tag_custom_protocol.md) for environmental action. It can describe moving water, airborne particles or a change in the surroundings as the viewpoint travels.
 
----
+Read the gust in [*Where the Room Breaks*](../../scripts/where-the-room-breaks.qmd), `S2.2`.
 
-## 1. Purpose & Functional Role
+```{.text title="Where the Room Breaks" source-id="script-example-where-the-room-breaks" cue="S2.2"}
+[ENV] brisk coastal gusts sweep across the overcast shore as grey-white waves roll toward frame-center
+```
 
-`[ENV]` commands dynamic environmental conditions, changing atmospheric elements, shifting weather, natural light transitions, and physical reactions interacting with the set or performers.
+The weather has its own cue. The response of Mark's collar is audible in `S2.4`. Removing one of these instructions leaves the other on the page.
 
----
+## Find the medium and follow it {#sec-medium}
 
-## 2. Formatting & Syntax Rules
+Watch the water in [`S4.3–S4.5`](../../scripts/where-the-room-breaks.qmd#auteur-1-S4.3). It reaches Mark’s jaw. We hear foam against skin. His eyelids flutter. In `S5.4` water runs off the sleeves as he rises. By then his clothing carries the evidence of contact even when a wave is outside the picture.
 
-- **Header / Tag**: `[ENV]` on its own Sub-State in the Macro-State chain.
-- **Description Style**: Describe natural physical phenomena, velocity, direction, and tangible effects on set pieces or clothing:
-  - `[ENV] Heavy ocean wind sweeps across concrete deck, whipping Rosa's blazer`
-  - `[ENV] Thick frost rolls downward from the canopy, instantly freezing red ferns`
-  - `[ENV] Golden sunlight through blinds shifts slowly as clouds pass outside`
-  - `[ENV] Rain streams continuously down exterior glass doors`
+A location can be described once in the lookbook. The movement of the surf has a direction, a reach and an effect over time. To revise the height of the wave, follow the chain through the sound, the face and the wet fabric.
 
----
-
-## 3. Directional & Vector Enforcements
-
-When atmospheric forces affect continuous action across shots, enforce vector consistency:
-- `[ENV] Constant coastal wind blowing loose fabric and hair toward the east`
-- `[ENV] Dense dust motes drifting lazily through diagonal sunbeam`
-
----
-
-## 4. Placement in Macro-States
-
-`[ENV]` can be placed:
-- **At the start of a beat** to set atmospheric mood:
-  `[CAM 01] -> [ENV] Cold wind gusts violently -> [ACT] Evan shivers and clutches collar`
-- **At the end of a beat** as an environmental reaction to an action:
-  `[CAM 01] -> [ACT] Samira remains completely still -> [ENV] Dryer drums spin continuously behind them`
-
----
-
-## 5. Related Directorial Theory & Coordinates
-
-- [substate_grammar.md](substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
-- [tag_taxonomy.md](../tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
-- [tag_light.md](tag_light.md) — In-scene dynamic illumination and moving light beams.
-- [tag_vfx.md](tag_vfx.md) — Visual effects and supernatural particle physics.
-- [tag_audio.md](tag_audio.md) — Environmental foley and atmospheric acoustics.
-
+A camera can also make a stationary wall appear to climb through the picture. Compare the moving viewpoint at [`S4.2` in *Past the Laundry Line*](../../scripts/past-the-laundry-line.qmd#auteur-1-S4.2). The wall gives us a way to judge the descent.

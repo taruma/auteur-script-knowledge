@@ -1,62 +1,26 @@
 ---
-title: "BLOCK — Spatial Staging"
+title: "Blocking"
 ---
 
-> [!NOTE]
-> **Disambiguation**: This document defines the **Sub-State Tag `[BLOCK]`** used inside `[EXECUTION]` lines to direct spatial actor staging (horizontal position, depth planes). It is separate from top-level **Macro-Blocks** (the document container sections like `[INTENT]`, `[LOGIC]`, `[AESTHETIC]`, etc.).
+`[BLOCK]` describes screen placement in the current view. It is an inline Sub-State Tag. Read `S1.2` of [*The Meridian Vault*](../../scripts/the-meridian-vault.qmd).
 
-**Coordinate Category**: Spatial Staging & Physical Placement  
-**Status**: Specialized Structural Coordinate
+```{.text title="The Meridian Vault" source-id="script-example-the-meridian-vault" cue="S1.2"}
+[BLOCK] Dave frame-center MG, back to camera, facing Pendulum Monolith frame-center BG; East Upper Gallery upper frame-right BG; West Catwalk frame-left BG
+```
 
----
+The middle ground (MG) holds Dave. Background (BG) landmarks give the view depth. FG means foreground. Facing and placement answer different questions. A cut can move a landmark on the screen while it stays in the same part of the room. See [screen geography](../execution_director.md#sec-geography).
 
-## 1. Purpose & Functional Role
+## Read the frame from front to back {#sec-depth}
 
-`[BLOCK]` directs the physical arrangement of subjects across the frame, depth layering, character distance, and spatial orientation relative to permanent set architecture.
+There are two centers in that line. Dave and the Monolith are both frame-center. Their distances from the camera let them occupy different parts of the same sightline.
 
----
+| Question | Coordinate | In the opening view |
+|---|---|---|
+| Which part of the image? | Horizontal and vertical position | The East Upper Gallery is high on the right. |
+| How far into the picture? | Foreground, middle ground, background | Dave is nearer than the Monolith. |
+| Which way is the body turned? | Facing and orientation | We see Dave’s back as he faces the Monolith. |
+| What can we use to find our bearings? | Landmarks | The catwalk and gallery sit on opposite sides. |
 
-## 2. Formatting & Coordinate System
+At [`S12.2`](../../scripts/the-meridian-vault.qmd#auteur-1-S12.2) the gallery comes back into view. Dave is absent from that placement cue. At `S12.5` the camera changes and `S12.6` places him again. Read just those changes to see what the cut asks the audience to relocate.
 
-### 1. Horizontal Frame Placement
-- `frame-left`: Subject positioned on the left third of the visual frame.
-- `frame-center`: Subject anchored in the middle third.
-- `frame-right`: Subject positioned on the right third.
-
-### 2. Depth Layering
-- `foreground (FG)`: Subject close to lens, often in soft focus or framing coverage.
-- `midground (MG)`: Primary dramatic action plane.
-- `background (BG)`: Deep spatial anchor (e.g., set pieces, looming figures, architecture).
-
-### 3. Spatial Anchors & Relationships
-- `[BLOCK] Felix seated frame-left on bench, Samira leaning against eastern wall frame-right`
-- `[BLOCK] Mark stands stage-left near lecturer desk; Robert anchored stationary stage-right`
-- `[BLOCK] Arthur stands midground-center; Evan steps defensively to background-right`
-
----
-
-## 3. When to Deploy `[BLOCK]`
-
-Apply `[BLOCK]` whenever:
-1. Two or more characters share a scene to ensure spatial separation.
-2. A character enters, exits, or crosses physical territory in the room.
-3. The physical distance between characters collapses (e.g., stepping into personal space) or expands.
-
----
-
-## 4. Placement in Macro-States
-
-`[BLOCK]` is placed early in the Macro-State line, immediately establishing spatial coordinates before character action occurs:
-`[CAM 01] MS, eye-level -> [BLOCK] Rosa frame-left, Evan frame-right -> [ACT] Rosa takes a sharp step toward center -> <Footstep slap>`
-
----
-
-## 5. Related Directorial Theory & Coordinates
-
-- [substate_grammar.md](substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
-- [tag_taxonomy.md](../tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
-- [execution_director.md](../execution_director.md) — Directorial staging theory, visual blocking, and screen geography.
-- [tag_axis.md](tag_axis.md) — 180° line-of-action alignment and screen direction.
-- [tag_crowd.md](tag_crowd.md) — Background crowd extras choreography and secondary staging.
-- [tag_act.md](tag_act.md) — Character physical performance executing inside the staged block.
-
+A simple gesture can carry its own position in `[ACT]`. A separate layout becomes useful when you want to rearrange the people or landmarks while keeping the gesture.

@@ -1,0 +1,45 @@
+---
+title: "Your first scene"
+---
+
+## Start with one thing you can picture {#sec-sketch}
+
+Two friends have stopped on a steep hill. One has just realized why the ride is so difficult. Here is a fragment of [*Halfway Up*](../scripts/halfway-up.qmd), `S5.2–S5.3`.
+
+```{.text title="Halfway Up" source-id="script-example-halfway-up" cue="S5.2-3"}
+[ACT] Robert flicks his bare right index finger up once across Mark's stem phone as Mark's eyes drop to the glass -> <soft swipe on glass>
+```
+
+Read the gesture and listen for the swipe. The arrow points to the next cue. The sound can happen during the gesture. That much is enough for a sketch.
+
+## Turn the sketch into a timeline {#sec-timeline}
+
+Put `[EXECUTION]` on a line by itself. Underneath, give the moment one line. Here is the complete original `S5` in a one-line timeline, where its local address becomes `S1`.
+
+```{.auteur title="Halfway Up" source-id="script-example-halfway-up" cue="S5" view="timeline"}
+[EXECUTION]
+[CAM 02] -> [ACT] Robert flicks his bare right index finger up once across Mark's stem phone as Mark's eyes drop to the glass -> <soft swipe on glass> -> Robert says in English (dry) {You didn't scroll down, did you.} -> [ACT] Robert leans back onto his bike while Mark wipes his damp forehead with the back of his gloved right hand
+```
+
+Camera 02 stays with the riders. The finger moves, the screen makes a sound, Robert speaks, and Mark answers with a gesture. Try the plain-text view. The whole moment fits on one line even when it wraps on a narrow screen.
+
+## Give the gesture a world {#sec-expand}
+
+Open the [complete script](../scripts/halfway-up.qmd) and look at its Staging sections. Read them in whatever order answers your questions.
+
+1. Why does the route matter? Read Intent.
+2. Why does Robert use his right hand? Logic accounts for his left.
+3. What surrounds them? Aesthetic gives the hill its light and sound.
+4. How small are they in that landscape? Opening sets the first image.
+
+Now take a moment you can picture. Write a gesture and one sound. Add a new line when you want another moment. Bring in a Staging section above Execution when you want to settle something that holds across the lines.
+
+## Write one you can play back in your head {#sec-playback}
+
+Choose a gesture from your own scene. Try doing it. What was in your hand just before you moved? Where did the sound come from? If you have to put something down first, you’ve already discovered another possible cue.
+
+Write `[ACT]` followed by what someone could see. Add `->` and put the sound in angle brackets. If the two belong together, read them together. Put `[EXECUTION]` above the line when you want to start the timeline.
+
+Now cover the sound. Does the gesture still mean the same thing? Keep the writing that helps someone else picture what you had in mind. You can stop here.
+
+[Try changing the scene](edit.qmd) or look up [the five familiar sections](../grammar/macroblocks/overview.qmd).

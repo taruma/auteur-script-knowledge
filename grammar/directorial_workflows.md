@@ -1,79 +1,44 @@
 ---
-title: "Directorial Workflows"
+title: "Where to start writing"
 ---
 
-This module governs production workflows, ambiguity resolution thresholds, script density profiles, and pipeline integration standards for the Auteur Script framework.
+## Start with the part you have {#sec-enter}
 
----
+I don't always begin with a creative brief. Sometimes I can hear the exchange before I know where the camera goes. The finished page has an order, but I can write it in several directions.
 
-## 1. Directorial Specification & Ambiguity Resolution
+- **A voice first.** Take `S8.4–S8.6` of [*Halfway Up*](../scripts/halfway-up.qmd). Hear the break in the sentence. Add the listener's reaction and decide whose face stays in view.
+- **A picture first.** Look at the opening of [*Museum Heist*](../scripts/museum-heist.qmd). Keep the bench outside the image. Work forward until the frame needs to widen.
+- **An ending first.** Compare the final view in [*Incompleteness*, Part 0](../scripts/no-taste.qmd#part-0) with the start of Part 1. Work backward from the positions you need.
+- **A world first.** Read the Aesthetic entries of [*Where the Room Breaks*](../scripts/where-the-room-breaks.qmd). Then trace the cuts that connect those environments.
 
-When transforming rough narrative treatments, treatments, or screenplays into production-ready Auteur Scripts, creators and automated prompt compilers must balance precise spatial specifications against unnecessary creative friction.
+## Work in the direction the idea suggests {#sec-first-pass}
 
-### The Directorial Decision Threshold
-Resolve creative ambiguities using the following decision matrix:
+### I can hear the line
 
-1. **Explicit Specification Required**:
-   Explicitly define and lock parameters only when ambiguity would directly break visual continuity or spatial reasoning:
-   - *Spatial Geography & Layout*: Relative positions of key set pieces, doors, and permanent landmarks.
-   - *Character Count & Relationships*: Active participants vs. off-screen entities.
-   - *Key Prop Lifecycle*: Critical held objects, hand allocations (left vs. right), and handoffs.
-   - *Primary 180-Degree Line of Action*: The imaginary axis between interacting subjects.
-   - *Target Format / Medium*: Visual medium, film stock, or aspect ratio feel.
+In [*Halfway Up*](../scripts/halfway-up.qmd#auteur-1-S8.4), say the two pieces of Mark’s sentence with the inhale between them. Without looking at the first cue, decide whose face you’d put on screen. What can the audience learn from the speaker? What would they have to infer from the listener? Now uncover `S8.1`.
 
-2. **Cinematic Default Inference**:
-   If parameters are unspecified and non-critical, safely infer standard cinematic defaults rather than stalling pre-production:
-   - Eye-level lens perspective with natural focal falloff.
-   - Grounded, motivated three-point lighting consistent with the environment.
-   - Natural, restrained physical acting adhering to the "Literal Over Literary" mandate.
-   - Realistic spatial separation across `frame-left`, `frame-center`, and `frame-right`.
+A first draft can settle the sound and leave the camera open. On the next pass, give the person we see something to do during the line. You may discover a prop you need to put in the lookbook. That’s how a bottle can find its way into Staging long after the dialogue is written.
 
----
+### I can see the picture
 
-## 2. Script Density Profiles & Compilation Modes
+Draw a rectangle around the first image in [*Museum Heist*](../scripts/museum-heist.qmd). Put the bench on the paper *outside* that rectangle. You’ve made two useful decisions already. Robert exists in the room. He is absent from the opening composition. Now decide how much time you can spend with Mark before you have to show the rest of the page.
 
-The framework supports multiple script density profiles tailored to different stages of production, context window budgets, or rendering pipelines:
+### I know where it ends
 
-| Density Profile | Directorial Scope & Characteristics | Ideal Use Case |
-|---|---|---|
-| **Full Expanded Profile** | Maximum structural precision. Deploys explicit `[BLOCK]`, `[AXIS]`, and `[STATE IN/OUT]` tags across all key beats. | Complex multi-character scenes, high-stakes prop transfers, or strict continuity coverage. |
-| **Standard Baseline Profile** | Balanced Core Triad pacing (`[CAM] -> [ACT] -> [AUDIO]`) with selective Tier 2 tags (`[BLOCK]`, `[LIGHT]`, `[FOCUS]`). | General dramatic scenes, action beats, and standard cinematic sequences. |
-| **Concise / Compressed Profile** | Condensed `[AESTHETIC]` descriptors and merged action beats into streamlined Macro-States. | Rapid prototyping, early ideation, or token-constrained pipelines. |
-| **Tagless Profile** | Strips square-bracket category labels while preserving the exact sequential `->` timeline flow. | Minimalist pipelines or human screenplay reading formats. |
-| **Diagnostic Audit Mode** | Compiles the complete Auteur Script paired with an explicit **Script Supervisor Audit Report** evaluating the 5 audit lenses. | Pre-flight quality gates, automated testing, and continuity auditing. |
+Borrow the first image of [*Incompleteness*, Part 1](../scripts/no-taste.qmd#part-1). Write down the direction of Robert’s gaze and the position of Mark’s feet. Which of those did you need to know a moment earlier? Read Part 0 last. [Working backward](../modules/video_continuation.md#sec-prequel) can preserve an ending you already like.
 
-### Profile Specifications:
+### I know the world
 
-#### 1. Full Expanded Profile
-```text
-[CAM 01] MS, eye-level, fixed side profile [AXIS] screen-left [STATE IN] Samira seated frame-left -> [BLOCK] Samira frame-left, Felix frame-right -> [ACT] Samira retrieves brass keys with right hand -> [STATE OUT] keys resting over Felix's open palm -> [AUDIO] faint metallic jingle
-```
+In [*Where the Room Breaks*](../scripts/where-the-room-breaks.qmd) compare what wind can move in the bedroom with what it can move on the beach. Keep the outline of the shoulders. Change the air, the fabric and what we hear. The first cut starts to suggest itself before Mark has taken a step.
 
-#### 2. Standard Baseline Profile (Core Triad)
-```text
-[CAM 01] MS, eye-level, fixed side profile -> [ACT] Samira retrieves brass keys with right hand -> [AUDIO] faint metallic jingle
-```
+## When I would ask a question {#sec-ask}
 
-#### 3. Tagless Profile
-```text
-MCU, eye-level, fixed side profile -> Samira stares blankly forward -> Dryer drums spin continuously behind them.
-MCU, eye-level, fixed side profile -> Samira shifts her head slightly -> SAMIRA: "It feels so quiet in here." -> Samira blinks slowly at the spinning laundry.
-```
+Imagine giving the museum scene to a collaborator. If the brief leaves the precise shade of marble open, you could try a reading and compare later. If it leaves open whether we know Robert is nearby, stop and ask. That answer changes the composition, the timing and whose surprise we share.
 
-#### 4. Sub-State Compression Mode
-Merges multiple adjacent Sub-States of the same category within a single Macro-State line into denser, unified expressions without altering other dimensions.
+The cost of an unanswered question is a useful test. How much of the scene would you have to rewrite if your assumption were wrong? Leave a small decision open when the freedom is useful. Settle an expensive one before it quietly turns into ten others.
 
----
+## Put the draft together {#sec-assemble}
 
-## 3. Pipeline Integration & Pre-Flight Verification
+Place the opening conditions above `[EXECUTION]`. Read the timeline aloud. Move the facts that govern the whole scene into Staging. Keep the choices that happen in time with the action. If you only have one line, [start there](../start/first-scene.qmd).
 
-Prior to dispatching an Auteur Script to a reasoning-based video generation engine:
-
-1. **Pre-Flight State Ledger Construction**: Internally map the scene topology (Continuous Real-Time, Cross-Cut, Montage, Spatial Journey), 180° line of action, and prop matrix as defined in [script_supervisor_audit.md](script_supervisor_audit.md).
-2. **Automated Audit Execution**: Verify the script against the **5 Script Supervisor Audit Lenses**:
-   - *Lens 1: Spatial Geography, Axis & Optics*
-   - *Lens 2: Temporal Logic, Framerate & Physical Degradation*
-   - *Lens 3: Prop & Inventory State Machine*
-   - *Lens 4: Acoustic & Dialogue Architecture*
-   - *Lens 5: Block & Grammar Orthogonality*
-3. **Format Integrity Lock**: Ensure the script payload is formatted in pure plain text, with block headers on their own lines, Sub-States chained with `->`, and zero Markdown formatting embedded inside the script payload.
+Now try a [second reading copy](../modules/editing.qmd) or [review continuity](script_supervisor_audit.md).

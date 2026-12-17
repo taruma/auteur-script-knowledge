@@ -1,55 +1,45 @@
 ---
-title: "Video Continuation Pipeline"
+title: "Scene continuation"
 ---
 
-## 1. Activation & Scope
+## From the final image {#sec-clip}
 
-- **Status**: Inactive by default.
-- **Activation Command**: Activated strictly upon explicit user command (e.g., *"Extend video"*, *"Continue from @video1"*, *"Use video continuation module"*, *"Generate continuation part"*).
-- **Scope**: Controls script architecture when extending an existing video generation (`@video1`) or chaining sequential multi-clip narrative scenes across a timeline.
+In [*Under the Glass*, Part 2](../scripts/under-the-glass.qmd#part-2), the video reference supplies the opening image. The `[CONTINUITY PROTOCOL]` names the inherited conditions. There is no separate `[OPENING]`. The first action resumes Arthur's seated posture with Qubit asleep. Footsteps enter the sound before he rises.
 
----
+Compare the last view of Part 1 and the first of Part 2. Check framing, light, hands, the animal's weight and the sound under the cut. A camera number can be local to a script. Establish the actual relationship between the two views.
 
-## 2. Multi-Clip Scaffold Architecture
+### A cut between two camera numbers {#sec-camera-join}
 
-When continuing from a source video reference (`@video1`), the standard 5-block scaffold adapts into a **continuation pipeline**:
+The end of [Part 1](../scripts/under-the-glass.qmd#part-1) uses camera 03. The next script calls its inherited view camera 01. Compare the pictures before drawing a conclusion from the numbers.
 
-```
-[INTENT] (or [GOAL]) ──► [CONTINUITY PROTOCOL] ──► [AESTHETIC] (reduced) ──► [OPENING] ──► [EXECUTION]
-```
+| Carry across | Part 1, `S9` | Part 2, `S1` |
+|---|---|---|
+| Support | Arthur rests against the terracotta pot. | His eyes are still closed at the rim. |
+| Weight | Qubit sleeps against the apron. | The cub is asleep and the wings remain folded. |
+| Sound | Breathing, purring and wind against glass. | Footsteps become audible behind Arthur. |
 
----
+The footsteps can announce a new presence while we are still looking at the resting pair. The next view can then show us Natalie. Try moving the first sound of the footsteps to the image of Natalie entering. What happens to the anticipation?
 
-## 3. Block Specifications for Video Extension
+A useful continuity note names what the last image alone can’t tell us. The order of the two handoffs is especially important here. Read the [transfer exercise](../grammar/execution_director.md#sec-handoff-study) to see why.
 
-### 1. `[INTENT]` (or `[GOAL]`)
-- Explicitly declares that this script is a direct cinematic continuation of `@video1`.
-- Example: `"Create a seamless cinematic continuation of @video1 featuring @actor1 as EVAN..."`
+## From a still and sound {#sec-still}
 
-### 2. `[CONTINUITY PROTOCOL]`
-- **Function**: Replaces or supplements `[LOGIC]` to define boundary condition matching with the source video.
-- **Rules**:
-  - Enforces unbroken inheritance from the **final frame of `@video1`**.
-  - Locks established camera setups (`[CAM 01]`, `[CAM 02]`), lighting angles, wardrobe wear/stains, and wind/weather vectors.
-  - Specifies match-on-action rules between the end of `@video1` and the start of Part 2.
+[*Incompleteness*, Part 2](../scripts/no-taste.qmd#part-2) separates starting frame, identity, clothing, terrain and voice. A still can show where people stand. It may leave the direction of travel or the timing of a breath unresolved. Compare the incoming action with the prior ending.
 
-### 3. `[AESTHETIC]` (Reduced Lookbook)
-- Since the visual world is already established in `@video1`, `[AESTHETIC]` is condensed to only the categories active in this specific beat (typically `Wardrobe`, `Key Props`, and `Sound`).
+### One step, seen twice? {#sec-overlap}
 
-### 4. `[OPENING]` (Boundary Frame Anchor)
-- **Rule**: Must describe the precise composition and physical state of the **final visible frame of `@video1`** (or the final Macro-State of the prior script).
-- **Ground Truth Principle**: The generated video output of Clip 1 is treated as ground truth. The `[OPENING]` description aligns with the actual rendered end-state of `@video1`.
+Compare [Part 2, `S11.2–S11.4`](../scripts/no-taste.qmd#auteur-3-S11.2) with [Part 3, `S1.2–S1.4`](../scripts/no-taste.qmd#auteur-4-S1.2). The gold light reaches the bluff. Mark relaxes his shoulders and steps inland. The wind continues. The camera identities and the lengths of the sound cues differ.
 
-### 5. `[EXECUTION]`
-- Begins immediately from the boundary frame without a black frame, jump cut, or repositioning glitch.
-- The first Macro-State line directly moves the subjects from their `@video1` terminal coordinates.
+An editor might treat these as two versions of the same movement. Playing both in succession could give Mark two steps. Count them in your intended cut. If you want one, choose which part carries the start of the exhale and which part carries the landing foot. Compare the light on the clothing at that instant.
 
----
+## Work backward for a prequel {#sec-prequel}
 
-## 4. Directorial Integration & Reference Exhibits
+Part 0 of *Incompleteness* uses a future opening as the target for its ending. Locate the required positions in Part 1. Then read Part 0 forward. Does Robert's final glance land near the boots we will follow in the next scene?
 
-- [intent.md](../grammar/macroblocks/intent.md) — Structural block specification for `[INTENT]` and continuation declarations.
-- [block_rules.qmd](../grammar/block_rules.qmd) — Open Block registry and optional `[CONTINUITY PROTOCOL]` block mapping.
-- [tag_state.md](../grammar/substates/tag_state.md) — Boundary condition locks (`[STATE IN]` / `[STATE OUT]`) for clip handoffs.
-- [video_continuation_script.md](../scripts/video_continuation_script.md) — Complete verified production exhibit with 2-part sequence continuation.
+A continuation preserves some decisions and introduces others. A [boundary cue](../grammar/substates/tag_state.md) can state a condition. It cannot supply the missing movement between two incompatible positions. For edit room at the join see [pacing](../grammar/execution_director.md#sec-pacing).
 
+### A second way to work backward {#sec-prequel-sparks}
+
+In [*Under the Glass*, Part 0](../scripts/under-the-glass.qmd#part-0), the incoming shot needs Arthur’s hand beside the leaves. Go to `S4.2`. The rest of his body is already beyond the left edge. The hand enters, the sparks ignite and the sound begins. Compare the right hand’s arc in Part 1.
+
+Work back from three observations. Which hand? Which edge of the picture? Has the spark already happened? A prequel can answer all three while leaving the earlier route through the glasshouse open to invention.

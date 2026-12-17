@@ -12,7 +12,7 @@ local function load_glossary(meta)
     return glossary_cache
   end
 
-  local candidate_paths = {}
+  local candidate_paths = {quarto.project.directory .. "/grammar/glossary.yml"}
   if meta and meta.glossary and meta.glossary.path then
     table.insert(candidate_paths, pandoc.utils.stringify(meta.glossary.path))
   end
@@ -45,7 +45,7 @@ end
 
 local function escape_attr(str)
   if not str then return "" end
-  return str:gsub('"', "&quot;")
+  return (str:gsub("&", "&amp;"):gsub('"', "&quot;"):gsub("<", "&lt;"):gsub(">", "&gt;"))
 end
 
 local function to_html(inlines)

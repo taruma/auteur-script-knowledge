@@ -1,70 +1,29 @@
 ---
-title: "Sub-State Grammar Principles"
+title: "Macro-States and Sub-States"
 ---
 
-A **Sub-State** ($s_i$) is the fundamental atomic coordinate of the Auteur Script timeline.
+## A line and its parts {#sec-chain}
 
----
+In `[EXECUTION]` one nonempty line is a [Macro-State]{term="macro_state"}. The [chaining operator]{term="chaining_operator"}, written `->` or `→`, separates the Sub-States. Here is `S1` from [*Halfway Up*](../../scripts/halfway-up.qmd).
 
-## 1. What is a Sub-State?
-
-A Sub-State represents an incremental, single-dimension modification to the cinematic frame occurring inside a Macro-State beat.
-
-$$S_n = \langle \text{[TAG}_1\text{] } s_1 \mapsto \text{[TAG}_2\text{] } s_2 \mapsto \dots \mapsto \text{[TAG}_k\text{] } s_k \rangle$$
-
-- **The Single-Dimension Law**: Each Sub-State modifies **exactly one coordinate** of the scene (e.g., just the camera movement, just the character's physical action, just a sound effect, or just a spatial adjustment).
-- **Chaining Operator (`->`)**: Sub-States are chained sequentially using the `->` operator to define chronological progression within an unbroken moment.
-- **Tag Label Format**: Tags are written in uppercase square brackets (e.g., `[CAM]`, `[ACT]`, `[AUDIO]`). Descriptive details follow immediately outside the closing bracket with a space.
-
----
-
-## 2. The Core Triad (Universal Baseline)
-
-While Sub-State tags can be extended to govern any creative dimension, the vast majority of cinematic moments rely on the **Core Triad**:
-
-```
-[CAM] (Optics/Framing) ──► [ACT] (Performance/Action) ──► [AUDIO] (Sound/Voice)
+```{.text title="Halfway Up" source-id="script-example-halfway-up" cue="S1"}
+[CAM 01] -> [ACT] Robert frame-left and Mark frame-right stand as two small figures dwarfed by the steep empty asphalt slope -> <breeze brushing dry grass> -> Robert says in English (dry) {Don't say it.} -> [ACT] Mark's small silhouette turns slightly back toward screen-left
 ```
 
-1. **`[CAM]`**: Establishes where we are looking from and how the lens moves.
-2. **`[ACT]`**: Establishes what the subject is physically doing or feeling.
-3. **`[AUDIO]`**: Establishes what is heard or spoken at that exact moment.
+Read from left to right. `S1.1` keeps the opening view. `S1.2` places the riders. `S1.3` brings up the breeze. `S1.4` is Robert's voice. The last cue gives Mark's response in posture. The breeze may continue under the words.
 
-These three coordinates form the foundational baseline of almost every generated beat.
+## What the arrow means {#sec-arrow}
 
----
+The line preserves cue order. Durations and dependencies come from the wording and [time cues](../timing.qmd). Two actions described together may be simultaneous. A second camera selection can also occur on the same line.
 
-## 3. The Open Tag Principle ($\tau \in \mathcal{T}$)
+Each arrow starts another unit, even inside apparent dialogue or a visible inscription. There is no escape form for a literal arrow within such a unit. Empty segments contribute no instruction. In an Aesthetic entry the same arrow can [assign a name](../../modules/token_mapping.md).
 
-$$\mathcal{T} = \{\text{CAM}, \text{ACT}, \text{AUDIO}, \text{BLOCK}, \text{AXIS}, \text{STATE IN}, \text{STATE OUT}, \text{ENV}, \text{VFX}, \text{TRANS}, \dots\}$$
+A [Sub-State Tag]{term="sub_state_tag"} is an optional bracketed label on a unit. [Inline syntax](../tag_taxonomy.md) also includes forms with no such label.
 
-The tag system is **open and extensible by design**:
-- **Task-Driven Flexibility**: A Sub-State tag can be anything the director needs to isolate and control for a specific project.
-- If you are directing a **motion graphics piece**, you can introduce `[MOTION]` or `[TYPO]`.
-- If you are directing a **theatrical stage performance**, you can use `[LIGHT]` or `[SPOT]`.
-- If you are directing an **engineering product breakdown**, you can use `[PROP]` or `[ASSEMBLY]`.
+## How small is one decision? {#sec-granularity}
 
-Tags exist to provide **clarity of intent for human pre-visualization** and **unambiguous categorical boundaries for the model's reasoning layer**.
+Look closely at [`S5.2`](../../scripts/halfway-up.qmd#auteur-1-S5.2). Robert swipes the screen as Mark looks down. There are two people and more than one verb in this `[ACT]` cue. A reader can still play it as one coordinated piece of performance.
 
----
+If you want to try Mark noticing the phone much later, his glance has become a decision worth isolating. The [sound of the swipe](tag_audio.md) already has its own address, `S5.3`. You could remove it now without having to decide where the sentence about the fingers ends.
 
-## 4. Sub-State Ordering & Rhythm
-
-Sub-States within a Macro-State line should be ordered logically according to cause and effect or cinematic emphasis:
-
-- **Typical Visual Progression**: `[CAM] ... -> [BLOCK] ... -> [ACT] ... -> [AUDIO] ...`
-- **Action-Driven Shift**: `[CAM] ... -> [ACT] ... -> [CAM] ... -> [ACT] ... -> [AUDIO] ...`
-- **Atmospheric Lead-In**: `[ENV] ... -> [CAM] ... -> [ACT] ... -> [AUDIO] ...`
-
-Any tag can appear multiple times within a single Macro-State line to describe evolving, continuous movement within an unbroken take.
-
----
-
-## 5. Related Directorial Specifications
-
-- [tag_taxonomy.md](../tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
-- [execution_director.md](../execution_director.md) — Directorial staging, 180° axis, and execution principles.
-- [execution.md](../macroblocks/execution.md) — Macro-Block specification for `[EXECUTION]`.
-- [tag_cam.md](tag_cam.md), [tag_act.md](tag_act.md), [tag_audio.md](tag_audio.md) — Core Triad dedicated coordinate specifications.
-- [tag_custom_protocol.md](tag_custom_protocol.md) — Protocol for declaring custom domain tags under the Open Tag Principle.
-
+This is a practical use for the single-dimension principle. A parser can find the arrows. It takes a director to decide which actions deserve individual attention.

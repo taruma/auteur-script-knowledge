@@ -1,59 +1,27 @@
 ---
-title: "Custom Tag Protocol"
+title: "Custom extensions"
 ---
 
-**Category**: Dynamic Tag Extensibility  
-**Status**: Universal Extension Standard
+## A shared convention {#sec-custom}
 
----
+A standalone uppercase header before Execution can name a custom Staging section. Inside Execution, `[CUSTOM] description` is the syntax pattern for a tagged instruction. Names allow uppercase Latin letters, digits, spaces, hyphens and underscores.
 
-## 1. The Extensible Tag Philosophy
+An unrecognized label remains available by name. Standard labels such as `[CAM]` already have specific meanings. A project that uses another label can explain its scope to collaborators once in Staging.
 
-The Auteur Script framework is **task-driven and domain-agnostic**. The standard Tier 1 and Tier 2 coordinates (`[CAM]`, `[ACT]`, `[AUDIO]`, `[BLOCK]`, `[AXIS]`, `[FOCUS]`, `[LIGHT]`, `[SPEED]`, `[PROP]`, `[CROWD]`, `[ENV]`, `[VFX]`, `[TRANS]`) cover live-action narrative cinema, but creators can define **any custom Sub-State tag** required by their specific workflow.
+## What a label buys you {#sec-selection}
 
----
+`[VFX]` and `[FOCUS]` are established examples of the general tagged form. A reader can extract them by label. Merely naming a new instruction gives no guarantee that another tool understands the prose, validates the behavior, or renders it.
 
-## 2. Declaration Protocol
+See the [dedicated forms](../tag_taxonomy.md) and [selective omission](../../modules/editing.qmd).
 
-To declare and use a new custom Sub-State tag in a prompt or custom extension:
+## Would another label earn its place? {#sec-new-label}
 
-1. **Tag Identifier**: Define a unique uppercase bracketed token (e.g., `[MOTION]`, `[TYPO]`, `[UI]`, `[PHYSICS]`).
-2. **Single Controlled Dimension**: Define the precise visual or auditory parameter the tag modifies.
-3. **Usage Criteria**: State when and why the tag should be deployed in the `->` timeline.
+A practical test is to name the edit you want to make. In [*The Meridian Vault*](../../modules/editing.qmd), an effects review needs to find each blast without also selecting the moving paper. `[VFX]` and `[ENV]` do useful work precisely where the two events are closely related.
 
----
+For a project-specific label, write down three things for a collaborator.
 
-## 3. Common Domain-Specific Tag Suites
+1. Which instructions should a search for this label return?
+2. Which neighboring instructions belong elsewhere?
+3. If we leave all of these cues out, what should we check in the remaining text?
 
-### Animation & Motion Graphics Suite
-- **`[MOTION]`**: Governs kinetic velocity, acceleration curves, bounce physics, and path easing.
-- **`[TYPO]`**: Governs kinetic typography entry, tracking, kerning expansion, and text dissolves.
-- **`[PATH]`**: Directs vector spline tracking across 2D/3D screen space.
-
-### Theatrical, Stage & Concert Design Suite
-- **`[SPOT]`**: Directs spotlight tracking and iris aperture narrowing on a lead performer.
-- **`[CUE]`**: Synchronizes practical stage mechanics (curtain drops, pyrotechnics, trapdoors).
-- **`[MATTE]`**: Governs dynamic projection mapping or LED wall backdrop shifts.
-
-### Engineering & Industrial Product Breakdown Suite
-- **`[ASSEMBLY]`**: Directs modular component attachment, interlocking joints, and fastener tightening.
-- **`[EXPLODED]`**: Directs 3D component separation and floating schematic breakdowns.
-- **`[XRAY]`**: Directs cutaway views into internal chambers, gearboxes, or fluid channels.
-
----
-
-## 4. Invariant Chaining Rules for Custom Tags
-
-Custom tags inherit all baseline Sub-State grammar rules:
-1. **Single Dimension**: Must modify only the declared coordinate.
-2. **Sequential Chaining**: Chained using the `->` operator.
-3. **Tag Formatting**: Label in uppercase brackets with descriptive text following outside with a space.
-
----
-
-## 5. Related Directorial Theory & Coordinates
-
-- [substate_grammar.md](substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and the Open Tag Principle.
-- [tag_taxonomy.md](../tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
-- [conceptual_model.qmd](../conceptual_model.qmd) — Open Block and Open Tag architecture ($\tau \in \mathcal{T}$).
-
+A convention can be agreed in words. A tool can group matching tags before it understands the domain. Distinct parsing, validation or visual treatment would require separate support in that tool.

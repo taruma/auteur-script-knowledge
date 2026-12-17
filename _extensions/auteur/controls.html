@@ -1,0 +1,33 @@
+<script>
+document.addEventListener("click", async (event) => {
+  const control = event.target.closest(".auteur-action-btn");
+  if (!control) return;
+  const viewer = control.closest(".auteur-canvas-wrapper");
+  const toggle = viewer.querySelector(".auteur-toggle-btn");
+  const status = viewer.querySelector('[role="status"]');
+  function plainMode(plain) {
+    viewer.classList.toggle("plain-mode", plain);
+    toggle.setAttribute("aria-pressed", String(plain));
+    toggle.title = plain ? "Switch to visual view" : "Switch to plain text";
+    toggle.setAttribute("aria-label", toggle.title);
+    toggle.querySelector("i").className = plain ? "bi bi-layout-text-window-reverse" : "bi bi-code-slash";
+  }
+  if (control === toggle) {
+    plainMode(!viewer.classList.contains("plain-mode"));
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(viewer.querySelector("textarea").value);
+    control.querySelector("i").className = "bi bi-check-lg";
+    status.textContent = viewer.classList.contains("auteur-excerpt") ? "Excerpt copied" : "Script copied";
+    setTimeout(() => { control.querySelector("i").className = "bi bi-clipboard"; }, 1800);
+  } catch {
+    plainMode(true);
+    const range = document.createRange();
+    range.selectNodeContents(viewer.querySelector(".auteur-plain-pre code"));
+    window.getSelection().removeAllRanges();
+    window.getSelection().addRange(range);
+    status.textContent = "Text selected. Use your device’s copy command.";
+  }
+});
+</script>

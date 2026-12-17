@@ -2,6 +2,7 @@
 -- Pandoc / Quarto Lua filter for rendering Auteur Script visual canvas
 
 local counter = 0
+local excerpt_counter = 0
 
 local function escape_html(str)
   if not str then return "" end
@@ -162,7 +163,7 @@ local function split_lines(str)
 end
 
 -- Split line by "->" or "→"
-local function split_steps(line)
+local function split_cues(line)
   local steps = {}
   -- Replace unicode arrow with standard delimiter for uniform splitting
   local normalized = line:gsub("→", "->")
@@ -204,7 +205,8 @@ local function parse_auteur_script(text)
       local block_header = trimmed:match("^%[([A-Z0-9 _%-]+)%]$")
       if block_header then
         block_header = block_header:match("^%s*(.-)%s*$")
-        if block_header == "EXECUTION" or block_header == "TIMELINE" then
+        if block_header == "EXECUTION" or block_header == "TIMELINE"
+            or block_header == "BEATS" or block_header == "SHOTLIST" then
           in_execution = true
           current_block = nil
         else
@@ -230,46 +232,98 @@ local function parse_auteur_script(text)
   return staging_blocks, execution_lines
 end
 
-function CodeBlock(cb)
-  local is_auteur = false
-  for _, c in ipairs(cb.classes) do
-    if c == "auteur" or c:match("^auteur") then
-      is_auteur = true
-      break
+-- A prefix is part of its cue. A standalone time marker has its own address.
+local function format_cue(text, tokens, names)
+  local prefix = ""
+  local bracket, body = text:match("^(%[[^%]]+%])%s*(.*)$")
+  if bracket and (bracket:match("%d:%d") or bracket:match("%d[sS]%]$")) then
+    prefix = '<span class="auteur-time">' .. escape_html(bracket) .. '</span> '
+    text = body
+  end
+  local kind
+  if text:match("^<[^<>]+>$") then kind = "foley"
+  elseif text:match("^%([^()]+%)$") then kind = "score"
+  elseif text:match("^【.+】$") then kind = "inscription"
+  elseif text:match("^[%w _%-]+%s+says[%s,].-{[^}]+}$") or
+         text:match("^[%w _%-]+%s+sings[%s,].-{[^}]+}$") or
+         text:match("^[%w _%-]+%s+raps[%s,].-{[^}]+}$") then kind = "voice" end
+  if kind then
+    return prefix .. '<span class="auteur-' .. kind .. '">' .. escape_html(text) .. '</span>'
+  end
+  return prefix .. format_tags(text, tokens, names)
+end
+
+-- One Execution line or part of one. No synthetic header goes into the source.
+local function state_excerpt(cb)
+  local cue = cb.attributes.cue
+  if not (cb.classes:includes("macro-state") or
+          (cb.classes:includes("text") and cb.attributes["source-id"] and cue)) then
+    return nil
+  end
+  assert(not cb.text:find("[\r\n]"), "A Macro-State excerpt must occupy one line")
+  local state = cue and cue:match("^(S%d+)") or "S1"
+  local first = tonumber((cue or ""):match("^S%d+%.(%d+)")) or 1
+  local indices = {}
+  -- A reading copy can skip cues, including an initial camera hold.
+  if cb.attributes["cue-map"] then
+    for n in cb.attributes["cue-map"]:gmatch("%d+") do
+      table.insert(indices, tonumber(n))
     end
+    assert(#indices == #split_cues(cb.text), "Check the cue-map for " .. state)
   end
+  local views = {tagless = "Tagless", ["omit-vfx"] = "Without VFX", ["only-vfx"] = "VFX only"}
+  local label = cue and cue:gsub("%-(%d+)$", "–" .. state .. ".%1") or ""
+  local view = views[cb.attributes.view]
+  if view then label = label .. " · " .. view end
+  return {state = state, first = first, indices = indices, label = label}
+end
 
-  if not is_auteur then
-    return cb
-  end
+function CodeBlock(cb)
+  local excerpt = state_excerpt(cb)
+  if not excerpt and not cb.classes:includes("auteur") then return cb end
 
-  counter = counter + 1
-  local block_id = "auteur-" .. counter
-
-  local title = cb.attributes["title"] or cb.attributes.title
+  local title = cb.attributes.title
   local raw_script = cb.text
-  local staging_blocks, execution_lines = parse_auteur_script(raw_script)
+  local block_id, staging_blocks, execution_lines
+  if excerpt then
+    excerpt_counter = excerpt_counter + 1
+    block_id = "auteur-excerpt-" .. excerpt_counter
+    staging_blocks, execution_lines = {}, {raw_script}
+  else
+    counter = counter + 1
+    block_id = "auteur-" .. counter
+    staging_blocks, execution_lines = parse_auteur_script(raw_script)
+  end
   local aesthetic_tokens = extract_aesthetic_tokens(staging_blocks)
   local character_names = extract_character_names(staging_blocks)
 
   local html = {}
-  table.insert(html, '<div class="auteur-canvas-wrapper" id="' .. block_id .. '">')
+  local wrapper = excerpt and "auteur-canvas-wrapper auteur-excerpt" or "auteur-canvas-wrapper"
+  table.insert(html, '<div class="' .. wrapper .. '" id="' .. block_id .. '">')
 
   -- Hidden textarea for copy functionality
   table.insert(html, '  <textarea class="auteur-raw-script" style="display:none;">' .. escape_html(raw_script) .. '</textarea>')
 
-  -- Floating Overlay Actions Group (Toggle View & Copy Script)
-  table.insert(html, '  <div class="auteur-action-group">')
-  table.insert(html, '    <button type="button" class="btn btn-sm auteur-action-btn auteur-toggle-btn" onclick="const w=this.closest(\'.auteur-canvas-wrapper\'); w.classList.toggle(\'plain-mode\'); const isPlain=w.classList.contains(\'plain-mode\'); this.title=isPlain?\'Switch to Visual Canvas\':\'Switch to Plain Script\'; this.setAttribute(\'aria-label\', this.title); const icon=this.querySelector(\'i\'); if(isPlain){ icon.className=\'bi bi-layout-text-window-reverse\'; } else { icon.className=\'bi bi-code-slash\'; }" title="Switch to Plain Script" aria-label="Switch to Plain Script">')
-  table.insert(html, '      <i class="bi bi-code-slash"></i>')
-  table.insert(html, '    </button>')
-  table.insert(html, '    <button type="button" class="btn btn-sm auteur-action-btn auteur-copy-btn" onclick="navigator.clipboard.writeText(this.closest(\'.auteur-canvas-wrapper\').querySelector(\'.auteur-raw-script\').value); const btn=this; btn.innerHTML=\'<i class=&quot;bi bi-check-lg&quot;></i>\'; btn.classList.add(\'copied\'); setTimeout(() => { btn.innerHTML=\'<i class=&quot;bi bi-clipboard&quot;></i>\'; btn.classList.remove(\'copied\'); }, 2000);" title="Copy raw script" aria-label="Copy raw script">')
-  table.insert(html, '      <i class="bi bi-clipboard"></i>')
-  table.insert(html, '    </button>')
-  table.insert(html, '  </div>')
+  if excerpt then
+    table.insert(html, '<div class="auteur-excerpt-header"><div class="auteur-excerpt-heading">')
+    table.insert(html, '<strong>' .. escape_html(title or "Macro-State") .. '</strong>')
+    if excerpt.label ~= "" then
+      table.insert(html, '<span>' .. escape_html(excerpt.label) .. '</span>')
+    end
+    table.insert(html, '</div>')
+  end
+  local actions = [[
+    <div class="auteur-action-group">
+      <button type="button" class="btn btn-sm auteur-action-btn auteur-toggle-btn" title="Switch to plain text" aria-label="Switch to plain text" aria-pressed="false"><i class="bi bi-code-slash" aria-hidden="true"></i></button>
+      <button type="button" class="btn btn-sm auteur-action-btn auteur-copy-btn" title="Copy script" aria-label="Copy script"><i class="bi bi-clipboard" aria-hidden="true"></i></button>
+      <span class="visually-hidden" role="status"></span>
+    </div>]]
+  if excerpt then actions = actions:gsub("Copy script", "Copy excerpt") end
+  table.insert(html, actions)
+  if excerpt then table.insert(html, '</div>') end
 
   -- Centered Part / Title Header (if provided)
-  if title and title ~= "" then
+  if not excerpt and title and title ~= "" then
     table.insert(html, '  <div class="auteur-part-header">')
     table.insert(html, '    <span class="auteur-header-line"></span>')
     table.insert(html, '    <span class="auteur-header-title">' .. escape_html(title) .. '</span>')
@@ -302,7 +356,7 @@ function CodeBlock(cb)
       local content_text = table.concat(sb.lines, "\n"):match("^%s*(.-)%s*$") or ""
       
       table.insert(html, '    <div class="modal auteur-modal" id="' .. modal_id .. '" tabindex="-1" aria-labelledby="' .. modal_id .. '-label">')
-      table.insert(html, '      <div class="modal-dialog modal-dialog-centered modal-lg">')
+      table.insert(html, '      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">')
       table.insert(html, '        <div class="modal-content">')
       table.insert(html, '          <div class="modal-header">')
       table.insert(html, '            <h5 class="modal-title" id="' .. modal_id .. '-label">STAGING: ' .. escape_html(sb.name) .. '</h5>')
@@ -320,23 +374,23 @@ function CodeBlock(cb)
     end
   end
 
-  -- Execution Cards
+  -- Addresses belong to the displayed text and never enter the copy buffer.
   if #execution_lines > 0 then
     table.insert(html, '    <div class="auteur-execution-container">')
-    for _, line in ipairs(execution_lines) do
-      local steps = split_steps(line)
-      if #steps > 0 then
-        table.insert(html, '      <div class="auteur-shot-card">')
-        -- Root / Lead Step
-        table.insert(html, '        <div class="auteur-waterfall-lead">' .. format_tags(steps[1], aesthetic_tokens, character_names) .. '</div>')
-        -- Indented Waterfall Steps
-        for s_idx = 2, #steps do
-          table.insert(html, '        <div class="auteur-waterfall-step">')
-          table.insert(html, '          <span class="auteur-arrow">-&gt;</span> <span class="auteur-step-content">' .. format_tags(steps[s_idx], aesthetic_tokens, character_names) .. '</span>')
-          table.insert(html, '        </div>')
-        end
-        table.insert(html, '      </div>')
+    for line_number, line in ipairs(execution_lines) do
+      local address = excerpt and excerpt.state or "S" .. line_number
+      table.insert(html, '<div class="auteur-shot-card" id="' .. block_id .. '-' .. address .. '">')
+      for index, cue in ipairs(split_cues(line)) do
+        local position = excerpt and (excerpt.indices[index] or excerpt.first + index - 1) or index
+        local id = address .. "." .. position
+        local anchor = block_id .. "-" .. id
+        local class = index == 1 and "auteur-waterfall-lead" or "auteur-waterfall-step"
+        table.insert(html, '<div class="' .. class .. '" id="' .. anchor .. '">')
+        table.insert(html, '<a class="auteur-address" href="#' .. anchor .. '">' .. id .. '</a>')
+        if index > 1 then table.insert(html, '<span class="auteur-arrow">-&gt;</span>') end
+        table.insert(html, '<span class="auteur-step-content">' .. format_cue(cue, aesthetic_tokens, character_names) .. '</span></div>')
       end
+      table.insert(html, '</div>')
     end
     table.insert(html, '    </div>')
   end

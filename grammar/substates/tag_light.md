@@ -1,54 +1,21 @@
 ---
-title: "LIGHT — Dynamic Lighting"
+title: "Light"
 ---
 
-**Coordinate Category**: Dynamic Illumination & Active Lighting Physics  
-**Status**: Tier 2 Specialized Directorial Coordinate
+`[LIGHT]` identifies a lighting change during Execution. The initial lighting can be established in [Aesthetic](../macroblocks/aesthetic.md).
 
----
+In [*Where the Room Breaks*](../../scripts/where-the-room-breaks.qmd) `S3.4` the change follows Mark's movement through the room.
 
-## 1. Purpose & Functional Role
+```{.text title="Where the Room Breaks" source-id="script-example-where-the-room-breaks" cue="S3.4"}
+[LIGHT] warm tungsten shadow deepens across Mark's shoulders as he drops below the window glow
+```
 
-`[LIGHT]` commands active in-scene lighting transitions, moving light sources, practical light interactions, strobes, fluctuating shadows, and real-time volumetric luminance shifts interacting with subjects or the environment.
+The source can stay fixed while the shadow on the subject changes. Editing this cue leaves both the room description and the physical fall available for comparison.
 
----
+## Trace a shadow back to its cause {#sec-source}
 
-## 2. Orthogonality & Scoping Boundary
+At `S3.4` Mark drops below the glow from the window. In [`S8.5`](../../scripts/where-the-room-breaks.qmd#auteur-1-S8.5) a wave crest shadows him. At [`S9.4`](../../scripts/where-the-room-breaks.qmd#auteur-1-S9.4) the low sun catches spray in the lens. All three are changes in the image. A different thing moves each time.
 
-- **In `[AESTHETIC]`**: Static base lighting setup (e.g., `Lighting: High-contrast chiaroscuro, warm tungsten key-light with deep charcoal shadows`).
-- **In `[LIGHT]`**: Active, time-synchronized lighting transformations occurring during the shot (e.g., sweeping headlights, neon tube flickers, candle blowouts, muzzle flash bursts, shadows stretching across faces).
-- **In `[ENV]`**: Macro atmospheric weather and natural climate phenomena (e.g., fog, rain, snow).
+Try identifying the source of illumination, what passes between it and the subject, and which surface shows the change. You may find the same lighting setup can carry several distinct moments.
 
----
-
-## 3. Formatting & Syntax Rules
-
-- **Header / Tag**: `[LIGHT]` on its own Sub-State in the Macro-State `->` chain.
-- **Description Style**: Describe the light source, trajectory, quality, color temperature shift, and tangible impact on subjects or set surfaces:
-  - `[LIGHT] Harsh white car headlights sweep across John's eyes from frame-L to frame-R`
-  - `[LIGHT] Overhead fluorescent tube hums, flickers violently twice, and dies into deep shadow`
-  - `[LIGHT] Rapid strobe flashes illuminate Samira in jagged high-contrast silhouettes`
-  - `[LIGHT] Warm match flame flares to life in foreground, casting amber glow on Robert's weathered cheek`
-
----
-
-## 4. Placement & Chaining in Macro-States
-
-`[LIGHT]` can be placed:
-- **As a narrative catalyst** before actor reactions:
-  `[CAM 01] -> [LIGHT] Red emergency beacon begins sweeping the corridor -> [ACT] Felix pivots sharply toward the steel hatch -> [AUDIO] mechanical siren wail`
-- **Synchronized with an actor action** or practical light switch:
-  `[CAM] MCU -> [ACT] Samira flips the brass toggle switch -> [LIGHT] warm vintage lamp pops on, bathing desk in golden 2700K tungsten glow -> [AUDIO] heavy switch click`
-- **As an ambient shift across an unbroken take**:
-  `[CAM 01] -> [ACT] Robert stares out the glass -> [LIGHT] passing subway train casts rhythmic shuttered shadows across Robert's face -> [AUDIO] train roar fading`
-
----
-
-## 5. Related Directorial Theory & Coordinates
-
-- [substate_grammar.md](substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
-- [tag_taxonomy.md](../tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
-- [aesthetic.md](../macroblocks/aesthetic.md) — Static lookbook and baseline ambient lighting.
-- [tag_env.md](tag_env.md) — Atmospheric environmental lighting and weather physics.
-- [tag_vfx.md](tag_vfx.md) — Luminescent visual effects, glowing energy discharges, and synthetic illumination.
-
+A direction about the general color of the setting belongs comfortably in the [lookbook](../macroblocks/aesthetic.md#sec-light-change). Timing the brief flare against a crest needs the picture and the action together.

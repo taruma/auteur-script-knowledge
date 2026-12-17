@@ -1,69 +1,25 @@
 ---
-title: "ACT — Physical Performance"
+title: "Performance"
 ---
 
-**Coordinate Category**: Character Physical Action & Performance  
-**Status**: Primary Core Triad Coordinate
+`[ACT]` identifies what a subject does or continues doing. Hands, posture, gaze and stillness all fit. An action can describe several linked movements within the same performance.
 
----
+In [*Halfway Up*](../../scripts/halfway-up.qmd) `S8.7`, the camera stays with the listener.
 
-## 1. Purpose & Functional Role
+```{.text title="Halfway Up" source-id="script-example-halfway-up" cue="S8.7"}
+[ACT] Robert freezes with the bottle halfway to his mouth, shoulders shaking in a quiet laugh
+```
 
-`[ACT]` commands the physical choreography, kinetic actions, gestures, postural shifts, and anatomical micro-expressions of characters on screen.
+The actor's reaction is separately addressable even though the joke depends on the previous vocal cue. An editor can change this gesture without changing what Mark says. See [performance and reaction](../execution_director.md#sec-performance).
 
----
+## From an intention to a playable action {#sec-playable}
 
-## 2. Grammar & Phrasing Standards
+Imagine directing the line with the word *amused*. How soon does Robert let Mark know? He might try to hide it. He might make a point of laughing at him. Both readings fit the word.
 
-- **Voice & Tense**: Strict **present tense**, **active voice**.
-- **Sentence Economy**: Direct and visceral. Remove passive constructions and unnecessary filler words.
-  - **Correct**: `[ACT] John grips the heavy oak drawer with his right hand`
-  - **Incorrect**: `[ACT] John slowly reaches his hand out and begins taking hold of the drawer`
-- **Coordinate Purity**: Focus purely on the character's physical body and its immediate kinetic interaction with props or the set.
+The bottle gives us a way to see the difference. Read the reach at [`S8.2`](../../scripts/halfway-up.qmd#auteur-1-S8.2) again. The audience knows where a raised bottle is going. When the hand stops, even a very small shake of the shoulders has something to interrupt.
 
----
+### One gesture or several?
 
-## 3. Performance Translation: Literal Over Literary
+The dip of the shoulder, lift of the bottle and flip of the nozzle stay together. The click gets its own sound cue. The freeze comes after the interrupted sentence. Each separation gives a director a place to make a different choice.
 
-Video generation engines render visible anatomy, not abstract poetic descriptions.
-
-Translate emotional writing into concrete physical markers:
-
-| Literary Feeling | `[ACT]` Physical Translation |
-|---|---|
-| *"Grief / Heartbreak"* | Wet eyes, restrained shallow breath, forced rigid jaw, head tilted down. |
-| *"Rage / Fury"* | Nostril flare, twitch in cheek muscle, fists clenching white at sides. |
-| *"Exhaustion / Defeat"* | Slumped shoulders, heavy unblinking gaze, delayed physical response. |
-| *"Suspicion / Guarded"* | Narrowed eyes tracking off-center, arms folded tight, rigid spine. |
-| *"Shock / Realization"* | Sharp caught gasp, parting lips, hands freezing mid-gesture. |
-
-- **In Close-Ups (`CU` / `MCU`)**: Prioritize micro-movements (blink rate, eye dart, jaw clench, throat swallow, lip tremble).
-- **In Wide Shots (`WS` / `FS`)**: Prioritize macro-posture (stride pacing, body lean, silhouette rigidity, distance collapse).
-
----
-
-## 4. Hand-Specific Tracking & Prop Interaction
-
-Always specify which hand performs an action to maintain object permanence across the sequence:
-- `[ACT] Rosa hauls the chained chest with both hands wrapped tightly in links`
-- `[ACT] Felix reaches up with his left hand to adjust the bridge of his wire glasses`
-- `[ACT] Evan rubs his forehead with his left wrist, vintage watch visible`
-
----
-
-## 5. Sequential Action Stacking
-
-Multiple `[ACT]` tags can be chained sequentially to direct micro-beats within the same unbroken shot:
-`[CAM 01] -> [ACT] Mark pivots toward stage right -> [ACT] Mark snaps the folded paper against his thigh -> [AUDIO] Sharp paper slap`
-
----
-
-## 6. Related Directorial Theory & Coordinates
-
-- [substate_grammar.md](substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
-- [tag_taxonomy.md](../tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
-- [tag_dialogue.md](tag_dialogue.md) — Spoken dialogue and vocal delivery modifiers.
-- [tag_block.md](tag_block.md) — Spatial placement and depth staging coordinates (`FG/MG/BG`).
-- [tag_prop.md](tag_prop.md) — Object mechanics and physical prop state transformations.
-- [tag_crowd.md](tag_crowd.md) — Secondary background extras choreography isolated from primary actors.
-
+For a more demanding sequence, follow [Arthur’s hands](../execution_director.md#sec-handoff-study) as he gets to his feet with a sleeping animal. A performer can often discover a missing action simply by trying to do what the sentence says.

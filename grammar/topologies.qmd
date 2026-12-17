@@ -1,0 +1,33 @@
+---
+title: "Scene topologies"
+---
+
+## Which history continues? {#sec-histories}
+
+A [scene topology]{term="scene_topology"} describes how the views of a scene relate. The useful question at a change of view is what the next view inherits.
+
+| Arrangement | Camera pattern | What carries forward |
+|---|---|---|
+| Continuous Oner | One persistent slot, including a named POV | One continuous take. The framing may move. |
+| Multi-Camera Coverage | Several persistent slots | The same unfolding situation seen from different setups. |
+| Parallel Cross-Cutting | Persistent slots alternating between distinct strands | Each strand resumes its own history. Elapsed time depends on the story. |
+| Discontinuous Montage | Plain `[CAM]` | Each view can start afresh. A visual match can still link adjacent images. |
+
+Camera numbers alone cannot tell a reader whether two angles share a room or belong to different stories. Look at the subject, location and intervening action. A script can also mix patterns.
+
+## Read the changes {#sec-read-changes}
+
+In [*Edges in the Wind*](../scripts/edges-in-the-wind.qmd), fourteen lines share one camera. In [*The Ice-Ring Thread*](../scripts/the-ice-ring-thread.qmd), the cockpit and exterior views concern the same flight. In [*Where the Room Breaks*](../scripts/where-the-room-breaks.qmd), the cut can preserve the shape of a shoulder while changing the entire environment.
+
+For parallel stories, follow one strand through the interruptions before reading the other. Common timing requires evidence in the writing. [Camera identifiers](substates/tag_cam.md) alone describe the views.
+
+## A test on the return {#sec-return}
+
+Suppose you lose sight of a hand. When you see it again, what evidence do you expect?
+
+- **Continuous Oner.** In [*Past the Laundry Line*](../scripts/past-the-laundry-line.qmd), Robert’s hands stay on the parapet as the camera drifts back. Once the camera flies away we can no longer inspect those hands. The flight is continuous.
+- **Multi-Camera Coverage.** Robert’s bottle in [*Halfway Up*](../scripts/halfway-up.qmd) survives a cut to Mark. The next view has to account for the same drink.
+- **Parallel Cross-Cutting.** Trace each strand separately. On the return, compare the hand with its last appearance in *that strand*. Look for a shared clock, a common sound or a causal connection before assuming the same amount of time passed in both. This is a reading pattern. The gallery has no dedicated example of this arrangement.
+- **Discontinuous Montage.** [*Where the Room Breaks*](../scripts/where-the-room-breaks.qmd) can match the direction of a fall and change the surface under the body. The shared motion may be the only relationship the director wants to preserve.
+
+A switch between inside and outside a cockpit can still cover one event. For the [review](script_supervisor_audit.md#sec-context), decide whose history you are following before calling an apparent jump a continuity error.

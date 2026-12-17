@@ -1,49 +1,23 @@
 ---
-title: "TRANS — In-Camera Transitions"
+title: "Transitions"
 ---
 
-**Coordinate Category**: In-Camera Optical & Kinetic Transitions  
-**Status**: Transition Coordinate
+`[TRANS]` labels the relationship between outgoing and incoming views. This [open label](tag_custom_protocol.md) can name a matching shape or movement.
 
----
+The last instruction of `S1` in [*Where the Room Breaks*](../../scripts/where-the-room-breaks.qmd) points across the line boundary.
 
-## 1. Purpose & Functional Role
+```{.text title="Where the Room Breaks" source-id="script-example-where-the-room-breaks" cue="S1.4"}
+[TRANS] optical match cut locking Mark's head-and-shoulder silhouette contour into the coastal horizon
+```
 
-`[TRANS]` commands motivated, continuous in-camera transitions between shots, setups, or locations without breaking the unbroken take aesthetic.
+`S2` begins at the coast. The match concerns the outline of Mark's body. It carries no requirement that the bedroom and shore share a physical space. See [montage](../topologies.qmd).
 
----
+## What gets across the cut? {#sec-match}
 
-## 2. Formatting & Transition Types
+Follow three different joins in the same script.
 
-- **Header / Tag**: `[TRANS]` on its own Sub-State in the Macro-State chain.
-- **Key Transition Types**:
-  - `Match-on-Action`: A physical motion in Shot A seamlessly finishes in Shot B.
-  - `Whip Pan`: Fast motion blur horizontally bridging two locations.
-  - `Aperture Push-Through`: Camera pushes through a dark opening (keyhole, window, door crack) to reveal a new space.
-  - `Light Dip / Shadow Sweep`: A shadow wipes the lens to motivate a lighting or scene transition.
+- **Matching shape.** `S1.4` carries a shoulder outline from a window to a horizon. The backgrounds can differ dramatically because there is something recognizable to hold on to.
+- **Matching action.** [`S3.7`](../../scripts/where-the-room-breaks.qmd#auteur-1-S3.7) takes the fall beside the bed into the shoreline view. The next image shows where the body came to rest. Listen to the distance between the floorboard thud and the surf.
+- **Changing time.** [`S7.5`](../../scripts/where-the-room-breaks.qmd#auteur-1-S7.5) exchanges overcast breakers for sunset. The abrupt lighting difference is part of the cut’s meaning.
 
----
-
-## 3. Example Syntax
-
-- `[TRANS] Match-on-action whip pan to LOC02`
-- `[TRANS] Rapid tracking push through doorway into kitchen`
-- `[TRANS] Camera tilts upward into blinding sunbeam, dissolving into white daylight`
-
----
-
-## 4. Placement in Macro-States
-
-Place `[TRANS]` between the departing action and the arriving setup:
-`[CAM 01] MS -> [ACT] Evan throws a hard right cross -> [TRANS] Match-on-action cut -> [CAM 02] CU -> [ACT] Felix ducks beneath the blow`
-
----
-
-## 5. Related Directorial Theory & Coordinates
-
-- [substate_grammar.md](substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
-- [tag_taxonomy.md](../tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
-- [tag_cam.md](tag_cam.md) — Camera framing, pan/tilt moves, and optical rig movements.
-- [tag_state.md](tag_state.md) — State boundary locks (`[STATE IN]` / `[STATE OUT]`) for critical handoffs.
-- [tag_speed.md](tag_speed.md) — Speed ramping and temporal dynamics across transitions.
-
+Cover the incoming line. Can you say what you expect to recognize when the next picture arrives? That gives the editor a more useful point of comparison than a transition name alone.

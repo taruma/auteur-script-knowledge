@@ -1,63 +1,40 @@
 ---
-title: "DIAL — Spoken Dialogue"
+title: "Voice and delivery"
 ---
 
-**Coordinate Category**: Spoken Performance, Vocal Delivery & Dialogue  
-**Status**: Primary Auditory Performance Coordinate
+## Words and speaker {#sec-voice}
 
----
+A [vocal performance]{term="dialogue"} carries a speaker, a verb and words in braces. The following are syntax patterns.
 
-## 1. Purpose & Functional Role
+- `Speaker says {line}`
+- `Speaker sings in Language (delivery) {line}`
+- `Speaker raps (delivery) {line}`
 
-The Dialogue Sub-State commands spoken performance, dialogue delivery tone, spatial voice positioning (`O.S.` / `V.O.`), and the temporal pacing of character interactions within the scene.
+The speaker label accepts Latin letters A–Z in either case, numbers, spaces, underscores and hyphens. The lowercase verb identifies the vocal action. An optional `in Language` follows the verb. The words inside braces can use the language of the scene.
 
----
+## Voice outside the frame {#sec-extension}
 
-## 2. Syntax & Formatting Standards
+`O.S.` places a speaker off screen. `V.O.` indicates voiceover. Parentheses can combine that information with delivery. Compare `S8.4–S8.6` in [*Halfway Up*](../../scripts/halfway-up.qmd).
 
-### 1. Tag Optionality Principle
-Because a speaker's name paired with quoted speech is inherently self-evident (e.g., `Samira says: "..."` or `Felix: "..."`), the explicit `[DIAL]` or `[DIALOGUE]` tag is **optional by default**. Both formats are valid:
-- **Natural Sub-State**: `Samira says (soft sigh): "It feels so quiet in here."`
-- **Tagged Sub-State**: `[DIAL] Samira says (soft sigh): "It feels so quiet in here."`
+```{.text title="Halfway Up" source-id="script-example-halfway-up" cue="S8.4-6"}
+Mark says in English (O.S., strained) {Good—} -> <sharp nasal inhale off-frame> -> Mark says in English (O.S., clipped) {—for the legs.}
+```
 
-### 2. Standard Baseline Format
-`Speaker + [optional delivery modifier] + : + "Spoken line"`
+The breath occupies its own Sub-State. The two fragments stay attributed to Mark. In [*The Grand Continental*](../../scripts/the-grand-continental.qmd), Rosa narrates over a view of Fiona at `S2.3`. See [dialogue and sound](../execution_director.md#sec-sound).
 
-- **Standard Delivery**: `John: "We can't keep everything, Dad. Just pick."`
-- **Emotional Delivery Modifier**: `Robert (hoarse, rising): "That's my life in those boxes!"`
-- **Whisper / Subdued**: `Samira (muffled whisper): "Just stay like this for one last minute."`
+## Read the punctuation as direction {#sec-punctuation}
 
----
+Read `S8.4` aloud exactly as far as the closing brace. The dash leaves the thought unfinished. The physical effort of taking a breath has its own address. The second vocal cue lets the same speaker finish in a different delivery.
 
-## 3. Spatial Voice Positioning
+| Part of the cue | What a collaborator can change |
+|---|---|
+| Speaker and vocal verb | Who performs the words, and whether they speak, sing or rap |
+| Language | The requested language of the performance |
+| Parentheses | Where the voice comes from or how the line is delivered |
+| Braces | The words the audience should hear |
 
-- **On-Screen**: Standard format when the speaker's face and lip sync are visible in frame.
-- **Off-Screen (`O.S.`)**: When the speaker is physically present in the scene but outside the camera frame:
-  `Arthur (O.S.): "Be straight with us for once, Evan."`
-- **Voiceover (`V.O.`)**: For internal monologue, narrator voice, or disembodied audio:
-  `Evan (V.O.): "We knew the storm was coming."`
+An off-screen speaker can be very close. Mark is beside Robert. In [*The Grand Continental*, `S2.3`](../../scripts/the-grand-continental.qmd#auteur-1-S2.3), Rosa’s voiceover can comment on a view of Fiona without placing Rosa in the carriage. Ask whether you expect the person in the picture to hear and answer the line.
 
----
+### Two ways to finish a line
 
-## 4. Micro-Timing & Action Interweaving
-
-Interweave dialogue directly between physical action Sub-States using `->` to achieve natural conversational rhythm:
-`[CAM 01] -> [ACT] Mark steps toward desk -> Mark: "They are isolated nodes!" -> [ACT] Mark clenches jaw -> Robert (soft chuckle): "They just need a shared floor."`
-
----
-
-## 5. Interaction with Syntax Modules
-
-When the **Seedance 2.5 Syntax Module** is active, standard quotation marks are replaced by `{dialogue}` braces:
-`Samira says (soft sigh) {It feels so quiet in here—}` (Refer to `modules/seedance25_syntax.md`).
-
----
-
-## 6. Related Directorial Theory & Coordinates
-
-- [substate_grammar.md](substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
-- [tag_taxonomy.md](../tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
-- [tag_act.md](tag_act.md) — Character physical performance and micro-expression synchronization.
-- [tag_audio.md](tag_audio.md) — Tactile foley sound effects and acoustic layering.
-- [seedance25_syntax.md](../../modules/seedance25_syntax.md) — Native delimiter syntax overrides for dialogue (`{dialogue}`) and foley (`<sfx>`).
-
+Compare Mark’s two broken sentences at [`S8`](../../scripts/halfway-up.qmd#auteur-1-S8.4) and [`S9`](../../scripts/halfway-up.qmd#auteur-1-S9.5). In the first, we hear his breath and see its effect on Robert. In the second, we can see Mark trying to control his own chest. The punctuation is similar. The choice of face changes the performance.

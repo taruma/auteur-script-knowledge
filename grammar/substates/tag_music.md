@@ -1,53 +1,26 @@
 ---
-title: "MUSIC — Instrumental Score"
+title: "Score"
 ---
 
-**Coordinate Category**: Instrumental Score, Thematic Motifs & Musical Cues  
-**Status**: Specialized Auditory Coordinate
+The syntax pattern `(score)` marks a [music cue]{term="score"} occupying an entire Sub-State. Replace the placeholder with a musical description. The outer parentheses enclose a single description without nested parentheses.
 
----
+Compare the two patterns.
 
-## 1. Purpose & Functional Role
+| Written form | Reading |
+|---|---|
+| `(instrumental description)` | A separate musical cue |
+| `Speaker sings (delivery) {line}` | A vocal line with delivery attached |
 
-`[MUSIC]` commands non-diegetic musical score, instrumental cues, rhythmic motifs, and tonal shifts that guide the emotional pacing of a scene.
+A scene can omit music directions. Omission leaves the choice unspecified. An explicit sound boundary can be expressed in [Logic](../macroblocks/logic.md).
 
----
+## A bed, an entrance and a release {#sec-bed}
 
-## 2. Formatting & Syntax Rules
+A musical idea can describe the character of an entire piece. That broad description can live in [Aesthetic](../macroblocks/aesthetic.md). A point where music enters, thins out, or falls away belongs to the timeline when the timing matters.
 
-- **Header / Tag**: `[MUSIC]` on its own Sub-State within the Macro-State chain.
-- **Description Style**: Describe instrument type, tempo, mood, and harmonic texture:
-  - `[MUSIC] Dry staccato harpsichord plucks opening theme`
-  - `[MUSIC] Low resonant cello drone swells beneath the silence`
-  - `[MUSIC] Distant melancholy piano melody slowly fades`
+For a separate score cue, consider what the listener should notice about the instrument, pulse or texture, then what changes in relation to the picture. A sustained passage may continue under later action. If it must end before someone speaks, say so in the cue.
 
----
+### Listen before adding anything
 
-## 3. Placement in Macro-States
+Read the last line of [*Edges in the Wind*](../../scripts/edges-in-the-wind.qmd#auteur-1-S14.3). Imagine a musical entrance as the blade sound fades. Now imagine leaving the wind exposed. Which choice gives you the stronger sense of distance?
 
-Place `[MUSIC]` at the exact moment in the timeline where the score enters, swells, or shifts in tone:
-`[CAM 01] WS, slow push-in -> [MUSIC] Distant melancholy piano melody begins -> [ACT] Rosa turns toward the dark lake`
-
----
-
-## 4. Static Bed vs. Dynamic Cues
-
-- **Static Background Music**: If the entire scene shares a single unchanging music bed, place it once in `[AESTHETIC]` (e.g., `Sound: Low constant synth pad`).
-- **Dynamic Cues**: Use the `[MUSIC]` Sub-State in `[EXECUTION]` when the score begins, cuts out, or shifts dynamics synchronously with an action.
-
----
-
-## 5. Interaction with Syntax Modules
-
-When the **Seedance 2.5 Syntax Module** is active, `[MUSIC]` is expressed directly inside parentheses `(music description)`:
-`(Distant piano melody)` (Refer to `modules/seedance25_syntax.md`).
-
----
-
-## 6. Related Directorial Theory & Coordinates
-
-- [substate_grammar.md](substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
-- [tag_taxonomy.md](../tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
-- [tag_audio.md](tag_audio.md) — Tactile foley sound effects and physical impacts.
-- [seedance25_syntax.md](../../modules/seedance25_syntax.md) — Native delimiter syntax overrides for music `(music)` and dialogue `{dialogue}`.
-
+The source line contains only a physical sound after the action. The proposed music is a listening exercise. The [voice reference](tag_dialogue.md) covers words sung by a performer.

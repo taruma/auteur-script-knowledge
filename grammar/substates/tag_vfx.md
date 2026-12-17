@@ -1,47 +1,21 @@
 ---
-title: "VFX — Visual Effects"
+title: "Visual effects"
 ---
 
-**Coordinate Category**: Visual Effects, Particle Physics & Optical Phenomena  
-**Status**: Visual Effects Coordinate
+`[VFX]` is an [open label](tag_custom_protocol.md) for a visual effect. The label distinguishes the effect from an actor's response or a change to the surrounding space.
 
----
+Here are `S2.7–S2.9` from [*The Meridian Vault*](../../scripts/the-meridian-vault.qmd).
 
-## 1. Purpose & Functional Role
+```{.text title="The Meridian Vault" source-id="script-example-the-meridian-vault" cue="S2.7-9"}
+[VFX] an invisible shockwave detonates beneath his palms, rippling the air haze outward -> [ENV] a ring of mist, dust, and stray cream paper blasts across the wet tiles -> <deep pressurized boom>
+```
 
-`[VFX]` directs artificial visual effects, glowing or magical phenomena, particle simulations, energy discharges, and optical distortions occurring in real-time within the shot.
+The shockwave, moving matter and boom are three instructions. A view that excludes effects still describes a room reacting to a force. [Compare the edits](../../modules/editing.qmd).
 
----
+## An effect can have a long tail {#sec-consequence}
 
-## 2. Formatting & Syntax Rules
+Look at the attack on the gallery at [`S12.3`](../../scripts/the-meridian-vault.qmd#auteur-1-S12.3). The structure breaks apart. The sound of collapse is separate. In `S13` the attack is over, yet Dave faces a smoking gallery while paper drifts down.
 
-- **Header / Tag**: `[VFX]` on its own Sub-State in the Macro-State chain.
-- **Description Style**: Detail color, luminosity, shape, velocity, and interaction with the physical world:
-  - `[VFX] The creature's jaw splits into three sections, exposing bioluminescent turquoise teeth`
-  - `[VFX] Shockwave of bright amber sparks detonates outward, scorching nearby branches`
-  - `[VFX] Dust particles in light shaft flare with faint golden luminescence`
+A director reviewing the effect can ask about its origin, direction, scale and end. A director cutting the *event* has another job. Who still reacts? What has been damaged? What would explain the sound?
 
----
-
-## 3. Physical Grounding Principle
-
-`[VFX]` cues must always have a physical origin and anchor in the physical geometry of the scene:
-- Origin: An open palm, an ancient runic altar, a creature's eye socket, or a flashlight lens.
-- Interaction: Reflecting light onto character faces, casting shadows, or kicking up physical dust/debris.
-
----
-
-## 4. Placement in Macro-States
-
-Place `[VFX]` synchronously with the character action or creature motion that produces it:
-`[CAM] CU -> [ACT] Rosa screams upward -> [VFX] Translucent skull-head flaring with pulsing turquoise light -> [AUDIO] Deep underwater screech`
-
----
-
-## 5. Related Directorial Theory & Coordinates
-
-- [substate_grammar.md](substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
-- [tag_taxonomy.md](../tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
-- [tag_light.md](tag_light.md) — Dynamic illumination and luminance shifts interacting with visual effects.
-- [tag_env.md](tag_env.md) — Environmental atmospheric physics and natural weather elements.
-
+The [full editing exercise](../../modules/editing.qmd#sec-whole-scene) follows all nine effects through a copy of the scene.

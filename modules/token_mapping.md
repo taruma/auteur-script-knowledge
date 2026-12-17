@@ -1,51 +1,37 @@
 ---
-title: "Aesthetic Token Mapping"
+title: "Aesthetic token mapping"
 ---
 
-## 1. Activation & Scope
+## Give a recurring look a name {#sec-map}
 
-- **Status**: Inactive by default.
-- **Activation Command**: Activated strictly upon explicit user command (e.g., *"Use token mapping"*, *"Enable aesthetic mapping dictionary"*, *"Use location/wardrobe shorthand tokens"*).
-- **Scope**: Establishes a formal lookup dictionary inside `[AESTHETIC]` to bind complex environmental or wardrobe descriptions to compact alphanumeric tokens.
+A [token mapping]{term="token_mapping"} in `[AESTHETIC]` connects a description to a short name. This is a syntax pattern for two alternatives in one row.
 
----
-
-## 2. Dictionary Syntax in `[AESTHETIC]`
-
-When managing multi-location scenes, costume changes, or recurring prop variants, declare mapping tokens in `[AESTHETIC]` using the `Description -> TOKEN` syntax:
-
-```
-[AESTHETIC]
-Location Mapping: Vintage retro bowling alley with neon lanes -> LOC01; Symmetrical taxidermy library with mahogany shelves -> LOC02
-Wardrobe Mapping: Evan in mustard yellow track jacket and red sweatband -> EV01; Evan in tweed vest and wool beanie -> EV02; Felix in dark navy tailored blazer -> FE01
-Props Mapping: Intricate silver recurve bow with black fletching -> PROP01; Weathered dark-oak metronome -> PROP02
+```text
+Location: first description -> LOC01; second description -> LOC02
 ```
 
----
+The description comes first. Token names use letters, digits, underscores or hyphens. Each name is local to the document. A later use points back to that description.
 
-## 3. Shorthand Usage in `[EXECUTION]`
+## Follow one name {#sec-follow}
 
-Once defined in the dictionary, refer strictly to the compact token in subsequent `[OPENING]` and `[EXECUTION]` lines:
+In [*The Grand Continental*](../scripts/the-grand-continental.qmd) `LOC02` means the railway carriage with sage velvet benches and brass luggage racks. At `S2.1` the camera is at eye level there. At `S9.1` it returns for an extreme close view of the title card. The location is shared while the framing changes.
 
-- **Opening Frame**:
-  `[OPENING] MS, Evan in EV01 stands frame-left inside LOC01, holding PROP01 in right hand.`
-- **Execution Beats**:
-  `[CAM 01] MS, lockoff -> [BLOCK] Evan in EV01 at LOC01 -> [ACT] Evan sets PROP01 onto counter -> [AUDIO] Metallic thud`
-  `[CAM 02] WS -> [TRANS] Match-on-action cut to LOC02 -> [BLOCK] Evan in EV02 seated frame-right -> [ACT] Evan opens leather journal`
+Change the definition to try a different carriage everywhere. To change just one visit, give the alternative a new name and replace that occurrence. Check the title card still has somewhere to sit. When sharing an excerpt, include the definition or expand the name in the reading copy.
 
----
+## Three visits to one carriage {#sec-carriage}
 
-## 4. Directorial Benefits
+Trace `LOC02` through the montage. One definition supports three very different uses of the same interior.
 
-1. **Token Efficiency**: Prevents repeating 30-word wardrobe or set descriptions across 10+ Macro-State lines.
-2. **Context Window Protection**: Keeps `[EXECUTION]` lines lean and highly scannable for both human pre-visualization and machine parsing.
-3. **Rigid Consistency**: Ensures the model maps the exact same visual identity to `EV01` across every shot.
+| Address | What the view borrows | What the line decides |
+|---|---|---|
+| [S2.1](../scripts/the-grand-continental.qmd#auteur-1-S2.1) | Railway carriage | A medium close-up at eye level for Fiona |
+| [S5.1](../scripts/the-grand-continental.qmd#auteur-1-S5.1) | The same interior | A tilted medium view of Evan |
+| [S9.1](../scripts/the-grand-continental.qmd#auteur-1-S9.1) | The seat as a display surface | A static extreme close-up for the title |
 
----
+Try changing the seat fabric in the definition. The words *sage velvet* also appear in `S9.2`. A change to the mapping alone leaves those words untouched. That gives you a useful two-part search. Find the token, then search for the physical detail itself.
 
-## 5. Directorial Integration & Reference Exhibits
+### When a second name helps
 
-- [aesthetic.md](../grammar/macroblocks/aesthetic.md) — Macro-Block specification for `[AESTHETIC]` lookbook and mapping dictionaries.
-- [block_rules.qmd](../grammar/block_rules.qmd) — Macro-Block grammar, lookbook isolation, and non-redundancy rules.
-- [token_mapping_script.md](../scripts/token_mapping_script.md) — Complete verified production script demonstrating `LOC01`, `EV01`, `PROP01` token lookups in action.
+The wardrobe row gives Rosa two different looks. `RS01` goes with the bakery alley at `S1.2` and `S4.2`. `RS02` appears in the group at `S7.2`. The name of the actor can stay the same while the clothing changes.
 
+Ask a collaborator to read only the extracted camera directions. Can they tell what `LOC02` means? If the reading copy needs to travel on its own, include the relevant lookbook row or expand the description. A shorter name saves space at the cost of a dependency.

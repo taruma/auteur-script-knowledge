@@ -1,61 +1,25 @@
 ---
-title: "AXIS — 180° Line of Action"
+title: "Axis and eyelines"
 ---
 
-**Coordinate Category**: Geometric Line of Action & Screen Direction  
-**Status**: Specialized Geometric Coordinate
+The syntax pattern `[AXIS] relationship across the line of action` uses the [open tagged form](tag_custom_protocol.md) to name the relationship between headings and the camera side of a line of action.
 
----
+A subject can stand frame-left and face screen-right. Screen position belongs to blocking. A turn of the head is performance. The axis describes the relation between views.
 
-## 1. Purpose & Functional Role
+In [*Halfway Up*](../../scripts/halfway-up.qmd), the opening and the two closer views at `S2.1` and `S3.1` establish this relationship using camera and performance directions alone. The optional tag lets a crew collect axis instructions in a separate reading. Its description carries the meaning for a collaborator. For related decisions see [screen geography](../execution_director.md#sec-geography).
 
-`[AXIS]` explicitly declares the camera's spatial relationship to the 180-degree line of action between interacting characters. It prevents eyeline mismatches, reverse-angle confusion, and accidental axis flipping across coverage cuts.
+## Two views, one conversation {#sec-eyeline-pair}
 
----
+Lay the two close views side by side.
 
-## 2. Formatting & Syntax Standards
+```{.text title="Halfway Up" source-id="script-example-halfway-up" cue="S2.1"}
+[CAM 03] MCU on Mark chest-up frame-right turning slightly toward screen-left, sunlit pines and grassy bank behind him with no valley drop in frame
+```
 
-- **Header / Tag**: `[AXIS]` placed alongside or immediately following `[CAM]`.
-- **Syntax Standards**:
-  - `[AXIS] camera-right of axis`
-  - `[AXIS] screen-left to screen-right linear line`
-  - `[AXIS] Fireplace frame-left to window frame-right`
-  - `[AXIS] Center axis anchored on lecturer desk`
+```{.text title="Halfway Up" source-id="script-example-halfway-up" cue="S3.1"}
+[CAM 04] MCU on Robert chest-up frame-left facing screen-right, open pale sky and distant valley horizon behind him with no uphill road in frame
+```
 
----
+Mark looks toward the left edge. Robert looks toward the right. The trees and bank behind Mark differ from the valley behind Robert. We can read their relationship from the opposed looks and the landmarks even though neither view shows both riders.
 
-## 3. The 180-Degree Screen Direction Rule
-
-- **Consistent Eyelines**: Characters positioned on frame-left must look screen-right across all coverage shots. Characters positioned on frame-right must look screen-left.
-- **Stable Geography**: By keeping all camera setups on one side of the line of action, the audience and the AI maintain an unambiguous mental map of the room.
-
----
-
-## 4. Motivated Axis Crossing Protocols
-
-If a scene requires the camera to cross the line of action, declare the motivated mechanism:
-
-1. **Continuous In-Shot Camera Move**:
-   `[CAM] MS -> [ACT] ... -> [CAM] Camera arcs smoothly across axis to OTS reverse -> [ACT] ...`
-2. **Neutral Buffer Shot**:
-   Inserting a direct frontal `CU` (on-axis) or a character `POV` between opposite coverage setups.
-3. **Character Physical Cross**:
-   A character physically walks across the room, shifting the line of action naturally.
-
----
-
-## 5. Placement in Macro-States
-
-Place `[AXIS]` right next to `[CAM]` at the start of the line:
-`[CAM 03] OTS MS, EYE-LEVEL, STATIC [AXIS] Over Arthur shoulder facing Evan frame-right -> Arthur: "Be straight with us."`
-
----
-
-## 6. Related Directorial Theory & Coordinates
-
-- [substate_grammar.md](substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
-- [tag_taxonomy.md](../tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
-- [execution_director.md](../execution_director.md) — Spatial continuity, line of action, and motivated axis crossing theory.
-- [tag_cam.md](tag_cam.md) — Camera optics, vantage point, and rig placement.
-- [tag_block.md](tag_block.md) — Spatial subject staging across frame and depth layers.
-
+The original lines express the relationship in camera descriptions. There is no separate `[AXIS]` cue here. A project could give the relationship a label to help track it across coverage. See [crossing the line](../execution_director.md#sec-geography) for what happens when those directions change.

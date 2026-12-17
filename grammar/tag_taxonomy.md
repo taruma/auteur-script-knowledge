@@ -1,45 +1,34 @@
 ---
-title: "Tag Taxonomy Overview"
+title: "Inline syntax"
 ---
 
-Tags define categorical boundaries for Sub-States inside the `[EXECUTION]` block, providing cognitive clarity for the human director's visual and auditory channels (optics, performance, staging, sound) and establishing precise physical coordinates for generative rendering.
+## Reading the first characters {#sec-forms}
 
-> [!NOTE]
-> **Disambiguation: Macro-Blocks vs. Sub-State Tags**  
-> - **Macro-Blocks**: Structural document section containers (`[INTENT]`, `[LOGIC]`, `[AESTHETIC]`, `[OPENING]`, `[EXECUTION]`).
-> - **Sub-State Tags**: Inline beat coordinates chained inside `[EXECUTION]` (e.g., `[CAM]`, `[ACT]`, `[AUDIO]`). The tag **`[BLOCK]`** in Tier 2 below is strictly the spatial staging coordinate (frame-left, FG/MG/BG), not a Macro-Block container.
+An [inline dimension]{term="inline_dimension"} gives an instruction a role. Some forms begin with an uppercase tag. Others have their own delimiters. The following are syntax patterns. Replace placeholder words with the actual direction.
 
----
+| Pattern | Meaning |
+|---|---|
+| `[CAM 01]` or `[CAM POV]` plus an optional description | A [named or numbered view](substates/tag_cam.md) |
+| `[CAM]` plus an optional description | An independent montage view |
+| `[ACT] action` | [Physical performance](substates/tag_act.md) |
+| `[BLOCK] placement` | [Screen placement](substates/tag_block.md) |
+| `[LIGHT] change` | [Lighting change](substates/tag_light.md) |
+| `[STATE IN] condition` or `[STATE OUT] condition` | [Boundary conditions](substates/tag_state.md) |
+| `Speaker says (delivery) {line}` | [Voice](substates/tag_dialogue.md), also `sings` and `raps` |
+| `<sound>` | [Foley](substates/tag_audio.md) |
+| `(score)` | [Score](substates/tag_music.md) |
+| `【text】` | [On-screen text](substates/text.qmd) |
 
-## 1. Tag Architecture Overview
+A [timestamp](timing.qmd) can precede a cue. The outer form matters. For instance, the parentheses in a vocal line belong to that line. A standalone parenthesized cue is music.
 
-| Tier | Category Name | Included Tags | Directorial Purpose |
-|---|---|---|---|
-| **Tier 1** | **The Core Triad** *(Universal Baseline)* | `[CAM]`, `[ACT]`, `[AUDIO]` / `[SFX]` | Essential coordinates for almost every cinematic beat (optics, physical performance, tactile sound). |
-| **Tier 2** | **Specialized Directorial Coordinates** | `[DIAL]`, `[MUSIC]`, `[BLOCK]`, `[AXIS]`, `[FOCUS]`, `[LIGHT]`, `[SPEED]`, `[PROP]`, `[CROWD]`, `[ENV]`, `[VFX]`, `[TRANS]`, `[STATE IN/OUT]` | High-precision cinematic controls deployed only when that specific physical or optical dimension mutates. |
-| **Tier 3** | **Open Domain Protocols** | `[MOTION]`, `[TYPO]`, `[ASSEMBLY]`, `...` | Extensible domain tags declared under the Single-Dimension Law for specialized animation or commercial pipelines. |
+## Dedicated and open forms {#sec-open-forms}
 
----
+The forms above have distinct readings. Other uppercase labels, including `[FOCUS]` and `[VFX]`, share the general tagged form. They keep their names, so an editor can select just one kind. The creator supplies the meaning of a [custom label](substates/tag_custom_protocol.md).
 
-## 2. Dedicated Sub-State Specifications Directory
+Unmarked prose can survive as plain text. Removing a label can make an instruction harder to find by role. Compare the [three editing operations](../modules/editing.qmd).
 
-For the in-depth specification of each tag coordinate, refer to `substates/`:
+## What a label lets you ask {#sec-query}
 
-- [substate_grammar.md](substates/substate_grammar.md) — Sub-State single-dimension law, chaining `->`, Core Triad, and open tag principle.
-- [tag_cam.md](substates/tag_cam.md) — `[CAM]` optics, shot sizes, camera moves, and named persistence (`[CAM 01]`).
-- [tag_act.md](substates/tag_act.md) — `[ACT]` physical performance, micro-expressions, and "Literal over Literary" rules.
-- [tag_dialogue.md](substates/tag_dialogue.md) — Spoken dialogue, speaker delivery modifiers, `(O.S.)` / `(V.O.)`, and `[DIAL]` optionality.
-- [tag_audio.md](substates/tag_audio.md) — `[AUDIO]` & `[SFX]` tactile foley, physical impacts, and acoustic persistence.
-- [tag_music.md](substates/tag_music.md) — `[MUSIC]` instrumental score, thematic motifs, and tempo cues.
-- [tag_block.md](substates/tag_block.md) — `[BLOCK]` visual staging, frame horizontal placement, and depth layers (`FG`/`MG`/`BG`).
-- [tag_axis.md](substates/tag_axis.md) — `[AXIS]` 180° line-of-action alignment, screen direction, and motivated crossings.
-- [tag_focus.md](substates/tag_focus.md) — `[FOCUS]` optical depth of field, rack focus shifts, and selective sharpness.
-- [tag_light.md](substates/tag_light.md) — `[LIGHT]` dynamic in-scene lighting changes, moving beams, strobes, and shadows.
-- [tag_speed.md](substates/tag_speed.md) — `[SPEED]` temporal simulation rate, framerate (120fps/240fps), speed ramps, and time-lapse.
-- [tag_prop.md](substates/tag_prop.md) — `[PROP]` mechanical object state transformations and autonomous item physics.
-- [tag_crowd.md](substates/tag_crowd.md) — `[CROWD]` background extras choreography, traffic, and secondary world action.
-- [tag_env.md](substates/tag_env.md) — `[ENV]` dynamic weather, wind vectors, light shafts, and atmospheric reactions.
-- [tag_vfx.md](substates/tag_vfx.md) — `[VFX]` visual effects, glowing textures, particle physics, and energy discharges.
-- [tag_trans.md](substates/tag_trans.md) — `[TRANS]` continuous in-camera transitions, match-on-action, and whip pans.
-- [tag_state.md](substates/tag_state.md) — `[STATE IN]` & `[STATE OUT]` boundary condition locks for critical handoffs.
-- [tag_custom_protocol.md](substates/tag_custom_protocol.md) — Universal protocol for declaring any custom domain tag (`[MOTION]`, `[TYPO]`, `[ASSEMBLY]`).
+Consider [`S2.7–S2.9` of *The Meridian Vault*](substates/tag_vfx.md). To find the shockwave, a person or a program can look for `[VFX]`. To find the response of the room, look for `[ENV]`. To find what we hear, look for the cue in angle brackets.
+
+Now ask a harder question. *Which instructions would I have to change if the shockwave never happened?* The answer reaches across all three forms. It may even reach back into Logic. That is why a [selection](../modules/editing.qmd#sec-extract) is such a useful place to begin an edit.

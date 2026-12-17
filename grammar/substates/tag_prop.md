@@ -1,57 +1,17 @@
 ---
-title: "PROP — Object Mechanics"
+title: "Props"
 ---
 
-**Coordinate Category**: Item Mechanics & Autonomous Object State  
-**Alias**: `[OBJ]`  
-**Status**: Tier 2 Specialized Directorial Coordinate
+The syntax pattern `[PROP] object change` uses the [open tagged form](tag_custom_protocol.md) to name a change to an object that can be described separately from a performer.
 
----
+A grip belongs to the performer. An object can keep moving after release. A separate instruction makes its later movement selectable independently of the gesture.
 
-## 1. Purpose & Functional Role
+In [*Halfway Up*](../../scripts/halfway-up.qmd) at `S8.2`, the bottle and its nozzle are described within the gesture. The independent click at `S8.3` demonstrates how far a reader can separate the physical action from the sound. Its description carries the meaning for a collaborator. For related decisions see [physical continuity](../execution_director.md#sec-continuity).
 
-`[PROP]` (or `[OBJ]`) commands autonomous object transformations, mechanical device states, physical hardware behaviors, kinetic item interactions, and state mutations of detached objects without conflating them with character anatomy.
+## The object’s own history {#sec-object}
 
----
+Try telling [*Halfway Up*](../../scripts/halfway-up.qmd) from the bottle’s point of view. It begins in a frame cage. The nozzle opens at `S8.2`. The bottle waits halfway to a mouth while the view cuts away. Robert drinks at `S10.2`. At `S10.4` he snaps it shut and slides it back. We hear metal meet the cage at `S10.5`.
 
-## 2. Orthogonality & Scoping Boundary
+That history runs through the lookbook, performance and sound. The script uses no dedicated bottle label. Searching only for `[PROP]` would miss the entire journey.
 
-- **In `[ACT]`**: Character anatomical movement, hand tracking, grips, and physical handling of props (e.g., `"John presses his thumb against the latch"`).
-- **In `[PROP]`**: The internal mechanical reaction, state mutation, or physics of the object itself (e.g., `"the brass latch clicks open, spring-loaded lid popping upward"`).
-- **In `[AESTHETIC]`**: Static description and baseline wear of key props (e.g., `Key Props: Antique bronze compass, scratched glass face`).
-
----
-
-## 3. Formatting & Syntax Rules
-
-- **Header / Tag**: `[PROP]` (or `[OBJ]`) on its own Sub-State in the Macro-State `->` chain.
-- **Description Style**: Describe object mechanics, kinetic physics, surface deformation, structural changes, or hardware state:
-  - `[PROP] Vintage brass stopwatch lid snaps open, exposing spinning gold balance wheel`
-  - `[PROP] Heavy iron padlock springs open with a mechanical jolt`
-  - `[PROP] Revolver cylinder rotates one chamber clockwise and clicks into alignment`
-  - `[PROP] Folded parchment tears along the center crease, splitting into two halves`
-  - `[PROP] Ceramic teacup shatters on slate floor, spreading tea in irregular pool`
-
----
-
-## 4. Placement & Chaining in Macro-States
-
-`[PROP]` is placed adjacent to the character action that triggers the mechanism or as a standalone object beat:
-
-- **Action-Triggered Mechanical State**:
-  `[CAM] MACRO CU -> [ACT] John's thumb pulls the antique hammer back -> [PROP] internal brass pawl clicks into half-cock position -> [AUDIO] sharp metallic ratchet`
-- **Autonomous Object Physics**:
-  `[CAM] INS, low-angle -> [PROP] glass vial tumbles off table edge and shatters on flagstones -> [AUDIO] glass explosion and liquid splash`
-- **Prop State Handoff**:
-  `[CAM 01] -> [ACT] Samira places bronze key on mahogany desk -> [PROP] key slides two inches across polished wood and comes to rest -> [AUDIO] metallic slide and tap`
-
----
-
-## 5. Related Directorial Theory & Coordinates
-
-- [substate_grammar.md](substate_grammar.md) — Sub-State single-dimension law, chaining `->`, and Core Triad.
-- [tag_taxonomy.md](../tag_taxonomy.md) — Comprehensive 3-tier taxonomy of Sub-State coordinates.
-- [aesthetic.md](../macroblocks/aesthetic.md) — Static lookbook and baseline prop descriptions.
-- [tag_act.md](tag_act.md) — Character physical grip and hand-specific prop manipulation.
-- [tag_audio.md](tag_audio.md) — Tactile foley sound impacts tied to mechanical prop behavior.
-
+For a contrasting use, see the brass weights in [*The Meridian Vault*, `S7.3`](../../scripts/the-meridian-vault.qmd#auteur-1-S7.3). Their movement belongs to a larger environmental disturbance. Giving an object its own label is useful when a separate revision of that object is worth the extra writing.

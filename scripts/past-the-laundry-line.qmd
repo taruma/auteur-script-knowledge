@@ -1,0 +1,45 @@
+---
+title: "Past the Laundry Line"
+---
+
+*How can a voice guide the audience through a courtyard before its speaker appears?*
+
+[Camera identity](../grammar/substates/tag_cam.md) · [Aerial movement](../modules/pov.qmd) · [Geography](../grammar/execution_director.md#sec-geography)
+
+{{< footage past-the-laundry-line >}}
+
+## Read the scene {#scene}
+
+Read the flight as a path. Notice which sounds arrive before the places that explain them.
+
+```{.auteur title="Past the Laundry Line" source-id="script-example-past-the-laundry-line"}
+[INTENT]
+Create an early-1920s adventure scene set on sunlit Istanbul rooftops, featuring @image1 as Mark and @image2 as Robert scouting a shadowed courtyard archway from a high rooftop terrace in one continuous aerial shot, as Mark urges a fearless airborne line of sight over Robert's cautious stair-bound approach.
+
+[LOGIC]
+Keep Robert positioned frame-left on the terrace with both hands planted on the stone parapet and Mark frame-right with his brown leather briefcase tucked securely under his left arm whenever visible on the terrace. Maintain warm late-afternoon sunlight from frame-left across the rooftops and terrace, illuminating the west courtyard wall while shadowing the opposite wall below, shifting to cool interior shadow only inside the lower vaulted archway. Ensure the camera follows one unbroken forward-facing trajectory—crossing the open rooftop gap before arcing wide around the awning corner to eye level over the courtyard void, pulling clear over open air before banking into the courtyard descent, and rolling level before entering the ground-floor archway.
+
+[AESTHETIC]
+Medium: Crisp wide-angle FPV cinematography in one unbroken continuous take, smooth stabilized glide during terrace dialogue, unlocked horizon banking on drops, natural motion blur
+Wardrobe: Robert in ivory belted safari coat, patterned ascot, pith helmet, and amber tortoiseshell double-bridge glasses; Mark in khaki double-breasted safari coat, burgundy wool bowler hat, striped collared shirt, and brown leather briefcase (terrace & wardrobe reference: @image3)
+Audio: Dry rooftop wind, distant harbor gulls and street murmur, subtle cloth rustle
+
+[OPENING]
+[CAM FPV] Ultra-wide unobstructed forward-mounted aerial lens, poised motionless beside the terracotta eaves of an adjacent rooftop looking across an open rooftop gap toward the shaded side corner of a cream canvas terrace awning ahead in the midground, with the terrace occupants hidden behind the awning corner. Warm late-afternoon sunlight grazes frame-left across clay tiles while domed rooftops and slender minarets rise across the hazy background skyline.
+
+[EXECUTION]
+[CAM FPV] PUSHING forward swiftly across the open rooftop gap toward the canvas awning corner -> Robert says in English (O.S., dry, exasperated) {Useless from up here. Can't see inside the archway.} -> [CAM FPV] ARCING smoothly wide around the awning fringe out over the open courtyard drop to face the stone parapet at eye level -> <brief rushing slipstream over clay eaves>
+[CAM FPV] DRIFTING slowly at eye level over the courtyard void facing Robert and Mark beneath the overhead cream canvas awning, wicker armchairs and a small round table behind them in the midground against sunlit domed rooftops in the background, warm golden sun from frame-left -> [ACT] Robert stands frame-left in the midground facing the courtyard drop with both hands planted flat on the stone parapet in the foreground, squinting down past the coping edge; Mark stands beside him frame-right in the midground with his brown leather briefcase tucked firmly under his left arm and his right hand relaxed at his side -> Mark says in English (matter-of-fact) {Because you're standing still.} -> [ACT] Mark leans slightly forward over the stone parapet, gesturing downward toward the courtyard gap with his right hand while keeping the briefcase tucked under his left arm -> Mark says in English {Drop off the ledge, bank past the laundry line, straight through.} -> [ACT] Robert turns his head screen-right toward Mark while keeping both hands anchored on the stone parapet
+[CAM FPV] DRIFTING gently back over the open drop while holding a balanced two-shot across the stone parapet -> [ACT] Robert, frame-left with both hands on the parapet, holds a flat deadpan stare screen-right; Mark, frame-right straightening back upright with the briefcase tucked under his left arm, faces screen-left watching him calmly -> Robert says in English (dry, deadpan) {We're not birds, Mark.} -> [ACT] Mark tilts his free right hand sideways in a smooth banking arc from frame-right down toward the open courtyard below -> Mark says in English (quiet grin) {No. Just imagine that view.} -> [ACT] Robert glances down past the stone parapet edge into the courtyard well, his brow knitting slightly
+[CAM FPV] ARCING cleanly 180 degrees out over open courtyard air away from the stone parapet, pitching forward into a smooth steep glide down into the narrow courtyard well -> [ENV] A warm sunlit brick facade slides down frame-left and a shaded plaster wall rises frame-right as twin clotheslines strung with fluttering white sheets and shirts stretch mid-drop above an open shadowed stone archway centered ahead across the cobblestones -> <sudden slipstream rush in open air>
+[CAM FPV] BANKING smoothly left around the fluttering sheets and shirts along the lower clothesline while descending cleanly, rolling level onto the dark stone archway framed straight ahead at ground height -> <crisp snap of taut laundry cloth>
+[CAM FPV] GLIDING level straight beneath the stone lintel through the open archway -> [ENV] Warm courtyard daylight drops abruptly into cool vaulted interior shadow, damp masonry walls narrowing on frame-left and frame-right along a dimly lit passage extending straight ahead -> <muffled doorway pressure drop> -> Robert says in English (O.S., dry) {Still taking the stairs.} -> <hollow interior stone echo>
+```
+
+At `S1.2` we hear Robert before the arc at `S1.3`. The camera keeps its FPV identity. At `S5.2` the cloth snap measures proximity. `S6.2` takes the view into shadow and `S6.5` gives the passage its echo.
+
+### The rehearsal is in the picture
+
+Follow Mark’s right hand in `S3.4`. Compare its banking arc with the camera’s bank in `S5.1`. The audience has already seen a miniature version of the move before leaving the parapet. Cover the gesture and read the flight again. At what point can you predict where the camera is headed? [Draw the route](../modules/pov.qmd#sec-flight).
+
+[Open in Studio](https://studio.taruma.my.id/?tab=extras&clip=2026-12-15-past-the-laundry-line) · [Back to the gallery](overview.qmd)

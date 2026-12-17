@@ -1,0 +1,32 @@
+---
+title: "POV and aerial direction"
+---
+
+## Whose view is it? {#sec-pov}
+
+A named slot such as `[CAM POV]` can follow an observer across several lines. Establish what the observer can see, their height and where they face. For an embodied view, hands entering the frame and sounds behind the observer can help a reader locate the body. A reflection or reverse angle changes what the viewer can know.
+
+## Trace the path {#sec-aerial}
+
+In [*Past the Laundry Line*](../scripts/past-the-laundry-line.qmd) the label `[CAM FPV]` belongs to a moving aerial viewpoint. At `S1.2` the voice arrives before the arc reveals the courtyard. The second camera cue continues the same flight.
+
+Read `S4` and `S5` together. The wall and laundry establish a gap. The bank follows it. Cover the sound directions. Can you trace the path from the changing landmarks alone? Restore the cloth snap at `S5.2`. It adds a sense of proximity without moving the camera.
+
+For a version from a person's viewpoint, first identify the route a body could follow and which sightlines that route would lose. A camera name alone cannot decide that. See [camera identity](../grammar/substates/tag_cam.md).
+
+## Fly the route with a finger {#sec-flight}
+
+Draw the parapet, the hanging sheets and the dark archway. Keep a finger pointing in the direction of travel. Follow the [six Macro-States](../scripts/past-the-laundry-line.qmd) in order.
+
+1. **Approach.** The voice belongs to a person we haven't seen yet. The view arcs around the awning to find him.
+2. **Hover.** Robert stays planted at the parapet. Mark can describe the route while we face him.
+3. **Anticipate.** Watch the banking gesture at `S3.4`. Try copying it with your free hand. The gesture rehearses a move the camera will make later.
+4. **Turn and descend.** The camera turns away from the men. Locate the arch in the gap between the walls before committing to the dive.
+5. **Bank and level.** The clothesline gives the bank a reason. The cloth snap tells us how near the flight came to the obstacle.
+6. **Enter.** The view passes beneath the stone. Light, pressure and echo all change. Robert’s last line comes from out of view.
+
+### Who could have seen that?
+
+The moving camera can take the route the men imagine. Robert remains on the roof. The audience can hear his voice again inside the passage, so the scene is free to treat sound differently from literal hearing at that location.
+
+If you want the view to belong to a person, try the path at that person’s eye height. Which turns require a body to move? Which sounds can they hear from there? Which sightline would you lose? Make the answer part of the writing. The `POV` or `FPV` name gives the setup an identity. The physical relationship comes from the directions.
