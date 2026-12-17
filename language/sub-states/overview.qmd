@@ -1,0 +1,26 @@
+---
+title: "Sub-States"
+---
+
+A [Sub-State]{term="sub_state"} is a single cue inside an Execution line. Start with [how the chain works](structure.qmd) or use the [notation table](../inline-syntax.qmd).
+
+## Choose a dimension {#sec-choose}
+
+- **View and time.** [Camera](camera.qmd), [focus](focus.qmd), [light](lighting.qmd), [speed](speed.qmd) and [transitions](transitions.qmd).
+- **People and space.** [Performance](action.qmd), [blocking](blocking.qmd), [axis](axis.qmd), [crowd](crowd.qmd) and [props](props.qmd).
+- **Sound and type.** [Vocal performance](dialogue.qmd), [Foley](foley.qmd), [score](score.qmd) and [on-screen text](text.qmd).
+- **World and continuity.** [Environment](environment.qmd), [visual effects](vfx.qmd) and [boundary conditions](state-boundaries.qmd).
+
+Use the [open form](custom-tags.qmd) to name a decision outside these categories. A label makes a direction selectable. Whether its meaning is clear still depends on the writing.
+
+## Three readings of one instant {#sec-triad}
+
+I like to think of the [Core Triad]{term="core_triad"} as three jobs I can take turns doing. Take [*Halfway Up*, `S8`](../../scripts/halfway-up.qmd#auteur-1-S8.1).
+
+1. **Look through the lens.** Camera 04 gives us Robert. We are about to hear Mark.
+2. **Follow the body.** A shoulder dips. A hand raises a bottle. It stops before the drink.
+3. **Close your eyes.** The nozzle clicks. Mark tries to speak. His breath cuts him off.
+
+Go back to the first question. Do you still want the camera on Robert? The sound may have just made the camera decision for you.
+
+These are three ways of approaching the work. The [actual written forms](../inline-syntax.qmd) give us much finer control over what we can pull out and change.

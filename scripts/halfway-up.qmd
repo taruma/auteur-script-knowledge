@@ -4,7 +4,7 @@ title: "Halfway Up"
 
 *How do you make a hill feel steep while both riders are standing still?*
 
-[Voice](../grammar/substates/tag_dialogue.md) · [Performance](../grammar/execution_director.md#sec-performance)
+[Voice](../language/sub-states/dialogue.qmd) · [Performance](../craft/directing.qmd#sec-performance)
 
 {{< footage halfway-up >}}
 
@@ -48,6 +48,6 @@ Compare the tiny figures at `S1.2` with the detail visible at `S8.2`. Camera 04 
 
 ### The drink that takes three lines
 
-Put `S8.2` beside `S10.2`. That’s one interrupted drink. The entire close view of Mark in `S9` fits inside it. Try cutting straight from the raised bottle to the sip. The action becomes simpler and we lose the time Robert spends listening. [Review the missing interval](../grammar/script_supervisor_audit.md#sec-worked-review) through all five lenses.
+Put `S8.2` beside `S10.2`. That’s one interrupted drink. The entire close view of Mark in `S9` fits inside it. Try cutting straight from the raised bottle to the sip. The action becomes simpler and we lose the time Robert spends listening. [Review the missing interval](../craft/script-supervisor.qmd#sec-worked-review) through all five lenses.
 
 [Open in Studio](https://studio.taruma.my.id/?tab=extras&clip=2026-12-14-halfway-up) · [Back to the gallery](overview.qmd)

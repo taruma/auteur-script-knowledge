@@ -29,4 +29,4 @@ One edit frees a decision about sound. The other asks the performer and the came
 
 Keep the version that makes the wait feel right. A director can do this on paper. A tool can locate the sound without guessing which words describe it. An assistant can review that cue against the rest of the scene.
 
-Next, [compare three kinds of edit](../modules/editing.qmd), or read [how the language began](../grammar/conceptual_model.qmd).
+Next, [compare three kinds of edit](../workflows/editing.qmd), or read [how the language began](../foundations/blueprint.qmd).

@@ -1,6 +1,6 @@
 # Auteur Script knowledge base
 
-Work with Taruma Sakti as a technical editor and structural critic. This repository teaches a language for preserving cinematic intent. Read `FRAMEWORK_INTENT.md` and the active Blueprint, Glossary (including its YAML), block rules, Execution, taxonomy, workflows and audit pages in `grammar/` before discussing theory or editing. Check the relevant reference, craft and example pages against one another.
+Work with Taruma Sakti as a technical editor and structural critic. This repository teaches a language for preserving cinematic intent. Read `FRAMEWORK_INTENT.md` and the active Blueprint, Glossary (including its YAML), block rules, Execution, taxonomy, workflows and audit pages under `foundations/`, `language/`, `craft/`, `workflows/`, and `glossary/` before discussing theory or editing. Check the relevant reference, craft and example pages against one another.
 
 ## 1. Editorial contract
 
@@ -13,6 +13,7 @@ The documented language is Auteur Script v0.4.0. Compatibility baseline is Scrip
 - **Examples.** Use only current bundled ScriptFlow scripts for narrative examples. Preserve exact text and associated Studio links. Label patterns and projections. Retain the source IDs and addresses on checked fences. Keep originals available in the gallery. Run `node tools/check-scriptflow.mjs ../ScriptFlow` for relevant changes. The Quarto site must still build on its own.
 - **Footage.** Follow the inline player instructions in `README.md`. Check the gallery and corresponding script page against Vector Film. Keep the script available on its own when no matching footage is confirmed.
 - **History.** Never modify `_dropbox/`. Keep `notes/` private, outside Git and Quarto. Do not publish experimental materials or old script and footage pairs. Keep prior releases intact.
+- **URL compatibility.** Update `tools/legacy-links.json` when moving a published page or heading. Link to canonical sources in current guides. Test the legacy paths and fragments after a full render.
 - **Coverage.** Update the relevant page, overview, glossary, cross-links, reader navigation and example checks together when a concept changes. Preserve useful URLs and term keys. Keep the root README a concise router. Keep private editorial documents out of the site.
 - **Voice.** Write in plain English. Use short descriptive headings, a lead-in that explains the purpose of each example, and a takeaway that helps readers make a decision. Preserve selectable definitions, persistent anchors, light and dark themes and copyable source text. Never add an author approval marker yourself. Return changed verified material to review.
 
@@ -28,8 +29,8 @@ Preserve the original addresses when quoting a catalog line. Use the Macro-State
 
 When editing or creating documentation files:
 1. **Consult Workspace Skills**: Consult `.agents/skills/quarto-authoring` for Quarto markup, callout boxes (`> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`), cross-references, Mermaid diagrams, and LaTeX math formatting.
-2. **Preserve Relative Markdown Links**: Intra-document links must strictly use relative markdown paths (e.g., `[tag_cam.md](grammar/substates/tag_cam.md)` or `[intent.md](grammar/macroblocks/intent.md)`). Quarto automatically resolves these to valid HTML paths during compilation.
-   - **Layer 0 Hyperlink Prohibition**: Layer 0 files (`AGENTS.md`, `FRAMEWORK_INTENT.md`) are explicitly excluded from Quarto HTML compilation (`!AGENTS.md`, `!FRAMEWORK_INTENT.md` in `_quarto.yml`). Consequently, **never author clickable markdown links to Layer 0 files** in published documents (such as `CHANGELOG.md`, `grammar/*`, `modules/*`, or `scripts/*`). Reference them strictly as unlinked inline code (e.g., `AGENTS.md`) to prevent broken 404 links on the compiled website.
+2. **Preserve Relative Markdown Links**: Intra-document links must strictly use relative markdown paths (e.g., `[Camera](language/sub-states/camera.qmd)` or `[Intent](language/macro-blocks/intent.qmd)`). Quarto automatically resolves these to valid HTML paths during compilation.
+   - **Layer 0 Hyperlink Prohibition**: Layer 0 files (`AGENTS.md`, `FRAMEWORK_INTENT.md`) are explicitly excluded from Quarto HTML compilation (outside the render list in `_quarto.yml`). Consequently, **never author clickable markdown links to Layer 0 files** in published documents (such as `CHANGELOG.md`, `language/*`, `workflows/*`, or `scripts/*`). Reference them strictly as unlinked inline code (e.g., `AGENTS.md`) to prevent broken 404 links on the compiled website.
 3. **CLI & Build Verification Policy**:
    - **Do NOT run full site render automatically**: Never run `quarto render` or `quarto render --to html` across the whole site on routine file edits.
    - **Targeted Single-File Check (If needed)**: If validating LaTeX math, complex callouts, or layout for an edited document, compile only that specific file (e.g., `quarto render path/to/file.md`).
@@ -37,7 +38,7 @@ When editing or creating documentation files:
    - **Live Preview**: Use `quarto preview` when running an interactive local dev server.
 4. **Design System Integrity**: Maintain `custom.css` with clean typography (Inter, JetBrains Mono) and ensure light (`cosmo`) / dark (`darkly`) theme parity.
 5. **Editorial Standards & Versioning Governance**:
-   - Maintain 1-to-1 file separation across `grammar/macroblocks/` and `grammar/substates/`.
+   - Maintain 1-to-1 file separation across `language/macro-blocks/` and `language/sub-states/`.
    - Never alter or overwrite legacy archives in `_dropbox/`.
    - Approach every document with technical precision, maintaining the stance of a system architect, cinematographer, and technical writer.
    - **Version Bump Rule**: Only bump version numbers when explicitly requested by Taruma. Without explicit user instructions or release details, always assume every change is unreleased and document it under `[Unreleased]`.

@@ -4,7 +4,7 @@ title: "Museum Heist"
 
 *How long can a conversation hide the fact that both people are in the same room?*
 
-[Timing](../grammar/timing.qmd) · [Camera and composition](../grammar/execution_director.md#sec-camera)
+[Timing](../language/timing.qmd) · [Camera and composition](../craft/directing.qmd#sec-camera)
 
 {{< footage museum-heist >}}
 
@@ -41,6 +41,6 @@ Audio: quiet daytime museum room tone, faint HVAC airflow hum, distant soft shoe
 
 ### Who gets to know first?
 
-Read the exchange twice. On the first reading, put a finger over `S4.4` and picture Mark hearing the reply from somewhere outside the frame. On the second, let the pullback do its work. Robert’s ordinary indoor voice now has a distance attached to it. Look back to the [edge of the opening frame](../grammar/macroblocks/opening.md#sec-frame-study) to find where that difference was made possible.
+Read the exchange twice. On the first reading, put a finger over `S4.4` and picture Mark hearing the reply from somewhere outside the frame. On the second, let the pullback do its work. Robert’s ordinary indoor voice now has a distance attached to it. Look back to the [edge of the opening frame](../language/macro-blocks/opening.qmd#sec-frame-study) to find where that difference was made possible.
 
 [Open in Studio](https://studio.taruma.my.id/?tab=extras&clip=2026-12-15-museum-heist) · [Back to the gallery](overview.qmd)

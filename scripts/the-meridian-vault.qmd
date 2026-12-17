@@ -4,7 +4,7 @@ title: "The Meridian Vault"
 
 *Which parts of a fight are still legible when the effects disappear?*
 
-[Visual effects](../grammar/substates/tag_vfx.md) · [Compare edits](../modules/editing.qmd) · [Review](../grammar/script_supervisor_audit.md)
+[Visual effects](../language/sub-states/vfx.qmd) · [Compare edits](../workflows/editing.qmd) · [Review](../craft/script-supervisor.qmd)
 
 {{< footage the-meridian-vault >}}
 
@@ -49,6 +49,6 @@ Audio: Cavernous concrete reverb, low basalt hum, fire roar, stone-and-glass sha
 
 ### Can you still see the smear?
 
-Skip the effect at `S5.4` and go straight to the camera at `S5.5`. It still tracks alongside the smear. Someone planning the move needs that information even in an effects-free reading copy. Someone rewriting Dave’s power has to reconsider it. [Inspect the surviving references](../modules/editing.qmd#sec-left-behind).
+Skip the effect at `S5.4` and go straight to the camera at `S5.5`. It still tracks alongside the smear. Someone planning the move needs that information even in an effects-free reading copy. Someone rewriting Dave’s power has to reconsider it. [Inspect the surviving references](../workflows/editing.qmd#sec-left-behind).
 
 [Open in Studio](https://studio.taruma.my.id/?tab=extras&clip=2026-12-14-the-meridian-vault) · [Back to the gallery](overview.qmd)

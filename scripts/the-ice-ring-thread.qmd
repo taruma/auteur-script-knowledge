@@ -4,7 +4,7 @@ title: "The Ice-Ring Thread"
 
 *How do you connect two people in a cockpit with the near miss outside?*
 
-[Scene topologies](../grammar/topologies.qmd) · [Pacing](../grammar/execution_director.md#sec-pacing)
+[Scene topologies](../language/topologies.qmd) · [Pacing](../craft/directing.qmd#sec-pacing)
 
 {{< footage the-ice-ring-thread >}}
 
@@ -53,6 +53,6 @@ Audio: Purely diegetic—ion drive roar, crisp vernier thruster bursts, rock-on-
 
 ### Where do you feel the turn?
 
-Read `S7` without the exterior view. Mark’s effort gives us a direction, Cherry’s grip gives us a sense of force, and her whimper suggests danger. What we lose is the margin by which the craft clears the rock. Put `S7.6–S7.8` back. The last sound takes us back inside the craft even as we watch it from outside. [Trace the changes of view](../grammar/macroblocks/execution.md#sec-multiple-views).
+Read `S7` without the exterior view. Mark’s effort gives us a direction, Cherry’s grip gives us a sense of force, and her whimper suggests danger. What we lose is the margin by which the craft clears the rock. Put `S7.6–S7.8` back. The last sound takes us back inside the craft even as we watch it from outside. [Trace the changes of view](../language/macro-blocks/execution.qmd#sec-multiple-views).
 
 [Open in Studio](https://studio.taruma.my.id/?tab=extras&clip=2026-12-14-the-ice-ring-thread) · [Back to the gallery](overview.qmd)

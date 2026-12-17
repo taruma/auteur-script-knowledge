@@ -42,4 +42,4 @@ Write `[ACT]` followed by what someone could see. Add `->` and put the sound in 
 
 Now cover the sound. Does the gesture still mean the same thing? Keep the writing that helps someone else picture what you had in mind. You can stop here.
 
-[Try changing the scene](edit.qmd) or look up [the five familiar sections](../grammar/macroblocks/overview.qmd).
+[Try changing the scene](edit.qmd) or look up [the five familiar sections](../language/macro-blocks/overview.qmd).

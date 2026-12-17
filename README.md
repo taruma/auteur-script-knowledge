@@ -6,12 +6,12 @@
 
 ## Choose a path
 
-- [Foundations](grammar/overview.qmd) and [the Blueprint](grammar/conceptual_model.qmd) explain how Taruma Sakti developed the language.
-- [Document structure](grammar/block_rules.qmd), [Macro-Blocks](grammar/macroblocks/overview.qmd), [inline syntax](grammar/tag_taxonomy.md) and the [Glossary](grammar/glossary.qmd) describe the written forms.
-- [Directorial craft](grammar/execution_director.md) and [review](grammar/script_supervisor_audit.md) explore choices and tradeoffs.
-- [Creative workflows](modules/overview.qmd) cover references, alternative edits and multi-part scenes.
+- [Foundations](foundations/overview.qmd) and [the Blueprint](foundations/blueprint.qmd) explain how Taruma Sakti developed the language.
+- [Document structure](language/document-structure.qmd), [Macro-Blocks](language/macro-blocks/overview.qmd), [inline syntax](language/inline-syntax.qmd) and the [Glossary](glossary/index.qmd) describe the written forms.
+- [Directorial craft](craft/directing.qmd) and [review](craft/script-supervisor.qmd) explore choices and tradeoffs.
+- [Creative workflows](workflows/overview.qmd) cover references, alternative edits and multi-part scenes.
 
-For a longer study, follow one scene through [the Blueprint](grammar/conceptual_model.qmd#sec-why-tags), [the opening photograph](grammar/macroblocks/opening.md#sec-frame-study) and [the choice of camera move](grammar/substates/tag_cam.md#sec-one-camera). Then try [reviewing a second scene](grammar/script_supervisor_audit.md#sec-worked-review) without playing a clip.
+For a longer study, follow one scene through [the Blueprint](foundations/blueprint.qmd#sec-why-tags), [the opening photograph](language/macro-blocks/opening.qmd#sec-frame-study) and [the choice of camera move](language/sub-states/camera.qmd#sec-one-camera). Then try [reviewing a second scene](craft/script-supervisor.qmd#sec-worked-review) without playing a clip.
 
 ## Build independently
 
@@ -19,7 +19,7 @@ With Quarto installed, run `quarto preview` to read locally or `quarto render` f
 
 ## Show one Macro-State
 
-For a catalog excerpt, use a single line in a `.text` fence with `title`, `source-id` and `cue`. Use `cue="S4"` for the whole line or `cue="S4.3-7"` for a range, as in the [Blueprint](grammar/conceptual_model.qmd#sec-timeline-decomposition). If a projection drops cues, record the surviving positions in `cue-map`, for example `cue-map="2,7"` for the [VFX selection](modules/editing.qmd#sec-extract).
+For a catalog excerpt, use a single line in a `.text` fence with `title`, `source-id` and `cue`. Use `cue="S4"` for the whole line or `cue="S4.3-7"` for a range, as in the [Blueprint](foundations/blueprint.qmd#sec-timeline-decomposition). If a projection drops cues, record the surviving positions in `cue-map`, for example `cue-map="2,7"` for the [VFX selection](workflows/editing.qmd#sec-extract).
 
 Use `.macro-state` with `title="Syntax pattern"` for a one-line placeholder pattern. Use `.auteur` for a full script or a timeline with its own `[EXECUTION]` header. The reader adds addresses only in the visual view.
 
@@ -39,6 +39,16 @@ The [gallery](scripts/overview.qmd) and script pages share sources in [scripts/_
 
 For an MP4, match the script ID to `scriptflow_id` in Vector Film’s `extras/clips.yaml`. Set `src` to `base_url` followed by a slash and the URL-encoded `file` value. Copy the matching still from `extras/covers` to `scripts/posters/<script-id>.webp`. Set `portrait: true` for vertical footage. Keep the catalog’s Studio link on the script page.
 
-For a film, set `youtube` to the ID from the scene’s `video_url` and use its release title. For *Incompleteness*, the script ID and URL retain the working title *No Taste*. The gallery plays from the beginning. For each part, use the transcript to choose a start time in seconds, for example `{{< footage no-taste start=43 >}}`. Check playback and timestamps in a browser. The ScriptFlow checker covers the original Studio links.
+For a film, set `youtube` to the ID from the scene’s `video_url` and use its release title. For *Incompleteness*, the footage ID retains the working title *No Taste*. The canonical page is `scripts/incompleteness.html`. The gallery plays from the beginning. For each part, use the transcript to choose a start time in seconds, for example `{{< footage no-taste start=43 >}}`. Check playback and timestamps in a browser. The ScriptFlow checker covers the original Studio links.
+
+## Preserve published links
+
+The source folders follow the reading paths in the navigation. The manifest in [tools/legacy-links.json](tools/legacy-links.json) records old routes and section destinations. Quarto generates redirects after rendering. Keep internal links pointed at the current source pages. When a section has been retired, map its old fragment to the closest current section or guide.
+
+After a full render, run the compatibility check with Quarto’s bundled runtime.
+
+```powershell
+quarto run tools/legacy-links.ts --check _site
+```
 
 Written by [Taruma Sakti](https://github.com/taruma).

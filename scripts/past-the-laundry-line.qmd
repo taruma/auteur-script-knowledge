@@ -4,7 +4,7 @@ title: "Past the Laundry Line"
 
 *How can a voice guide the audience through a courtyard before its speaker appears?*
 
-[Camera identity](../grammar/substates/tag_cam.md) · [Aerial movement](../modules/pov.qmd) · [Geography](../grammar/execution_director.md#sec-geography)
+[Camera identity](../language/sub-states/camera.qmd) · [Aerial movement](../workflows/pov.qmd) · [Geography](../craft/directing.qmd#sec-geography)
 
 {{< footage past-the-laundry-line >}}
 
@@ -40,6 +40,6 @@ At `S1.2` we hear Robert before the arc at `S1.3`. The camera keeps its FPV iden
 
 ### The rehearsal is in the picture
 
-Follow Mark’s right hand in `S3.4`. Compare its banking arc with the camera’s bank in `S5.1`. The audience has already seen a miniature version of the move before leaving the parapet. Cover the gesture and read the flight again. At what point can you predict where the camera is headed? [Draw the route](../modules/pov.qmd#sec-flight).
+Follow Mark’s right hand in `S3.4`. Compare its banking arc with the camera’s bank in `S5.1`. The audience has already seen a miniature version of the move before leaving the parapet. Cover the gesture and read the flight again. At what point can you predict where the camera is headed? [Draw the route](../workflows/pov.qmd#sec-flight).
 
 [Open in Studio](https://studio.taruma.my.id/?tab=extras&clip=2026-12-15-past-the-laundry-line) · [Back to the gallery](overview.qmd)

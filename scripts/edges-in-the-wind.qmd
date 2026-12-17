@@ -4,7 +4,7 @@ title: "Edges in the Wind"
 
 *How can one wide view convey changes of speed and pressure?*
 
-[Camera slots](../grammar/substates/tag_cam.md) · [Pacing](../grammar/execution_director.md#sec-pacing)
+[Camera slots](../language/sub-states/camera.qmd) · [Pacing](../craft/directing.qmd#sec-pacing)
 
 {{< footage edges-in-the-wind >}}
 
@@ -51,6 +51,6 @@ Audio: Raw open-lake winter acoustics, gusting alpine wind, rapid nylon jacket a
 
 ### Find the landing by ear
 
-Cover `S8`. At what point in `S7` are you sure the skater is back on the ice? The scrape is the last cue on that line. The next line describes the landing and the following carve. Try reading this as one contact heard and seen across a line break. Counting two landings would give you an entirely different piece of choreography. [Follow the changing sound of the blades](../grammar/substates/tag_audio.md#sec-distance).
+Cover `S8`. At what point in `S7` are you sure the skater is back on the ice? The scrape is the last cue on that line. The next line describes the landing and the following carve. Try reading this as one contact heard and seen across a line break. Counting two landings would give you an entirely different piece of choreography. [Follow the changing sound of the blades](../language/sub-states/foley.qmd#sec-distance).
 
 [Open in Studio](https://studio.taruma.my.id/?tab=extras&clip=2026-12-14-edges-in-the-wind) · [Back to the gallery](overview.qmd)

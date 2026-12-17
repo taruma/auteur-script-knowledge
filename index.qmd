@@ -9,7 +9,7 @@ title: "Auteur Script"
 :::
 ::: {.spec-header-item}
 [Language]{.spec-header-label}
-[[v0.4.0](grammar/block_rules.qmd)]{.spec-header-val}
+[[v0.4.0](language/document-structure.qmd)]{.spec-header-val}
 :::
 ::: {.spec-header-item}
 [Format]{.spec-header-label}
@@ -24,6 +24,12 @@ title: "Auteur Script"
 [**Auteur Script**]{term="auteur_script"} is a human-readable, machine-parseable language for expressing, preserving and manipulating cinematic intent. **The script holds the creative idea.** Generated footage is one possible realization of it.
 :::
 
+[]{#how-the-framework-operates-in-practice}
+
+[]{#see-it-in-action-video-script-showcase}
+
+[]{#stage-the-world-before-calling-action}
+
 ## Hear the climb {#sec-listen}
 
 Two cyclists have stopped halfway up a hill. Mark is trying to make the ride sound easy. Read this moment on its own. It is line `S1` here and [line `S8` in *Halfway Up*](scripts/halfway-up.qmd#auteur-1-S8.1).
@@ -37,7 +43,27 @@ The camera stays on Robert. Mark's breath interrupts him off screen. Try reading
 
 [**Write your first scene**](start/first-scene.qmd) · [Try one edit](start/edit.qmd) · [Read the complete script](scripts/halfway-up.qmd)
 
-Curious about why I write the breath separately? [How I came to think of tags as a directing tool](grammar/conceptual_model.qmd#sec-why-tags) starts with the problem of an unanswered question.
+Curious about why I write the breath separately? [How I came to think of tags as a directing tool](foundations/blueprint.qmd#sec-why-tags) starts with the problem of an unanswered question.
+
+[]{#directorial-grammar-workflow}
+
+[]{#foundational-theory-directorial-grammar}
+
+[]{#knowledge-base-modular-explorer}
+
+[]{#macro-blocks-overview}
+
+[]{#production-modules-overview}
+
+[]{#production-modules-reference-exhibits}
+
+[]{#reference-scripts-overview}
+
+[]{#sub-state-coordinate-tags-overview}
+
+[]{#theory-state-grammar-overview}
+
+[]{#where-to-start}
 
 ## What do you want to do? {#sec-start}
 
@@ -48,7 +74,7 @@ You can start with a fragment in any text editor. Keep the scene as you imagined
 ::: {.pillar-card}
 [Visualize]{.pillar-badge}
 
-[How I think in scenes](grammar/conceptual_model.qmd)
+[How I think in scenes](foundations/blueprint.qmd)
 
 Separate what is already true from what happens as we watch.
 :::
@@ -57,7 +83,7 @@ Separate what is already true from what happens as we watch.
 ::: {.pillar-card}
 [Edit]{.pillar-badge}
 
-[Turn off an effect](modules/editing.qmd)
+[Turn off an effect](workflows/editing.qmd)
 
 Read the performance without the effect. Listen for what remains.
 :::
@@ -66,11 +92,11 @@ Read the performance without the effect. Listen for what remains.
 ::: {.pillar-card}
 [Evaluate]{.pillar-badge}
 
-[Review a scene](grammar/script_supervisor_audit.md)
+[Review a scene](craft/script-supervisor.qmd)
 
 Compare the written decisions with a reading, a performance or a clip.
 :::
 ::::
 :::::
 
-For the written forms, open the [language reference](grammar/block_rules.qmd) or the [Glossary](grammar/glossary.qmd). For a decision about a lens, a reaction or the length of a pause, visit [Directorial craft](grammar/execution_director.md). The [gallery](scripts/overview.qmd) brings the decisions together in complete scenes.
+For the written forms, open the [language reference](language/document-structure.qmd) or the [Glossary](glossary/index.qmd). For a decision about a lens, a reaction or the length of a pause, visit [Directorial craft](craft/directing.qmd). The [gallery](scripts/overview.qmd) brings the decisions together in complete scenes.

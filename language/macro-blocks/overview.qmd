@@ -1,0 +1,27 @@
+---
+title: "Macro-Blocks"
+---
+
+A [Macro-Block]{term="macro_block"} groups related decisions. These five questions are useful when expanding a sketch.
+
+| Question | Section | Time |
+|---|---|---|
+| Why show this? | [Intent](intent.qmd) | Staging |
+| What stays true? | [Logic](logic.qmd) | Staging |
+| What does this world look and sound like? | [Aesthetic](aesthetic.qmd) | Staging |
+| What is visible at the start? | [Opening](opening.qmd) | Staging |
+| What happens as we watch? | [Execution](execution.qmd) | Timeline |
+
+In [*Museum Heist*](../../scripts/museum-heist.qmd), Logic locates Robert in the room. Opening leaves the bench out of view. Execution brings him into the picture. Those choices can be revised separately.
+
+You can [start with any decision](../../workflows/writing.qmd). For the written order and optional sections, see [document structure](../document-structure.qmd).
+
+## A bicycle in three places {#sec-bicycle}
+
+In [*Halfway Up*](../../scripts/halfway-up.qmd), the bikes are heavy steel commuters. A rider has to keep a brake engaged. One brake squeaks. If you’re unsure where to put all that, try asking what sort of change would require an edit.
+
+- A different *kind of bike* changes the lookbook. Check the props and their mounting points.
+- A different *way to stay on the slope* changes the physical arrangement in Logic. Check which hands are available.
+- A different *moment to hear the brake* changes `S4.3`. Check the movement of the front wheel at `S4.2`.
+
+It’s perfectly reasonable to discover the brake problem while writing the bottle gesture several lines later. You can go back and set it up. The order of a finished script hides a great deal of backtracking.

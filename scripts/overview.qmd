@@ -1,6 +1,8 @@
 ---
 title: "Reference scripts"
 ---
+[]{#reference-scripts-rules-of-thumb-directory}
+
 
 Play a scene here or open its title to read the script alongside the footage. These ten studies contain fifteen original scripts from the ScriptFlow catalog. Each part of a multipart study has its own numbering and a player that starts at the corresponding moment in the film.
 
@@ -39,7 +41,7 @@ Play a scene here or open its title to read the script alongside the footage. Th
 
   {{< footage under-the-glass >}}
 
-- [**Incompleteness**](no-taste.qmd) [What lets a quiet conversation continue across changes of scale, light and recording boundaries?]{.study-question}
+- [**Incompleteness**](incompleteness.qmd) [What lets a quiet conversation continue across changes of scale, light and recording boundaries?]{.study-question}
 
   {{< footage no-taste >}}
 :::
@@ -48,10 +50,12 @@ Try reading a single Macro-State as a [pre-visualization unit]{term="previs_unit
 
 Use the Staging buttons to open the initial conditions. Switch to plain text to see the complete source. Copying a script includes Staging and Execution. References name external assets that are separate from the text.
 
-For help with an address such as `S8.5`, see [document structure](../grammar/block_rules.qmd#sec-disambiguation). To try a different cut without losing your source, see [editing](../modules/editing.qmd).
+For help with an address such as `S8.5`, see [document structure](../language/document-structure.qmd#sec-disambiguation). To try a different cut without losing your source, see [editing](../workflows/editing.qmd).
+
+[]{#anatomy-of-a-reference-script-breakdown}
 
 ## A way to compare two scenes {#sec-pair}
 
 Read *Museum Heist* and *Halfway Up* back to back. In both, Mark speaks and Robert has a drink in his hand. In one scene the director keeps Robert out of sight for as long as possible. In the other, the camera stays on Robert precisely when Mark is speaking.
 
-Try exchanging those choices in your head. Which joke needs us to see the listener? Which one depends on how late we discover him? [Compare the two ways of directing attention](../grammar/execution_director.md#sec-camera).
+Try exchanging those choices in your head. Which joke needs us to see the listener? Which one depends on how late we discover him? [Compare the two ways of directing attention](../craft/directing.qmd#sec-camera).

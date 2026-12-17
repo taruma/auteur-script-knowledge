@@ -4,7 +4,7 @@ title: "Where the Room Breaks"
 
 *What connects a room and a shoreline when their physical worlds are different?*
 
-[Transitions](../grammar/substates/tag_trans.md) · [Composition](../grammar/execution_director.md#sec-camera)
+[Transitions](../language/sub-states/transitions.qmd) · [Composition](../craft/directing.qmd#sec-camera)
 
 {{< footage where-the-room-breaks >}}
 
@@ -47,6 +47,6 @@ At `S1.2` focus isolates Mark’s silhouette. `S1.4` carries the contour across 
 
 ### Carry one detail across each join
 
-Read the last cue of `S2` against the beginning of `S3`. The head tilt leads us back indoors. Now try the join from `S3` to `S4`. The direction of the fall survives while the floor becomes sand. At `S7.5` even the time of day can jump. Mark’s body has been the point of recognition through all three changes. [Compare the transitions](../grammar/substates/tag_trans.md#sec-match).
+Read the last cue of `S2` against the beginning of `S3`. The head tilt leads us back indoors. Now try the join from `S3` to `S4`. The direction of the fall survives while the floor becomes sand. At `S7.5` even the time of day can jump. Mark’s body has been the point of recognition through all three changes. [Compare the transitions](../language/sub-states/transitions.qmd#sec-match).
 
 [Open in Studio](https://studio.taruma.my.id/?tab=extras&clip=2026-12-15-where-the-room-breaks) · [Back to the gallery](overview.qmd)
