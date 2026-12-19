@@ -25,7 +25,7 @@ Nothing under this heading changes the published **Auteur Script v0.4.0** langua
 
 **Rehearsal** is a proposed standalone verifier for plain-text Auteur Script v0.4.0. It checks whether a script can satisfy its physical, optical, and temporal requirements before video generation — distinguishing what the script explicitly states, what a reader infers, and what follows from those premises.
 
-The two documents below are published from the `ScriptFlow` repository's isolated `auteur-rehearsal` branch (commit `6cf52d8`, contract revision `r2`) as a read-only snapshot for web reading and sharing. That branch is currently held as-is — separate from `main` — while the `r2` design is evaluated.
+The two documents below are the **single source of truth (SSOT)** for the Rehearsal `r2` contract (originally migrated from `ScriptFlow`'s `auteur-rehearsal` branch at commit `6cf52d8`, 2026-12-19; `ScriptFlow` links here instead of keeping duplicate copies). The implementation remains on that isolated branch — separate from `main` — while the `r2` design is evaluated.
 
 | Document | Role | What it covers |
 |---|---|---|

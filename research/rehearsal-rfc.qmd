@@ -5,9 +5,9 @@ toc-depth: 3
 ---
 
 ::: {.callout-note}
-## Exploratory research draft (`auteur-rehearsal` branch)
+## Exploratory research draft (SSOT for `auteur-rehearsal`)
 
-This document is a read-only web snapshot of `docs/REHEARSAL_RFC.md` from **ScriptFlow** (`auteur-rehearsal` branch, commit `6cf52d8`, snapshot 2026-12-19). Rehearsal is live on that isolated branch (not merged into `main`) while the `r2` design is evaluated, and does **not** change the Auteur Script v0.4.0 language contract.
+This document is the **single source of truth (SSOT)** for the Rehearsal RFC (originally migrated from `ScriptFlow` `auteur-rehearsal` commit `6cf52d8` on 2026-12-19; `ScriptFlow` now links here instead of keeping a duplicate copy). Rehearsal is implemented on that isolated branch (not merged into `main`) while the `r2` design is evaluated, and does **not** change the Auteur Script v0.4.0 language contract.
 
 For the normative `r2` schemas, rule tables, thresholds, and Milestone 0 acceptance gates, see the companion [Rehearsal v1 SPEC](rehearsal-spec.qmd).
 :::

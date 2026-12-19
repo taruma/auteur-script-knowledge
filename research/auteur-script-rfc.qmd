@@ -636,7 +636,7 @@ The observations below summarize **published practitioner notes** from the autho
 
 ### 9.2 Companion exploratory proposals (Rehearsal)
 
-The **Rehearsal** proposal — published as read-only snapshots from `ScriptFlow`'s isolated `auteur-rehearsal` branch (`6cf52d8`, contract revision `r2`, held off `main` while `r2` is evaluated) — defines an optional downstream verifier that consumes plain-text Auteur Script `v0.4.0` without changing it:
+The **Rehearsal** proposal — maintained here as the **SSOT** (contract revision `r2`, migrated from `ScriptFlow`'s `auteur-rehearsal` branch at `6cf52d8`; implementation held off `main` while `r2` is evaluated) — defines an optional downstream verifier that consumes plain-text Auteur Script `v0.4.0` without changing it:
 
 - [Rehearsal RFC](rehearsal-rfc.qmd): formal state semantics, discovery/verification pipeline, worked JSON trace, counterexamples, and validation design.
 - [Rehearsal v1 SPEC](rehearsal-spec.qmd): TypeScript record schemas, rule IDs, evidence routes, thresholds, and Milestone 0 acceptance table.
