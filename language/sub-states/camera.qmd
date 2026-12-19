@@ -4,7 +4,7 @@ title: "Camera identity and continuity"
 
 ## Selecting a view {#sec-slots}
 
-A [camera slot]{term="camera_slot"} gives a setup an identity. The tag can include digits, letters, spaces, underscores and hyphens after `CAM` and a space. Common patterns include `[CAM 01]`, `[CAM 02A]` and `[CAM POV]`. The description can establish scale, angle and position or direct a move.
+A [camera slot]{term="camera_slot"} gives a setup an identity. The tag can include digits, uppercase Latin letters, spaces, underscores and hyphens after `CAM` and a space (matching the uppercase tag grammar `[A-Z0-9 _-]+`). Common patterns include `[CAM 01]`, `[CAM 02A]` and `[CAM POV]`. The description can establish scale, angle and position or direct a move.
 
 A slot in [Opening](../macro-blocks/opening.qmd) can also lead `S1`. A bare selection keeps the current view or returns to a previous one. Selecting the same slot with a move changes framing during the shot.
 

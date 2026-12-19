@@ -35,7 +35,7 @@ phase_staging:
   symbol: "$S_0$"
   category: "staging"
   brief: "The initial conditions and persistent context of the scene."
-  detail: "A place to record the world, its constraints and its initial view. A sketch can leave decisions open."
+  detail: "A place to record the world, its constraints and its initial view. In shorthand, `S0` denotes the whole Staging phase; in the staging equation, $S_0$ narrows to the opening state framed in `[OPENING]`."
 
 phase_execution:
   term: "Phase 2: EXECUTION"
@@ -68,7 +68,7 @@ block_opening:
   symbol: "$S_0$"
   category: "staging"
   brief: "The first composed view of the scene."
-  detail: "It can establish a camera, visible positions and grips. A person in the room may still be outside the frame."
+  detail: "It can establish a camera, visible positions and grips. Inside Staging, it supplies the initial visual state $S_0$ entering Execution."
 
 block_execution:
   term: "[EXECUTION] Block"
@@ -122,9 +122,9 @@ staging_equation:
 
 chaining_operator:
   term: "Chaining Operator"
-  symbol: "`->`"
+  symbol: "`->` / `→`"
   category: "math"
-  brief: "An arrow separates ordered cues on one Execution line."
+  brief: "An arrow (ASCII `->` or Unicode `→`) separates ordered cues on one Execution line."
   detail: "Ongoing cues can overlap. A new line starts another Macro-State. An arrow in a lookbook entry assigns a shorthand name."
 
 core_triad:

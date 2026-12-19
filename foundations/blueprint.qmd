@@ -145,7 +145,7 @@ $$S_n = f(S_{n-1} \mid \text{STAGING})$$
 
 $$\text{STAGING} = \langle \text{INTENT}, \text{LOGIC}, \text{AESTHETIC}, S_0 \rangle$$
 
-Here $S_0$ is the starting situation, framed in `[OPENING]`. In this equation I imagine the scene after each line. $f$ is my shorthand for carrying the changes forward. On the page, `S1` and `S2` are addresses of instructions. Two people can perform the same instructions differently. A new angle may change everything we can see while leaving everyone in the room exactly where they were.
+Here $S_0$ is the starting situation, framed in `[OPENING]` (elsewhere, `S0` also serves as shorthand for the entire Staging phase). In this equation I imagine the scene after each line. $f$ is my shorthand for carrying the changes forward. On the page, `S1` and `S2` are addresses of instructions. Two people can perform the same instructions differently. A new angle may change everything we can see while leaving everyone in the room exactly where they were.
 
 Sometimes, the best way to paint a picture is to write a little math.
 

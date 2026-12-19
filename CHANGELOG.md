@@ -23,6 +23,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Consolidated the **Active Baseline SSOT** technical reference in the [Auteur Script RFC (v0.4.0)](research/auteur-script-rfc.qmd), documenting the two-phase Macro-Block grammar, 12-dimension Sub-State taxonomy (9 core dedicated semantic dimensions plus 3 structural/extensible/fallback categories), canonical ordered-overlap arrow semantics, camera persistence and scene topologies, structural operations, verbatim catalog excerpts with constructed syntax probes, public design evolution notes, known cross-repository discrepancies at `ScriptFlow 2f65781`, and open questions for `v0.5+`.
 
+#### Changed
+
+- Aligned the knowledge base reference pages with the Active Baseline SSOT ([RFC §9.3](research/auteur-script-rfc.qmd#93-known-discrepancies-and-drift-registry-baseline-2f65781)): disambiguated `S0` across the [Blueprint](foundations/blueprint.qmd), [Document structure](language/document-structure.qmd), and [Glossary](glossary/index.qmd); added zero-indexed `MBi.0` lookbook entry addressing and Unicode `→` chaining symbol parity; specified uppercase camera slot syntax in [Camera identity and continuity](language/sub-states/camera.qmd); noted accepted timestamp separator/casing variants and lack of clock-bounds validation in [Timing and timestamps](language/timing.qmd); and documented `@video1`, `(reference: @TOKEN)`, and `[AESTHETIC]` `@image` reference forms in [Reference assets](workflows/reference-assets.qmd).
+
 ### II. Documentation Website (Quarto Platform & Extension)
 
 #### Added

@@ -16,6 +16,8 @@ Choose the form that expresses the time information you have. The entries below 
 | `[00:06]` | A clock position |
 | `[00:00.0 - 00:02.0]` or `[0.0s:2.0s]` | An interval |
 
+Keywords (`AT`, `START AT`) are case-insensitive, seconds markers accept `s` or `S`, and ranges accept a hyphen (`-`), en dash (`–`), em dash (`—`) or colon (`:`). The parser recognizes these bracket forms without validating clock bounds (such as seconds above `59` or reversed endpoints).
+
 A prefix followed by a space before the first instruction belongs to the whole Macro-State. Its first instruction still has address `S1.1` on line one. A timing bracket chained as a separate unit takes its own address. Within a line a prefix can also sit directly before one cue.
 
 In [*Museum Heist*](../scripts/museum-heist.qmd), `S2` and `S4` carry landmarks. The other two lines rely on the writing. The markers express the intended timing. See [pacing by ear](../craft/directing.qmd#sec-pacing) for testing whether a performance fits.

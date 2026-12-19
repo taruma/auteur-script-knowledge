@@ -6,6 +6,8 @@ title: "Reference assets"
 
 A [reference binding]{term="reference_binding"} gives a person or asset a name in Staging. The syntax pattern `@image1 as Name (voice: @audio1)` pairs appearance with a voice. The name is enough for later action or dialogue.
 
+Bundled scripts also use `@video1` for prior-clip references, named handles appended in `[AESTHETIC]` with `(reference: @TOKEN)` (or `(ref: @TOKEN)`) after a shorthand token (as in [*Incompleteness*, Part 0](../scripts/incompleteness.qmd#part-0) and [Part 3](../scripts/incompleteness.qmd#part-3)), and direct `@image` handles inside `[AESTHETIC]` rows (as in [*Incompleteness*, Part 1](../scripts/incompleteness.qmd#part-1) and [*Under the Glass*, Part 1](../scripts/under-the-glass.qmd#part-1)).
+
 Use a short binding in Intent or a separate `[REFERENCES]` section for a collection. State which properties the reference supplies. A face, a jacket, a pose and an initial composition are four different decisions even if they share an image.
 
 ## Read a reference list {#sec-scope}
