@@ -1,0 +1,83 @@
+---
+title: "Editing and selective omission"
+---
+
+## Three versions of one decision {#sec-versions}
+
+Imagine asking for a version of [*The Meridian Vault*](../scripts/the-meridian-vault.qmd) with the effects turned off. Does that mean hiding the labels, leaving the effects out, or looking at the effects alone? Keep the original open. Compare these readings of `S2`.
+
+```{.text title="The Meridian Vault" source-id="script-example-the-meridian-vault" cue="S2"}
+[CAM 01] -> [VFX] twin amber-orange fireballs erupt downward from the East Upper Gallery on upper screen-right, trailing black soot and sparks through the haze -> <roaring twin flame gusts> -> [CAM 02] low-angle floor-level tracking MS framing Dave from boots to head -> [BLOCK] Dave frame-center MG facing three-quarter screen-right -> [ACT] Dave whips his head right toward the glare, drops into a deep squat, and slams both bare splayed palms downward -> [VFX] an invisible shockwave detonates beneath his palms, rippling the air haze outward -> [ENV] a ring of mist, dust, and stray cream paper blasts across the wet tiles -> <deep pressurized boom>
+```
+
+Camera 01 sees the fireballs. Camera 02 finds Dave. His palms hit the ground, the air ripples, and the room reacts. Two of the nine instructions in this line are marked `[VFX]`.
+
+{{< auteur-card the-meridian-vault select="EXECUTION[2,13]" subtitle="Full effects pass before filtering" caption="Watch the full effects pass (`S2` fireballs, shockwave, boom, and `S13` aftermath) before comparing the filtered copies below." anchor="auteur-1-S2.1" >}}
+
+### 1. Remove labels {#sec-strip}
+
+This is the [Tagless](tagless.qmd) projection of `S2.7–S2.9`.
+
+```{.text title="The Meridian Vault" source-id="script-example-the-meridian-vault" cue="S2.7-9" view="tagless"}
+an invisible shockwave detonates beneath his palms, rippling the air haze outward -> a ring of mist, dust, and stray cream paper blasts across the wet tiles -> <deep pressurized boom>
+```
+
+You can still read the shockwave. The labels that once separated the effect from the moving debris have gone.
+
+### 2. Exclude the effects {#sec-omit}
+
+[Selective omission]{term="selective_omission"} leaves whole cues out of a copy. Here is `S2` with the two VFX instructions removed and the other seven cues in their original order.
+
+```{.text title="The Meridian Vault" source-id="script-example-the-meridian-vault" cue="S2" view="omit-vfx" cue-map="1,3,4,5,6,8,9"}
+[CAM 01] -> <roaring twin flame gusts> -> [CAM 02] low-angle floor-level tracking MS framing Dave from boots to head -> [BLOCK] Dave frame-center MG facing three-quarter screen-right -> [ACT] Dave whips his head right toward the glare, drops into a deep squat, and slams both bare splayed palms downward -> [ENV] a ring of mist, dust, and stray cream paper blasts across the wet tiles -> <deep pressurized boom>
+```
+
+Across the full scene this operation omits **nine** VFX instructions. The camera cues, blocking, performance, environment and sound still exist. This could be the right copy for someone working on Dave's physical performance.
+
+Listen to what remains. The flame gusts precede a turn toward a glare. A boom still follows the impact. If you meant to remove the attack from the story, reconsider the sounds, the reason to turn, the flying debris and the established danger in Staging. Deleting the label alone would leave even the fireballs in the words.
+
+### 3. Extract only the effects {#sec-extract}
+
+[Dimension extraction]{term="extraction"} gives the opposite reading. This projection selects the VFX cues at `S2.2` and `S2.7`.
+
+```{.text title="The Meridian Vault" source-id="script-example-the-meridian-vault" cue="S2" view="only-vfx" cue-map="2,7"}
+[VFX] twin amber-orange fireballs erupt downward from the East Upper Gallery on upper screen-right, trailing black soot and sparks through the haze -> [VFX] an invisible shockwave detonates beneath his palms, rippling the air haze outward
+```
+
+Their adjacency in this list says nothing about elapsed time. The action between them is still in the original. Keep those source addresses when discussing a revision.
+
+## Try the full edit {#sec-whole-scene}
+
+Make a copy of the full scene. Use the addresses in the original to find the nine cues below. In the copy, remove each entire cue with one adjoining arrow. Working from the end keeps the remaining addresses stable.
+
+| Passage | Original VFX cues | What to look for in the copy |
+|---|---|---|
+| The first attack | [S2.2](../scripts/the-meridian-vault.qmd#auteur-1-S2.2), [S2.7](../scripts/the-meridian-vault.qmd#auteur-1-S2.7), [S3.3](../scripts/the-meridian-vault.qmd#auteur-1-S3.3) | Dave still drops, strikes the ground and rises. What explains the change in height? |
+| The second barrage | [S5.2](../scripts/the-meridian-vault.qmd#auteur-1-S5.2), [S5.4](../scripts/the-meridian-vault.qmd#auteur-1-S5.4) | Follow camera 02 through the change in Dave’s position. Can you still picture his path? |
+| The stone ring | [S8.5](../scripts/the-meridian-vault.qmd#auteur-1-S8.5), [S9.4](../scripts/the-meridian-vault.qmd#auteur-1-S9.4) | Listen for the danger around Dave. What can you still locate by ear? |
+| The counterattack | [S11.4](../scripts/the-meridian-vault.qmd#auteur-1-S11.4), [S12.3](../scripts/the-meridian-vault.qmd#auteur-1-S12.3) | Look at the smoking gallery in `S13`. What would a viewer infer happened there? |
+
+The original contains 82 Sub-States. The copy keeps 73 across all 13 Macro-States. Count 18 camera cues, 14 blocking instructions, 13 actions, 12 environment cues and 16 sounds. The Staging sections still describe the ambush.
+
+## Put the edit back in context {#sec-restore}
+
+Return to the full script and compare the moment before and after the changed cue. Try the scene once with the original instructions and once with your edit. Write down what became easier to see and what no longer makes sense. A filtered copy gives you a question to test. You decide which version to keep.
+
+## When the effect is still in the sentence {#sec-left-behind}
+
+Try searching the filtered version for *smear*. In `S5.4` the original describes Dave stretching into a gravitational smear. That effect has gone. Now read the next camera cue.
+
+```{.text title="The Meridian Vault" source-id="script-example-the-meridian-vault" cue="S5.5"}
+[CAM 02] WHIP-TRACKING LATERALLY above the West Catwalk alongside the smear
+```
+
+What is the camera tracking now? It still refers to the smear. A little farther along, `S5.7` describes Dave snapping back into crisp focus. At `S5.8` the missed blasts still hit the partition.
+
+For an effects breakdown, those surviving references are useful. They tell a crew what has to line up with the missing layer. For a version in which Dave moves without that distortion, the same references become an editing list.
+
+1. Decide whether Dave still crosses the same distance.
+2. Picture what camera 02 could follow during the crossing.
+3. Read the arrival and the damage below. Which consequences still have a cause?
+4. Go back to Logic and Intent. Does the new version still promise the same kind of attack?
+
+This is the limit of removing a label by name. The language helps you find nine instructions exactly. Understanding the fight tells you what to do about the tenth sentence.

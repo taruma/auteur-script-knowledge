@@ -1,0 +1,270 @@
+---
+title: "The Auteur Script Blueprint"
+subtitle: "How I think through a scene, one change at a time."
+---
+
+## The Origin {#sec-origin}
+
+*How hands-on experimentation with reasoning models transformed prompt guessing into structured cinematic scripting.*
+
+I didn’t come to generative video from a traditional filmmaking background. When I first started experimenting with AI video generation, I had no formal directing experience, and my editing skills were very limited. I constantly struggled with how to frame a scene, how to pace camera motion, and how to maintain spatial consistency across takes.
+
+Like most creators, I began with the standard approach of typing single-paragraph prompts into the box and hoping the AI would guess what I saw in my mind. Sometimes the result looked interesting. Other times I could barely recognize the scene. Looking back over my instructions, I often couldn't tell where I'd actually asked for the thing I wanted to see.
+
+I tried traditional screenplay formatting. Full scene headings, character descriptions and narrative paragraphs gave me richer atmospheric detail. Two problems stayed with me.
+
+1. I wanted a place to record the lens, the camera move and the precise moment to reveal something. In a screenplay I often left those decisions for the crew.
+2. During a paid client collaboration I had to fit detailed direction into a strict character limit. I could spend hundreds of characters setting up a room and have almost no space left for the action.
+
+I had to find a way to cram my full directorial intent into a lean, readable, high-precision format that leveraged the model's visual planning to fill in the gaps without sacrificing creative control. I started calling this compact format **"Auteur Brief."**
+
+During a discussion around that time, a friend shared an eye-opening perspective with me in a late-night conversation: *"A script isn't just a description—it's a set of instructions designed to trigger an experience."*
+
+![*A script isn't just a description — it's a set of instructions designed to trigger an experience.*](_assets/quote_script_experience.jpg){#fig-script-experience fig-alt="Archival vintage photograph of a solitary silhouette tree on a hillside under moody skies with the quote: 'a script isn't just a description — it's a set of instructions designed to trigger an experience. — a friend, in a late-night conversation'" fig-align="center" width="65%"}
+
+I started thinking about the model as a [skilled film crew]{term="film_crew_model"}. I could decide what needed to happen and leave room for interpretation. I also needed a way to go back and see which decisions I'd made.
+
+From that point on, I stopped calling these inputs “prompts.” I called them **scripts** and eventually gave the language a name, [**Auteur Script**]{term="auteur_script"}. **I wanted a script format that I could understand, learn from, evaluate outputs against, and use to build my own creative intuition as a director.**
+
+The scene lives in the script. I can read it, change the lighting, ask someone to look at just the performance, or try another version. Each clip is one interpretation. I still have the idea when I put the clip away.
+
+There’s a funny contradiction here. I started out trying to save characters. Now I’m asking you to type things like `[CAM 01]` over and over again.
+
+The difference is what happens when I change my mind. If I want to try the scene without the visual effects, I can put the `[VFX]` directions aside and read everything else. When I want them back, I still have the original. I’m willing to spend a few extra characters on that freedom.
+
+## Staging Architecture {#sec-staging-scaffold}
+
+*Organizing creative vision into three fundamental pillars and two distinct production phases.*
+
+When I get stuck, I come back to [three questions]{term="core_pillars"}. Why does this moment matter? What does its world feel like? What changes as we watch?
+
+::::: {.grid}
+
+:::: {.g-col-12 .g-col-md-4}
+::: {.pillar-card}
+[Pillar 1]{.pillar-badge}
+
+#### INTENT {.mt-2}
+
+*The "Why" & Vision*
+
+What do I want you to experience? In *Museum Heist*, I need you to take Mark seriously just long enough for Robert to ruin it.
+:::
+::::
+
+:::: {.g-col-12 .g-col-md-4}
+::: {.pillar-card}
+[Pillar 2]{.pillar-badge}
+
+#### AESTHETIC {.mt-2}
+
+*The Audio-Visual World*
+
+Where are we? How does it feel to be there? A bright, quiet museum makes a perfectly ordinary indoor voice surprisingly funny.
+:::
+::::
+
+:::: {.g-col-12 .g-col-md-4}
+::: {.pillar-card}
+[Pillar 3]{.pillar-badge}
+
+#### EXECUTION {.mt-2}
+
+*The Dynamic Timeline*
+
+When do I let you in on the joke? I can hold on Mark, listen to the silence, and then pull back far enough for you to see Robert.
+:::
+::::
+
+:::::
+
+These three pillars form a natural cognitive hierarchy, but they do not force a rigid writing sequence. On some days, I start with Execution first—writing dialogue beats and physical choreography when the kinetic rhythm is fresh in my mind. On other days, I begin with Aesthetic and Intent—locking down a 1970s tropical noir lookbook before deciding what happens in the room.
+
+### The Two Production Phases {#sec-production-phases}
+
+These choices fall into [two production phases]{term="production_phases"}. Even when I write the ending first, I can still separate what was true before the camera rolled from what happens next.
+
+:::: {.workflow-pipeline}
+
+::: {.pipeline-node}
+[[Phase 1: STAGING ($S_0$)]{term="phase_staging"}]{.pipeline-node-title}
+[Pre-Production Context & Lookbook]{.pipeline-node-sub}
+:::
+
+[➔]{.pipeline-arrow}
+
+::: {.pipeline-node}
+[[Phase 2: EXECUTION ($S_1 \to \dots \to S_n$)]{term="phase_execution"}]{.pipeline-node-title}
+[Dynamic Rolling Camera Timeline]{.pipeline-node-sub}
+:::
+
+::::
+
+**Staging** holds the decisions I can make before motion begins. I use four familiar sections, each with a different job.
+
+1. [`[INTENT]`]{term="block_intent"} gives the scene a purpose.
+2. [`[LOGIC]`]{term="block_logic"} records what has to stay true.
+3. [`[AESTHETIC]`]{term="block_aesthetic"} sets the look and sound of the world.
+4. [`[OPENING]`]{term="block_opening"} frames the starting image.
+
+**Execution** takes that setup into time. [`[EXECUTION]`]{term="block_execution"} contains the directions I want to play through. I can start with a single line and add just the context that matters.
+
+## Mapping the Motion {#sec-state-math}
+
+*Formalizing scene progression through state vectors, recursive equations, and programming pipelines.*
+
+When I tried to figure out how to direct complex motion without writing endless paragraphs, I looked outside filmmaking to mathematics and programming.
+
+In R, I can pipe data with `|>`. The output of one operation becomes the input to the next.
+
+$$x \mapsto f(x)$$
+
+That got me thinking. *Why can't we treat a film scene the same way?*
+
+I sometimes worry that this sounds like I’m trying to over-intellectualize a simple concept. But the reality is much simpler: this is quite literally how my brain processes and visualizes a scene. I see a series of state changes, variables shifting, and values mapping forward in real time.
+
+I don't write these mathematical expressions as formal academic proofs or claims about neural network internals. I write them because mathematics and state vectors are the cleanest, most compact [thinking notation]{term="thinking_notation"} I have found to turn creative intuition into trackable coordinates. It is simply my personal visual shorthand for turning creative chaos into an organized blueprint.
+
+### The State Vector Formulation {#sec-state-vector}
+
+I can imagine a moment as a collection of decisions. Here is one possible shape for a written [Macro-State]{term="macro_state"}.
+
+$$S_n = \langle s_{\text{camera}}, s_{\text{action}}, s_{\text{audio}}, \dots \rangle$$
+
+Camera, performance and sound give me [three disciplines to think with]{term="core_triad"}. The written line is ordered. A discipline can appear several times or disappear entirely. A voice, a Foley cue and a score can all have separate places in the line.
+
+### The Core Staging Equation {#sec-staging-equation}
+
+I can picture a scene as a series of changes from the opening situation.
+
+$$S_0 \mapsto S_1 \mapsto S_2 \mapsto \dots \mapsto S_n$$
+
+For a continuous scene I use the [staging equation]{term="staging_equation"} to ask what has changed since the previous moment.
+
+$$S_n = f(S_{n-1} \mid \text{STAGING})$$
+
+$$\text{STAGING} = \langle \text{INTENT}, \text{LOGIC}, \text{AESTHETIC}, S_0 \rangle$$
+
+Here $S_0$ is the starting situation, framed in `[OPENING]`. In this equation I imagine the scene after each line. $f$ is my shorthand for carrying the changes forward. On the page, `S1` and `S2` are addresses of instructions. Two people can perform the same instructions differently. A new angle may change everything we can see while leaving everyone in the room exactly where they were.
+
+Sometimes, the best way to paint a picture is to write a little math.
+
+Take Robert. Before the camera moves, where is he? Sitting on the bench. After the camera moves? Still sitting on the bench.
+
+If I were tracking only Robert’s position, absolutely nothing interesting would have happened. But if I’m tracking what *you* know about Robert, that camera move changes the whole scene. This is why I find it useful to think about the state of the room, the state of the frame and what’s going on in the audience’s head separately.
+
+### Decomposing the Timeline: Macro-States & Sub-States {#sec-timeline-decomposition}
+
+In [*Museum Heist*](../scripts/museum-heist.qmd), Mark has an earpiece. The whole joke depends on when we discover how little he needs it. Read the end of `S4`, from `S4.3` through `S4.7`.
+
+```{.text title="Museum Heist" source-id="script-example-museum-heist" cue="S4.3-7"}
+Mark says in English (urgent stage whisper) {Are you there?} -> [CAM 01] PULLING BACK AND ARCING RIGHT -> [ACT] Robert sits casually three paces away frame-right on a padded leather gallery bench facing screen-left, paper coffee cup in his right hand and folded museum brochure in his left hand, blinking calmly over his tortoiseshell glasses without touching his earpiece -> Robert says in English (flat deadpan, normal indoor voice) {Copy that.} -> [ACT] Robert lifts his paper cup for a calm sip of coffee while Mark freezes mid-crouch, binoculars in his left hand and right hand stuck at his ear, staring across at him open-mouthed
+```
+
+Mark asks the question. The camera pulls back. Robert has been sitting only three paces away. Reveal the bench before the question and the audience knows something Mark doesn't. Reveal it after and we share the surprise. I can try both timings without rewriting a word of dialogue.
+
+{{< auteur-card museum-heist select="EXECUTION[3,4.3-7]" subtitle="Silence before the reveal" caption="Watch the silence in `S3` and the pullback reveal of Robert on the bench at `S4.3–S4.7`." anchor="auteur-1-S4.3" >}}
+
+A Macro-State is one nonempty Execution line. Each [Sub-State]{term="sub_state"} is a unit within it. The [arrow]{term="chaining_operator"} gives me an order to read. A camera movement can continue while somebody speaks. Words like *during* and *after* tell the reader when the distinction matters.
+
+A shot lasts from one cut to the next. A narrative beat marks a change in the story. Here one shot spans four Macro-States. In [*The Ice-Ring Thread*](../scripts/the-ice-ring-thread.qmd) a single line switches views twice.
+
+### Why I bother with tags {#sec-why-tags}
+
+**Tags are a cognitive tool for the human director.**
+
+When I write `[CAM 01]`, I have to think like a cinematographer. Where am I standing? How much of the room can you see from here? The moment I type `[ACT]`, I’m thinking about Mark. If he’s holding the binoculars, which hand is he going to use to press his earpiece?
+
+Then I have to put on my sound designer’s hat. What does it sound like when nobody answers?
+
+Go back one line in *Museum Heist*. This is `S3`.
+
+```{.text title="Museum Heist" source-id="script-example-museum-heist" cue="S3"}
+[CAM 01] -> [ACT] Mark peeks back up just over the marble edge, left hand clutching the binoculars at his chest and right hand braced on the plinth, staying dead still with wide expectant eyes -> <two seconds of awkward gallery silence>
+```
+
+It takes me a fraction of a second to read the word *awkward*. Try sitting there with Mark for the full two seconds. Now cut the wait in half. Which version makes you want to ask, *Are you there?*
+
+I could have written all of that in one paragraph. I would still have had to make the same decisions. What I like about separating them is that I can go back and change the silence without touching Mark’s performance.
+
+A [Sub-State Tag]{term="sub_state_tag"} also gives a program something specific to find. Speech has braces, a physical sound has angle brackets, and a score has parentheses. An assistant can pull out those sounds for me without first deciding which sentences in a paragraph are about sound. Whether the silence is funny is still a question for whoever is directing.
+
+[Try the edit yourself](../start/edit.qmd#sec-try). There’s another instruction in the next line that makes this a little more interesting.
+
+## Directing the Frame {#sec-directorial-craft}
+
+*What carries through a cut, and what changes when I move the camera?*
+
+### Establishing Fences for Latent Priors {#sec-latent-priors}
+
+In my early experiments, I often tried to micromanage every second of screen time. Sometimes the crucial thing is simply that Robert stays outside the opening frame until Mark asks his question. Sometimes I need a time cue too. In *Museum Heist* I have both.
+
+I think of these decisions as [coordinate fences]{term="coordinate_fences"}. [Learned patterns]{term="latent_priors"} may help a renderer fill in details. The more interesting question for me is which details I’m willing to leave open.
+
+I call this [Boundaries, Not Handcuffs]{term="boundaries_not_handcuffs"}. I can be very particular about *when* Robert becomes visible and quite relaxed about the precise route the camera takes to get there. If I change my mind about that route, I know where to write the move.
+
+### State Inheritance and Physical Baggage {#sec-state-inheritance}
+
+In physical filmmaking, script supervisors track costume conditions, prop placements and actor positions across takes. In a continuous scene I use [state inheritance]{term="state_inheritance"} to carry that accumulated reality forward. I think of it as the scene's [physical baggage]{term="physical_baggage"}.
+
+When Mark lowers the binoculars they stay in his left hand. His right hand is free for the earpiece. Mentioning that grip again makes the continuity easy to check. The [Repetition Mandate]{term="repetition_mandate"} is a craft convention I can apply where losing a detail would change the scene.
+
+In parallel stories I keep a separate history for each strand. In a montage I can leave a location and its history behind. The [scene topology](../language/topologies.qmd) tells the reader which assumptions travel across a cut.
+
+### Camera persistence {#sec-camera-persistence}
+
+Under [camera persistence]{term="camera_persistence"}, a new line in an Auteur Script does not inherently indicate a camera cut. To direct subtle performances without triggering unwanted perspective shifts, we use numbered camera identifiers such as `[CAM 01]`.
+
+A bare `[CAM 01]` can hold the active setup or recall it after an intervening angle. I can move that same camera within a shot. Plain `[CAM]` introduces an independent montage view.
+
+### Visualize, edit, evaluate {#sec-diagnostic-ledger}
+
+I return to the same text at three different moments.
+
+::::: {.grid}
+:::: {.g-col-12 .g-col-md-4}
+::: {.pillar-card}
+[Visualize]{.pillar-badge}
+
+Can I picture where the bench is, even while it is outside the frame?
+:::
+::::
+
+:::: {.g-col-12 .g-col-md-4}
+::: {.pillar-card}
+[Edit]{.pillar-badge}
+
+What changes if I move the reveal? Can I keep both performances intact?
+:::
+::::
+
+:::: {.g-col-12 .g-col-md-4}
+::: {.pillar-card}
+[Evaluate]{.pillar-badge}
+
+When did I first see Robert? Did the timing make the question funny?
+:::
+::::
+:::::
+
+The script gives me a [record of my decisions]{term="diagnostic_ledger"}. If Robert is visible from the start, I can check the opening, the camera move and the version I actually sent. Finding a difference gives me something concrete to try next. It rarely proves why a particular clip turned out that way.
+
+Suppose I’m delighted with the timing but the first frame gives the joke away. I can go back to just the [Opening](../language/macro-blocks/opening.qmd). If the first frame is right and the reveal still falls flat, I can try reading Robert’s reply in the same urgent whisper as Mark’s. Suddenly I’m thinking about delivery.
+
+That’s the part I want to be able to keep after I close the video. I know something more about the scene I was trying to make. I can take that discovery back into the script.
+
+### Cultivating Directorial Intention
+
+Generative AI models and platform interfaces will continue to evolve rapidly. Delimiters, prompt box limits, and tokenizer architectures will shift with every model generation. But while technology upgrades overnight, human creative intuition, visual taste, and directorial intention do not.
+
+I built Auteur Script to clarify my own vision, understand the mechanics of cinematic staging, and cultivate the enduring craft of visual storytelling.
+
+This framework isn't the result of an academic laboratory study, and I haven't run formal algorithmic benchmarks on attention weights. For all I know, my successful generations could just be pure luck! But ever since the release of reasoning-capable video models, this state-driven approach is what I use every single day, and it has consistently delivered results in my own workflow.
+
+I am not here to prescribe a rigid dogma or force my personal habits onto you. I’m simply laying out these foundational concepts so you can test them in your own creative sandbox. If this framework resonates and works for your projects, that's wonderful. If it doesn't, my hope is that it still sparks useful insights about how you visualize scenes, how you interact with AI models, and how your own creative process works.
+
+Try it on a scene you can already picture. Change one decision. Read it again. What did you learn about the scene?
+
+## Reading Roadmap {#sec-next-steps}
+
+[Write your first scene](../start/first-scene.qmd), look up a term in the [Glossary](../glossary/index.qmd), or explore [document structure](../language/document-structure.qmd).

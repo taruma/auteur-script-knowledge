@@ -1,0 +1,23 @@
+---
+title: "Creative workflows"
+---
+
+A script can begin as a line in a notebook. The same words can later become a complete scene, a reading copy, or a starting point for another shot. Choose the task closest to your next decision.
+
+- [Find a starting point](writing.qmd) in a voice, image, ending or world.
+- [Bind references](reference-assets.qmd) to people, objects and sound.
+- [Name a recurring look](token-mapping.qmd) and follow it through a montage.
+- [Make a second edit](editing.qmd) by leaving something out or selecting one dimension.
+- [Prepare a Tagless copy](tagless.qmd) for a shorter reading.
+- [Direct a point of view](pov.qmd) as it moves through a space.
+- [Continue a scene](continuation.qmd) from a clip, a still or a target ending.
+
+Each workflow leaves the original script available for comparison. The [language reference](../language/document-structure.qmd) describes the forms they share.
+
+## A second pass with another reader {#sec-partner}
+
+Give someone just the [opening of *Museum Heist*](../language/macro-blocks/opening.qmd) and ask them to draw a frame. Then give them the last line. At what point did they realize where Robert was sitting?
+
+Try the same exercise with the full script in front of them. They now know the answer from Staging. Ask them to mark the cue where the *audience* learns it. A collaborator needs enough information to protect a surprise they already know about.
+
+If the two readings disagree, you have somewhere specific to start. Compare the room description, the frame edge and the pullback before rewriting the whole scene.

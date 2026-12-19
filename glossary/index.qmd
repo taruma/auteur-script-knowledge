@@ -1,0 +1,51 @@
+---
+title: "Glossary"
+subtitle: "A quick guide to framework terminology."
+filters:
+  - auteur
+  - auteur-glossary
+---
+
+This glossary lists the core terminology and notation used throughout Auteur Script. Each card provides a concise definition and its practical usage, linking directly to the guides where it is explained in depth.
+
+::: {.callout-note appearance="simple"}
+### Interactive Reading Across the Documentation
+Hover or tap a highlighted term in any guide to see a short definition. Follow the links here to read the term in context.
+:::
+
+---
+
+## 1. Staging Architecture {#sec-glossary-staging}
+
+*What we’re trying to show, the world we need and the view we start with. [Read the opening picture](../language/macro-blocks/opening.qmd#sec-frame-study).*
+
+{{< glossary-entries category="staging" >}}
+
+---
+
+## 2. State Mathematics & Timeline {#sec-glossary-math}
+
+*Ways of thinking through a change and pointing to it on the page. [Follow the museum reveal](../foundations/blueprint.qmd#sec-timeline-decomposition).*
+
+{{< glossary-entries category="math" >}}
+
+---
+
+## 3. Directorial Craft & Continuity {#sec-glossary-craft}
+
+*What carries through a cut, what can change and what a reader can check. [Follow a handoff](../craft/directing.qmd#sec-handoff-study).*
+
+{{< glossary-entries category="craft" >}}
+
+## 4. Reading and editing {#sec-glossary-editing}
+
+*The difference between the instructions you keep and the versions you share. [Inspect the consequences of an edit](../workflows/editing.qmd#sec-left-behind).*
+
+{{< glossary-entries category="editing" >}}
+
+---
+
+::: {.callout-tip appearance="simple"}
+### Exploring the Foundations
+To see how these concepts integrate into an end-to-end directorial workflow, start with [The Auteur Script Blueprint](../foundations/blueprint.qmd) or explore current examples in [Reference Scripts](../scripts/overview.qmd).
+:::

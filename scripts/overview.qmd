@@ -1,40 +1,61 @@
 ---
-title: "Reference Scripts Overview"
-subtitle: "Verified production scene blueprints demonstrating Auteur Script architecture in action."
-filters:
-  - auteur
+title: "Reference scripts"
 ---
+[]{#reference-scripts-rules-of-thumb-directory}
 
-Reading abstract grammar and state mathematics provides the theory, but seeing how those principles translate into actual screen directing requires complete, end-to-end scripts. 
 
-The **Reference Scripts** section houses verified production scene blueprints across various cinematic genres and technical setups. Each scene demonstrates how to balance the 5 Macro-Blocks, maintain line rhythm, and apply coordinate tags during production.
+Play a scene here or open its title to read the script alongside the footage. These ten studies contain fifteen original scripts from the ScriptFlow catalog. Each part of a multipart study has its own numbering and a player that starts at the corresponding moment in the film.
 
----
+::: {.reference-list}
+- [**Museum Heist**](museum-heist.qmd) [How long can a conversation hide the fact that both people are in the same room?]{.study-question}
 
-## 1. Anatomy of a Reference Script Breakdown
+  {{< footage museum-heist >}}
 
-Every scene breakdown in this section is structured with two complementary parts:
+- [**Halfway Up**](halfway-up.qmd) [How do you make a hill feel steep while both riders are standing still?]{.study-question}
 
-1. **Verbatim Production Script**: The exact, ready-to-execute prompt text structured across the 5 Macro-Blocks (`[INTENT]`, `[LOGIC]`, `[AESTHETIC]`, `[OPENING]`, and `[EXECUTION]`).
-2. **Directorial Analysis & Theory Breakdown**: A step-by-step examination detailing why specific camera lenses were chosen, how blocking was staged, and how state continuity was preserved across cuts.
+  {{< footage halfway-up >}}
 
-::: {.callout-note appearance="simple"}
-## Passive Reference Status
-These scripts are provided purely as **illustrative references**. They exist to demonstrate line rhythms and structural discipline in action—not to be copied word-for-word. Adapt the patterns to your own creative storytelling.
+- [**Edges in the Wind**](edges-in-the-wind.qmd) [How can one wide view convey changes of speed and pressure?]{.study-question}
+
+  {{< footage edges-in-the-wind >}}
+
+- [**The Grand Continental**](the-grand-continental.qmd) [How can a caper leap between locations and keep a recognizable world?]{.study-question} *Script only*
+
+- [**The Meridian Vault**](the-meridian-vault.qmd) [Which parts of a fight are still legible when the effects disappear?]{.study-question}
+
+  {{< footage the-meridian-vault >}}
+
+- [**Past the Laundry Line**](past-the-laundry-line.qmd) [How can a voice guide the audience through a courtyard before its speaker appears?]{.study-question}
+
+  {{< footage past-the-laundry-line >}}
+
+- [**The Ice-Ring Thread**](the-ice-ring-thread.qmd) [How do you connect two people in a cockpit with the near miss outside?]{.study-question}
+
+  {{< footage the-ice-ring-thread >}}
+
+- [**Where the Room Breaks**](where-the-room-breaks.qmd) [What connects a room and a shoreline when their physical worlds are different?]{.study-question}
+
+  {{< footage where-the-room-breaks >}}
+
+- [**Under the Glass**](under-the-glass.qmd) [How do a few sparks, a sleeping animal and a ring of keys pass between separately written scenes?]{.study-question}
+
+  {{< footage under-the-glass >}}
+
+- [**Incompleteness**](incompleteness.qmd) [What lets a quiet conversation continue across changes of scale, light and recording boundaries?]{.study-question}
+
+  {{< footage no-taste >}}
 :::
 
----
+Try reading a single Macro-State as a [pre-visualization unit]{term="previs_unit"}. Pause before the next line. Where is the camera? What can you hear? What do you expect to happen next?
 
-## 2. Reference Scripts & Rules of Thumb Directory
+Use the Staging buttons to open the initial conditions. Switch to plain text to see the complete source. Copying a script includes Staging and Execution. References name external assets that are separate from the text.
 
-Consult the foundational line patterns guide or dive into specific production scenes:
+For help with an address such as `S8.5`, see [document structure](../language/document-structure.qmd#sec-disambiguation). To try a different cut without losing your source, see [editing](../workflows/editing.qmd).
 
-| Scene Blueprint / Guide | Genre / Focus Area | Key Directorial Takeaway | Link |
-|---|---|---|---|
-| **Directorial Rules of Thumb** | Foundational Line Patterns | Essential writing habits, the Core Triad baseline, and axis alignment rules. | [rules_of_thumb.md](rules_of_thumb.md) |
-| **Baseline Cinema** | Psychological Horror / POV | Directing unbroken continuous takes and claustrophobic subject-camera tracking. | [baseline_cinema_script.md](baseline_cinema_script.md) |
-| **Seedance Dialogue** | Realistic Drama / Dialogue | Two-character OTS dialogue coverage, spoken pacing, and facial micro-expressions. | [seedance25_dialogue_script.md](seedance25_dialogue_script.md) |
-| **Video Continuation** | Cinematic Suspense / Multi-Clip | Inheriting state vectors and locking boundary continuity across successive generation clips. | [video_continuation_script.md](video_continuation_script.md) |
-| **Token Mapping** | Symmetrical Comedy / Stylized | Compressing complex color palettes and production design into reusable token dictionaries. | [token_mapping_script.md](token_mapping_script.md) |
+[]{#anatomy-of-a-reference-script-breakdown}
 
-Studying these examples will help you internalize how to write concise, high-impact prompt lines that give generative video models unambiguous direction while keeping human creative intent at the center.
+## A way to compare two scenes {#sec-pair}
+
+Read *Museum Heist* and *Halfway Up* back to back. In both, Mark speaks and Robert has a drink in his hand. In one scene the director keeps Robert out of sight for as long as possible. In the other, the camera stays on Robert precisely when Mark is speaking.
+
+Try exchanging those choices in your head. Which joke needs us to see the listener? Which one depends on how late we discover him? [Compare the two ways of directing attention](../craft/directing.qmd#sec-camera).

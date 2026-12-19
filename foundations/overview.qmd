@@ -1,0 +1,33 @@
+---
+title: "Foundations"
+---
+
+Imagine the same room twice. In the first view Mark is alone, whispering into an earpiece. In the second, the camera has moved just far enough to show his partner. Robert has been sitting there the whole time. In [*Museum Heist*](../scripts/museum-heist.qmd), almost all the work of the reveal happens in the camera.
+
+## Staging and Execution {#sec-staging}
+
+[Staging]{term="phase_staging"} records what is already true. Where is the bench? Which hand is free? What can we see in the opening frame? [Execution]{term="phase_execution"} tells us what changes, in what order. The camera can reveal a person without giving that person an entrance.
+
+The [Blueprint](blueprint.qmd#sec-origin) tells the story of how Taruma arrived at this distinction. The [reference](../language/document-structure.qmd) shows how to put it on the page.
+
+## Thinking in state changes {#sec-thinking}
+
+At the end of a line, pause. What moved? What stayed put? What has the audience learned? Those three answers can be different. The [state equation](blueprint.qmd#sec-staging-equation) is optional shorthand for carrying that mental picture forward.
+
+## Modularity and creative intent {#sec-modularity}
+
+A line can get longer when you separate the things you want to change independently. The payoff comes on the next pass. A reader can find the reveal, a program can select the camera directions, and an assistant can propose a new framing while keeping the original dialogue visible.
+
+Separate instructions can still depend on each other. Move the reveal and Robert's reply lands differently. [Try a single edit](../start/edit.qmd) or [compare three reading copies](../workflows/editing.qmd).
+
+## Three ways into the same page {#sec-questions}
+
+I can get myself into quite a tangle trying to remember whether there are three things, two things or five things. It helps to ask what I’m actually doing.
+
+- **Imagining the scene.** The [three pillars]{term="core_pillars"} are questions about purpose, the sensory world and the unfolding action. You can start with the punchline.
+- **Writing it down.** The two phases give those thoughts a home. An expanded script can use four Staging sections and an Execution section. The [five familiar Macro-Blocks](../language/macro-blocks/overview.qmd) let us find each decision again.
+- **Directing a moment.** The [Core Triad]{term="core_triad"} prompts a change of attention. Look through the lens. Watch the performer. Listen. You may come back to the lens several times before the line is finished.
+
+Later, the very same page lets you **visualize, edit and evaluate**. Picture Robert before the reveal. Try exposing him sooner by changing the framing. Compare which version makes the question funnier. You’ve gone through all three activities without making a clip.
+
+Read [the personal account](blueprint.qmd#sec-origin) or go straight to [the photograph that starts the scene](../language/macro-blocks/opening.qmd#sec-frame-study).

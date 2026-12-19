@@ -106,6 +106,13 @@ table td {
 }
 
 /* Code blocks & pre elements */
+/* Keep Quarto's code defaults from forcing long script lines to scroll. */
+pre.auteur-plain-pre > code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: inherit;
+}
+
 div.sourceCode, pre.sourceCode {
   border-radius: 8px;
   border: 1px solid rgba(0, 0, 0, 0.08);
@@ -362,6 +369,101 @@ body.quarto-dark .spec-header-val a {
   text-decoration: underline;
 }
 
+/* Inline footage in the gallery and above each script. */
+.reference-player {
+  margin: 1.25rem auto;
+  width: 100%;
+}
+.reference-player :is(video, iframe) {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: .65rem;
+  background: #000;
+}
+.reference-player.portrait {
+  max-width: min(23rem, 42vh);
+}
+.reference-player.portrait video {
+  aspect-ratio: 480 / 854;
+}
+.reference-player small {
+  display: block;
+  margin-top: .4rem;
+  font-size: .85em;
+  color: var(--bs-secondary-color);
+}
+.reference-player.reference-inline {
+  display: block;
+  max-width: 660px;
+  margin: 1.25rem 0 1.6rem;
+}
+.reference-player.reference-inline.portrait {
+  max-width: min(19rem, 48vh);
+}
+.reference-caption {
+  margin-top: .5rem;
+  padding-left: .75rem;
+  border-left: 2px solid var(--bs-border-color);
+  font-size: .88rem;
+  line-height: 1.5;
+  color: var(--bs-secondary-color);
+}
+.reference-caption code {
+  font-size: .84em;
+}
+.reference-meta {
+  display: inline-block;
+  margin-right: .25rem;
+  padding: .05rem .38rem;
+  border-radius: 4px;
+  background: var(--bs-tertiary-bg, rgba(148, 163, 184, .16));
+  font-family: var(--as-font-mono);
+  font-size: .78em;
+  font-variant-numeric: tabular-nums;
+  color: var(--bs-body-color);
+}
+.reference-script-link {
+  white-space: nowrap;
+  font-weight: 500;
+  text-decoration: none;
+}
+.reference-script-link:hover {
+  text-decoration: underline;
+}
+.reference-list {
+  container-type: inline-size;
+}
+.reference-list ul {
+  list-style: none;
+  padding: 0;
+}
+.reference-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 1.25rem;
+  align-items: center;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--bs-border-color);
+}
+.reference-list li > p, .reference-list .reference-player {
+  margin-block: 0;
+}
+.reference-list .study-question {
+  display: block;
+  margin-top: .35rem;
+}
+.reference-list .reference-player.portrait {
+  max-width: 12rem;
+}
+@container (max-width: 39rem) {
+  .reference-list li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .85rem;
+  }
+}
+
 /* Video Wrapper & Top-Right Overlay Link */
 .video-wrapper {
   position: relative;
@@ -463,3 +565,20 @@ body.quarto-dark .video-wrapper,
 
 
 
+
+/* Keep the prologue and example excerpts readable in both views. */
+.quarto-dark .hero-prologue blockquote { color: #cbd5e1; border-color: #64748b; }
+pre[data-source-id], pre[data-source-id] code, pre.text, pre.text code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 575px) {
+  /* Let long inline syntax patterns break between words on narrow screens. */
+  main li > code { white-space: normal; overflow-wrap: anywhere; }
+  .spec-header-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+    padding: 0.8rem;
+  }
+  .spec-header-val { font-size: 0.85rem; }
+}

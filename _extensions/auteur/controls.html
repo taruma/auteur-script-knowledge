@@ -1,0 +1,184 @@
+<script>
+document.addEventListener("click", async (event) => {
+  const control = event.target.closest(".auteur-action-btn");
+  if (!control) return;
+  const viewer = control.closest(".auteur-canvas-wrapper");
+  const toggle = viewer.querySelector(".auteur-toggle-btn");
+  const status = viewer.querySelector('[role="status"]');
+  function plainMode(plain) {
+    viewer.classList.toggle("plain-mode", plain);
+    toggle.setAttribute("aria-pressed", String(plain));
+    toggle.title = plain ? "Switch to visual view" : "Switch to plain text";
+    toggle.setAttribute("aria-label", toggle.title);
+    toggle.querySelector("i").className = plain ? "bi bi-layout-text-window-reverse" : "bi bi-code-slash";
+  }
+  if (control === toggle) {
+    plainMode(!viewer.classList.contains("plain-mode"));
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(viewer.querySelector("textarea").value);
+    control.querySelector("i").className = "bi bi-check-lg";
+    status.textContent = viewer.classList.contains("auteur-excerpt") ? "Excerpt copied" : "Script copied";
+    setTimeout(() => { control.querySelector("i").className = "bi bi-clipboard"; }, 1800);
+  } catch {
+    plainMode(true);
+    const range = document.createRange();
+    range.selectNodeContents(viewer.querySelector(".auteur-plain-pre code"));
+    window.getSelection().removeAllRanges();
+    window.getSelection().addRange(range);
+    status.textContent = "Text selected. Use your device’s copy command.";
+  }
+});
+
+// Unified Auteur Card controls
+document.addEventListener("click", async (event) => {
+  const card = event.target.closest(".auteur-card");
+  if (!card) return;
+
+  const scriptBtn = event.target.closest(".auteur-card-script-toggle");
+  if (scriptBtn) {
+    const collapsed = card.classList.toggle("script-collapsed");
+    scriptBtn.setAttribute("aria-expanded", String(!collapsed));
+    scriptBtn.querySelector(".auteur-card-caret").textContent = collapsed ? "▸" : "▾";
+    scriptBtn.querySelector(".auteur-card-btn-label").textContent = collapsed ? "Show script" : "Hide script";
+    return;
+  }
+
+  const videoBtn = event.target.closest(".auteur-card-video-toggle");
+  if (videoBtn) {
+    const collapsed = card.classList.toggle("video-collapsed");
+    videoBtn.setAttribute("aria-expanded", String(!collapsed));
+    videoBtn.querySelector(".auteur-card-btn-label").textContent = collapsed ? "Show video" : "Hide video";
+    return;
+  }
+
+  const viewBtn = event.target.closest(".auteur-card-view-toggle");
+  if (viewBtn) {
+    const plain = card.classList.toggle("plain-mode");
+    viewBtn.setAttribute("aria-pressed", String(plain));
+    viewBtn.textContent = plain ? "Visual" : "Plain";
+    return;
+  }
+
+  const copyBtn = event.target.closest(".auteur-card-copy-btn");
+  if (copyBtn) {
+    const status = card.querySelector('[role="status"]');
+    const raw = card.querySelector("textarea.auteur-raw-script");
+    if (!raw) return;
+    try {
+      await navigator.clipboard.writeText(raw.value);
+      copyBtn.textContent = "Copied ✓";
+      if (status) status.textContent = "Script excerpt copied";
+      setTimeout(() => { copyBtn.textContent = "Copy"; }, 1600);
+    } catch {
+      card.classList.add("plain-mode");
+      const viewToggle = card.querySelector(".auteur-card-view-toggle");
+      if (viewToggle) { viewToggle.setAttribute("aria-pressed", "true"); viewToggle.textContent = "Visual"; }
+      const code = card.querySelector(".auteur-card-plain-pre code");
+      if (code) {
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        window.getSelection().removeAllRanges();
+        window.getSelection().addRange(range);
+      }
+      if (status) status.textContent = "Text selected. Use your device’s copy command.";
+    }
+  }
+});
+
+// Full Script modal Formatted/Raw segmented toggle & Copy
+document.addEventListener("click", async (event) => {
+  const modal = event.target.closest(".auteur-full-modal");
+  if (!modal) return;
+
+  const segBtn = event.target.closest(".auteur-seg-btn");
+  if (segBtn) {
+    const mode = segBtn.dataset.mode;
+    const isPlain = mode === "plain";
+    modal.classList.toggle("plain-mode", isPlain);
+    modal.querySelectorAll(".auteur-seg-btn").forEach((b) => {
+      const active = b === segBtn;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-pressed", String(active));
+    });
+    return;
+  }
+
+  function syncStageAllBtn() {
+    const allBtn = modal.querySelector(".auteur-stage-all-btn");
+    const panels = modal.querySelectorAll(".auteur-stage-panel");
+    if (!allBtn || !panels.length) return;
+    const allOpen = Array.from(panels).every((p) => !p.hidden);
+    allBtn.dataset.allExpanded = String(allOpen);
+    allBtn.textContent = allOpen ? "Hide all" : "Show all";
+  }
+
+  const stageTab = event.target.closest(".auteur-stage-tab");
+  if (stageTab) {
+    const targetId = stageTab.dataset.stageTarget;
+    const panel = targetId ? modal.querySelector("#" + targetId) : null;
+    if (!panel) return;
+    const willOpen = panel.hidden;
+    panel.hidden = !willOpen;
+    stageTab.classList.toggle("is-open", willOpen);
+    stageTab.setAttribute("aria-expanded", String(willOpen));
+    syncStageAllBtn();
+    return;
+  }
+
+  const stageClose = event.target.closest(".auteur-stage-close");
+  if (stageClose) {
+    const targetId = stageClose.dataset.stageTarget;
+    const panel = targetId ? modal.querySelector("#" + targetId) : null;
+    const tab = targetId ? modal.querySelector('.auteur-stage-tab[data-stage-target="' + targetId + '"]') : null;
+    if (panel) panel.hidden = true;
+    if (tab) {
+      tab.classList.remove("is-open");
+      tab.setAttribute("aria-expanded", "false");
+    }
+    syncStageAllBtn();
+    return;
+  }
+
+  const stageAllBtn = event.target.closest(".auteur-stage-all-btn");
+  if (stageAllBtn) {
+    const willOpen = stageAllBtn.dataset.allExpanded !== "true";
+    modal.querySelectorAll(".auteur-stage-panel").forEach((p) => { p.hidden = !willOpen; });
+    modal.querySelectorAll(".auteur-stage-tab").forEach((t) => {
+      t.classList.toggle("is-open", willOpen);
+      t.setAttribute("aria-expanded", String(willOpen));
+    });
+    syncStageAllBtn();
+    return;
+  }
+
+  const copyBtn = event.target.closest(".auteur-full-copy-btn");
+  if (copyBtn) {
+    const raw = modal.querySelector("textarea.auteur-full-raw");
+    const status = modal.querySelector(".auteur-full-status");
+    if (!raw) return;
+    try {
+      await navigator.clipboard.writeText(raw.value);
+      copyBtn.textContent = "Copied ✓";
+      if (status) status.textContent = "Full script copied";
+      setTimeout(() => { copyBtn.textContent = "Copy"; }, 1600);
+    } catch {
+      modal.classList.add("plain-mode");
+      modal.querySelectorAll(".auteur-seg-btn").forEach((b) => {
+        const active = b.dataset.mode === "plain";
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+      const code = modal.querySelector(".auteur-full-plain-pre code");
+      if (code) {
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        window.getSelection().removeAllRanges();
+        window.getSelection().addRange(range);
+      }
+      if (status) status.textContent = "Text selected. Use your device’s copy command.";
+    }
+  }
+});
+</script>

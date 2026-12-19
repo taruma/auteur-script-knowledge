@@ -1,0 +1,34 @@
+---
+title: "Reading and editing a scene"
+---
+
+## Find the decision {#sec-find}
+
+In [*Museum Heist*](../scripts/museum-heist.qmd), Mark is waiting for a reply. `S3` gives the silence a physical shape.
+
+```{.text title="Museum Heist" source-id="script-example-museum-heist" cue="S3"}
+[CAM 01] -> [ACT] Mark peeks back up just over the marble edge, left hand clutching the binoculars at his chest and right hand braced on the plinth, staying dead still with wide expectant eyes -> <two seconds of awkward gallery silence>
+```
+
+Each nonempty line under `[EXECUTION]` is a [Macro-State]{term="macro_state"}. This one is the third. The last [Sub-State]{term="sub_state"} is `S3.3`. The words about the silence occupy their own place.
+
+{{< auteur-card museum-heist select="EXECUTION[3,4.1-3]" subtitle="The expectant pause before the call" caption="Watch the expectant pause in `S3` before Mark taps his earpiece and calls out in `S4`." anchor="auteur-1-S3.1" >}}
+
+## Try one change {#sec-try}
+
+Copy the full scene. In the copy, cover `S3.3` and read from Mark's preceding line through his next question. Let a second reader choose how long to wait. The explicit two-second pause has gone. The stillness in his body and the later time marker remain.
+
+What else would you change if you wanted the question to come earlier? Look at the prefix on `S4`. It pins the question's context to a point in time. This is why an edit to one instruction is worth reading in context.
+
+### Two different edits {#sec-two-edits}
+
+1. **Leave the clock alone.** Take out the sound cue. The prefix on `S4` still calls for a start at seven seconds. There may be just as much waiting, with a different sound in the gap.
+2. **Change the rhythm.** Read the question sooner. Follow Mark’s right hand from the marble edge to his ear. Does he have time to tap twice before speaking? If that reading works, revise the timing instruction as well.
+
+One edit frees a decision about sound. The other asks the performer and the camera to arrive somewhere sooner. You can hear the difference with two people reading the page.
+
+## Compare the two readings {#sec-compare}
+
+Keep the version that makes the wait feel right. A director can do this on paper. A tool can locate the sound without guessing which words describe it. An assistant can review that cue against the rest of the scene.
+
+Next, [compare three kinds of edit](../workflows/editing.qmd), or read [how the language began](../foundations/blueprint.qmd).

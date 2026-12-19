@@ -1,0 +1,36 @@
+---
+title: "Tagless export"
+---
+
+A [Tagless copy]{term="tagless"} saves space when you want to read the instructions without most of their labels. Compare `S5` from [*Halfway Up*](../scripts/halfway-up.qmd) with the reading copy below.
+
+```{.text title="Halfway Up" source-id="script-example-halfway-up" cue="S5"}
+[CAM 02] -> [ACT] Robert flicks his bare right index finger up once across Mark's stem phone as Mark's eyes drop to the glass -> <soft swipe on glass> -> Robert says in English (dry) {You didn't scroll down, did you.} -> [ACT] Robert leans back onto his bike while Mark wipes his damp forehead with the back of his gloved right hand
+```
+
+The Tagless projection of the same line begins with Robert's gesture.
+
+```{.text title="Halfway Up" source-id="script-example-halfway-up" cue="S5" view="tagless" cue-map="2,3,4,5"}
+Robert flicks his bare right index finger up once across Mark's stem phone as Mark's eyes drop to the glass -> <soft swipe on glass> -> Robert says in English (dry) {You didn't scroll down, did you.} -> Robert leans back onto his bike while Mark wipes his damp forehead with the back of his gloved right hand
+```
+
+The empty camera hold disappears. The sound, the exact words and both gestures survive, joined by arrows. From this copy alone you cannot recover that camera 02 was selected.
+
+## What is retained {#sec-retain}
+
+The standard Tagless form keeps section headers, Staging content, timing cues and the bodies of tagged Execution instructions. It keeps vocal braces, Foley brackets, score parentheses and visible text. It removes leading inline tags and empty holds, without leaving a dangling arrow. An empty line with no remaining cue disappears.
+
+Keep the authored version when camera identity, the ability to select a dimension, or the original addresses matter. To remove the instruction as well as its label, use [selective omission](editing.qmd#sec-omit).
+
+## Choose a copy for the reader {#sec-handoff}
+
+Before sending the shorter version anywhere, compare the two openings above. The original can answer “Are we still on camera 02?” The Tagless copy begins on Robert’s finger. In isolation it gives a reader no way to tell whether the preceding view continued.
+
+| Reader’s task | A useful choice |
+|---|---|
+| Read the joke aloud | Try the Tagless line. The vocal delivery, words and interruption still have their own punctuation. |
+| Match a gesture to an earlier angle | Keep the original line and the earlier establishment of the camera. |
+| Review the sound alone | [Extract](editing.qmd#sec-extract) the relevant cues and retain their source addresses. |
+| Remove a direction from a version | Omit the full instruction and check the aftermath. |
+
+The addresses beside the example are annotations in this guide. Switch to plain text to see what someone receiving a copy actually gets. Try finding the original camera choice using only that text. That small loss is a good reason to keep the authored version.

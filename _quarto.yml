@@ -4,125 +4,131 @@ project:
   brand: _brand.yml
   resources:
     - CNAME
+    - scripts/posters/*.webp
+  post-render:
+    - tools/legacy-links.ts
   render:
     - index.qmd
-    - grammar/overview.qmd
-    - grammar/conceptual_model.qmd
-    - grammar/glossary.qmd
-    - grammar/block_rules.qmd
-    - grammar/execution_director.md
-    - grammar/tag_taxonomy.md
-    - grammar/directorial_workflows.md
-    - grammar/script_supervisor_audit.md
-    - grammar/macroblocks/*.qmd
-    - grammar/macroblocks/*.md
-    - grammar/substates/*.qmd
-    - grammar/substates/*.md
-    - modules/*.qmd
-    - modules/*.md
+    - start/*.qmd
+    - foundations/*.qmd
+    - language/*.qmd
+    - language/macro-blocks/*.qmd
+    - language/sub-states/*.qmd
+    - craft/*.qmd
+    - workflows/*.qmd
     - scripts/*.qmd
-    - scripts/*.md
+    - glossary/*.qmd
     - CHANGELOG.md
-    - "!_dropbox/**"
-    - "!FRAMEWORK_INTENT.md"
-    - "!AGENTS.md"
-filters:
-  - auteur
-  - glossary
-
 website:
   title: "Auteur Script"
-  description: "A Human-Centric Cinematic Pre-Visualization Framework & Platform-Agnostic State Grammar"
+  description: "A plain-text language for preserving and editing cinematic intent. Learn Auteur Script v0.4.0 through complete scenes."
   site-url: "https://auteur-script.taruma.my.id"
   page-navigation: true
   bread-crumbs: true
   back-to-top-navigation: true
-  announcement:
-    icon: cone-striped
-    dismissable: true
-    position: above-navbar
-    type: warning
-    content: "**Early Experimental (v0.3.0)**: This specification is in active development. Pages marked with ✅ have been verified by the author; all others are working drafts."
+  page-footer:
+    center: "[Website v1.0.0](/CHANGELOG.md) · Documents [Auteur Script v0.4.0](/language/document-structure.qmd)"
   navbar:
     title: "Auteur Script"
     left:
-      - href: index.qmd
-        text: Home
-      - href: grammar/overview.qmd
-        text: Grammar
-      - href: grammar/macroblocks/overview.qmd
-        text: Blocks
-      - href: grammar/substates/overview.qmd
-        text: Tags
-      - href: modules/overview.qmd
-        text: Modules
+      - href: start/first-scene.qmd
+        text: Start here
+      - href: foundations/overview.qmd
+        text: Foundations
+      - href: language/document-structure.qmd
+        text: Language
+      - href: craft/directing.qmd
+        text: Craft
+      - href: workflows/overview.qmd
+        text: Workflows
       - href: scripts/overview.qmd
         text: Scripts
+      - href: glossary/index.qmd
+        text: Glossary
   sidebar:
-    style: "floating"
+    style: floating
     search: true
     collapse-level: 1
     contents:
-      - href: index.qmd
-      - section: "Theory & Grammar"
+      - section: Start here
         contents:
-          - text: "Overview"
-            href: grammar/overview.qmd
-          - href: grammar/conceptual_model.qmd
-          - href: grammar/block_rules.qmd
-          - href: grammar/execution_director.md
-          - href: grammar/tag_taxonomy.md
-          - href: grammar/directorial_workflows.md
-          - href: grammar/script_supervisor_audit.md
-      - section: "Macro-Blocks"
+          - href: index.qmd
+            text: What is Auteur Script?
+          - href: start/first-scene.qmd
+          - href: start/edit.qmd
+      - section: Foundations
         contents:
-          - text: "Overview"
-            href: grammar/macroblocks/overview.qmd
-          - href: grammar/macroblocks/intent.md
-          - href: grammar/macroblocks/logic.md
-          - href: grammar/macroblocks/aesthetic.md
-          - href: grammar/macroblocks/opening.md
-          - href: grammar/macroblocks/execution.md
-      - section: "Sub-State Tags"
+          - text: Overview
+            href: foundations/overview.qmd
+          - href: foundations/blueprint.qmd
+      - section: Language reference
         contents:
-          - text: "Overview"
-            href: grammar/substates/overview.qmd
-          - href: grammar/substates/substate_grammar.md
-          - href: grammar/substates/tag_cam.md
-          - href: grammar/substates/tag_act.md
-          - href: grammar/substates/tag_dialogue.md
-          - href: grammar/substates/tag_audio.md
-          - href: grammar/substates/tag_music.md
-          - href: grammar/substates/tag_block.md
-          - href: grammar/substates/tag_axis.md
-          - href: grammar/substates/tag_focus.md
-          - href: grammar/substates/tag_light.md
-          - href: grammar/substates/tag_speed.md
-          - href: grammar/substates/tag_prop.md
-          - href: grammar/substates/tag_crowd.md
-          - href: grammar/substates/tag_env.md
-          - href: grammar/substates/tag_vfx.md
-          - href: grammar/substates/tag_trans.md
-          - href: grammar/substates/tag_state.md
-          - href: grammar/substates/tag_custom_protocol.md
-      - section: "Modules"
+          - href: language/document-structure.qmd
+          - href: language/sub-states/structure.qmd
+          - href: language/inline-syntax.qmd
+          - href: language/topologies.qmd
+          - href: language/timing.qmd
+          - section: Macro-Blocks
+            contents:
+              - text: Overview
+                href: language/macro-blocks/overview.qmd
+              - href: language/macro-blocks/intent.qmd
+              - href: language/macro-blocks/logic.qmd
+              - href: language/macro-blocks/aesthetic.qmd
+              - href: language/macro-blocks/opening.qmd
+              - href: language/macro-blocks/execution.qmd
+          - section: Sub-States
+            contents:
+              - text: Overview
+                href: language/sub-states/overview.qmd
+              - href: language/sub-states/camera.qmd
+              - href: language/sub-states/action.qmd
+              - href: language/sub-states/dialogue.qmd
+              - href: language/sub-states/foley.qmd
+              - href: language/sub-states/score.qmd
+              - href: language/sub-states/text.qmd
+              - href: language/sub-states/blocking.qmd
+              - href: language/sub-states/axis.qmd
+              - href: language/sub-states/focus.qmd
+              - href: language/sub-states/lighting.qmd
+              - href: language/sub-states/speed.qmd
+              - href: language/sub-states/props.qmd
+              - href: language/sub-states/crowd.qmd
+              - href: language/sub-states/environment.qmd
+              - href: language/sub-states/vfx.qmd
+              - href: language/sub-states/transitions.qmd
+              - href: language/sub-states/state-boundaries.qmd
+              - href: language/sub-states/custom-tags.qmd
+      - section: Directorial craft
         contents:
-          - text: "Overview"
-            href: modules/overview.qmd
-          - href: modules/character_reference.md
-          - href: modules/seedance25_syntax.md
-          - href: modules/token_mapping.md
-          - href: modules/video_continuation.md
-      - section: "Reference Scripts"
+          - href: craft/directing.qmd
+          - href: craft/script-supervisor.qmd
+      - section: Creative workflows
         contents:
-          - text: "Overview"
+          - text: Overview
+            href: workflows/overview.qmd
+          - href: workflows/writing.qmd
+          - href: workflows/reference-assets.qmd
+          - href: workflows/token-mapping.qmd
+          - href: workflows/editing.qmd
+          - href: workflows/tagless.qmd
+          - href: workflows/pov.qmd
+          - href: workflows/continuation.qmd
+      - section: Reference scripts
+        contents:
+          - text: Overview
             href: scripts/overview.qmd
-          - href: scripts/rules_of_thumb.md
-          - href: scripts/baseline_cinema_script.md
-          - href: scripts/seedance25_dialogue_script.md
-          - href: scripts/video_continuation_script.md
-          - href: scripts/token_mapping_script.md
-      - href: grammar/glossary.qmd
+          - href: scripts/museum-heist.qmd
+          - href: scripts/halfway-up.qmd
+          - href: scripts/edges-in-the-wind.qmd
+          - href: scripts/the-grand-continental.qmd
+          - href: scripts/the-meridian-vault.qmd
+          - href: scripts/past-the-laundry-line.qmd
+          - href: scripts/the-ice-ring-thread.qmd
+          - href: scripts/where-the-room-breaks.qmd
+          - href: scripts/under-the-glass.qmd
+          - href: scripts/incompleteness.qmd
+      - href: glossary/index.qmd
       - href: CHANGELOG.md
 
 format:
@@ -137,12 +143,14 @@ format:
     css:
       - custom.css
       - _extensions/auteur/auteur.css
-      - _extensions/glossary/glossary.css
+      - _extensions/auteur-glossary/glossary.css
     include-after-body:
-      - _extensions/glossary/glossary.html
+      - _extensions/auteur-glossary/glossary.html
+      - _extensions/auteur/controls.html
     filters:
       - auteur
-      - glossary
+      - auteur-glossary
+    code-overflow: wrap
     toc: true
     toc-depth: 3
     toc-expand: 2
