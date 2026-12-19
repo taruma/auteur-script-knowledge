@@ -1,15 +1,15 @@
 -- _extensions/glossary/glossary-filter.lua
 -- Pandoc filter for native bracketed spans: [phrase]{term="key"} or [Term]{.term}
 
-local glossary_cache = nil
+local glossary_store = nil
 
 local function add_deps()
   -- Assets are statically registered in _quarto.yml to avoid duplicate injection
 end
 
-local function load_glossary(meta)
-  if glossary_cache then
-    return glossary_cache
+local function load_glossary_store(meta)
+  if glossary_store then
+    return glossary_store
   end
 
   local candidate_paths = {quarto.project.directory .. "/glossary/glossary.yml"}
@@ -34,13 +34,13 @@ local function load_glossary(meta)
 
   if not content then
     quarto.log.warning("Quarto Glossary: Could not locate glossary YAML file.")
-    glossary_cache = {}
-    return glossary_cache
+    glossary_store = { data = {}, rendered = {} }
+    return glossary_store
   end
 
   local doc = pandoc.read("---\n" .. content .. "\n---\n", "markdown")
-  glossary_cache = doc.meta or {}
-  return glossary_cache
+  glossary_store = { data = doc.meta or {}, rendered = {} }
+  return glossary_store
 end
 
 local function escape_attr(str)
@@ -54,6 +54,33 @@ local function to_html(inlines)
   local p = pandoc.Pandoc({pandoc.Plain(inlines)})
   local html = pandoc.write(p, "html")
   return html:gsub("^<p>", ""):gsub("</p>%s*$", ""):gsub("%s+$", ""):gsub("\n", " ")
+end
+
+local function get_rendered_entry(store, term_key, entry)
+  local cached = store.rendered[term_key]
+  if cached then
+    return cached
+  end
+
+  local term_title = entry.term and pandoc.utils.stringify(entry.term) or term_key
+  local symbol_html = entry.symbol and (" (" .. to_html(entry.symbol) .. ")") or ""
+
+  local brief_html = entry.brief and to_html(entry.brief) or ""
+  local detail_html = entry.detail and to_html(entry.detail) or ""
+  local legacy_def = entry.def and to_html(entry.def) or ""
+
+  local anchor_html = "/glossary/index.html#" .. term_key
+
+  local rendered = {
+    term_title = term_title,
+    title_attr = escape_attr(term_title .. symbol_html),
+    brief_attr = escape_attr(brief_html),
+    detail_attr = escape_attr(detail_html),
+    def_attr = escape_attr(legacy_def),
+    anchor_attr = escape_attr(anchor_html)
+  }
+  store.rendered[term_key] = rendered
+  return rendered
 end
 
 function Meta(meta)
@@ -74,45 +101,32 @@ function Span(span)
     return span
   end
 
-  local data = load_glossary(PANDOC_DOCUMENT and PANDOC_DOCUMENT.meta)
-  local entry = data[term_key]
+  local store = load_glossary_store(PANDOC_DOCUMENT and PANDOC_DOCUMENT.meta)
+  local entry = store.data[term_key]
 
   if not entry then
     quarto.log.warning("Quarto Glossary: Term key not found in glossary.yml: " .. term_key)
     return span
   end
 
-  local term_title = entry.term and pandoc.utils.stringify(entry.term) or term_key
-  local symbol_html = entry.symbol and (" (" .. to_html(entry.symbol) .. ")") or ""
-  
-  local brief_html = entry.brief and to_html(entry.brief) or ""
-  local detail_html = entry.detail and to_html(entry.detail) or ""
-  local legacy_def = entry.def and to_html(entry.def) or ""
-
-  local anchor_html = "/glossary/index.html#" .. term_key
+  local rendered = get_rendered_entry(store, term_key, entry)
 
   -- If non-HTML output, degrade gracefully
   if not quarto.doc.is_format("html") then
     if #span.content == 0 then
-      return pandoc.Str(term_title)
+      return pandoc.Str(rendered.term_title)
     end
     return span
   end
 
-  local title_attr = escape_attr(term_title .. symbol_html)
-  local brief_attr = escape_attr(brief_html)
-  local detail_attr = escape_attr(detail_html)
-  local def_attr = escape_attr(legacy_def)
-  local anchor_attr = escape_attr(anchor_html)
-
   local open_tag = string.format(
     '<span class="glossary-term" tabindex="0" role="button" data-glossary-key="%s" data-glossary-title="%s" data-glossary-brief="%s" data-glossary-detail="%s" data-glossary-def="%s" data-glossary-anchor="%s">',
     escape_attr(term_key),
-    title_attr,
-    brief_attr,
-    detail_attr,
-    def_attr,
-    anchor_attr
+    rendered.title_attr,
+    rendered.brief_attr,
+    rendered.detail_attr,
+    rendered.def_attr,
+    rendered.anchor_attr
   )
 
   local inlines = pandoc.List({pandoc.RawInline("html", open_tag)})

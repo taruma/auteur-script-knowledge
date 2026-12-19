@@ -21,13 +21,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 #### Added
 
-- Added a custom progressive-enhancement MP4 video player (`.as-player`) for both standalone `{{< footage >}}` embeds and `{{< auteur-card >}}` blocks, featuring a clean poster frame with a centered play button, a docked external full control bar (toggleable down to a hairline progress track), `1× / 0.75× / 0.5×` speed, loop, mute, wrapper fullscreen, keyboard shortcuts, and automatic duration/timestamp cue ticks parsed only when a script contains explicit timestamps (such as *Museum Heist* at `00:02` and `00:07`).
+- Added a custom progressive-enhancement MP4 video player (`.as-player`) for both standalone `{{{{< footage >}}}}` embeds and `{{{{< auteur-card >}}}}` blocks, featuring a clean poster frame with a centered play button, a docked external full control bar (toggleable down to a hairline progress track), `1× / 0.75× / 0.5×` speed, loop, mute, wrapper fullscreen, keyboard shortcuts, and automatic duration/timestamp cue ticks parsed only when a script contains explicit timestamps (such as *Museum Heist* at `00:02` and `00:07`).
 
 #### Changed
 
 - Updated the **Taruma Sakti** author link on the homepage and README to point to `https://studio.taruma.my.id`.
 - Set the site page title suffix to **Auteur Script by Taruma Sakti** (keeping the compact navbar title and homepage `<h1>` unchanged).
 - Restored the dismissable experimental disclaimer banner above the navbar for **Website v1.0.0** (documenting **Auteur Script v0.4.0**), noting that pages marked with `✅` are author-verified and all others await review.
+- Added internal per-render caching to the glossary and Auteur Card/footage Lua extensions (memoizing rendered glossary entry HTML by term key, caching script file reads/parses and `_metadata.yml`, and reusing a single script parse across card previews, cue ticks, and the Full Script modal) with no changes to generated HTML.
 
 ---
 
@@ -55,7 +56,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added addresses and inline highlighting to the visual reader, expanded glossary backlinks across sections, and redirected retired guides. The history below describes earlier editions.
 - Gave [Macro-State excerpts](foundations/blueprint.qmd#sec-timeline-decomposition) their own reader. Each Sub-State keeps its source address, including in [filtered copies](workflows/editing.qmd). Switch to the original line or copy it without labels added by the reader.
 - Enabled inline captioned footage across starter, foundation, language reference, craft and workflow guides using the shared `footage` shortcode. Posters and script links now resolve from any folder depth, with example-specific captions and direct cue links back to the full script.
-- Added the unified **Auteur Card** component (`{{< auteur-card ... >}}` and fenced `.auteur-card` blocks) backed by 15 verbatim script sources in `scripts/src/*.txt`. Supports centered video + caption + collapsible/hideable video and script controls, optional header metadata (`title`, `subtitle`, `caption`, `badge`), color-coded `[TAG]` and audio/text chips, structured dialogue formatting, omission markers (`• • •`), selector syntax (`EXECUTION[1,3,5]`, `EXECUTION[4.3-7]`, `STAGING,EXECUTION[...]`), an inline Macro-Block header guardrail, and a **Full script** modal with a **Formatted | Raw** toggle and compact toggleable Staging tabs (`INTENT | LOGIC | ...`). Migrated all 26 guide pages (29 embeds outside the reference scripts gallery, where footage and full scripts intentionally remain separate).
+- Added the unified **Auteur Card** component (`{{{{< auteur-card ... >}}}}` and fenced `.auteur-card` blocks) backed by 15 verbatim script sources in `scripts/src/*.txt`. Supports centered video + caption + collapsible/hideable video and script controls, optional header metadata (`title`, `subtitle`, `caption`, `badge`), color-coded `[TAG]` and audio/text chips, structured dialogue formatting, omission markers (`• • •`), selector syntax (`EXECUTION[1,3,5]`, `EXECUTION[4.3-7]`, `STAGING,EXECUTION[...]`), an inline Macro-Block header guardrail, and a **Full script** modal with a **Formatted | Raw** toggle and compact toggleable Staging tabs (`INTENT | LOGIC | ...`). Migrated all 26 guide pages (29 embeds outside the reference scripts gallery, where footage and full scripts intentionally remain separate).
 
 ---
 

@@ -3,7 +3,16 @@
 
 local M = {}
 
-local cached_meta = nil
+local shared_cache = nil
+if package and package.loaded then
+  shared_cache = package.loaded["__auteur_card_data_cache"]
+  if not shared_cache then
+    shared_cache = {}
+    package.loaded["__auteur_card_data_cache"] = shared_cache
+  end
+else
+  shared_cache = {}
+end
 local card_counter = 0
 
 local EXECUTION_HEADERS = {
@@ -59,6 +68,16 @@ local function resolve_root(rel)
   return offset .. "/" .. rel
 end
 
+local function get_project_cache()
+  local root = project_dir()
+  local entry = shared_cache[root]
+  if not entry then
+    entry = { meta = nil, files = {}, parsed_by_path = {}, footage_cues = {} }
+    shared_cache[root] = entry
+  end
+  return entry
+end
+
 local function read_file(path)
   local f = io.open(path, "r")
   if not f then return nil end
@@ -67,21 +86,35 @@ local function read_file(path)
   return (content:gsub("\r\n", "\n"):gsub("\r", "\n"):gsub("\n$", ""))
 end
 
+local function read_file_cached(path)
+  local pc = get_project_cache()
+  local cached = pc.files[path]
+  if cached ~= nil then
+    return cached or nil
+  end
+  local content = read_file(path)
+  pc.files[path] = content ~= nil and content or false
+  return content
+end
+
 local function load_site_meta()
-  if cached_meta then return cached_meta end
-  local content = read_file(project_dir() .. "/scripts/_metadata.yml")
+  local pc = get_project_cache()
+  if pc.meta then return pc.meta end
+  local content = read_file_cached(project_dir() .. "/scripts/_metadata.yml")
   if not content then
-    cached_meta = { footage = {}, scripts = {} }
-    return cached_meta
+    pc.meta = { footage = {}, scripts = {} }
+    return pc.meta
   end
   local doc = pandoc.read("---\n" .. content .. "\n---\n", "markdown")
   local m = doc.meta or {}
-  cached_meta = {
+  pc.meta = {
     footage = m.footage or {},
     scripts = m.scripts or {}
   }
-  return cached_meta
+  return pc.meta
 end
+
+M.load_site_meta = load_site_meta
 
 local function meta_str(entry, key)
   if not entry or entry[key] == nil then return nil end
@@ -445,6 +478,38 @@ local function parse_script(text)
   return staging_blocks, execution_lines, exec_header
 end
 
+local function get_parsed_script(path, raw_text)
+  if path then
+    local pc = get_project_cache()
+    local cached = pc.parsed_by_path[path]
+    if cached then return cached end
+    local staging, execution, exec_header = parse_script(raw_text)
+    cached = {
+      staging = staging,
+      execution = execution,
+      exec_header = exec_header,
+      tokens = nil,
+      names = nil,
+      cues_json = nil,
+      cues_computed = false,
+      raw_line_count = nil
+    }
+    pc.parsed_by_path[path] = cached
+    return cached
+  end
+  local staging, execution, exec_header = parse_script(raw_text)
+  return {
+    staging = staging,
+    execution = execution,
+    exec_header = exec_header,
+    tokens = nil,
+    names = nil,
+    cues_json = nil,
+    cues_computed = false,
+    raw_line_count = nil
+  }
+end
+
 -- Split comma-separated tokens without breaking commas inside [...]
 local function split_top_commas(str)
   local out, buf, depth = {}, {}, 0
@@ -728,21 +793,30 @@ function M.render(opts)
 
   -- Resolve script text (file > metadata entry > inline raw)
   local raw_text = nil
+  local source_path = nil
   local is_inline = false
   local has_script_source = false
 
   if opts.file and trim(opts.file) ~= "" then
     local fpath = trim(opts.file)
-    local content = read_file(project_dir() .. "/" .. fpath)
-      or read_file(fpath)
+    local proj_path = project_dir() .. "/" .. fpath
+    local content = read_file_cached(proj_path)
+    if content then
+      source_path = proj_path
+    else
+      content = read_file_cached(fpath)
+      source_path = content and fpath or nil
+    end
     assert(content, "auteur-card: could not read script file '" .. fpath .. "'")
     raw_text = content
     has_script_source = true
   elseif script_entry and meta_str(script_entry, "file") then
     local fpath = meta_str(script_entry, "file")
-    local content = read_file(project_dir() .. "/" .. fpath)
+    local proj_path = project_dir() .. "/" .. fpath
+    local content = read_file_cached(proj_path)
     assert(content, "auteur-card: could not read script file '" .. fpath .. "'")
     raw_text = content
+    source_path = proj_path
     has_script_source = true
   elseif opts.raw and trim(opts.raw) ~= "" then
     raw_text = opts.raw
@@ -855,7 +929,44 @@ function M.render(opts)
     end
   end
 
-  -- Parse & select script content
+  -- Parse & select script content (reuse one parse across preview, cues, and full modal)
+  local parsed_cache = nil
+  local function get_parsed()
+    if not parsed_cache then
+      parsed_cache = get_parsed_script(source_path, raw_text)
+    end
+    return parsed_cache
+  end
+  local function get_tokens()
+    local p = get_parsed()
+    if not p.tokens then
+      p.tokens = extract_aesthetic_tokens(p.staging)
+    end
+    return p.tokens
+  end
+  local function get_names()
+    local p = get_parsed()
+    if not p.names then
+      p.names = extract_character_names(p.staging)
+    end
+    return p.names
+  end
+  local function get_cues_json()
+    local p = get_parsed()
+    if not p.cues_computed then
+      p.cues_json = extract_cues_json(p.execution)
+      p.cues_computed = true
+    end
+    return p.cues_json
+  end
+  local function get_raw_line_count()
+    local p = get_parsed()
+    if not p.raw_line_count then
+      p.raw_line_count = #split_lines(raw_text)
+    end
+    return p.raw_line_count
+  end
+
   local staging_all, execution_all, exec_header = {}, {}, "EXECUTION"
   local selection = {
     staging = {}, staging_partial = false, exec_lines = {},
@@ -865,21 +976,17 @@ function M.render(opts)
   local tokens, names = {}, {}
 
   if has_script_source and script_opt ~= "hidden" then
-    staging_all, execution_all, exec_header = parse_script(raw_text)
-    tokens = extract_aesthetic_tokens(staging_all)
-    names = extract_character_names(staging_all)
+    local p = get_parsed()
+    staging_all, execution_all, exec_header = p.staging, p.execution, p.exec_header
+    tokens = get_tokens()
+    names = get_names()
     selection = apply_selector(opts.select, staging_all, execution_all)
     copy_text, view_plain_text = build_plain_text(selection, exec_header)
   end
 
   local cues_json = nil
   if has_script_source and video_opt ~= "hidden" and not (clip and clip.youtube) then
-    if #execution_all == 0 then
-      local _, parsed_exec = parse_script(raw_text)
-      cues_json = extract_cues_json(parsed_exec)
-    else
-      cues_json = extract_cues_json(execution_all)
-    end
+    cues_json = get_cues_json()
   end
 
   local select_chip = ""
@@ -1086,9 +1193,10 @@ function M.render(opts)
 
   -- 5. Dedicated Full Script Modal (complete formatted Auteur Script with Staging + Plain/Copy)
   if show_full_btn then
-    local full_staging, full_exec, _ = parse_script(raw_text)
-    local full_tokens = extract_aesthetic_tokens(full_staging)
-    local full_names = extract_character_names(full_staging)
+    local p = get_parsed()
+    local full_staging, full_exec = p.staging, p.execution
+    local full_tokens = get_tokens()
+    local full_names = get_names()
     local modal_title = title ~= "" and title or default_title
     if modal_title == "" then modal_title = "Full Script" end
 
@@ -1118,7 +1226,7 @@ function M.render(opts)
     table.insert(html, '          <textarea class="auteur-full-raw" style="display:none;">' .. escape_html(raw_text) .. '</textarea>')
     table.insert(html, '          <span class="visually-hidden auteur-full-status" role="status"></span>')
     table.insert(html, '          <div class="auteur-full-plain-view">')
-    local raw_line_count = #split_lines(raw_text)
+    local raw_line_count = get_raw_line_count()
     table.insert(html, '            <div class="auteur-raw-meta"><span>Plain text · Auteur Script</span><span>' .. raw_line_count .. ' lines</span></div>')
     table.insert(html, '            <pre class="auteur-card-plain-pre auteur-full-raw-pre"><code>' .. escape_html(raw_text) .. '</code></pre>')
     table.insert(html, '          </div>')
@@ -1192,6 +1300,11 @@ end
 
 function M.extract_cues_json_for_footage(footage_id)
   if not footage_id or footage_id == "" then return nil end
+  local pc = get_project_cache()
+  local cached = pc.footage_cues[footage_id]
+  if cached ~= nil then
+    return cached or nil
+  end
   local site_meta = load_site_meta()
   local matched = nil
   local count = 0
@@ -1201,13 +1314,28 @@ function M.extract_cues_json_for_footage(footage_id)
       count = count + 1
     end
   end
-  if count ~= 1 or not matched then return nil end
+  if count ~= 1 or not matched then
+    pc.footage_cues[footage_id] = false
+    return nil
+  end
   local rel = meta_str(matched, "file")
-  if not rel then return nil end
-  local raw = read_file(project_dir() .. "/" .. rel)
-  if not raw then return nil end
-  local _, exec_lines = parse_script(raw)
-  return extract_cues_json(exec_lines)
+  if not rel then
+    pc.footage_cues[footage_id] = false
+    return nil
+  end
+  local full_path = project_dir() .. "/" .. rel
+  local raw = read_file_cached(full_path)
+  if not raw then
+    pc.footage_cues[footage_id] = false
+    return nil
+  end
+  local p = get_parsed_script(full_path, raw)
+  if not p.cues_computed then
+    p.cues_json = extract_cues_json(p.execution)
+    p.cues_computed = true
+  end
+  pc.footage_cues[footage_id] = p.cues_json ~= nil and p.cues_json or false
+  return p.cues_json
 end
 
 return M

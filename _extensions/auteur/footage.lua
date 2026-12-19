@@ -1,7 +1,6 @@
 -- The gallery, script pages and guides share the sources in scripts/_metadata.yml.
 local dir = debug.getinfo(1, "S").source:sub(2):match("(.*[/\\])") or ""
 local card_core = dofile(dir .. "card-core.lua")
-local cached_footage = nil
 
 local function attr(value)
   return (pandoc.utils.stringify(value):gsub("&", "&amp;"):gsub('"', "&quot;")
@@ -12,19 +11,7 @@ local function load_footage(meta)
   if meta and meta.footage then
     return meta.footage
   end
-  if cached_footage then
-    return cached_footage
-  end
-  local path = quarto.project.directory .. "/scripts/_metadata.yml"
-  local f = io.open(path, "r")
-  if not f then
-    return {}
-  end
-  local content = f:read("*all")
-  f:close()
-  local doc = pandoc.read("---\n" .. content .. "\n---\n", "markdown")
-  cached_footage = (doc.meta and doc.meta.footage) or {}
-  return cached_footage
+  return card_core.load_site_meta().footage
 end
 
 local function resolve_root(rel)
