@@ -32,7 +32,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 #### Added
 
 - Added a custom progressive-enhancement MP4 video player (`.as-player`) for both standalone `footage` embeds and `auteur-card` blocks, featuring a clean poster frame with a centered play button, a docked external full control bar (toggleable down to a hairline progress track), `1× / 0.75× / 0.5×` speed, loop, mute, wrapper fullscreen, keyboard shortcuts, and automatic duration/timestamp cue ticks parsed only when a script contains explicit timestamps (such as *Museum Heist* at `00:02` and `00:07`).
-- Added a [Research](research/overview.qmd) section separating the **Active Baseline** ([Auteur Script RFC (v0.4.0)](research/auteur-script-rfc.qmd)) from **Exploratory Proposals (Unimplemented)**, publishing read-only web snapshots of the proposed [Rehearsal RFC](research/rehearsal-rfc.qmd) and [Rehearsal v1 SPEC](research/rehearsal-spec.qmd) (sourced from ScriptFlow `auteur-rehearsal` at `6cf52d8`) with rendered math, verified internal section links, and provenance banners.
+- Added a [Research](research/overview.qmd) section separating the **Active Baseline** ([Auteur Script RFC (v0.4.0)](research/auteur-script-rfc.qmd)) from **Exploratory Proposals (Not in `main`)**, publishing read-only web snapshots of the [Rehearsal RFC](research/rehearsal-rfc.qmd) and [Rehearsal v1 SPEC](research/rehearsal-spec.qmd) (sourced from ScriptFlow's isolated `auteur-rehearsal` branch at `6cf52d8`, held off `main` while `r2` is evaluated) with rendered math, verified internal section links, and provenance banners.
 
 #### Changed
 

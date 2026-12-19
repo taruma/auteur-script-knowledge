@@ -9,7 +9,7 @@ toc-depth: 3
 
 This document is the primary, portable single source of truth (**Active Baseline SSOT**) for **Auteur Script v0.4.0** within the knowledge base (**website v1.0.0**), pinned for reference-implementation compatibility against [ScriptFlow `2f65781`][flow].
 
-The [language reference](../language/document-structure.qmd) teaches from this contract, and `ScriptFlow 2f65781` serves as its compatibility mirror. Exploratory proposals in this section — including the [Rehearsal RFC](rehearsal-rfc.qmd) and [Rehearsal v1 SPEC](rehearsal-spec.qmd) — are unimplemented downstream studies and do **not** modify Auteur Script v0.4.0.
+The [language reference](../language/document-structure.qmd) teaches from this contract, and `ScriptFlow 2f65781` serves as its compatibility mirror. Exploratory proposals in this section — including the [Rehearsal RFC](rehearsal-rfc.qmd) and [Rehearsal v1 SPEC](rehearsal-spec.qmd) — live on an isolated `ScriptFlow` branch (`auteur-rehearsal`, not merged into `main`) while `r2` is evaluated, and do **not** modify Auteur Script v0.4.0.
 :::
 
 **Technical request for comments (RFC) · Active Baseline SSOT · Auteur Script v0.4.0**
@@ -77,7 +77,7 @@ The specification and the knowledge base website evolve independently. A change 
 | Auteur Script specification | **`v0.4.0`** | Plain-text grammar, Macro-Blocks, Sub-State taxonomy, cue semantics, structural operations | This RFC (Active Baseline SSOT) |
 | Knowledge Base website | **`v1.0.0`** | Quarto site, guides, gallery, interactive reader extensions, navigation | Published site & `CHANGELOG.md` |
 | Compatibility mirror | **`ScriptFlow 2f65781`** | Observable TypeScript parser, formatter, exporters, linter, IR/patch/slicer, 20-script catalog | [ScriptFlow at `2f65781`][flow] |
-| Exploratory proposals | Unimplemented (`r2`) | Pre-generation verification research and draft schemas | [Rehearsal RFC](rehearsal-rfc.qmd) · [Rehearsal v1 SPEC](rehearsal-spec.qmd) |
+| Exploratory proposals | `r2` (branch `auteur-rehearsal`, not in `main`) | Pre-generation verification research and draft schemas | [Rehearsal RFC](rehearsal-rfc.qmd) · [Rehearsal v1 SPEC](rehearsal-spec.qmd) |
 
 ### 1.2 Document authority and separation of concerns
 
@@ -636,7 +636,7 @@ The observations below summarize **published practitioner notes** from the autho
 
 ### 9.2 Companion exploratory proposals (Rehearsal)
 
-The **Rehearsal** proposal — published as read-only snapshots from `ScriptFlow`'s `auteur-rehearsal` branch (`6cf52d8`, contract revision `r2`) — defines an optional, unimplemented downstream verifier that consumes plain-text Auteur Script `v0.4.0` without changing it:
+The **Rehearsal** proposal — published as read-only snapshots from `ScriptFlow`'s isolated `auteur-rehearsal` branch (`6cf52d8`, contract revision `r2`, held off `main` while `r2` is evaluated) — defines an optional downstream verifier that consumes plain-text Auteur Script `v0.4.0` without changing it:
 
 - [Rehearsal RFC](rehearsal-rfc.qmd): formal state semantics, discovery/verification pipeline, worked JSON trace, counterexamples, and validation design.
 - [Rehearsal v1 SPEC](rehearsal-spec.qmd): TypeScript record schemas, rule IDs, evidence routes, thresholds, and Milestone 0 acceptance table.

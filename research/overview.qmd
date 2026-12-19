@@ -13,19 +13,19 @@ The document below is the primary, portable single source of truth (**Active Bas
 |---|---|---|
 | [Auteur Script RFC (v0.4.0)](auteur-script-rfc.qmd) | Active Baseline SSOT | Normative syntax, two-phase Macro-Block grammar, 12-dimension Sub-State taxonomy (9 core + 3 structural/extensible/fallback), ordered-overlap arrow semantics, camera persistence and topologies, structural operations, verbatim catalog examples, evolution timeline, `ScriptFlow 2f65781` drift registry, and open questions. |
 
-## Exploratory Proposals (Unimplemented)
+## Exploratory Proposals (Not in `main`)
 
 ::: {.callout-note}
 ## Status of exploratory proposals
 
-Nothing under this heading changes the published **Auteur Script v0.4.0** language contract. These proposals are **not yet finalized or implemented**, may be incomplete or revised substantially, and do not carry an author-verified (`✅`) marker.
+Nothing under this heading changes the published **Auteur Script v0.4.0** language contract. These proposals are **not finalized or merged into `main`**, may be revised substantially, and do not carry an author-verified (`✅`) marker.
 :::
 
 ### Rehearsal (Pre-generation verification)
 
 **Rehearsal** is a proposed standalone verifier for plain-text Auteur Script v0.4.0. It checks whether a script can satisfy its physical, optical, and temporal requirements before video generation — distinguishing what the script explicitly states, what a reader infers, and what follows from those premises.
 
-The two documents below are published from the `ScriptFlow` repository (`auteur-rehearsal` branch, commit `6cf52d8`, contract revision `r2`) as a read-only snapshot for web reading and sharing.
+The two documents below are published from the `ScriptFlow` repository's isolated `auteur-rehearsal` branch (commit `6cf52d8`, contract revision `r2`) as a read-only snapshot for web reading and sharing. That branch is currently held as-is — separate from `main` — while the `r2` design is evaluated.
 
 | Document | Role | What it covers |
 |---|---|---|

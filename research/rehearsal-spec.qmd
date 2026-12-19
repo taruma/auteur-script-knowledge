@@ -5,9 +5,9 @@ toc-depth: 3
 ---
 
 ::: {.callout-note}
-## Exploratory specification (not implemented yet)
+## Exploratory specification (`auteur-rehearsal` branch)
 
-This document is a read-only web snapshot of `docs/REHEARSAL_SPEC.md` from **ScriptFlow** (`auteur-rehearsal` branch, commit `6cf52d8`, snapshot 2026-12-19). It defines the proposed `r2` verifier contract and does **not** change the Auteur Script v0.4.0 language contract.
+This document is a read-only web snapshot of `docs/REHEARSAL_SPEC.md` from **ScriptFlow** (`auteur-rehearsal` branch, commit `6cf52d8`, snapshot 2026-12-19). It defines the proposed `r2` verifier contract on that isolated branch (not merged into `main`) while `r2` is evaluated, and does **not** change the Auteur Script v0.4.0 language contract.
 
 For the formal mathematical model, worked JSON trace, counterexamples, and research design, see the companion [Rehearsal RFC](rehearsal-rfc.qmd).
 :::

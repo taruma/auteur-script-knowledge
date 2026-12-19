@@ -5,9 +5,9 @@ toc-depth: 3
 ---
 
 ::: {.callout-note}
-## Exploratory research draft (not implemented yet)
+## Exploratory research draft (`auteur-rehearsal` branch)
 
-This document is a read-only web snapshot of `docs/REHEARSAL_RFC.md` from **ScriptFlow** (`auteur-rehearsal` branch, commit `6cf52d8`, snapshot 2026-12-19). It proposes an unimplemented verifier and does **not** change the Auteur Script v0.4.0 language contract.
+This document is a read-only web snapshot of `docs/REHEARSAL_RFC.md` from **ScriptFlow** (`auteur-rehearsal` branch, commit `6cf52d8`, snapshot 2026-12-19). Rehearsal is live on that isolated branch (not merged into `main`) while the `r2` design is evaluated, and does **not** change the Auteur Script v0.4.0 language contract.
 
 For the normative `r2` schemas, rule tables, thresholds, and Milestone 0 acceptance gates, see the companion [Rehearsal v1 SPEC](rehearsal-spec.qmd).
 :::
