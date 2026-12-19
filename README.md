@@ -53,4 +53,4 @@ After a full render, run the compatibility check with Quarto’s bundled runtime
 quarto run tools/legacy-links.ts --check _site
 ```
 
-Written by [Taruma Sakti](https://github.com/taruma).
+Written by [Taruma Sakti](https://studio.taruma.my.id).

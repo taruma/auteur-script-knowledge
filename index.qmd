@@ -1,11 +1,12 @@
 ---
 title: "Auteur Script"
+pagetitle: "Auteur Script by Taruma Sakti"
 ---
 
 ::: {.spec-header-grid}
 ::: {.spec-header-item}
 [Author]{.spec-header-label}
-[[Taruma Sakti](https://github.com/taruma)]{.spec-header-val}
+[[Taruma Sakti](https://studio.taruma.my.id)]{.spec-header-val}
 :::
 ::: {.spec-header-item}
 [Language]{.spec-header-label}

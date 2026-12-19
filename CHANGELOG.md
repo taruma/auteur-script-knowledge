@@ -17,6 +17,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### II. Documentation Website (Quarto Platform & Extension)
+
+#### Changed
+
+- Updated the **Taruma Sakti** author link on the homepage and README to point to `https://studio.taruma.my.id`.
+- Set the site page title suffix to **Auteur Script by Taruma Sakti** (keeping the compact navbar title and homepage `<h1>` unchanged).
+- Restored the dismissable experimental disclaimer banner above the navbar for **Website v1.0.0** (documenting **Auteur Script v0.4.0**), noting that pages marked with `✅` are author-verified and all others await review.
+
 ---
 
 ## [1.0.0] - 2026-12-19

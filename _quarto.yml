@@ -20,7 +20,7 @@ project:
     - glossary/*.qmd
     - CHANGELOG.md
 website:
-  title: "Auteur Script"
+  title: "Auteur Script by Taruma Sakti"
   description: "A plain-text language for preserving and editing cinematic intent. Learn Auteur Script v0.4.0 through complete scenes."
   site-url: "https://auteur-script.taruma.my.id"
   page-navigation: true
@@ -28,6 +28,12 @@ website:
   back-to-top-navigation: true
   page-footer:
     center: "[Website v1.0.0](/CHANGELOG.md) · Documents [Auteur Script v0.4.0](/language/document-structure.qmd)"
+  announcement:
+    icon: cone-striped
+    dismissable: true
+    position: above-navbar
+    type: warning
+    content: "**Website v1.0.0 · Experimental (Auteur Script v0.4.0)**: This specification and knowledge base are still experimental and in active development. Pages marked with ✅ have been verified by the author; all others await review."
   navbar:
     title: "Auteur Script"
     left:
