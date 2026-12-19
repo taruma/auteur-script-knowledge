@@ -86,4 +86,51 @@ document.addEventListener("click", async (event) => {
     }
   }
 });
+
+// Full Script modal Formatted/Raw segmented toggle & Copy
+document.addEventListener("click", async (event) => {
+  const modal = event.target.closest(".auteur-full-modal");
+  if (!modal) return;
+
+  const segBtn = event.target.closest(".auteur-seg-btn");
+  if (segBtn) {
+    const mode = segBtn.dataset.mode;
+    const isPlain = mode === "plain";
+    modal.classList.toggle("plain-mode", isPlain);
+    modal.querySelectorAll(".auteur-seg-btn").forEach((b) => {
+      const active = b === segBtn;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-pressed", String(active));
+    });
+    return;
+  }
+
+  const copyBtn = event.target.closest(".auteur-full-copy-btn");
+  if (copyBtn) {
+    const raw = modal.querySelector("textarea.auteur-full-raw");
+    const status = modal.querySelector(".auteur-full-status");
+    if (!raw) return;
+    try {
+      await navigator.clipboard.writeText(raw.value);
+      copyBtn.textContent = "Copied ✓";
+      if (status) status.textContent = "Full script copied";
+      setTimeout(() => { copyBtn.textContent = "Copy"; }, 1600);
+    } catch {
+      modal.classList.add("plain-mode");
+      modal.querySelectorAll(".auteur-seg-btn").forEach((b) => {
+        const active = b.dataset.mode === "plain";
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+      const code = modal.querySelector(".auteur-full-plain-pre code");
+      if (code) {
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        window.getSelection().removeAllRanges();
+        window.getSelection().addRange(range);
+      }
+      if (status) status.textContent = "Text selected. Use your device’s copy command.";
+    }
+  }
+});
 </script>

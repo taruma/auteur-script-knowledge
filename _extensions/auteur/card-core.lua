@@ -141,9 +141,23 @@ local function extract_character_names(staging_blocks)
   return names
 end
 
+local function tag_variant(inner)
+  local up = trim(inner):upper()
+  if up:match("^CAM") or up == "FOCUS" or up == "AXIS" then
+    return "cam"
+  elseif up == "VFX" or up == "ENV" or up == "LIGHT" or up == "SPEED" or up == "TRANS" then
+    return "fx"
+  elseif up == "STATE IN" or up == "STATE OUT" then
+    return "bound"
+  end
+  return "act"
+end
+
 local function format_tags(text, tokens, names)
   local result = escape_html(text)
-  result = result:gsub("%[([%w%s_%-]+)%]", '<strong class="auteur-tag">[%1]</strong>')
+  result = result:gsub("%[([%w%s_%-]+)%]", function(inner)
+    return '<span class="auteur-tag-chip auteur-tag-' .. tag_variant(inner) .. '">[' .. inner .. ']</span>'
+  end)
   result = result:gsub("(@[%w_%-]+)", '<strong class="auteur-ref">%1</strong>')
   for _, tok in ipairs(tokens) do
     local esc_tok = escape_html(tok)
@@ -189,6 +203,37 @@ local function format_staging_content(block_name, lines, tokens, names)
   return table.concat(out, "\n")
 end
 
+-- Structured AESTHETIC key/value renderer for the Full Script modal
+local function format_aesthetic_grid(lines, names)
+  local rows = {}
+  local has_kv = false
+  for _, line in ipairs(lines) do
+    local t = trim(line)
+    if t ~= "" then
+      local key, val = t:match("^([%w%s_%-]+):%s*(.+)$")
+      if key and val then
+        has_kv = true
+        local esc_val = escape_html(val)
+        esc_val = esc_val:gsub("(%-%&gt;%s*)([%w_%-]+)", '%1<strong class="auteur-token">%2</strong>')
+        esc_val = esc_val:gsub("(%-%>%s*)([%w_%-]+)", '%1<strong class="auteur-token">%2</strong>')
+        esc_val = esc_val:gsub("%[([%w%s_%-]+)%]", function(inner)
+          return '<span class="auteur-tag-chip auteur-tag-' .. tag_variant(inner) .. '">[' .. inner .. ']</span>'
+        end)
+        esc_val = esc_val:gsub("(@[%w_%-]+)", '<strong class="auteur-ref">%1</strong>')
+        for _, name in ipairs(names) do
+          local esc_name = escape_html(name)
+          esc_val = esc_val:gsub("(%f[%a]" .. esc_name .. "%f[%A])", '<strong class="auteur-char">%1</strong>')
+        end
+        table.insert(rows, '<div class="auteur-aes-row"><dt>' .. escape_html(trim(key)) .. '</dt><dd>' .. esc_val .. '</dd></div>')
+      end
+    end
+  end
+  if has_kv and #rows > 0 then
+    return '<dl class="auteur-aes-grid">' .. table.concat(rows, "\n") .. '</dl>'
+  end
+  return nil
+end
+
 local function split_lines(str)
   local lines = {}
   for line in (str .. "\n"):gmatch("(.-)\r?\n") do
@@ -215,6 +260,46 @@ local function split_cues(line)
   return steps
 end
 
+-- Extract optional leading [START AT 00:02] / [00:07] landmark for beat header
+local function extract_beat_time(line)
+  local cues = split_cues(line)
+  if #cues == 0 then return nil end
+  local br = cues[1]:match("^(%[[^%]]+%])")
+  if br and (br:match("%d:%d") or br:match("%d[sS]%]$")) then
+    return (br:gsub("^%[", ""):gsub("%]$", ""))
+  end
+  return nil
+end
+
+local function format_dialogue(text)
+  local speaker, verb, rest, words
+  for _, v in ipairs({"says", "sings", "raps"}) do
+    local sp, r, w = text:match("^([%w _%-]+)%s+" .. v .. "%s*(.-)%s*{([^}]+)}$")
+    if sp then
+      speaker, verb, rest, words = sp, v, r, w
+      break
+    end
+  end
+  if not speaker then return nil end
+  speaker = trim(speaker)
+  rest = trim(rest or "")
+  local delivery = rest:match("(%b())") or ""
+  local lang = trim((rest:gsub("%b()", "")))
+  local parts = {
+    '<span class="auteur-dlg">',
+    '<span class="auteur-dlg-head">',
+    '<strong class="auteur-dlg-speaker">' .. escape_html(speaker) .. '</strong>',
+    ' <span class="auteur-dlg-meta">' .. escape_html(verb .. (lang ~= "" and (" " .. lang) or "")) .. '</span>'
+  }
+  if delivery ~= "" then
+    table.insert(parts, ' <span class="auteur-dlg-delivery">' .. escape_html(delivery) .. '</span>')
+  end
+  table.insert(parts, '</span>')
+  table.insert(parts, '<span class="auteur-dlg-line">“' .. escape_html(words) .. '”</span>')
+  table.insert(parts, '</span>')
+  return table.concat(parts)
+end
+
 local function format_cue(text, tokens, names)
   local prefix = ""
   local bracket, body = text:match("^(%[[^%]]+%])%s*(.*)$")
@@ -222,15 +307,20 @@ local function format_cue(text, tokens, names)
     prefix = '<span class="auteur-time">' .. escape_html(bracket) .. '</span> '
     text = body
   end
-  local kind
-  if text:match("^<[^<>]+>$") then kind = "foley"
-  elseif text:match("^%([^()]+%)$") then kind = "score"
-  elseif text:match("^【.+】$") then kind = "inscription"
+  if text:match("^<[^<>]+>$") then
+    return prefix .. '<span class="auteur-foley-chip">' .. escape_html(text) .. '</span>'
+  elseif text:match("^%([^()]+%)$") then
+    return prefix .. '<span class="auteur-score-chip">' .. escape_html(text) .. '</span>'
+  elseif text:match("^【.+】$") then
+    return prefix .. '<span class="auteur-inscription-chip">' .. escape_html(text) .. '</span>'
   elseif text:match("^[%w _%-]+%s+says[%s,].-{[^}]+}$") or
          text:match("^[%w _%-]+%s+sings[%s,].-{[^}]+}$") or
-         text:match("^[%w _%-]+%s+raps[%s,].-{[^}]+}$") then kind = "voice" end
-  if kind then
-    return prefix .. '<span class="auteur-' .. kind .. '">' .. escape_html(text) .. '</span>'
+         text:match("^[%w _%-]+%s+raps[%s,].-{[^}]+}$") then
+    local structured = format_dialogue(text)
+    if structured then
+      return prefix .. structured
+    end
+    return prefix .. '<span class="auteur-voice">' .. escape_html(text) .. '</span>'
   end
   return prefix .. format_tags(text, tokens, names)
 end
@@ -753,7 +843,7 @@ function M.render(opts)
     if badge_text ~= "" and page_path ~= "" then
       local href = resolve_root(page_path)
       if anchor ~= "" then href = href .. "#" .. anchor:gsub("^#", "") end
-      table.insert(html, '    <a class="auteur-card-badge" href="' .. escape_html(href) .. '">' .. escape_html(badge_text) .. ' ↗</a>')
+      table.insert(html, '    <a class="auteur-card-badge" href="' .. escape_html(href) .. '" target="_blank" rel="noopener noreferrer" title="Open full formatted script in a new tab">' .. escape_html(badge_text) .. ' ↗</a>')
     end
     table.insert(html, '  </div>')
   end
@@ -788,10 +878,15 @@ function M.render(opts)
     table.insert(html, '  <figcaption class="auteur-card-caption auteur-card-caption-solo">' .. inline_html(caption) .. '</figcaption>')
   end
 
+  -- Inline Plain/Copy tools are opt-in (off by default); Full script modal holds them instead.
+  local show_tools = trim(opts.tools or ""):lower() == "true"
+  local show_full_btn = has_script_source and not is_false_flag(opts["full-script"])
+  local full_modal_id = card_id .. "-full-modal"
+
   -- 3. Optional Control Bar (only rendered if at least one control applies)
   local show_script_toggle = (script_opt ~= "hidden")
   local show_video_toggle = (video_opt ~= "hidden")
-  if show_script_toggle or show_video_toggle then
+  if show_script_toggle or show_video_toggle or show_full_btn then
     table.insert(html, '  <div class="auteur-card-controls">')
     table.insert(html, '    <div class="auteur-card-controls-left">')
     if show_script_toggle then
@@ -808,13 +903,16 @@ function M.render(opts)
       table.insert(html, '      </button>')
     end
     table.insert(html, '    </div>')
-    if show_script_toggle then
-      table.insert(html, '    <div class="auteur-card-controls-right">')
-      table.insert(html, '      <button type="button" class="auteur-card-btn auteur-card-view-toggle" aria-pressed="false">Plain</button>')
+    table.insert(html, '    <div class="auteur-card-controls-right">')
+    if show_tools and show_script_toggle then
+      table.insert(html, '      <button type="button" class="auteur-card-btn auteur-card-btn-muted auteur-card-view-toggle" aria-pressed="false">Plain</button>')
       table.insert(html, '      <button type="button" class="auteur-card-btn auteur-card-btn-muted auteur-card-copy-btn">Copy</button>')
       table.insert(html, '      <span class="visually-hidden" role="status"></span>')
-      table.insert(html, '    </div>')
     end
+    if show_full_btn then
+      table.insert(html, '      <button type="button" class="auteur-card-btn auteur-card-full-btn" data-bs-toggle="modal" data-bs-target="#' .. full_modal_id .. '">Full script</button>')
+    end
+    table.insert(html, '    </div>')
     table.insert(html, '  </div>')
   end
 
@@ -871,15 +969,12 @@ function M.render(opts)
       if selection.omitted_before then
         table.insert(html, omission_dots_html("earlier cues"))
       end
-      local multi_line = (#selection.exec_lines > 1)
       local prev_ln = nil
       for _, item in ipairs(selection.exec_lines) do
         if prev_ln and item.line_num > prev_ln + 1 then
           table.insert(html, omission_dots_html(format_gap_label(prev_ln + 1, item.line_num - 1, "S")))
         end
-        if multi_line then
-          table.insert(html, '      <div class="auteur-card-line-group">')
-        end
+        table.insert(html, '      <div class="auteur-card-line-group">')
         local prev_c = nil
         for i, cue in ipairs(item.cues) do
           if prev_c and cue.index > prev_c + 1 then
@@ -894,9 +989,7 @@ function M.render(opts)
           table.insert(html, '        </div>')
           prev_c = cue.index
         end
-        if multi_line then
-          table.insert(html, '      </div>')
-        end
+        table.insert(html, '      </div>')
         prev_ln = item.line_num
       end
       if selection.omitted_after then
@@ -906,6 +999,98 @@ function M.render(opts)
 
     table.insert(html, '    </div>') -- visual view
     table.insert(html, '  </div>')   -- script panel
+  end
+
+  -- 5. Dedicated Full Script Modal (complete formatted Auteur Script with Staging + Plain/Copy)
+  if show_full_btn then
+    local full_staging, full_exec, _ = parse_script(raw_text)
+    local full_tokens = extract_aesthetic_tokens(full_staging)
+    local full_names = extract_character_names(full_staging)
+    local modal_title = title ~= "" and title or default_title
+    if modal_title == "" then modal_title = "Full Script" end
+
+    table.insert(html, '  <div class="modal fade auteur-modal auteur-full-modal" id="' .. full_modal_id .. '" tabindex="-1" aria-labelledby="' .. full_modal_id .. '-label">')
+    table.insert(html, '    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">')
+    table.insert(html, '      <div class="modal-content">')
+    table.insert(html, '        <div class="modal-header">')
+    table.insert(html, '          <div class="auteur-full-modal-heading">')
+    table.insert(html, '            <h5 class="modal-title" id="' .. full_modal_id .. '-label">' .. escape_html(modal_title) .. '</h5>')
+    table.insert(html, '            <span class="auteur-full-modal-sub">Complete Auteur Script</span>')
+    table.insert(html, '          </div>')
+    table.insert(html, '          <div class="auteur-full-modal-actions">')
+    table.insert(html, '            <div class="auteur-seg-toggle" role="group" aria-label="View mode">')
+    table.insert(html, '              <button type="button" class="auteur-seg-btn is-active" data-mode="visual" aria-pressed="true">Formatted</button>')
+    table.insert(html, '              <button type="button" class="auteur-seg-btn" data-mode="plain" aria-pressed="false">Raw</button>')
+    table.insert(html, '            </div>')
+    table.insert(html, '            <button type="button" class="auteur-card-btn auteur-card-btn-muted auteur-full-copy-btn">Copy</button>')
+    if page_path ~= "" then
+      local page_href = resolve_root(page_path)
+      if anchor ~= "" then page_href = page_href .. "#" .. anchor:gsub("^#", "") end
+      table.insert(html, '            <a class="auteur-card-btn auteur-card-btn-muted" href="' .. escape_html(page_href) .. '" target="_blank" rel="noopener noreferrer">Page ↗</a>')
+    end
+    table.insert(html, '            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>')
+    table.insert(html, '          </div>')
+    table.insert(html, '        </div>')
+    table.insert(html, '        <div class="modal-body auteur-full-modal-body">')
+    table.insert(html, '          <textarea class="auteur-full-raw" style="display:none;">' .. escape_html(raw_text) .. '</textarea>')
+    table.insert(html, '          <span class="visually-hidden auteur-full-status" role="status"></span>')
+    table.insert(html, '          <div class="auteur-full-plain-view">')
+    local raw_line_count = #split_lines(raw_text)
+    table.insert(html, '            <div class="auteur-raw-meta"><span>Plain text · Auteur Script</span><span>' .. raw_line_count .. ' lines</span></div>')
+    table.insert(html, '            <pre class="auteur-card-plain-pre auteur-full-raw-pre"><code>' .. escape_html(raw_text) .. '</code></pre>')
+    table.insert(html, '          </div>')
+    table.insert(html, '          <div class="auteur-full-visual-view">')
+    if #full_staging > 0 then
+      table.insert(html, '            <section class="auteur-full-section">')
+      table.insert(html, '              <div class="auteur-phase-kicker"><span>Phase 1</span><span class="auteur-phase-dot">·</span><strong>Staging</strong></div>')
+      table.insert(html, '              <div class="auteur-full-staging-grid">')
+      for _, sb in ipairs(full_staging) do
+        local is_wide = (sb.name == "AESTHETIC" or sb.name == "OPENING" or sb.name == "LOGIC" or sb.name == "CONTINUITY PROTOCOL")
+        local item_cls = is_wide and "auteur-stage-card is-wide" or "auteur-stage-card"
+        local body_html
+        if sb.name == "AESTHETIC" then
+          body_html = format_aesthetic_grid(sb.lines, full_names)
+        end
+        if not body_html then
+          body_html = '<div class="auteur-stage-body">' .. format_staging_content(sb.name, sb.lines, full_tokens, full_names) .. '</div>'
+        end
+        table.insert(html, '                <article class="' .. item_cls .. '">')
+        table.insert(html, '                  <header class="auteur-stage-head"><span class="auteur-tag-chip auteur-tag-stage">[' .. escape_html(sb.name) .. ']</span></header>')
+        table.insert(html, '                  ' .. body_html)
+        table.insert(html, '                </article>')
+      end
+      table.insert(html, '              </div>')
+      table.insert(html, '            </section>')
+    end
+    if #full_exec > 0 then
+      table.insert(html, '            <section class="auteur-full-section">')
+      table.insert(html, '              <div class="auteur-phase-kicker"><span>Phase 2</span><span class="auteur-phase-dot">·</span><strong>Execution</strong><span class="auteur-phase-count">' .. #full_exec .. ' Macro-States</span></div>')
+      table.insert(html, '              <div class="auteur-full-exec">')
+      for ln, line in ipairs(full_exec) do
+        local beat_time = extract_beat_time(line)
+        table.insert(html, '                <div class="auteur-beat-block">')
+        table.insert(html, '                  <div class="auteur-beat-label"><span class="auteur-beat-id">S' .. ln .. '</span>' .. (beat_time and ('<span class="auteur-beat-time">' .. escape_html(beat_time) .. '</span>') or '') .. '</div>')
+        table.insert(html, '                  <div class="auteur-card-line-group">')
+        for ci, cue in ipairs(split_cues(line)) do
+          local addr = "S" .. ln .. "." .. ci
+          local arrow = ci > 1 and '<span class="auteur-arrow">-&gt;</span>' or '<span class="auteur-arrow auteur-arrow-spacer">-&gt;</span>'
+          local rc = ci == 1 and "auteur-card-cue" or "auteur-card-cue auteur-card-cue-step"
+          table.insert(html, '                    <div class="' .. rc .. '">')
+          table.insert(html, '                      <span class="auteur-card-addr">' .. arrow .. '<span>' .. addr .. '</span></span>')
+          table.insert(html, '                      <span class="auteur-step-content">' .. format_cue(cue, full_tokens, full_names) .. '</span>')
+          table.insert(html, '                    </div>')
+        end
+        table.insert(html, '                  </div>')
+        table.insert(html, '                </div>')
+      end
+      table.insert(html, '              </div>')
+      table.insert(html, '            </section>')
+    end
+    table.insert(html, '          </div>')
+    table.insert(html, '        </div>')
+    table.insert(html, '      </div>')
+    table.insert(html, '    </div>')
+    table.insert(html, '  </div>')
   end
 
   table.insert(html, '</figure>')

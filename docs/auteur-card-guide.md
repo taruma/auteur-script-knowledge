@@ -83,6 +83,8 @@ Every metadata slot and media area is optional. Empty header bars and control ba
 | `anchor` | HTML id (e.g. `auteur-1-S4.3` or `part-2`) | Fragment appended to the badge link |
 | `video` | `"open"` \| `"collapsed"` \| `"hidden"` | Default: `"open"` when footage exists, `"hidden"` otherwise |
 | `script` | `"open"` \| `"collapsed"` \| `"hidden"` | Default: `"collapsed"` when video is open; `"open"` when video is hidden or collapsed |
+| `full-script` | `"true"` \| `"false"` | Shows the **Full script** popup modal button by default; pass `"false"` to hide it |
+| `tools` | `"false"` (default) \| `"true"` | Keeps inline **Plain** and **Copy** hidden by default (they live inside the **Full script** modal); pass `"true"` to show them inline too |
 | `block` | header name (e.g. `"EXECUTION"`) | Workaround when an inline snippet intentionally omits a `[HEADER]` line |
 
 > Passing `"false"`, `"none"`, `"off"`, `"hide"`, or `"hidden"` hides `title`, `subtitle`, `caption`, `badge`, or `select-label`.
