@@ -12,6 +12,10 @@ title: "Auteur Script"
 [[v0.4.0](language/document-structure.qmd)]{.spec-header-val}
 :::
 ::: {.spec-header-item}
+[Website]{.spec-header-label}
+[[v1.0.0](CHANGELOG.md)]{.spec-header-val}
+:::
+::: {.spec-header-item}
 [Format]{.spec-header-label}
 [Plain text]{.spec-header-val}
 :::

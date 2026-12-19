@@ -576,7 +576,7 @@ pre[data-source-id], pre[data-source-id] code, pre.text, pre.text code {
   /* Let long inline syntax patterns break between words on narrow screens. */
   main li > code { white-space: normal; overflow-wrap: anywhere; }
   .spec-header-grid {
-    grid-template-columns: 1.35fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
     gap: 0.65rem;
     padding: 0.8rem;
   }

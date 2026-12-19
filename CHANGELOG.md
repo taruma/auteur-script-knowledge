@@ -2,10 +2,12 @@
 title: "Changelog"
 ---
 
-All notable changes to the **Auteur Script Knowledge Base & Open Specification** will be documented in this file.
+All notable changes to the **Auteur Script Knowledge Base** website are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+> **Version tracks:** **Website releases** (this changelog, currently **v1.0.0**) track the published knowledge base, guides, interactive reader, extensions, and site structure. The **Auteur Script specification** (currently **v0.4.0**) tracks the language syntax and semantics independently. Earlier entries (`0.1.0`–`0.3.0`) remain intact as historical releases.
 
 ---
 
@@ -14,6 +16,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 []{#removed}
 
 ## [Unreleased]
+
+---
+
+## [1.0.0] - 2026-12-19
+
+*Website release `v1.0.0` · Documents **Auteur Script `v0.4.0`**.*
 
 ### I. Framework & Theory (Auteur Script Specification)
 

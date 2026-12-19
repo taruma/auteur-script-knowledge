@@ -1,6 +1,6 @@
 # Auteur Script
 
-**A plain-text language for expressing, preserving and editing cinematic intent.** The guide documents **Auteur Script v0.4.0**. The script holds the idea. Footage is one possible realization.
+**A plain-text language for expressing, preserving and editing cinematic intent.** This knowledge base (**website v1.0.0**) documents **Auteur Script v0.4.0** (versioned separately). The script holds the idea. Footage is one possible realization.
 
 [Read the site](https://auteur-script.taruma.my.id) · [Your first scene](start/first-scene.qmd) · [Reference scripts](scripts/overview.qmd)
 
@@ -31,7 +31,7 @@ The editorial baseline is [ScriptFlow at 2f65781](https://github.com/taruma/Scri
 node tools/check-scriptflow.mjs ../ScriptFlow
 ```
 
-The checker reads the catalog and uses the checkout's core to compare text, addresses, selections, diagnostics and exports. It never updates the examples. If the revision changes, review the differences before replacing source text or expected results. See [the author review list](AUTHOR_REVIEW.md) and [release history](CHANGELOG.md).
+The checker reads the catalog and uses the checkout's core to compare text, addresses, selections, diagnostics and exports. It never updates the examples. If the revision changes, review the differences before replacing source text or expected results. See [the author review list](AUTHOR_REVIEW.md), [release notes](docs/release/README.md), and [changelog](CHANGELOG.md).
 
 ## Maintain inline players
 
