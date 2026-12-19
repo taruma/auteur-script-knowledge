@@ -17,6 +17,7 @@ project:
     - craft/*.qmd
     - workflows/*.qmd
     - scripts/*.qmd
+    - research/*.qmd
     - glossary/*.qmd
     - CHANGELOG.md
 website:
@@ -134,6 +135,12 @@ website:
           - href: scripts/where-the-room-breaks.qmd
           - href: scripts/under-the-glass.qmd
           - href: scripts/incompleteness.qmd
+      - section: Research
+        contents:
+          - text: Overview
+            href: research/overview.qmd
+          - href: research/rehearsal-rfc.qmd
+          - href: research/rehearsal-spec.qmd
       - href: glossary/index.qmd
       - href: CHANGELOG.md
 

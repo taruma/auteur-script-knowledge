@@ -1,0 +1,34 @@
+---
+title: "Research"
+subtitle: "Exploratory proposals, RFCs, and companion implementation specifications"
+---
+
+This section hosts **exploratory technical documents** for ideas that are still being designed, tested, or evaluated. Documents here are published on the web so they can be read, referenced, and shared easily.
+
+::: {.callout-note}
+## Status of documents in this section
+
+Nothing in this section changes the published **Auteur Script v0.4.0** language contract. Proposals here are **not yet finalized**, may be incomplete or revised substantially, and do not carry an author-verified (`✅`) marker.
+:::
+
+## Rehearsal (Pre-generation verification)
+
+**Rehearsal** is a proposed standalone verifier for plain-text Auteur Script v0.4.0. It checks whether a script can satisfy its physical, optical, and temporal requirements before video generation — distinguishing what the script explicitly states, what a reader infers, and what follows from those premises.
+
+The two documents below are published from the `ScriptFlow` repository (`auteur-rehearsal` branch, commit `6cf52d8`, contract revision `r2`) as a read-only snapshot for web reading and sharing.
+
+| Document | Role | What it covers |
+|---|---|---|
+| [Rehearsal RFC](rehearsal-rfc.qmd) | Research draft & formal model | State semantics, camera/continuity/timing rules, discovery and verification pipeline, worked JSON trace, counterexamples, validation design, and open questions. |
+| [Rehearsal v1 SPEC](rehearsal-spec.qmd) | Authoritative contract (`r2`) | Record schemas (TypeScript signatures), rule IDs and evidence routes, `Likely Issue` thresholds, correction semantics, optional ScriptFlow adapter, and Milestone 0 acceptance table. |
+
+::: {.callout-tip}
+## Which document should I read first?
+
+- For the **mental model, worked counterexamples, and research design**, start with the [Rehearsal RFC](rehearsal-rfc.qmd) (sections §11 and the Abstract are the fastest entry points).
+- For the **data schemas, rule tables, and acceptance gates**, go straight to the [Rehearsal v1 SPEC](rehearsal-spec.qmd).
+:::
+
+## Returning to the main guide
+
+For the documented language itself, head back to [Language reference](../language/document-structure.qmd), [Directorial craft](../craft/directing.qmd), or the [Reference scripts](../scripts/overview.qmd).

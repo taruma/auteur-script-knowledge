@@ -1,0 +1,592 @@
+---
+title: "Rehearsal v1 SPEC"
+subtitle: "Implementation and validation specification (contract revision r2)"
+toc-depth: 3
+---
+
+::: {.callout-note}
+## Exploratory specification (not implemented yet)
+
+This document is a read-only web snapshot of `docs/REHEARSAL_SPEC.md` from **ScriptFlow** (`auteur-rehearsal` branch, commit `6cf52d8`, snapshot 2026-12-19). It defines the proposed `r2` verifier contract and does **not** change the Auteur Script v0.4.0 language contract.
+
+For the formal mathematical model, worked JSON trace, counterexamples, and research design, see the companion [Rehearsal RFC](rehearsal-rfc.qmd).
+:::
+
+**Status** · Proposed standalone verifier for plain-text Auteur Script v0.4.0. Contract revision `r2`. The pilot targets await measurement.
+
+**Authority and scope.** This SPEC owns the record schemas (§3), rule identifiers and evidence routes (§4), decision thresholds (§5.2) and Milestone 0 acceptance table (§8.3). Sections 1–7 define the standalone verifier. Section 7.1 describes an optional adapter and §8 defines the study. The companion [Rehearsal RFC](rehearsal-rfc.qmd) owns the mathematical model, derivations, worked cases and exploratory research targets. Its JSON trace illustrates this contract. When a record or gate changes, revise this SPEC first, then check the RFC trace and examples against it in the same revision. Do not infer a second acceptance criterion from an example.
+
+## 1. Purpose and scope
+
+In [*Museum Heist*][clip-museum-heist], Robert first appears when the camera pulls back. The opening places his bench beyond the right edge of the frame. He can remain seated throughout the scene. A verifier that equates first visibility with arrival would ask the author to explain a movement that never occurred.
+
+**Rehearsal** checks whether a script can meet its stated requirements before video generation. To evaluate the reveal, the verifier must track where Robert is, which part of the room the camera shows and when the script requires him to be visible. It must also distinguish a direction the author gave from an interpretation the verifier supplied.
+
+| Scope | Question | v1 responsibility |
+|---|---|---|
+| Internal verification | Can the directions be satisfied together? | Examine the script, optional text brief, reference bindings and scoped reviewer decisions. Return findings, evidence, coverage and unresolved dependencies. |
+| External verification | Does an outside asset meet or supply a required condition? | Defer media comparisons. Check only the conditions stated in the script. |
+
+An **obligation** is one requirement applied to a particular subject, event or boundary. A Pass for Robert's visibility establishes only that requirement. A complete script can satisfy its timing constraints while leaving its camera directions ambiguous.
+
+**The intended use is a short scene, often under 30 seconds.** Select studies around 15–30 seconds and optionally test 45- or 60-second performances later. Auteur Script imposes no time limit. The verifier accepts untimed material and has no duration parameter. Only enforced timestamps activate numerical timing within their scope.
+
+A run starts from a fixed text snapshot. A reviewer can supply scoped corrections separately. Rehearsal requires no editor, project database, external media, renderer or network connection. A host may request additional interpretations only when authorized. Any missing evidence remains visible in coverage.
+
+**Reading guide.** Start with [the evidence pipeline](#3-evidence-pipeline) and [the checks](#4-checks-in-v1) to build the verifier. Use [the outcome rules](#5-outcomes-and-corrections) to review a finding and [the pilot criteria](#8-milestone-0) to decide whether the findings justify a larger study.
+
+## 2. What the verifier represents
+
+*RFC §§2 and 3.1*
+
+A **Macro-Block** is a document section. `S0` denotes all of Staging. In the `[EXECUTION]` Macro-Block, each nonempty line is a **Macro-State** and a **Sub-State** is a unit within that line. The arrows `->` and `→` separate adjacent Sub-States. For example, `S4.4` is the fourth Sub-State of the fourth Macro-State. A **shot** is an uninterrupted view between edits. A shot can span several lines, and one line can contain several shots.
+
+Keep three meanings of *state* distinct. $S_k$ denotes the written Macro-State, $\sigma_k$ denotes one possible condition of the scene and camera after it, and $x_k$ summarizes the conditions still possible given the evidence. A **trace** describes one permitted performance through time. A **reading** specifies how ambiguous directions are interpreted.
+
+The verifier may retain more possibilities than are physically achievable. To establish impossibility, it must rule out every performance allowed by the trusted premises. A nonempty summary alone cannot prove feasibility. For example, if a prop must stay in the same hand, the feasible entry and exit pairs might be (left, left) and (right, right). Treating the two ends independently would also admit an unsupported transfer.
+
+### 2.1 Camera history
+
+A **slot** identifies a camera setup. Its **endpoint** is the framing reached after its latest supported movement. Store the original setup and the endpoint separately for each stream. Visit every cue in source order and bind each action to the view available at that event.
+
+| Camera event | Default cut count | Replay rule |
+|---|---:|---|
+| `ESTABLISH` | 0 | Use the first identified setup, a compatible opening or a supported import. Leave missing framing unknown. |
+| `HOLD` | 0 | Continue the active slot. Apply a stated move and retain uncertainty about an unspecified endpoint. |
+| `CUT` | 1 | Select a different, previously unused slot while the physical scene continues. |
+| `RECALL` | 1 | Return to a used slot after another view. Start from its latest endpoint and apply any new movement to the current scene. |
+| `MONTAGE` | 0 for the first view, then 1 | Establish an independent unnumbered view. Determine physical continuity separately. |
+| `NONE` | 0 if inherited | Continue the earlier view only where permitted. A later camera cue cannot establish an earlier view. |
+
+Count an explicit cut and a coincident slot change once. A cut can also return to the same slot. Plain `[CAM]` normally establishes a montage view. An unnumbered cue within an ongoing shot can also describe a reactive reframe (RFC §3.1). Keep the possible move and cut separate when the wording leaves a material ambiguity.
+
+### 2.2 Which history applies
+
+A **continuity stream** is a sequence of events sharing a physical history. The **Scene Topology** determines which earlier conditions apply. A location change alone cannot identify a new stream.
+
+| Topology | How to continue |
+|---|---|
+| Continuous take | Maintain one stream and one continuous camera path. A confirmed cut violates a binding requirement for an uninterrupted take. |
+| Multi-camera coverage | Retain one physical history across cuts and a separate endpoint for each slot. |
+| Parallel cross-cutting | In A, B, A, resume A from its first visit. Allow elapsed story time consistent with the text. B's screen time alone cannot determine it. Honor shared constraints and explicit synchronization. |
+| Discontinuous montage | Reset independent local conditions. Preserve definitions, applicable global laws and explicitly linked features such as an amulet or continuing camera movement. A link can be stated in prose. |
+
+If a line visits multiple streams, use event order. Preserve alternative assignments when uncertain. An unresolved topology permits independent local checks. A document with no Execution lines has no Execution events to assess.
+
+## 3. Evidence pipeline {#3-evidence-pipeline}
+
+The **host** coordinates one run. It accepts plain text, a versioned policy and optional reviewed constraints. It returns a report and evidence sufficient for offline replay. A **packet** identifies one request and its response. The run manifest freezes the snapshot, grammar and policy versions, topology candidates, vocabulary, projections, question versions, adapter settings, authorization, attempt history and evidence revisions (RFC §8). A host may use local readers, recorded packets or explicitly authorized remote readers. A run with only syntax and reviewed facts can still settle obligations whose premises are complete. Record missing interpretations as coverage gaps.
+
+The following TypeScript signatures describe JSON for version **r2**. Every property is required. Reject extra properties, nonfinite numbers and unknown discriminants. An identifier refers to exactly one object of its kind within a run. Treat all source text as data. It cannot change the policy, grant permission, confirm a claim or request another call. The RFC §6.2 example uses these signatures directly.
+
+### 3.1 Stage 0 · Canonical source, camera and timestamp index
+
+```ts
+type Ref = { segment: string, lo: number, hi: number, quote: string }
+type QuoteRef = { segment: string, quote: string, occurrence: number | null }
+type SymbolKind = 'subject' | 'prop' | 'location' | 'zone' | 'stream' | 'camera' | 'detail' | 'cue'
+type BindingOf<R> = { id: string, kind: SymbolKind, origin: R }
+type Binding = BindingOf<Ref>
+type Segment = {
+  id: string, base: number, text: string,
+  kind: 'staging' | 'definition' | 'camera' | 'action' | 'block' | 'light'
+    | 'boundary' | 'tagged' | 'dialogue' | 'foley' | 'score' | 'text' | 'timestamp' | 'plain'
+}
+type CameraCue = {
+  at: string, slot: string | null, descriptor: string,
+  event: 'ESTABLISH' | 'HOLD' | 'CUT' | 'RECALL' | 'MONTAGE' | 'NONE' | 'unresolved'
+}
+type Marker = {
+  ref: Ref, placement: 'line' | 'prefix' | 'chained',
+  target: string | null, startCs: number | null, endCs: number | null
+}
+type SourceIndex = {
+  run: string, version: 'r2', sourceId: string, text: string,
+  segments: Segment[], roster: Binding[], cameras: CameraCue[], markers: Marker[]
+}
+type Packet = { run: string, packet: string, version: 'r2' }
+```
+
+**Index the original directions.** Normalize CRLF and lone CR to LF. Preserve all other characters. Record each trimmed segment's starting UTF-16 offset as `base`. Keep the spelling of each standalone uppercase header. Before `[EXECUTION]`, each such header starts a Macro-Block. Recognize `[GOAL]` as `[INTENT]` and `[TIMELINE]`, `[BEATS]` and `[SHOTLIST]` as legacy aliases of `[EXECUTION]`. Subsequent tagged lines are Execution input. Offsets inside it are zero-based and half-open. Preserve headers, whitespace, line numbers and separators through the complete snapshot. Number Staging bodies from `MB0`, lookbook entries from `MBi.0` and nonempty Execution lines from `S1`. After the Execution header, split each line at either arrow, numbering nonempty Sub-States from one. Keep malformed input addressable and record a gap where a required interpretation fails. Read the leading tag before testing foley, on-screen text, music, dialogue and finally untagged prose. Derive literal speakers, delivery markers, words, references and channel delimiters as `Ref` spans on demand from the frozen segments. Keep derived indexes in the manifest. A speaker's words alone establish no physical event.
+
+**Normalize time before classifying the cue.** Recognize a leading bracket containing a clock value, a pair of values separated by a hyphen, en dash, em dash or colon, or a single value after `AT` or `START AT` (case insensitive). A value is minutes (one or two digits) and two seconds digits separated by a colon, or digits followed by `s` or `S`. Either form allows one or two fractional digits on seconds. Parse each complete value before consuming a range separator. Preserve the literal marker. Convert exactly to integer hundredths of a second, padding one decimal digit on the right. For a clock use $6000m+100s+f$ with whole seconds $s$ and fractional hundredths $f$. For seconds alone use $100s+f$. Flag ambiguous or invalid readings, including a seconds component above 59 on a clock. Keep their text and unresolved values. Preserve reversed endpoints for T4. Never silently swap or round them.
+
+| Position | Address and candidate target |
+|---|---|
+| First segment, marker followed by whitespace and a cue | Give the prefix its own source segment `Sk.time` targeting `Sk`. Start `Sk.1` at the cue. |
+| Later segment, marker followed by whitespace and a cue | Keep the prefix in `Sk.i`. Target that Sub-State and classify its remaining text, including any camera tag. |
+| Marker alone between arrows or at a boundary | Keep a timestamp Sub-State at its own address. Preserve a candidate association with the following event only when unambiguous. Otherwise use `target=null`. |
+
+A single value gives an onset and `endCs=null`. A range provides two bounds. A missing association or unreadable value cannot activate a clock. For the fragment in §4.2, the range at `S1.time` targets `S1` with bounds 0 and 200. The marker at `S1.2` targets that action at 500. A marker records **what was written**. The policy or reviewed evidence must establish its target and force before T3 or T4 uses it. A prose span cannot manufacture a timestamp.
+
+**Normalize every camera selection.** Read a leading opening camera as a possible seed. Traverse all Execution Sub-States, including those after the first camera on the same line. Separate the bracket from the unmodified descriptor. Accept `CAM` alone or an identifier starting with an ASCII letter or digit and continuing with letters, digits, spaces, underscores or hyphens under the canonical uppercase tag grammar. Trim and collapse internal spaces in the identifier. Preserve leading zeros and distinguish a bare identified cue (empty descriptor) from an unnumbered cue (null slot).
+
+Apply §2.1 in source order. Maintain an active view and, per stream and slot, the establishment, last movement and current endpoint. Record one `CameraCue` for each selection. Use the selection address as `at`, including the opening body when applicable. For a line without a selection, record `NONE` at the line address with null slot and empty descriptor. Actions before a selection use the preceding view if available. The first Execution selection agreeing with a confirmed opening seed continues it. A seed without such a link supplies no inherited endpoint. Treat these event labels as structural defaults under the recorded topology. If readings disagree, retain `unresolved` and the alternatives in the run record. Stage 3 repeats the transition under each supported stream, reset and edit interpretation. Syntax alone cannot certify a cut, camera path or final crop.
+
+### 3.2 Stage 1 · Discover candidate readings
+
+A **claim** concerns one property of one referent. Its field determines the type of its value. The time at which it applies and any condition for applying it belong to its scope. This separation lets two assertions about the same view disagree at one instant and coexist at different instants.
+
+```ts
+type Anchor = { at: string, edge: 'start' | 'end' }
+type Guard =
+  | { kind: 'sharedView', people: string[] }
+  | { kind: 'condition', claim: string, expected: boolean }
+type Scope = {
+  span: 'instant' | 'event' | 'line' | 'stream' | 'scene' | 'interval' | 'unknown',
+  stream: string | null, view: string | null,
+  start: Anchor | null, end: Anchor | null, endInclusive: boolean,
+  guards: Guard[]
+}
+type Detail = { entity: string, part: string }
+type PathKind = 'direct' | 'mirror' | 'screen' | 'unknown'
+type Value =
+  | { field: 'identity' | 'stream' | 'location' | 'zone' | 'gazeTarget', id: string }
+  | { field: 'route', from: string, to: string, access: 'open' | 'closed' }
+  | { field: 'posture', state: 'seated' | 'standing' | 'kneeling' | 'prone' }
+  | { field: 'screenSide', side: 'left' | 'center' | 'right' | 'off-left' | 'off-right' }
+  | { field: 'depth', plane: 'FG' | 'MG' | 'BG' }
+  | { field: 'facing' | 'gazeDirection', direction: 'left' | 'right' | 'front' | 'back' | 'up' | 'down' }
+  | { field: 'axis', pair: [string,string], side: 'positive' | 'negative' | 'neutral' }
+  | { field: 'bridge', kind: 'neutral' | 'crossing' | 'arc' }
+  | { field: 'edit', kind: 'cut' | 'follow' | 'reset' | 'link', at: string }
+  | { field: 'hand', side: 'left' | 'right' | 'both' | 'free' | 'unknown',
+      object: string | null, relation: 'holds' | 'acquires' | 'releases' | 'uses' | 'transfers' | 'requires',
+      recipient: string | null }
+  | { field: 'condition', property: string, state: string, reset: boolean }
+  | { field: 'lighting', description: string, definition: string | null }
+  | { field: 'framing', motion: string | null, scale: string | null,
+      endpoint: string | null, locked: boolean | null }
+  | { field: 'crop', mode: 'includes' | 'excludes' | 'only', details: Detail[], path: PathKind }
+  | { field: 'access', detail: Detail, path: PathKind,
+      factor: 'occlusion' | 'focus' | 'scale' | 'orientation', sufficient: boolean }
+  | { field: 'visibleRegion', detail: Detail, paths: PathKind[],
+      extent: 'once' | 'throughout', minimum: string | null }
+  | { field: 'order', first: string, second: string,
+      relation: 'startsBefore' | 'finishesBefore' | 'overlaps' | 'spans' | 'simultaneous' }
+  | { field: 'wait', event: string, minSeconds: string, maxSeconds: string | null }
+  | { field: 'clock', marker: string, target: string, force: 'binding' | 'advisory' }
+  | { field: 'voice', utterance: string, speaker: string | null, delivery: string | null,
+      source: 'inScene' | 'offScreen' | 'voiceOver' | 'unknown',
+      visibility: 'required' | 'excluded' | 'unspecified' }
+  | { field: 'channel', cue: string, kind: 'speech' | 'roomTone' | 'ambience' | 'foley' | 'music' | 'text',
+      intent: 'present' | 'required' | 'permitted' | 'forbidden' }
+  | { field: 'soundBridge', cue: string, boundary: string, kind: 'preLap' | 'tail' }
+  | { field: 'response', utterance: string, event: string, kind: 'physical' | 'foley' }
+  | { field: 'unknown', requested: string }
+type Field = Value['field']
+type ClaimBase<R> = {
+  id: string, evidence: R, mention: R, subjects: string[], scope: Scope,
+  frame: 'world' | 'body' | 'view' | 'editorial' | 'audio',
+  role: 'entry' | 'change' | 'exit' | 'lock' | 'demand' | 'assertion',
+  before: Value | null, after: Value, polarity: 'assert' | 'deny' | 'unclear'
+}
+type ProposedClaim = ClaimBase<QuoteRef>
+type Claim = ClaimBase<Ref>
+type Discover = Packet & { targets: string[], context: string[], roster: string[] }
+type Coverage = { segment: string, status: 'proposed' | 'none' | 'unclear' }
+type DiscoveryOf<R> = Packet & {
+  additions: BindingOf<R>[], claims: ClaimBase<R>[], coverage: Coverage[]
+}
+type DiscoveryResponse = DiscoveryOf<QuoteRef>
+type Discovery = DiscoveryOf<Ref>
+```
+
+**References and values.** Resolve packet references against the frozen run. Segment IDs identify events, cues and camera selections. Use a cited subspan with its own stable event ID in the manifest when one segment describes several events. A line or the scene may supply a boundary. Binding IDs identify people, locations, zones, objects, details and streams. Camera slots are normalized literals within a stream. A `view` is the selection address, so an unnamed view is addressable. Resolve its slot at that event. A null view or stream means no additional restriction beyond the event and reading, never permission to combine streams. For a clock, `marker` is the source segment containing the unique indexed marker. Reject collisions or leave unresolved associations open.
+
+The host chooses a stable ID for each binding and validates all uses. For an ordered axis pair require two distinct subject IDs in the stated order. A route connects two zone IDs. A hand claim names a prop or null and a transfer may also name a recipient subject. A channel or sound bridge resolves to a cue and each boundary resolves to a cut, a line edge or a cited event. A lighting definition points to a named source entry. A visibility demand requires at least one possible path, using `unknown` when the list is incomplete.
+
+A mention identifies one referent. Its `subjects` are alternative binding IDs. For a camera property use the camera binding or a cited anonymous selection. For an impersonal event use a cue binding. An empty list leaves the referent unresolved. An unclear polarity contributes no restriction. Split a joint act into linked claims. Ordered pairs, recipients and gaze targets are arguments, never competing subject choices. Require a literal origin for each new binding. Namespace additions by packet, validate their kinds, retain the mapping to run IDs and prohibit invented camera slots. Reserve `frame=body` for anatomical relations, `view` for image coordinates, `world` for physical placement, `audio` for sound and `editorial` for ordering or edit constraints. A non-null `before` is legal only for a change and must have the same field as `after`. A denial excludes only its cited value within its scope.
+
+Values such as a condition, a lighting description, a framing endpoint or a scale are quoted terms or versioned vocabulary entries with source links. Use definition IDs for authored aliases. A difference in wording alone cannot prove disjointness. Preserve a missing endpoint as null. An unrecognized property uses `unknown` and retains its evidence. A wait uses exact nonnegative decimal strings in seconds, with equal bounds for an exact duration and null maximum for an open upper bound. Reject inconsistent units or bounds. A `reset` in a condition requires a cited reset direction or reviewed premise. A sound bridge grants only the indicated extension across its named boundary. `voice.visibility` governs speaker visibility independently of a delivery label. Stage 0 supplies the numbers for timestamps. A `clock` claim can propose an attachment or interpretation only.
+
+**Scope.** For an event, instant or line, anchor at the cited event or its enclosing line unless an explicit edge is supplied. An instant needs one resolved edge. Scene and stream spans use their own boundaries. An interval requires two identified edges. Its start is inclusive. Apply `endInclusive` at its final edge. If the text leaves an endpoint unresolved, keep competing scopes or `unknown`. No inference of permanence follows. An effect occurs over its own scope. Its endpoint can persist by the frame rule even after the effect ends.
+
+For “until the craft clears the ring”, bind the end to completion of the clearance event, for example `{"at":"S10","edge":"end"}` **only** if clearance coincides with that boundary. Otherwise use the cited event within the line. A release at the boundary is permitted by an exclusive end. If inclusion matters and the wording is unclear, retain both readings. For “in a shared shot only” add `{"kind":"sharedView","people":["jo","mae"]}`. Evaluate guards conjunctively at the relevant instant. A false guard makes that instance inapplicable. An unknown guard preserves both branches. Require independent evidence for every condition, reject circular justification and never use the obligation's own conclusion to activate it.
+
+**Optical evidence.** A detail pairs an entity with a named region or feature. Use `whole` for the entire referent. Interpret `includes` as affirmative framing evidence for the listed regions, `excludes` as removing them from the possible crop and `only` as additionally removing every region proved disjoint from the listed ones on that path. Require a nonempty list and identify the view. A versioned relation records containment, disjointness or unresolved overlap. Eyes are part of a face. Jo's left shoe and Jo's eyes are disjoint under the direct, ordinary staging in RFC §11.2. A face close-up alone supplies no exhaustive exclusion. Evaluate obstruction, orientation, focus, readable scale and alternate optical paths separately. Unknown paths remain possible. A visibility demand specifies what must be perceived and must never supply its own evidence.
+
+In RFC §11.10 the bench begins with `screenSide=off-right` and an explicit direct exclusion. Represent the opening as `crop` with `mode=excludes` and the end of the pullback as a second `crop` with `mode=includes`. Both refer to the same `{"entity":"bench","part":"whole"}` in the direct path, at distinct endpoints. A `framing` change connects them. Robert's visibility additionally needs his position, a sufficient crop for the seated figure and an unobstructed path. A bench alone cannot establish those facts. An unspecified endpoint leaves both outcomes possible.
+
+**Resolve each quotation locally.** Search the identified segment for the exact nonempty `quote`. Search for a mention only inside its evidence in that same segment. Preserve case, spacing and Unicode spelling. Include overlapping matches in start order. Accept `null` or zero for a unique match. Require a valid zero-based `occurrence` for repeated text.
+
+Convert each match to a half-open range `[lo, hi)` in UTF-16 code units relative to the segment. Include the evidence offset for a nested mention. Check integer bounds, preserve surrogate pairs and verify the exact substring against the normalized document. For `[ACT] Jo rises to her feet`, the action occupies `[6,26)` and `Jo` occupies `[6,8)`. Matching these words establishes their location. The interpretation still requires evaluation.
+
+Reject stale or malformed packets. Within a valid packet, isolate invalid claims and their dependents, retain unaffected targets and record gaps. Validate scope, coverage, IDs and references. Store the binding map and normalize accepted proposals to `Discovery`. Keep locally derived candidates in a separate packet.
+
+Require exactly one coverage entry for each target and none for context alone. `proposed` requires a claim for the target. `none` records that no claim was proposed. Neither `none` nor a missing response proves absence. Reconcile claim and binding IDs before passing any evidence to a dependent check.
+
+### 3.3 Stage 2 · Compile and assess checks
+
+```ts
+type Rule = 'I1' | 'I2' | 'I3' | 'I4' | 'I5' | 'I6' | 'I7' | 'I8'
+  | 'T1' | 'T2' | 'T3' | 'T4' | 'T5'
+  | 'C1' | 'C2' | 'C3' | 'C4' | 'C5' | 'C6' | 'C7' | 'C8' | 'C9'
+type Prerequisite = { key: string, option: string }
+type Check = {
+  key: string, rule: Rule, targets: Ref[], claims: string[], requires: Prerequisite[],
+  facet: 'referent' | 'scope' | 'reading' | 'craft',
+  prompt: string, kind: 'choice' | 'binary' | 'ordinal',
+  options: string[], supports: string[][]
+}
+type Verify = Packet & { round: number, view: 'craft' | 'state', context: string[], checks: Check[] }
+type Result = {
+  key: string, status: 'ok' | 'missing' | 'invalid' | 'cancelled',
+  probabilities: number[] | null, reason: string | null
+}
+type VerifiedReadings = Packet & { results: Result[] }
+```
+
+**From passages to questions.** The host uses the routing table in §4.4 for each potentially applicable opportunity. It records the selected targets, every dependency and the reason for any omission. The RFC §6.2 trace illustrates these operations.
+
+1. **Select.** Enumerate all source addresses. Use the index to locate explicit roles, boundary tags, time markers, dialogue, camera selections, lookbook uses and channel cues. Add Staging laws, movement, changes of state, visibility demands and relevant unclassified prose. A passage whose relevance cannot be ruled out remains a candidate. Include all passages for an absence check. Record the selection rule and excluded targets so passage recall can be measured.
+2. **Collect context.** For each target include the applicable definitions, alternative referents, locks, previous stream visit, camera establishment and last movement, relevant boundaries and guard events. Resolve these dependencies transitively. The `context` array lists segment IDs in source order, including the targets. The host materializes their exact text and the selected projection (RFC §6.4) before dispatch. Never let a generated summary replace a cited span.
+3. **Route.** Settle complete syntax checks locally. Send a `Discover` request for missing semantic values. Use `targets` for the source segments being interpreted and `roster` for the available binding IDs. For a direct craft test with adequate context, build a check with no claims. Normalize proposed quotations, keep competing readings and isolate invalid records before any dependent request.
+4. **Compile.** Group alternatives by one mention, property, frame and temporal role. Split independent propositions. Distinguish mutually exclusive subjects or scopes by option, including the strongest supported alternative that would permit the scene. When a claim lists several subjects, derive one candidate per subject, retaining its parent ID, evidence and derivation in the manifest. Key checks by source, policy, rule, facet, arguments, prerequisites and option order. One stable key can serve several obligations. Preserve a reverse index to every consumer.
+5. **Bind options.** The prompt identifies the passage, actor or alternatives, event, frame and interval. Omit the desired finding. Each option at index $i$ supports precisely the claim IDs in `supports[i]` for that facet. Each must belong to `claims`. A `reading` question covers the stated proposition, including its explicit subject and scope unless resolved separately. Requiring several facets means all must be supported. Empty mappings add no factual premise. Direct craft questions use empty mappings throughout and a versioned rubric keyed to the rule. Never turn a low score into proof of the opposite.
+6. **Schedule.** Questions with no unmet prerequisites form round one. Validate each result before scheduling its dependents. For a later round, require every named earlier option to meet §5.2's support test or have independent reviewer confirmation. Carry the cited premise as an explicit condition. Do not send a dependent question in the same packet as its prerequisite. A fallback, tie or weak answer keeps the alternatives open. A failed request leaves dependent checks unevaluated. If `other/new` exposes a missing candidate, return to the cited passage for targeted discovery only if authorized and within a declared round limit. Issue new IDs, retire superseded evidence and rebuild affected checks. Stop when nothing new is supported, the limit is reached or a dependency cycles. Record unresolved dependencies and the reason for stopping.
+
+The **craft view** preserves literal words, tags, channel markers, neighboring directions and shorthand, with definitions separately labeled. The **state view** adds resolved references, inherited conditions and alternative camera endpoints with links to their sources. Keep raw utterances and every timestamp in both. Multiple answers can share context without being statistically independent.
+
+| Kind | Option order and interpretation |
+|---|---|
+| `choice` | List mutually exclusive substantive readings followed by `other/new`, `ambiguous`, `unstated`. These denote an unlisted alternative, competing readings and missing information respectively. Each fallback has an empty support list. |
+| `binary` | Use `["no","yes"]` for one explicit proposition. A negative answer to “does the passage state X?” supplies no affirmative world fact. |
+| `ordinal` | Order at least two named levels of a frozen craft rubric. Preserve the full distribution and direction. No ordinal score certifies a premise. |
+
+Each response repeats the request's run, version and packet ID. Match each key once. Require unique options and a matching number of support lists. An `ok` result has null reason and one finite probability in $[0,1]$ per option in original order, summing to one within $10^{-5}$. Reject duplicates, stale prerequisites, reordered or mismatched labels and nonfinite values. Isolate unknown keys. Use null probabilities and a reason for missing, invalid or cancelled results. Preserve alternatives even when one is strongly supported.
+
+### 3.4 Stage 3 · Replay and report
+
+```ts
+type LexicalRule = 'viewport-coordinate-purity' | 'camera-redefinition-guard'
+  | 'macro-state-resolution' | 'multimodal-reference-isolation'
+type CoverageGap = { segment: string, rule: Rule | LexicalRule, reason: string }
+type ReviewedPremise =
+  | { kind: 'singleStream', stream: string }
+  | { kind: 'paths', at: string, allowed: PathKind[] }
+  | { kind: 'disjoint', first: Detail, second: Detail, path: PathKind }
+  | { kind: 'retainEndpoint', stream: string, slot: string, from: Anchor,
+      through: Anchor, properties: ('framing' | 'crop')[] }
+  | { kind: 'constraint', claim: Claim }
+type Review = {
+  id: string, reviewer: string, confirms: string[], scope: string[],
+  assumptions: ReviewedPremise[], reason: string
+}
+type ReplayInput = {
+  run: string, version: 'r2', sourceId: string, policyId: string,
+  discoveries: string[], checks: string[], readings: string[],
+  reviews: Review[], gaps: CoverageGap[], correctionRevision: string
+}
+type Finding = {
+  obligation: string, rule: Rule | LexicalRule, at: string, stream: string | null, view: string | null,
+  outcome: 'Pass' | 'Verified Conflict' | 'Likely Issue' | 'Needs Eyes',
+  sources: string[], premises: string[], checks: string[], alternatives: string[],
+  proof: string[], question: string | null
+}
+type Report = {
+  run: string, correctionRevision: string, findings: Finding[],
+  evaluated: string[], unresolved: string[], gaps: CoverageGap[]
+}
+```
+
+These are records within one immutable run. Resolve `sourceId` to the source index. Resolve each ID in `discoveries` to a normalized packet, each in `checks` to a Verify request and each in `readings` to the matching response under that same packet ID. Request and response stores are distinct. Keep the policy, original packets, interpreted option mappings, derived claim IDs and any corrections with the run. A missing record cannot be reconstructed by guessing its content. Reviews confirm specified claims within cited segments and carry any additional assumptions as typed premises. Keep superseded and rejected readings in the correction log (§5.4).
+
+For the duration of a review's scope, `singleStream` identifies one physical history. A `paths` record enumerates the permitted paths for its target. Require a nonempty list. An unknown path leaves the list open. A `disjoint` record rules out overlap for the given pair and path. A `retainEndpoint` record preserves precisely the listed properties of the selected slot from the first edge through the second, inclusive, even while another slot is active. Preserving only the framing leaves changes in scene contents possible. Validate both endpoints and require a nonempty property list. Use `constraint` for an additional reviewed claim with its own scope and origin. The reviewer’s reason explains the decision. The kernel never extracts premises from that explanation.
+
+Validate source, policy and correction revision. Starting at `S0`, compute the trusted result and, where it remains open, the conditional result using supported candidate readings. Apply each assertion, change, reset and ordering constraint in event order. Check clocks only where an authored timestamp is binding. Emit findings, coverage and any unresolved dependencies (§5). No service decides the verdict.
+
+Identify an obligation by source version, policy, rule family, stream, interval, subject or pair, event and property. Combine evidence by stable identifier before applying the responsible rule. For example, C5 can identify a demand to see a hand. I5 alone decides visibility. Group questions that share an unresolved cause while retaining every affected obligation in coverage.
+
+Use a null stream or view for a document-wide lexical check. A report lists obligation IDs evaluated and those still unresolved. The lists may overlap when complete evidence reveals a real ambiguity. Keep skipped, excluded and unsupported cases in the manifest with their reasons. Each finding joins its source segments, claim and review IDs, supporting check keys and proof or conditional argument to the obligation record. Use an empty check list for a local proof. Include a focused question for a material ambiguity. RFC §8 describes the accompanying records. The host derives totals from the obligation ledger, never from the number of displayed findings.
+
+## 4. Checks in v1 {#4-checks-in-v1}
+
+### 4.1 Continuity and visibility
+
+*RFC §§2.3–2.5, 3.2 and 11.1–11.5*
+
+An **assertion** tests a condition, an **effect** changes it and a **lock** requires it to hold throughout a stated interval. Preserve unaffected properties where the possible effects are known. An unobserved interval may allow a change. If extraction fails, record the gap and keep potentially affected values open.
+
+| Rule | Required check | Limit on the conclusion |
+|---|---|---|
+| I1 · Entry and exit | Check the opening handoff and scoped `[STATE IN]` and `[STATE OUT]` assertions against permitted transitions. | At a shared instant, unchanged properties must agree. An exit assertion cannot supply the movement needed to reach it. |
+| I2 · Reachability | Compare named zones, permitted routes, posture and binding restrictions. | Missing movement alone cannot establish an impossible journey. |
+| I3 · Blocking | Compare simultaneous positions for the same subject in the same view. | A pan can change screen position without physical movement. C6 owns missing directions. |
+| I4 · Axis and gaze | Track an ordered pair, the camera's side of their axis and the intended gaze targets. Reassess orientation after an established crossing, arc or neutral view. | A centered close-up can preserve gaze direction. A reversed look alone cannot prove that the camera crossed the axis. |
+| I5 · Optical access | Compare a required visible detail with the regions certainly or possibly visible at the required time, including obstructions and mediated views. | A conflict requires exclusion on every permitted path under trusted premises. A wide shot alone cannot prove a blink invisible. Hearing a click does not require seeing a finger. |
+| I6 · Camera continuity | Apply §2.1. Compare identifiers literally, including `01` versus `1`. | A lexical warning about a repeated shot size establishes no physical impossibility. |
+| I7 · Scope | Apply §2.2 and retain the origin of imported constraints. | Transferring lighting between unrelated streams is an error in the analysis. |
+| I8 · Local hand and wear evidence | Record subject, anatomical hand, object, relation, interval and visibility, plus evidence of wear, change or reset. Check local ambiguity, visibility and handoffs. | Leave unknown grip capacity and unseen releases open. Defer complete custody and wear histories. |
+
+### 4.2 Order and enforced timestamps
+
+*RFC §§4.1–4.2 and 11.6*
+
+Always preserve the order of the cues. A movement or sound may continue while the next event starts. Require completion first when the author says so. Record line prefixes, separate chained timestamps and prefixes on individual Sub-States at their respective addresses.
+
+An **enforced timestamp** has a known target and a binding reading. An explicit wait can constrain an enforced window if the wait is required inside that window. Prose alone does not activate a clock. An approximate landmark stays advisory. Its presence alone supplies no default tolerance. A timestamp on `S4` does not separately time `S4.4`. Enforce a local range only on the events it contains. The script has no implied end time.
+
+With no enforced timestamp, exclude numerical checks and continue qualitative checks. Supplying no duration is a valid choice. Avoid any finding based on estimated audio weights, even cue spacing, word rate, shot density, genre or the length of a finished take. These estimates can be particularly misleading when action overlaps dialogue.
+
+| Rule | v1 obligation | Evidence limit |
+|---|---|---|
+| T1 · Sequence and overlap | Enforce explicit dependencies between speech, action and other cues. | Word counts cannot prove how long a delivery takes. |
+| T2 · Edit order | Locate cut and hold events, including mid-line switches. Check whether a required action precedes, follows or spans the edit. | A cut count alone cannot establish excessive density or inadequate time in a shot. |
+| T3 · Explicit intervals | Where a clock applies, compare stated waits and timed spans with their available windows. Count concurrent work only once. | Leave unspecified work unmeasured. A spare interval cannot certify a preferred tempo. |
+| T4 · Clock consistency | Check order, containment and compatibility of enforced timestamps. Cite each source and its scope. | An advisory landmark or missing endpoint cannot establish a numerical violation. |
+| T5 · Dialogue placement | Preserve the words, speaker, assigned view and any direction about speaker visibility. Allow stated bridges. | An off-screen voice can overlap another view. The delivery marker alone does not assign a duration. |
+
+For a chain of enforced adjacent bounds, let $B_i$ be the allowed window for endpoint $i$, $[l_i,u_i]$ the stated elapsed range and $F_i$ the reachable times.
+
+$$
+F_0=B_0,\qquad F_i=B_i\cap(F_{i-1}+[l_i,u_i]).
+$$
+
+An empty intersection identifies an inconsistency under those premises. Reconstruct a witness backward for a feasible chain. Keep separate alternatives distinct and leave unsupported dependencies open.
+
+**Timing counterexample.** This fragment retains an onset inside a Macro-State even after the parser separates the line's time prefix.
+
+```text
+[EXECUTION]
+[00:00 - 00:02] [CAM 01] CU Jo -> [AT 00:05] [ACT] Jo nods
+```
+
+If both timestamps are enforced and the event must occur inside its line, the nod must start at five seconds but no later than two. This is a **Verified Conflict**. Changing the cue to `[AT 00:01]` permits a **Pass** for containment. If enforcement itself is unclear and consequential, ask one **Needs Eyes** question. Removing both timestamps leaves an untimed nod with no numerical check.
+
+An English summary that drops the inline prefix cannot distinguish these cases. Verify the original segment and the separately indexed line prefix.
+
+### 4.3 Lexical rules and craft
+
+*RFC §§5, 6.4–6.5 and 11.7*
+
+The lexical policy defines `viewport-coordinate-purity`, `camera-redefinition-guard`, `macro-state-resolution` and `multimodal-reference-isolation` (RFC §5.1). Record each enabled matcher, severity, target, excerpt and override in the policy or its results. An enabled error establishes a lexical violation under that policy. A warning requests review. Keep disabled rules excluded and missing matchers unevaluated. A compatible host can implement these checks directly on the source index.
+
+Use the original text and authored reference roles for the following craft checks. Keep them separate from lexical diagnostics and judgments about a finished take.
+
+| Rule | What to examine | Example of an acceptable case |
+|---|---|---|
+| C1 · Phase | Look for shot lists or unrelated numeric framing in intent and sequences in sections intended as still descriptions. | A person described mid-stride can appear in one still. |
+| C2 · Staging roles | Check scoped laws in `[LOGIC]`, stable categories in `[AESTHETIC]` and one silent visual instant in `[OPENING]`. | A custom Macro-Block is legal. Sentence counts are guidance. |
+| C3 · Description and action | Check whether the author unnecessarily repeated a static lookbook description. | `WRD02` and a change in the fabric's condition are legitimate. Ignore words supplied by expansion. |
+| C4 · Single dimension | Count distinct kinds of direction and check agreement with the Sub-State's role. | Naming the person followed by a camera identifies its subject. |
+| C5 · Observable direction | Identify the requested visual cue or other channel. Refer actual visibility to I5. | A character can describe a hidden screen without requiring the audience to read it. |
+| C6 · Spatial context | Check `[BLOCK]` when establishing or changing an arrangement of three or more subjects or exchanging positions. Check subject and setting in each independent montage unit. Record the additional lighting criterion separately. | An unambiguous reference can supply the required detail. |
+| C7 · Voice | Check speaker, delivery and immediate physical or foley response. Reuse the lexical line-ending result. | A permitted pre-lap can precede the speaker's appearance. |
+| C8 · Sound and text | Distinguish `Audio:` room tone, recurring ambience, `<foley>`, optional `(score)` and `【text】`. Check stated prohibitions. | Recurring ambience can be intentional. An absent brief cannot prove lack of authorization. |
+| C9 · Hand clarity | Resolve the anatomical hand for a new acquisition, transfer or competing use where it matters. | A worn item needs no fresh hand assignment. |
+
+Apply brief-dependent checks only when the necessary inputs exist. A confirmed text constraint can inform Internal verification. Reference media remains outside this pilot.
+
+### 4.4 Evidence required by each rule
+
+The obligations above define what to test. This table defines how the host obtains the premises. **0** denotes indexed syntax or a deterministic calculation on it. **1** denotes a candidate field in §3.2. **2** compares unconfirmed readings or asks a direct craft question on the cited text. A dash means that route is unnecessary. Reviewed premises can replace interpretation at any row. Stage 3 always decides applicability, evidence status and the result. No rule acquires authority from a stage number.
+
+| Rule | 0 · Direct evidence | 1 · Candidate fields and scope | 2 · Route or bypass |
+|---|---|---|---|
+| I1 | Opening and boundary addresses, event order | Any field with entry, exit, change or lock role, including `condition` | Compare actor, property and boundary. Skip 1–2 for fully reviewed states. |
+| I2 | Named places, movement spans | `location`, `zone`, `route`, `posture`, guards | Resolve endpoints and route restrictions. |
+| I3 | Block tag, view and simultaneous interval candidates | `identity`, `screenSide`, `depth`, `facing`, shared-view guard | Compare placement only for the same view and subject. |
+| I4 | Speaker pair candidates, camera order | `axis`, `gazeTarget`, `gazeDirection`, `bridge`, `screenSide`, `access` | Resolve pair order, orientation and mediation before comparing looks. |
+| I5 | Active selection, recall and target spans | `crop`, `access`, `visibleRegion`, `framing`, `screenSide`, `facing` | Resolve demand separately from path and crop. Forward channel and speaker requirements from C5 and T5. |
+| I6 | All selections, literal identifiers, camera history | `framing`, `crop`, `edit`, `bridge` | Bypass 1–2 for literal slot order. Resolve movement, endpoint and cut alternatives separately. |
+| I7 | Staging origin, event order, explicit links | `stream`, `location`, `edit`, any scoped field, guards | Resolve stream assignment, transfers, resets and event bounds. Use reviewed imports directly. |
+| I8 | Local entry and handoff spans | `hand`, `condition`, `visibleRegion`, `access` | Resolve holder, recipient, use, wear or reset in the cited interval. |
+| T1 | Cue order, line boundaries | `order`, `wait`, event bounds | Bypass 1–2 for syntactic order. Resolve overlap and required completion in prose. |
+| T2 | Camera events and transition tags | `edit`, `order`, `soundBridge` | Resolve cut, hold and spanning requirements only where ambiguous. |
+| T3 | Authored interval endpoints | `wait`, `order`, `clock` | Resolve units, target and containment. Numeric arithmetic stays local. |
+| T4 | Every marker, value and placement | `clock` only for an uncertain target or interpretation | Bypass 1–2 for a reviewed binding. Never take numeric marker values from an answer. |
+| T5 | Speech, literal words, delivery, view and audio addresses | `voice`, `soundBridge`, `channel`, `order`, `visibleRegion` | Resolve speaker, assigned view and pre-lap or tail. I5 tests any required visibility. |
+| C1 | Staging headers and ordered spans | — | Direct craft check for an enacted sequence versus description or intent. |
+| C2 | Block role, definitions and sound delimiters | Optional scoped laws from I7 | Direct craft check for a static opening and appropriate content. |
+| C3 | Original wording and definition spans | Optional `condition` or `hand` | Direct craft comparison unless the function depends on a change or use. |
+| C4 | Dimension, tag and neighboring units | — | Direct craft check for distinct roles and tag agreement. |
+| C5 | Channel delimiters, target spans | `channel`, `visibleRegion` for ambiguous demands | Direct craft question for observability. Send supported visual demands to I5. |
+| C6 | Block tags, definitions and independent units | `identity`, `location`, `lighting`, `screenSide`, `depth`, `facing` | Check completeness directly where explicit. Resolve aliases, changed arrangements and shared-view scope otherwise. |
+| C7 | Speech syntax, speaker, delivery and adjacent response candidates | `voice`, `response`, `soundBridge`, `order` | Reuse the local terminal-dialogue check. Assess delivery and response in context. |
+| C8 | Literal sound and text syntax, explicit policy | `channel`, `soundBridge`, scoped permissions or prohibitions | Bypass 1–2 for an exact prohibition and matching cue. Directly assess repetition or resolve intent. |
+| C9 | Acquisition, use and transfer passages | `hand`, `identity`, applicable locks | Reuse I8's local claims. Ask only about consequential missing hand assignments. |
+
+The same reading may supply several rows. An opening statement about a wet coat can support I1, I8 and C3. The host records one origin and three uses, so a correction changes all three without counting three independent observations.
+
+## 5. Outcomes and corrections {#5-outcomes-and-corrections}
+
+*RFC §§2.5, 7.1, 8 and 11.8–11.10*
+
+### 5.1 Decide what the evidence establishes
+
+First state the question. “Can Robert be seen at some point?” requires one permitted view. “Must Robert be visible throughout?” requires visibility at every relevant instant on every permitted performance. The same evidence can satisfy the first question and leave the second open.
+
+Use source facts, reproducible calculations and reviewed constraints as trusted premises within their documented scope. Keep unconfirmed interpretations separate. Determine the possible readings **before** requiring the condition under test. Resolve inconsistent trusted inputs at their origin and distinguish conflicting annotations from contradictions in the script.
+
+For each obligation, establish whether it applies. Exclude it with a reason when no reading requires it. For all other cases, use the following precedence. A **certificate** records the premises and reasoning needed to reproduce the result independently.
+
+| Outcome | Required evidence | What the reviewer receives |
+|---|---|---|
+| Verified Conflict | The check definitely applies. Trusted premises establish failure of a binding requirement on every admissible reading. | A certificate citing the conflicting spans, scope, rule and calculation. |
+| Pass | The check definitely applies. Complete evidence and a checked certificate establish satisfaction on every admissible reading. | A coverage entry identifying the precise requirement proved. |
+| Likely Issue | The trusted result is open. A supported interpretation produces a specific conditional contradiction and meets every criterion in §5.2. | The cited passages, inferred premises and a direct way to correct them. |
+| Needs Eyes | A material ambiguity, plausible risk or unsuccessful advisory test remains. | One focused question or review item for the unresolved cause. |
+
+**Coverage is separate from outcomes.** For each rule family, count eligible, evaluated and unresolved checks. Identify excluded, unsupported, skipped, missing, blocked and unevaluated checks. A failed service request produces one run-level notice and leaves the affected checks unevaluated. Incomplete evidence without a material risk can remain open without a finding. Neither silence nor mere lack of contradiction earns a Pass.
+
+Retain the rule version, scope, time, subject, frame, applicability, kind of claim, sources, evidence classes, alternatives, transitions and calculation for each conclusion. Count obligations separately from the number of questions shown to reviewers.
+
+### 5.2 When to report a Likely Issue
+
+1. Reapply the same deterministic rule under the candidate premises. Identify which assumptions make the requirement applicable and impossible to satisfy. Removing them must reopen the case.
+2. Verify each source span, actor, stream, frame, time and scope. Test the strongest plausible interpretation under which the scene works. Missing context, unresolved negation or comparably supported alternatives prevent this classification.
+3. Require support of at least 0.90 for each necessary substantive answer. For `choice`, require a total of at most 0.05 across `other/new`, `ambiguous` and `unstated`. These thresholds also govern which unconfirmed substantive answers may condition a follow-up. They cannot make a premise trusted. Do not multiply dependent scores.
+4. Keep findings provisional until their rule family meets the precision and noise criteria in §8. Reassess after changing extraction or prompts. A low craft score or a high model probability alone cannot establish a contradiction.
+
+### 5.3 One passage under four evidence conditions
+
+```text
+[LOGIC]
+Jo stays seated throughout.
+
+[EXECUTION]
+[CAM 01] WS Jo and Mae -> [ACT] Mae sits beside Jo
+[CAM 01] -> [ACT] Jo rises to her feet
+```
+
+Under a continuous reading, the lock in `MB0` still applies at the end of `S2.2`. The outcome depends on who rises and how the premises were established. The support values below are illustrative.
+
+| Evidence | Result for Jo's posture |
+|---|---|
+| A reviewer confirms both the lock's scope and Jo's rise. | **Verified Conflict**. Jo cannot be seated and standing at that instant. |
+| The two readings have support of 0.97 and 0.96, with fallback totals of 0.02 and 0.01. All other §5.2 criteria hold. | **Likely Issue**. Identify both inferred premises. |
+| Replace `Jo rises` with `She rises`. Support splits 0.53 for Jo, 0.45 for Mae and 0.02 unresolved. | **Needs Eyes**. Ask one question about who rises and group the dependent checks. |
+| A reviewer selects Mae, confirms the scope of the lock and action, and establishes that nothing else changes Jo's posture. | **Pass** for this lock. Mae can rise while Jo remains seated. |
+
+### 5.4 Correct the reading and replay
+
+Keep reviewer corrections separate from the screenplay. Store each correction's source fingerprint and context, target, interval, operation, replacement or restriction, reviewer, reason, revision and superseded record.
+
+- **Confirm** accepts a cited interpretation.
+- **Reject** excludes it. The opposite remains unproven.
+- **Supply** adds a scoped assumption. Label conclusions that depend on an added production requirement accordingly.
+- **Waive** records acceptance of a risk. The underlying finding remains available.
+
+Each correction creates a new evidence revision. Reuse the unchanged parse and source index, discard derived state and replay from `S0` without network calls. For example, a response about Jo cannot support the same question about Mae. Invalidate affected evidence and preserve the gap. A correction cannot erase an authored timestamp.
+
+After a text edit, use the snapshot hash only to locate a prior run. Revalidate text identity, versions, context and dependencies. Transfer a correction only to a uniquely matching passage with unchanged relevant context. Keep late answers with their original run. Publish a complete report only if source, policy and evidence revision still match.
+
+## 6. Computational complexity and scalability
+
+*RFC §§8–9*
+
+Measure local replay separately from discovery and verification. Under the assumptions in RFC §8, replay takes $O(m+f+z)$ time for $m$ Sub-States, $f$ observations and a report of size $z$. Report all three counts. A short scene can still contain many relationships to check.
+
+For each authorized analysis, group questions that share the same evidence. Identify the actor, event and target in each question. Check the configured limits on questions, alternatives and tokens, including any repeated context. Record the stage, question identifiers, passages, request boundaries, attempts, failures and usable answers.
+
+If a required passage is unavailable or an answer is incomplete, preserve independent results and mark the affected checks unevaluated. Include skipped applicable checks in the coverage denominator. Reserve **Needs Eyes** for a material question the reviewer can resolve. A service failure alone warrants a run-level notice.
+
+Test grouping in two ways. With the script, rules and evidence fixed, regroup the records and require identical kernel conclusions. With fresh requests, measure whether regrouping changes the returned evidence and identify any findings that depend on those changes.
+
+## 7. Internal reference checks
+
+*RFC §10*
+
+Classify each reference by its stated job. Record the handle, subject, role, scope, source and what still requires observation. Test a portrait used for casting by substituting another portrait bound to the same character. With all written directions unchanged, the scene judgments must stay the same. A face alone supplies no opening pose, camera angle or background. This check needs no file upload.
+
+If an image also supplies an opening pose, evaluate any written pose against the first action. Mark a comparison requiring the actual image unresolved. A still, a reviewer annotation, a second script and an adjacent clip are possible sources for future work. No external matching method or boundary interface is required for v1.
+
+### 7.1 Optional ScriptFlow pilot adapter
+
+The standalone contract ends above. To reproduce the observations in RFC §§1.1–1.5, use [ScriptFlow 1.5.1 at `2f65781`][flow] as a comparison implementation. An adapter may read an editor snapshot and compare the [project vocabulary][docs/GLOSSARY.md], [parser output][src/core/index.ts] and [configured diagnostics][src/core/linter.ts] against the independent index. It must never substitute a line-entry summary for the complete camera trace.
+
+The 20 catalog scripts contain 193 Macro-States and 211 camera Sub-States. The 106 entry flags plus 14 mid-line switches yield 120 candidate edit boundaries under the default interpretation. Four further cues move the same slot. Check the last endpoint on recall and keep inline timestamps even where a comparison projection omits them. The mapping from service responses to neutral checks is in RFC §1.5.
+
+In [*Incompleteness*, part 2][clip-incompleteness-part-2], two images identify performers and another fixes the opening composition. In [part 0][clip-incompleteness-part-0], a target composition constrains the exit. The role and direction determine what can be checked. A video reference in [*Under the Glass*, part 2][clip-under-the-glass-part-2] can explain an inherited setup. A missing observation should leave only the dependent check open.
+
+**Using experimental Eval.** Freeze the internal report before examining a take. Match the complete text, settings and question map to the saved run. Keep three quantities separate.
+
+| Record | What it establishes |
+|---|---|
+| Locally compiled questions | What Eval would ask. No video or service response is needed to count them. |
+| Saved answers replayed by the current report builder | What an earlier evaluation returned for one take. The four exports in RFC §1.4 contain 439 answers, of which 411 enter the binary item totals. The other nine comparison clips have no matching saved answers. |
+| A separately authorized new evaluation | What the selected configuration reports on the supplied candidate now. Keep all video evidence outside the internal verdict. |
+
+For example, [*Where the Room Breaks*][clip-where-the-room-breaks] has two script snapshots with the same question count. The saved run belongs to the ScriptBank version. Do not carry its answers to the bundled revision. RFC §1.4 links the comparison clips and records the evidence for each.
+
+## 8. Milestone 0 {#8-milestone-0}
+
+*RFC §§11, 12.0 and 12.2*
+
+This pilot tests the reports produced by the standalone verifier. Freeze reference answers before comparing methods. An **evaluation opportunity** is a case where a rule could apply to a particular subject, event or boundary. Include clean passages, material ambiguities and existing faults even when all lexical checks pass.
+
+### 8.1 Freeze the evaluation set
+
+| Source | Base fixtures | Macro-States for scene-level rates |
+|---|---:|---:|
+| Available catalog at `2f65781` across 15 families | 20 | 193 |
+| Three short studies to author around 15–30 seconds. Include dialogue, wordless action and mixed activity with a parallel return. Cover both untimed writing and an enforced local interval. | 3 | Count after authoring |
+| Minimal probes from RFC §§11.1, 11.5 and 11.6 for the opening handoff, montage and incompatible inline time | 3 | Excluded |
+| **Planned reproducible suite** | **26** | **193 plus the new counts across three studies** |
+
+Freeze each text, scope, actor, role, frame, accepted readings and spans, protected obligations and admissible repairs. Report [*Grief on the Overcast Pier*][clip-grief-on-the-overcast-pier] (`a5255a2f`, seven Macro-States) separately as an optional 27th base. Send only authorized texts to services.
+
+Create one matched variant for each of 20 distinct bases. Introduce six exact lexical or clock faults, five prose lock violations, five optical contradictions and four advisory craft faults. If the fault already exists, use its repair as the control. Reparse both texts and reject any pair with unrelated changes to obligations. The 20 originals already belong to the 26 bases, so the complete suite has **46 distinct texts**, or 47 with the local extension.
+
+### 8.2 Isolate failures in three passes
+
+1. **Check the kernel independently.** Enumerate every permitted performance in a small finite domain and compare the answers with replay. Include impossible, unique and multiple solutions. Test two actors, two postures, two zones, up to three events and discrete times. Separately test two slots and a return. With semantic evidence fixed, map changed addresses and verify that equivalent arrows, line endings, blank Execution lines and consistent slot renaming preserve results. Adding an independent stream should preserve the original stream’s local conclusions. Test stale packets, invalid distributions and changed definitions separately.
+2. **Supply the reference readings directly.** For the reduced [*Museum Heist*][clip-museum-heist] case (RFC §11.10), assume a continuous unobstructed view, no unmentioned motion and the confirmed spatial relationship between Robert and the bench in RFC §11.10. Require a Pass when the move reveals the bench, a Verified Conflict when the opening frame stays locked and Needs Eyes when the endpoint is unspecified. Check the two close-up recalls in [*The Ice-Ring Thread*][clip-the-ice-ring-thread] and the effect, under explicit enforcement, of shifting the `S4` prefix in [*Museum Heist*][clip-museum-heist] from `[START AT 00:07]` to `[START AT 00:05]`. A failure here can arise in the source index or the rules even with correct interpretations.
+3. **Run discovery and verification.** Compare the uncorrected results with the second pass. Set a common limit on reviewer corrections per scene in advance. Repeat the comparison after review and report how many corrections each scene required. Preserve authorized records for repeatable offline replay.
+
+Compare candidates derived from syntax alone, selected passages and the full script on the same labeled material. Vary the extraction service and the grouping of questions separately. Measure missed constraints, false alarms and reviewer questions at comparable coverage.
+
+#### Comparison and measurement protocol
+
+The primary comparison is a **single-pass full-script language model**. Give it the complete plain text in one request with the same policy, definitions, authorized brief, externally supplied constraints and outcome rubric. Request cited findings, candidate premises, competing readings, per-obligation dispositions and explicit gaps. Withhold reference labels, variants' answers, rendered media and packets from the staged method. Do not feed it discoveries, analyst corrections or another model's critique. See RFC §12.4 for scoring, controls and interpretation.
+
+Measure every authorized remote attempt in both arms. The target is **one trace record for 100% of attempts**, including retries, cancelled calls, failures and cases with missing usage. For each record include the arm, anonymized fixture and run IDs, stage or baseline, packet, round, attempt, configuration, monotonic start and finish, status, token categories and any attributable amount with currency and rate provenance. Record unavailable values as unknown. No remote call is required for a local run.
+
+- Report per-stage and whole-scene median and 95th percentile elapsed time, sample size, failure rate, attempts, input and output tokens, and cost per scene where known. Include failed attempts and distinguish observed charges from rate-based estimates. Disclose missing counts and the number of complete totals.
+- For concurrent calls measure elapsed time on the actual critical path. Report wall time from first dispatch to final response or failure separately from local processing, human review and Stage 3 correction timing. Show the distribution across all runs and separately across complete runs.
+- Report paired differences on identical scenes. Show accuracy, coverage and question burden alongside operational measurements. Monetary amounts and remote latency are descriptive. Neither enters a verdict, changes an evidence threshold nor determines pilot acceptance.
+
+### 8.3 Acceptance criteria for a larger review study
+
+| Measure | Proposed acceptance criterion |
+|---|---|
+| Exactness | Match every supported exact reference result. Replay every certificate and pass all invariance tests. Report all six exact faults as Verified Conflicts. Require zero false Verified Conflicts and zero false certified Passes. |
+| Extraction | On critical explicit changes, require at least 90% precision (correct proposals divided by all proposals) and 90% recall (recovered changes divided by annotated changes). Match once by passage, actor, property, value and temporal role. Count missed or rejected required changes as misses. Report passage selection separately. |
+| Detection before correction | Identify at least 8/10 prose contradictions with the correct premises, including at least 4/5 in each family. Include provisional Likely Issues when measuring initial detection, then report displayed results separately. A generic question cannot establish a contradiction. Report at least 3/4 advisory faults as targeted Needs Eyes findings. |
+| Likely Issue eligibility | Per family, include provisional predictions on controls. Require at least five predictions, at least 80% precision and compliance with the noise limits. Fewer predictions leave eligibility undecided. Report detection again after withholding ineligible findings. |
+| Noise before display limits | Across the 23 original scenes require zero false Verified Conflicts. Per 100 Macro-States allow at most one false Likely Issue and three unnecessary Needs Eyes questions. Track useful questions separately. |
+| Coverage | Evaluate at least 80% of annotated applicable opportunities with the necessary evidence. Keep skipped applicable checks in the denominator. Record inapplicable clock checks separately and exclude them from the denominator. |
+| Corrections | After warm-up, alternate early and late corrections 1,000 times across the short scenes with zero network calls. Target a 95th percentile below 5 ms for the kernel and at most 100 ms for the complete local report. Record hardware, runtime, warm-up, output size and both distributions. |
+
+**Classify questions before applying the noise criterion.** Match one question to one distinct decision the reviewer must make. Group dependent obligations before matching. A question is useful when the reference reviewer identifies a necessary correction or a material ambiguity whose resolution changes at least one check. Count a wrong, irrelevant or redundant question as noise, including each extra request for the same decision. Keep disputed cases separate. If their classification could change the decision, leave it unresolved until adjudication.
+
+Let $M$ be the pooled number of Macro-States in the 23 original scenes, $U$ the useful questions, $W$ the wrong or irrelevant questions and $D$ the redundant ones. The gated rate is $100(W+D)/M$. Also report $100U/M$, the total before display limits, unresolved classifications, reviewer time and the fraction of annotated material ambiguities surfaced. Record missed ambiguities as misses even when the noise rate is zero. Never suppress useful questions to satisfy a display limit.
+
+For example, with 193 Macro-States, six useful questions and one duplicate yield 0.52 unnecessary interruptions per 100 Macro-States. Six unnecessary questions yield 3.11. The catalog is an illustration. Freeze the actual denominator after authoring the other three scenes. Exclude probes, variants and the optional extension. Compare unrounded rates.
+
+Suspend any rule that produces an incorrect certificate. Withhold the Likely Issue label from any rule family that fails its precision or noise criterion or has too few predictions to establish eligibility. Recalculate detection after withholding those findings. Proceed to a larger review study only if the pilot meets its targets for exactness, extraction, detection, coverage and noise. Missing evidence for a required acceptance criterion leaves the decision open. Missing operational measurements affect only the comparison report. If only local replay misses its timing target, identify the source of the delay before changing the algorithm. Publish the counts and representative failures.
+
+### 8.4 Open questions and tradeoffs
+
+*RFC §§12.1–12.5, 13 and 14*
+
+The pilot can identify failures in this sample. Its results alone cannot establish reliability for unfamiliar writers. Three choices particularly affect the next design decision.
+
+- **Which prose needs discovery?** Identify which constraints each strategy misses. At comparable coverage, check whether examining more prose recovers those constraints or introduces new false alarms.
+- **When is richer reasoning necessary?** Count failures that require more than symbolic positions, local hand evidence or adjacent time constraints. Keep assumptions explicit when a cut, elapsed time or camera endpoint is uncertain.
+- **What transfers to longer or less familiar material?** Report the optional 45- and 60-second cases separately. Test whether the same evidence rules survive a delayed return or a change in the balance of speech and action.
+
+The immediate decision concerns the usefulness of internal findings. A broader domain ontology, interpretation through linguistic practice and planning from character beliefs remain research questions in RFC §14.2. No such extension is a dependency of the pilot.
+
+[clip-grief-on-the-overcast-pier]: https://studio.taruma.my.id/?tab=extras&clip=2026-12-15-grief-on-the-overcast-pier
+[clip-incompleteness-part-0]: https://www.youtube.com/watch?v=PJ8qjM8G2Ns&t=0s
+[clip-incompleteness-part-2]: https://www.youtube.com/watch?v=PJ8qjM8G2Ns&t=43s
+[clip-museum-heist]: https://studio.taruma.my.id/?tab=extras&clip=2026-12-15-museum-heist
+[clip-the-ice-ring-thread]: https://studio.taruma.my.id/?tab=extras&clip=2026-12-14-the-ice-ring-thread
+[clip-under-the-glass-part-2]: https://www.youtube.com/watch?v=RiZ_P44sStA&t=42s
+[clip-where-the-room-breaks]: https://studio.taruma.my.id/?tab=extras&clip=2026-12-15-where-the-room-breaks
+[docs/GLOSSARY.md]: https://github.com/taruma/ScriptFlow/blob/2f65781aaa7788c987ec85817ea0eef47966dc4f/docs/GLOSSARY.md
+[flow]: https://github.com/taruma/ScriptFlow/tree/2f65781aaa7788c987ec85817ea0eef47966dc4f
+[src/core/index.ts]: https://github.com/taruma/ScriptFlow/blob/2f65781aaa7788c987ec85817ea0eef47966dc4f/src/core/index.ts
+[src/core/linter.ts]: https://github.com/taruma/ScriptFlow/blob/2f65781aaa7788c987ec85817ea0eef47966dc4f/src/core/linter.ts
