@@ -314,6 +314,89 @@ local function format_cue(text, tokens, names)
   return prefix .. format_tags(text, tokens, names)
 end
 
+local function json_str(s)
+  local escaped = tostring(s or "")
+    :gsub('\\', '\\\\')
+    :gsub('"', '\\"')
+    :gsub('\b', '\\b')
+    :gsub('\f', '\\f')
+    :gsub('\n', '\\n')
+    :gsub('\r', '\\r')
+    :gsub('\t', '\\t')
+  return '"' .. escaped .. '"'
+end
+
+local function parse_clock_seconds(raw)
+  if not raw then return nil end
+  local h, m, s = raw:match("^(%d+):(%d+):(%d+%.?%d*)$")
+  if h then
+    return tonumber(h) * 3600 + tonumber(m) * 60 + tonumber(s)
+  end
+  m, s = raw:match("^(%d+):(%d+%.?%d*)$")
+  if m then
+    return tonumber(m) * 60 + tonumber(s)
+  end
+  return nil
+end
+
+local function parse_timestamp_bracket(bracket)
+  if not bracket then return nil end
+  local inner = trim(bracket:match("^%[(.+)%]$") or "")
+  if inner == "" then return nil end
+  local upper = inner:upper()
+  -- [START AT 00:02] or [AT 00:02] or [START AT 00:02.5]
+  local clock = upper:match("^START%s+AT%s+(%d+:%d+[:%d%.]*)$")
+    or upper:match("^AT%s+(%d+:%d+[:%d%.]*)$")
+    or upper:match("^(%d+:%d+[:%d%.]*)$")
+  if clock then
+    return parse_clock_seconds(clock)
+  end
+  -- [00:00.0 - 00:02.0] interval
+  local start_clock = upper:match("^(%d+:%d+[:%d%.]*)%s*[%-%–]%s*%d+:%d+[:%d%.]*$")
+  if start_clock then
+    return parse_clock_seconds(start_clock)
+  end
+  -- [0.0s:2.0s] or [2.5s]
+  local sec = upper:match("^(%d+%.?%d*)S%s*:%s*%d+%.?%d*S$")
+    or upper:match("^(%d+%.?%d*)S$")
+    or upper:match("^START%s+AT%s+(%d+%.?%d*)S$")
+    or upper:match("^AT%s+(%d+%.?%d*)S$")
+  if sec then
+    return tonumber(sec)
+  end
+  return nil
+end
+
+local function snippet_preview(text)
+  local s = trim((text or ""):gsub("%s+", " "))
+  if #s > 58 then
+    s = trim(s:sub(1, 55)) .. "…"
+  end
+  return s
+end
+
+local function extract_cues_json(execution_lines)
+  if not execution_lines or #execution_lines == 0 then return nil end
+  local items = {}
+  for s_idx, line in ipairs(execution_lines) do
+    local cues = split_cues(line)
+    for c_idx, cue in ipairs(cues) do
+      local bracket, body = trim(cue):match("^(%[[^%]]+%])%s*(.*)$")
+      local sec = parse_timestamp_bracket(bracket)
+      if sec ~= nil then
+        local label = (c_idx == 1) and ("S" .. s_idx) or ("S" .. s_idx .. "." .. c_idx)
+        local text = snippet_preview(body ~= "" and body or cue)
+        table.insert(items, string.format(
+          '{"t":%s,"label":%s,"text":%s}',
+          tostring(sec), json_str(label), json_str(text)
+        ))
+      end
+    end
+  end
+  if #items == 0 then return nil end
+  return "[" .. table.concat(items, ",") .. "]"
+end
+
 local function has_macro_header(text)
   for _, line in ipairs(split_lines(text)) do
     local t = trim(line)
@@ -789,6 +872,16 @@ function M.render(opts)
     copy_text, view_plain_text = build_plain_text(selection, exec_header)
   end
 
+  local cues_json = nil
+  if has_script_source and video_opt ~= "hidden" and not (clip and clip.youtube) then
+    if #execution_all == 0 then
+      local _, parsed_exec = parse_script(raw_text)
+      cues_json = extract_cues_json(parsed_exec)
+    else
+      cues_json = extract_cues_json(execution_all)
+    end
+  end
+
   local select_chip = ""
   if opts["select-label"] ~= nil then
     if not is_false_flag(opts["select-label"]) then
@@ -852,9 +945,10 @@ function M.render(opts)
     else
       local poster = resolve_root("scripts/posters/" .. escape_html(footage_key) .. ".webp")
       local src = escape_html(meta_str(clip, "src")) .. (start_raw ~= "" and ("#t=" .. start_raw) or "")
+      local cues_attr = cues_json and (' data-as-cues="' .. escape_html(cues_json) .. '"') or ""
       player_html = string.format(
-        '<video aria-label="%s" controls playsinline preload="none" poster="%s" src="%s"></video>',
-        escape_html(meta_str(clip, "title") or title), escape_html(poster), src)
+        '<video aria-label="%s" controls playsinline preload="none" poster="%s" src="%s"%s></video>',
+        escape_html(meta_str(clip, "title") or title), escape_html(poster), src, cues_attr)
     end
     table.insert(html, '  <div class="auteur-card-media-wrap">')
     table.insert(html, '    <div class="auteur-card-player">' .. player_html .. '</div>')
@@ -1094,6 +1188,26 @@ function M.render(opts)
 
   table.insert(html, '</figure>')
   return pandoc.RawBlock("html", table.concat(html, "\n"))
+end
+
+function M.extract_cues_json_for_footage(footage_id)
+  if not footage_id or footage_id == "" then return nil end
+  local site_meta = load_site_meta()
+  local matched = nil
+  local count = 0
+  for _, entry in pairs(site_meta.scripts or {}) do
+    if meta_str(entry, "footage") == footage_id and meta_str(entry, "start") == nil then
+      matched = entry
+      count = count + 1
+    end
+  end
+  if count ~= 1 or not matched then return nil end
+  local rel = meta_str(matched, "file")
+  if not rel then return nil end
+  local raw = read_file(project_dir() .. "/" .. rel)
+  if not raw then return nil end
+  local _, exec_lines = parse_script(raw)
+  return extract_cues_json(exec_lines)
 end
 
 return M

@@ -50,6 +50,10 @@ document.addEventListener("click", async (event) => {
     const collapsed = card.classList.toggle("video-collapsed");
     videoBtn.setAttribute("aria-expanded", String(!collapsed));
     videoBtn.querySelector(".auteur-card-btn-label").textContent = collapsed ? "Show video" : "Hide video";
+    if (collapsed) {
+      const vid = card.querySelector("video");
+      if (vid && !vid.paused) vid.pause();
+    }
     return;
   }
 
@@ -181,4 +185,512 @@ document.addEventListener("click", async (event) => {
     }
   }
 });
+
+// ============================================================================
+// Custom Auteur Video Player (.as-player)
+// Progressive enhancement for MP4 <video> in auteur-card and footage embeds.
+// ============================================================================
+(() => {
+  const SPEEDS = [1, 0.75, 0.5];
+  const allPlayers = [];
+
+  function fmtTime(sec) {
+    if (!Number.isFinite(sec) || sec < 0) return "00:00";
+    const total = Math.floor(sec);
+    const h = Math.floor(total / 3600);
+    const m = Math.floor((total % 3600) / 60);
+    const s = total % 60;
+    const mm = String(m).padStart(2, "0");
+    const ss = String(s).padStart(2, "0");
+    return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
+  }
+
+  function parseCues(video) {
+    const raw = video.getAttribute("data-as-cues");
+    if (!raw) return [];
+    try {
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      return parsed
+        .filter((c) => c && Number.isFinite(Number(c.t)) && Number(c.t) >= 0)
+        .map((c) => ({
+          t: Number(c.t),
+          label: String(c.label || fmtTime(Number(c.t))),
+          text: String(c.text || "")
+        }))
+        .sort((a, b) => a.t - b.t);
+    } catch {
+      return [];
+    }
+  }
+
+  function makeBtn(cls, label, iconClass) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = cls;
+    btn.setAttribute("aria-label", label);
+    btn.title = label;
+    if (iconClass) {
+      const i = document.createElement("i");
+      i.className = `bi ${iconClass}`;
+      i.setAttribute("aria-hidden", "true");
+      btn.appendChild(i);
+    }
+    return btn;
+  }
+
+  function enhanceVideo(video) {
+    if (video.dataset.asEnhanced === "true") return;
+    video.dataset.asEnhanced = "true";
+
+    const label = video.getAttribute("aria-label") || "Video";
+    const cues = parseCues(video);
+    let speedIdx = 0;
+    let isScrubbing = false;
+    let fsIdleTimer = null;
+    let cueTicks = [];
+
+    // Build wrapper
+    const wrap = document.createElement("div");
+    wrap.className = "as-player is-paused";
+    wrap.setAttribute("role", "region");
+    wrap.setAttribute("aria-label", `${label} video player`);
+    wrap.tabIndex = 0;
+
+    const stage = document.createElement("div");
+    stage.className = "as-player-stage";
+
+    const centerBtn = makeBtn("as-player-center-btn", `Play ${label}`, "bi-play-fill");
+    const spinner = document.createElement("div");
+    spinner.className = "as-player-spinner";
+    spinner.setAttribute("aria-hidden", "true");
+
+    // External docked bar
+    const bar = document.createElement("div");
+    bar.className = "as-player-bar";
+
+    const trackRow = document.createElement("div");
+    trackRow.className = "as-player-track-row";
+
+    const track = document.createElement("div");
+    track.className = "as-player-track";
+    track.setAttribute("role", "slider");
+    track.setAttribute("aria-label", "Seek");
+    track.setAttribute("aria-valuemin", "0");
+    track.setAttribute("aria-valuemax", "0");
+    track.setAttribute("aria-valuenow", "0");
+    track.setAttribute("aria-valuetext", "00:00");
+    track.tabIndex = 0;
+
+    const rail = document.createElement("div");
+    rail.className = "as-player-rail";
+    const bufferEl = document.createElement("div");
+    bufferEl.className = "as-player-buffer";
+    const progressEl = document.createElement("div");
+    progressEl.className = "as-player-progress";
+    const cuesLayer = document.createElement("div");
+    cuesLayer.className = "as-player-cues";
+    const thumb = document.createElement("div");
+    thumb.className = "as-player-thumb";
+
+    rail.append(bufferEl, progressEl, cuesLayer, thumb);
+    track.appendChild(rail);
+
+    const hairlineExpandBtn = makeBtn(
+      "as-player-hairline-expand",
+      "Show player controls (H)",
+      "bi-chevron-bar-down"
+    );
+    hairlineExpandBtn.setAttribute("aria-expanded", "false");
+    trackRow.append(track, hairlineExpandBtn);
+
+    // Controls row (collapsible into hairline)
+    const controlsWrap = document.createElement("div");
+    controlsWrap.className = "as-player-controls-wrap";
+    const controlsRow = document.createElement("div");
+    controlsRow.className = "as-player-controls-row";
+
+    const left = document.createElement("div");
+    left.className = "as-player-left";
+    const playBtn = makeBtn("as-player-btn as-player-play-btn", "Play (Space)", "bi-play-fill");
+    const timeEl = document.createElement("span");
+    timeEl.className = "as-player-time";
+    const curEl = document.createElement("span");
+    curEl.className = "as-player-cur";
+    curEl.textContent = "00:00";
+    const sepEl = document.createElement("span");
+    sepEl.className = "as-player-time-sep";
+    sepEl.textContent = " / ";
+    const durEl = document.createElement("span");
+    durEl.className = "as-player-dur";
+    durEl.textContent = "--:--";
+    timeEl.append(curEl, sepEl, durEl);
+
+    const cueChip = document.createElement("button");
+    cueChip.type = "button";
+    cueChip.className = "as-player-cue-chip";
+    cueChip.title = "Jump to next scripted timestamp";
+
+    left.append(playBtn, timeEl, cueChip);
+
+    const right = document.createElement("div");
+    right.className = "as-player-right";
+    const loopBtn = makeBtn("as-player-btn as-player-loop-btn", "Loop (L)", "bi-repeat");
+    loopBtn.setAttribute("aria-pressed", "false");
+
+    const speedBtn = makeBtn("as-player-btn as-player-speed-btn", "Playback speed (S)", null);
+    speedBtn.textContent = "1×";
+
+    const muteBtn = makeBtn("as-player-btn as-player-mute-btn", "Mute (M)", "bi-volume-up-fill");
+    muteBtn.setAttribute("aria-pressed", "false");
+
+    const hairlineBtn = makeBtn(
+      "as-player-btn as-player-hairline-btn",
+      "Collapse to hairline progress (H)",
+      "bi-chevron-bar-up"
+    );
+    hairlineBtn.setAttribute("aria-pressed", "false");
+
+    const fsBtn = makeBtn("as-player-btn as-player-fs-btn", "Fullscreen (F)", "bi-arrows-fullscreen");
+
+    right.append(loopBtn, speedBtn, muteBtn, hairlineBtn, fsBtn);
+    controlsRow.append(left, right);
+    controlsWrap.appendChild(controlsRow);
+    bar.append(trackRow, controlsWrap);
+
+    // Mount wrapper around <video>
+    video.parentNode.insertBefore(wrap, video);
+    stage.append(video, spinner, centerBtn);
+    wrap.append(stage, bar);
+    video.removeAttribute("controls");
+    allPlayers.push(video);
+
+    function setIcon(btn, iconClass) {
+      const i = btn.querySelector("i");
+      if (i) i.className = `bi ${iconClass}`;
+    }
+
+    function updateProgressUI() {
+      const dur = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 0;
+      const cur = Number.isFinite(video.currentTime) ? video.currentTime : 0;
+      const pct = dur > 0 ? Math.max(0, Math.min(100, (cur / dur) * 100)) : 0;
+
+      progressEl.style.width = `${pct}%`;
+      thumb.style.left = `${pct}%`;
+      curEl.textContent = fmtTime(cur);
+      durEl.textContent = dur > 0 ? fmtTime(dur) : "--:--";
+      track.setAttribute("aria-valuemax", dur > 0 ? String(Math.round(dur)) : "0");
+      track.setAttribute("aria-valuenow", String(Math.round(cur)));
+      track.setAttribute("aria-valuetext", dur > 0 ? `${fmtTime(cur)} of ${fmtTime(dur)}` : fmtTime(cur));
+
+      if (dur > 0 && video.buffered && video.buffered.length > 0) {
+        const end = video.buffered.end(video.buffered.length - 1);
+        bufferEl.style.width = `${Math.max(0, Math.min(100, (end / dur) * 100))}%`;
+      }
+
+      if (cueTicks.length > 0) {
+        let activeIdx = -1;
+        cueTicks.forEach((entry, idx) => {
+          const passed = cur + 0.08 >= entry.cue.t;
+          if (passed) activeIdx = idx;
+          entry.el.classList.toggle("is-active", false);
+        });
+        if (activeIdx >= 0) {
+          cueTicks[activeIdx].el.classList.add("is-active");
+          const active = cueTicks[activeIdx].cue;
+          cueChip.textContent = active.label;
+          cueChip.title = `${active.label} · ${fmtTime(active.t)} (script landmark) — click for next`;
+        } else {
+          const first = cueTicks[0].cue;
+          cueChip.textContent = `${cueTicks.length} cues`;
+          cueChip.title = `Jump to ${first.label} · ${fmtTime(first.t)} (script landmark)`;
+        }
+      }
+    }
+
+    function renderCueTicks() {
+      cuesLayer.textContent = "";
+      cueTicks = [];
+      const dur = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 0;
+      if (dur <= 0 || cues.length === 0) {
+        cueChip.classList.remove("is-visible");
+        return;
+      }
+      cues.forEach((cue) => {
+        if (cue.t >= dur) return;
+        const pct = (cue.t / dur) * 100;
+        const tick = document.createElement("button");
+        tick.type = "button";
+        tick.className = "as-player-cue-tick";
+        tick.style.left = `${pct}%`;
+        const summary = cue.text ? ` — ${cue.text}` : "";
+        const tip = `${cue.label} · ${fmtTime(cue.t)} (script landmark)${summary}`;
+        tick.title = tip;
+        tick.setAttribute("aria-label", `Jump to ${cue.label} at ${fmtTime(cue.t)}`);
+        tick.addEventListener("pointerdown", (e) => e.stopPropagation());
+        tick.addEventListener("click", (e) => {
+          e.stopPropagation();
+          video.currentTime = cue.t;
+          updateProgressUI();
+          if (video.paused && video.ended) {
+            video.play().catch(() => {});
+          }
+        });
+        cuesLayer.appendChild(tick);
+        cueTicks.push({ cue, el: tick });
+      });
+      if (cueTicks.length > 0) {
+        cueChip.classList.add("is-visible");
+      }
+      updateProgressUI();
+    }
+
+    function syncPlayState() {
+      const playing = !video.paused && !video.ended;
+      wrap.classList.toggle("is-playing", playing);
+      wrap.classList.toggle("is-paused", !playing);
+      wrap.classList.toggle("is-ended", video.ended);
+      if (playing) {
+        wrap.classList.add("has-started");
+        setIcon(playBtn, "bi-pause-fill");
+        playBtn.setAttribute("aria-label", "Pause (Space)");
+        playBtn.title = "Pause (Space)";
+        setIcon(centerBtn, "bi-pause-fill");
+      } else if (video.ended) {
+        setIcon(playBtn, "bi-arrow-counterclockwise");
+        playBtn.setAttribute("aria-label", "Replay (Space)");
+        playBtn.title = "Replay (Space)";
+        setIcon(centerBtn, "bi-arrow-counterclockwise");
+        centerBtn.setAttribute("aria-label", `Replay ${label}`);
+      } else {
+        setIcon(playBtn, "bi-play-fill");
+        playBtn.setAttribute("aria-label", "Play (Space)");
+        playBtn.title = "Play (Space)";
+        setIcon(centerBtn, "bi-play-fill");
+        centerBtn.setAttribute("aria-label", `Play ${label}`);
+      }
+      if (!playing) {
+        wrap.classList.remove("is-fs-idle");
+        clearTimeout(fsIdleTimer);
+      } else {
+        bumpFsIdle();
+      }
+    }
+
+    function togglePlay() {
+      if (video.paused || video.ended) {
+        if (video.ended) video.currentTime = 0;
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    }
+
+    function toggleMute() {
+      video.muted = !video.muted;
+      const muted = video.muted || video.volume === 0;
+      setIcon(muteBtn, muted ? "bi-volume-mute-fill" : "bi-volume-up-fill");
+      muteBtn.classList.toggle("is-active", muted);
+      muteBtn.setAttribute("aria-pressed", String(muted));
+      muteBtn.setAttribute("aria-label", muted ? "Unmute (M)" : "Mute (M)");
+      muteBtn.title = muted ? "Unmute (M)" : "Mute (M)";
+    }
+
+    function toggleLoop() {
+      video.loop = !video.loop;
+      loopBtn.classList.toggle("is-active", video.loop);
+      loopBtn.setAttribute("aria-pressed", String(video.loop));
+      loopBtn.title = video.loop ? "Loop on (L)" : "Loop off (L)";
+    }
+
+    function cycleSpeed() {
+      speedIdx = (speedIdx + 1) % SPEEDS.length;
+      const rate = SPEEDS[speedIdx];
+      video.playbackRate = rate;
+      speedBtn.textContent = `${rate}×`;
+      speedBtn.classList.toggle("is-active", rate !== 1);
+      speedBtn.title = `Playback speed: ${rate}× (S)`;
+    }
+
+    function setHairline(enabled) {
+      wrap.classList.toggle("is-hairline", enabled);
+      hairlineBtn.setAttribute("aria-pressed", String(enabled));
+      hairlineExpandBtn.setAttribute("aria-expanded", String(!enabled));
+      bumpFsIdle();
+    }
+
+    function toggleFullscreen() {
+      const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+      if (fsEl === wrap) {
+        if (document.exitFullscreen) document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        return;
+      }
+      if (wrap.requestFullscreen) {
+        wrap.requestFullscreen().catch(() => {
+          if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+        });
+      } else if (wrap.webkitRequestFullscreen) {
+        wrap.webkitRequestFullscreen();
+      } else if (video.webkitEnterFullscreen) {
+        video.webkitEnterFullscreen();
+      }
+    }
+
+    function bumpFsIdle() {
+      wrap.classList.remove("is-fs-idle");
+      clearTimeout(fsIdleTimer);
+      const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+      if (fsEl === wrap && !video.paused && !video.ended) {
+        fsIdleTimer = setTimeout(() => {
+          wrap.classList.add("is-fs-idle");
+        }, 2400);
+      }
+    }
+
+    function seekFromClientX(clientX) {
+      const dur = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 0;
+      if (dur <= 0) return;
+      const rect = rail.getBoundingClientRect();
+      if (rect.width <= 0) return;
+      const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+      video.currentTime = ratio * dur;
+      updateProgressUI();
+    }
+
+    // Events: playback
+    centerBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      togglePlay();
+    });
+    video.addEventListener("click", () => togglePlay());
+    playBtn.addEventListener("click", () => togglePlay());
+    muteBtn.addEventListener("click", () => toggleMute());
+    loopBtn.addEventListener("click", () => toggleLoop());
+    speedBtn.addEventListener("click", () => cycleSpeed());
+    hairlineBtn.addEventListener("click", () => setHairline(true));
+    hairlineExpandBtn.addEventListener("click", () => setHairline(false));
+    fsBtn.addEventListener("click", () => toggleFullscreen());
+
+    cueChip.addEventListener("click", () => {
+      if (cueTicks.length === 0) return;
+      const cur = video.currentTime || 0;
+      const next = cueTicks.find((entry) => entry.cue.t > cur + 0.25) || cueTicks[0];
+      video.currentTime = next.cue.t;
+      updateProgressUI();
+    });
+
+    // Events: scrubbing with pointer capture
+    track.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0 && e.pointerType === "mouse") return;
+      isScrubbing = true;
+      wrap.classList.add("is-scrubbing");
+      if (track.setPointerCapture) track.setPointerCapture(e.pointerId);
+      seekFromClientX(e.clientX);
+    });
+    track.addEventListener("pointermove", (e) => {
+      if (!isScrubbing) return;
+      seekFromClientX(e.clientX);
+    });
+    function endScrub(e) {
+      if (!isScrubbing) return;
+      isScrubbing = false;
+      wrap.classList.remove("is-scrubbing");
+      if (track.releasePointerCapture && e.pointerId != null) {
+        try { track.releasePointerCapture(e.pointerId); } catch {}
+      }
+    }
+    track.addEventListener("pointerup", endScrub);
+    track.addEventListener("pointercancel", endScrub);
+
+    // Events: video lifecycle
+    video.addEventListener("play", () => {
+      allPlayers.forEach((other) => {
+        if (other !== video && !other.paused) other.pause();
+      });
+      syncPlayState();
+    });
+    video.addEventListener("pause", syncPlayState);
+    video.addEventListener("ended", syncPlayState);
+    video.addEventListener("waiting", () => wrap.classList.add("is-buffering"));
+    video.addEventListener("playing", () => wrap.classList.remove("is-buffering"));
+    video.addEventListener("canplay", () => wrap.classList.remove("is-buffering"));
+    video.addEventListener("loadedmetadata", renderCueTicks);
+    video.addEventListener("durationchange", renderCueTicks);
+    video.addEventListener("timeupdate", () => {
+      if (!isScrubbing) updateProgressUI();
+    });
+    video.addEventListener("progress", updateProgressUI);
+    video.addEventListener("seeked", updateProgressUI);
+
+    // Fullscreen icon sync & idle fade
+    function syncFs() {
+      const inFs = (document.fullscreenElement || document.webkitFullscreenElement) === wrap;
+      setIcon(fsBtn, inFs ? "bi-fullscreen-exit" : "bi-arrows-fullscreen");
+      fsBtn.setAttribute("aria-label", inFs ? "Exit fullscreen (F)" : "Fullscreen (F)");
+      fsBtn.title = inFs ? "Exit fullscreen (F)" : "Fullscreen (F)";
+      bumpFsIdle();
+    }
+    document.addEventListener("fullscreenchange", syncFs);
+    document.addEventListener("webkitfullscreenchange", syncFs);
+    wrap.addEventListener("pointermove", bumpFsIdle);
+    wrap.addEventListener("pointerdown", bumpFsIdle);
+
+    // Keyboard shortcuts when focus is inside .as-player
+    wrap.addEventListener("keydown", (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const key = e.key.toLowerCase();
+      const onButton = e.target.closest("button");
+      if ((key === " " || key === "enter") && onButton) return;
+      if (key === " " || key === "k") {
+        e.preventDefault();
+        togglePlay();
+      } else if (key === "arrowleft") {
+        e.preventDefault();
+        video.currentTime = Math.max(0, (video.currentTime || 0) - (e.shiftKey ? 5 : 2));
+        updateProgressUI();
+      } else if (key === "arrowright") {
+        e.preventDefault();
+        const dur = Number.isFinite(video.duration) ? video.duration : Infinity;
+        video.currentTime = Math.min(dur, (video.currentTime || 0) + (e.shiftKey ? 5 : 2));
+        updateProgressUI();
+      } else if (key === "m") {
+        e.preventDefault();
+        toggleMute();
+      } else if (key === "f") {
+        e.preventDefault();
+        toggleFullscreen();
+      } else if (key === "l") {
+        e.preventDefault();
+        toggleLoop();
+      } else if (key === "s") {
+        e.preventDefault();
+        cycleSpeed();
+      } else if (key === "h") {
+        e.preventDefault();
+        setHairline(!wrap.classList.contains("is-hairline"));
+      }
+    });
+
+    // If metadata was already cached before listener attached
+    if (video.readyState >= 1) {
+      renderCueTicks();
+    } else {
+      updateProgressUI();
+    }
+    syncPlayState();
+  }
+
+  function initPlayers() {
+    document
+      .querySelectorAll(".auteur-card-player video, .reference-player video")
+      .forEach(enhanceVideo);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initPlayers);
+  } else {
+    initPlayers();
+  }
+})();
 </script>

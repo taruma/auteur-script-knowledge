@@ -1339,3 +1339,501 @@ body.quarto-dark .auteur-modal-text, .quarto-dark .auteur-modal-text {
     padding-left: .6rem;
   }
 }
+
+/* ==========================================================================
+   Custom Auteur Video Player (.as-player)
+   External docked control bar (toggleable to hairline) for MP4 footage.
+   ========================================================================== */
+.as-player {
+  --asp-rule: var(--card-rule, rgba(15, 23, 42, .16));
+  --asp-rule-soft: var(--card-rule-soft, rgba(15, 23, 42, .09));
+  --asp-subtle: var(--card-subtle, rgba(15, 23, 42, .04));
+  --asp-muted: var(--card-muted, #526072);
+  --asp-accent: var(--card-accent, #1d4ed8);
+  --asp-fg: var(--bs-body-color, #0f172a);
+  --asp-track-bg: rgba(15, 23, 42, .14);
+  --asp-buffer-bg: rgba(15, 23, 42, .22);
+  --asp-cue-bg: #d97706;
+  --asp-radius: .5rem;
+  position: relative;
+  width: 100%;
+  outline: none;
+}
+.quarto-dark .as-player {
+  --asp-rule: var(--card-rule, rgba(226, 232, 240, .2));
+  --asp-rule-soft: var(--card-rule-soft, rgba(226, 232, 240, .1));
+  --asp-subtle: var(--card-subtle, rgba(255, 255, 255, .06));
+  --asp-muted: var(--card-muted, #a6b4c8);
+  --asp-accent: var(--card-accent, #60a5fa);
+  --asp-fg: var(--bs-body-color, #f1f5f9);
+  --asp-track-bg: rgba(226, 232, 240, .18);
+  --asp-buffer-bg: rgba(226, 232, 240, .28);
+  --asp-cue-bg: #fbbf24;
+}
+.reference-player .as-player {
+  --asp-radius: .65rem;
+}
+
+.as-player-stage {
+  position: relative;
+  width: 100%;
+  border-radius: var(--asp-radius);
+  overflow: hidden;
+  background: #000;
+  line-height: 0;
+}
+.as-player-stage video {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  background: #000;
+  cursor: pointer;
+}
+
+/* Centered play / replay overlay button */
+.as-player-center-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, .6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 1.45rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .35);
+  transition: opacity .2s ease, transform .18s ease, background .18s ease, border-color .18s ease;
+}
+.as-player-center-btn i {
+  display: block;
+  line-height: 1;
+}
+.as-player-center-btn i.bi-play-fill {
+  margin-left: 3px;
+}
+.as-player-center-btn:hover {
+  background: rgba(15, 23, 42, .78);
+  border-color: rgba(255, 255, 255, .52);
+  transform: translate(-50%, -50%) scale(1.06);
+}
+.as-player-center-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.as-player.is-playing .as-player-center-btn,
+.as-player.is-buffering .as-player-center-btn {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(.92);
+}
+.as-player.is-paused.has-started .as-player-center-btn {
+  width: 48px;
+  height: 48px;
+  font-size: 1.25rem;
+  opacity: .9;
+}
+
+/* Subtle buffering spinner */
+.as-player-spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 9999px;
+  border: 2.5px solid rgba(255, 255, 255, .28);
+  border-top-color: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .15s ease;
+}
+.as-player.is-buffering .as-player-spinner {
+  opacity: 1;
+  animation: as-player-spin .8s linear infinite;
+}
+@keyframes as-player-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Docked external control bar */
+.as-player-bar {
+  margin-top: .42rem;
+  display: flex;
+  flex-direction: column;
+  gap: .28rem;
+  transition: margin-top .18s ease, gap .18s ease;
+}
+.as-player.is-hairline .as-player-bar {
+  margin-top: .3rem;
+  gap: 0;
+}
+
+/* Scrub track row */
+.as-player-track-row {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+}
+.as-player-track {
+  position: relative;
+  flex: 1 1 auto;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+.as-player-rail {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--asp-track-bg);
+  overflow: visible;
+  transition: height .15s ease;
+}
+.as-player.is-hairline .as-player-rail {
+  height: 3px;
+}
+.as-player.is-hairline .as-player-track:hover .as-player-rail,
+.as-player.is-hairline .as-player-track:focus-visible .as-player-rail {
+  height: 5px;
+}
+.as-player-buffer {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  border-radius: 9999px;
+  background: var(--asp-buffer-bg);
+  pointer-events: none;
+}
+.as-player-progress {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  border-radius: 9999px;
+  background: var(--asp-accent);
+  pointer-events: none;
+}
+.as-player-thumb {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  background: var(--asp-accent);
+  box-shadow: 0 0 0 2px var(--bs-body-bg, #fff), 0 1px 4px rgba(0, 0, 0, .24);
+  transform: translate(-50%, -50%) scale(.75);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .14s ease, transform .14s ease;
+}
+.as-player-track:hover .as-player-thumb,
+.as-player-track:focus-visible .as-player-thumb,
+.as-player.is-scrubbing .as-player-thumb {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+.as-player-track:focus-visible {
+  outline: none;
+}
+.as-player-track:focus-visible .as-player-rail {
+  box-shadow: 0 0 0 2px var(--asp-accent);
+}
+
+/* Script timestamp cue ticks (only rendered when script contains timestamps) */
+.as-player-cues {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.as-player-cue-tick {
+  position: absolute;
+  top: 50%;
+  width: 2.5px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: var(--asp-cue-bg);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 0 0 1.5px var(--bs-body-bg, #fff);
+  transition: transform .12s ease, background .12s ease;
+}
+.as-player-cue-tick::before {
+  content: "";
+  position: absolute;
+  inset: -6px -5px;
+}
+.as-player-cue-tick:hover,
+.as-player-cue-tick:focus-visible {
+  transform: translate(-50%, -50%) scaleX(1.35) scaleY(1.2);
+  outline: none;
+}
+.as-player-cue-tick.is-active {
+  background: var(--asp-accent);
+  height: 12px;
+}
+.as-player.is-hairline .as-player-cue-tick {
+  height: 7px;
+  width: 2px;
+}
+
+/* Controls row (collapses smoothly in hairline mode) */
+.as-player-controls-wrap {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition: grid-template-rows .2s ease, opacity .16s ease;
+}
+.as-player.is-hairline .as-player-controls-wrap {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  pointer-events: none;
+}
+.as-player-controls-row {
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .35rem .5rem;
+  min-height: 0;
+}
+.as-player-left,
+.as-player-right {
+  display: flex;
+  align-items: center;
+  gap: .15rem;
+  min-width: 0;
+}
+.as-player-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 .32rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--asp-muted);
+  font: 500 .78rem/1 var(--as-font-sans);
+  cursor: pointer;
+  transition: background .14s ease, color .14s ease;
+}
+.as-player-btn i {
+  font-size: .92rem;
+  line-height: 1;
+  display: block;
+}
+.as-player-btn:hover {
+  background: var(--asp-subtle);
+  color: var(--asp-fg);
+}
+.as-player-btn:focus-visible {
+  outline: 2px solid var(--asp-accent);
+  outline-offset: 1px;
+}
+.as-player-btn.is-active {
+  color: var(--asp-accent);
+  background: var(--asp-subtle);
+}
+.as-player-play-btn {
+  color: var(--asp-fg);
+}
+.as-player-speed-btn {
+  font-family: var(--as-font-mono);
+  font-size: .72rem;
+  font-variant-numeric: tabular-nums;
+  padding: 0 .38rem;
+}
+.as-player-time {
+  margin-left: .12rem;
+  font: 500 .73rem/1 var(--as-font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--asp-muted);
+  white-space: nowrap;
+  user-select: none;
+}
+.as-player-time-sep,
+.as-player-dur {
+  opacity: .75;
+}
+.as-player-cue-chip {
+  display: none;
+  margin-left: .35rem;
+  padding: .12rem .36rem;
+  border: 1px solid var(--asp-rule);
+  border-radius: 4px;
+  background: transparent;
+  font: 600 .67rem/1.1 var(--as-font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--asp-cue-bg);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color .14s ease, color .14s ease, background .14s ease;
+}
+.as-player-cue-chip.is-visible {
+  display: inline-flex;
+  align-items: center;
+}
+.as-player-cue-chip:hover {
+  border-color: var(--asp-accent);
+  color: var(--asp-accent);
+  background: var(--asp-subtle);
+}
+
+/* Hairline expand button (only shown when collapsed to hairline) */
+.as-player-hairline-expand {
+  display: none;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--asp-muted);
+  opacity: .6;
+  cursor: pointer;
+  transition: opacity .15s ease, color .15s ease, background .15s ease;
+}
+.as-player.is-hairline .as-player-hairline-expand {
+  display: inline-flex;
+}
+.as-player-hairline-expand:hover,
+.as-player-hairline-expand:focus-visible {
+  opacity: 1;
+  color: var(--asp-fg);
+  background: var(--asp-subtle);
+  outline: none;
+}
+
+/* Portrait compact spacing (e.g. Edges in the Wind) */
+.auteur-card.is-portrait .as-player-btn,
+.reference-player.portrait .as-player-btn {
+  min-width: 22px;
+  height: 24px;
+  padding: 0 .2rem;
+}
+.auteur-card.is-portrait .as-player-btn i,
+.reference-player.portrait .as-player-btn i {
+  font-size: .84rem;
+}
+.auteur-card.is-portrait .as-player-time,
+.reference-player.portrait .as-player-time {
+  font-size: .68rem;
+}
+.auteur-card.is-portrait .as-player-speed-btn,
+.reference-player.portrait .as-player-speed-btn {
+  font-size: .67rem;
+  padding: 0 .24rem;
+}
+.reference-list .reference-player.portrait .as-player-time-sep,
+.reference-list .reference-player.portrait .as-player-dur {
+  display: none;
+}
+.reference-list .reference-player.portrait .as-player-left,
+.reference-list .reference-player.portrait .as-player-right {
+  gap: 0;
+}
+.reference-list .reference-player.portrait .as-player-loop-btn {
+  display: none;
+}
+
+/* Fullscreen mode: keeps custom bar & hairline toggle intact */
+.as-player:fullscreen,
+.as-player:-webkit-full-screen {
+  --asp-fg: #f8fafc;
+  --asp-muted: #cbd5e1;
+  --asp-subtle: rgba(255, 255, 255, .14);
+  --asp-track-bg: rgba(255, 255, 255, .24);
+  --asp-buffer-bg: rgba(255, 255, 255, .36);
+  --asp-accent: #60a5fa;
+  --asp-cue-bg: #fbbf24;
+  --asp-rule: rgba(255, 255, 255, .24);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+}
+.as-player:fullscreen .as-player-stage,
+.as-player:-webkit-full-screen .as-player-stage {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0;
+  height: 100%;
+}
+.as-player:fullscreen .as-player-stage video,
+.as-player:-webkit-full-screen .as-player-stage video {
+  width: auto;
+  height: auto;
+  max-width: 100vw;
+  max-height: 100vh;
+  aspect-ratio: auto !important;
+  object-fit: contain;
+}
+.as-player:fullscreen .as-player-bar,
+.as-player:-webkit-full-screen .as-player-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin-top: 0;
+  padding: .65rem 1.25rem .85rem;
+  background: linear-gradient(to top, rgba(2, 6, 23, .88), rgba(2, 6, 23, .45) 75%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: opacity .25s ease;
+}
+.as-player:fullscreen.is-hairline .as-player-bar,
+.as-player:-webkit-full-screen.is-hairline .as-player-bar {
+  padding: .35rem 1rem .45rem;
+  background: rgba(2, 6, 23, .42);
+}
+.as-player:fullscreen.is-fs-idle .as-player-bar,
+.as-player:-webkit-full-screen.is-fs-idle .as-player-bar {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Reduced motion & touch polish */
+@media (max-width: 575px) {
+  .as-player-btn {
+    min-width: 30px;
+    height: 30px;
+  }
+  .as-player-track {
+    height: 22px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .as-player *,
+  .as-player-controls-wrap,
+  .as-player-bar {
+    transition: none !important;
+    animation: none !important;
+  }
+}

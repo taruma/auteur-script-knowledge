@@ -1,4 +1,6 @@
 -- The gallery, script pages and guides share the sources in scripts/_metadata.yml.
+local dir = debug.getinfo(1, "S").source:sub(2):match("(.*[/\\])") or ""
+local card_core = dofile(dir .. "card-core.lua")
 local cached_footage = nil
 
 local function attr(value)
@@ -77,9 +79,11 @@ return {
       local seconds = kwarg(kwargs, "start")
       assert(seconds:match("^%d*$"), "Expected a start time in seconds for " .. id)
       local src = attr(clip.src) .. (seconds ~= "" and ("#t=" .. seconds) or "")
+      local cues_json = card_core.extract_cues_json_for_footage(id)
+      local cues_attr = cues_json and (' data-as-cues="' .. attr(cues_json) .. '"') or ""
       player = string.format(
-        '<video aria-label="%s" controls playsinline preload="none" poster="%s" src="%s"></video>',
-        title, attr(poster), src)
+        '<video aria-label="%s" controls playsinline preload="none" poster="%s" src="%s"%s></video>',
+        title, attr(poster), src, cues_attr)
     end
 
     local classes = { "reference-player" }

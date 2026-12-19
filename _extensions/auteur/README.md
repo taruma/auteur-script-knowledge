@@ -14,8 +14,8 @@ For authoring examples and the full selector reference, see [`docs/auteur-card-g
 | `card-core.lua` | Shared Lua engine for the unified Auteur Card (`M.render(opts)`). |
 | `auteur-card.lua` | Thin Pandoc filter forwarding fenced ```` ```{.auteur-card ...} ```` blocks to `card-core.lua`. |
 | `auteur-card-shortcode.lua` | Thin Quarto shortcode forwarding `{{< auteur-card id ... >}}` calls to `card-core.lua`. |
-| `auteur.css` | Light/dark styles for the script reader, excerpts, and `.auteur-card` components. |
-| `controls.html` | Event-delegated JavaScript powering toggles, modals, and clipboard copy. |
+| `auteur.css` | Light/dark styles for the script reader, excerpts, `.auteur-card` components, and `.as-player` custom video player. |
+| `controls.html` | Event-delegated JavaScript powering toggles, modals, clipboard copy, and the `.as-player` MP4 enhancer. |
 
 ## Data flow (`card-core.lua`)
 
