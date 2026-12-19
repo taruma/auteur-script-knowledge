@@ -48,6 +48,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 #### Fixed
 
 - Updated the custom MP4 player (`.as-player`) fullscreen rule so videos scale to fill the screen while preserving aspect ratio, instead of staying capped at their native pixel resolution.
+- Styled plain-text and untyped fenced code blocks with a matching rounded container (subtle background, border, shadow, and padding) in both light and dark themes so they visually separate from surrounding prose like syntax-highlighted blocks.
 
 ---
 

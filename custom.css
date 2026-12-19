@@ -125,6 +125,27 @@ body.quarto-dark div.sourceCode, body.quarto-dark pre.sourceCode,
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
+/* Plain-text and untyped fenced code blocks (match .sourceCode container) */
+pre.text,
+main pre:not(.sourceCode):not([class*="auteur-"]) {
+  background-color: rgba(233, 236, 239, 0.65);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+  padding: 0.7rem 0.95rem;
+  margin: 1rem 0 1.25rem 0;
+  line-height: 1.55;
+}
+
+body.quarto-dark pre.text,
+.quarto-dark pre.text,
+body.quarto-dark main pre:not(.sourceCode):not([class*="auteur-"]),
+.quarto-dark main pre:not(.sourceCode):not([class*="auteur-"]) {
+  background-color: rgba(50, 57, 74, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
 /* Callouts modernizing */
 .callout {
   border-radius: 8px !important;
