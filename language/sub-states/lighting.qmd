@@ -16,7 +16,7 @@ The source can stay fixed while the shadow on the subject changes. Editing this 
 
 At `S3.4` Mark drops below the glow from the window. In [`S8.5`](../../scripts/where-the-room-breaks.qmd#auteur-1-S8.5) a wave crest shadows him. At [`S9.4`](../../scripts/where-the-room-breaks.qmd#auteur-1-S9.4) the low sun catches spray in the lens. All three are changes in the image. A different thing moves each time.
 
-{{< footage where-the-room-breaks caption="**Where the Room Breaks** — watch the shadow deepen below the window (`S3.4`), the wave crest overhead (`S8.5`), and low sun flaring through spray (`S9.4`)." anchor="auteur-1-S3.4" >}}
+{{< auteur-card where-the-room-breaks select="EXECUTION[3.4,8.5,9.4]" subtitle="Three light states across the storm" caption="Watch the shadow deepen below the window (`S3.4`), the wave crest overhead (`S8.5`), and low sun flaring through spray (`S9.4`)." anchor="auteur-1-S3.4" >}}
 
 Try identifying the source of illumination, what passes between it and the subject, and which surface shows the change. You may find the same lighting setup can carry several distinct moments.
 

@@ -36,7 +36,7 @@ The temptation when checking a scene is to fix the first suspicious thing. Resis
 
 **Decision.** Keep the gap during `S9`. The interruption gives Robert a reason to take so long over a sip. If the bottle’s return feels surprising, try holding the frozen gesture a little longer at `S8.7`. A new insert of the bottle would be a much bigger change.
 
-{{< footage halfway-up caption="**Halfway Up** — compare the 5-lens review against Robert’s bottle lift (`S8.1–S8.3`), Mark’s off-screen breath (`S8.5`), and the return to the cage (`S10.4–S10.5`)." anchor="auteur-1-S8.1" >}}
+{{< auteur-card halfway-up select="EXECUTION[8.1-3,8.5,10.4-5]" subtitle="Key beats for the five-lens review" caption="Compare the five-lens review against Robert’s bottle lift (`S8.1–S8.3`), Mark’s off-screen breath (`S8.5`), and the return to the cage (`S10.4–S10.5`)." anchor="auteur-1-S8.1" >}}
 
 This is one plausible reading of the script. A reviewer can defend a different cut by explaining what it lets the audience notice.
 

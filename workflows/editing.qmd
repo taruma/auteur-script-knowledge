@@ -12,7 +12,7 @@ Imagine asking for a version of [*The Meridian Vault*](../scripts/the-meridian-v
 
 Camera 01 sees the fireballs. Camera 02 finds Dave. His palms hit the ground, the air ripples, and the room reacts. Two of the nine instructions in this line are marked `[VFX]`.
 
-{{< footage the-meridian-vault caption="**The Meridian Vault** — watch the full effects pass (`S2` fireballs, shockwave, boom, and `S13` aftermath) before comparing the filtered copies below." anchor="auteur-1-S2.1" >}}
+{{< auteur-card the-meridian-vault select="EXECUTION[2,13]" subtitle="Full effects pass before filtering" caption="Watch the full effects pass (`S2` fireballs, shockwave, boom, and `S13` aftermath) before comparing the filtered copies below." anchor="auteur-1-S2.1" >}}
 
 ### 1. Remove labels {#sec-strip}
 

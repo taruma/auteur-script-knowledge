@@ -12,7 +12,7 @@ In [*Edges in the Wind*](../../scripts/edges-in-the-wind.qmd), the skater can mo
 
 At [`S7`](../../scripts/edges-in-the-wind.qmd#auteur-1-S7.1) the camera sweeps around a skater, the skater turns in midair and the blades meet the ice. The source describes those movements at their own pace.
 
-{{< footage edges-in-the-wind caption="**Edges in the Wind** — watch the sweep and midair turn (`S7`) alongside the pace of the skater and the blade sound." anchor="auteur-1-S7.1" >}}
+{{< auteur-card edges-in-the-wind select="EXECUTION[7]" subtitle="Midair turn and blade pace" caption="Watch the sweep and midair turn (`S7`) alongside the pace of the skater and the blade sound." anchor="auteur-1-S7.1" >}}
 
 Try a thought experiment. Keep the hop exactly as performed. Stretch only the time the audience spends watching the turn. The landing scrape now has a choice of its own. Does it stretch with the picture, stay sharp at contact, or arrive early?
 

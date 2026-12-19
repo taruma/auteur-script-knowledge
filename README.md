@@ -37,11 +37,7 @@ The checker reads the catalog and uses the checkout's core to compare text, addr
 
 The [gallery](scripts/overview.qmd) and script pages share sources in [scripts/_metadata.yml](scripts/_metadata.yml). Use the same shortcode in both places, for example `{{< footage museum-heist >}}`. Mark entries without confirmed footage as *Script only*.
 
-On guide pages, pass `caption` (plus optional `anchor` and `link-label`) to embed the same clip inline with example-specific notes and a link to the source script, for example `{{< footage museum-heist caption="Watch the pullback reveal at S4.4." anchor="auteur-1-S4.3" >}}`. Poster and script links resolve relative to the site root automatically. Each entry carries its canonical `page` path in `scripts/_metadata.yml`.
-
-## Embed a unified Auteur Card
-
-For a centered card combining video, caption, Staging pills, and selectable script slices from `scripts/src/*.txt` (or inline snippets), use `{{< auteur-card ... >}}` or a fenced `.auteur-card` block. See the [author guide](docs/auteur-card-guide.md) for selector syntax and hide/collapse options, and the [extension developer guide](_extensions/auteur/README.md) for architecture and maintenance.
+On guide pages, use `{{< auteur-card ... >}}` (backed by `scripts/src/*.txt`) to embed the clip alongside selectable script slices, Staging toggles, and a **Full script** popup modal. Reference scripts and the gallery intentionally keep `{{< footage ... >}}` separate from the full `.auteur` script block. See the [author guide](docs/auteur-card-guide.md) for selector syntax and hide/collapse options, and the [extension developer guide](_extensions/auteur/README.md) for architecture and maintenance.
 
 For an MP4, match the script ID to `scriptflow_id` in Vector Film’s `extras/clips.yaml`. Set `src` to `base_url` followed by a slash and the URL-encoded `file` value. Copy the matching still from `extras/covers` to `scripts/posters/<script-id>.webp`. Set `portrait: true` for vertical footage. Keep the catalog’s Studio link on the script page.
 

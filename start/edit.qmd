@@ -12,7 +12,7 @@ In [*Museum Heist*](../scripts/museum-heist.qmd), Mark is waiting for a reply. `
 
 Each nonempty line under `[EXECUTION]` is a [Macro-State]{term="macro_state"}. This one is the third. The last [Sub-State]{term="sub_state"} is `S3.3`. The words about the silence occupy their own place.
 
-{{< footage museum-heist caption="**Museum Heist** — watch the expectant pause in `S3` before Mark taps his earpiece and calls out in `S4`." anchor="auteur-1-S3.1" >}}
+{{< auteur-card museum-heist select="EXECUTION[3,4.1-3]" subtitle="The expectant pause before the call" caption="Watch the expectant pause in `S3` before Mark taps his earpiece and calls out in `S4`." anchor="auteur-1-S3.1" >}}
 
 ## Try one change {#sec-try}
 

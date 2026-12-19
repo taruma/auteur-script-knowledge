@@ -22,7 +22,7 @@ Mark says in English (O.S., strained) {Good—} -> <sharp nasal inhale off-frame
 
 The breath occupies its own Sub-State. The two fragments stay attributed to Mark. In [*The Grand Continental*](../../scripts/the-grand-continental.qmd), Rosa narrates over a view of Fiona at `S2.3`. See [dialogue and sound](../../craft/directing.qmd#sec-sound).
 
-{{< footage halfway-up caption="**Halfway Up** — hear Mark’s off-screen breath split his sentence (`S8.4–S8.6`), then compare with his on-screen recovery in `S9`." anchor="auteur-1-S8.4" >}}
+{{< auteur-card halfway-up select="EXECUTION[8.4-6,9]" subtitle="Off-screen split vs. on-screen recovery" caption="Hear Mark’s off-screen breath split his sentence (`S8.4–S8.6`), then compare with his on-screen recovery in `S9`." anchor="auteur-1-S8.4" >}}
 
 ## Read the punctuation as direction {#sec-punctuation}
 

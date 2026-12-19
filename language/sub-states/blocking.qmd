@@ -21,7 +21,7 @@ There are two centers in that line. Dave and the Monolith are both frame-center.
 | Which way is the body turned? | Facing and orientation | We see Dave’s back as he faces the Monolith. |
 | What can we use to find our bearings? | Landmarks | The catwalk and gallery sit on opposite sides. |
 
-{{< footage the-meridian-vault caption="**The Meridian Vault** — track Dave (center MG), the Monolith (center BG), the East Upper Gallery and West Catwalk across the opening (`S1.2`) and return cuts (`S12.2`, `S12.6`)." anchor="auteur-1-S1.2" >}}
+{{< auteur-card the-meridian-vault select="EXECUTION[1.2,12.2,12.6]" subtitle="Spatial landmarks across return cuts" caption="Track Dave (center MG), the Monolith (center BG), the East Upper Gallery, and West Catwalk across the opening (`S1.2`) and return cuts (`S12.2`, `S12.6`)." anchor="auteur-1-S1.2" >}}
 
 At [`S12.2`](../../scripts/the-meridian-vault.qmd#auteur-1-S12.2) the gallery comes back into view. Dave is absent from that placement cue. At `S12.5` the camera changes and `S12.6` places him again. Read just those changes to see what the cut asks the audience to relocate.
 

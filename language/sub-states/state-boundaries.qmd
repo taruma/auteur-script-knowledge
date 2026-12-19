@@ -18,6 +18,6 @@ A [continuity section](../../workflows/continuation.qmd) can describe a connecti
 
 In [*Under the Glass*, Part 2](../../scripts/under-the-glass.qmd#part-2), read the end of `S6` and the beginning of `S7`. Natalie needs two arms to receive Qubit. The keys have just gone into her pocket. You can describe the same condition from either side of the join. At the end of the transfer the keys are stowed. At the beginning of the next movement her hands are available.
 
-{{< footage under-the-glass start=42 caption="**Under the Glass, Part 2** — watch Natalie pocket the keys (`S6`) so both arms are free to receive Qubit (`S7`)." anchor="part-2" link-label="Open Part 2" >}}
+{{< auteur-card under-the-glass part="2" select="EXECUTION[6,7]" subtitle="Clearing hands before the transfer" caption="Watch Natalie pocket the keys (`S6`) so both arms are free to receive Qubit (`S7`)." badge="Open Part 2" >}}
 
 The source achieves this with actions. An explicit boundary could draw a collaborator’s attention to a condition worth checking across two separately written sections. It cannot perform the missing action. If the key ring were still in her palm, someone would need to decide what happens to it.

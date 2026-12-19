@@ -23,7 +23,7 @@ In [*Edges in the Wind*](../../scripts/edges-in-the-wind.qmd), the sound changes
 | `S7.3` | The scrape of two blades | A moment of contact |
 | `S14.3` | Blade hiss disappearing into the wind | Growing distance |
 
-{{< footage edges-in-the-wind caption="**Edges in the Wind** — listen for rhythmic blade taps (`S2.3`), sustained glide tone (`S3.3`), contact scrape (`S7.3`), and the final hiss fading into wind (`S14.3`)." anchor="auteur-1-S14.3" >}}
+{{< auteur-card edges-in-the-wind select="EXECUTION[2.3,3.3,7.3,14.3]" subtitle="Four blade textures across one skate" caption="Listen for rhythmic blade taps (`S2.3`), sustained glide tone (`S3.3`), contact scrape (`S7.3`), and the final hiss fading into wind (`S14.3`)." anchor="auteur-1-S14.3" >}}
 
 The wind doesn’t have to restart each time a blade makes contact. A line can name what has become prominent while the surrounding sound continues. If the audience needs to hear a sound die away, that change can be part of the cue itself.
 

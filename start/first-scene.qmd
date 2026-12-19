@@ -23,7 +23,7 @@ Put `[EXECUTION]` on a line by itself. Underneath, give the moment one line. Her
 
 Camera 02 stays with the riders. The finger moves, the screen makes a sound, Robert speaks, and Mark answers with a gesture. Try the plain-text view. The whole moment fits on one line even when it wraps on a narrow screen.
 
-{{< footage halfway-up caption="**Halfway Up** — watch how `S5`'s phone swipe sits inside the wider climb before Robert reaches for his bottle." anchor="auteur-1-S5.1" >}}
+{{< auteur-card halfway-up select="EXECUTION[5]" subtitle="One gesture inside the wider climb" caption="Watch how `S5`'s phone swipe sits inside the wider climb before Robert reaches for his bottle." anchor="auteur-1-S5.1" >}}
 
 ## Give the gesture a world {#sec-expand}
 

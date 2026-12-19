@@ -12,7 +12,7 @@ Use a short binding in Intent or a separate `[REFERENCES]` section for a collect
 
 In [*Incompleteness*, Part 2](../scripts/incompleteness.qmd#part-2), the first two images represent the two people. Image 3 sets the starting composition. Image 4 supplies the headland and clothing, while 5 and 6 give wardrobe detail. The audio sets cadence and coastal sound without asking for a replay of the prior conversation.
 
-{{< footage no-taste start=43 caption="**Incompleteness, Part 2** — watch the realized headland, wardrobe, light and coastal sound described by the reference bindings." anchor="part-2" link-label="Open Part 2" >}}
+{{< auteur-card incompleteness part="2" select="REFERENCES" subtitle="Reference bindings realized on screen" caption="Watch the realized headland, wardrobe, light, and coastal sound described by the reference bindings." badge="Open Part 2" >}}
 
 Try hiding the references and reading `S1`. You can still picture where Mark stands. Now restore the list. Which details require the actual files? A copied script preserves names and responsibilities. Sharing it does not transfer the assets.
 
