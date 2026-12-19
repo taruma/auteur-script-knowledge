@@ -1,0 +1,211 @@
+:root {
+  --r-background-color: #ffffff;
+  --r-main-font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --r-main-font-size: 27px;
+  --r-main-color: #0f172a;
+  --r-block-margin: 16px;
+  --r-heading-margin: 0 0 16px 0;
+  --r-heading-font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --r-heading-color: #0f172a;
+  --r-heading-line-height: 1.2;
+  --r-heading-letter-spacing: -0.02em;
+  --r-heading-text-transform: none;
+  --r-heading-text-shadow: none;
+  --r-heading-font-weight: 700;
+  --r-heading1-size: 2.15em;
+  --r-heading2-size: 1.45em;
+  --r-heading3-size: 1.05em;
+  --r-heading4-size: 0.96em;
+  --r-code-font: "JetBrains Mono", "Consolas", ui-monospace, monospace;
+  --r-link-color: #059669;
+  --r-link-color-hover: #047857;
+  --r-selection-background-color: #a7f3d0;
+  --r-selection-color: #0f172a;
+
+  --sf-muted: #475569;
+  --sf-surface: #f8fafc;
+  --sf-border: #e2e8f0;
+  --sf-amber-bg: #fffbeb;
+  --sf-amber-border: #d97706;
+}
+
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal .slides section.divider {
+  border-left: 4px solid var(--r-link-color);
+  padding-left: 28px;
+}
+
+.reveal h3 {
+  color: var(--r-link-color);
+  font-weight: 600;
+}
+
+.reveal p,
+.reveal li {
+  font-size: 0.88em;
+  line-height: 1.48;
+}
+
+.reveal ul,
+.reveal ol {
+  display: block;
+  margin: 0.35em 0 0.55em 1.2em;
+}
+
+.reveal li {
+  margin-bottom: 0.35em;
+}
+
+.reveal :not(pre) > code {
+  font-size: 0.84em;
+  background: var(--sf-surface);
+  border: 1px solid var(--sf-border);
+  padding: 0.06em 0.3em;
+  border-radius: 4px;
+  color: #065f46;
+}
+
+.reveal pre {
+  width: 100%;
+  box-shadow: none;
+  margin: 0.6em 0 0 0;
+}
+
+.reveal pre code {
+  font-size: 0.72em;
+  line-height: 1.45;
+  background: var(--sf-surface);
+  border: 1px solid var(--sf-border);
+  border-radius: 8px;
+  padding: 0.8em 1em;
+  white-space: pre-wrap;
+  max-height: none;
+}
+
+.reveal table {
+  width: 100%;
+  font-size: 0.78em;
+  border-collapse: collapse;
+  margin-top: 0.45em;
+}
+
+.reveal table th {
+  background: var(--sf-surface);
+  color: var(--r-main-color);
+  font-weight: 600;
+  text-align: left;
+  padding: 0.5em 0.65em;
+  border-bottom: 2px solid var(--r-link-color);
+}
+
+.reveal table td {
+  padding: 0.46em 0.65em;
+  border-bottom: 1px solid var(--sf-border);
+  vertical-align: top;
+}
+
+.reveal blockquote {
+  width: 100%;
+  margin: 0.7em 0;
+  padding: 0.65em 0.95em;
+  background: var(--sf-surface);
+  border-left: 4px solid var(--r-link-color);
+  box-shadow: none;
+  font-style: italic;
+}
+
+.eyebrow {
+  font-family: var(--r-code-font);
+  font-size: 0.62em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--r-link-color);
+  margin-bottom: 0.45em;
+}
+
+.lead {
+  color: var(--sf-muted);
+  font-size: 0.92em;
+  margin-bottom: 0.65em;
+}
+
+.cols-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  align-items: start;
+  margin-top: 16px;
+}
+
+.demo-bar {
+  background: var(--sf-amber-bg);
+  border-left: 4px solid var(--sf-amber-border);
+  padding: 0.45em 0.8em;
+  border-radius: 4px;
+  font-size: 0.78em;
+  margin-bottom: 0.75em;
+  color: #78350f;
+}
+
+.reveal .meta-list {
+  margin-top: 1.1em;
+  padding-top: 0.75em;
+  border-top: 1px solid var(--sf-border);
+  list-style: none;
+  margin-left: 0;
+}
+
+.reveal .meta-list li {
+  font-size: 0.8em;
+  color: var(--sf-muted);
+  margin-bottom: 0.3em;
+}
+
+.reveal .meta-list strong {
+  color: var(--r-main-color);
+}
+
+.deck-footer {
+  position: fixed;
+  left: 24px;
+  bottom: 14px;
+  font-size: 13px;
+  color: var(--sf-muted);
+  z-index: 20;
+  pointer-events: none;
+}
+
+.reveal .slide-number {
+  font-family: var(--r-code-font);
+  font-size: 14px;
+  color: var(--sf-muted);
+  background: transparent;
+  right: 20px;
+  bottom: 12px;
+}
+
+.file-protocol-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  background: #fef3c7;
+  color: #78350f;
+  border-bottom: 2px solid #d97706;
+  padding: 12px 20px;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.file-protocol-banner code {
+  background: rgba(255, 255, 255, 0.75);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: "JetBrains Mono", "Consolas", monospace;
+}

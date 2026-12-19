@@ -1,0 +1,64 @@
+---
+title: "Draft the World, Direct Every Beat"
+subtitle: "Webinar slide deck — Panduan Praktis Menggunakan ScriptFlow (Bahasa Indonesia)"
+---
+
+Presentation deck for the 120-minute live webinar **Draft the World, Direct Every Beat: Panduan Praktis Menggunakan ScriptFlow** (19 December 2026, Bahasa Indonesia). It walks through how to use ScriptFlow alongside Auteur Script `v0.4.0`—from the five workspace views and AI Co-Writer (`Plan / Write / Audit`) to export options and a case study of *Incompleteness*.
+
+[Open full-screen deck](decks/direct-every-beat-scriptflow/index.html){.btn .btn-primary .btn-sm target="_blank" rel="noopener"}
+
+::: {.callout-note}
+## Scope & language
+
+This Reveal.js deck is presented in **Bahasa Indonesia** and covers **ScriptFlow** interface workflows as a companion resource. It is not part of the normative [Auteur Script v0.4.0 language reference](../language/document-structure.qmd). The deck is served verbatim from static files inside this site so readers can browse it alongside the guides.
+:::
+
+## Read the slides {#sec-deck}
+
+Click inside the slide frame below to use keyboard navigation, or open the full-screen link above for an unobstructed view.
+
+```{=html}
+<div class="ratio ratio-16x9 border rounded shadow-sm overflow-hidden my-3">
+  <iframe
+    src="decks/direct-every-beat-scriptflow/index.html"
+    title="Draft the World, Direct Every Beat: Panduan Praktis Menggunakan ScriptFlow"
+    loading="lazy"
+    allowfullscreen
+  ></iframe>
+</div>
+```
+
+## Presenter & reader shortcuts
+
+When focus is inside the slide deck:
+
+| Key | Action |
+|---|---|
+| `←` / `→` or `Space` | Move between slides |
+| `O` or `Esc` | Open the slide overview grid |
+| `S` | Open Reveal.js speaker notes / presenter view *(best in full-screen)* |
+| `Ctrl+Shift+F` / `Cmd+Shift+F` | Search across all slides |
+| `F` | Toggle fullscreen mode |
+
+## What the deck covers
+
+1. **Cover & 3-step arc** — *Why Auteur Script?*, *Why Use ScriptFlow?*, *How to Modify with ScriptFlow?*
+2. **Sesi 1: Why & case study** — Thinking in scenes and reading intent alongside results.
+3. **Sesi 2: Workspace views** — Using ScriptFlow's `Live`, `Graph`, `Timeline`, `Source`, and `Export` views.
+4. **Sesi 3: AI Co-Writer** — Working with `Plan`, `Write`, and `Audit`.
+5. **Sesi 4: *Incompleteness* case study** — Walking through the 4-part scene in practice.
+6. **Sesi 5: Export & ecosystem** — Export formats and using the Auteur Script skill.
+7. **Sesi 6: Q&A & resources** — Starter links and next steps.
+
+## Companion links
+
+- **ScriptFlow (GitHub):** [github.com/taruma/ScriptFlow](https://github.com/taruma/ScriptFlow)
+- **Film *Incompleteness*:** [Watch on YouTube](https://youtu.be/PJ8qjM8G2Ns) · [Read the script in this knowledge base](../scripts/incompleteness.qmd)
+- **Auteur Script reference:** [Document structure](../language/document-structure.qmd) · [Blueprint](../foundations/blueprint.qmd)
+- **All companion materials:** [Resources overview](overview.qmd)
+
+::: {.callout-tip}
+## Note on links inside the deck
+
+The final slide (`Resource Drop & Penutup`) includes a `[LIVE_URL_TBD]` placeholder for the hosted ScriptFlow Live Studio URL. The deck slides are stored verbatim as static Markdown files under `resources/decks/direct-every-beat-scriptflow/slides/`.
+:::

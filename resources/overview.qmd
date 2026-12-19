@@ -1,0 +1,29 @@
+---
+title: "Resources"
+subtitle: "Companion slide decks, webinars, tools, and external links"
+---
+
+This section gathers companion materials meant to be read alongside the Auteur Script knowledge base—such as webinar slide decks, practical tool walkthroughs, and external links.
+
+::: {.callout-note}
+## Separate from the language reference
+
+Materials in **Resources** do not define or alter the **Auteur Script v0.4.0** language contract. Tool walkthroughs, interface guides, and talks in other languages live here so the [language reference](../language/document-structure.qmd) stays focused on the plain-text syntax itself.
+:::
+
+## Webinars & slide decks
+
+| Deck | Language | Date | Focus | Open |
+|---|---|---|---|---|
+| [Draft the World, Direct Every Beat](direct-every-beat-scriptflow.qmd) | Bahasa Indonesia | 2026-12-19 | Practical 120-minute ScriptFlow webinar: five workspace views, AI Co-Writer (`Plan / Write / Audit`), export options, and an *Incompleteness* walkthrough. | [View & embed](direct-every-beat-scriptflow.qmd) · [Full-screen](decks/direct-every-beat-scriptflow/index.html){target="_blank"} |
+
+## Related tools & destinations
+
+- **[ScriptFlow](https://github.com/taruma/ScriptFlow)** — Open-source browser-local studio built around Auteur Script `v0.4.0` (compatibility baseline `2f65781`).
+- **[Reference scripts](../scripts/overview.qmd)** — Complete verbatim scenes with embedded footage when available.
+- **[Research](../research/overview.qmd)** — Active Baseline SSOT ([Auteur Script RFC (v0.4.0)](../research/auteur-script-rfc.qmd)) and exploratory proposals.
+- **[Taruma Sakti Studio](https://studio.taruma.my.id)** — Films, experiments, and related studio notes.
+
+## Returning to the main guide
+
+Start writing in [Your first scene](../start/first-scene.qmd), browse the [language reference](../language/document-structure.qmd), or look up terms in the [Glossary](../glossary/index.qmd).

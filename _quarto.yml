@@ -5,6 +5,7 @@ project:
   resources:
     - CNAME
     - scripts/posters/*.webp
+    - resources/decks/**
   post-render:
     - tools/legacy-links.ts
   render:
@@ -18,6 +19,7 @@ project:
     - workflows/*.qmd
     - scripts/*.qmd
     - research/*.qmd
+    - resources/*.qmd
     - glossary/*.qmd
     - CHANGELOG.md
 website:
@@ -142,6 +144,11 @@ website:
           - href: research/auteur-script-rfc.qmd
           - href: research/rehearsal-rfc.qmd
           - href: research/rehearsal-spec.qmd
+      - section: Resources
+        contents:
+          - text: Overview
+            href: resources/overview.qmd
+          - href: resources/direct-every-beat-scriptflow.qmd
       - href: glossary/index.qmd
       - href: CHANGELOG.md
 
