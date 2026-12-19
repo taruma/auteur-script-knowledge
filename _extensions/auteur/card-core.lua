@@ -260,17 +260,6 @@ local function split_cues(line)
   return steps
 end
 
--- Extract optional leading [START AT 00:02] / [00:07] landmark for beat header
-local function extract_beat_time(line)
-  local cues = split_cues(line)
-  if #cues == 0 then return nil end
-  local br = cues[1]:match("^(%[[^%]]+%])")
-  if br and (br:match("%d:%d") or br:match("%d[sS]%]$")) then
-    return (br:gsub("^%[", ""):gsub("%]$", ""))
-  end
-  return nil
-end
-
 local function format_dialogue(text)
   local speaker, verb, rest, words
   for _, v in ipairs({"says", "sings", "raps"}) do
@@ -1078,9 +1067,8 @@ function M.render(opts)
       table.insert(html, '              <div class="auteur-phase-kicker"><strong>Execution</strong><span class="auteur-phase-count">' .. #full_exec .. ' Macro-States</span></div>')
       table.insert(html, '              <div class="auteur-full-exec">')
       for ln, line in ipairs(full_exec) do
-        local beat_time = extract_beat_time(line)
         table.insert(html, '                <div class="auteur-beat-block">')
-        table.insert(html, '                  <div class="auteur-beat-label"><span class="auteur-beat-id">S' .. ln .. '</span>' .. (beat_time and ('<span class="auteur-beat-time">' .. escape_html(beat_time) .. '</span>') or '') .. '</div>')
+        table.insert(html, '                  <div class="auteur-beat-label"><span class="auteur-beat-id">S' .. ln .. '</span></div>')
         table.insert(html, '                  <div class="auteur-card-line-group">')
         for ci, cue in ipairs(split_cues(line)) do
           local addr = "S" .. ln .. "." .. ci

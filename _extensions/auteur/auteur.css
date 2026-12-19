@@ -1285,29 +1285,20 @@ body.quarto-dark .auteur-modal-text, .quarto-dark .auteur-modal-text {
 }
 .auteur-beat-block {
   display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr);
-  gap: .5rem .85rem;
+  grid-template-columns: 2.6rem minmax(0, 1fr);
+  gap: .5rem .65rem;
   align-items: start;
 }
 .auteur-beat-label {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: .25rem;
   padding-top: .45rem;
 }
 .auteur-beat-id {
   font: 700 .84rem/1.1 var(--as-font-mono);
   color: var(--bs-body-color);
   letter-spacing: .02em;
-}
-.auteur-beat-time {
-  font: 500 .66rem/1.25 var(--as-font-mono);
-  padding: .08rem .32rem;
-  border-radius: 3px;
-  border: 1px solid var(--modal-rule);
-  color: var(--modal-muted);
-  white-space: nowrap;
 }
 .auteur-beat-block .auteur-card-line-group {
   margin: 0;
