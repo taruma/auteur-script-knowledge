@@ -139,6 +139,7 @@ website:
         contents:
           - text: Overview
             href: research/overview.qmd
+          - href: research/auteur-script-rfc.qmd
           - href: research/rehearsal-rfc.qmd
           - href: research/rehearsal-spec.qmd
       - href: glossary/index.qmd

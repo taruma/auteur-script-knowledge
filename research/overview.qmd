@@ -1,17 +1,27 @@
 ---
 title: "Research"
-subtitle: "Exploratory proposals, RFCs, and companion implementation specifications"
+subtitle: "Active Baseline SSOT specification, exploratory proposals, and companion implementation specs"
 ---
 
-This section hosts **exploratory technical documents** for ideas that are still being designed, tested, or evaluated. Documents here are published on the web so they can be read, referenced, and shared easily.
+This section hosts both the **Active Baseline SSOT** specification for **Auteur Script v0.4.0** and **exploratory technical proposals** that are still being designed, tested, or evaluated. Documents here are published on the web so they can be read, referenced, and shared easily.
+
+## Active Baseline
+
+The document below is the primary, portable single source of truth (**Active Baseline SSOT**) for the published **Auteur Script v0.4.0** specification (website `v1.0.0`, compatibility baseline `ScriptFlow 2f65781`). The [language reference](../language/document-structure.qmd) teaches from it, and `ScriptFlow 2f65781` serves as its compatibility mirror.
+
+| Document | Role | What it covers |
+|---|---|---|
+| [Auteur Script RFC (v0.4.0)](auteur-script-rfc.qmd) | Active Baseline SSOT | Normative syntax, two-phase Macro-Block grammar, 12-dimension Sub-State taxonomy (9 core + 3 structural/extensible/fallback), ordered-overlap arrow semantics, camera persistence and topologies, structural operations, verbatim catalog examples, evolution timeline, `ScriptFlow 2f65781` drift registry, and open questions. |
+
+## Exploratory Proposals (Unimplemented)
 
 ::: {.callout-note}
-## Status of documents in this section
+## Status of exploratory proposals
 
-Nothing in this section changes the published **Auteur Script v0.4.0** language contract. Proposals here are **not yet finalized**, may be incomplete or revised substantially, and do not carry an author-verified (`✅`) marker.
+Nothing under this heading changes the published **Auteur Script v0.4.0** language contract. These proposals are **not yet finalized or implemented**, may be incomplete or revised substantially, and do not carry an author-verified (`✅`) marker.
 :::
 
-## Rehearsal (Pre-generation verification)
+### Rehearsal (Pre-generation verification)
 
 **Rehearsal** is a proposed standalone verifier for plain-text Auteur Script v0.4.0. It checks whether a script can satisfy its physical, optical, and temporal requirements before video generation — distinguishing what the script explicitly states, what a reader infers, and what follows from those premises.
 
@@ -25,10 +35,11 @@ The two documents below are published from the `ScriptFlow` repository (`auteur-
 ::: {.callout-tip}
 ## Which document should I read first?
 
-- For the **mental model, worked counterexamples, and research design**, start with the [Rehearsal RFC](rehearsal-rfc.qmd) (sections §11 and the Abstract are the fastest entry points).
-- For the **data schemas, rule tables, and acceptance gates**, go straight to the [Rehearsal v1 SPEC](rehearsal-spec.qmd).
+- For the **normative Auteur Script v0.4.0 specification**, start with the [Auteur Script RFC (v0.4.0)](auteur-script-rfc.qmd).
+- For **Rehearsal's mental model, worked counterexamples, and research design**, read the [Rehearsal RFC](rehearsal-rfc.qmd) (§11 and the Abstract are the fastest entry points).
+- For **Rehearsal's data schemas, rule tables, and acceptance gates**, go straight to the [Rehearsal v1 SPEC](rehearsal-spec.qmd).
 :::
 
 ## Returning to the main guide
 
-For the documented language itself, head back to [Language reference](../language/document-structure.qmd), [Directorial craft](../craft/directing.qmd), or the [Reference scripts](../scripts/overview.qmd).
+For the teaching guides and scenes, head back to [Language reference](../language/document-structure.qmd), [Directorial craft](../craft/directing.qmd), or the [Reference scripts](../scripts/overview.qmd).
