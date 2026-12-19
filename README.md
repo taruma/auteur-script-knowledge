@@ -27,7 +27,7 @@ Use `.macro-state` with `title="Syntax pattern"` for a one-line placeholder patt
 
 ## Check the source examples
 
-The editorial baseline is [ScriptFlow at 2f65781](https://github.com/taruma/ScriptFlow/tree/2f65781aaa7788c987ec85817ea0eef47966dc4f). For a compatibility check only, use a local checkout with its dependencies installed and a Node version that can import TypeScript directly (tested with Node 25).
+The editorial baseline is [ScriptFlow at 813083c](https://github.com/taruma/ScriptFlow/tree/813083c35901288f1ecb1be58c01068ddac90115). For a compatibility check only, use a local checkout with its dependencies installed and a Node version that can import TypeScript directly (tested with Node 25).
 
 ```powershell
 node tools/check-scriptflow.mjs ../ScriptFlow

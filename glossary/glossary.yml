@@ -32,10 +32,9 @@ production_phases:
 
 phase_staging:
   term: "Phase 1: STAGING"
-  symbol: "$S_0$"
   category: "staging"
   brief: "The initial conditions and persistent context of the scene."
-  detail: "A place to record the world, its constraints and its initial view. In shorthand, `S0` denotes the whole Staging phase; in the staging equation, $S_0$ narrows to the opening state framed in `[OPENING]`."
+  detail: "A place to record the world, its constraints and its initial view (`MB0..MBp`). Inside Staging, `[OPENING]` supplies the initial visual state $S_0$ entering Execution."
 
 phase_execution:
   term: "Phase 2: EXECUTION"

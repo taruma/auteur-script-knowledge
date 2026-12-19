@@ -19,7 +19,7 @@ Materials in **Resources** do not define or alter the **Auteur Script v0.4.0** l
 
 ## Related tools & destinations
 
-- **[ScriptFlow](https://github.com/taruma/ScriptFlow)** — Open-source browser-local studio built around Auteur Script `v0.4.0` (compatibility baseline `2f65781`).
+- **[ScriptFlow](https://github.com/taruma/ScriptFlow)** — Open-source browser-local studio built around Auteur Script `v0.4.0` (compatibility baseline `813083c`).
 - **[Reference scripts](../scripts/overview.qmd)** — Complete verbatim scenes with embedded footage when available.
 - **[Research](../research/overview.qmd)** — Active Baseline SSOT ([Auteur Script RFC (v0.4.0)](../research/auteur-script-rfc.qmd)) and exploratory proposals.
 - **[Taruma Sakti Studio](https://studio.taruma.my.id)** — Films, experiments, and related studio notes.

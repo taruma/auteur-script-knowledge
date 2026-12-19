@@ -8,7 +8,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const read = path => readFileSync(path, 'utf8').replace(/\r\n?/g, '\n');
 const json = path => JSON.parse(read(path).replace(/^\uFEFF/, ''));
-const reference = '2f65781';
+const reference = '813083c';
 // ID -> topology, Macro-State count, Sub-State dimensions. Review before changing.
 const expected = {
   "script-example-halfway-up": ["multi_camera_coverage", 11, {"camera":11,"action":23,"foley":10,"dialogue":14}],

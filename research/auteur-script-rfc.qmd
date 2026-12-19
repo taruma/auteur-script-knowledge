@@ -7,22 +7,22 @@ toc-depth: 3
 ::: {.callout-note}
 ## Active Baseline SSOT (Specification v0.4.0)
 
-This document is the primary, portable single source of truth (**Active Baseline SSOT**) for **Auteur Script v0.4.0** within the knowledge base (**website v1.0.0**), pinned for reference-implementation compatibility against [ScriptFlow `2f65781`][flow].
+This document is the primary, portable single source of truth (**Active Baseline SSOT**) for **Auteur Script v0.4.0** within the knowledge base (**website v1.0.0**), pinned for reference-implementation compatibility against [ScriptFlow `813083c`][flow].
 
-The [language reference](../language/document-structure.qmd) teaches from this contract, and `ScriptFlow 2f65781` serves as its compatibility mirror. Exploratory proposals in this section — including the [Rehearsal RFC](rehearsal-rfc.qmd) and [Rehearsal v1 SPEC](rehearsal-spec.qmd) — live on an isolated `ScriptFlow` branch (`auteur-rehearsal`, not merged into `main`) while `r2` is evaluated, and do **not** modify Auteur Script v0.4.0.
+The [language reference](../language/document-structure.qmd) teaches from this contract, and `ScriptFlow 813083c` serves as its compatibility mirror. Exploratory proposals in this section — including the [Rehearsal RFC](rehearsal-rfc.qmd) and [Rehearsal v1 SPEC](rehearsal-spec.qmd) — live on an isolated `ScriptFlow` branch (`auteur-rehearsal`, not merged into `main`) while `r2` is evaluated, and do **not** modify Auteur Script v0.4.0.
 :::
 
 **Technical request for comments (RFC) · Active Baseline SSOT · Auteur Script v0.4.0**
 
-**Status** · Active specification baseline for plain-text Auteur Script (`v0.4.0`). The grammar, dimension taxonomy, and cue semantics apply independently of any editor, web application, or generation platform. [Section 9](#9-non-normative-reference-implementation-and-adapters) maps this contract to the compatibility mirror (`ScriptFlow 2f65781`) and records known cross-repository discrepancies.
+**Status** · Active specification baseline for plain-text Auteur Script (`v0.4.0`). The grammar, dimension taxonomy, and cue semantics apply independently of any editor, web application, or generation platform. [Section 9](#9-non-normative-reference-implementation-and-adapters) maps this contract to the compatibility mirror (`ScriptFlow 813083c`) and records known cross-repository discrepancies.
 
-**Document authority.** This RFC defines the normative syntax, structural semantics, dimension taxonomy, and open design tensions of Auteur Script v0.4.0. Teaching guides under `language/` present the same rules for readers, and creative guidance lives separately under `craft/` ([Directorial craft](../craft/directing.qmd) · [Script supervisor review](../craft/script-supervisor.qmd)). Where prose documentation and observable parser behavior at `2f65781` diverge, [Section 9.3](#93-known-discrepancies-and-drift-registry-baseline-2f65781) records the discrepancy explicitly rather than collapsing it silently.
+**Document authority.** This RFC defines the normative syntax, structural semantics, dimension taxonomy, and open design tensions of Auteur Script v0.4.0. Teaching guides under `language/` present the same rules for readers, and creative guidance lives separately under `craft/` ([Directorial craft](../craft/directing.qmd) · [Script supervisor review](../craft/script-supervisor.qmd)). Where prose documentation and observable parser behavior diverge, [Section 9.3](#93-known-discrepancies-and-drift-registry-baseline-813083c) records the discrepancy explicitly rather than collapsing it silently.
 
 ## Abstract
 
 Auteur Script is a plain-text language for writing down cinematic intent so that a scene's setup, ordered changes, and editable dimensions remain legible across revisions, human collaborators, and software tools. It divides a document into two production phases: **Staging**, which establishes persistent conditions before motion begins, and **Execution**, which records an ordered timeline of single-dimension **Sub-States** chained within **Macro-State** lines.
 
-This RFC consolidates the **v0.4.0** specification into one self-contained technical reference. It separates three layers that are often conflated in informal prompt writing: (1) lightweight conceptual thinking notation used to reason about scenes, (2) deterministic syntactic structure recoverable by a plain-text parser, and (3) non-normative lexical policy or downstream verification tools. It also fixes the canonical cue-ordering rule for the chaining arrow (`->` / `→`), resolves the `11` vs. `12` Sub-State dimension count, grounds syntax demonstrations exclusively in bundled catalog scripts from `ScriptFlow 2f65781`, and documents the language's public design evolution alongside its scoped practitioner observations.
+This RFC consolidates the **v0.4.0** specification into one self-contained technical reference. It separates three layers that are often conflated in informal prompt writing: (1) lightweight conceptual thinking notation used to reason about scenes, (2) deterministic syntactic structure recoverable by a plain-text parser, and (3) non-normative lexical policy or downstream verification tools. It also fixes the canonical cue-ordering rule for the chaining arrow (`->` / `→`), resolves the `11` vs. `12` Sub-State dimension count, grounds syntax demonstrations exclusively in bundled catalog scripts from `ScriptFlow 813083c`, and documents the language's public design evolution alongside its scoped practitioner observations.
 
 Auteur Script specifies **written structure and intended relationships**. It imposes no runtime limit, schedules no durations, makes no claims about neural-network internals, and guarantees nothing about how a future video model will render a given script.
 
@@ -47,7 +47,7 @@ The word *state* carries three distinct meanings across Auteur Script documentat
 | Conceptual scene state | $\sigma_k$ (mental model / world + camera) | Robert is seated on the bench three paces right and becomes visible once the camera pulls back. |
 | Derived / abstract summary | $x_k$ or `derived` (tool layer) | Extracted metadata recording effective camera framing, transitions, or verifier summaries. |
 
-**Symbol disambiguation.** In earlier prose and glossary entries, `S0` is used in two overlapping ways: sometimes for the entire Staging phase, and sometimes for the initial framed situation in `[OPENING]`. This RFC writes $\text{STAGING}$ for the whole Phase 1 block collection and reserves $S_0$ for the initial framed situation when inside the conceptual equation (§2.3).
+**Symbol standardization.** This knowledge base standardizes `STAGING` (`MB0..MBp`) for the whole Phase 1 block collection and reserves $S_0$ strictly for the initial framed situation entering `S1` (normally specified in `[OPENING]`, or inherited from a prior clip). Earlier historical notes and the `r2` Rehearsal snapshot still occasionally write `S0` for all of Staging (§2.3).
 
 **Reading map.** Readers may enter at the layer that matches their task.
 
@@ -61,7 +61,7 @@ The word *state* carries three distinct meanings across Auteur Script documentat
 | What survives formatting, tagless export, extraction, or omission? | [§6 Structural operations](#6-structural-operations-and-projections) |
 | How do real catalog scripts and edge cases parse? | [§7 Worked examples & probes](#7-worked-syntax-examples-and-contrastive-edge-cases) |
 | How did the syntax evolve, and what was observed in practice? | [§8 Origin & observations](#8-origin-design-evolution-and-published-observations) |
-| How does `ScriptFlow 2f65781` implement and diverge from this RFC? | [§9 Reference implementation & drift](#9-non-normative-reference-implementation-and-adapters) |
+| How does `ScriptFlow 813083c` implement and align with this RFC? | [§9 Reference implementation & drift](#9-non-normative-reference-implementation-and-adapters) |
 | What is intentionally excluded or still open for `v0.5+`? | [§10 Assumptions & open questions](#10-assumptions-exclusions-and-open-questions) |
 
 ---
@@ -76,7 +76,7 @@ The specification and the knowledge base website evolve independently. A change 
 |---|---|---|---|
 | Auteur Script specification | **`v0.4.0`** | Plain-text grammar, Macro-Blocks, Sub-State taxonomy, cue semantics, structural operations | This RFC (Active Baseline SSOT) |
 | Knowledge Base website | **`v1.0.0`** | Quarto site, guides, gallery, interactive reader extensions, navigation | Published site & `CHANGELOG.md` |
-| Compatibility mirror | **`ScriptFlow 2f65781`** | Observable TypeScript parser, formatter, exporters, linter, IR/patch/slicer, 20-script catalog | [ScriptFlow at `2f65781`][flow] |
+| Compatibility mirror | **`ScriptFlow 813083c`** | Observable TypeScript parser, formatter, exporters, linter, IR/patch/slicer, 20-script catalog | [ScriptFlow at `813083c`][flow] |
 | Exploratory proposals | `r2` (branch `auteur-rehearsal`, not in `main`) | Pre-generation verification research and draft schemas | [Rehearsal RFC](rehearsal-rfc.qmd) · [Rehearsal v1 SPEC](rehearsal-spec.qmd) |
 
 ### 1.2 Document authority and separation of concerns
@@ -157,7 +157,7 @@ $$
 
 Two recurring ambiguities require explicit boundaries in formal documentation:
 
-1. **`S0` overload.** Existing prose in `foundations/blueprint.qmd` and `glossary/glossary.yml` occasionally writes `STAGING (S0)` for all of Phase 1, while the Core Staging Equation puts $S_0$ *inside* $\text{STAGING}$ to denote the opening situation framed in `[OPENING]`. In this RFC:
+1. **`S0` vs. `STAGING`.** The knowledge base standardizes this split across `foundations/blueprint.qmd`, `language/document-structure.qmd`, and `glossary/glossary.yml` (historical `r2` Rehearsal snapshots and earlier `ScriptFlow` UI labels still carry `S0` for Phase 1):
    - **`STAGING`** (or `MB0..MBp`) denotes the entire Phase 1 header collection.
    - **`S0`** denotes the initial framed situation prior to `S1` (normally specified by `[OPENING]`, or inherited externally when `[OPENING]` is omitted).
 2. **Conceptual state vs. written line vs. world/frame/audience views.** Thinking notation treats $S_n$ as a conceptual bundle of scene facts, whereas the parser defines Macro-State `Sn` purely as the $n$-th nonempty line under `[EXECUTION]`. Likewise, conceptual analysis may distinguish **room state** (what exists in the space), **frame state** (what the current camera sees), and **audience knowledge** (what has been shown or stated so far). None of those three projections is automatically computed by the plain-text parser.
@@ -205,20 +205,20 @@ $$
 \text{Header} ::= \texttt{[}\, [A\text{-}Z0\text{-}9\ \_\text{-}]^+\, \texttt{]}
 $$
 
-Specifically, the `2f65781` compatibility parser matches `/^\[([A-Z0-9 _-]+)\]$/` on a trimmed line (`MACRO_HEADER_REGEX`). Lowercase headers such as `[execution]` are **not** recognized as Macro-Block headers.
+Specifically, the `813083c` compatibility parser matches `/^\[([A-Z0-9 _-]+)\]$/` on a trimmed line (`MACRO_HEADER_REGEX`). Lowercase headers such as `[execution]` are **not** recognized as Macro-Block headers.
 
 Two structural rules govern partitioning:
 
 1. **Standalone line rule (parser vs. formatter).** Standard document layout places a blank line (`\n\n`) between Macro-Blocks. However, the parser recognizes standalone uppercase headers even with zero surrounding blank lines; blank-line separation is enforced by the formatter (`formatAuteurScript`), not required for parsing.
 2. **Irreversible Phase 2 boundary.** While in Phase 1 (before any Execution header), each standalone uppercase header opens a new Staging Macro-Block. Once an Execution header (`[EXECUTION]`, or an alias `[TIMELINE]`, `[BEATS]`, `[SHOTLIST]`) is encountered, **Phase 2 opens permanently for the remainder of the document**: every subsequent line — including a standalone `[TAG]` line — is parsed as an Execution Macro-State containing Sub-States, never as a new Macro-Block.
 
-In `ScriptFlow 2f65781`, multi-block script detection (`isMultiBlockAuteurScript`) requires at least two standalone matches from the known canonical header set (`CANONICAL_STAGING_HEADERS` + `GOAL` + `EXECUTION_HEADERS`).
+In `ScriptFlow 813083c`, multi-block script detection (`isMultiBlockAuteurScript`) requires at least two standalone matches from the known canonical header set (`CANONICAL_STAGING_HEADERS` + `GOAL` + `EXECUTION_HEADERS`).
 
 A tag followed by text on the same line inside a Staging block (such as `[CAM 01] MS at low crouch height...` inside `[OPENING]`) is **not** a standalone Macro-Block header; it remains body content of that Staging block.
 
 ### 3.3 Canonical Staging blocks, aliases, and extensions
 
-| Header | Phase / Role | Classification in `2f65781` | Typical body format |
+| Header | Phase / Role | Classification in `813083c` | Typical body format |
 |---|---|---|---|
 | `[INTENT]` | Phase 1 · Canonical | `INTENT` | Prose brief of dramatic premise and participating roles. |
 | `[GOAL]` | Phase 1 · Legacy alias | Normalized to `INTENT` | Same as `[INTENT]`. |
@@ -237,7 +237,7 @@ A tag followed by text on the same line inside a Staging block (such as `[CAM 01
 
 Within `[AESTHETIC]`, each line is parsed as either a **key-value entry** (`Key: Value`) or **free prose** (`key: null` when no colon key prefix matches). Multiple definitions inside a single `Value` may be separated by semicolons (`;`).
 
-Each `;`-delimited segment supports two optional trailing annotations (verified against `src/core/aesthetic.ts` in `2f65781`):
+Each `;`-delimited segment supports two optional trailing annotations (verified against `src/core/aesthetic.ts` in `813083c`):
 
 1. **Local token mapping:** `description -> TOKEN` or `description → TOKEN`, where `TOKEN` matches `[A-Za-z0-9_-]+`.
 2. **Optional inline reference binding:** `(reference: @TOKEN)` or `(ref: @TOKEN)` (case-insensitive), either appended after `-> TOKEN` or standing alone at the end of a segment without a token.
@@ -249,7 +249,7 @@ Props: worn observatory lanyard (...) -> LNY1 (reference: @LANYARD)
 
 *Syntax patterns (see verbatim catalog lines in [§7.2](#72-verbatim-catalog-excerpts)).* Note the intentional syntactic overloading of `->`: inside `[AESTHETIC]`, `->` assigns a **shorthand alias** (`description -> TOKEN`); inside `[EXECUTION]`, `->` chains **ordered Sub-States**.
 
-**Reference handles.** The authoring workflow guide ([Reference assets](../workflows/reference-assets.qmd)) documents `@image1 as Name (voice: @audio1)` inside `[INTENT]` or `[REFERENCES]`. Bundled `2f65781` catalog scripts additionally use `@video1`, non-numeric named handles such as `@LANYARD` via `(reference: @LANYARD)`, and inline `@imageN` citations inside `[AESTHETIC]` prose (for example, `incompleteness-part-1.txt` skips `@image3` in its prop line and binds `@image4` after `-> LNY1`, and `under-the-glass-part-1.txt` places `@image4` in `Location:`). See [§9.3](#93-known-discrepancies-and-drift-registry-baseline-2f65781) and [§10](#10-assumptions-exclusions-and-open-questions).
+**Reference handles.** The authoring workflow guide ([Reference assets](../workflows/reference-assets.qmd)) documents `@image1 as Name (voice: @audio1)` inside `[INTENT]` or `[REFERENCES]`. Bundled `813083c` catalog scripts additionally use `@video1`, non-numeric named handles such as `@LANYARD` via `(reference: @LANYARD)`, and inline `@imageN` citations inside `[AESTHETIC]` prose (for example, `incompleteness-part-1.txt` skips `@image3` in its prop line and binds `@image4` after `-> LNY1`, and `under-the-glass-part-1.txt` places `@image4` in `Location:`). See [§9.3](#93-known-discrepancies-and-drift-registry-baseline-813083c) and [§10](#10-assumptions-exclusions-and-open-questions).
 
 ### 3.5 Annotation addresses
 
@@ -257,9 +257,9 @@ Addresses identify parsed units for citations, reviews, diffs, and patches. They
 
 | Address form | Target | Source status |
 |---|---|---|
-| `MB#` | Zero-based Macro-Block index (`MB0` is the first Staging block) | `language/document-structure.qmd` · `ScriptFlow 2f65781` |
-| `MBi.0` / `MBi.<j>` | Zero-based lookbook entry inside `[AESTHETIC]` block `MBi` | `ScriptFlow 2f65781` IR · `rehearsal-rfc.qmd` / `rehearsal-spec.qmd` |
-| `S0` | Conceptual starting situation (`[OPENING]` or inherited frame) | Disambiguated in [§2.3](#23-disambiguating-s0-and-state) |
+| `MB#` | Zero-based Macro-Block index (`MB0` is the first Staging block) | `language/document-structure.qmd` · `ScriptFlow 813083c` |
+| `MBi.0` / `MBi.<j>` | Zero-based lookbook entry inside `[AESTHETIC]` block `MBi` | `ScriptFlow 813083c` IR · `rehearsal-rfc.qmd` / `rehearsal-spec.qmd` |
+| `S0` | Conceptual starting situation (`[OPENING]` or inherited frame) | Standardized in [§2.3](#23-disambiguating-s0-and-state) |
 | `S#` | One-based nonempty Macro-State line inside `[EXECUTION]` | Canonical across KB and `ScriptFlow` |
 | `S#.#` | One-based Sub-State segment within `S#` | Canonical across KB and `ScriptFlow` |
 | `Sk.time` | Separate source-segment address for a lifted line-prefix timestamp | Proposed in [Rehearsal v1 SPEC](rehearsal-spec.qmd) only (`language/timing.qmd` keeps the first cue at `S1.1` with no separate prefix address) |
@@ -283,14 +283,14 @@ $$
 
 ### 4.2 Exact delimiter precedence
 
-After arrow splitting, each trimmed segment is classified by the first matching rule below. The regex patterns shown reflect the `ScriptFlow 2f65781` compatibility parser (`src/core/parser.ts`).
+After arrow splitting, each trimmed segment is classified by the first matching rule below. The regex patterns shown reflect the `ScriptFlow 813083c` compatibility parser (`src/core/parser.ts`).
 
-| Priority | Rule | Pattern / Condition (`2f65781`) | Resulting dimension / behavior |
+| Priority | Rule | Pattern / Condition (`813083c`) | Resulting dimension / behavior |
 |---:|---|---|---|
 | 1 | Leading timestamp | `^\[([^\[\]]+)\](?:\s+(.*))?$` where inner text matches `TIMESTAMP_INNER_REGEX` (§4.5) | If `rest` is empty: `timestamp` (stays in `S#.#`). If `rest` is nonempty: attach `timestamp` and recurse once on `rest` with timestamp matching disabled; on segment index `0`, `parseExecutionLine` lifts it to `S_k.timestamp`. |
 | 2 | Bracketed uppercase tag | `^\[([A-Z0-9 _-]+)\](?:\s+(.*))?$` | Dispatches on normalized tag name: `CAM` / `CAM <id>` → `camera`; `ACT` → `action`; `BLOCK` → `block`; `LIGHT` → `light`; `STATE IN` / `STATE OUT` → `state_boundary`; any other uppercase tag → `tier2`. |
 | 3 | Diegetic foley | `^<([^<>]+)>$` **and** inner `.trim().length > 0` | `foley` (whitespace-only `<   >` falls through to `plain`). |
-| 4 | On-screen text | `^【([^】]+)】$` | `onscreen_text` (**no `.trim()` check in `2f65781`**: `【   】` matches and compiles back to `【】`; see §9.3). |
+| 4 | On-screen text | `^【([^】]+)】$` **and** inner `.trim().length > 0` | `onscreen_text` (whitespace-only `【   】` falls through to `plain` as of `813083c`; see §9.3). |
 | 5 | Opt-in score | `^\(([^()]+)\)$` **and** inner `.trim().length > 0` | `score` (no nested parentheses; whitespace-only `(   )` falls through to `plain`). |
 | 6 | Vocal dialogue | `^(?<speaker>[A-Za-z0-9 _-]+?)\s+(?<verb>says|sings|raps)(?:\s+in\s+(?<lang>[A-Za-z-]+))?(?:[\s,]+(?<mods>[^{]+?))?\s*\{(?<line>[^}]+)\}$` | `dialogue` (lowercase verb `says`, `sings`, or `raps` is mandatory in plain text). |
 | 7 | Fallback | Any remaining segment | `plain` (lossless untagged prose). |
@@ -339,7 +339,7 @@ In plain text, the dialogue rule accepts:
 
 ### 4.5 Timestamps: line-prefix lifting vs. inline placement
 
-The `2f65781` inner timestamp expression (`TIMESTAMP_INNER_REGEX`, case-insensitive) accepts:
+The `813083c` inner timestamp expression (`TIMESTAMP_INNER_REGEX`, case-insensitive) accepts:
 
 ```text
 /^(?:(?:\d{1,2}:\d{2}(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?[sS])(?:\s*(?:-|–|—|:)\s*(?:\d{1,2}:\d{2}(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?[sS]))?|(?:START\s+AT|AT)\s+(?:\d{1,2}:\d{2}(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?[sS]))$/i
@@ -368,7 +368,7 @@ Reading left-to-right establishes **cue order** only:
 - Prose connectives (*while*, *as*, *after*, *during*) or explicit timing cues establish stronger temporal relationships when needed.
 - The text parser **never schedules durations** or computes an execution clock.
 
-*Tension note:* `ScriptFlow`'s `docs/GLOSSARY.md` describes `->` as chaining Sub-States "into one synchronized state interval ($\Delta t$)." This RFC treats "synchronized" as superseded phrasing relative to the non-scheduling ordered-overlap rule above (logged in [§9.3](#93-known-discrepancies-and-drift-registry-baseline-2f65781)).
+*Sync note:* `ScriptFlow`'s `docs/GLOSSARY.md` was aligned at `813083c` (`taruma/ScriptFlow#10`) to match the ordered-overlap rule above (logged in [§9.3](#93-known-discrepancies-and-drift-registry-baseline-813083c)).
 
 ### 5.2 Camera event and persistence semantics
 
@@ -396,22 +396,22 @@ A slotted tag with a descriptor (e.g., `[CAM 01] PULLING BACK AND ARCING RIGHT` 
 
 A script's camera usage determines its **scene topology** — the rule governing what state assumptions travel across camera tags:
 
-| Topology enum (`2f65781`) | Camera pattern | Inheritance rule |
+| Topology enum (`813083c`) | Camera pattern | Inheritance rule |
 |---|---|---|
 | `continuous_oner` | Exactly 1 distinct slotted `[CAM <id>]` | Unbroken single-camera history across the entire timeline. |
 | `multi_camera_coverage` | $\ge 2$ distinct slotted `[CAM <id>]` values | Shared scene history with per-slot framing recalled on return. |
-| *(parallel cross-cutting)* | Dual/multi slotted IDs alternating across distinct strands ($A_k \parallel B_k$) | Conceptual pattern where each strand retains its own history. **No distinct classifier enum value exists** — `2f65781` classifies it as `multi_camera_coverage`, and no catalog script demonstrates it directly. |
+| *(parallel cross-cutting)* | Dual/multi slotted IDs alternating across distinct strands ($A_k \parallel B_k$) | Conceptual pattern where each strand retains its own history. **No distinct classifier enum value exists** — `813083c` classifies it as `multi_camera_coverage`, and no catalog script demonstrates it directly. |
 | `discontinuous_montage` | Unnumbered `[CAM]` only | Each view may reset time, place, or posture unless prose/transitions link them. |
 | `mixed` | Both unnumbered `[CAM]` and $\ge 1$ slotted `[CAM <id>]`, OR 0 camera tags | Incomplete or hybrid camera structure. |
 | `empty` | No `[EXECUTION]` section or 0 Macro-States | Nothing to classify. |
 
-*(See [§9.3](#93-known-discrepancies-and-drift-registry-baseline-2f65781) for a verified implementation divergence between `extractor.ts` and `ir.ts` on mid-line camera switches.)*
+*(At `813083c`, `extractor.ts` and `ir.ts` share `inferSceneTopologyFromDocument()` — resolving the prior mid-line camera-switch divergence noted in [§9.3](#93-known-discrepancies-and-drift-registry-baseline-813083c).)*
 
 ### 5.4 Syntax versus lexical policy
 
 A conforming parser accepts text **losslessly** even when it violates house conventions or review heuristics. Post-parse **lexical policy** (linter checks) is strictly separate from syntax validity:
 
-| Pattern | Parser syntax (`v0.4.0`) | Default `2f65781` linter policy |
+| Pattern | Parser syntax (`v0.4.0`) | Default `813083c` linter policy |
 |---|---|---|
 | `stage-left` / `stage-right` in Logic, Opening, or Execution | Accepted | `viewport-coordinate-purity` (`error`) |
 | Static shot scale re-stated on already-established `[CAM <id>]` | Accepted | `camera-redefinition-guard` (`warning`) |
@@ -443,10 +443,10 @@ Auteur Script is designed to support mechanical views derived from a single sour
 
 ### 7.1 Catalog inventory overview
 
-All narrative examples in this RFC come exclusively from the bundled `ScriptFlow 2f65781` catalog.
+All narrative examples in this RFC come exclusively from the bundled `ScriptFlow 813083c` catalog (unchanged since `2f65781`).
 
 - **Knowledge base subset (`scripts/src/*.txt`):** **15 scripts** totaling **143 Macro-States** and **661 Sub-States** (`3` `continuous_oner`, `10` `multi_camera_coverage`, `2` `discontinuous_montage`).
-- **Full `ScriptFlow 2f65781` catalog:** **20 scripts in 15 families** totaling **193 Macro-States** and **924 Sub-States** (`4` `continuous_oner`, `13` `multi_camera_coverage`, `3` `discontinuous_montage`). The 5 additional catalog scripts outside `scripts/src/` are *Catch Me If You Clay*, *Dawn Spar in the Shallows*, *Backlot Trench Rehearsal*, *Inverted Cenote*, and *Margin of Error*.
+- **Full `ScriptFlow 813083c` catalog:** **20 scripts in 15 families** totaling **193 Macro-States** and **924 Sub-States** (`4` `continuous_oner`, `13` `multi_camera_coverage`, `3` `discontinuous_montage`). The 5 additional catalog scripts outside `scripts/src/` are *Catch Me If You Clay*, *Dawn Spar in the Shallows*, *Backlot Trench Rehearsal*, *Inverted Cenote*, and *Margin of Error*.
 
 **Coverage note (zero occurrences in the 15 KB scripts).** None of the 15 scripts in `scripts/src/` contain `score` (`(...)`), `[STATE IN]` / `[STATE OUT]`, `plain` fallback segments, `sings` / `raps` dialogue verbs, Unicode arrows (`→`), or standalone `->`-chained `timestamp` Sub-States. Those forms are specified by the grammar contract and tested via syntax probes in [§7.3](#73-constructed-syntax-probes-edge-cases).
 
@@ -470,7 +470,7 @@ All narrative examples in this RFC come exclusively from the bundled `ScriptFlow
 
 ### 7.2 Verbatim catalog excerpts {#72-verbatim-catalog-excerpts}
 
-All excerpts below are reproduced verbatim from `scripts/src/*.txt` (matched to `ScriptFlow 2f65781`).
+All excerpts below are reproduced verbatim from `scripts/src/*.txt` (matched to `ScriptFlow 813083c`).
 
 **1. Timestamp prefix lifting and in-place camera move (*Museum Heist*, `S4`, [Studio][clip-museum-heist]).** `[START AT 00:07]` lifts onto `S4.timestamp` while `[CAM 01]` stays at `S4.1`. Sub-State `S4.4` moves the active camera slot without cutting.
 
@@ -561,17 +561,17 @@ Maintain unbroken visual, lighting, and spatial continuity directly from the fin
 
 ### 7.3 Constructed syntax probes (edge cases) {#73-constructed-syntax-probes-edge-cases}
 
-> **Probe disclaimer.** The lines below are **constructed minimal parser probes** illustrating edge cases in `ScriptFlow 2f65781`. They are **not** catalog scenes, directing examples, or empirical experiments.
+> **Probe disclaimer.** The lines below are **constructed minimal parser probes** illustrating edge cases in `ScriptFlow 813083c`. They are **not** catalog scenes, directing examples, or empirical experiments.
 
-| Probe input | Observable `2f65781` parser / exporter behavior | Rule illustrated |
+| Probe input | Observable `813083c` parser / exporter behavior | Rule illustrated |
 |---|---|---|
 | `Mark says {go -> now}` | Splits unconditionally into `plain`: `Mark says {go` and `plain`: `now}`. | Unconditional arrow split (§4.1) |
-| `<   > -> (   ) -> 【   】` | `<   >` → `plain`; `(   )` → `plain`; `【   】` → `onscreen_text` (compiles back to `【】`). | Whitespace trim asymmetry (§4.2, §9.3) |
+| `<   > -> (   ) -> 【   】` | `<   >` → `plain`; `(   )` → `plain`; `【   】` → `plain` (trim guard added in `813083c`). | Symmetric whitespace trim (§4.2, §9.3) |
 | `Miller (calm) {Wait.}` | Parses as `plain`, not `dialogue`. | Verb `says\|sings\|raps` mandatory in plain text (§4.4) |
 | `Miller says in French, (calm) {Wait.}` | Parses as `dialogue`; IR round-trip drops the comma after `French`. | Non-canonical round-trip drift (§9.3) |
 | `[00:00 - 00:04] -> [CAM 01]` | `S1.1` is `kind: 'timestamp'` (not lifted onto `S1.timestamp`); `S1.2` is `camera`. | Chained vs. prefixed timestamp (§4.5) |
-| `[CAM 01] WS -> [CAM 02] CU` | `extractor.ts` → `multi_camera_coverage`; `ir.ts` → `continuous_oner`. | Mid-line switch topology divergence (§9.3) |
-| `[CAM] WS -> [CAM 01] CU` | `extractor.ts` → `mixed`; `ir.ts` → `discontinuous_montage`. | Mid-line switch topology divergence (§9.3) |
+| `[CAM 01] WS -> [CAM 02] CU` | Both `extractor.ts` and `ir.ts` → `multi_camera_coverage` (unified in `813083c`). | Mid-line switch topology (§5.3, §9.3) |
+| `[CAM] WS -> [CAM 01] CU` | Both `extractor.ts` and `ir.ts` → `mixed` (unified in `813083c`). | Mid-line switch topology (§5.3, §9.3) |
 | `[execution]` | Not recognized as Phase 2 header; stays text inside the active block (or preamble). | Strict uppercase header rule (§3.2) |
 | `[ACT] Mark crosses stage-left` | Parsed cleanly as `action`; flagged separately by linter `viewport-coordinate-purity`. | Syntax vs. lexical policy (§5.4) |
 | `[CAM 01] WS -> [AT 00:04] [ACT] -> Mark runs` | `exportTagless` emits `WS -> [AT 00:04] -> Mark runs`. | Bare hold/tag stripping (§6) |
@@ -617,22 +617,22 @@ The observations below summarize **published practitioner notes** from the autho
 
 ## 9. Non-normative reference implementation and adapters {#9-non-normative-reference-implementation-and-adapters}
 
-### 9.1 `ScriptFlow 2f65781` architecture mapping
+### 9.1 `ScriptFlow 813083c` architecture mapping
 
-[ScriptFlow at `2f65781`][flow] is the read-only compatibility mirror for Auteur Script `v0.4.0`:
+[ScriptFlow at `813083c`][flow] is the read-only compatibility mirror for Auteur Script `v0.4.0`:
 
-| Module (`2f65781`) | Role |
+| Module (`813083c`) | Role |
 |---|---|
 | `src/core/parser.ts` | Two-phase Macro-Block parser, `CHAIN_SPLIT_REGEX`, timestamp/tag/foley/onscreen_text/score/dialogue precedence, `parseCameraTag`, `parseDialogueModifiers`. |
 | `src/core/aesthetic.ts` | `Key: Value` vs. free prose parser, `-> TOKEN` and `(reference: @TOKEN)` segment extractors. |
 | `src/core/serializer.ts` | `formatAuteurScript`, `exportPlainText`, and `exportTagless`. |
-| `src/core/extractor.ts` & `src/core/ir.ts` | `toAuteurIR` / `fromAuteurIR`, `toAuteurEnvelope` (FNV-1a 32-bit hex `snapshotHash` + `derived` metadata), `inferSceneTopology` (see divergence below). |
+| `src/core/extractor.ts` & `src/core/ir.ts` | `toAuteurIR` / `fromAuteurIR`, `toAuteurEnvelope` (FNV-1a 32-bit hex `snapshotHash` + `derived` metadata), shared `inferSceneTopologyFromDocument()` and `renderMacroStateLine()`. |
 | `src/core/linter.ts` | 4 configurable lexical rules (`viewport-coordinate-purity`, `camera-redefinition-guard`, `macro-state-resolution`, `multimodal-reference-isolation`). |
 | `src/core/irSchemas.ts` | Zod schemas (`AUTEUR_IR_SCHEMA_VERSION = '0.4.0'`), 12 `SubStateIR` discriminated union members, `getAuteurJsonSchemas()` (`draft`, `ir`, `envelope`, `patch`, `review`). |
-| `src/core/patch.ts` & `src/core/patch/*` | Transactional `applyAuteurPatch()` (14 semantic ops: 7 staging, 7 execution; optimistic `expectedSnapshotHash`, origin-mapped diagnostics, optional `rejectOnNewErrors`) and `projectAuteurPatchPreview()`. |
+| `src/core/patch.ts` & `src/core/patch/*` | Transactional `applyAuteurPatch()` (14 semantic ops: 7 staging, 7 execution; optimistic `expectedSnapshotHash`, origin-mapped diagnostics, optional `rejectOnNewErrors`, `ms.timestamp` preserved across `cloneIR()` and previews) and `projectAuteurPatchPreview()`. |
 | `src/core/slicer.ts` | `sliceAuteurEnvelope()` / `sliceAuteurScript()` with 5 `AUDIT_LENS_PRESETS`, inherited `resolvedCamera`, and `validateAuteurReview()`. |
 
-**Round-trip baseline check.** Across all **20/20** bundled catalog scripts in `ScriptFlow 2f65781`, `fromAuteurIR(toAuteurIR(raw)) === exportPlainText(raw)` holds with zero mismatches. Non-canonical inputs exhibit six verified edge-case divergences listed in [§9.3](#93-known-discrepancies-and-drift-registry-baseline-2f65781).
+**Round-trip baseline check.** Across all **20/20** bundled catalog scripts in `ScriptFlow 813083c`, `fromAuteurIR(toAuteurIR(raw)) === exportPlainText(raw)` holds with zero mismatches. Remaining non-canonical edge cases are listed in [§9.3](#93-known-discrepancies-and-drift-registry-baseline-813083c).
 
 ### 9.2 Companion exploratory proposals (Rehearsal)
 
@@ -641,31 +641,33 @@ The **Rehearsal** proposal — published as read-only snapshots from `ScriptFlow
 - [Rehearsal RFC](rehearsal-rfc.qmd): formal state semantics, discovery/verification pipeline, worked JSON trace, counterexamples, and validation design.
 - [Rehearsal v1 SPEC](rehearsal-spec.qmd): TypeScript record schemas, rule IDs, evidence routes, thresholds, and Milestone 0 acceptance table.
 
-### 9.3 Known discrepancies and drift registry (baseline `2f65781`) {#93-known-discrepancies-and-drift-registry-baseline-2f65781}
+[]{#93-known-discrepancies-and-drift-registry-baseline-2f65781}
 
-Every verified mismatch across `ScriptFlow 2f65781`, `auteur-script-knowledge`, and `Rehearsal` snapshots is recorded here so implementers and readers know which source governs each edge case:
+### 9.3 Known discrepancies and drift registry (baseline `813083c`) {#93-known-discrepancies-and-drift-registry-baseline-813083c}
+
+Every audited mismatch across `ScriptFlow` (originally identified at `2f65781`, with core and spec fixes landed at `813083c`), `auteur-script-knowledge`, and `Rehearsal` snapshots is recorded here so implementers and readers know current status:
 
 | # | Area | Source A | Source B | Discrepancy / Resolution note |
 |---:|---|---|---|---|
-| 1 | Sub-State dimension count | `ScriptFlow` `docs/SPEC_CHANGELOG.md:39` (`11`) | `GRAMMAR_CONTRACT.md:115`, `JSON_IR_SPEC.md:138`, `irSchemas.ts` (**`12`**) | **`12` is canonical**: `SPEC_CHANGELOG.md` omitted `'timestamp'`. |
-| 2 | Catalog counts | `ScriptFlow` `docs/SPEC_CHANGELOG.md:47` (`6` families / `10` scripts) | `src/data/examples/catalog.json` (**`15` families / `20` scripts**) | `SPEC_CHANGELOG.md` is stale; KB embeds `15` of the `20` scripts. |
-| 3 | Aesthetic token/ref regex | `GRAMMAR_CONTRACT.md:40` (no `reference:` group) | `src/core/aesthetic.ts:24-32` (supports optional `(reference\|ref: @TOKEN)` + standalone ref regex) | `GRAMMAR_CONTRACT.md` lags behind parser implementation. |
-| 4 | `inferSceneTopology` on mid-line switches | `src/core/extractor.ts:281-283` (reads `cameraSlots` + `beatLinks`) | `src/core/ir.ts:413-435` (reads `beatLinks` / `camNodes[0]` only) | On `[CAM] WS -> [CAM 01] CU`: `mixed` vs. `discontinuous_montage`. On `[CAM 01] WS -> [CAM 02] CU`: `multi_camera_coverage` vs. `continuous_oner`. |
-| 5 | `ONSCREEN_TEXT_REGEX` whitespace check | `foley` and `score` require `.trim().length > 0` | `parser.ts:335-343` lacks `.trim()` for `onscreen_text` | `【   】` matches `onscreen_text` and compiles back to `【】`. Not mentioned in `GRAMMAR_CONTRACT.md`. |
-| 6 | Timestamp separators & bounds | `GRAMMAR_CONTRACT.md` (`-`, `:` examples; `language/timing.qmd` now aligned) | `TIMESTAMP_INNER_REGEX` (`parser.ts:93-94`) | Parser also accepts en/em dashes (`–`, `—`), uppercase `S`, case-insensitive `AT`/`START AT`, and does not reject `>59s` or reversed ranges. *KB aligned; `GRAMMAR_CONTRACT.md` still lags.* |
-| 7 | Arrow semantics phrasing | `ScriptFlow` `docs/GLOSSARY.md:67` ("synchronized state interval") | `v0.4.0` KB rule (`language/sub-states/structure.qmd`) | Canonical RFC rule: **ordered cues with possible overlap**; parser does not schedule time. |
-| 8 | `hasContinuationContext` regex | `JSON_IR_SPEC.md:168` (`@video*` / `@PREVIOUS_CLIP`) | `extractor.ts:21` (`/(?:@video[A-Za-z0-9_-]*\|@?PREVIOUS_CLIP)\b/i`) | `@` is optional on `PREVIOUS_CLIP`, and matching is case-insensitive. |
-| 9 | Blank-line header rule | `GRAMMAR_CONTRACT.md:9` ("separated by a single blank line") | `parser.ts:459-479` (accepts 0 blank lines) | Blank lines are a formatter convention (`formatAuteurScript`), not a parser requirement. |
-| 10 | Round-trip edge cases | `fromAuteurIR(toAuteurIR(raw)) === exportPlainText(raw)` (20/20 catalog scripts) | Verified non-canonical probes | Diverges on: (a) Unicode `→`→`->`, (b) blank lines inside `[EXECUTION]`, (c) trailing spaces inside Staging, (d) comma after `in <Lang>,`, (e) whitespace-only `【   】`→`【】`, (f) inner spaces in `[ 00:00 - 00:04 ]`. |
-| 11 | Linter rule comment numbering | `linter.ts` JSDoc (`2=resolution, 3=ref, 4=cam`) | `LINT_RULE_REGISTRY` (`2=cam, 3=resolution, 4=ref`) | Registry order governs runtime behavior and documentation. |
-| 12 | Patch preview timestamp drop | `ir.ts:394-399` (`fromAuteurIR` emits `ms.timestamp`) | `patch/preview.ts:48-53`, `patch/diagnostics.ts:27-30` | Patch preview and origin map omit `ms.timestamp` when rendering `MacroStateIR` lines. |
-| 13 | Dialogue default verb | `GRAMMAR_CONTRACT.md:61` ("defaults to `'says'` in `DialogueParts`") | `DIALOGUE_REGEX` (`parser.ts:116-117`) | True for JSON draft/IR schemas only; plain text requires explicit `says\|sings\|raps`. |
-| 14 | `S0` symbol overload | `foundations/blueprint.qmd:90`, `glossary.yml:33-35` (all Staging) | `blueprint.qmd:146-148`, `glossary.yml:67-71` (`[OPENING]` inside Staging) | Disambiguated in [§2.3](#23-disambiguating-s0-and-state). *Aligned in KB (`blueprint.qmd`, `document-structure.qmd`, `glossary.yml`).* |
+| 1 | Sub-State dimension count | `ScriptFlow` `docs/SPEC_CHANGELOG.md` (`11`) | `GRAMMAR_CONTRACT.md`, `JSON_IR_SPEC.md`, `irSchemas.ts` (**`12`**) | *Resolved in `813083c` (`ScriptFlow#10`):* `SPEC_CHANGELOG.md` now reports **`12`**. |
+| 2 | Catalog counts | `ScriptFlow` `docs/SPEC_CHANGELOG.md` (`6` / `10`) | `src/data/examples/catalog.json` (**`15` families / `20` scripts**) | *Resolved in `813083c` (`ScriptFlow#10`):* `SPEC_CHANGELOG.md` updated to `15` / `20`. |
+| 3 | Aesthetic token/ref regex | `GRAMMAR_CONTRACT.md` (no `reference:` group) | `src/core/aesthetic.ts` (optional `(reference\|ref: @TOKEN)` + standalone ref regex) | *Resolved in `813083c` (`ScriptFlow#10`):* `GRAMMAR_CONTRACT.md` synced to `aesthetic.ts`. |
+| 4 | `inferSceneTopology` on mid-line switches | `src/core/extractor.ts` | `src/core/ir.ts` | *Resolved in `813083c` (`ScriptFlow#9`):* shared `inferSceneTopologyFromDocument()` returns `mixed` on `[CAM] WS -> [CAM 01] CU` and `multi_camera_coverage` on `[CAM 01] WS -> [CAM 02] CU`. |
+| 5 | `ONSCREEN_TEXT_REGEX` whitespace check | `foley` and `score` require `.trim().length > 0` | `src/core/parser.ts` `onscreen_text` | *Resolved in `813083c` (`ScriptFlow#9`):* `textMatch[1].trim().length > 0` guard added; `【   】` falls back to `plain`. |
+| 6 | Timestamp separators & bounds | `GRAMMAR_CONTRACT.md` / `language/timing.qmd` | `TIMESTAMP_INNER_REGEX` (`parser.ts`) | *Resolved in KB (`42a05d3`) and `813083c` (`ScriptFlow#10`):* both note en/em dashes, uppercase `S`, case-insensitive `AT`/`START AT`, and no clock-bounds rejection. |
+| 7 | Arrow semantics phrasing | `ScriptFlow` `docs/GLOSSARY.md` ("synchronized state interval") | `v0.4.0` KB rule (`language/sub-states/structure.qmd`) | *Resolved in `813083c` (`ScriptFlow#10`):* `GLOSSARY.md` aligned to **ordered cues with possible overlap**. |
+| 8 | `hasContinuationContext` regex | `JSON_IR_SPEC.md` (`@video*` / `@PREVIOUS_CLIP`) | `extractor.ts` (`/(?:@video[A-Za-z0-9_-]*\|@?PREVIOUS_CLIP)\b/i`) | *Resolved in `813083c` (`ScriptFlow#10`):* `JSON_IR_SPEC.md` synced (optional `@`, case-insensitive). |
+| 9 | Blank-line header rule | `GRAMMAR_CONTRACT.md` ("separated by a single blank line") | `parser.ts` (accepts 0 blank lines) | *Resolved in `813083c` (`ScriptFlow#10`):* `GRAMMAR_CONTRACT.md` notes blank lines are a formatter convention, not a parser requirement. |
+| 10 | Round-trip edge cases | `fromAuteurIR(toAuteurIR(raw)) === exportPlainText(raw)` (20/20 catalog scripts) | Verified non-canonical probes | Still diverges on: (a) Unicode `→`→`->`, (b) blank lines inside `[EXECUTION]`, (c) trailing spaces inside Staging, (d) comma after `in <Lang>,`, (e) inner spaces in `[ 00:00 - 00:04 ]`. *(Prior item `【   】`→`【】` resolved in `813083c`.)* |
+| 11 | Linter rule comment numbering | `linter.ts` JSDoc (`2=resolution, 3=ref, 4=cam`) | `LINT_RULE_REGISTRY` (`2=cam, 3=resolution, 4=ref`) | *Resolved in `813083c` (`ScriptFlow#10`):* JSDoc comments match registry order. |
+| 12 | Patch preview & clone timestamp drop | `ir.ts` (`fromAuteurIR` emits `ms.timestamp`) | `patch/preview.ts`, `patch/diagnostics.ts`, `patch/irHelpers.ts` | *Resolved in `813083c` (`ScriptFlow#9`):* shared `renderMacroStateLine()` preserves `ms.timestamp`, and latent `cloneIR()` timestamp drop was fixed. |
+| 13 | Dialogue default verb | `GRAMMAR_CONTRACT.md` ("defaults to `'says'`") | `DIALOGUE_REGEX` (`parser.ts`) | *Resolved in `813083c` (`ScriptFlow#10`):* `GRAMMAR_CONTRACT.md` scopes default `'says'` to JSON draft/IR schemas; plain text requires `says\|sings\|raps`. |
+| 14 | `S0` symbol overload | `foundations/blueprint.qmd:90`, `glossary.yml:33-35` (all Staging) | `blueprint.qmd:146-148`, `glossary.yml:67-71` (`[OPENING]` inside Staging) | *Standardized in KB:* `STAGING` (`MB0..MBp`) denotes Phase 1; `$S_0$` is reserved strictly for `[OPENING]` / initial state (`blueprint.qmd`, `document-structure.qmd`, `glossary.yml`). Frozen `r2` Rehearsal snapshots and `ScriptFlow` UI label `S0 · N Macro-Blocks` still carry legacy `S0` phrasing. |
 | 15 | Line-prefix timestamp address | `language/timing.qmd:19` (first cue stays `S1.1`, no prefix address) | `rehearsal-spec.qmd:116` (separate `Sk.time` segment targeting `Sk`) | Optional downstream verifier convention only. |
 | 16 | Zero-indexed lookbook address | `language/document-structure.qmd:28` (now includes `MB2.0`) | `rehearsal-rfc.qmd:280`, `rehearsal-spec.qmd:110` (`MB2.0` / `MBi.0`) | Supported in `ScriptFlow` IR and Rehearsal. *Aligned in KB (`document-structure.qmd`).* |
 | 17 | Arrow symbol in glossary | `glossary/glossary.yml:125` (now `` `->` / `→` ``) | `language/sub-states/structure.qmd`, `parser.ts:87` (`->` or `→`) | Parser and language guide accept both ASCII `->` and Unicode `→`. *Aligned in KB (`glossary.yml`).* |
 | 18 | Dimension short names | `irSchemas.ts`, `rehearsal-rfc.qmd` (`tier2`, `state_boundary`, `onscreen_text`) | `rehearsal-spec.qmd:92-93` (`tagged`, `boundary`, `text`) | Pure naming aliases across companion specs. |
-| 19 | Undocumented `@ref` patterns | `workflows/reference-assets.qmd:7` (now covers `@video1`, `(reference: @TOKEN)`, and `[AESTHETIC]` `@image` handles) | Catalog scripts (`@video1`, `(reference: @LANYARD)`, `@image4` in `[AESTHETIC]`) | Valid in bundled `2f65781` catalog. *Aligned in KB (`reference-assets.qmd`).* |
+| 19 | Undocumented `@ref` patterns | `workflows/reference-assets.qmd:7` (now covers `@video1`, `(reference: @TOKEN)`, and `[AESTHETIC]` `@image` handles) | Catalog scripts (`@video1`, `(reference: @LANYARD)`, `@image4` in `[AESTHETIC]`) | Valid in bundled `813083c` catalog. *Aligned in KB (`reference-assets.qmd`).* |
 | 20 | Camera slot letter casing | `language/sub-states/camera.qmd:7` (now specifies uppercase `[A-Z0-9 _-]+`) | `parser.ts` / `rehearsal-spec.qmd:122` (uppercase tag grammar) | Canonical uppercase `[A-Z0-9 _-]` required in plain-text tag syntax. *Aligned in KB (`camera.qmd`).* |
 
 ---
@@ -687,12 +689,12 @@ Auteur Script `v0.4.0` deliberately does **not** include:
 These unresolved tensions are recorded openly for future specification revisions — none are silently settled inside `v0.4.0`:
 
 1. **`->` overloading between `[AESTHETIC]` and `[EXECUTION]`.** The same operator denotes shorthand aliasing (`description -> TOKEN`) in `[AESTHETIC]` and ordered cue chaining in `[EXECUTION]`. Should a future revision introduce a distinct binding operator or keep the unified symbol?
-2. **Topology ambiguity.** Parallel cross-cutting ($A_k \parallel B_k$) currently collapses into `multi_camera_coverage`, and scripts mixing `[CAM]` with `[CAM 01]` collapse into `mixed` (and diverge across `extractor.ts` vs. `ir.ts`). Should `v0.5+` specify a canonical single classifier and/or a parallel topology marker?
+2. **Topology ambiguity.** Parallel cross-cutting ($A_k \parallel B_k$) currently collapses into `multi_camera_coverage`, and scripts mixing `[CAM]` with `[CAM 01]` collapse into `mixed`. Should `v0.5+` specify an explicit parallel topology marker?
 3. **Timing force and prefix addressing.** Should line-prefix timestamps remain implicit metadata on `S_k` (first cue `S_k.1`), adopt Rehearsal's explicit `Sk.time` segment address, or standardize validation bounds (e.g., `seconds <= 59`, monotonic range endpoints)?
-4. **`S0` symbol unification.** Should `foundations/blueprint.qmd` and `glossary/glossary.yml` formally split `STAGING` vs. `S0` across all published pages?
-5. **Reference handle scope and `(reference: @TOKEN)`.** Should non-numeric handles like `@LANYARD` and inline `@imageN` citations inside `[AESTHETIC]` be formalized in `workflows/reference-assets.qmd` with cross-block scoping rules?
+4. **`S0` vs. `STAGING` alignment outside the KB.** This knowledge base now reserves $S_0$ strictly for `[OPENING]` / the initial state and uses `STAGING` (`MB0..MBp`) for Phase 1. Should future `ScriptFlow` UI labels (`S0 · N Macro-Blocks`) and a future Rehearsal revision (`r3`: *"replay from `S0`"*) adopt the same split?
+5. **Reference handle scoping (`@handle as LocalName`).** `workflows/reference-assets.qmd` documents positional (`@image1`, `@video1`), named (`@LANYARD`), and `[AESTHETIC]` inline `@imageN` handles. Should `v0.5+` formalize cross-block scoping rules for `@external_handle as LocalName` bindings (distinguishing positional payload slots from named library handles, case/collision rules, and host-layer resolution)?
 6. **Syntax vs. lexical policy boundary.** Should any current linter rule (such as `viewport-coordinate-purity` or `multimodal-reference-isolation`) ever tighten into parser syntax, or remain strictly opt-in policy?
-7. **Strict round-trip canonicalization.** Should `v0.5+` fix `ONSCREEN_TEXT_REGEX` whitespace trimming, preserve dialogue language commas, and align `patch/preview.ts` timestamp serialization with `fromAuteurIR`?
+7. **Strict round-trip canonicalization.** Should `v0.5+` preserve dialogue language commas and decide canonical spacing for `[ 00:00 - 00:04 ]` (the `ONSCREEN_TEXT_REGEX` trim guard and `patch/preview.ts` / `cloneIR()` timestamp fixes landed in `813083c`)?
 8. **Relationship to downstream verification.** If the proposed [Rehearsal](rehearsal-rfc.qmd) verifier progresses past Milestone 0, which inferred facts or address rules (`MBi.0`, `Sk.time`, dimension short names) should feed back into the core language specification?
 
 ---
@@ -711,7 +713,7 @@ These unresolved tensions are recorded openly for future specification revisions
 [clip-under-the-glass-part-1]: https://www.youtube.com/watch?v=RiZ_P44sStA&t=12s
 [clip-under-the-glass-part-2]: https://www.youtube.com/watch?v=RiZ_P44sStA&t=42s
 [clip-where-the-room-breaks]: https://studio.taruma.my.id/?tab=extras&clip=2026-12-15-where-the-room-breaks
-[flow]: https://github.com/taruma/ScriptFlow/tree/2f65781aaa7788c987ec85817ea0eef47966dc4f
+[flow]: https://github.com/taruma/ScriptFlow/tree/813083c35901288f1ecb1be58c01068ddac90115
 [sceneflow-app]: https://sceneflow.taruma.my.id/
 [sceneflow-repo]: https://github.com/taruma/SceneFlow
 [vf-aifilm-scripts]: https://github.com/taruma/aifilm-scripts
