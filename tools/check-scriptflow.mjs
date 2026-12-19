@@ -113,6 +113,7 @@ async function main() {
       const [, header, script] = m;
       const attr = Object.fromEntries([...header.matchAll(/([\w-]+)="([^"]+)"/g)].map(x => [x[1], x[2]]));
       const id = attr['source-id'];
+      if (/\bauteur-card\b/.test(header) && !id) continue;
       if (!id && !header.includes('.auteur') && !attr.cue && !attr.view && !/^\[EXECUTION\]/m.test(script)) continue;
       const location = relative(root, file) + ':' + body.slice(0, m.index).split('\n').length;
       try {

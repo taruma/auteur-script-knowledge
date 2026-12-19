@@ -3,7 +3,7 @@ title: "Glossary"
 subtitle: "A quick guide to framework terminology."
 filters:
   - auteur
-  - glossary
+  - auteur-glossary
 ---
 
 This glossary lists the core terminology and notation used throughout Auteur Script. Each card provides a concise definition and its practical usage, linking directly to the guides where it is explained in depth.

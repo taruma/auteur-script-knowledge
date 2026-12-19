@@ -1,0 +1,31 @@
+[INTENT]
+Create a quiet outdoor character drama on a windswept coastal headland at late afternoon, featuring Mark and Robert as warm sunlight breaks the cliffside tension and both men walk up the grassy rise toward the observatory.
+
+[REFERENCES]
+@image1 as Mark
+@image2 as Robert
+@image3 as Opening Turning Frame: starting frame composition only.
+@audio1 as Prior Scene Audio: vocal cadence and coastal acoustic tone only (ignore prior dialogue).
+
+[LOGIC]
+Keep Mark frame-left and Robert frame-right across every shot, holding cameras static through the cliffside shots before tracking ahead of them uphill with only the open ocean behind them, then ending on a static wide ridgeline silhouette. Keep both men's hands bare with no bags or handheld props, and ground all sound strictly in physical voices, wind, and coastal environment with zero score.
+
+[AESTHETIC]
+Location: unrailed green coastal bluff above dark ocean swells with a ribbed white stone-based observatory dome and low stone wall up the grassy rise
+Wardrobe: Mark in an open knee-length dusty sage-taupe overcoat over a cream sweatshirt, faded light-wash denim, scuffed cognac leather boots; Robert in a dark navy waxed jacket over a pale sky-blue chambray collar, slate-grey cargo trousers tucked into tall black boots, tortoiseshell glasses
+Props: worn observatory lanyard (worn loose around Mark's neck, neat down Robert's placket) -> LNY1 (reference: @LANYARD)
+Lighting: low late-afternoon golden sun slanting from screen-left
+Palette: coastal grass green, weathered stone, sage-taupe, cream, dark navy, sunset gold, ocean blue
+Audio: matching the vocal cadence and acoustics of Prior Scene Audio—brisk coastal wind, green grass hissing, distant surf, dry unforced voices
+
+[OPENING]
+[CAM 01] low-angle MS two-shot matching Opening Turning Frame, framed hip-up against the golden sky and ribbed white observatory dome behind the slope. Frame-left near the margin, Mark stands facing screen-right with both hands tucked in his coat pockets; frame-right close beside him, Robert stands facing screen-left with bare hands relaxed at his sides.
+
+[EXECUTION]
+[CAM 01] -> [LIGHT] a brighter pocket of late-afternoon gold sweeps across the bluff, warming Mark's chest beneath his open coat and grazing the observatory dome behind them -> [ACT] Mark frame-left exhales slowly, loosens his shoulders, and takes one calm step back away from the cliff edge with both hands tucked lightly in his coat pockets while Robert frame-right eases his stance beside him, bare hands relaxed at his sides -> <two seconds of warm wind rustling grass and fading surf below>
+[CAM 02] static high-angle WS from up-slope behind them looking down-and-across toward the jagged cliff drop and open sunset ocean, the observatory out of frame behind camera -> [ACT] standing close together as two small figures on the green turf just back from the drop—Mark frame-left facing out toward the sea, Robert frame-right beside him—both small against the vast dark swells and golden horizon -> <three seconds of wind rustling grass and distant surf below> -> Mark says in English (O.S., quiet) {I'll try not to.} -> [ACT] both small figures hold still on the turf for a final quiet beat
+[CAM 01] -> [ACT] Robert frame-right tilts his chin once up the grassy rise toward the observatory -> Robert says in English (gentle, matter-of-fact) {Come on. Bag's inside.} -> [ACT] Robert turns his shoulders inland toward the slope while Mark frame-left turns beside him, both men starting away from the cliff edge
+[CAM 03] MS front-three-quarter two-shot SLOWLY TRACKING backward ahead of them as they climb the green slope, only the sweeping grassy ridge dropping to open sunset ocean and golden horizon filling BG -> [ACT] Mark frame-left walks toward camera with LNY1 loose at his chest beside Robert frame-right, whose LNY1 sits neat down his placket with bare hands tucked lightly in his jacket pockets -> [ACT] Mark pulls both hands from his coat pockets, uses his right hand to tug one loose coat cuff back off his left wrist, and glances slightly across toward Robert -> Mark says in English (quiet, lighter) {This coat still feels a little big in the shoulders.} -> [ACT] Mark keeps his eyes on Robert waiting for a reply
+[CAM 03] -> [ACT] Robert frame-right keeps an easy stride beside Mark, bare hands in his jacket pockets, and glances across toward screen-left with the faintest warm smile under his beard -> Robert says in English (warm, dry) {You'll grow into it.} -> [ACT] Mark frame-left drops his eyes for a beat, then lets out a quiet, genuine chuckle and breaks into a small relaxed smile while walking beside him
+[CAM 03] -> [ACT] Mark's smile softens as he glances across at Robert frame-right -> Mark says in English (quiet) {Thanks.} -> [ACT] still walking, Mark lifts his bare left arm and drapes it briefly around the back of Robert's neck and shoulders in a quick one-armed side-hug, giving Robert's far shoulder a light squeeze while keeping his right hand relaxed at his side -> Mark says in English (sincere, warm) {I mean it.} -> [ACT] Mark lets his left arm drop cleanly back to his side while Robert gives one small steady nod and looks ahead up the slope
+[CAM 04] static low-horizon WS along the grassy ridgeline with the low golden sun blazing frame-center-left behind them and the stone-based observatory dome with its dark doorway standing tall frame-right -> [ACT] walking steadily across the open sunlit grass in crisp backlit silhouette—Mark frame-left with hands loose at his sides, Robert frame-right close beside him—both figures stride unhurriedly toward the observatory entrance while wind sweeps golden highlights across the ridge grass -> <coastal wind sweeping green grass over fading ocean surf>

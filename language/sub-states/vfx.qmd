@@ -6,13 +6,9 @@ title: "Visual effects"
 
 Here are `S2.7–S2.9` from [*The Meridian Vault*](../../scripts/the-meridian-vault.qmd).
 
-```{.text title="The Meridian Vault" source-id="script-example-the-meridian-vault" cue="S2.7-9"}
-[VFX] an invisible shockwave detonates beneath his palms, rippling the air haze outward -> [ENV] a ring of mist, dust, and stray cream paper blasts across the wet tiles -> <deep pressurized boom>
-```
+{{< auteur-card the-meridian-vault select="EXECUTION[2.7-9]" subtitle="Three instructions behind one impact" caption="Watch the shockwave trigger the reacting mist and paper, then listen for the pressurized boom as its own cue." anchor="auteur-1-S2.7" script="open" >}}
 
 The shockwave, moving matter and boom are three instructions. A view that excludes effects still describes a room reacting to a force. [Compare the edits](../../workflows/editing.qmd).
-
-{{< footage the-meridian-vault caption="**The Meridian Vault** — watch the shockwave (`S2.7`), reacting mist and paper (`S2.8`), pressurized boom (`S2.9`), and smoking gallery aftermath (`S13`)." anchor="auteur-1-S2.7" >}}
 
 ## An effect can have a long tail {#sec-consequence}
 

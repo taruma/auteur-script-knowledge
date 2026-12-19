@@ -5,8 +5,10 @@ quarto-required: ">=1.4.0"
 contributes:
   filters:
     - auteur.lua
+    - auteur-card.lua
   shortcodes:
     - footage.lua
+    - auteur-card-shortcode.lua
   format:
     html:
       css:

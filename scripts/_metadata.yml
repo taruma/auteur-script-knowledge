@@ -37,3 +37,109 @@ footage:
     title: "Incompleteness"
     page: "scripts/incompleteness.html"
     youtube: "PJ8qjM8G2Ns"
+
+# Verbatim Auteur Script text sources (single source of truth for auteur-card).
+scripts:
+  museum-heist:
+    title: "Museum Heist"
+    page: "scripts/museum-heist.html"
+    file: "scripts/src/museum-heist.txt"
+    footage: "museum-heist"
+    source_id: "script-example-museum-heist"
+  halfway-up:
+    title: "Halfway Up"
+    page: "scripts/halfway-up.html"
+    file: "scripts/src/halfway-up.txt"
+    footage: "halfway-up"
+    source_id: "script-example-halfway-up"
+  edges-in-the-wind:
+    title: "Edges in the Wind"
+    page: "scripts/edges-in-the-wind.html"
+    file: "scripts/src/edges-in-the-wind.txt"
+    footage: "edges-in-the-wind"
+    source_id: "script-example-edges-in-the-wind"
+  the-grand-continental:
+    title: "The Grand Continental"
+    page: "scripts/the-grand-continental.html"
+    file: "scripts/src/the-grand-continental.txt"
+    source_id: "script-9e58b61c-7652-4472-b1a7-1685bcea812a"
+  the-meridian-vault:
+    title: "The Meridian Vault"
+    page: "scripts/the-meridian-vault.html"
+    file: "scripts/src/the-meridian-vault.txt"
+    footage: "the-meridian-vault"
+    source_id: "script-example-the-meridian-vault"
+  past-the-laundry-line:
+    title: "Past the Laundry Line"
+    page: "scripts/past-the-laundry-line.html"
+    file: "scripts/src/past-the-laundry-line.txt"
+    footage: "past-the-laundry-line"
+    source_id: "script-example-past-the-laundry-line"
+  the-ice-ring-thread:
+    title: "The Ice-Ring Thread"
+    page: "scripts/the-ice-ring-thread.html"
+    file: "scripts/src/the-ice-ring-thread.txt"
+    footage: "the-ice-ring-thread"
+    source_id: "script-example-the-ice-ring-thread"
+  where-the-room-breaks:
+    title: "Where the Room Breaks"
+    page: "scripts/where-the-room-breaks.html"
+    file: "scripts/src/where-the-room-breaks.txt"
+    footage: "where-the-room-breaks"
+    source_id: "script-example-where-the-room-breaks"
+  under-the-glass-part-0:
+    title: "Under the Glass · Part 0"
+    page: "scripts/under-the-glass.html"
+    anchor: "part-0"
+    file: "scripts/src/under-the-glass-part-0.txt"
+    footage: "under-the-glass"
+    start: 0
+    source_id: "script-8252f8fc-77ae-4e52-94af-3f5123f4b30d"
+  under-the-glass-part-1:
+    title: "Under the Glass · Part 1"
+    page: "scripts/under-the-glass.html"
+    anchor: "part-1"
+    file: "scripts/src/under-the-glass-part-1.txt"
+    footage: "under-the-glass"
+    start: 12
+    source_id: "script-b7832c14-5667-48ef-92be-2da9cc987bd9"
+  under-the-glass-part-2:
+    title: "Under the Glass · Part 2"
+    page: "scripts/under-the-glass.html"
+    anchor: "part-2"
+    file: "scripts/src/under-the-glass-part-2.txt"
+    footage: "under-the-glass"
+    start: 42
+    source_id: "script-db766112-6e7c-44c0-8034-a4e6acdc5840"
+  incompleteness-part-0:
+    title: "Incompleteness · Part 0"
+    page: "scripts/incompleteness.html"
+    anchor: "part-0"
+    file: "scripts/src/incompleteness-part-0.txt"
+    footage: "no-taste"
+    start: 0
+    source_id: "script-54c95af7-16d1-480e-9649-15c2a0816e58"
+  incompleteness-part-1:
+    title: "Incompleteness · Part 1"
+    page: "scripts/incompleteness.html"
+    anchor: "part-1"
+    file: "scripts/src/incompleteness-part-1.txt"
+    footage: "no-taste"
+    start: 13
+    source_id: "script-8c79b246-825d-449c-b42b-5bb7eb069b39"
+  incompleteness-part-2:
+    title: "Incompleteness · Part 2"
+    page: "scripts/incompleteness.html"
+    anchor: "part-2"
+    file: "scripts/src/incompleteness-part-2.txt"
+    footage: "no-taste"
+    start: 43
+    source_id: "script-9ced8647-dc0f-48b4-966d-e5b0e8d7ea5f"
+  incompleteness-part-3:
+    title: "Incompleteness · Part 3"
+    page: "scripts/incompleteness.html"
+    anchor: "part-3"
+    file: "scripts/src/incompleteness-part-3.txt"
+    footage: "no-taste"
+    start: 63
+    source_id: "script-e0eec51e-6866-4ef2-9657-e3a60a318259"

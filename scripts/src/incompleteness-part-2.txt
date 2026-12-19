@@ -1,0 +1,37 @@
+[INTENT]
+Create a quiet outdoor character drama on a windswept coastal headland at late afternoon, featuring Mark and Robert as Robert challenges Mark's self-doubt near the cliff edge, offers quiet consolation, and steadies him back onto level turf.
+
+[REFERENCES]
+@image1 as Mark
+@image2 as Robert
+@image3 as Opening Cliff Shot: starting frame composition only.
+@image4 as Headland Set: terrain, observatory dome, and full outfits only (re-angle and re-pose freely).
+@image5 as Robert Outfit: jacket, collar, and badge detail only (ignore reference framing and pose).
+@image6 as Mark Outfit: coat, sweater, and lanyard detail only (ignore reference framing and pose).
+@audio1 as Prior Scene Audio: vocal cadence and coastal acoustic tone only (ignore prior dialogue).
+
+[LOGIC]
+Keep the cliff drop and sunset sea screen-left and the grassy slope toward the observatory screen-right on a steady camera axis, with Mark cliffside and Robert inland. Lock all camera shots static with zero zooms or push-ins, keep both men's hands bare with no bags or handheld props, and ground all sound strictly in physical voices, wind, and coastal environment with zero score.
+
+[AESTHETIC]
+Location: Headland Set—unrailed green coastal bluff above dark ocean swells with the white stone-based observatory dome up the rise
+Wardrobe: Mark in Mark Outfit (knee-length dusty sage-taupe overcoat open over a cream sweatshirt, pink-and-white chest ID lanyard, faded light-wash denim, scuffed cognac leather boots); Robert in Robert Outfit (dark navy waxed jacket open over a pale sky-blue chambray collar, chest ID badge, slate-grey cargo trousers tucked into tall black boots, tortoiseshell glasses)
+Lighting: low late-afternoon golden sun slanting from screen-left
+Palette: coastal grass green, weathered stone, sage-taupe, cream, dark navy, sunset gold
+Audio: matching the vocal cadence and acoustics of Prior Scene Audio—brisk coastal wind, green grass hissing, distant surf, dry unforced voices
+
+[OPENING]
+[CAM 01] EWS matching Opening Cliff Shot, looking down the green slope toward the sunset sea frame-left. Frame-left near the cliff edge, Mark stands facing the water with both hands tucked in his coat pockets; frame-right a couple paces inland, Robert stands watching him with bare hands relaxed at his sides.
+
+[EXECUTION]
+[CAM 01] -> [ACT] Mark holds still frame-left facing screen-left toward the sunset sea with both hands in his coat pockets, while Robert stands frame-right behind him on the slope with bare hands relaxed at his sides -> [ENV] low golden light shimmers across the dark swells below while wind ripples the headland grass -> <steady coastal wind and distant surf>
+[CAM 02] MCU profile on Robert isolated frame-center-right angled slightly from below against the golden sky and upper curve of the observatory dome in BG -> [ACT] Robert faces screen-left toward Mark off-frame, then glances slightly aside as his mouth sets -> Robert says in English (dry, lingering) {'Taste...'} -> [ACT] Robert lets a quiet breath out through his nose and shifts his eyes back toward screen-left -> Robert says in English (dry) {Absurd word. Belongs in a kitchen.} -> [ACT] Robert dips his chin slightly, eyes narrowing against the wind -> Robert says in English (even, pointed) {Now everybody uses it like a bouncer.} -> [ACT] Robert holds his gaze steady off-frame screen-left
+[CAM 03] low-angle MS two-shot from down the grassy slope looking up at Mark frame-left and Robert frame-right against the golden sky and observatory dome centered up the rise in BG -> [ACT] Mark stands in profile facing screen-left with chin dropped toward the turf and both hands tucked in his coat pockets, while Robert stands a step behind him facing screen-left with bare hands relaxed at his sides -> [ENV] coastal wind sweeps Mark's open coat hem backward and bends the grass past their hips -> <two seconds of coastal grass hissing and white surf booming faintly below>
+[CAM 03] -> [ACT] Robert steps half a pace closer toward screen-left until both men fill the low-angle frame side by side, bare hands still at his sides, waiting while Mark lifts his chin and turns his head toward screen-right to meet Robert's eyes behind his glasses -> Robert says in English (low, stripped of dryness) {What matters isn't out there with them.} -> [ACT] Mark holds Robert's gaze without looking back down
+[CAM 03] -> [ACT] Both men hold eye contact across the low-angle frame for a quiet beat, then Mark breaks gaze first and turns his head slowly back toward the dark water screen-left as wind whips his coat hem -> <two seconds of brisk coastal wind and distant surf below>
+[CAM 04] MCU profile on Mark isolated frame-center-left angled slightly upward against the golden sky and ocean horizon -> [ACT] Mark faces screen-left toward the water as wind shifts his hair across his brow -> Mark says in English (low, candid) {It's not them.} -> [ACT] Mark drops his gaze briefly, swallows, and turns his head halfway back toward screen-right -> Mark says in English (hesitant) {I didn't trust plain words to carry it—} -> [ACT] Mark pauses, eyes dropping past his coat lapel
+[CAM 02] -> [ACT] Robert listens without interrupting, blinking slowly against the sea wind while his eyes stay steadily on Mark off-frame screen-left -> <soft wind brushing the bluff>
+[CAM 04] -> [ACT] Mark looks back out toward the horizon and lets out a short, unsteady breath -> Mark says in English (quiet, exposed) {without a formula, I can't tell if it's honest...} -> [ACT] Mark hesitates a fraction of a beat before turning his head screen-right to meet Robert off-frame -> Mark says in English (barely above the wind) {or just noise.} -> [ACT] Mark holds still, searching Robert's eyes
+[CAM 03] -> [ACT] Robert closes the remaining half-step beside Mark and gently rests his bare left hand on Mark's right shoulder in quiet consolation, bare right hand relaxed at his side while Mark keeps both hands tucked inside his coat pockets -> <brief quiet beat of coastal wind and distant surf below>
+[CAM 03] -> [ACT] Holding both men hip-up side by side against the sky and dome, Robert keeps his bare left hand steady on Mark's shoulder and right hand at his side with calm eye contact -> Robert says in English (quiet, steady) {I don't know how to measure it either.} -> [ACT] Mark blinks slowly and drops his eyes toward the turf before lifting them back to Robert -> Robert says in English (gentle, firm) {Just don't bury it before it breathes.} -> [ACT] Robert gives Mark's shoulder one light reassuring press, then drops his left hand back to his side
+[CAM 03] -> [LIGHT] a clean pocket of late-afternoon golden sunlight sweeps across the bluff, warming Mark's knit beneath his open coat and grazing the observatory dome behind them -> [ACT] Mark frame-left exhales slowly, loosens his shoulders, and steps back one pace inland onto level green grass beside Robert frame-right, both hands tucked lightly in his coat pockets while Robert stands steady with bare hands relaxed at his sides -> <three seconds of warm wind rustling grass and fading surf below>

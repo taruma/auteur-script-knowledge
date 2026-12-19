@@ -1,0 +1,33 @@
+[INTENT]
+Create a quiet outdoor character-drama prequel on a windswept coastal headland at late afternoon, featuring Mark and Robert as Mark wanders alone near an exposed cliff edge, Robert spots him from the observatory entrance and walks down the slope, and both men converge into the exact opening moment before Robert speaks.
+
+[REFERENCES]
+@image1 as Mark
+@image2 as Robert
+@image3 as Opening Cliff Frame: target ending composition only.
+@image4 as Robert Outfit: jacket, collar, and chest ID badge detail only (ignore reference framing and pose).
+@image5 as Mark Outfit: overcoat, cream sweatshirt, and pink-and-terracotta lanyard badge detail only (ignore reference framing and pose).
+@video1 as Part One Clip: ambient coastal acoustics and target opening boundary only; ignore the rear cut and do not speak or replay dialogue.
+
+[CONTINUITY PROTOCOL]
+Converge smoothly in the final two-shot into the exact opening composition of Opening Cliff Frame and the start of Part One Clip, with Mark frame-left near the rocky lip and Robert frame-right upslope on flat turf. Hold all cameras static across every shot with zero zooms or push-ins, keep the cliff drop screen-left and the observatory slope screen-right across the axis, keep both men's hands bare with zero bags or handheld props, and ground all sound strictly in physical environment and footsteps with zero spoken dialogue and zero score.
+
+[AESTHETIC]
+Location: exposed green grassy coastal headland above dark ocean swells and layered rock ledges, topped upslope by a stone-based ribbed white observatory dome with a low weathered stone wall and recessed dark entrance doorway
+Wardrobe: Mark in Mark Outfit (open knee-length dusty sage-taupe overcoat over a cream sweatshirt, pink-and-terracotta lanyard ID badge, faded light-wash denim, scuffed cognac leather boots); Robert in Robert Outfit (dark navy waxed jacket over a pale sky-blue chambray collar, white chest ID badge, slate-grey cargo trousers tucked into tall black boots, tortoiseshell glasses)
+Props: worn observatory lanyard (worn loose around Mark's neck, neat down Robert's placket) -> LNY1 (reference: @LANYARD)
+Lighting: low late-afternoon golden sun slanting from screen-left across wind-bent grass, faces, and the white dome
+Palette: coastal grass green, weathered stone grey, dark bluff rock, sage-taupe, cream, dark navy, sunset gold, ocean blue
+Audio: matching the ambient acoustic tone of Part One Clip—brisk coastal wind, green grass hissing, distant white surf, faint gulls, soft footsteps on stone and turf
+
+[OPENING]
+[CAM 02] static EWS high and wide back along the coastal headland, holding vast dark ocean swells and jagged cliff ledges frame-left and the sweeping empty green slope rising to the stone-based white observatory dome and low stone wall high frame-right background. Far down near the exposed rocky margin center-left, Mark stands alone as a small solitary figure in his open sage-taupe coat with hands tucked in his pockets, dwarfed by the empty coastal bluff.
+
+[EXECUTION]
+[CAM 02] -> [ENV] brisk coastal wind flattens waves of green grass up the slope and threads white surf along the dark rocks far below frame-left -> [ACT] Mark, a small solitary figure alone on the wide bluff near the frame-left rim with hands buried in his pockets, walks slowly along the grassy cliff margin looking down toward the water while the observatory and upper slope sit empty high frame-right -> <brisk coastal wind and distant ocean surf>
+[CAM 03] static MS outside the stone observatory entrance frame-right, weathered stone wall and dark doorway behind Robert and the green headland falling away open frame-left -> [ACT] Robert steps out through the dark doorway empty-handed in his dark navy jacket with his white chest ID badge, pauses on the stone threshold as slanted golden light catches his glasses, and looks down-left across the grassy slope toward the distant cliff margin -> [ACT] Robert's brow furrows slightly behind his glasses and he steps off the stone threshold onto the grass toward screen-left -> <soft boot crunch on stone and wind rustling grass>
+[CAM 04] static low three-quarter-front MS along the cliffside edge on Mark frame-left, open dark sunset ocean and golden horizon filling background with no observatory in frame -> [ACT] Mark slows to a halt facing three-quarter toward the water with hands buried deep in his pockets as golden sea light catches his face, wind shifts his dark wavy hair, and billows his open sage-taupe coat hem behind him
+[CAM 04] -> [ACT] Mark exhales slowly, shifts a half-step closer to the rocky brink, and ducks his chin slightly into his collar while staring down at the dark surf below -> <steady ocean wind flattening cliffside grass>
+[CAM 05] static side-three-quarter MS low across the sunlit grassy slope, wind-bent green blades in soft foreground and open golden horizon behind with the dome out of frame -> [ACT] Robert walks at a steady, unhurried pace from frame-right toward frame-left down the incline in his dark navy jacket, bare hands relaxed at his sides, eyes fixed quietly ahead off-frame left -> <rhythmic footsteps brushing coastal grass>
+[CAM 01] static low-angle MFS two-shot, dark ocean swells and rocky drop frame-left and the white stone-based observatory dome up the grassy rise frame-right background -> [ACT] Robert enters frame-right onto the flat turf a few paces upslope behind Mark and halts cleanly with bare hands relaxed at his sides, while Mark stays slightly downslope frame-left near the rocky margin facing screen-left toward the cliff drop with hands tucked in his coat pockets
+[CAM 01] -> [ACT] Robert holds steady frame-right and lowers his eyes toward Mark's boots at the rock edge, while Mark takes a slow, quiet step forward-and-down onto the flat pale sun-warmed rock near the drop with his open sage-taupe coat billowing gently back -> <coastal wind hissing through grass over distant surf>

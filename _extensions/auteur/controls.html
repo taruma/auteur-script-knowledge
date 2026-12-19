@@ -30,4 +30,60 @@ document.addEventListener("click", async (event) => {
     status.textContent = "Text selected. Use your device’s copy command.";
   }
 });
+
+// Unified Auteur Card controls
+document.addEventListener("click", async (event) => {
+  const card = event.target.closest(".auteur-card");
+  if (!card) return;
+
+  const scriptBtn = event.target.closest(".auteur-card-script-toggle");
+  if (scriptBtn) {
+    const collapsed = card.classList.toggle("script-collapsed");
+    scriptBtn.setAttribute("aria-expanded", String(!collapsed));
+    scriptBtn.querySelector(".auteur-card-caret").textContent = collapsed ? "▸" : "▾";
+    scriptBtn.querySelector(".auteur-card-btn-label").textContent = collapsed ? "Show script" : "Hide script";
+    return;
+  }
+
+  const videoBtn = event.target.closest(".auteur-card-video-toggle");
+  if (videoBtn) {
+    const collapsed = card.classList.toggle("video-collapsed");
+    videoBtn.setAttribute("aria-expanded", String(!collapsed));
+    videoBtn.querySelector(".auteur-card-btn-label").textContent = collapsed ? "Show video" : "Hide video";
+    return;
+  }
+
+  const viewBtn = event.target.closest(".auteur-card-view-toggle");
+  if (viewBtn) {
+    const plain = card.classList.toggle("plain-mode");
+    viewBtn.setAttribute("aria-pressed", String(plain));
+    viewBtn.textContent = plain ? "Visual" : "Plain";
+    return;
+  }
+
+  const copyBtn = event.target.closest(".auteur-card-copy-btn");
+  if (copyBtn) {
+    const status = card.querySelector('[role="status"]');
+    const raw = card.querySelector("textarea.auteur-raw-script");
+    if (!raw) return;
+    try {
+      await navigator.clipboard.writeText(raw.value);
+      copyBtn.textContent = "Copied ✓";
+      if (status) status.textContent = "Script excerpt copied";
+      setTimeout(() => { copyBtn.textContent = "Copy"; }, 1600);
+    } catch {
+      card.classList.add("plain-mode");
+      const viewToggle = card.querySelector(".auteur-card-view-toggle");
+      if (viewToggle) { viewToggle.setAttribute("aria-pressed", "true"); viewToggle.textContent = "Visual"; }
+      const code = card.querySelector(".auteur-card-plain-pre code");
+      if (code) {
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        window.getSelection().removeAllRanges();
+        window.getSelection().addRange(range);
+      }
+      if (status) status.textContent = "Text selected. Use your device’s copy command.";
+    }
+  }
+});
 </script>
