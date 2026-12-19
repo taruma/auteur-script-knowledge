@@ -165,7 +165,7 @@ local function format_tags(text, tokens, names)
   end
   for _, name in ipairs(names) do
     local esc_name = escape_html(name)
-    result = result:gsub("(%f[%a]" .. esc_name .. "%f[%A])", '<strong class="auteur-char">%1</strong>')
+    result = result:gsub("(%f[A-Za-z]" .. esc_name .. "%f[^A-Za-z])", '<strong class="auteur-char">%1</strong>')
   end
   return result
 end
@@ -187,7 +187,7 @@ local function format_staging_content(block_name, lines, tokens, names)
         escaped = escaped:gsub("(@[%w_%-]+)", '<strong class="auteur-ref">%1</strong>')
         for _, name in ipairs(names) do
           local esc_name = escape_html(name)
-          escaped = escaped:gsub("(%f[%a]" .. esc_name .. "%f[%A])", '<strong class="auteur-char">%1</strong>')
+          escaped = escaped:gsub("(%f[A-Za-z]" .. esc_name .. "%f[^A-Za-z])", '<strong class="auteur-char">%1</strong>')
         end
         table.insert(out, escaped)
       end
@@ -222,7 +222,7 @@ local function format_aesthetic_grid(lines, names)
         esc_val = esc_val:gsub("(@[%w_%-]+)", '<strong class="auteur-ref">%1</strong>')
         for _, name in ipairs(names) do
           local esc_name = escape_html(name)
-          esc_val = esc_val:gsub("(%f[%a]" .. esc_name .. "%f[%A])", '<strong class="auteur-char">%1</strong>')
+          esc_val = esc_val:gsub("(%f[A-Za-z]" .. esc_name .. "%f[^A-Za-z])", '<strong class="auteur-char">%1</strong>')
         end
         table.insert(rows, '<div class="auteur-aes-row"><dt>' .. escape_html(trim(key)) .. '</dt><dd>' .. esc_val .. '</dd></div>')
       end
@@ -1041,12 +1041,23 @@ function M.render(opts)
     table.insert(html, '          </div>')
     table.insert(html, '          <div class="auteur-full-visual-view">')
     if #full_staging > 0 then
-      table.insert(html, '            <section class="auteur-full-section">')
-      table.insert(html, '              <div class="auteur-phase-kicker"><span>Phase 1</span><span class="auteur-phase-dot">·</span><strong>Staging</strong></div>')
-      table.insert(html, '              <div class="auteur-full-staging-grid">')
-      for _, sb in ipairs(full_staging) do
-        local is_wide = (sb.name == "AESTHETIC" or sb.name == "OPENING" or sb.name == "LOGIC" or sb.name == "CONTINUITY PROTOCOL")
-        local item_cls = is_wide and "auteur-stage-card is-wide" or "auteur-stage-card"
+      table.insert(html, '            <section class="auteur-full-section auteur-full-staging-section">')
+      table.insert(html, '              <div class="auteur-stage-bar">')
+      table.insert(html, '                <span class="auteur-stage-kicker">Staging</span>')
+      table.insert(html, '                <div class="auteur-stage-tabs" role="group" aria-label="Toggle Staging sections">')
+      for idx, sb in ipairs(full_staging) do
+        local panel_id = full_modal_id .. "-stage-" .. idx
+        if idx > 1 then
+          table.insert(html, '                  <span class="auteur-stage-sep" aria-hidden="true">|</span>')
+        end
+        table.insert(html, '                  <button type="button" class="auteur-stage-tab" data-stage-target="' .. panel_id .. '" aria-expanded="false" aria-controls="' .. panel_id .. '">' .. escape_html(sb.name) .. '</button>')
+      end
+      table.insert(html, '                </div>')
+      table.insert(html, '                <button type="button" class="auteur-stage-all-btn" data-all-expanded="false">Show all</button>')
+      table.insert(html, '              </div>')
+      table.insert(html, '              <div class="auteur-stage-panels">')
+      for idx, sb in ipairs(full_staging) do
+        local panel_id = full_modal_id .. "-stage-" .. idx
         local body_html
         if sb.name == "AESTHETIC" then
           body_html = format_aesthetic_grid(sb.lines, full_names)
@@ -1054,8 +1065,8 @@ function M.render(opts)
         if not body_html then
           body_html = '<div class="auteur-stage-body">' .. format_staging_content(sb.name, sb.lines, full_tokens, full_names) .. '</div>'
         end
-        table.insert(html, '                <article class="' .. item_cls .. '">')
-        table.insert(html, '                  <header class="auteur-stage-head"><span class="auteur-tag-chip auteur-tag-stage">[' .. escape_html(sb.name) .. ']</span></header>')
+        table.insert(html, '                <article class="auteur-stage-panel" id="' .. panel_id .. '" hidden>')
+        table.insert(html, '                  <header class="auteur-stage-head"><span class="auteur-stage-label">' .. escape_html(sb.name) .. '</span><button type="button" class="auteur-stage-close" data-stage-target="' .. panel_id .. '" aria-label="Hide ' .. escape_html(sb.name) .. '">×</button></header>')
         table.insert(html, '                  ' .. body_html)
         table.insert(html, '                </article>')
       end
@@ -1064,7 +1075,7 @@ function M.render(opts)
     end
     if #full_exec > 0 then
       table.insert(html, '            <section class="auteur-full-section">')
-      table.insert(html, '              <div class="auteur-phase-kicker"><span>Phase 2</span><span class="auteur-phase-dot">·</span><strong>Execution</strong><span class="auteur-phase-count">' .. #full_exec .. ' Macro-States</span></div>')
+      table.insert(html, '              <div class="auteur-phase-kicker"><strong>Execution</strong><span class="auteur-phase-count">' .. #full_exec .. ' Macro-States</span></div>')
       table.insert(html, '              <div class="auteur-full-exec">')
       for ln, line in ipairs(full_exec) do
         local beat_time = extract_beat_time(line)

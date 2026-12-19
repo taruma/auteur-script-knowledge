@@ -1104,15 +1104,15 @@ body.quarto-dark .auteur-modal-text, .quarto-dark .auteur-modal-text {
 
 /* Phase Kickers */
 .auteur-full-section + .auteur-full-section {
-  margin-top: 2rem;
-  padding-top: 1.6rem;
+  margin-top: 1.25rem;
+  padding-top: 1.15rem;
   border-top: 1px solid var(--modal-rule);
 }
 .auteur-phase-kicker {
   display: flex;
   align-items: baseline;
   gap: .4rem;
-  margin-bottom: 1rem;
+  margin-bottom: .9rem;
   font: 600 .72rem/1.2 var(--as-font-mono);
   text-transform: uppercase;
   letter-spacing: .12em;
@@ -1122,9 +1122,6 @@ body.quarto-dark .auteur-modal-text, .quarto-dark .auteur-modal-text {
   color: var(--bs-body-color);
   letter-spacing: .1em;
 }
-.auteur-phase-dot {
-  opacity: .5;
-}
 .auteur-phase-count {
   margin-left: auto;
   font-weight: 500;
@@ -1132,23 +1129,119 @@ body.quarto-dark .auteur-modal-text, .quarto-dark .auteur-modal-text {
   text-transform: none;
 }
 
-/* Elegant Staging Section */
-.auteur-full-staging-grid {
+/* Compact Toggleable Staging Bar (INTENT | LOGIC | AESTHETIC | OPENING) */
+.auteur-stage-bar {
   display: flex;
-  flex-direction: column;
-  gap: 1.1rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem .85rem;
 }
-.auteur-stage-card {
-  padding: .85rem 1.05rem;
-  border-left: 2px solid var(--modal-rule);
-  border-radius: 0 .45rem .45rem 0;
+.auteur-stage-kicker {
+  font: 600 .72rem/1.2 var(--as-font-mono);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--modal-muted);
+  flex-shrink: 0;
+}
+.auteur-stage-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .2rem .18rem;
+}
+.auteur-stage-sep {
+  color: var(--modal-rule);
+  font: 400 .78rem/1 var(--as-font-mono);
+  user-select: none;
+  padding: 0 .12rem;
+}
+.auteur-stage-tab {
+  appearance: none;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  padding: .2rem .42rem;
+  font: 600 .74rem/1.25 var(--as-font-mono);
+  letter-spacing: .04em;
+  color: var(--modal-muted);
+  cursor: pointer;
+  transition: color .15s ease, background .15s ease, box-shadow .15s ease;
+}
+.auteur-stage-tab:hover {
+  color: var(--bs-body-color);
   background: var(--modal-subtle);
 }
+.auteur-stage-tab.is-open {
+  color: var(--modal-accent);
+  background: transparent;
+  box-shadow: inset 0 -2px 0 var(--modal-accent);
+  border-radius: 4px 4px 0 0;
+}
+.auteur-stage-tab:focus-visible,
+.auteur-stage-all-btn:focus-visible,
+.auteur-stage-close:focus-visible {
+  outline: 2px solid var(--modal-accent);
+  outline-offset: 2px;
+}
+.auteur-stage-all-btn {
+  margin-left: auto;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: .18rem .35rem;
+  font: 500 .75rem/1.25 var(--as-font-sans);
+  color: var(--modal-muted);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--modal-rule);
+  text-underline-offset: 3px;
+  transition: color .15s ease, text-decoration-color .15s ease;
+}
+.auteur-stage-all-btn:hover {
+  color: var(--bs-body-color);
+  text-decoration-color: currentColor;
+}
+.auteur-stage-panels {
+  display: flex;
+  flex-direction: column;
+}
+.auteur-stage-panel[hidden] {
+  display: none;
+}
+.auteur-stage-panel {
+  margin-top: .85rem;
+  padding: .65rem 0 .2rem 1rem;
+  border-left: 2px solid var(--modal-accent);
+}
 .auteur-stage-head {
-  margin-bottom: .5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  margin-bottom: .42rem;
+}
+.auteur-stage-label {
+  font: 700 .7rem/1.2 var(--as-font-mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--modal-accent);
+}
+.auteur-stage-close {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0 .25rem;
+  font: 400 1rem/1 var(--as-font-sans);
+  color: var(--modal-muted);
+  cursor: pointer;
+  border-radius: 3px;
+}
+.auteur-stage-close:hover {
+  color: var(--bs-body-color);
+  background: var(--modal-subtle);
 }
 .auteur-stage-body {
-  font: 400 .9rem/1.62 var(--as-font-sans);
+  font: 400 .9rem/1.64 var(--as-font-sans);
   color: var(--bs-body-color);
   white-space: pre-line;
   max-width: 78ch;

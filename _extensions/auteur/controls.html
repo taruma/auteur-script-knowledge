@@ -105,6 +105,54 @@ document.addEventListener("click", async (event) => {
     return;
   }
 
+  function syncStageAllBtn() {
+    const allBtn = modal.querySelector(".auteur-stage-all-btn");
+    const panels = modal.querySelectorAll(".auteur-stage-panel");
+    if (!allBtn || !panels.length) return;
+    const allOpen = Array.from(panels).every((p) => !p.hidden);
+    allBtn.dataset.allExpanded = String(allOpen);
+    allBtn.textContent = allOpen ? "Hide all" : "Show all";
+  }
+
+  const stageTab = event.target.closest(".auteur-stage-tab");
+  if (stageTab) {
+    const targetId = stageTab.dataset.stageTarget;
+    const panel = targetId ? modal.querySelector("#" + targetId) : null;
+    if (!panel) return;
+    const willOpen = panel.hidden;
+    panel.hidden = !willOpen;
+    stageTab.classList.toggle("is-open", willOpen);
+    stageTab.setAttribute("aria-expanded", String(willOpen));
+    syncStageAllBtn();
+    return;
+  }
+
+  const stageClose = event.target.closest(".auteur-stage-close");
+  if (stageClose) {
+    const targetId = stageClose.dataset.stageTarget;
+    const panel = targetId ? modal.querySelector("#" + targetId) : null;
+    const tab = targetId ? modal.querySelector('.auteur-stage-tab[data-stage-target="' + targetId + '"]') : null;
+    if (panel) panel.hidden = true;
+    if (tab) {
+      tab.classList.remove("is-open");
+      tab.setAttribute("aria-expanded", "false");
+    }
+    syncStageAllBtn();
+    return;
+  }
+
+  const stageAllBtn = event.target.closest(".auteur-stage-all-btn");
+  if (stageAllBtn) {
+    const willOpen = stageAllBtn.dataset.allExpanded !== "true";
+    modal.querySelectorAll(".auteur-stage-panel").forEach((p) => { p.hidden = !willOpen; });
+    modal.querySelectorAll(".auteur-stage-tab").forEach((t) => {
+      t.classList.toggle("is-open", willOpen);
+      t.setAttribute("aria-expanded", String(willOpen));
+    });
+    syncStageAllBtn();
+    return;
+  }
+
   const copyBtn = event.target.closest(".auteur-full-copy-btn");
   if (copyBtn) {
     const raw = modal.querySelector("textarea.auteur-full-raw");

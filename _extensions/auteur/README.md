@@ -55,9 +55,10 @@ One delegated `click` listener on `document` handles every `.auteur-card` on a p
 - `.auteur-card-view-toggle` → toggles `.plain-mode` on cards with `tools="true"`.
 - `.auteur-card-copy-btn` → copies `textarea.auteur-raw-script` on cards with `tools="true"`.
 - `.auteur-seg-btn` → switches the Full Script modal between **Formatted** and **Raw** (`plain-mode`), keeping `aria-pressed` and `.is-active` synced.
+- `.auteur-stage-tab` / `.auteur-stage-close` / `.auteur-stage-all-btn` → toggle individual Staging panels (`INTENT | LOGIC | AESTHETIC | OPENING`) or expand/collapse all inside `.auteur-full-modal`.
 - `.auteur-full-copy-btn` → copies the full verbatim script inside `.auteur-full-modal`.
 
-Staging pill modals inside the inline card reuse Bootstrap 5's `data-bs-toggle="modal"`. Inside the **Full script** modal, **Phase 1 · Staging** renders directly as structured editorial blocks (with `[AESTHETIC]` formatted as a `dt`/`dd` definition grid) and **Phase 2 · Execution** groups cues by Macro-State (`S1`, `S2`, …) with optional leading timestamp badges.
+Staging pill modals inside the inline card reuse Bootstrap 5's `data-bs-toggle="modal"`. Inside the **Full script** modal, **Staging** renders as a compact horizontal toggle strip (`INTENT | LOGIC | ...`) with individual collapsible panels (starting collapsed, with `[AESTHETIC]` formatted as a `dt`/`dd` definition grid) so **Execution** (`S1`, `S2`, …) with optional leading timestamp badges appears immediately at the top of the modal.
 
 Inline `[TAG]` tokens render as color-coded chips (`.auteur-tag-cam`, `.auteur-tag-act`, `.auteur-tag-fx`, `.auteur-tag-bound`), Foley/Score/On-screen text use subtle chips, and dialogue lines render with structured speaker (`.auteur-dlg-speaker`), verb/language (`.auteur-dlg-meta`), delivery chip (`.auteur-dlg-delivery`), and quoted line (`.auteur-dlg-line`). Plain and Copy buffers remain 100% verbatim source text.
 
