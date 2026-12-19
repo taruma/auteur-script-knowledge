@@ -29,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Set the site page title suffix to **Auteur Script by Taruma Sakti** (keeping the compact navbar title and homepage `<h1>` unchanged).
 - Restored the dismissable experimental disclaimer banner above the navbar for **Website v1.0.0** (documenting **Auteur Script v0.4.0**), noting that pages marked with `✅` are author-verified and all others await review.
 - Added internal per-render caching to the glossary and Auteur Card/footage Lua extensions (memoizing rendered glossary entry HTML by term key, caching script file reads/parses and `_metadata.yml`, and reusing a single script parse across card previews, cue ticks, and the Full Script modal) with no changes to generated HTML.
+- Configured external links across the site to open in a new browser tab via Quarto's `link-external-newwindow` option.
 
 ---
 

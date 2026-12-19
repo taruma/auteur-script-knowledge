@@ -161,6 +161,7 @@ format:
     toc-depth: 3
     toc-expand: 2
     smooth-scroll: true
+    link-external-newwindow: true
     code-copy: true
     code-link: false
     number-sections: false
