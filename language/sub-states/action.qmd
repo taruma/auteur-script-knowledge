@@ -12,6 +12,8 @@ In [*Halfway Up*](../../scripts/halfway-up.qmd) `S8.7`, the camera stays with th
 
 The actor's reaction is separately addressable even though the joke depends on the previous vocal cue. An editor can change this gesture without changing what Mark says. See [performance and reaction](../../craft/directing.qmd#sec-performance).
 
+{{< footage halfway-up caption="**Halfway Up** — watch Robert lift the bottle (`S8.2`) and freeze halfway to his mouth (`S8.7`) when Mark finishes the sentence off screen." anchor="auteur-1-S8.7" >}}
+
 ## From an intention to a playable action {#sec-playable}
 
 Imagine directing the line with the word *amused*. How soon does Robert let Mark know? He might try to hide it. He might make a point of laughing at him. Both readings fit the word.

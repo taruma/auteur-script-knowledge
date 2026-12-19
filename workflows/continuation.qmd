@@ -18,6 +18,8 @@ The end of [Part 1](../scripts/under-the-glass.qmd#part-1) uses camera 03. The n
 | Weight | Qubit sleeps against the apron. | The cub is asleep and the wings remain folded. |
 | Sound | Breathing, purring and wind against glass. | Footsteps become audible behind Arthur. |
 
+{{< footage under-the-glass start=42 caption="**Under the Glass, Part 2** — watch the inherited opening with Qubit asleep and listen for Natalie’s footsteps before the cut." anchor="part-2" link-label="Open Part 2" >}}
+
 The footsteps can announce a new presence while we are still looking at the resting pair. The next view can then show us Natalie. Try moving the first sound of the footsteps to the image of Natalie entering. What happens to the anticipation?
 
 A useful continuity note names what the last image alone can’t tell us. The order of the two handoffs is especially important here. Read the [transfer exercise](../craft/directing.qmd#sec-handoff-study) to see why.
@@ -29,6 +31,8 @@ A useful continuity note names what the last image alone can’t tell us. The or
 ### One step, seen twice? {#sec-overlap}
 
 Compare [Part 2, `S11.2–S11.4`](../scripts/incompleteness.qmd#auteur-3-S11.2) with [Part 3, `S1.2–S1.4`](../scripts/incompleteness.qmd#auteur-4-S1.2). The gold light reaches the bluff. Mark relaxes his shoulders and steps inland. The wind continues. The camera identities and the lengths of the sound cues differ.
+
+{{< footage no-taste start=43 caption="**Incompleteness, Part 2** — watch from `00:43` across the boundary into Part 3 (`01:03`) and count Mark’s step inland." anchor="part-2" link-label="Open Part 2" >}}
 
 An editor might treat these as two versions of the same movement. Playing both in succession could give Mark two steps. Count them in your intended cut. If you want one, choose which part carries the start of the exhale and which part carries the landing foot. Compare the light on the clothing at that instant.
 

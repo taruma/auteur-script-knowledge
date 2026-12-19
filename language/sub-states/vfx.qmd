@@ -12,6 +12,8 @@ Here are `S2.7–S2.9` from [*The Meridian Vault*](../../scripts/the-meridian-va
 
 The shockwave, moving matter and boom are three instructions. A view that excludes effects still describes a room reacting to a force. [Compare the edits](../../workflows/editing.qmd).
 
+{{< footage the-meridian-vault caption="**The Meridian Vault** — watch the shockwave (`S2.7`), reacting mist and paper (`S2.8`), pressurized boom (`S2.9`), and smoking gallery aftermath (`S13`)." anchor="auteur-1-S2.7" >}}
+
 ## An effect can have a long tail {#sec-consequence}
 
 Look at the attack on the gallery at [`S12.3`](../../scripts/the-meridian-vault.qmd#auteur-1-S12.3). The structure breaks apart. The sound of collapse is separate. In `S13` the attack is over, yet Dave faces a smoking gallery while paper drifts down.

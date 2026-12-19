@@ -22,6 +22,8 @@ Mark says in English (O.S., strained) {Good—} -> <sharp nasal inhale off-frame
 
 The breath occupies its own Sub-State. The two fragments stay attributed to Mark. In [*The Grand Continental*](../../scripts/the-grand-continental.qmd), Rosa narrates over a view of Fiona at `S2.3`. See [dialogue and sound](../../craft/directing.qmd#sec-sound).
 
+{{< footage halfway-up caption="**Halfway Up** — hear Mark’s off-screen breath split his sentence (`S8.4–S8.6`), then compare with his on-screen recovery in `S9`." anchor="auteur-1-S8.4" >}}
+
 ## Read the punctuation as direction {#sec-punctuation}
 
 Read `S8.4` aloud exactly as far as the closing brace. The dash leaves the thought unfinished. The physical effort of taking a breath has its own address. The second vocal cue lets the same speaker finish in a different delivery.

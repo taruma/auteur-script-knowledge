@@ -28,4 +28,6 @@ The arrow gives each decision a place on the line. It leaves the precise relatio
 
 The close views can show a grip tightening. The exterior view needs the gap between the craft and the rock. The [scale of each view](../sub-states/camera.qmd#sec-scale) helps decide what detail is worth writing.
 
+{{< footage the-ice-ring-thread caption="**The Ice-Ring Thread** — watch `S7` switch between Mark in the cockpit (`S7.1`), Cherry (`S7.3`), and the exterior clearance under the overhang (`S7.6`)." anchor="auteur-1-S7.1" >}}
+
 For a different rhythm, read the three views with a pause after each. Does the danger become easier to follow, or does the near miss lose its urgency? You can decide that before working out a duration.

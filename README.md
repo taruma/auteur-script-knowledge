@@ -37,6 +37,8 @@ The checker reads the catalog and uses the checkout's core to compare text, addr
 
 The [gallery](scripts/overview.qmd) and script pages share sources in [scripts/_metadata.yml](scripts/_metadata.yml). Use the same shortcode in both places, for example `{{< footage museum-heist >}}`. Mark entries without confirmed footage as *Script only*.
 
+On guide pages, pass `caption` (plus optional `anchor` and `link-label`) to embed the same clip inline with example-specific notes and a link to the source script, for example `{{< footage museum-heist caption="Watch the pullback reveal at S4.4." anchor="auteur-1-S4.3" >}}`. Poster and script links resolve relative to the site root automatically. Each entry carries its canonical `page` path in `scripts/_metadata.yml`.
+
 For an MP4, match the script ID to `scriptflow_id` in Vector Film’s `extras/clips.yaml`. Set `src` to `base_url` followed by a slash and the URL-encoded `file` value. Copy the matching still from `extras/covers` to `scripts/posters/<script-id>.webp`. Set `portrait: true` for vertical footage. Keep the catalog’s Studio link on the script page.
 
 For a film, set `youtube` to the ID from the scene’s `video_url` and use its release title. For *Incompleteness*, the footage ID retains the working title *No Taste*. The canonical page is `scripts/incompleteness.html`. The gallery plays from the beginning. For each part, use the transcript to choose a start time in seconds, for example `{{< footage no-taste start=43 >}}`. Check playback and timestamps in a browser. The ScriptFlow checker covers the original Studio links.

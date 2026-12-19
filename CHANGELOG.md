@@ -34,6 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Reorganized navigation around [a first scene](start/first-scene.qmd), the reference, craft and practice. The [gallery](scripts/overview.qmd) now includes fifteen original scripts across ten selections, with footage alongside the scripts when available.
 - Added addresses and inline highlighting to the visual reader, expanded glossary backlinks across sections, and redirected retired guides. The history below describes earlier editions.
 - Gave [Macro-State excerpts](foundations/blueprint.qmd#sec-timeline-decomposition) their own reader. Each Sub-State keeps its source address, including in [filtered copies](workflows/editing.qmd). Switch to the original line or copy it without labels added by the reader.
+- Enabled inline captioned footage across starter, foundation, language reference, craft and workflow guides using the shared `footage` shortcode. Posters and script links now resolve from any folder depth, with example-specific captions and direct cue links back to the full script.
 
 ---
 

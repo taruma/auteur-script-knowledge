@@ -11,6 +11,8 @@ Auteur Script is plain text. The smallest recognizable timeline has an `[EXECUTI
 
 The camera, skater and blade sound occupy one line. A visual line wrap doesn't divide the action. A hard return starts a new Macro-State.
 
+{{< footage edges-in-the-wind caption="**Edges in the Wind** — watch the opening wide carve (`S1`) and listen for the blade sound across the single continuous camera." anchor="auteur-1-S1.1" >}}
+
 ## Headers and boundaries {#sec-syntax-rules}
 
 A [Macro-Block]{term="macro_block"} begins with an uppercase name in square brackets on a line by itself. Names can contain Latin capitals, digits, spaces, hyphens and underscores. Use a blank line between sections in the standard layout. Blank lines inside Execution are spacers.

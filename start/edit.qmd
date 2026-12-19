@@ -12,6 +12,8 @@ In [*Museum Heist*](../scripts/museum-heist.qmd), Mark is waiting for a reply. `
 
 Each nonempty line under `[EXECUTION]` is a [Macro-State]{term="macro_state"}. This one is the third. The last [Sub-State]{term="sub_state"} is `S3.3`. The words about the silence occupy their own place.
 
+{{< footage museum-heist caption="**Museum Heist** — watch the expectant pause in `S3` before Mark taps his earpiece and calls out in `S4`." anchor="auteur-1-S3.1" >}}
+
 ## Try one change {#sec-try}
 
 Copy the full scene. In the copy, cover `S3.3` and read from Mark's preceding line through his next question. Let a second reader choose how long to wait. The explicit two-second pause has gone. The stillness in his body and the later time marker remain.

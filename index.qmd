@@ -41,6 +41,8 @@ Two cyclists have stopped halfway up a hill. Mark is trying to make the ride sou
 
 The camera stays on Robert. Mark's breath interrupts him off screen. Try reading it again without the inhale. The words are the same. How hard does the climb sound now?
 
+{{< footage halfway-up caption="**Halfway Up** — listen for the nozzle click (`S8.3`) and Mark's off-screen inhale (`S8.5`) while the camera holds on Robert." anchor="auteur-1-S8.1" >}}
+
 [**Write your first scene**](start/first-scene.qmd) · [Try one edit](start/edit.qmd) · [Read the complete script](scripts/halfway-up.qmd)
 
 Curious about why I write the breath separately? [How I came to think of tags as a directing tool](foundations/blueprint.qmd#sec-why-tags) starts with the problem of an unanswered question.

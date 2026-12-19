@@ -163,6 +163,8 @@ Mark says in English (urgent stage whisper) {Are you there?} -> [CAM 01] PULLING
 
 Mark asks the question. The camera pulls back. Robert has been sitting only three paces away. Reveal the bench before the question and the audience knows something Mark doesn't. Reveal it after and we share the surprise. I can try both timings without rewriting a word of dialogue.
 
+{{< footage museum-heist caption="**Museum Heist** — watch the silence in `S3` and the pullback reveal of Robert on the bench at `S4.3–S4.7`." anchor="auteur-1-S4.3" >}}
+
 A Macro-State is one nonempty Execution line. Each [Sub-State]{term="sub_state"} is a unit within it. The [arrow]{term="chaining_operator"} gives me an order to read. A camera movement can continue while somebody speaks. Words like *during* and *after* tell the reader when the distinction matters.
 
 A shot lasts from one cut to the next. A narrative beat marks a change in the story. Here one shot spans four Macro-States. In [*The Ice-Ring Thread*](../scripts/the-ice-ring-thread.qmd) a single line switches views twice.

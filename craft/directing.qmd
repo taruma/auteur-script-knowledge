@@ -22,6 +22,8 @@ Try this with the [museum reveal](../scripts/museum-heist.qmd#auteur-1-S4.3). Re
 
 The third reading gives the camera a very particular job. The joke needs the space between the performers. If the point of the scene were the flatness of the reply, an isolated close-up might serve it beautifully.
 
+{{< footage museum-heist caption="**Museum Heist** — watch the pullback and arc right (`S4.4`) reveal the space between Mark and Robert on the bench." anchor="auteur-1-S4.3" >}}
+
 When you’re tempted to add a movement, draw the first and last pictures. Circle the thing you learn in the second one. If you can’t find it, try holding the first picture and watching what the actors do instead. An unmotivated drift can also be a deliberate way to make a quiet scene uneasy.
 
 [Look up shot sizes, angles and moves](../language/sub-states/camera.qmd#sec-camera-vocabulary).
@@ -61,6 +63,8 @@ I find it much easier to write *Mark is embarrassed* than to decide what to do w
 ```
 
 The cough gives Mark a plausible excuse to bring his wrist to his mouth. The breath tells on him. His eyes drop after the denial. You could take away the description of embarrassment and still have something quite specific to play.
+
+{{< footage halfway-up caption="**Halfway Up** — watch Mark’s cough into his wrist (`S2.2–S2.7`) and listen for the off-screen inhale (`S8.4–S8.6`) while the camera holds on Robert." anchor="auteur-1-S2.2" >}}
 
 Now let him meet Robert’s eye instead. The line might become a challenge. The purpose of the exercise is to find the gesture that lets a particular interpretation survive the cut. A single adjective can still be a useful private note or a short piece of delivery direction.
 
@@ -104,6 +108,8 @@ Take two objects of different sizes. Imagine one requires the support of a whole
 | `S4.2–S4.4` | Raises the keys in his right hand. | Hasn't accepted them yet. |
 | `S6.2–S6.4` | Puts the keys in Natalie’s right palm. | Pockets them, freeing both hands. |
 | `S7.2–S7.5` | Transfers the weight, then steps away. | Supports the cub with both forearms. |
+
+{{< footage under-the-glass start=42 caption="**Under the Glass, Part 2** — follow Arthur’s hands through the key handoff (`S3–S6`) and Qubit transfer (`S7`)." anchor="part-2" link-label="Open Part 2" >}}
 
 The last movement in `S6` is easy to dismiss as housekeeping. Leave it out. Where are the keys when Natalie needs both arms? Now ask a more interesting question. Does the hesitation before accepting the keys tell us something about how ready she feels?
 

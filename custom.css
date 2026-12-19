@@ -394,6 +394,44 @@ body.quarto-dark .spec-header-val a {
   font-size: .85em;
   color: var(--bs-secondary-color);
 }
+.reference-player.reference-inline {
+  display: block;
+  max-width: 660px;
+  margin: 1.25rem 0 1.6rem;
+}
+.reference-player.reference-inline.portrait {
+  max-width: min(19rem, 48vh);
+}
+.reference-caption {
+  margin-top: .5rem;
+  padding-left: .75rem;
+  border-left: 2px solid var(--bs-border-color);
+  font-size: .88rem;
+  line-height: 1.5;
+  color: var(--bs-secondary-color);
+}
+.reference-caption code {
+  font-size: .84em;
+}
+.reference-meta {
+  display: inline-block;
+  margin-right: .25rem;
+  padding: .05rem .38rem;
+  border-radius: 4px;
+  background: var(--bs-tertiary-bg, rgba(148, 163, 184, .16));
+  font-family: var(--as-font-mono);
+  font-size: .78em;
+  font-variant-numeric: tabular-nums;
+  color: var(--bs-body-color);
+}
+.reference-script-link {
+  white-space: nowrap;
+  font-weight: 500;
+  text-decoration: none;
+}
+.reference-script-link:hover {
+  text-decoration: underline;
+}
 .reference-list {
   container-type: inline-size;
 }

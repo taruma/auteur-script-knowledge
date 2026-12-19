@@ -20,4 +20,6 @@ Follow three different joins in the same script.
 - **Matching action.** [`S3.7`](../../scripts/where-the-room-breaks.qmd#auteur-1-S3.7) takes the fall beside the bed into the shoreline view. The next image shows where the body came to rest. Listen to the distance between the floorboard thud and the surf.
 - **Changing time.** [`S7.5`](../../scripts/where-the-room-breaks.qmd#auteur-1-S7.5) exchanges overcast breakers for sunset. The abrupt lighting difference is part of the cut’s meaning.
 
+{{< footage where-the-room-breaks caption="**Where the Room Breaks** — watch the silhouette match cut (`S1.4`), the bed-to-shore fall (`S3.7`), and the overcast-to-sunset shift (`S7.5`)." anchor="auteur-1-S1.4" >}}
+
 Cover the incoming line. Can you say what you expect to recognize when the next picture arrives? That gives the editor a more useful point of comparison than a transition name alone.

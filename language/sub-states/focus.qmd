@@ -16,6 +16,8 @@ Compare `S1.2` and `S10.2` in [*Where the Room Breaks*](../../scripts/where-the-
 
 The first selects the silhouette. The last selects the eyes. Their surrounding camera cues supply the difference in framing.
 
+{{< footage where-the-room-breaks caption="**Where the Room Breaks** — compare shallow focus on Mark’s window silhouette (`S1.2`) with razor-shallow focus on his wet eyes against the waves (`S10.2`)." anchor="auteur-1-S1.2" >}}
+
 ## What becomes legible? {#sec-sharpness}
 
 At the window we recognize a body from its outline. Near the end we can inspect moisture in the eyes. The background still supplies light and movement even where detail disappears.

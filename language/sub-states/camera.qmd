@@ -22,6 +22,8 @@ In [*Museum Heist*](../../scripts/museum-heist.qmd), `[CAM 01]` begins at Markâ€
 
 The second hold matters. It keeps the framing reached by the push. Resetting to the opening composition would be another move. The camera retains its identity while its view changes.
 
+{{< footage museum-heist caption="**Museum Heist** â€” follow `[CAM 01]` holding the opening frame (`S1.1`), pushing in (`S2.1`), holding close (`S3.1`), then pulling back and arcing right (`S4.4`)." anchor="auteur-1-S1.1" >}}
+
 ## Reading an edit {#sec-recall}
 
 In [*Halfway Up*](../../scripts/halfway-up.qmd), `S4.1` establishes camera 02. `S5.1` holds it. `S6.1` recalls camera 01 from the opening. The line break alone tells us nothing about a cut.
