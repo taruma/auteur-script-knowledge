@@ -38,35 +38,41 @@ subtitle: "Notes, grammar, and studies for directing in plain text"
 
 []{#stage-the-world-before-calling-action}
 
-## From prose to scene {#sec-listen}
+## From screenplay to scene {#sec-listen}
 
-Two cyclists have stopped halfway up a hill. Mark is trying to make the ride sound easy. Normally, a writer captures a moment like this in a single paragraph—it is line `S1` below and [line `S8` in *Halfway Up*](scripts/halfway-up.qmd#auteur-1-S8.1).
+Two cyclists have stopped halfway up a hill. Mark is trying to make the ride sound easy. Here is [line `S8` in *Halfway Up*](scripts/halfway-up.qmd#auteur-1-S8.1).
 
 ::: {.book-stage-label}
-[01]{.book-stage-num} [As ordinary prose]{.book-stage-text} []{.book-stage-rule}
+[01]{.book-stage-num} [On a screenplay page]{.book-stage-text} []{.book-stage-rule}
 :::
 
-::: {.book-prose-sample}
-Robert lifts his stainless water bottle toward his chest and clicks the nozzle open. Off-screen, Mark tries to sound fine—"Good—" he starts, catching a sharp breath before finishing, "—for the legs." Robert freezes halfway to a sip, shoulders shaking with a quiet laugh.
+::: {.book-screenplay-sample}
+```plaintext
+Robert lifts his water bottle and clicks it open.
 
-[A plain-prose retelling of line `S8` for comparison, not a catalog script.]{.book-prose-note}
+                    MARK (O.S.)
+          Good for the legs.
+
+Robert freezes, laughing quietly.
+```
+
+[A simplified screenplay version of line `S8`, written for comparison.]{.book-screenplay-note}
 :::
 
 ::: {.book-stage-connector}
-Prose reads smoothly. That is its strength—and its tradeoff. Camera framing, physical gesture, a plastic click, an off-screen inhale, and interrupted speech all sit fused inside one paragraph. What if there were another way to write the same moment so you could hold the frame on Robert, delete just the inhale, or revise a delivery without rewriting the prose around it?
+A screenplay leaves directing to the crew. **Auteur Script** lets you write those details down—while leaving room to interpret them.
 :::
 
 ::: {.book-stage-label}
-[02]{.book-stage-num} [As Auteur Script]{.book-stage-text} []{.book-stage-rule}
+[02]{.book-stage-num} [In Auteur Script]{.book-stage-text} []{.book-stage-rule}
 :::
 
-```{.auteur title="Halfway Up" source-id="script-example-halfway-up" cue="S8" view="timeline"}
-[EXECUTION]
+```{.auteur title="Halfway Up" source-id="script-example-halfway-up" cue="S8"}
 [CAM 04] -> [ACT] Robert dips his right shoulder to lift his stainless water bottle into chest frame and flips the nozzle open with his thumb -> <sharp plastic nozzle click> -> Mark says in English (O.S., strained) {Good—} -> <sharp nasal inhale off-frame> -> Mark says in English (O.S., clipped) {—for the legs.} -> [ACT] Robert freezes with the bottle halfway to his mouth, shoulders shaking in a quiet laugh
 ```
 
 ::: {.book-stage-connector}
-The camera stays on Robert while each decision gets its own addressable line—still ordinary plain text underneath (click `</>` above or switch **Format → Plain** in the right rail to see the single-line source). Now imagine removing just Mark's inhale (`S8.5`): the spoken words stay identical, yet the climb immediately feels easier. That is what separating cues buys you.
+**What you see on the page is the structure you direct.** Each cue sits on its own plain-text line (`</>` or **Format → Plain**). Drop Mark's inhale (`S8.5`): same words, easier climb.
 :::
 
 ::: {.book-stage-label}

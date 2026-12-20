@@ -6,7 +6,7 @@ title: "Boundary conditions"
 
 Read this as a syntax pattern with three placeholders.
 
-```{.macro-state title="Syntax pattern"}
+```{.auteur title="Syntax pattern"}
 [STATE IN] starting condition -> [ACT] intervening action -> [STATE OUT] ending condition
 ```
 

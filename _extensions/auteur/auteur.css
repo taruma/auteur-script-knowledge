@@ -452,91 +452,22 @@ body.quarto-dark .auteur-modal-text, .quarto-dark .auteur-modal-text {
 .auteur-shot-card, .auteur-waterfall-step, .auteur-waterfall-lead { scroll-margin-top: 8rem; }
 .auteur-token { color: #925005; }
 
-/* A single Macro-State shares the script reader's controls and cue colors. */
-.auteur-excerpt {
-  --excerpt-rule: var(--as-border-strong, #d4cdc0);
-  --excerpt-header: var(--as-surface, #f4f1ea);
-  --excerpt-muted: var(--as-muted, #5e5b54);
-  --excerpt-tag: var(--as-accent-hover, #7c2b16);
-  max-width: none;
-  margin: 1.1rem 0 1.35rem;
-  border: 1px solid var(--excerpt-rule);
-  border-radius: .45rem;
+/* All script-only forms (.auteur, .text catalog excerpts, .macro-state) share the unified canvas look. */
+.auteur-part-header {
+  min-height: 28px;
+  padding-inline: 4.5rem;
 }
-.quarto-dark .auteur-excerpt {
-  --excerpt-rule: var(--as-border-strong, #43413b);
-  --excerpt-header: var(--as-surface, #1e1e1b);
-  --excerpt-muted: var(--as-muted, #a8a399);
-  --excerpt-tag: var(--as-accent, #e08265);
+.auteur-header-title {
+  text-align: center;
 }
-.auteur-excerpt-header, .auteur-excerpt-heading {
-  display: flex;
-  align-items: baseline;
-  gap: .15rem .7rem;
-}
-.auteur-excerpt-header {
-  align-items: center;
-  justify-content: space-between;
-  padding: .5rem .85rem .5rem 1rem;
-  border-radius: .65rem .65rem 0 0;
-  border-bottom: 1px solid var(--excerpt-rule);
-  background: var(--excerpt-header);
-}
-.auteur-excerpt-heading {
-  flex-wrap: wrap;
-  font: 600 .9rem/1.4 var(--as-font-sans);
-  overflow-wrap: anywhere;
-}
-.auteur-excerpt-heading span, .auteur-excerpt .auteur-address {
-  font: 500 .78rem/1.4 var(--as-font-mono);
-  color: var(--excerpt-muted);
-}
-.auteur-excerpt .auteur-action-group { position: static; flex-shrink: 0; }
-.auteur-excerpt .auteur-plain-view { margin: 0; }
-.auteur-canvas-wrapper.auteur-excerpt :is(.auteur-plain-pre, .auteur-shot-card) {
-  margin: 0;
-  background: none;
-  border: 0;
-  box-shadow: none;
-  color: inherit;
-}
-.auteur-excerpt .auteur-plain-pre { padding-block: .85rem; }
-.auteur-excerpt .auteur-shot-card {
-  padding: .2rem 1rem;
-  font: .94rem/1.55 var(--as-font-sans);
-}
-.auteur-excerpt :is(.auteur-waterfall-lead, .auteur-waterfall-step) {
-  display: grid;
-  grid-template-columns: 5.2rem minmax(0, 1fr);
-  align-items: baseline;
-  gap: 0;
-  position: relative;
-  padding: .64rem 0;
-  margin: 0;
-}
-.auteur-excerpt .auteur-waterfall-step {
-  border-top: 1px solid var(--excerpt-rule);
-}
-.auteur-excerpt .auteur-arrow {
-  position: absolute;
-  left: 3.6rem;
-  top: .7rem;
-}
-.auteur-excerpt .auteur-address { justify-self: start; min-width: 0; }
-.auteur-excerpt .auteur-address:hover { text-decoration: underline; }
-.auteur-excerpt .auteur-tag {
-  color: var(--excerpt-tag);
-  font: .89em var(--as-font-mono);
+.auteur-header-cue {
+  font-weight: 500;
+  opacity: 0.72;
+  white-space: nowrap;
 }
 @media (max-width: 575px) {
-  .auteur-excerpt-header { padding: .5rem .7rem; }
-  .auteur-excerpt .auteur-shot-card, .auteur-excerpt .auteur-plain-pre { padding-inline: .7rem; }
-  .auteur-excerpt :is(.auteur-waterfall-lead, .auteur-waterfall-step) {
-    grid-template-columns: minmax(0, 1fr);
-    gap: .22rem;
-  }
-  .auteur-excerpt .auteur-waterfall-step .auteur-address { padding-left: 1.45rem; }
-  .auteur-excerpt .auteur-arrow { left: 0; top: .52rem; }
+  .auteur-part-header { padding-inline: 0 5rem; justify-content: start; }
+  .auteur-header-title { text-align: left; }
 }
 
 /* ==========================================================================

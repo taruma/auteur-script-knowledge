@@ -179,26 +179,38 @@ body:has(.book-edition) .quarto-title .subtitle {
   background-color: var(--as-border);
 }
 
-.book-prose-sample {
+.book-screenplay-sample {
   margin: 0 0 0.9rem;
-  padding: 1.05rem 1.25rem;
+  padding: 1.05rem 1.35rem 0.9rem;
   background-color: var(--as-surface);
   border: 1px solid var(--as-border);
   border-radius: 5px;
-  font-family: var(--as-font-serif);
-  font-size: 1.08rem;
-  line-height: 1.68;
+}
+
+.book-screenplay-sample pre {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  font-family: var(--as-font-mono) !important;
+  font-size: 0.86rem;
+  line-height: 1.6;
   color: var(--as-ink);
+  overflow-x: auto;
+  white-space: pre !important;
 }
 
-.book-prose-sample p {
-  margin: 0;
-  max-width: 60ch;
+.book-screenplay-sample pre code {
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
 }
 
-.book-prose-note {
+.book-screenplay-note {
   display: block;
-  margin-top: 0.6rem;
+  margin-top: 0.7rem;
   font-family: var(--as-font-sans);
   font-size: 0.78rem;
   line-height: 1.45;

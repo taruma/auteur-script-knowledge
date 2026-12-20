@@ -9,7 +9,7 @@ For authoring examples and the full selector reference, see [`docs/auteur-card-g
 | File | Role |
 |---|---|
 | `_extension.yml` | Registers filters (`auteur.lua`, `auteur-card.lua`), shortcodes (`footage.lua`, `auteur-card-shortcode.lua`), and `auteur.css`. |
-| `auteur.lua` | Renders standalone `.auteur` full-script blocks, `.macro-state` patterns, and single-line `.text` catalog excerpts. |
+| `auteur.lua` | Unified script-only renderer for `.auteur` (auto-detecting full/standalone scripts, single-line catalog excerpts via `cue=`, and single-line syntax patterns, with optional `mode="excerpt"|"pattern"` and arbitrary starting address `start="S5"` / `start="S5.3"`), keeping legacy `.macro-state` and `.text` (`source-id` + `cue`) aliases working identically on one visual canvas (`── TITLE ──`, floating hover controls, dashed `.auteur-shot-card` monospace waterfall). |
 | `footage.lua` | Renders standalone `{{< footage id >}}` players (used by the gallery, script pages, and legacy inline embeds). |
 | `card-core.lua` | Shared Lua engine for the unified Auteur Card (`M.render(opts)`). |
 | `auteur-card.lua` | Thin Pandoc filter forwarding fenced ```` ```{.auteur-card ...} ```` blocks to `card-core.lua`. |
@@ -38,7 +38,6 @@ For authoring examples and the full selector reference, see [`docs/auteur-card-g
 `auteur.css` defines scoped custom properties with light/dark overrides under `.quarto-dark`:
 
 - `.auteur-card` — `--card-rule`, `--card-rule-soft`, `--card-subtle`, `--card-muted`, `--card-accent`, `--dlg-bg`, `--dlg-border`
-- `.auteur-excerpt` — `--excerpt-rule`, `--excerpt-header`, `--excerpt-muted`, `--excerpt-tag`
 - `.auteur-full-modal` — `--modal-rule`, `--modal-rule-soft`, `--modal-subtle`, `--modal-muted`, `--modal-accent`, `--modal-active-bg`, `--modal-active-fg`, `--dlg-bg`, `--dlg-border`
 
 Portrait cards automatically receive `.is-portrait`, constraining `.auteur-card-player` to `min(17.5rem, 48vh)` with `aspect-ratio: 480 / 854`.

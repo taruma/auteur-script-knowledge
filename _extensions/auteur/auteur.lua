@@ -253,16 +253,38 @@ local function format_cue(text, tokens, names)
   return prefix .. format_tags(text, tokens, names)
 end
 
--- One Execution line or part of one. No synthetic header goes into the source.
+-- One Execution line or part of one. Supports unified .auteur excerpts/patterns
+-- plus legacy .macro-state and .text (with source-id + cue) aliases.
 local function state_excerpt(cb)
   local cue = cb.attributes.cue
-  if not (cb.classes:includes("macro-state") or
-          (cb.classes:includes("text") and cb.attributes["source-id"] and cue)) then
+  local start_attr = cb.attributes.start
+  local has_newline = cb.text:find("[\r\n]") ~= nil
+  local trimmed = cb.text:match("^%s*(.-)%s*$") or ""
+  local is_header_only = trimmed:match("^%[([A-Z0-9 _%-]+)%]$") ~= nil
+  local view_attr = cb.attributes.view
+  local mode = cb.attributes.mode
+
+  local is_legacy_excerpt = cb.classes:includes("macro-state")
+    or (cb.classes:includes("text") and cb.attributes["source-id"] and cue)
+
+  -- Unified .auteur class handles full scripts, single-line catalog excerpts (cue=, non-timeline),
+  -- and single-line syntax patterns (no standalone [HEADER] and no source-id, or mode="excerpt"/"pattern").
+  local is_auteur_excerpt = cb.classes:includes("auteur") and (
+    mode == "excerpt" or mode == "pattern"
+    or (cue ~= nil and view_attr ~= "timeline")
+    or (not has_newline and not is_header_only and not cb.attributes["source-id"] and trimmed ~= "")
+  )
+
+  if not (is_legacy_excerpt or is_auteur_excerpt) then
     return nil
   end
-  assert(not cb.text:find("[\r\n]"), "A Macro-State excerpt must occupy one line")
-  local state = cue and cue:match("^(S%d+)") or "S1"
-  local first = tonumber((cue or ""):match("^S%d+%.(%d+)")) or 1
+  assert(not has_newline, "A Macro-State excerpt must occupy one line")
+  -- start= overrides the displayed starting address (e.g. start="S5" or start="S5.3") for non-catalog examples;
+  -- cue= stays the provenance address checked against ScriptFlow.
+  local addr = start_attr or cue
+  local state_num = addr and addr:match("^S?(%d+)")
+  local state = state_num and ("S" .. state_num) or "S1"
+  local first = tonumber((addr or ""):match("^S?%d+%.(%d+)")) or 1
   local indices = {}
   -- A reading copy can skip cues, including an initial camera hold.
   if cb.attributes["cue-map"] then
@@ -273,7 +295,7 @@ local function state_excerpt(cb)
   end
   local views = {tagless = "Tagless", ["omit-vfx"] = "Without VFX", ["only-vfx"] = "VFX only"}
   local label = cue and cue:gsub("%-(%d+)$", "–" .. state .. ".%1") or ""
-  local view = views[cb.attributes.view]
+  local view = views[view_attr]
   if view then label = label .. " · " .. view end
   return {state = state, first = first, indices = indices, label = label}
 end
@@ -304,14 +326,7 @@ function CodeBlock(cb)
   -- Hidden textarea for copy functionality
   table.insert(html, '  <textarea class="auteur-raw-script" style="display:none;">' .. escape_html(raw_script) .. '</textarea>')
 
-  if excerpt then
-    table.insert(html, '<div class="auteur-excerpt-header"><div class="auteur-excerpt-heading">')
-    table.insert(html, '<strong>' .. escape_html(title or "Macro-State") .. '</strong>')
-    if excerpt.label ~= "" then
-      table.insert(html, '<span>' .. escape_html(excerpt.label) .. '</span>')
-    end
-    table.insert(html, '</div>')
-  end
+  -- Unified action controls (toggle plain/visual & copy) for all script-only forms
   local actions = [[
     <div class="auteur-action-group">
       <button type="button" class="btn btn-sm auteur-action-btn auteur-toggle-btn" title="Switch to plain text" aria-label="Switch to plain text" aria-pressed="false"><i class="bi bi-code-slash" aria-hidden="true"></i></button>
@@ -320,13 +335,25 @@ function CodeBlock(cb)
     </div>]]
   if excerpt then actions = actions:gsub("Copy script", "Copy excerpt") end
   table.insert(html, actions)
-  if excerpt then table.insert(html, '</div>') end
 
-  -- Centered Part / Title Header (if provided)
-  if not excerpt and title and title ~= "" then
+  -- Unified centered header rule (── TITLE ── or ── TITLE · CUE ──) across all script-only forms
+  local header_title = title and title ~= "" and title or (excerpt and "Macro-State" or "")
+  local header_cue = excerpt and excerpt.label or ""
+  if header_title ~= "" or header_cue ~= "" then
     table.insert(html, '  <div class="auteur-part-header">')
     table.insert(html, '    <span class="auteur-header-line"></span>')
-    table.insert(html, '    <span class="auteur-header-title">' .. escape_html(title) .. '</span>')
+    table.insert(html, '    <span class="auteur-header-title">')
+    if header_title ~= "" then
+      table.insert(html, escape_html(header_title))
+    end
+    if header_cue ~= "" then
+      if header_title ~= "" then
+        table.insert(html, '<span class="auteur-header-cue"> · ' .. escape_html(header_cue) .. '</span>')
+      else
+        table.insert(html, escape_html(header_cue))
+      end
+    end
+    table.insert(html, '</span>')
     table.insert(html, '    <span class="auteur-header-line"></span>')
     table.insert(html, '  </div>')
   end
@@ -376,12 +403,16 @@ function CodeBlock(cb)
 
   -- Addresses belong to the displayed text and never enter the copy buffer.
   if #execution_lines > 0 then
+    local start_attr = cb.attributes.start
+    local start_state = start_attr and tonumber(start_attr:match("^S?(%d+)")) or 1
+    local start_cue = start_attr and tonumber(start_attr:match("^S?%d+%.(%d+)")) or 1
     table.insert(html, '    <div class="auteur-execution-container">')
     for line_number, line in ipairs(execution_lines) do
-      local address = excerpt and excerpt.state or "S" .. line_number
+      local address = excerpt and excerpt.state or "S" .. (start_state + line_number - 1)
       table.insert(html, '<div class="auteur-shot-card" id="' .. block_id .. '-' .. address .. '">')
       for index, cue in ipairs(split_cues(line)) do
-        local position = excerpt and (excerpt.indices[index] or excerpt.first + index - 1) or index
+        local position = excerpt and (excerpt.indices[index] or excerpt.first + index - 1)
+          or ((line_number == 1 and start_cue or 1) + index - 1)
         local id = address .. "." .. position
         local anchor = block_id .. "-" .. id
         local class = index == 1 and "auteur-waterfall-lead" or "auteur-waterfall-step"

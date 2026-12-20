@@ -115,6 +115,8 @@ async function main() {
       const id = attr['source-id'];
       if (/\bauteur-card\b/.test(header) && !id) continue;
       if (!id && !header.includes('.auteur') && !attr.cue && !attr.view && !/^\[EXECUTION\]/m.test(script)) continue;
+      // Single-line headerless .auteur syntax patterns (or explicit mode="pattern" without source-id) are non-catalog examples.
+      if (!id && header.includes('.auteur') && (attr.mode === 'pattern' || (!attr.cue && !attr.view && !/^\[EXECUTION\]/m.test(script) && !script.includes('\n')))) continue;
       const location = relative(root, file) + ':' + body.slice(0, m.index).split('\n').length;
       try {
         assert(Object.hasOwn(expected,id), 'Missing or unlisted source-id');
