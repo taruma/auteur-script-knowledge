@@ -7,6 +7,7 @@ Reusable layout and tooling for publishing empirical studies, model comparisons,
 ```text
 research/studies/
 ├── README.md                     # This standard
+├── _metadata.yml                 # Enables inline glossary popovers (`glossary-popovers: true`)
 ├── <topic-kind>.qmd              # Linear study/essay (e.g., grocery-run-seedance-eval.qmd)
 ├── data/<study>.json             # Sanitized study dataset (zero secrets/URIs/traces)
 ├── src/<study>-test-01.txt       # Standalone script copies for auteur-card

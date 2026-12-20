@@ -332,6 +332,13 @@ local function get_rendered_entry(store, term_key, entry)
   return rendered
 end
 
+local function is_truthy_meta(val)
+  if val == nil then return false end
+  if type(val) == "boolean" then return val end
+  local s = pandoc.utils.stringify(val):lower()
+  return s == "true" or s == "yes" or s == "1"
+end
+
 return {
   ["term"] = function(args, kwargs, meta)
     local raw_key = args[1] or kwargs.key
@@ -356,12 +363,13 @@ return {
     local label = display_text or rendered.term_title
     label = pandoc.utils.stringify(label)
 
-    if not quarto.doc.is_format("html") then
+    local active = meta and is_truthy_meta(meta["glossary-popovers"])
+    if not quarto.doc.is_format("html") or not active then
       return pandoc.Str(label)
     end
 
     local raw_html = string.format(
-      '<span class="glossary-term" tabindex="0" role="button" data-glossary-key="%s" data-glossary-title="%s" data-glossary-brief="%s" data-glossary-detail="%s" data-glossary-def="%s" data-glossary-anchor="%s">%s</span>',
+      '<span class="glossary-term" tabindex="0" role="button" aria-expanded="false" data-glossary-key="%s" data-glossary-title="%s" data-glossary-brief="%s" data-glossary-detail="%s" data-glossary-def="%s" data-glossary-anchor="%s">%s</span>',
       escape_attr(term_key),
       rendered.title_attr,
       rendered.brief_attr,

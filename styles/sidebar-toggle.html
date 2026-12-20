@@ -15,6 +15,9 @@
     if (savedSize === "sm" || savedSize === "md" || savedSize === "lg") {
       document.documentElement.setAttribute("data-as-size", savedSize);
     }
+    if (window.localStorage.getItem("as-hide-terms") === "true") {
+      document.documentElement.classList.add("as-hide-terms");
+    }
   } catch (e) {}
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -351,6 +354,26 @@
           el.addEventListener("shown.bs.collapse", syncAll);
           el.addEventListener("hidden.bs.collapse", syncAll);
         });
+      }
+
+      // 6. Inline glossary terms toggle (only when interactive terms exist on the page, e.g., studies & essays)
+      if (document.querySelector(".glossary-term")) {
+        addSegmentedRow(
+          "Terms",
+          [
+            { text: "Show", value: "show", title: "Show inline glossary definitions" },
+            { text: "Hide", value: "hide", title: "Hide inline glossary underlines and popovers" },
+          ],
+          () => (root.classList.contains("as-hide-terms") ? "hide" : "show"),
+          (val) => {
+            const hide = val === "hide";
+            root.classList.toggle("as-hide-terms", hide);
+            try {
+              window.localStorage.setItem("as-hide-terms", String(hide));
+            } catch (err) {}
+            window.dispatchEvent(new CustomEvent("as-terms-visibility-change", { detail: { hidden: hide } }));
+          }
+        );
       }
 
       // Keep VIEW toggles synced when users click individual card buttons directly.
