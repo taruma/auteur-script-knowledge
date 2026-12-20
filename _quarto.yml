@@ -33,12 +33,6 @@ website:
   back-to-top-navigation: true
   page-footer:
     center: "[Website v1.0.0](/CHANGELOG.md) · Documents [Auteur Script v0.4.0](/language/document-structure.qmd)"
-  announcement:
-    icon: info-circle
-    dismissable: true
-    position: above-navbar
-    type: light
-    content: "**Website v1.0.0 · Experimental (Auteur Script v0.4.0)**: This specification and knowledge base are still experimental and in active development. Pages marked with ✅ have been verified by the author; all others await review."
   navbar:
     title: "Auteur Script"
     pinned: true
