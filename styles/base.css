@@ -691,6 +691,13 @@ main .breadcrumb {
   border-left: 1px solid var(--as-border-strong);
 }
 
+/* Keep bottom-right Back to top clear of the open right TOC rail & VIEW controls */
+@media (min-width: 992px) {
+  html:not(.as-toc-collapsed) body.docked:not(.fullcontent):not(.as-toc-collapsed) #quarto-back-to-top {
+    right: calc(var(--as-right-w) + 1.75rem) !important;
+  }
+}
+
 /* Keep bottom-right Back to top clear of the collapsed right TOC spine */
 html.as-toc-collapsed body.docked #quarto-back-to-top,
 body.docked.as-toc-collapsed #quarto-back-to-top {
@@ -1052,6 +1059,95 @@ mjx-container[display="true"] {
 #quarto-back-to-top:hover {
   color: var(--as-accent);
   border-color: var(--as-accent-border);
+}
+
+/* Quiet editorial scrollbars — token-driven for warm-paper Light & charcoal Dark themes.
+ * Guard standard properties so Chromium keeps full ::-webkit-scrollbar styling (no arrow buttons). */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--as-ink) 18%, transparent) transparent;
+  }
+
+  body.docked #quarto-sidebar.sidebar.sidebar-navigation,
+  body.docked #quarto-margin-sidebar {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--as-ink) 10%, transparent) transparent;
+  }
+
+  body.docked #quarto-sidebar.sidebar.sidebar-navigation:hover,
+  body.docked #quarto-margin-sidebar:hover {
+    scrollbar-color: color-mix(in srgb, var(--as-ink) 22%, transparent) transparent;
+  }
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb {
+  background-color: color-mix(in srgb, var(--as-ink) 18%, transparent);
+  border: 2px solid transparent;
+  background-clip: content-box;
+  border-radius: 999px;
+}
+
+html::-webkit-scrollbar-thumb:hover,
+body::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in srgb, var(--as-ink) 32%, transparent);
+}
+
+html::-webkit-scrollbar-button,
+body::-webkit-scrollbar-button,
+html::-webkit-scrollbar-corner,
+body::-webkit-scrollbar-corner {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+body.docked #quarto-sidebar.sidebar.sidebar-navigation::-webkit-scrollbar,
+body.docked #quarto-margin-sidebar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+body.docked #quarto-sidebar.sidebar.sidebar-navigation::-webkit-scrollbar-track,
+body.docked #quarto-margin-sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+body.docked #quarto-sidebar.sidebar.sidebar-navigation::-webkit-scrollbar-thumb,
+body.docked #quarto-margin-sidebar::-webkit-scrollbar-thumb {
+  background-color: color-mix(in srgb, var(--as-ink) 9%, transparent);
+  border: 1px solid transparent;
+  background-clip: content-box;
+  border-radius: 999px;
+}
+
+body.docked #quarto-sidebar.sidebar.sidebar-navigation:hover::-webkit-scrollbar-thumb,
+body.docked #quarto-margin-sidebar:hover::-webkit-scrollbar-thumb {
+  background-color: color-mix(in srgb, var(--as-ink) 22%, transparent);
+}
+
+body.docked #quarto-sidebar.sidebar.sidebar-navigation::-webkit-scrollbar-thumb:hover,
+body.docked #quarto-margin-sidebar::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in srgb, var(--as-accent) 48%, transparent);
+}
+
+body.docked #quarto-sidebar.sidebar.sidebar-navigation::-webkit-scrollbar-button,
+body.docked #quarto-margin-sidebar::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 /* Keep example excerpts wrapped cleanly on both desktop and narrow screens. */
