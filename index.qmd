@@ -73,13 +73,15 @@ A screenplay leaves directing to the crew. **Auteur Script** lets you write thos
 
 ::: {.book-stage-connector}
 **What you see on the page is the structure you direct.** Each cue sits on its own plain-text line (`</>` or **Format → Plain**). Drop Mark's inhale (`S8.5`): same words, easier climb.
+
+The clip below plays the full 30-second scene—`S8` lands at `00:17–00:20`. Use **Jump to S8** or watch it in context.
 :::
 
 ::: {.book-stage-label}
 [03]{.book-stage-num} [One possible realization]{.book-stage-text} []{.book-stage-rule}
 :::
 
-{{< auteur-card halfway-up select="EXECUTION[8.1-5]" subtitle="Nozzle click and off-screen inhale" caption="Listen for the nozzle click (`S8.3`) and Mark's off-screen inhale (`S8.5`) while the camera holds on Robert." anchor="auteur-1-S8.1" >}}
+{{< auteur-card halfway-up select="EXECUTION[8.1-5]" cues="S8@16.9-19.9" subtitle="Nozzle click and off-screen inhale" caption="Listen for the nozzle click (`S8.3`) and Mark's off-screen inhale (`S8.5`) while the camera holds on Robert." anchor="auteur-1-S8.1" >}}
 
 [**Write your first scene**](start/first-scene.qmd) · [Try one edit](start/edit.qmd) · [Read the complete script](scripts/halfway-up.qmd)
 

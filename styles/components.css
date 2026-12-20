@@ -229,6 +229,10 @@ body:has(.book-edition) .quarto-title .subtitle {
   margin: 0;
 }
 
+.book-stage-connector p + p {
+  margin-top: 0.65rem;
+}
+
 /* Ruled Book Contents Index (homepage reading paths) */
 .book-index {
   display: grid;

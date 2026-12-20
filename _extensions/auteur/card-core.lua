@@ -408,6 +408,55 @@ local function snippet_preview(text)
   return s
 end
 
+-- Parse explicit shortcode cues="S5@11-15, S8@22-28" or "S8@00:22" without touching the script.
+local function parse_time_token(tok)
+  tok = trim(tok or "")
+  if tok == "" then return nil end
+  local clock = parse_clock_seconds(tok)
+  if clock ~= nil then return clock end
+  local num = tok:match("^(%d+%.?%d*)[sS]?$")
+  return num and tonumber(num) or nil
+end
+
+local function parse_explicit_cues_json(raw)
+  raw = trim(raw or "")
+  if raw == "" then return nil end
+  local items = {}
+  for entry in raw:gmatch("[^,]+") do
+    local seg = trim(entry)
+    if seg ~= "" then
+      local label, spec = seg:match("^(.-)%s*@%s*(.+)$")
+      assert(label and spec, "auteur-card: invalid cue '" .. seg .. "' (expected e.g. S8@22 or S8@22-28)")
+      label = trim(label)
+      spec = trim(spec)
+      local start_tok, end_tok = spec:match("^([^%-%–]+)%s*[%-%–]%s*([^%-%–]+)$")
+      local t_start, t_end
+      if start_tok and end_tok then
+        t_start = parse_time_token(start_tok)
+        t_end = parse_time_token(end_tok)
+        assert(t_start and t_end and t_end > t_start,
+          "auteur-card: invalid cue range '" .. seg .. "' (expected end > start)")
+      else
+        t_start = parse_time_token(spec)
+        assert(t_start, "auteur-card: invalid cue time '" .. seg .. "'")
+      end
+      if t_end then
+        table.insert(items, string.format(
+          '{"t":%s,"end":%s,"label":%s,"text":""}',
+          tostring(t_start), tostring(t_end), json_str(label)
+        ))
+      else
+        table.insert(items, string.format(
+          '{"t":%s,"label":%s,"text":""}',
+          tostring(t_start), json_str(label)
+        ))
+      end
+    end
+  end
+  if #items == 0 then return nil end
+  return "[" .. table.concat(items, ",") .. "]"
+end
+
 local function extract_cues_json(execution_lines)
   if not execution_lines or #execution_lines == 0 then return nil end
   local items = {}
@@ -780,7 +829,7 @@ end
 
 -- Main render function shared by shortcode and fenced block filter.
 -- opts keys: id, file, raw, footage, part, select, block, title, subtitle, caption,
---            badge, page, anchor, video, script, start, select-label
+--            badge, page, anchor, video, script, start, cues, select-label
 function M.render(opts)
   local meta = load_site_meta()
   local id = trim(opts.id or "")
@@ -985,8 +1034,12 @@ function M.render(opts)
   end
 
   local cues_json = nil
-  if has_script_source and video_opt ~= "hidden" and not (clip and clip.youtube) then
-    cues_json = get_cues_json()
+  if video_opt ~= "hidden" and not (clip and clip.youtube) then
+    if opts.cues and trim(opts.cues) ~= "" then
+      cues_json = parse_explicit_cues_json(opts.cues)
+    elseif has_script_source then
+      cues_json = get_cues_json()
+    end
   end
 
   local select_chip = ""
