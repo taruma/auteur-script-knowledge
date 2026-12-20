@@ -1,7 +1,6 @@
 ---
 title: "Rehearsal v1 SPEC"
 subtitle: "Implementation and validation specification (contract revision r2)"
-toc-depth: 3
 ---
 
 ::: {.callout-note}

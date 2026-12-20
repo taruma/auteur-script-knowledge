@@ -1,7 +1,6 @@
 ---
 title: "Auteur Script RFC (v0.4.0)"
 subtitle: "Normative syntax, semantics, and formal reference for Auteur Script v0.4.0"
-toc-depth: 3
 ---
 
 ::: {.callout-note}

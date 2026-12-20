@@ -1,7 +1,6 @@
 ---
 title: "Rehearsal RFC"
 subtitle: "Formal semantics and pre-generation verification for Auteur Script v0.4.0"
-toc-depth: 3
 ---
 
 ::: {.callout-note}
