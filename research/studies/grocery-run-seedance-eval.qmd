@@ -18,7 +18,7 @@ include-after-body:
   <div><span class="eval-meta-label">Generators</span><span class="eval-meta-val">Seedance 2.5 &amp; 2.6</span></div>
   <div><span class="eval-meta-label">Blind review</span><span class="eval-meta-val">Gemini Helium (high)</span></div>
   <div><span class="eval-meta-label">Auto eval</span><span class="eval-meta-val">Gemini Decision 2 (<code>cinema_v1</code>)</span></div>
-  <div><span class="eval-meta-label">Status</span><span class="eval-meta-val">Published · Rev 1.1</span></div>
+  <div><span class="eval-meta-label">Status</span><span class="eval-meta-val">Published · Rev 1.2</span></div>
 </div>
 <p class="eval-disclosure"><strong>Disclosure:</strong> Videos were generated through <strong>OpenArt</strong> using free credits provided under the <strong>OpenArt Creative Partner Program</strong>. All evaluation and analysis (<strong>Gemini Helium (high)</strong> via Antigravity and <strong>Gemini Decision 2</strong>) used the author's own resources on a <strong>Gemini AI Pro</strong> subscription.</p>
 
@@ -176,8 +176,121 @@ Automated video scorers cover dozens of checks quickly, but can miss socially ob
 ### 2.1 Two-layer protocol {#sec-protocol}
 
 - **Blind agent layer — Gemini Helium (high) via Antigravity.** Three isolated subagents ran in parallel — one per run — using identical prompts, rubrics, and schemas. Each agent inspected *only* its own compressed MP4 (with audio), its own `.txt` script, a `1 fps` contact sheet, stream metadata (`ffprobe`), and the two cast portraits.
-- **Strict blinding.** No subagent saw sibling runs, automated eval JSONs, generation order, or generator model names. When fast cuts, hands, props, or speech looked ambiguous at `1 fps`, each agent extracted targeted `2–12 fps` `ffmpeg` strips and short audio clips inside temporary scratch storage.
+- **Strict blinding.** No subagent saw sibling runs, automated eval JSONs, generation order, or generator model names. When fast cuts, hands, props, or speech looked ambiguous at `1 fps`, each agent ran its own targeted `ffmpeg` follow-up inside temporary scratch storage — burst strips (`2–12 fps`), full-res key frames, and short MP4 or WAV re-checks (exact per-run steps below).
 - **Automated layer — Gemini Decision 2 (`cinema_v1`).** ScriptFlow compiled each exported script into `131–152` calibrated `noul` checks, five `0–3` scorecards, and a nine-way failure-mode classifier. Unlike the blind layer (which viewed `801–1,420 kbps` compressed copies), **Gemini Decision 2** scored the uncompressed source uploads (`16.0–32.6 MB`) with audio enabled.
+
+::: {.callout-note collapse="true"}
+## Replicate the blind Gemini Helium (high) audit (prompt & pre-extraction)
+
+To make the qualitative audit reproducible, generate two baseline inputs per clip (`ffprobe.json` and a timestamped `1 fps` contact sheet) and pass the exact prompt template below to an **isolated** multimodal agent session — one fresh session per video, with no sibling runs or automated scores in context.
+
+**1. Pre-extraction commands (PowerShell + `ffprobe` / `ffmpeg`)**
+
+```powershell
+$mp4 = "<video.mp4>"
+$out = "<scratch_dir>"
+$font = "C\:/Windows/Fonts/consola.ttf" # adjust path on macOS/Linux
+
+ffprobe -v error -print_format json -show_format -show_streams $mp4 |
+  Set-Content -Path (Join-Path $out "ffprobe.json") -Encoding UTF8
+
+ffmpeg -y -v error -i $mp4 `
+  -vf "fps=1,scale=426:-2,drawtext=fontfile='${font}':text='%{eif\:n\:d\:2}s':x=8:y=8:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.78:boxborderw=5,tile=6x5:padding=4:margin=4:color=black" `
+  -frames:v 1 -q:v 3 (Join-Path $out "contact_1fps.jpg")
+```
+
+**2. Verbatim blind-evaluator prompt template**
+
+All three subagents received this exact prompt, differing only in `<CASE_ID>` and input file paths (`read_file` is the Antigravity file/image/video reader; swap in your tool's multimodal viewer if replicating elsewhere). The 9-label failure taxonomy in §1 matches ScriptFlow's `cinema_v1` classifier so verdicts reconcile cleanly without revealing automated scores.
+
+`````markdown
+You are an independent, blind video-evaluation analyst. Evaluate **one** video strictly against **its own** Auteur Script and cast portrait references.
+
+## Strict Isolation Rules
+- Inspect **only** the files listed below. Do **not** list, read, search, or inspect any other files in `grocery-run_eval/`, the repository, or sibling scratch directories.
+- Do **not** edit any repository files or communicate with any other agent.
+- You have no prior context about how this clip was made, which iteration it is, or any automated scores. Do not speculate about generator models, vendors, or other takes.
+- Save any optional extra `ffmpeg` frame strips strictly inside your assigned scratch directory (`<scratch_dir>/`).
+
+## Assigned Inputs (Case ID: `<CASE_ID>`)
+- Script (plain text): `<script.txt>`
+- Video (with audio): `<video.mp4>`
+- Pre-extracted 1fps contact sheet: `<scratch_dir>/contact_1fps.jpg`
+- Stream metadata: `<scratch_dir>/ffprobe.json`
+- Cast portrait `@image1` (Mark): `<portrait_1.jpg>`
+- Cast portrait `@image2` (Robert): `<portrait_2.jpg>`
+
+## Required Inspection Method
+1. Read the script file in full and map every Macro-Block (`[INTENT]`, `[REFERENCES]` if present, `[LOGIC]`, `[AESTHETIC]`, `[OPENING]`) and every nonempty `[EXECUTION]` line as `S1`, `S2`, ..., `SN`.
+2. Read both portrait references (`@image1` Mark, `@image2` Robert) to verify facial identity and check whether portrait outerwear, collars, or backdrop leak into the scene.
+3. Read the compressed MP4 natively with `read_file` (multimodal video + audio inspection from `00:00` to end).
+4. Read `contact_1fps.jpg` and `ffprobe.json`.
+5. If any fast cut, pose jump, hand gesture, prop handoff, wardrobe detail, or readable text is ambiguous at 1 fps, run targeted `ffmpeg` burst extraction (e.g., `2–4 fps` or high-res crop) into your assigned scratch directory and inspect those images with `read_file`.
+6. Ground every pass/partial/fail finding in **both** a timestamp window (`MM:SS–MM:SS`) **and** a script address (`S#`, `CAM ##`, or Macro-Block). If something cannot be judged reliably from this compressed clip (e.g., subtle lip-sync, distant text, micro-foley), mark it **`uncertain`** rather than guessing.
+
+## Exact Required Output Schema (Return as Markdown in your final response)
+Return your report using these exact 8 numbered headings:
+
+### 1. Run Summary & Overall Verdict
+- Concise 2–4 sentence plain-English summary of what actually appears on screen and in audio.
+- **Overall Fidelity Verdict:** `pass` | `partial` | `fail`
+- **Primary Failure Mode (choose exactly ONE from this taxonomy):** `no_major_failure` | `omitted_later_states` | `camera_or_cut_ignored` | `broken_shot_continuity` | `aesthetic_or_character_drift` | `chronology_scrambled` | `missing_audio_or_dialogue` | `hallucinated_elements` | `other`
+- **Confidence (`high` / `medium` / `low`):** with 1-line rationale.
+
+### 2. Scene & Premise Match
+- `pass` | `partial` | `fail` + evidence comparing overall setting, characters, and core premise.
+
+### 3. Staging Adherence
+- Compact table with columns: `Macro-Block` | `Verdict (pass/partial/fail/n/a)` | `Evidence (timestamps & specifics)`.
+- Include `[INTENT]`, `[REFERENCES]` (mark `n/a` if absent), `[LOGIC]`, `[AESTHETIC]`, and `[OPENING]` (`S0`).
+
+### 4. Moment-by-Moment Execution (`S1` → final `S#`)
+- Table covering **every** nonempty Execution line (`S1`..`SN`) with columns:
+  `Address` | `Observed Window` | `Camera / Cut` | `Action & Blocking` | `Dialogue / Audio` | `Status (pass/partial/fail/uncertain)` | `Notes`
+- Record actual heard spoken words verbatim (quoting mismatches, omissions, swaps, or clipped endings).
+
+### 5. Cross-Cut Consistency
+- Structured bullets covering:
+  - **Identity lock vs. `@image1` / `@image2`**
+  - **Wardrobe persistence & portrait-outerwear bleed** (bottom/tops/shoes/accessories across all cuts)
+  - **Prop identity & container ownership** (cart vs. tote vs. hands vs. trunk)
+  - **Spatial axis, eyelines & handedness**
+  - **Location, lighting & background continuity**
+
+### 6. Artifacts & Hallucinations
+- Specific list with timestamps of garbled text/logos, unintended hand gestures/extra limbs, duplicate props, background leaks, audio/voice glitches, or clipped endings. Write `None observed` if none.
+
+### 7. Temporal Drift & Density Diagnosis
+- Exact **drift onset** timestamp and `S#` (where fidelity first degrades noticeably).
+- Note any overcrowded windows (rapid cuts, high spoken-word density, simultaneous actions inside ~30s) and state whether failures appear driven by prompt ambiguity, structural/temporal density, reference bleed, or rendering limits (without naming any vendor/model).
+
+### 8. What Went Right / What Went Wrong / Uncertainty Notes
+- **What went right** (3–6 prioritized bullets with timestamps)
+- **What went wrong** (3–6 prioritized bullets with timestamps, ranked by severity)
+- **Uncertainty / verification limits** (explicitly list anything hard to verify cleanly in this compressed video/audio stream)
+
+Also list the exact path of any extra `ffmpeg` strips you created in your scratch directory (if any).
+`````
+:::
+
+::: {.callout-note collapse="true"}
+## Per-run forensic checks actually executed by each blind agent
+
+Because Step 5 let each agent choose where to zoom in, their follow-up `ffmpeg` checks differed slightly across runs:
+
+| Forensic step | `test-01` | `test-02` | `test-03` |
+| :--- | :--- | :--- | :--- |
+| **Baseline inputs + native MP4** | Script, 2 portraits, `ffprobe`, `1 fps` sheet, full MP4 | Same | Same |
+| **Total `read_file` calls** | `23` | `25` | `23` |
+| **Burst contact strips** | `0–4s` (`4 fps`), `12.6–16.6s` (`4 fps`), `22–30s` (`2 fps`) | `0–6s` (`4 fps`), `10.5–16.5s` (`4 fps`), `11.5–14.5s` (`5 fps`), `20–30s` (`3 fps`) | `0–4.2s` (`3 fps`), `9.5–13.5s` (`6 fps`), `10.2–12.8s` (`12 fps`), `13–16s` (`3 fps`), `19–25s` (`2 fps`), `25.5–30.08s` (`3 fps`) |
+| **Full-res single frames** | `7` key frames | `11` key frames | `8` key frames |
+| **Short clip / audio re-checks** | `clip_end_25-30.mp4` | `clip_105_160.mp4`, `clip_20_30.mp4` | 3 `.wav` clips (`0–4.5s`, `10–13s`, `24.5–30.08s`) + `volumedetect` |
+| **Automated scene-cut detection** | None | `gt(scene,0.28)` | `gt(scene,0.28)` & `0.15` |
+
+: Actual inspection steps logged by each isolated **Gemini Helium (high)** subagent. {tbl-colwidths="[24, 24, 26, 26]"}
+
+*Transparency note:* All three agents initially attempted `ffmpeg drawtext` overlays on burst strips, hit Fontconfig errors, and re-extracted clean untitled strips. Also, even after trimming `clip_end_25-30.mp4` to check ending speech, `test-01`'s blind agent still missed the shopping-cart depth-clipping artifact caught by the human director in @sec-human — a reminder that leaving follow-up checks to agent judgment still has blind spots unless physics/collision checks are explicitly prompted.
+:::
 
 ### 2.2 Metrics & entropy {#sec-metrics}
 
@@ -1348,6 +1461,7 @@ Sanitized evaluation provenance ledger. Structured source data lives in `researc
 
 | Date | Revision | Summary |
 |---|---|---|
+| **2026-12-20** | **Rev 1.2** | Added two collapsible replication blocks directly under **§2.1 Two-layer protocol** for full transparency: the exact pre-extraction commands (`ffprobe.json` and `1 fps` `contact_1fps.jpg`), the verbatim blind **Gemini Helium (high)** prompt template (isolation rules, 6-step inspection method, 8-section output schema, and 9-label `cinema_v1` taxonomy alignment with local paths replaced by placeholders), and a per-run table of the actual `ffmpeg` forensic checks executed by each subagent (refining the `§2.1` phrasing on short MP4 vs. WAV re-checks). Underlying scores, verdicts, figures, and Layer 4 notes are unchanged. |
 | **2026-12-20** | **Rev 1.1** | Updated status from `Draft` to `Published · Rev 1.1`, sharpened the **Abstract** and **§9 Conclusions** to add a direct *What this study does not prove* disclaimer, stated the practical production takeaway (standalone `3–5s` insert for `CAM 07`), and added a decision table clarifying when **Gemini Decision 2 + human eyes** is enough versus when to invoke blind **Gemini Helium (high)**. Underlying data, videos, scripts, figures, and Layer 4 notes are unchanged. |
 | **2026-12-20** | **Rev 1.0** | Initial published study under `research/studies/` (three-run chronological audit `test-01 → test-02 → test-03`, blind **Gemini Helium (high)** review, **Gemini Decision 2** `cinema_v1` reconciliation, `test-03` `@audio1/2` errata, Layer 4 director commentary, interactive charts, OpenArt/Gemini AI Pro disclosure, and sanitized provenance ledger). |
 
