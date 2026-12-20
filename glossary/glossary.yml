@@ -121,9 +121,9 @@ staging_equation:
 
 chaining_operator:
   term: "Chaining Operator"
-  symbol: "`->` / `→`"
+  symbol: "`->`"
   category: "math"
-  brief: "An arrow (ASCII `->` or Unicode `→`) separates ordered cues on one Execution line."
+  brief: "The ASCII arrow `->` separates ordered cues on one Execution line (parsers also accept Unicode `→` as an input alias)."
   detail: "Ongoing cues can overlap. A new line starts another Macro-State. An arrow in a lookbook entry assigns a shorthand name."
 
 core_triad:

@@ -4,7 +4,7 @@ title: "Macro-States and Sub-States"
 
 ## A line and its parts {#sec-chain}
 
-In `[EXECUTION]` one nonempty line is a [Macro-State]{term="macro_state"}. The [chaining operator]{term="chaining_operator"}, written `->` or `→`, separates the Sub-States. Here is `S1` from [*Halfway Up*](../../scripts/halfway-up.qmd).
+In `[EXECUTION]` one nonempty line is a [Macro-State]{term="macro_state"}. The [chaining operator]{term="chaining_operator"}, written `->` (parsers also accept Unicode `→` as an input alias), separates the Sub-States. Here is `S1` from [*Halfway Up*](../../scripts/halfway-up.qmd).
 
 ```{.text title="Halfway Up" source-id="script-example-halfway-up" cue="S1"}
 [CAM 01] -> [ACT] Robert frame-left and Mark frame-right stand as two small figures dwarfed by the steep empty asphalt slope -> <breeze brushing dry grass> -> Robert says in English (dry) {Don't say it.} -> [ACT] Mark's small silhouette turns slightly back toward screen-left

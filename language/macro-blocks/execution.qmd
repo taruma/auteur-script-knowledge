@@ -4,7 +4,7 @@ title: "Execution"
 
 ## The written timeline {#sec-execution}
 
-A standalone `[EXECUTION]` opens the [timeline]{term="block_execution"}. Each nonempty line is one Macro-State. Inside it, `->` or `→` separates Sub-States. Labels identify directions and punctuation distinguishes speech, sound, music and visible words.
+A standalone `[EXECUTION]` opens the [timeline]{term="block_execution"}. Each nonempty line is one Macro-State. Inside it, `->` (parsers also accept Unicode `→` as an input alias) separates Sub-States. Labels identify directions and punctuation distinguishes speech, sound, music and visible words.
 
 Read `S8` from [*Halfway Up*](../../scripts/halfway-up.qmd). The selection of camera 04 is followed by a gesture, the sound of the bottle, an interrupted sentence and a reaction.
 
