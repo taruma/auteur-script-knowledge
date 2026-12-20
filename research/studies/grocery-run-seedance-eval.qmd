@@ -29,7 +29,7 @@ include-after-body:
 </div>
 ```
 
-::: {.column-page-right}
+::: {.eval-wide}
 ```{=html}
 <div class="eval-trio-grid" aria-label="Side-by-side comparison of all three Grocery Run test renders">
   <div class="eval-trio-card">
@@ -148,7 +148,7 @@ Canonical portrait reference inputs for all three runs (sourced read-only from t
 
 @tbl-snapshot summarizes run provenance and headline verdicts in chronological order (`test-01 → test-02 → test-03`) before we unpack our evaluation method in @sec-method.
 
-::: {.column-page-right}
+::: {.eval-wide}
 
 ::: {#tbl-snapshot}
 
@@ -358,7 +358,7 @@ Minor prompt edits are easy to misremember after several test renders. Below we 
 
 @tbl-diff records every structural and prose shift across the three scripts. Notice a crucial surprise: **`test-02` and `test-03` are nearly identical** — all [Staging]{term="phase_staging"} blocks, every spoken word, every `CAM 07` pose cue, and the entire trunk finale stayed verbatim unchanged.
 
-::: {.column-page-right}
+::: {.eval-wide}
 
 ::: {#tbl-diff}
 
@@ -518,7 +518,7 @@ Three aligned plates capture the decisive moments across all three runs: wardrob
 
 @fig-wardrobe-props contrasts establishing two-shots (`CAM 05`, top row) against trunk-loading hero props (`CAM 08`, bottom row) — compare the coats in `test-01` and `test-03` directly against the input portraits in @fig-inputs. Notice that even in `test-02`, where every scripted surface stays pristine and blank, parked sedans still display real brand emblems — showing how strongly real-world vehicle [latent priors]{term="latent_priors"} resist blanking.
 
-::: {.column-page-right}
+::: {.eval-wide}
 
 ::: {#fig-wardrobe-props .eval-plate}
 ![Six-panel grid comparing test-01, test-02, and test-03 at CAM 05 establishing two-shots and CAM 08 ending prop frames.](assets/grocery-run/comparison-wardrobe-props.jpg)
@@ -532,7 +532,7 @@ Establishing wardrobe (`CAM 05`, top row) and trunk-loading hero props (`CAM 08`
 
 @fig-cam07 lines up the comedic centerpiece. Comparing Row 1 against Rows 2 and 3 exposes the central puzzle of this study: **two different model/resolution tiers (`2.6 720p` and `2.5 480p`) both dropped `"Camera."` when given the expanded `CAM 07` wording.**
 
-::: {.column-page-right}
+::: {.eval-wide}
 
 ::: {#fig-cam07 .eval-plate}
 ![Nine-panel comparison grid showing the CAM 07 pose sequence across test-01, test-02, and test-03.](assets/grocery-run/comparison-cam07-poses.jpg)
@@ -546,7 +546,7 @@ The `CAM 07` pose sequence (`Camera / Action / Sound`). Row 1 (`test-01`) hits a
 
 Not every defect is a model ceiling. @fig-glasses shows one edit that worked cleanly across runs: separating a facial gesture from a held prop removed the unintended middle finger completely (compare `test-01` against `test-02` and `test-03`).
 
-::: {.column-page-right}
+::: {.eval-wide}
 
 ::: {#fig-glasses .eval-plate}
 ![Three-panel comparison of Robert adjusting his glasses in test-01, test-02, and test-03.](assets/grocery-run/comparison-glasses-nudge.jpg)
@@ -1323,7 +1323,7 @@ Returning to the motivating question — *did drift come from dialogue length, s
 
 @tbl-causes ranks every candidate explanation across all three runs.
 
-::: {.column-page-right}
+::: {.eval-wide}
 
 ::: {#tbl-causes}
 
@@ -1357,7 +1357,7 @@ Human review of every single take does not scale, yet automated screening alone 
 
 @fig-framework shows how deterministic linting, cheap calibrated screening, selective blind review, and human direction fit together without wasting compute or attention.
 
-::: {.column-page-right}
+::: {.eval-wide}
 
 ```{mermaid}
 %%| label: fig-framework

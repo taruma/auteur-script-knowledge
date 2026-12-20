@@ -1,0 +1,132 @@
+<script>
+(function () {
+  try {
+    // Clear any stale Quarto Reader Mode state from earlier site builds.
+    if (window.localStorage.getItem("quarto-reader-mode") === "true") {
+      window.localStorage.removeItem("quarto-reader-mode");
+    }
+    if (window.localStorage.getItem("as-sidebar-collapsed") === "true") {
+      document.documentElement.classList.add("as-sidebar-collapsed");
+    }
+    if (window.localStorage.getItem("as-toc-collapsed") === "true") {
+      document.documentElement.classList.add("as-toc-collapsed");
+    }
+  } catch (e) {}
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const root = document.documentElement;
+
+    function wireCollapsibleRail(opts) {
+      const rail = document.querySelector(opts.railSelector);
+      if (!rail) return;
+      if (opts.shouldMount && !opts.shouldMount(rail)) return;
+      if (document.querySelector("." + opts.reopenClass)) return;
+
+      const collapseBtn = document.createElement("button");
+      collapseBtn.type = "button";
+      collapseBtn.className = "as-rail-collapse-btn";
+      collapseBtn.setAttribute("aria-label", opts.hideLabel);
+      collapseBtn.title = opts.hideLabel;
+      collapseBtn.innerHTML = '<i class="bi ' + opts.collapseIcon + '" aria-hidden="true"></i>';
+
+      const reopenBtn = document.createElement("button");
+      reopenBtn.type = "button";
+      reopenBtn.className = "as-edge-reopen " + opts.reopenClass;
+      reopenBtn.setAttribute("aria-label", opts.showLabel);
+      reopenBtn.title = opts.showLabel;
+      reopenBtn.innerHTML = '<i class="bi ' + opts.reopenIcon + '" aria-hidden="true"></i>';
+
+      const sync = () => {
+        const collapsed = root.classList.contains(opts.stateClass);
+        document.body.classList.toggle(opts.stateClass, collapsed);
+        collapseBtn.setAttribute("aria-expanded", String(!collapsed));
+        reopenBtn.setAttribute("aria-expanded", String(!collapsed));
+      };
+
+      const setCollapsed = (next, moveFocus) => {
+        root.classList.toggle(opts.stateClass, next);
+        try {
+          window.localStorage.setItem(opts.storageKey, String(next));
+        } catch (err) {}
+        sync();
+        if (moveFocus) {
+          (next ? reopenBtn : collapseBtn).focus({ preventScroll: true });
+        }
+      };
+
+      collapseBtn.addEventListener("click", () => setCollapsed(true, true));
+      reopenBtn.addEventListener("click", () => setCollapsed(false, true));
+
+      opts.mountCollapse(rail, collapseBtn);
+      document.body.appendChild(reopenBtn);
+      sync();
+    }
+
+    // Left site sidebar toggle
+    wireCollapsibleRail({
+      railSelector: "#quarto-sidebar",
+      storageKey: "as-sidebar-collapsed",
+      stateClass: "as-sidebar-collapsed",
+      reopenClass: "as-edge-reopen-left",
+      collapseIcon: "bi-layout-sidebar-inset",
+      reopenIcon: "bi-layout-sidebar",
+      hideLabel: "Hide sidebar",
+      showLabel: "Show sidebar",
+      mountCollapse: (rail, btn) => {
+        const row = document.createElement("div");
+        row.className = "as-rail-header";
+        const label = document.createElement("span");
+        label.className = "as-rail-header-label";
+        label.textContent = "Contents";
+        row.appendChild(label);
+        row.appendChild(btn);
+        rail.insertBefore(row, rail.firstChild);
+      },
+    });
+
+    // Right "On this page" TOC toggle
+    wireCollapsibleRail({
+      railSelector: "#quarto-margin-sidebar",
+      storageKey: "as-toc-collapsed",
+      stateClass: "as-toc-collapsed",
+      reopenClass: "as-edge-reopen-right",
+      collapseIcon: "bi-layout-sidebar-inset-reverse",
+      reopenIcon: "bi-layout-sidebar-reverse",
+      hideLabel: "Hide table of contents",
+      showLabel: "Show table of contents",
+      shouldMount: (rail) =>
+        !document.body.classList.contains("fullcontent") &&
+        Boolean(rail.querySelector("#TOC a")),
+      mountCollapse: (rail, btn) => {
+        const tocTitle = rail.querySelector("#toc-title");
+        if (tocTitle) {
+          tocTitle.classList.add("as-toc-title-row");
+          tocTitle.appendChild(btn);
+        } else {
+          const row = document.createElement("div");
+          row.className = "as-rail-header";
+          row.appendChild(btn);
+          rail.insertBefore(row, rail.firstChild);
+        }
+      },
+    });
+
+    // Keep sticky sidebars, edge reopen tabs & anchor offsets synced with pinned header height.
+    const header = document.getElementById("quarto-header");
+    if (header) {
+      const updateHeaderHeight = () => {
+        const h = Math.ceil(header.getBoundingClientRect().height);
+        if (h > 0) {
+          root.style.setProperty("--as-header-h", h + "px");
+        }
+      };
+      updateHeaderHeight();
+      if (window.ResizeObserver) {
+        new window.ResizeObserver(updateHeaderHeight).observe(header);
+      } else {
+        window.addEventListener("resize", updateHeaderHeight);
+      }
+    }
+  });
+})();
+</script>

@@ -396,9 +396,20 @@ body.quarto-dark .ev-tooltip {
   .eval-input-grid { grid-template-columns: 1fr; max-width: 340px; }
 }
 
+.eval-wide {
+  width: 100%;
+  max-width: var(--as-wide-w, 1360px);
+  margin: 0 auto;
+}
+.eval-wide .eval-plate img,
+.eval-wide .cell-output-display,
+.eval-wide .mermaid {
+  width: 100%;
+}
+
 .eval-trio-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 0.9rem;
   margin: 0.4rem 0 1.4rem;
 }

@@ -5,6 +5,12 @@
   --as-accent-primary: var(--as-accent);
   --as-accent-glow: var(--as-accent-soft);
   --as-gold: #b4781f;
+  /* Single source of truth for desktop 3-column layout widths */
+  --as-left-w: 260px;
+  --as-right-w: 240px;
+  --as-body-w: 760px;
+  --as-media-w: 1000px;
+  --as-wide-w: 1360px;
 }
 
 body {
@@ -189,142 +195,267 @@ p > code, li > code, td > code {
   border-right: 1px solid var(--as-border);
 }
 
-/* Desktop docked 2-zone layout: locked left sidebar + true single-axis
- * centered canvas (no permanent right TOC column). */
+/* Desktop 3-column layout: [Toggleable Left Sidebar] | [Centered Content] | [Sticky Right TOC]. */
 @media (min-width: 992px) {
-  body.docked .page-columns {
-    --as-sidebar-w: 225px;
-    --as-body-w: 720px;
-    --as-wide-outset: clamp(0px, calc((100vw - var(--as-sidebar-w) - var(--as-body-w) - 3rem) / 2), 90px);
+  body.docked #quarto-content.page-columns {
     display: grid;
     gap: 0;
     grid-template-columns:
-      [screen-start] var(--as-sidebar-w) [sidebar-end]
-      minmax(1.5rem, 1fr) [screen-start-inset page-start page-start-inset body-start-outset]
-      var(--as-wide-outset) [body-start body-content-start]
-      minmax(0, var(--as-body-w)) [body-content-end body-end]
-      var(--as-wide-outset) [body-end-outset page-end-inset page-end]
-      minmax(1.5rem, 1fr) [screen-end-inset screen-end];
+      [screen-start sidebar-start] var(--as-left-w) [sidebar-end body-start body-content-start]
+      minmax(0, 1fr) [body-content-end body-end toc-start]
+      var(--as-right-w) [toc-end screen-end];
+  }
+
+  html.as-sidebar-collapsed body.docked #quarto-content.page-columns,
+  body.docked.as-sidebar-collapsed #quarto-content.page-columns {
+    --as-left-w: 0px;
+  }
+
+  html.as-toc-collapsed body.docked #quarto-content.page-columns,
+  body.docked.as-toc-collapsed #quarto-content.page-columns {
+    --as-right-w: 0px;
   }
 
   body.docked #quarto-sidebar.sidebar.sidebar-navigation {
-    grid-column: screen-start / sidebar-end;
+    grid-column: sidebar-start / sidebar-end;
+    position: sticky;
+    top: var(--as-header-h, 5.5rem);
+    max-height: calc(100vh - var(--as-header-h, 5.5rem));
     padding-left: 1rem;
     padding-right: 0.85rem;
+    border-right: 1px solid var(--as-border);
+    overflow-x: hidden;
+    overflow-y: auto;
   }
 
-  /* Keep .column-page-right hook so Quarto JS never collapses the left sidebar,
-   * while expanding symmetrically across both sides of the centered prose. */
-  body.docked .page-columns .column-page-right,
-  body.docked .page-columns .column-page {
-    grid-column: page-start / page-end;
+  html.as-sidebar-collapsed body.docked #quarto-sidebar.sidebar.sidebar-navigation,
+  body.docked.as-sidebar-collapsed #quarto-sidebar.sidebar.sidebar-navigation {
+    display: none !important;
+    border-right: none !important;
+  }
+
+  body.docked #quarto-content.page-columns > main.content {
+    grid-column: body-content-start / body-content-end;
+    display: block;
+    width: 100%;
+    max-width: none;
+    padding: 1.5rem 2rem 3rem;
   }
 
   body.docked #quarto-margin-sidebar {
-    display: none;
+    grid-column: toc-start / toc-end;
+    display: block !important;
+    position: sticky;
+    top: var(--as-header-h, 5.5rem);
+    align-self: start;
+    max-height: calc(100vh - var(--as-header-h, 5.5rem));
+    overflow-y: auto;
+    padding: 1.5rem 1rem 2rem 1.15rem;
+    border-left: 1px solid var(--as-border);
   }
 
-  body.docked.fullcontent .page-columns {
-    grid-template-columns:
-      [screen-start] var(--as-sidebar-w) [sidebar-end]
-      minmax(1.5rem, 1fr) [screen-start-inset page-start page-start-inset body-start-outset]
-      var(--as-wide-outset) [body-start body-content-start]
-      minmax(0, var(--as-body-w)) [body-content-end body-end]
-      var(--as-wide-outset) [body-end-outset page-end-inset page-end]
-      minmax(1.5rem, 1fr) [screen-end-inset screen-end];
+  body.docked.fullcontent #quarto-content.page-columns {
+    --as-right-w: 0px;
+  }
+
+  html.as-toc-collapsed body.docked #quarto-margin-sidebar,
+  body.docked.as-toc-collapsed #quarto-margin-sidebar,
+  body.docked.fullcontent #quarto-margin-sidebar {
+    display: none !important;
+  }
+
+  /* Center prose cleanly inside the middle pane while letting .eval-wide and landscape media expand */
+  body.docked main.content > :where(:not(.eval-wide):not(section)),
+  body.docked main.content > section > :where(:not(.eval-wide):not(section)),
+  body.docked main.content > section > section > :where(:not(.eval-wide):not(section)),
+  body.docked main.content > section > section > section > :where(:not(.eval-wide):not(section)) {
+    max-width: var(--as-body-w);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  body.docked .eval-wide {
+    width: 100%;
+    max-width: var(--as-wide-w);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Keep figure & table captions inside wide blocks at body reading measure */
+  body.docked .eval-wide figcaption,
+  body.docked .eval-wide .quarto-float-caption {
+    max-width: var(--as-body-w);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Landscape .auteur-card ONLY: break just the video frame (.as-player-stage)
+   * past --as-body-w up to --as-media-w. Header, playback bar, caption & controls
+   * stay aligned with the body prose. */
+  body.docked main.content .auteur-card:not(.is-portrait) .as-player-stage {
+    --as-stage-w: min(
+      var(--as-media-w),
+      calc(100vw - var(--as-left-w, 0px) - var(--as-right-w, 0px) - 6.5rem)
+    );
+    width: var(--as-stage-w);
+    max-width: none;
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
+
+  body.docked main.content .auteur-card:not(.is-portrait) .as-player:fullscreen .as-player-stage,
+  body.docked main.content .auteur-card:not(.is-portrait) .as-player:-webkit-full-screen .as-player-stage {
+    width: 100%;
+    margin-left: 0;
+    transform: none;
+  }
+
+  /* Keep Prev / Next page navigation aligned with centered prose */
+  body.docked #quarto-content > .page-navigation {
+    grid-column: body-content-start / body-content-end;
+    max-width: var(--as-body-w);
+    width: calc(100% - 4rem);
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  body.docked #quarto-content.page-columns {
+    --as-left-w: 225px;
+    --as-right-w: 210px;
   }
 }
 
 @media (min-width: 1200px) {
-  body.docked .page-columns {
-    --as-sidebar-w: 270px;
-    --as-body-w: 760px;
-    --as-wide-outset: clamp(0px, calc((100vw - var(--as-sidebar-w) - var(--as-body-w) - 4rem) / 2), 140px);
-    grid-template-columns:
-      [screen-start] var(--as-sidebar-w) [sidebar-end]
-      minmax(2rem, 1fr) [screen-start-inset page-start page-start-inset body-start-outset]
-      var(--as-wide-outset) [body-start body-content-start]
-      minmax(500px, var(--as-body-w)) [body-content-end body-end]
-      var(--as-wide-outset) [body-end-outset page-end-inset page-end]
-      minmax(2rem, 1fr) [screen-end-inset screen-end];
-  }
-
   body.docked #quarto-sidebar.sidebar.sidebar-navigation {
     padding-left: 1.15rem;
     padding-right: 0.9rem;
   }
 
-  body.docked.fullcontent .page-columns {
-    grid-template-columns:
-      [screen-start] var(--as-sidebar-w) [sidebar-end]
-      minmax(2rem, 1fr) [screen-start-inset page-start page-start-inset body-start-outset]
-      var(--as-wide-outset) [body-start body-content-start]
-      minmax(500px, var(--as-body-w)) [body-content-end body-end]
-      var(--as-wide-outset) [body-end-outset page-end-inset page-end]
-      minmax(2rem, 1fr) [screen-end-inset screen-end];
+  body.docked #quarto-content.page-columns > main.content {
+    padding: 1.75rem 2.75rem 3.5rem;
+  }
+
+  body.docked #quarto-margin-sidebar {
+    padding: 1.75rem 1.15rem 2rem 1.35rem;
   }
 }
 
-/* Inline editorial Contents outline (toc-location: body) */
-main #TOC {
-  margin: 1.25rem 0 2rem;
-  padding: 0.85rem 1.1rem;
-  background-color: var(--as-surface);
-  border-top: 1px solid var(--as-border-strong);
-  border-bottom: 1px solid var(--as-border);
-  border-left: none;
-  border-right: none;
-  border-radius: 0;
+/* Rail collapse controls & quiet edge reopen tabs (desktop >= 992px) */
+.as-rail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.4rem;
+  margin-bottom: 0.25rem;
 }
 
-main #TOC .toc-title,
-main #TOC > h2 {
+.as-rail-header-label {
   font-family: var(--as-font-sans);
   font-size: 0.72rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--as-muted);
-  margin: 0 0 0.55rem;
+}
+
+#toc-title.as-toc-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.as-rail-collapse-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.65rem;
+  height: 1.65rem;
   padding: 0;
-  border: none;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--as-muted);
+  font-size: 0.92rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 
-main #TOC > ul {
-  margin: 0;
-  padding-left: 1.1rem;
-  font-size: 0.88rem;
-  line-height: 1.55;
-}
-
-@media (min-width: 768px) {
-  main #TOC > ul {
-    columns: 2;
-    column-gap: 2rem;
-  }
-
-  main #TOC > ul > li {
-    break-inside: avoid;
-  }
-}
-
-main #TOC ul ul {
-  padding-left: 1rem;
-  margin-top: 0.15rem;
-  margin-bottom: 0.35rem;
-  font-size: 0.84rem;
-}
-
-main #TOC a {
-  color: var(--as-ink-secondary);
-  text-decoration: none;
-}
-
-main #TOC a:hover,
-main #TOC a.active {
+.as-rail-collapse-btn:hover,
+.as-rail-collapse-btn:focus-visible {
   color: var(--as-accent);
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
+  background-color: var(--as-accent-soft);
+  border-color: var(--as-accent-border);
+  outline: none;
+}
+
+.as-edge-reopen {
+  display: none;
+  position: fixed;
+  top: calc(var(--as-header-h, 5.5rem) + 0.85rem);
+  z-index: 1020;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2.15rem;
+  padding: 0;
+  border: 1px solid var(--as-border-strong);
+  background-color: var(--as-surface-elevated);
+  color: var(--as-muted);
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.as-edge-reopen:hover,
+.as-edge-reopen:focus-visible {
+  color: var(--as-accent);
+  border-color: var(--as-accent-border);
+  background-color: var(--as-surface);
+  outline: none;
+}
+
+.as-edge-reopen-left {
+  left: 0;
+  border-left: none;
+  border-radius: 0 6px 6px 0;
+}
+
+.as-edge-reopen-right {
+  right: 0;
+  border-right: none;
+  border-radius: 6px 0 0 6px;
+}
+
+@media (min-width: 992px) {
+  html.as-sidebar-collapsed body.docked .as-edge-reopen-left,
+  body.docked.as-sidebar-collapsed .as-edge-reopen-left {
+    display: inline-flex;
+  }
+
+  html.as-toc-collapsed body.docked .as-edge-reopen-right,
+  body.docked.as-toc-collapsed .as-edge-reopen-right {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .as-rail-header,
+  .as-rail-collapse-btn,
+  .as-edge-reopen {
+    display: none !important;
+  }
+}
+
+/* Keep anchor jumps clear of the always-pinned navbar */
+main [id] {
+  scroll-margin-top: calc(var(--as-header-h, 5.5rem) + 1rem);
 }
 
 .sidebar nav[role=doc-toc] ul > li > a,
