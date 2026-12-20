@@ -1132,11 +1132,16 @@ mjx-container[display="true"] {
   color: var(--as-accent);
 }
 
-/* Quiet bottom-right Back to top button (never overlaps prose) */
+/* Extra room below pagination links so the docked Back to top pill sits clear above the footer */
+.page-navigation {
+  padding-bottom: 2.25rem;
+}
+
+/* Quiet bottom-right Back to top button (clamped above footer hairline via --as-btt-bottom) */
 #quarto-back-to-top {
   left: auto !important;
   right: 1.5rem !important;
-  bottom: 1.5rem !important;
+  bottom: var(--as-btt-bottom, 1.5rem) !important;
   transform: none !important;
   background-color: var(--as-surface-elevated);
   border: 1px solid var(--as-border-strong);

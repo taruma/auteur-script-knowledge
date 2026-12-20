@@ -388,6 +388,27 @@
       marginSidebar.appendChild(section);
       syncAll();
     }
+
+    // Clamp floating Back to top pill cleanly above the footer border when scrolled to the bottom.
+    const footerEl = document.querySelector("footer.footer");
+    const backToTopEl = document.getElementById("quarto-back-to-top");
+    if (footerEl && backToTopEl) {
+      let bttRaf = 0;
+      const updateBackToTopOffset = () => {
+        bttRaf = 0;
+        const footerRect = footerEl.getBoundingClientRect();
+        const visibleFooter = Math.max(0, window.innerHeight - footerRect.top);
+        const minBottom = 24; // 1.5rem default
+        const nextBottom = visibleFooter > 0 ? Math.max(minBottom, Math.round(visibleFooter + 12)) : minBottom;
+        root.style.setProperty("--as-btt-bottom", nextBottom + "px");
+      };
+      const scheduleBackToTop = () => {
+        if (!bttRaf) bttRaf = window.requestAnimationFrame(updateBackToTopOffset);
+      };
+      window.addEventListener("scroll", scheduleBackToTop, { passive: true });
+      window.addEventListener("resize", scheduleBackToTop, { passive: true });
+      updateBackToTopOffset();
+    }
   });
 })();
 </script>
