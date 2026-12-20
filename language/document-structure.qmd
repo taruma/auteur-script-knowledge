@@ -11,7 +11,7 @@ Auteur Script is plain text. The smallest recognizable timeline has an `[EXECUTI
 
 The camera, skater and blade sound occupy one line. A visual line wrap doesn't divide the action. A hard return starts a new Macro-State.
 
-{{< auteur-card edges-in-the-wind select="EXECUTION[1]" subtitle="Opening wide carve" caption="Watch the opening wide carve (`S1`) and listen for the blade sound across the single continuous camera." anchor="auteur-1-S1.1" >}}
+{{< auteur-card edges-in-the-wind select="EXECUTION[1]" cues="S1 Carve@0.0-1.6" subtitle="Opening wide carve" caption="Watch the opening wide carve (`S1`) and listen for the blade sound across the single continuous camera." anchor="auteur-1-S1.1" >}}
 
 ## Headers and boundaries {#sec-syntax-rules}
 

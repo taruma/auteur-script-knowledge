@@ -6,7 +6,7 @@ title: "Visual effects"
 
 Here are `S2.7–S2.9` from [*The Meridian Vault*](../../scripts/the-meridian-vault.qmd).
 
-{{< auteur-card the-meridian-vault select="EXECUTION[2.7-9]" subtitle="Three instructions behind one impact" caption="Watch the shockwave trigger the reacting mist and paper, then listen for the pressurized boom as its own cue." anchor="auteur-1-S2.7" script="open" >}}
+{{< auteur-card the-meridian-vault select="EXECUTION[2.7-9]" cues="S2.7-9 Impact@3.4-4.2" subtitle="Three instructions behind one impact" caption="Watch the shockwave trigger the reacting mist and paper, then listen for the pressurized boom as its own cue." anchor="auteur-1-S2.7" script="open" >}}
 
 The shockwave, moving matter and boom are three instructions. A view that excludes effects still describes a room reacting to a force. [Compare the edits](../../workflows/editing.qmd).
 

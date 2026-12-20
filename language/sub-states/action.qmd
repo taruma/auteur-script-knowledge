@@ -12,7 +12,7 @@ In [*Halfway Up*](../../scripts/halfway-up.qmd) `S8.7`, the camera stays with th
 
 The actor's reaction is separately addressable even though the joke depends on the previous vocal cue. An editor can change this gesture without changing what Mark says. See [performance and reaction](../../craft/directing.qmd#sec-performance).
 
-{{< auteur-card halfway-up select="EXECUTION[8.2,8.7]" subtitle="Gesture and interrupted motion" caption="Watch Robert lift the bottle (`S8.2`) and freeze halfway to his mouth (`S8.7`) when Mark finishes the sentence off screen." anchor="auteur-1-S8.7" >}}
+{{< auteur-card halfway-up select="EXECUTION[8.2,8.7]" cues="S8.2 Lift@16.9-17.8, S8.7 Hold@18.9-19.9" subtitle="Gesture and interrupted motion" caption="Watch Robert lift the bottle (`S8.2`) and freeze halfway to his mouth (`S8.7`) when Mark finishes the sentence off screen." anchor="auteur-1-S8.7" >}}
 
 ## From an intention to a playable action {#sec-playable}
 

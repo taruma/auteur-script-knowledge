@@ -16,7 +16,7 @@ The weather has its own cue. The response of Mark's collar is audible in `S2.4`.
 
 Watch the water in [`S4.3–S4.5`](../../scripts/where-the-room-breaks.qmd#auteur-1-S4.3). It reaches Mark’s jaw. We hear foam against skin. His eyelids flutter. In `S5.4` water runs off the sleeves as he rises. By then his clothing carries the evidence of contact even when a wave is outside the picture.
 
-{{< auteur-card where-the-room-breaks select="EXECUTION[4.3-5,5.4]" subtitle="Physical environment reacting on body and clothing" caption="Watch the wind, surf reaching Mark’s jaw (`S4.3–S4.5`), and water draining off his sleeves as he rises (`S5.4`)." anchor="auteur-1-S4.3" >}}
+{{< auteur-card where-the-room-breaks select="EXECUTION[4.3-5,5.4]" cues="S4.3 Surf@4.8-6.1, S5.4 Water@6.8-7.4" subtitle="Physical environment reacting on body and clothing" caption="Watch the wind, surf reaching Mark’s jaw (`S4.3–S4.5`), and water draining off his sleeves as he rises (`S5.4`)." anchor="auteur-1-S4.3" >}}
 
 A location can be described once in the lookbook. The movement of the surf has a direction, a reach and an effect over time. To revise the height of the wave, follow the chain through the sound, the face and the wet fabric.
 
