@@ -66,8 +66,10 @@
       reopenBtn.setAttribute("aria-label", opts.showLabel);
       reopenBtn.title = opts.showLabel;
       reopenBtn.innerHTML =
-        '<i class="bi ' + opts.reopenIcon + '" aria-hidden="true"></i>' +
-        '<span class="as-edge-label" aria-hidden="true">' + opts.edgeLabel + '</span>';
+        '<span class="as-edge-reopen-inner" aria-hidden="true">' +
+        '<i class="bi ' + opts.reopenIcon + '"></i>' +
+        '<span class="as-edge-label">' + opts.edgeLabel + '</span>' +
+        '</span>';
 
       const edgeCloseBtn = document.createElement("button");
       edgeCloseBtn.type = "button";
@@ -75,7 +77,9 @@
       edgeCloseBtn.setAttribute("aria-label", opts.hideLabel);
       edgeCloseBtn.title = opts.hideLabel;
       edgeCloseBtn.innerHTML =
-        '<span class="as-edge-close-grip" aria-hidden="true"><i class="bi ' + opts.closeChevron + '"></i></span>';
+        '<span class="as-edge-close-inner" aria-hidden="true">' +
+        '<span class="as-edge-close-grip"><i class="bi ' + opts.closeChevron + '"></i></span>' +
+        '</span>';
 
       const sync = () => {
         const collapsed = root.classList.contains(opts.stateClass);
@@ -101,8 +105,9 @@
       if (opts.mountHeader) {
         opts.mountHeader(rail);
       }
-      document.body.appendChild(edgeCloseBtn);
-      document.body.appendChild(reopenBtn);
+      const railHost = document.getElementById("quarto-content") || document.body;
+      railHost.appendChild(edgeCloseBtn);
+      railHost.appendChild(reopenBtn);
       sync();
     }
 
@@ -394,19 +399,24 @@
     const backToTopEl = document.getElementById("quarto-back-to-top");
     if (footerEl && backToTopEl) {
       let bttRaf = 0;
+      let lastBttBottom = -1;
       const updateBackToTopOffset = () => {
         bttRaf = 0;
         const footerRect = footerEl.getBoundingClientRect();
         const visibleFooter = Math.max(0, window.innerHeight - footerRect.top);
         const minBottom = 24; // 1.5rem default
         const nextBottom = visibleFooter > 0 ? Math.max(minBottom, Math.round(visibleFooter + 12)) : minBottom;
-        root.style.setProperty("--as-btt-bottom", nextBottom + "px");
+        if (nextBottom !== lastBttBottom) {
+          lastBttBottom = nextBottom;
+          root.style.setProperty("--as-btt-bottom", nextBottom + "px");
+        }
       };
       const scheduleBackToTop = () => {
         if (!bttRaf) bttRaf = window.requestAnimationFrame(updateBackToTopOffset);
       };
       window.addEventListener("scroll", scheduleBackToTop, { passive: true });
       window.addEventListener("resize", scheduleBackToTop, { passive: true });
+      window.addEventListener("load", scheduleBackToTop, { passive: true });
       updateBackToTopOffset();
     }
   });

@@ -48,6 +48,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 #### Fixed
 
+- Fixed bottom-of-page sidebar push-up and collapsed edge-rail overlap using pure CSS: painted the left rail tint and both vertical divider hairlines on `#quarto-content.page-columns`, switched `#quarto-sidebar` to `align-self: start; min-height: 0; height: auto;` (removing JS `--as-visible-footer` lag), mounted `.as-edge-reopen` / `.as-edge-close` inside `#quarto-content` (`grid-column: screen-start / screen-end; padding: 0; display: flex; flex-direction: column; justify-content: flex-start;`) so sticky inner labels/grips are visible immediately at `scrollY = 0` and stop cleanly above the footer hairline, and styled the close grips as flush tabs protruding slightly from each sidebar/TOC outer border.
 - Styled document and side-rail scrollbars as thin, arrowless translucent pills matching both Light and Dark themes (`@supports`-guarded so Chromium renders full WebKit styling and Firefox uses `scrollbar-width: thin`), and shifted the floating **`Back to top`** button clear of the open right TOC rail and `VIEW` controls on desktop.
 - Wrapped the `.as-player` **`Jump to …`** cue chip onto a dedicated second row with ellipsis overflow safety on portrait `auteur-card` / `.reference-player.portrait` embeds and narrow mobile screens (`<= 480px`), keeping playback controls unobstructed outside fullscreen.
 
