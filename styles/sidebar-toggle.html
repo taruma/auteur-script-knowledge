@@ -20,6 +20,37 @@
   document.addEventListener("DOMContentLoaded", function () {
     const root = document.documentElement;
 
+    // Sync active top-level navbar item to the current page section (Quarto defaults to Start here).
+    const navLinks = Array.from(document.querySelectorAll(".navbar .navbar-nav > .nav-item > .nav-link[href]"));
+    if (navLinks.length) {
+      const offsetMeta = document.querySelector('meta[name="quarto:offset"]');
+      const offsetHref = offsetMeta ? offsetMeta.getAttribute("content") || "./" : "./";
+      const siteRoot = new URL(offsetHref, window.location.href).pathname;
+      const rawPath = window.location.pathname;
+      const relPath =
+        rawPath + "/" === siteRoot
+          ? ""
+          : rawPath.startsWith(siteRoot)
+            ? rawPath.slice(siteRoot.length).replace(/^\/+/, "")
+            : rawPath.replace(/^\/+/, "");
+      const section = !relPath || relPath === "index.html" ? "start" : relPath.split("/")[0];
+
+      navLinks.forEach((link) => {
+        const linkPath = new URL(link.getAttribute("href"), window.location.href).pathname;
+        const linkRel = linkPath.startsWith(siteRoot)
+          ? linkPath.slice(siteRoot.length).replace(/^\/+/, "")
+          : linkPath.replace(/^\/+/, "");
+        const linkSection = linkRel.split("/")[0];
+        const isActive = linkSection === section;
+        link.classList.toggle("active", isActive);
+        if (isActive) {
+          link.setAttribute("aria-current", "page");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    }
+
     function wireCollapsibleRail(opts) {
       const rail = document.querySelector(opts.railSelector);
       if (!rail) return;

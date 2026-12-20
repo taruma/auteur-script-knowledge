@@ -46,6 +46,10 @@ typography:
       source: google
       weight: [400, 500, 600]
       style: [normal, italic]
+    - family: Caveat
+      source: google
+      weight: [500, 600]
+      style: [normal]
   base:
     family: Inter
     size: 1rem
