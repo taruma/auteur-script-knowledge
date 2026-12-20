@@ -78,8 +78,8 @@ main p, main li {
   color: var(--as-ink);
 }
 
-main p a:not(.btn):not(.nav-link):not(.reference-script-link):not(.anchorjs-link),
-main li a:not(.btn):not(.nav-link):not(.reference-script-link):not(.anchorjs-link) {
+main p a:not(.btn):not(.nav-link):not(.reference-script-link):not(.anchorjs-link):not(.book-meta-link),
+main li a:not(.btn):not(.nav-link):not(.reference-script-link):not(.anchorjs-link):not(.book-meta-link) {
   color: var(--as-accent);
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, var(--as-accent) 55%, transparent);
@@ -88,8 +88,8 @@ main li a:not(.btn):not(.nav-link):not(.reference-script-link):not(.anchorjs-lin
   transition: text-decoration-color 0.15s ease, color 0.15s ease;
 }
 
-main p a:not(.btn):not(.nav-link):not(.reference-script-link):not(.anchorjs-link):hover,
-main li a:not(.btn):not(.nav-link):not(.reference-script-link):not(.anchorjs-link):hover {
+main p a:not(.btn):not(.nav-link):not(.reference-script-link):not(.anchorjs-link):not(.book-meta-link):hover,
+main li a:not(.btn):not(.nav-link):not(.reference-script-link):not(.anchorjs-link):not(.book-meta-link):hover {
   text-decoration-color: var(--as-accent);
   color: var(--as-accent-hover);
 }
@@ -163,11 +163,13 @@ p > code, li > code, td > code {
 }
 
 .navbar-brand {
-  font-family: 'Petit Formal Script', 'Newsreader', Georgia, serif;
-  font-weight: 400 !important;
+  font-family: var(--as-font-serif);
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-weight: 700 !important;
   font-size: 1.08rem;
   line-height: 1.1;
-  letter-spacing: 0.04em;
+  letter-spacing: -0.02em;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -410,8 +412,8 @@ p > code, li > code, td > code {
 
 @media (min-width: 992px) and (max-width: 1199.98px) {
   .navbar .navbar-brand {
-    font-size: 0.96rem;
-    letter-spacing: 0.03em;
+    font-size: 0.98rem;
+    letter-spacing: -0.018em;
   }
 
   .navbar .navbar-container > .navbar-collapse .navbar-nav {

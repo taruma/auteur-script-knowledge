@@ -5,13 +5,11 @@ subtitle: "Notes, grammar, and studies for directing in plain text"
 ---
 
 ::: {.book-edition}
-[By [Taruma Sakti](https://studio.taruma.my.id)]{.book-meta}
+[By [Taruma Sakti](https://studio.taruma.my.id){.book-meta-link}]{.book-meta}
 [·]{.book-sep}
-[Language [v0.4.0](language/document-structure.qmd)]{.book-meta}
+[Language [v0.4.0](language/document-structure.qmd){.book-meta-link .book-version}]{.book-meta}
 [·]{.book-sep}
-[Website [v1.0.0](CHANGELOG.md)]{.book-meta}
-[·]{.book-sep}
-[Plain-text format]{.book-meta}
+[Website [v1.0.0](CHANGELOG.md){.book-meta-link .book-version}]{.book-meta}
 :::
 
 ::: {.hero-prologue}
