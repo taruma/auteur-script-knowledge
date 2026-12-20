@@ -10,6 +10,8 @@ The pattern `【text】` marks [visible words]{term="onscreen_text"} in the imag
 
 The central cue gives only the words. The parchment and ink flourishes are separate visual decisions. The words can be revised without changing how the card appears. For words heard instead, see [voice and delivery](dialogue.qmd).
 
+To stand as its own addressable `onscreen_text` cue, `【text】` must occupy the entire Sub-State segment. Written inside another tagged cue (such as `[ACT]`), the brackets remain literal text inside that cue’s body.
+
 ## What would have to change in translation? {#sec-reading-time}
 
 In the source line the seat and paper are already in the picture when the inscription appears. A later flourish moves, and a wax seal lands with a sound at [`S9.5`](../../scripts/the-grand-continental.qmd#auteur-1-S9.5).

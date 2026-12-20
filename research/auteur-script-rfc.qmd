@@ -303,35 +303,50 @@ After arrow splitting, each trimmed segment is classified by the first matching 
 
 Parentheses behave contextually under this precedence: standalone `(muted strings swell)` matches rule 5 (`score`), while parentheticals inside a dialogue segment such as `Robert says in English (dry) {Copy that.}` are consumed by rule 6 (`dialogue` modifiers).
 
-### 4.3 Dimension taxonomy (9 core semantic + 3 structural/extensible/fallback)
+Similarly, lenticular brackets (`【...】`) parse as `onscreen_text` (rule 4) **only** when they span an entire Sub-State segment (e.g., `... -> 【OPEN THIS】 -> ...`). When `【...】` appears inline inside another tagged segment (e.g., `[ACT] ... with 【OPEN THIS】 on the surface`), rule 2 matches first and the brackets remain literal text inside that segment's body.
 
-Auteur Script `v0.4.0` defines **12 parser Sub-State dimensions**, grouped cleanly into **9 core dedicated semantic dimensions** and **3 structural, extensible, or fallback categories**:
+### 4.3 Core Triad and parser dimension taxonomy
 
-#### Nine core dedicated semantic dimensions
+Auteur Script separates the **conceptual core** of an Execution cue from the **12 syntactic kinds** dispatched by the parser.
 
-| # | Dimension (`IR` / `RFC`) | Rehearsal SPEC short name | Plain-text form | Meaning |
-|---:|---|---|---|---|
-| 1 | `camera` | `camera` | `[CAM]` or `[CAM <id>] [direction]` | Camera setup selection, hold/recall, montage cut, or movement. |
-| 2 | `action` | `action` | `[ACT] <description>` | Physical movement, gesture, posture, or behavior. |
-| 3 | `block` | `block` | `[BLOCK] <placement>` | Screen/frame placement and spatial staging relationships. |
-| 4 | `light` | `light` | `[LIGHT] <change>` | Active lighting state changes during Execution. |
-| 5 | `state_boundary` | `boundary` | `[STATE IN] <cond>` / `[STATE OUT] <cond>` | Explicit entry or exit condition markers. |
-| 6 | `dialogue` | `dialogue` | `Speaker says\|sings\|raps [in Lang] [mods] {line}` | Spoken, sung, or rapped vocal performance. |
-| 7 | `foley` | `foley` | `<sound>` | Diegetic physical sounds, breaths, and ambience. |
-| 8 | `score` | `score` | `(music)` | Non-diegetic or opt-in musical score cues. |
-| 9 | `onscreen_text` | `text` | `【text】` | Rendered titles, cards, captions, or inscriptions. |
+#### The Core Triad (3 conceptual families)
 
-#### Three structural, extensible, or fallback parser categories
+Every in-scene audiovisual Sub-State inside `[EXECUTION]` belongs to one of three families defined by **perspective and role**:
 
-| # | Category (`IR` / `RFC`) | Rehearsal SPEC short name | Plain-text form | Meaning |
-|---:|---|---|---|---|
-| 10 | `tier2` | `tagged` | `[LABEL] <description>` | Open uppercase extension tags not in the dedicated set above. |
-| 11 | `timestamp` | `timestamp` | `[00:00 - 00:04]` (standalone chained segment) | Optional time marker when chained with `->` rather than prefixed onto a cue. |
-| 12 | `plain` | `plain` | `<untagged prose>` | Lossless fallback for any segment matching no higher-priority rule. |
+| Core family | Role | Primary form | Specialized built-in kinds | Conventional open `tier2` tags |
+|---|---|---|---|---|
+| **Camera** *(Frame & View)* | How and where the viewer sees the scene — lens, framing, movement, placement, and editorial transition. | `camera` (`[CAM]`, `[CAM <id>]`) | `block` (`[BLOCK]`) | `[FOCUS]`, `[SPEED]`, `[TRANS]`, `[AXIS]` |
+| **Action** *(World & Event)* | What exists and happens in the scene — bodies, gestures, props, crowd, environment, lighting, VFX, and state conditions. | `action` (`[ACT]`) | `light` (`[LIGHT]`), `state_boundary` (`[STATE IN]` / `[STATE OUT]`) | `[CROWD]`, `[PROP]`, `[ENV]`, `[VFX]` |
+| **Audio** *(Sound)* | What the audience hears, separated into vocal performance, diegetic sound, and score. *(Legacy `[AUDIO]` has no dedicated `v0.4.0` parser branch; written as `[AUDIO] ...`, it parses as `tier2`.)* | *(pre-split; no single `v0.4.0` tag)* | `dialogue` (`{line}`), `foley` (`<sound>`), `score` (`(music)`) | — |
 
-**Resolving the `11` vs. `12` dimension drift.** Earlier release prose in `ScriptFlow`'s `docs/SPEC_CHANGELOG.md` refers to "11 discriminated SubStateIR dimensions" by omitting `timestamp` from the count. `GRAMMAR_CONTRACT.md` §6, `JSON_IR_SPEC.md`, `src/core/irSchemas.ts`, and [Rehearsal RFC](rehearsal-rfc.qmd) §2.1 all count **12** dimensions because `timestamp` is a first-class discriminated union member. Meanwhile, [language/inline-syntax.qmd](../language/inline-syntax.qmd) presents 10 core rows in its quick-reference table and covers timestamps and plain fallback in prose below it, and [Rehearsal v1 SPEC](rehearsal-spec.qmd) shortens three internal keys (`tier2` → `tagged`, `state_boundary` → `boundary`, `onscreen_text` → `text`).
+: The Core Triad families mapped onto `v0.4.0` Sub-State forms. {tbl-colwidths="[16, 28, 17, 19, 20]"}
 
-**Documented open-tag guides (`tier2`).** The knowledge base provides dedicated reference pages for eight conventional uppercase `tier2` tags; syntactically, all eight parse identically to any custom `[LABEL]`: `[FOCUS]`, `[SPEED]`, `[TRANS]`, `[AXIS]`, `[CROWD]`, `[PROP]`, `[ENV]`, and `[VFX]` (see [Sub-States overview](../language/sub-states/overview.qmd)).
+The other two structural layers of a film sit outside Sub-State families: **editing and time** are carried by document structure (line breaks, `->`, timestamps, and camera slot switches), and **story and intent** live in Phase 1 (`STAGING`).
+
+#### Twelve parser Sub-State kinds
+
+The parser classifies every trimmed Execution segment into one of **12 discriminated `SubStateIR` kinds**: **8 dedicated Core Triad kinds** grouped above, plus **4 outside-Triad categories** (visible/rendered text, open tags, timestamps, and fallback prose).
+
+| # | Dimension (`IR` / `RFC`) | Core family | Rehearsal SPEC short name | Plain-text form | Meaning |
+|---:|---|---|---|---|---|
+| 1 | `camera` | Camera | `camera` | `[CAM]` or `[CAM <id>] [direction]` | Camera setup selection, hold/recall, montage cut, or movement. |
+| 2 | `block` | Camera | `block` | `[BLOCK] <placement>` | Screen/frame placement and spatial staging relationships. |
+| 3 | `action` | Action | `action` | `[ACT] <description>` | Physical movement, gesture, posture, or behavior. |
+| 4 | `light` | Action | `light` | `[LIGHT] <change>` | Active lighting state changes during Execution. |
+| 5 | `state_boundary` | Action | `boundary` | `[STATE IN] <cond>` / `[STATE OUT] <cond>` | Explicit entry or exit condition markers. |
+| 6 | `dialogue` | Audio | `dialogue` | `Speaker says\|sings\|raps [in Lang] [mods] {line}` | Spoken, sung, or rapped vocal performance. |
+| 7 | `foley` | Audio | `foley` | `<sound>` | Diegetic physical sounds, breaths, and ambience. |
+| 8 | `score` | Audio | `score` | `(music)` | Non-diegetic or opt-in musical score cues. |
+| 9 | `onscreen_text` | *(visible text)* | `text` | `【text】` | Exact words intended to appear visibly in the image — diegetic inscriptions or non-diegetic overlays (titles, captions, subtitles). |
+| 10 | `tier2` | *(open)* | `tagged` | `[LABEL] <description>` | Open uppercase extension tags not in the dedicated set above. |
+| 11 | `timestamp` | *(structural)* | `timestamp` | `[00:00 - 00:04]` (standalone chained segment) | Optional time marker when chained with `->` rather than prefixed onto a cue. |
+| 12 | `plain` | *(fallback)* | `plain` | `<untagged prose>` | Lossless fallback for any segment matching no higher-priority rule. |
+
+: All 12 `SubStateIR` parser kinds in Auteur Script `v0.4.0`. {tbl-colwidths="[5, 16, 12, 14, 24, 29]"}
+
+**Conventional open tags (`tier2`).** Eight uppercase `tier2` tags have dedicated KB reference pages — `[FOCUS]`, `[SPEED]`, `[TRANS]`, `[AXIS]`, `[CROWD]`, `[PROP]`, `[ENV]`, and `[VFX]` (see [Sub-States overview](../language/sub-states/overview.qmd)). Syntactically, all eight parse identically to any custom `[LABEL]`.
+
+*(Historical `11` vs. `12` dimension counts and `Rehearsal v1 SPEC` key aliases are tracked in [§9.3](#93-known-discrepancies-and-drift-registry-baseline-813083c).)*
 
 ### 4.4 Dialogue structure and modifier parsing
 
@@ -704,6 +719,7 @@ These unresolved tensions are recorded openly for future specification revisions
 8. **Relationship to downstream verification.** If the proposed [Rehearsal](rehearsal-rfc.qmd) verifier progresses past Milestone 0, which inferred facts or address rules (`MBi.0`, `Sk.time`, dimension short names) should feed back into the core language specification?
 9. **Unconditional arrow splitting vs. escaping.** In `v0.4.0`, ordinary dialogue and cue lines are expected not to contain literal `->`, and no escaping exists (§4.1). Should `v0.5+` add delimiter-aware splitting (ignoring `->` inside `{...}`, `<...>`, `(...)`, or `【...】`) or keep unconditional splitting as a simplicity guarantee?
 10. **Dialogue verbs vs. delivery modifiers.** `v0.4.0` restricts plain-text vocal verbs to `says`, `sings`, and `raps` and places manner/volume in `(delivery)` (§4.4). Worth exploring in future testing: whether allowing open delivery verbs (e.g., `Speaker mutters {...}`) meaningfully simplifies authoring without weakening parse clarity or model adherence (currently untested).
+11. **Tier 1 / Tier 2 tag unification (`v0.5.0` candidate).** In `v0.4.0`, `[BLOCK]` (`21` catalog uses), `[LIGHT]` (`10`), and `[STATE IN]`/`[STATE OUT]` (`0`) dispatch as dedicated `SubStateIR` kinds while `[ENV]`, `[VFX]`, `[TRANS]`, and `[FOCUS]` (`tier2`, `74` uses) share one open-tag kind. A breaking `v0.5.0` IR revision could align the parser directly to a clean **Tier 1** (`camera`, `action`, and pre-split `Audio` delimiters) vs. **Tier 2** (all other uppercase `[LABEL]` tags under one uniform kind such as `tagged`, freeing the term `tier2`). Separately, pairing dialogue with visible text as subtitles (e.g., `Mark says {something} -> 【sesuatu】`) is valid `v0.4.0` syntax, though no formal cue-binding semantics exist and model adherence remains untested.
 
 ---
 
@@ -715,7 +731,7 @@ This appendix records revisions to **this RFC document** separately from the his
 |---|---|
 | Baseline consolidation (`v0.4.0`) | Consolidated the Auteur Script `v0.4.0` grammar, two-phase partition rules, Sub-State taxonomy, cue/camera semantics, structural operations, catalog provenance, and scoped practitioner observations into one Active Baseline SSOT. |
 | Compatibility sync (`ScriptFlow 813083c`) | Updated compatibility-mirror mapping and §9.3 drift registry after `ScriptFlow` resolved `taruma/ScriptFlow#9` and `#10` (unified `inferSceneTopologyFromDocument()`, `ONSCREEN_TEXT_REGEX` trim guard, `renderMacroStateLine()`, `cloneIR()` timestamp fix, and synced docs). |
-| Editorial pass (`2026-12-20`) | Adopted a timeless normative voice (moved changelog-style framing out of the Abstract and repetitive commit hashes out of §0–§6); standardized ASCII `->` as the sole canonical arrow across normative prose (Unicode `→` documented once as an accepted input alias in §4.1); tightened §2.3 `S0` vs. `STAGING`; fixed §4.1 MathJax regex rendering and balanced §4.2 table column widths; clarified dialogue delivery modifiers vs. base verbs; added §10.2 items #9–#10 and this appendix. |
+| Editorial pass (`2026-12-20`) | Adopted a timeless normative voice (moved changelog-style framing out of the Abstract and repetitive commit hashes out of §0–§6); standardized ASCII `->` as the sole canonical arrow across normative prose (Unicode `→` documented once as an accepted input alias in §4.1); tightened §2.3 `S0` vs. `STAGING`; fixed §4.1 MathJax regex rendering and balanced §4.2 table column widths; added §4.2 standalone-vs-inline `【text】` note; reorganized §4.3 around the 3-family Core Triad (Camera, Action, Audio) with `onscreen_text` placed outside the Triad as visible/rendered text (8 Core Triad + 4 outside-Triad = 12 parser `SubStateIR` kinds; `11` vs. `12` drift note moved to §9.3); clarified dialogue delivery modifiers vs. base verbs; added §10.2 items #9–#11 and this appendix. |
 
 ---
 

@@ -129,8 +129,8 @@ chaining_operator:
 core_triad:
   term: "The Core Triad"
   category: "math"
-  brief: "Camera, performance and sound as three disciplines to consider when directing."
-  detail: "A scene can use any combination. Speech, Foley and score each have distinct written forms."
+  brief: "Three conceptual families by perspective and role: Camera (Frame & View), Action (World & Event), and Audio (Sound)."
+  detail: "Specialized forms (`[BLOCK]`, `[LIGHT]`, `[STATE IN]`/`[STATE OUT]`) and conventional open `tier2` tags group under Camera or Action; Audio splits into dialogue, Foley and score. Visible text (`【 】`), editing and time, and story/intent sit outside the Triad."
 
 # -----------------------------------------------------------------------------
 # 3. Directorial Craft & Continuity (category: "craft")
@@ -262,4 +262,4 @@ onscreen_text:
   term: "On-screen text"
   category: "editing"
   brief: "Visible words enclosed in `【 】`."
-  detail: "These are the words intended to appear in the image."
+  detail: "Exact words intended to appear visibly in the image — either diegetic inscriptions on props or surfaces, or non-diegetic overlays such as titles, captions and subtitles."
