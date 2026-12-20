@@ -22,24 +22,27 @@
       if (opts.shouldMount && !opts.shouldMount(rail)) return;
       if (document.querySelector("." + opts.reopenClass)) return;
 
-      const collapseBtn = document.createElement("button");
-      collapseBtn.type = "button";
-      collapseBtn.className = "as-rail-collapse-btn";
-      collapseBtn.setAttribute("aria-label", opts.hideLabel);
-      collapseBtn.title = opts.hideLabel;
-      collapseBtn.innerHTML = '<i class="bi ' + opts.collapseIcon + '" aria-hidden="true"></i>';
-
       const reopenBtn = document.createElement("button");
       reopenBtn.type = "button";
       reopenBtn.className = "as-edge-reopen " + opts.reopenClass;
       reopenBtn.setAttribute("aria-label", opts.showLabel);
       reopenBtn.title = opts.showLabel;
-      reopenBtn.innerHTML = '<i class="bi ' + opts.reopenIcon + '" aria-hidden="true"></i>';
+      reopenBtn.innerHTML =
+        '<i class="bi ' + opts.reopenIcon + '" aria-hidden="true"></i>' +
+        '<span class="as-edge-label" aria-hidden="true">' + opts.edgeLabel + '</span>';
+
+      const edgeCloseBtn = document.createElement("button");
+      edgeCloseBtn.type = "button";
+      edgeCloseBtn.className = "as-edge-close " + opts.closeClass;
+      edgeCloseBtn.setAttribute("aria-label", opts.hideLabel);
+      edgeCloseBtn.title = opts.hideLabel;
+      edgeCloseBtn.innerHTML =
+        '<span class="as-edge-close-grip" aria-hidden="true"><i class="bi ' + opts.closeChevron + '"></i></span>';
 
       const sync = () => {
         const collapsed = root.classList.contains(opts.stateClass);
         document.body.classList.toggle(opts.stateClass, collapsed);
-        collapseBtn.setAttribute("aria-expanded", String(!collapsed));
+        edgeCloseBtn.setAttribute("aria-expanded", String(!collapsed));
         reopenBtn.setAttribute("aria-expanded", String(!collapsed));
       };
 
@@ -50,14 +53,17 @@
         } catch (err) {}
         sync();
         if (moveFocus) {
-          (next ? reopenBtn : collapseBtn).focus({ preventScroll: true });
+          (next ? reopenBtn : edgeCloseBtn).focus({ preventScroll: true });
         }
       };
 
-      collapseBtn.addEventListener("click", () => setCollapsed(true, true));
+      edgeCloseBtn.addEventListener("click", () => setCollapsed(true, true));
       reopenBtn.addEventListener("click", () => setCollapsed(false, true));
 
-      opts.mountCollapse(rail, collapseBtn);
+      if (opts.mountHeader) {
+        opts.mountHeader(rail);
+      }
+      document.body.appendChild(edgeCloseBtn);
       document.body.appendChild(reopenBtn);
       sync();
     }
@@ -68,18 +74,19 @@
       storageKey: "as-sidebar-collapsed",
       stateClass: "as-sidebar-collapsed",
       reopenClass: "as-edge-reopen-left",
-      collapseIcon: "bi-layout-sidebar-inset",
+      closeClass: "as-edge-close-left",
+      closeChevron: "bi-chevron-compact-left",
       reopenIcon: "bi-layout-sidebar",
+      edgeLabel: "Contents",
       hideLabel: "Hide sidebar",
-      showLabel: "Show sidebar",
-      mountCollapse: (rail, btn) => {
+      showLabel: "Open sidebar",
+      mountHeader: (rail) => {
         const row = document.createElement("div");
         row.className = "as-rail-header";
         const label = document.createElement("span");
         label.className = "as-rail-header-label";
         label.textContent = "Contents";
         row.appendChild(label);
-        row.appendChild(btn);
         rail.insertBefore(row, rail.firstChild);
       },
     });
@@ -90,25 +97,15 @@
       storageKey: "as-toc-collapsed",
       stateClass: "as-toc-collapsed",
       reopenClass: "as-edge-reopen-right",
-      collapseIcon: "bi-layout-sidebar-inset-reverse",
+      closeClass: "as-edge-close-right",
+      closeChevron: "bi-chevron-compact-right",
       reopenIcon: "bi-layout-sidebar-reverse",
+      edgeLabel: "On this page",
       hideLabel: "Hide table of contents",
-      showLabel: "Show table of contents",
+      showLabel: "Open table of contents",
       shouldMount: (rail) =>
         !document.body.classList.contains("fullcontent") &&
         Boolean(rail.querySelector("#TOC a")),
-      mountCollapse: (rail, btn) => {
-        const tocTitle = rail.querySelector("#toc-title");
-        if (tocTitle) {
-          tocTitle.classList.add("as-toc-title-row");
-          tocTitle.appendChild(btn);
-        } else {
-          const row = document.createElement("div");
-          row.className = "as-rail-header";
-          row.appendChild(btn);
-          rail.insertBefore(row, rail.firstChild);
-        }
-      },
     });
 
     // Keep sticky sidebars, edge reopen tabs & anchor offsets synced with pinned header height.
