@@ -196,6 +196,7 @@ format:
         - styles/theme-dark.scss
     css:
       - styles/base.css
+      - styles/layout.css
       - styles/components.css
       - styles/media.css
       - _extensions/auteur/auteur.css
@@ -220,4 +221,4 @@ format:
     code-link: false
     number-sections: false
     # Desktop 3-column widths (--as-left-w, --as-right-w, --as-body-w, --as-wide-w)
-    # live in :root inside styles/base.css.
+    # live in :root inside styles/layout.css.

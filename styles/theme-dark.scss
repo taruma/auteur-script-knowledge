@@ -61,6 +61,7 @@ $enable-shadows: false;
 body.quarto-dark,
 .quarto-dark {
   --as-bg: #161614;
+  --as-sidebar-bg: #{$sidebar-bg};
   --as-surface: #1e1e1b;
   --as-surface-elevated: #24231f;
   --as-border: #2f2e29;

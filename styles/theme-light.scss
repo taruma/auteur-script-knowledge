@@ -60,6 +60,7 @@ $enable-shadows: false;
 
 :root {
   --as-bg: #faf9f6;
+  --as-sidebar-bg: #{$sidebar-bg};
   --as-surface: #f4f1ea;
   --as-surface-elevated: #ffffff;
   --as-border: #e5e0d5;
