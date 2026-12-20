@@ -215,107 +215,157 @@ body.quarto-dark .glossary-popover {
 }
 
 /* -------------------------------------------------------------------------- */
-/* 4. Editorial Master Dictionary Layout (.glossary-dictionary)               */
+/* 4. Compact Single-Column Lexicon (.glossary-dictionary)                    */
 /* -------------------------------------------------------------------------- */
 
-.glossary-dictionary {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.15rem;
-  margin: 1.25rem 0 2.5rem 0;
+.glossary-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  margin: 0.9rem 0 0.5rem;
+  font-size: 0.78rem;
+  color: var(--as-muted, #5e5b54);
 }
 
-@media (max-width: 991px) {
-  .glossary-dictionary {
-    grid-template-columns: 1fr;
-  }
+.glossary-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.glossary-legend-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 0;
+  border-top: 2px solid var(--as-accent, #9e3a20);
+}
+
+.glossary-legend-swatch.is-unref {
+  border-top: 2px dashed var(--as-border-strong, #d4cdc0);
+}
+
+.glossary-dictionary {
+  display: flex;
+  flex-direction: column;
+  margin: 0.65rem 0 1.85rem;
+  border-top: 1px solid var(--as-border, #e5e0d5);
 }
 
 .glossary-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  background-color: var(--as-surface, #f4f1ea);
-  border: 1px solid var(--as-border, #e5e0d5);
-  border-radius: 4px;
-  padding: 1.1rem 1.2rem 0.9rem;
+  gap: 0.2rem;
+  padding: 0.68rem 0.65rem 0.66rem 0.85rem;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--as-border, #e5e0d5);
+  border-left: 2px solid transparent;
+  border-radius: 0;
   box-shadow: none;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  scroll-margin-top: calc(var(--as-header-h, 4rem) + 1.25rem);
+  transition: background-color 0.14s ease, border-left-color 0.14s ease;
 }
 
-.glossary-card:hover {
-  border-color: var(--as-accent-border, rgba(158, 58, 32, 0.32));
+/* Referenced vs. Unreferenced visual states */
+.glossary-card.is-referenced {
+  border-left-color: var(--as-accent-border, rgba(158, 58, 32, 0.34));
+}
+
+.glossary-card.is-referenced:hover {
+  border-left-color: var(--as-accent, #9e3a20);
+  background-color: color-mix(in srgb, var(--as-surface, #f4f1ea) 55%, transparent);
+}
+
+.glossary-card.is-unreferenced {
+  border-left-style: dashed;
+  border-left-color: var(--as-border-strong, #d4cdc0);
+}
+
+.glossary-card.is-unreferenced .glossary-title-link {
+  color: var(--as-ink-secondary, #4a4741) !important;
+}
+
+.glossary-card.is-unreferenced:hover {
+  background-color: color-mix(in srgb, var(--as-surface, #f4f1ea) 40%, transparent);
 }
 
 /* Target highlighting when navigated via URL hash #key */
 .glossary-card:target {
-  border-color: var(--as-accent, #9e3a20);
-  box-shadow: 0 0 0 1px var(--as-accent-border, rgba(158, 58, 32, 0.32));
+  border-left-style: solid;
+  border-left-color: var(--as-accent, #9e3a20);
   background-color: var(--as-accent-soft, rgba(158, 58, 32, 0.08));
 }
 
-/* Header: Unified Title Link (# + Term) and Simple Symbol */
+/* Disable monospace ligatures so ASCII `->` stays distinct from Unicode `→` */
+.glossary-card code,
+.glossary-symbol-simple,
+.glossary-popover code {
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+}
+
+/* Header row: term + symbol (+ hover-only #) on left, ref status on right */
 .glossary-card .glossary-card-header {
   display: flex;
   align-items: baseline;
-  justify-content: flex-start;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.glossary-header-main {
+  display: inline-flex;
+  align-items: baseline;
   flex-wrap: wrap;
-  gap: 0.35rem;
-  margin-bottom: 0.5rem;
+  gap: 0.1rem 0.42rem;
+  min-width: 0;
 }
 
 .glossary-title-link {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.3rem;
-  color: inherit !important;
+  font-family: var(--as-font-serif, Georgia, serif);
+  font-size: 1.06rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  color: var(--as-ink, #1f1f1c) !important;
   text-decoration: none !important;
   cursor: pointer;
-  border-radius: 3px;
   transition: color 0.14s ease;
+}
+
+.glossary-title-link:hover {
+  color: var(--as-accent, #9e3a20) !important;
 }
 
 .glossary-anchor-hash {
   font-family: var(--as-font-mono, monospace);
-  font-size: 0.92rem;
-  font-weight: 500;
+  font-size: 0.8rem;
+  font-weight: 400;
   color: var(--as-accent, #9e3a20);
-  opacity: 0.65;
-  transition: opacity 0.14s ease, color 0.14s ease;
-  line-height: 1;
+  text-decoration: none !important;
+  opacity: 0;
+  transition: opacity 0.14s ease;
 }
 
-.glossary-title-link:hover .glossary-anchor-hash,
-.glossary-card:hover .glossary-anchor-hash {
-  opacity: 1;
-  color: var(--as-accent-hover, #7c2b16);
+.glossary-card:hover .glossary-anchor-hash,
+.glossary-card:focus-within .glossary-anchor-hash,
+.glossary-card:target .glossary-anchor-hash {
+  opacity: 0.75;
 }
 
-.glossary-card-term {
-  font-family: var(--as-font-serif, Georgia, serif);
-  font-size: 1.15rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  color: var(--as-ink, #1f1f1c);
-  line-height: 1.3;
-  margin: 0;
-  padding: 0;
-  transition: color 0.14s ease;
+.glossary-anchor-hash:hover {
+  opacity: 1 !important;
 }
 
-.glossary-title-link:hover .glossary-card-term {
-  color: var(--as-accent, #9e3a20);
-}
-
-/* Simple Symbol: muted monospace notation beside the term */
 .glossary-symbol-simple {
   font-family: var(--as-font-mono, monospace);
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 400;
   color: var(--as-muted, #5e5b54);
-  display: inline-flex;
-  align-items: baseline;
-  margin-left: 0.12rem;
+  line-height: 1.2;
 }
 
 .glossary-symbol-simple code {
@@ -326,65 +376,89 @@ body.quarto-dark .glossary-popover {
   color: inherit;
 }
 
-/* Body: Clean Brief and Detail Typography */
+/* Right-aligned compact usage indicator */
+.glossary-ref-status {
+  flex-shrink: 0;
+  font-family: var(--as-font-mono, monospace);
+  font-size: 0.67rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  padding: 0.18rem 0.42rem;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.glossary-ref-status.is-ref {
+  color: var(--as-accent, #9e3a20);
+  background: var(--as-accent-soft, rgba(158, 58, 32, 0.08));
+}
+
+.glossary-ref-status.is-unref {
+  color: var(--as-muted, #5e5b54);
+  border: 1px dashed var(--as-border-strong, #d4cdc0);
+  background: transparent;
+}
+
+/* Body: Compact brief + detail rhythm */
 .glossary-card-body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
+  display: block;
+  margin: 0.08rem 0 0;
+  line-height: 1.48;
 }
 
 .glossary-card-brief {
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   font-weight: 500;
-  line-height: 1.48;
   color: var(--as-ink, #1f1f1c);
   margin: 0;
 }
 
 .glossary-card-detail {
-  font-size: 0.86rem;
-  line-height: 1.55;
+  font-size: 0.82rem;
   color: var(--as-muted, #5e5b54);
-  margin: 0;
+  margin: 0.14rem 0 0;
 }
 
-/* Footer: Trackback at the bottom of the card */
+.glossary-card-brief code,
+.glossary-card-detail code {
+  font-size: 0.86em;
+  padding: 0.04em 0.28em;
+}
+
+/* Footer: Compact horizontal wrapping trackback row */
 .glossary-card-footer {
-  margin-top: auto;
-  padding-top: 0.7rem;
-  border-top: 1px solid var(--as-border, #e5e0d5);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: flex-end;
-}
-
-.glossary-card-body + .glossary-card-footer {
-  margin-top: auto;
-  padding-top: 0.7rem;
-}
-
-.glossary-card-body {
-  margin-bottom: 0.75rem;
+  gap: 0.18rem 0.8rem;
+  margin: 0.28rem 0 0;
+  padding: 0;
+  border: none;
 }
 
 .glossary-card-trackback {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  font-size: 0.75rem;
-  font-weight: 500;
+  gap: 0.22rem;
+  font-family: var(--as-font-sans, inherit);
+  font-size: 0.74rem;
+  font-weight: 450;
+  line-height: 1.35;
   color: var(--as-muted, #5e5b54);
   text-decoration: none !important;
-  transition: color 0.14s ease;
-  max-width: 100%;
-}
-
-.glossary-card-trackback span {
-  overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
+  transition: color 0.14s ease;
 }
 
 .glossary-card-trackback:hover {
   color: var(--as-accent, #9e3a20);
+  text-decoration: underline !important;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 575.98px) {
+  .glossary-card .glossary-card-header {
+    flex-wrap: wrap;
+    gap: 0.3rem 0.5rem;
+  }
 }

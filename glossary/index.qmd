@@ -10,6 +10,11 @@ This glossary lists the core terminology and notation used throughout Auteur Scr
 Standalone studies and essays under [Research](../research/overview.qmd) show quiet dotted underlines for quick in-place definitions (toggleable under **View → Terms**). Learning guides link straight to the chapters that explain each concept in depth.
 :::
 
+::: {.glossary-legend}
+[[]{.glossary-legend-swatch} Referenced in documents (solid bar + count)]{.glossary-legend-item}
+[[]{.glossary-legend-swatch .is-unref} Not referenced across documents (dashed bar)]{.glossary-legend-item}
+:::
+
 ---
 
 ## 1. Staging Architecture {#sec-glossary-staging}
@@ -33,6 +38,8 @@ Standalone studies and essays under [Research](../research/overview.qmd) show qu
 *What carries through a cut, what can change and what a reader can check. [Follow a handoff](../craft/directing.qmd#sec-handoff-study).*
 
 {{< glossary-entries category="craft" >}}
+
+---
 
 ## 4. Reading and editing {#sec-glossary-editing}
 

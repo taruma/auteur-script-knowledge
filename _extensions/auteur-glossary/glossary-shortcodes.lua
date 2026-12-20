@@ -81,6 +81,18 @@ local function shorten_doc_title(title)
     return "Workflows"
   elseif title:match("Script Supervisor") or title:match("Supervisor") then
     return "Supervisor Audit"
+  elseif title:match("Macro%-States and Sub%-States") then
+    return "Macro-States"
+  elseif title:match("Reading and editing") then
+    return "Reading & editing"
+  elseif title:match("Grocery Run") then
+    return "Grocery Run"
+  elseif title:match("Timing and timestamps") then
+    return "Timing"
+  elseif title:match("Document structure") then
+    return "Document structure"
+  elseif title:match("Reference scripts") then
+    return "Reference scripts"
   else
     return title:gsub("^The%s+", "")
   end
@@ -150,9 +162,6 @@ local function build_trackbacks(meta)
 
           local short_doc = shorten_doc_title(doc_title)
           local compact_label = short_doc
-          if current_section_title and current_section_title ~= doc_title and current_section_title ~= "" then
-            compact_label = short_doc .. " (§ " .. current_section_title .. ")"
-          end
 
           local exists = false
           for _, tb in ipairs(trackback_cache[term_k]) do
@@ -225,21 +234,22 @@ local function build_dictionary_block(target_cat, data, trackbacks)
     local entry = data[k]
     local term_inlines = entry.term or { pandoc.Str(k) }
     
-    -- Headword: Unified title link wrapping both '#' and the term name together
-    local title_link_inlines = {
-      pandoc.Span({ pandoc.Str("#") }, pandoc.Attr("", {"glossary-anchor-hash"})),
-      pandoc.Space(),
-      pandoc.Span(term_inlines, pandoc.Attr("", {"glossary-card-term"}))
-    }
-
-    local title_link = pandoc.Link(
-      title_link_inlines,
+    -- Headword: Clean serif term with hover-only '#' permalink and right-aligned ref status
+    local term_link = pandoc.Link(
+      term_inlines,
       "#" .. k,
       "",
       pandoc.Attr("", {"glossary-title-link"}, {{"aria-label", "Direct link to " .. k}})
     )
 
-    local headword_inlines = { title_link }
+    local perm_hash = pandoc.Link(
+      { pandoc.Str("#") },
+      "#" .. k,
+      "Direct link to this term",
+      pandoc.Attr("", {"glossary-anchor-hash"}, {{"aria-hidden", "true"}, {"tabindex", "-1"}})
+    )
+
+    local title_group_inlines = { term_link }
 
     -- Simple Symbol (clean, baseline-aligned right beside the term)
     if entry.symbol then
@@ -256,13 +266,28 @@ local function build_dictionary_block(target_cat, data, trackbacks)
         table.insert(sym_inlines, pandoc.Str(")"))
       end
 
-      table.insert(headword_inlines, pandoc.Space())
-      table.insert(headword_inlines, pandoc.Span(sym_inlines, pandoc.Attr("", {"glossary-symbol-simple"})))
+      table.insert(title_group_inlines, pandoc.Space())
+      table.insert(title_group_inlines, pandoc.Span(sym_inlines, pandoc.Attr("", {"glossary-symbol-simple"})))
     end
 
-    local header_div = pandoc.Div({ pandoc.Plain(headword_inlines) }, pandoc.Attr("", {"glossary-card-header"}))
+    table.insert(title_group_inlines, pandoc.Space())
+    table.insert(title_group_inlines, perm_hash)
 
-    -- Body: Clean Brief and Detail text (no icons)
+    local tb_list = trackbacks[k]
+    local ref_count = tb_list and #tb_list or 0
+    local is_referenced = ref_count > 0
+    local status_label = is_referenced and (ref_count == 1 and "1 ref" or (tostring(ref_count) .. " refs")) or "unreferenced"
+    local status_class = is_referenced and "glossary-ref-status is-ref" or "glossary-ref-status is-unref"
+
+    local header_main = pandoc.Span(title_group_inlines, pandoc.Attr("", {"glossary-header-main"}))
+    local status_span = pandoc.Span({ pandoc.Str(status_label) }, pandoc.Attr("", {status_class}))
+
+    local header_div = pandoc.Div(
+      { pandoc.Plain({ header_main, status_span }) },
+      pandoc.Attr("", {"glossary-card-header"})
+    )
+
+    -- Body: Compact Brief and Detail text
     local body_children = {}
 
     if entry.brief then
@@ -278,13 +303,11 @@ local function build_dictionary_block(target_cat, data, trackbacks)
 
     local body_div = pandoc.Div(body_children, pandoc.Attr("", {"glossary-card-body"}))
 
-    -- Footer: Trackback at the bottom of the card
+    -- Footer: Compact horizontal wrapping trackback row (no <br> inside flex)
     local footer_div = nil
-    local tb_list = trackbacks[k]
-    if tb_list and #tb_list > 0 then
+    if is_referenced then
       local links = {}
       for _, tb in ipairs(tb_list) do
-        if #links > 0 then table.insert(links, pandoc.LineBreak()) end
         table.insert(links, pandoc.Link(
           {pandoc.Str("↗"), pandoc.Space(), pandoc.Str(tb.compact_label)},
           tb.url, tb.full_label, pandoc.Attr("", {"glossary-card-trackback"})))
@@ -297,7 +320,11 @@ local function build_dictionary_block(target_cat, data, trackbacks)
       table.insert(card_children, footer_div)
     end
 
-    local card_div = pandoc.Div(card_children, pandoc.Attr(k, {"glossary-card"}))
+    local state_class = is_referenced and "is-referenced" or "is-unreferenced"
+    local card_div = pandoc.Div(
+      card_children,
+      pandoc.Attr(k, {"glossary-card", state_class}, {{"data-ref-count", tostring(ref_count)}})
+    )
     table.insert(entry_divs, card_div)
   end
 
