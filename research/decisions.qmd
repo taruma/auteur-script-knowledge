@@ -26,6 +26,9 @@ This log records the **reasoning** behind Auteur Script specification decisions 
 | [DEC-005](#dec-005) | 2026-12-20 | Tier 1 / Tier 2 tag unification (`tier2` → `tagged`) | `Deferred` | `v0.5.0` candidate |
 | [DEC-006](#dec-006) | 2026-12-20 | Open dialogue verbs & `dialogue -> 【subtitle】` pairing | `Open — needs testing` | `v0.5+` / testing |
 | [DEC-007](#dec-007) | 2026-12-20 | Unconditional arrow splitting vs. escaping | `Deferred` | Parked / `v0.5+` |
+| [DEC-008](#dec-008) | 2026-12-20 | House empirical studies under `research/studies/` with scoped provenance | `Accepted` | Website / editorial |
+| [DEC-009](#dec-009) | 2026-12-20 | Withhold cast voice reference clips from published study pages | `Accepted` | Website / editorial |
+| [DEC-010](#dec-010) | 2026-12-20 | Four-layer Hybrid Evaluation Framework & controlled follow-up tests | `Open — needs testing` | `v0.5+` / methodology |
 
 ---
 
@@ -165,3 +168,66 @@ This log records the **reasoning** behind Auteur Script specification decisions 
 - *Add delimiter-aware splitting or backslash escaping in `v0.4.0`:* Rejected — adds parser complexity and live-editing fragility without demonstrated need.
 
 **Tracked in.** [RFC §4.1, §10.1, & §10.2 #9](auteur-script-rfc.qmd#open-design-questions-v0.5-candidates), [`taruma/auteur-script-knowledge#4`](https://github.com/taruma/auteur-script-knowledge/issues/4).
+
+---
+
+## DEC-008 · House empirical studies under `research/studies/` with scoped provenance {#dec-008}
+
+- **Status:** `Accepted` · **Date:** 2026-12-20 · **Track:** Website / editorial (no `v0.4.0` or `v1.0.0` bump)
+- **Ref:** `15e60daa-c89e-4fbe-bab3-027b1ca25810`
+
+**Decision.** Place empirical evaluations, model comparisons, ablations, and research essays under **`research/studies/`** (nested as `Studies & essays` inside [Research](overview.qmd)), using descriptive type-tagged slugs (e.g., `grocery-run-seedance-eval.qmd`). Permit generator/evaluator model names and funding disclosures strictly inside `research/studies/` as run provenance while keeping all language, craft, and workflow guides vendor-agnostic.
+
+**Why.**
+- `evaluations/` proved too narrow for future comparisons, ablations, and essays, and added an unnecessary top-level sidebar section while only a small number of studies exist.
+- Descriptive slugs prevent filename collisions if a scene (such as `scripts/grocery-run.qmd`) is later added to the Reference scripts gallery.
+- Empirical studies require concrete model, resolution, and funding provenance (e.g., OpenArt Creative Partner Program credits vs. Gemini AI Pro subscription) to stay reproducible and transparent without leaking vendor dialects into normative syntax pages.
+- Moving before initial commit avoided creating legacy redirects.
+
+**Alternatives considered & rejected.**
+- *Separate top-level `evaluations/` or `studies/` sidebar section:* Rejected for now — fragments non-guide writing across two top-level hubs before study volume warrants splitting.
+- *Use `notes/`:* Rejected — reserved for private editorial notes outside Git and Quarto.
+- *Bare scene slugs (`grocery-run.qmd`):* Rejected — collides conceptually with potential reference script pages and hides the article type.
+
+**Applied in.** [Research overview](overview.qmd), [Studies standard](studies/README.md), [Grocery Run Evaluation](studies/grocery-run-seedance-eval.qmd), [Changelog](../CHANGELOG.md).
+
+---
+
+## DEC-009 · Withhold cast voice reference clips from published study pages {#dec-009}
+
+- **Status:** `Accepted` · **Date:** 2026-12-20 · **Track:** Website / editorial
+- **Ref:** `15e60daa-c89e-4fbe-bab3-027b1ca25810`
+
+**Decision.** Do **not** publish cast voice reference clips (`.mp3` files for `@audio1`, `@audio2`, etc.) on study pages or in `_site/`. Publish unwatermarked cast portrait images (`@image1`, `@image2`) only, while continuing to document `@audio` tokens accurately inside script excerpts and provenance/errata notes.
+
+**Why.**
+- Raw voice reference samples are intentionally kept unpublished on the website to avoid unauthorized voice imitation.
+- Portrait images alone are sufficient for readers to inspect visual reference drift such as portrait-outerwear bleed (`test-01` and `test-03`).
+
+**Alternatives considered & rejected.**
+- *Embed playable `<audio>` players for `MARK/voice.mp3` and `ROBERT/voice.mp3` alongside portraits:* Rejected — conflicts with the site's voice-imitation protection policy.
+- *Omit `@audio` token mentions from scripts as well:* Rejected — would misrepresent what was actually passed to the generator (especially in `test-03`'s errata note).
+
+**Applied in.** [Grocery Run Evaluation §1.2](studies/grocery-run-seedance-eval.qmd#sec-design), [Changelog](../CHANGELOG.md).
+
+---
+
+## DEC-010 · Four-layer Hybrid Evaluation Framework and controlled follow-up tests {#dec-010}
+
+- **Status:** `Open — needs testing` · **Date:** 2026-12-20 · **Track:** `v0.5+` / empirical methodology
+- **Ref:** `15e60daa-c89e-4fbe-bab3-027b1ca25810`
+
+**Question.** Can a four-layer pipeline — **(L1)** deterministic pre-generation lint, **(L2)** low-cost calibrated screening (**Gemini Decision 2**, `cinema_v1`), **(L3)** entropy-triggered blind multimodal audit (**Gemini Helium high** + `ffmpeg` strips), and **(L4)** non-scoring human director commentary — reliably catch drift across larger multi-seed studies (`n ≥ 3` per config) without conflating prompt adherence with directorial taste?
+
+**Why (evidence from `grocery-run`, `n = 1` per run).**
+- Automated screening (`Gemini Decision 2`) ranked runs cleanly (`75.0% > 66.2% > 55.7%`) and isolated Mark-vs-Robert outerwear bleed, yet missed `test-01`'s trouser swap, middle-finger gesture, and cart-rim clipping, and split confidence on `test-02` ($H = 2.56$ bits, $H_{\text{norm}} = 80.6\%$, $\Delta p = 4.2$ pt).
+- Blind multimodal review (**Gemini Helium high**) caught the trouser swap, middle finger, and exact `CAM 07` word-to-pose scramble — yet still missed `test-01`'s cart-handle/coat depth clipping, which human review caught immediately.
+- Human director commentary must remain **non-scoring** because taste and post-production cost are asymmetric (missing audio can be patched with VO/cuts; visual artifacts require re-generation).
+- Three controlled ablations remain open (holding model, resolution, and `n ≥ 3` seeds fixed): (1) `[REFERENCES]` on/off, (2) `CAM 07` 1-clause vs. 2-clause `[ACT]` vs. standalone `5s` clip, and (3) opening establishing shot vs. foot inserts first.
+
+**Alternatives considered & rejected.**
+- *Rely solely on automated `cinema_v1` scores:* Rejected — misses subtle cross-shot swaps, socially salient hand anomalies, and sub-second pose-to-word swaps.
+- *Blend human preference directly into automated adherence scores:* Rejected — obscures whether a take failed *fidelity* or simply differed from directorial *taste*.
+- *Draw causal conclusions from `grocery-run` alone:* Rejected — `n = 1` per run with simultaneous model/resolution (`2.5 480p` vs. `2.6 720p`) and prompt changes prevents causal proof.
+
+**Tracked in.** [Grocery Run Evaluation §8 & §9.2](studies/grocery-run-seedance-eval.qmd#sec-framework), [Studies standard](studies/README.md).
