@@ -55,4 +55,12 @@ After a full render, run the compatibility check with Quarto’s bundled runtime
 quarto run tools/legacy-links.ts --check _site
 ```
 
+## License
+
+- **Knowledge, documentation & data charts**: [CC BY 4.0](LICENSE) — all written content (guides, specs, glossary, essays, studies, slide text) and original data charts are free to share and adapt with credit to Taruma Sakti and a note of any changes.
+- **Code, extensions, styling & reference scripts**: [MIT](LICENSE-CODE) — all source code, Quarto extensions, tooling, stylesheets, and plain-text reference scripts match [ScriptFlow](https://github.com/taruma/ScriptFlow/blob/main/LICENSE).
+- **Brand assets & visual media**: **All Rights Reserved** (`© 2026 Taruma Sakti`, or their respective owners) — unless noted otherwise, logos, marks, posters, photos, stills, and generated imagery may not be copied, redistributed, or reused without permission. Externally embedded videos remain governed by their own rights.
+
+Anyone is free to write their own scripts in Auteur Script and build compatible tools.
+
 Written by [Taruma Sakti](https://studio.taruma.my.id).
