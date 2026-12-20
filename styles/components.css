@@ -1,0 +1,224 @@
+/* Auteur Script Knowledge Base — Landing & Structural Components */
+
+/* Landing page hero card enhancements */
+.panel-tabset .nav-tabs {
+  border-bottom: 2px solid rgba(0, 0, 0, 0.08);
+}
+
+body.quarto-dark .panel-tabset .nav-tabs,
+.quarto-dark .panel-tabset .nav-tabs {
+  border-bottom: 2px solid rgba(255, 255, 255, 0.08);
+}
+
+.panel-tabset .nav-link {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+
+/* Quarto Grid Spacing & Card Vertical Rhythm */
+.grid {
+  margin-top: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+/* Pillar Card Styles */
+.pillar-card {
+  background: linear-gradient(180deg, rgba(243, 244, 246, 0.7) 0%, rgba(255, 255, 255, 0.9) 100%);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 12px;
+  padding: 1.25rem;
+  height: 100%;
+}
+
+.pillar-card p:last-child,
+.pillar-card ul:last-child {
+  margin-bottom: 0;
+}
+
+body.quarto-dark .pillar-card, .quarto-dark .pillar-card {
+  background: linear-gradient(180deg, rgba(30, 34, 42, 0.9) 0%, rgba(20, 23, 30, 0.9) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.pillar-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  background: rgba(59, 130, 246, 0.1);
+  color: #2563eb;
+  margin-bottom: 0.5rem;
+}
+
+body.quarto-dark .pillar-badge, .quarto-dark .pillar-badge {
+  background: rgba(59, 130, 246, 0.2);
+  color: #93c5fd;
+}
+
+/* Hero Section */
+.hero-prologue {
+  font-size: 1.08rem;
+  line-height: 1.7;
+  color: #374151;
+}
+
+body.quarto-dark .hero-prologue, .quarto-dark .hero-prologue {
+  color: #d1d5db;
+}
+
+/* Workflow Pipeline Banner Component */
+.workflow-pipeline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+  background: linear-gradient(135deg, rgba(239, 246, 255, 0.85) 0%, rgba(240, 253, 244, 0.85) 100%);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 10px;
+}
+
+body.quarto-dark .workflow-pipeline {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(20, 35, 30, 0.7) 100%);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.pipeline-node {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+
+body.quarto-dark .pipeline-node {
+  background: rgba(30, 34, 42, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.pipeline-node-title {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: #1e293b;
+}
+
+body.quarto-dark .pipeline-node-title {
+  color: #f1f5f9;
+}
+
+.pipeline-node-sub {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: #64748b;
+  margin-top: 0.15rem;
+}
+
+body.quarto-dark .pipeline-node-sub {
+  color: #94a3b8;
+}
+
+.pipeline-arrow {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--as-accent-primary);
+  display: flex;
+  align-items: center;
+}
+
+.quote-highlight {
+  font-family: var(--as-font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #2563eb;
+}
+
+body.quarto-dark .quote-highlight, .quarto-dark .quote-highlight {
+  color: #60a5fa;
+}
+
+/* Specification Metadata Header Grid */
+.spec-header-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 1rem 1.25rem;
+  padding: 0.85rem 1.25rem;
+  margin: 1.25rem 0 1.75rem 0;
+  background: rgba(248, 250, 252, 0.85);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+body.quarto-dark .spec-header-grid, .quarto-dark .spec-header-grid {
+  background: rgba(30, 41, 59, 0.5);
+  border: 1px solid rgba(51, 65, 85, 0.7);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.2);
+}
+
+.spec-header-item {
+  display: block;
+}
+
+.spec-header-item p {
+  margin: 0;
+}
+
+.spec-header-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748b;
+  margin-bottom: 0.2rem;
+}
+
+body.quarto-dark .spec-header-label, .quarto-dark .spec-header-label {
+  color: #94a3b8;
+}
+
+.spec-header-val {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+body.quarto-dark .spec-header-val, .quarto-dark .spec-header-val {
+  color: #f8fafc;
+}
+
+.spec-header-val a {
+  text-decoration: none;
+  color: var(--as-accent-primary);
+}
+
+body.quarto-dark .spec-header-val a {
+  color: #60a5fa;
+}
+
+.spec-header-val a:hover {
+  text-decoration: underline;
+}
+
+/* Keep the prologue readable in dark mode. */
+.quarto-dark .hero-prologue blockquote { color: #cbd5e1; border-color: #64748b; }
+
+@media (max-width: 575px) {
+  .spec-header-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+    padding: 0.8rem;
+  }
+  .spec-header-val { font-size: 0.85rem; }
+}

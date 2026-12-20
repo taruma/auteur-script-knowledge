@@ -35,14 +35,11 @@ For authoring examples and the full selector reference, see [`docs/auteur-card-g
 
 ## CSS tokens & theming
 
-`.auteur-card` defines scoped custom properties with light/dark overrides on `.quarto-dark .auteur-card`:
+`auteur.css` defines scoped custom properties with light/dark overrides under `.quarto-dark`:
 
-- `--card-surface` — main body background
-- `--card-chrome` — header, control bar, and plain-view background
-- `--card-border` — hairlines and dashed omission dividers
-- `--card-muted` — subtitles, captions, cue addresses, omission labels
-- `--card-tag` — `[TAG]` highlight inside visual cues
-- `--card-accent` — page badge link and hover accent
+- `.auteur-card` — `--card-rule`, `--card-rule-soft`, `--card-subtle`, `--card-muted`, `--card-accent`, `--dlg-bg`, `--dlg-border`
+- `.auteur-excerpt` — `--excerpt-rule`, `--excerpt-header`, `--excerpt-muted`, `--excerpt-tag`
+- `.auteur-full-modal` — `--modal-rule`, `--modal-rule-soft`, `--modal-subtle`, `--modal-muted`, `--modal-accent`, `--modal-active-bg`, `--modal-active-fg`, `--dlg-bg`, `--dlg-border`
 
 Portrait cards automatically receive `.is-portrait`, constraining `.auteur-card-player` to `min(17.5rem, 48vh)` with `aspect-ratio: 480 / 854`.
 

@@ -11,6 +11,7 @@ research/studies/
 ├── data/<study>.json             # Sanitized study dataset (zero secrets/URIs/traces)
 ├── src/<study>-test-01.txt       # Standalone script copies for auteur-card
 └── assets/
+    ├── eval.css                  # Scoped study layout, Okabe–Ito SVG chart & lightbox styles
     ├── eval-interactive.js       # Zero-dep tooltips, run filter, moment inspector, lightbox
     └── <study>/
         ├── *.jpg                 # Contact sheets & aligned comparison plates
@@ -26,9 +27,11 @@ research/studies/
    node tools/eval-charts.mjs research/studies/data/<study>.json
    ```
 
-3. Load `research/studies/assets/eval-interactive.js` in `<topic-kind>.qmd` (scoped to study pages only — never globally):
+3. Load `research/studies/assets/eval.css` and `research/studies/assets/eval-interactive.js` in `<topic-kind>.qmd` (scoped to study pages only — never globally):
 
    ```yaml
+   include-in-header:
+     - text: '<link rel="stylesheet" href="assets/eval.css">'
    include-after-body:
      - text: '<script src="assets/eval-interactive.js" defer></script>'
    ```

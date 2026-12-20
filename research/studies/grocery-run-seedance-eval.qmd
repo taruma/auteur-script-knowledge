@@ -3,6 +3,8 @@ title: "Grocery Run Evaluation"
 subtitle: "A three-run empirical study of single-pass video generation, blind multimodal auditing, and automated evaluation"
 toc-depth: 3
 toc-expand: 1
+include-in-header:
+  - text: '<link rel="stylesheet" href="assets/eval.css">'
 include-after-body:
   - text: '<script src="assets/eval-interactive.js" defer></script>'
 ---

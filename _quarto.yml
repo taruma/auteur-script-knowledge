@@ -168,7 +168,9 @@ format:
         - darkly
         - brand
     css:
-      - custom.css
+      - styles/base.css
+      - styles/components.css
+      - styles/media.css
       - _extensions/auteur/auteur.css
       - _extensions/auteur-glossary/glossary.css
     include-after-body:

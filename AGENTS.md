@@ -34,9 +34,9 @@ When editing or creating documentation files:
 3. **CLI & Build Verification Policy**:
    - **Do NOT run full site render automatically**: Never run `quarto render` or `quarto render --to html` across the whole site on routine file edits.
    - **Targeted Single-File Check (If needed)**: If validating LaTeX math, complex callouts, or layout for an edited document, compile only that specific file (e.g., `quarto render path/to/file.md`).
-   - **Full Site Render (On-Demand / Structural Only)**: Run full `quarto render` only when explicitly requested by Taruma, or when altering navigation/global config in `_quarto.yml`, `_brand.yml`, or `custom.css`.
+   - **Full Site Render (On-Demand / Structural Only)**: Run full `quarto render` only when explicitly requested by Taruma, or when altering navigation/global config in `_quarto.yml`, `_brand.yml`, or `styles/*.css`.
    - **Live Preview**: Use `quarto preview` when running an interactive local dev server.
-4. **Design System Integrity**: Maintain `custom.css` with clean typography (Inter, JetBrains Mono) and ensure light (`cosmo`) / dark (`darkly`) theme parity.
+4. **Design System Integrity**: Keep global stylesheets decoupled under `styles/` (`base.css`, `components.css`, `media.css`) and study-only styles scoped under `research/studies/assets/eval.css`. Rely on `_brand.yml` as the single source for Google Fonts (`Inter`, `JetBrains Mono`) and preserve light (`cosmo`) / dark (`darkly`) theme parity.
 5. **Editorial Standards & Versioning Governance**:
    - Maintain 1-to-1 file separation across `language/macro-blocks/` and `language/sub-states/`.
    - Never alter or overwrite legacy archives in `_dropbox/`.

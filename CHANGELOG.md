@@ -48,6 +48,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added internal per-render caching to the glossary and Auteur Card/footage Lua extensions (memoizing rendered glossary entry HTML by term key, caching script file reads/parses and `_metadata.yml`, and reusing a single script parse across card previews, cue ticks, and the Full Script modal) with no changes to generated HTML.
 - Configured external links across the site to open in a new browser tab via Quarto's `link-external-newwindow` option.
 - Promoted the [Rehearsal RFC](research/rehearsal-rfc.qmd) and [Rehearsal v1 SPEC](research/rehearsal-spec.qmd) from read-only snapshots to the **SSOT** (originally migrated from `ScriptFlow`'s `auteur-rehearsal` branch at `6cf52d8`; `ScriptFlow` now links here instead of maintaining duplicate copies).
+- Decoupled the global stylesheet into focused modules (base tokens/chrome, landing/structural components, and inline media wrappers), scoped empirical study chart and lightbox CSS directly to study pages (removing it from non-study pages), dropped the duplicate Google Fonts `@import` already compiled from `_brand.yml`, and updated the Auteur extension README's CSS token reference — with zero rule, cascade, or visual changes.
 
 #### Fixed
 
