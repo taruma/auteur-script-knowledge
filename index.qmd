@@ -1,32 +1,32 @@
 ---
 title: "Auteur Script"
 pagetitle: "Auteur Script by Taruma Sakti"
+subtitle: "A plain-text language for expressing, preserving, and editing cinematic intent"
 ---
 
-::: {.spec-header-grid}
-::: {.spec-header-item}
-[Author]{.spec-header-label}
-[[Taruma Sakti](https://studio.taruma.my.id)]{.spec-header-val}
-:::
-::: {.spec-header-item}
-[Language]{.spec-header-label}
-[[v0.4.0](language/document-structure.qmd)]{.spec-header-val}
-:::
-::: {.spec-header-item}
-[Website]{.spec-header-label}
-[[v1.0.0](CHANGELOG.md)]{.spec-header-val}
-:::
-::: {.spec-header-item}
-[Format]{.spec-header-label}
-[Plain text]{.spec-header-val}
-:::
+::: {.book-edition}
+[By [Taruma Sakti](https://studio.taruma.my.id)]{.book-meta}
+[·]{.book-sep}
+[Language [v0.4.0](language/document-structure.qmd)]{.book-meta}
+[·]{.book-sep}
+[Website [v1.0.0](CHANGELOG.md)]{.book-meta}
+[·]{.book-sep}
+[Plain-text format]{.book-meta}
 :::
 
 ::: {.hero-prologue}
 > *Control is an illusion. Intent is everything.*<br>
 > Taruma Sakti
 
+::: {.book-lead}
 [**Auteur Script**]{term="auteur_script"} is a human-readable, machine-parseable language for expressing, preserving and manipulating cinematic intent. **The script holds the creative idea.** Generated footage is one possible realization of it.
+:::
+
+::: {.book-actions}
+[Start your first scene](start/first-scene.qmd){.book-primary-link}
+[Read the Blueprint](foundations/blueprint.qmd)
+[Browse reference scripts](scripts/overview.qmd)
+:::
 :::
 
 []{#how-the-framework-operates-in-practice}
@@ -103,6 +103,53 @@ Read the performance without the effect. Listen for what remains.
 
 Compare the written decisions with a reading, a performance or a clip.
 :::
+::::
+:::::
+
+## Contents of this book
+
+Read linearly from the opening essay through craft, or jump straight into a study, script, or reference chapter.
+
+::::: {.book-index}
+:::: {.book-index-item}
+[01 · Tutorial]{.book-index-num}
+[Start here](start/first-scene.qmd){.book-index-title}
+[Write a short scene and make one deliberate edit to hear how intent shifts.]{.book-index-desc}
+::::
+:::: {.book-index-item}
+[02 · Essays]{.book-index-num}
+[Foundations & Blueprint](foundations/overview.qmd){.book-index-title}
+[Why Auteur Script separates what exists in the frame from what unfolds in time.]{.book-index-desc}
+::::
+:::: {.book-index-item}
+[03 · Grammar]{.book-index-num}
+[Language reference](language/document-structure.qmd){.book-index-title}
+[Macro-Blocks, Sub-States, inline syntax, timing, and scene topologies.]{.book-index-desc}
+::::
+:::: {.book-index-item}
+[04 · Directing]{.book-index-num}
+[Directorial craft](craft/directing.qmd){.book-index-title}
+[Choices, tradeoffs, and reviewing a scene on paper before watching a clip.]{.book-index-desc}
+::::
+:::: {.book-index-item}
+[05 · Practice]{.book-index-num}
+[Creative workflows](workflows/overview.qmd){.book-index-title}
+[Reference assets, alternate cuts, tagless reading, and multi-part scenes.]{.book-index-desc}
+::::
+:::: {.book-index-item}
+[06 · Gallery]{.book-index-num}
+[Reference scripts](scripts/overview.qmd){.book-index-title}
+[Ten complete studies pairing original catalog scripts with embedded footage.]{.book-index-desc}
+::::
+:::: {.book-index-item}
+[07 · Empirical]{.book-index-num}
+[Research & studies](research/overview.qmd){.book-index-title}
+[The v0.4.0 RFC, design decisions, proposals, and blind evaluation essays.]{.book-index-desc}
+::::
+:::: {.book-index-item}
+[08 · Index]{.book-index-num}
+[Glossary](glossary/index.qmd){.book-index-title}
+[Definitions and margin popovers for every term used across the book.]{.book-index-desc}
 ::::
 :::::
 

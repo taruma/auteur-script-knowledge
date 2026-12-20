@@ -10,46 +10,46 @@
   padding: 1px 5px;
   margin: 0 1px;
   border-radius: 4px;
-  background-color: rgba(59, 130, 246, 0.08); /* soft primary translucent tint */
+  background-color: var(--as-accent-soft, rgba(158, 58, 32, 0.08)); /* soft primary translucent tint */
   color: inherit;
   cursor: pointer;
   text-decoration: none;
-  border-bottom: 1px solid rgba(59, 130, 246, 0.28);
+  border-bottom: 1px solid var(--as-accent-border, rgba(158, 58, 32, 0.28));
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
   transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 body.quarto-dark .glossary-term {
-  background-color: rgba(96, 165, 250, 0.12);
-  border-bottom-color: rgba(96, 165, 250, 0.35);
+  background-color: var(--as-accent-soft, rgba(224, 130, 101, 0.14));
+  border-bottom-color: var(--as-accent-border, rgba(224, 130, 101, 0.36));
 }
 
 .glossary-term:hover,
 .glossary-term:focus-visible,
 .glossary-term.glossary-term-active {
-  background-color: rgba(59, 130, 246, 0.18);
-  border-bottom-color: rgba(59, 130, 246, 0.65);
+  background-color: color-mix(in srgb, var(--as-accent, #9e3a20) 16%, transparent);
+  border-bottom-color: var(--as-accent, #9e3a20);
   outline: none;
 }
 
 body.quarto-dark .glossary-term:hover,
 body.quarto-dark .glossary-term:focus-visible,
 body.quarto-dark .glossary-term.glossary-term-active {
-  background-color: rgba(96, 165, 250, 0.24);
-  border-bottom-color: rgba(96, 165, 250, 0.75);
+  background-color: color-mix(in srgb, var(--as-accent, #e08265) 22%, transparent);
+  border-bottom-color: var(--as-accent, #e08265);
 }
 
 .glossary-term.glossary-term-pinned {
-  background-color: rgba(59, 130, 246, 0.22);
-  border-bottom-color: var(--bs-primary, #3b82f6);
-  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.3);
+  background-color: color-mix(in srgb, var(--as-accent, #9e3a20) 20%, transparent);
+  border-bottom-color: var(--as-accent, #9e3a20);
+  box-shadow: 0 0 0 1px var(--as-accent-border, rgba(158, 58, 32, 0.3));
 }
 
 body.quarto-dark .glossary-term.glossary-term-pinned {
-  background-color: rgba(96, 165, 250, 0.28);
-  border-bottom-color: #60a5fa;
-  box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.4);
+  background-color: color-mix(in srgb, var(--as-accent, #e08265) 26%, transparent);
+  border-bottom-color: var(--as-accent, #e08265);
+  box-shadow: 0 0 0 1px var(--as-accent-border, rgba(224, 130, 101, 0.4));
 }
 
 /* -------------------------------------------------------------------------- */
@@ -82,11 +82,11 @@ body.quarto-dark .glossary-term.glossary-term-pinned {
 }
 
 body.quarto-dark .glossary-margin-card {
-  background: #1c1f26;
-  border-color: rgba(255, 255, 255, 0.12);
-  border-left-color: #60a5fa;
-  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
-  color: #e2e8f0;
+  background: var(--as-surface-elevated, #24231f);
+  border-color: var(--as-border-strong, rgba(255, 255, 255, 0.12));
+  border-left-color: var(--as-accent, #e08265);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  color: var(--as-ink, #eae6de);
 }
 
 .glossary-card-header {
@@ -182,7 +182,7 @@ body.quarto-dark .glossary-card-footer {
 }
 
 body.quarto-dark .glossary-card-link {
-  color: #60a5fa;
+  color: var(--as-accent, #e08265);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -203,9 +203,9 @@ body.quarto-dark .glossary-card-link {
 }
 
 body.quarto-dark .glossary-inline-note {
-  background: rgba(255, 255, 255, 0.05);
-  border-left-color: #60a5fa;
-  color: #e2e8f0;
+  background: var(--as-surface, rgba(255, 255, 255, 0.05));
+  border-left-color: var(--as-accent, #e08265);
+  color: var(--as-ink, #eae6de);
 }
 
 @keyframes glossaryFoldDown {
@@ -240,41 +240,41 @@ body.quarto-dark .glossary-inline-note {
   position: relative;
   display: flex;
   flex-direction: column;
-  background-color: var(--bs-body-bg, #ffffff);
-  border: 1px solid var(--bs-border-color-subtle, rgba(0, 0, 0, 0.09));
-  border-radius: 8px;
+  background-color: var(--as-bg, #faf9f6);
+  border: 1px solid var(--as-border, rgba(0, 0, 0, 0.09));
+  border-radius: 5px;
   padding: 1.15rem 1.25rem 0.95rem 1.25rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
-  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  box-shadow: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .glossary-card:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  border-color: rgba(59, 130, 246, 0.3);
+  box-shadow: none;
+  border-color: var(--as-accent-border, rgba(158, 58, 32, 0.3));
 }
 
 body.quarto-dark .glossary-card {
-  background-color: rgba(255, 255, 255, 0.025);
-  border-color: rgba(255, 255, 255, 0.09);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  background-color: var(--as-surface, rgba(255, 255, 255, 0.025));
+  border-color: var(--as-border, rgba(255, 255, 255, 0.09));
+  box-shadow: none;
 }
 
 body.quarto-dark .glossary-card:hover {
-  border-color: rgba(96, 165, 250, 0.35);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  border-color: var(--as-accent-border, rgba(224, 130, 101, 0.35));
+  box-shadow: none;
 }
 
 /* Target highlighting when navigated via URL hash #key */
 .glossary-card:target {
-  border-color: var(--bs-primary, #3b82f6);
-  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
-  background-color: rgba(59, 130, 246, 0.03);
+  border-color: var(--as-accent, #9e3a20);
+  box-shadow: 0 0 0 2px var(--as-accent-soft, rgba(158, 58, 32, 0.25));
+  background-color: var(--as-accent-soft, rgba(158, 58, 32, 0.05));
 }
 
 body.quarto-dark .glossary-card:target {
-  border-color: #60a5fa;
-  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.35);
-  background-color: rgba(96, 165, 250, 0.05);
+  border-color: var(--as-accent, #e08265);
+  box-shadow: 0 0 0 2px var(--as-accent-border, rgba(224, 130, 101, 0.35));
+  background-color: var(--as-accent-soft, rgba(224, 130, 101, 0.08));
 }
 
 /* Header: Unified Title Link (# + Term) and Simple Symbol */
@@ -315,13 +315,13 @@ body.quarto-dark .glossary-card:target {
 }
 
 body.quarto-dark .glossary-anchor-hash {
-  color: #60a5fa;
-  opacity: 0.7;
+  color: var(--as-accent, #e08265);
+  opacity: 0.75;
 }
 
 body.quarto-dark .glossary-title-link:hover .glossary-anchor-hash,
 body.quarto-dark .glossary-card:hover .glossary-anchor-hash {
-  color: #93c5fd;
+  color: var(--as-accent-hover, #eda088);
   opacity: 1;
 }
 
@@ -342,15 +342,11 @@ body.quarto-dark .glossary-card:hover .glossary-anchor-hash {
 }
 
 body.quarto-dark .glossary-card-term {
-  color: #f8fafc;
+  color: var(--as-ink, #eae6de);
 }
 
 body.quarto-dark .glossary-title-link:hover .glossary-card-term {
-  color: #60a5fa;
-}
-
-body.quarto-dark .glossary-card-term {
-  color: #f8fafc;
+  color: var(--as-accent, #e08265);
 }
 
 /* Simple Symbol: clean, muted monospace notation right beside the term */
@@ -448,6 +444,6 @@ body.quarto-dark .glossary-card-trackback {
 }
 
 body.quarto-dark .glossary-card-trackback:hover {
-  color: #60a5fa;
+  color: var(--as-accent, #e08265);
 }
 

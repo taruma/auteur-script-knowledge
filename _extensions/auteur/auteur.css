@@ -454,20 +454,20 @@ body.quarto-dark .auteur-modal-text, .quarto-dark .auteur-modal-text {
 
 /* A single Macro-State shares the script reader's controls and cue colors. */
 .auteur-excerpt {
-  --excerpt-rule: #d9e2ee;
-  --excerpt-header: #f3f7fc;
-  --excerpt-muted: #506681;
-  --excerpt-tag: #1e4576;
+  --excerpt-rule: var(--as-border-strong, #d4cdc0);
+  --excerpt-header: var(--as-surface, #f4f1ea);
+  --excerpt-muted: var(--as-muted, #5e5b54);
+  --excerpt-tag: var(--as-accent-hover, #7c2b16);
   max-width: none;
   margin: 1.1rem 0 1.35rem;
   border: 1px solid var(--excerpt-rule);
-  border-radius: .65rem;
+  border-radius: .45rem;
 }
 .quarto-dark .auteur-excerpt {
-  --excerpt-rule: #344358;
-  --excerpt-header: #19263b;
-  --excerpt-muted: #adc1da;
-  --excerpt-tag: #c0dbff;
+  --excerpt-rule: var(--as-border-strong, #43413b);
+  --excerpt-header: var(--as-surface, #1e1e1b);
+  --excerpt-muted: var(--as-muted, #a8a399);
+  --excerpt-tag: var(--as-accent, #e08265);
 }
 .auteur-excerpt-header, .auteur-excerpt-heading {
   display: flex;
@@ -543,13 +543,13 @@ body.quarto-dark .auteur-modal-text, .quarto-dark .auteur-modal-text {
    Unified Auteur Card — Editorial presentation matching Quarto prose UI
    ========================================================================== */
 .auteur-card {
-  --card-rule: rgba(15, 23, 42, .14);
-  --card-rule-soft: rgba(15, 23, 42, .08);
-  --card-subtle: rgba(15, 23, 42, .03);
-  --card-muted: #526072;
-  --card-accent: #1d4ed8;
-  --dlg-bg: rgba(37, 99, 235, .055);
-  --dlg-border: rgba(37, 99, 235, .36);
+  --card-rule: var(--as-border-strong, rgba(31, 31, 28, .18));
+  --card-rule-soft: var(--as-border, rgba(31, 31, 28, .1));
+  --card-subtle: var(--as-surface, rgba(31, 31, 28, .03));
+  --card-muted: var(--as-muted, #5e5b54);
+  --card-accent: var(--as-accent, #9e3a20);
+  --dlg-bg: rgba(158, 58, 32, .055);
+  --dlg-border: rgba(158, 58, 32, .34);
   display: block;
   width: 100%;
   max-width: 720px;
@@ -560,13 +560,13 @@ body.quarto-dark .auteur-modal-text, .quarto-dark .auteur-modal-text {
   background: transparent;
 }
 .quarto-dark .auteur-card {
-  --card-rule: rgba(226, 232, 240, .2);
-  --card-rule-soft: rgba(226, 232, 240, .1);
-  --card-subtle: rgba(255, 255, 255, .03);
-  --card-muted: #a6b4c8;
-  --card-accent: #93c5fd;
-  --dlg-bg: rgba(96, 165, 250, .09);
-  --dlg-border: rgba(96, 165, 250, .42);
+  --card-rule: var(--as-border-strong, rgba(234, 230, 222, .22));
+  --card-rule-soft: var(--as-border, rgba(234, 230, 222, .1));
+  --card-subtle: var(--as-surface, rgba(255, 255, 255, .035));
+  --card-muted: var(--as-muted, #a8a399);
+  --card-accent: var(--as-accent, #e08265);
+  --dlg-bg: rgba(224, 130, 101, .1);
+  --dlg-border: rgba(224, 130, 101, .42);
 }
 
 /* Editorial Header */
@@ -991,26 +991,26 @@ body.quarto-dark .auteur-modal-text, .quarto-dark .auteur-modal-text {
 
 /* Dedicated Full Script Modal — Editorial Phase 1 (Staging) + Phase 2 (Execution) */
 .auteur-full-modal {
-  --modal-rule: rgba(15, 23, 42, .12);
-  --modal-rule-soft: rgba(15, 23, 42, .07);
-  --modal-subtle: rgba(15, 23, 42, .03);
-  --modal-muted: #526072;
-  --modal-accent: #1d4ed8;
-  --modal-active-bg: #0f172a;
-  --modal-active-fg: #ffffff;
-  --dlg-bg: rgba(37, 99, 235, .055);
-  --dlg-border: rgba(37, 99, 235, .36);
+  --modal-rule: var(--as-border-strong, rgba(31, 31, 28, .15));
+  --modal-rule-soft: var(--as-border, rgba(31, 31, 28, .08));
+  --modal-subtle: var(--as-surface, rgba(31, 31, 28, .03));
+  --modal-muted: var(--as-muted, #5e5b54);
+  --modal-accent: var(--as-accent, #9e3a20);
+  --modal-active-bg: var(--as-ink, #1f1f1c);
+  --modal-active-fg: var(--as-bg, #faf9f6);
+  --dlg-bg: rgba(158, 58, 32, .055);
+  --dlg-border: rgba(158, 58, 32, .34);
 }
 .quarto-dark .auteur-full-modal {
-  --modal-rule: rgba(226, 232, 240, .18);
-  --modal-rule-soft: rgba(226, 232, 240, .09);
-  --modal-subtle: rgba(255, 255, 255, .035);
-  --modal-muted: #a6b4c8;
-  --modal-accent: #93c5fd;
-  --modal-active-bg: #e2e8f0;
-  --modal-active-fg: #0f172a;
-  --dlg-bg: rgba(96, 165, 250, .09);
-  --dlg-border: rgba(96, 165, 250, .42);
+  --modal-rule: var(--as-border-strong, rgba(234, 230, 222, .2));
+  --modal-rule-soft: var(--as-border, rgba(234, 230, 222, .1));
+  --modal-subtle: var(--as-surface, rgba(255, 255, 255, .035));
+  --modal-muted: var(--as-muted, #a8a399);
+  --modal-accent: var(--as-accent, #e08265);
+  --modal-active-bg: var(--as-ink, #eae6de);
+  --modal-active-fg: var(--as-bg, #161614);
+  --dlg-bg: rgba(224, 130, 101, .1);
+  --dlg-border: rgba(224, 130, 101, .42);
 }
 .auteur-full-modal .modal-header {
   display: flex;
@@ -1349,8 +1349,8 @@ body.quarto-dark .auteur-modal-text, .quarto-dark .auteur-modal-text {
   --asp-rule-soft: var(--card-rule-soft, rgba(15, 23, 42, .09));
   --asp-subtle: var(--card-subtle, rgba(15, 23, 42, .04));
   --asp-muted: var(--card-muted, #526072);
-  --asp-accent: var(--card-accent, #1d4ed8);
-  --asp-fg: var(--bs-body-color, #0f172a);
+  --asp-accent: var(--card-accent, var(--as-accent, #9e3a20));
+  --asp-fg: var(--bs-body-color, #1f1f1c);
   --asp-track-bg: rgba(15, 23, 42, .14);
   --asp-buffer-bg: rgba(15, 23, 42, .22);
   --asp-cue-bg: #d97706;
@@ -1364,7 +1364,7 @@ body.quarto-dark .auteur-modal-text, .quarto-dark .auteur-modal-text {
   --asp-rule-soft: var(--card-rule-soft, rgba(226, 232, 240, .1));
   --asp-subtle: var(--card-subtle, rgba(255, 255, 255, .06));
   --asp-muted: var(--card-muted, #a6b4c8);
-  --asp-accent: var(--card-accent, #60a5fa);
+  --asp-accent: var(--card-accent, var(--as-accent, #e08265));
   --asp-fg: var(--bs-body-color, #f1f5f9);
   --asp-track-bg: rgba(226, 232, 240, .18);
   --asp-buffer-bg: rgba(226, 232, 240, .28);

@@ -1,0 +1,78 @@
+/*-- scss:defaults --*/
+
+// Cinema Charcoal + Warm Parchment Ink + Muted Terracotta
+$body-bg: #161614;
+$body-color: #eae6de;
+$body-secondary-color: #a8a399;
+$body-tertiary-bg: #1f1e1b;
+
+$primary: #e08265;
+$secondary: #a8a399;
+$success: #79b89c;
+$warning: #e0ae5c;
+$danger: #e08265;
+$info: #b4b0a7;
+
+$link-color: #e08265;
+$link-hover-color: #eda088;
+$link-decoration: none;
+
+$border-color: #2f2e29;
+$headings-color: #f4f1ea;
+$headings-font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+$headings-font-weight: 500;
+$font-family-sans-serif: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+$font-family-monospace: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+$navbar-bg: rgba(22, 22, 20, 0.92);
+$navbar-fg: #eae6de;
+$navbar-hl: #e08265;
+$navbar-dark-color: #c8c3b8;
+$navbar-dark-hover-color: #e08265;
+$navbar-dark-active-color: #f4f1ea;
+
+$sidebar-bg: #1a1a17;
+$sidebar-fg: #d9d4c9;
+$sidebar-hl: #e08265;
+
+$footer-bg: #161614;
+$footer-fg: #a8a399;
+
+$code-bg: #23221e;
+$code-color: #f0b29e;
+$code-block-bg: #1c1c19;
+$code-block-border-left: false;
+
+$toc-color: #a8a399;
+$toc-active-border: #e08265;
+
+$callout-border-width: 3px;
+$callout-color-note: #a8a399;
+$callout-color-tip: #79b89c;
+$callout-color-important: #e08265;
+$callout-color-warning: #e0ae5c;
+
+$border-radius: 0.375rem;
+$border-radius-lg: 0.5rem;
+$enable-shadows: false;
+
+/*-- scss:rules --*/
+
+body.quarto-dark,
+.quarto-dark {
+  --as-bg: #161614;
+  --as-surface: #1e1e1b;
+  --as-surface-elevated: #24231f;
+  --as-border: #2f2e29;
+  --as-border-strong: #43413b;
+  --as-ink: #eae6de;
+  --as-ink-secondary: #cbc5b9;
+  --as-muted: #a8a399;
+  --as-accent: #e08265;
+  --as-accent-hover: #eda088;
+  --as-accent-soft: rgba(224, 130, 101, 0.14);
+  --as-accent-border: rgba(224, 130, 101, 0.36);
+  --as-font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --as-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --as-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}

@@ -34,10 +34,10 @@ website:
   page-footer:
     center: "[Website v1.0.0](/CHANGELOG.md) · Documents [Auteur Script v0.4.0](/language/document-structure.qmd)"
   announcement:
-    icon: cone-striped
+    icon: info-circle
     dismissable: true
     position: above-navbar
-    type: warning
+    type: light
     content: "**Website v1.0.0 · Experimental (Auteur Script v0.4.0)**: This specification and knowledge base are still experimental and in active development. Pages marked with ✅ have been verified by the author; all others await review."
   navbar:
     title: "Auteur Script"
@@ -57,7 +57,7 @@ website:
       - href: glossary/index.qmd
         text: Glossary
   sidebar:
-    style: floating
+    style: docked
     search: true
     collapse-level: 1
     contents:
@@ -164,9 +164,11 @@ format:
       light:
         - cosmo
         - brand
+        - styles/theme-light.scss
       dark:
         - darkly
         - brand
+        - styles/theme-dark.scss
     css:
       - styles/base.css
       - styles/components.css
@@ -189,6 +191,6 @@ format:
     code-link: false
     number-sections: false
     grid:
-      sidebar-width: 300px
-      body-width: 900px
-      margin-width: 250px
+      sidebar-width: 270px
+      body-width: 780px
+      margin-width: 240px

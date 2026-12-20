@@ -1,59 +1,178 @@
-/* Auteur Script Knowledge Base — Base Tokens, Typography & Global Chrome */
-/* Fonts (Inter, JetBrains Mono) are declared and compiled via _brand.yml. */
+/* Auteur Script Knowledge Base — Editorial Textbook Base & Global Chrome */
+/* Fonts (Newsreader, Inter, JetBrains Mono) and core palette are compiled via _brand.yml and styles/theme-*.scss. */
 
 :root {
-  --as-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --as-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --as-accent-primary: #3b82f6;
-  --as-accent-glow: rgba(59, 130, 246, 0.15);
-  --as-gold: #f59e0b;
+  --as-accent-primary: var(--as-accent);
+  --as-accent-glow: var(--as-accent-soft);
+  --as-gold: #b4781f;
 }
 
 body {
   font-family: var(--as-font-sans);
-  letter-spacing: -0.011em;
+  background-color: var(--as-bg);
+  color: var(--as-ink);
+  letter-spacing: -0.008em;
+  line-height: 1.68;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
 
+/* Editorial serif headings with optical sizing & chapter rhythm */
+main h1, .title, h1.title {
+  font-family: var(--as-font-serif);
+  font-optical-sizing: auto;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--as-ink);
+}
+
+main h2 {
+  font-family: var(--as-font-serif);
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-size: 1.7rem;
+  letter-spacing: -0.015em;
+  line-height: 1.22;
+  margin-top: 2.75rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--as-border);
+  color: var(--as-ink);
+}
+
+main h3 {
+  font-family: var(--as-font-serif);
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-size: 1.3rem;
+  letter-spacing: -0.01em;
+  margin-top: 2rem;
+  margin-bottom: 0.6rem;
+  color: var(--as-ink);
+}
+
+main h4, main h5, main h6 {
+  font-family: var(--as-font-sans);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--as-ink);
+}
+
+main .subtitle {
+  font-family: var(--as-font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--as-muted);
+  margin-top: 0.35rem;
+}
+
+/* Readable digital measure & subtle inline link underline */
+main p, main li {
+  color: var(--as-ink);
+}
+
+main p a:not(.btn):not(.nav-link):not(.reference-script-link):not(.anchorjs-link),
+main li a:not(.btn):not(.nav-link):not(.reference-script-link):not(.anchorjs-link) {
+  text-decoration: underline;
+  text-decoration-color: var(--as-accent-border);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 0.15s ease, color 0.15s ease;
+}
+
+main p a:not(.btn):not(.nav-link):not(.reference-script-link):not(.anchorjs-link):hover,
+main li a:not(.btn):not(.nav-link):not(.reference-script-link):not(.anchorjs-link):hover {
+  text-decoration-color: var(--as-accent);
+  color: var(--as-accent-hover);
+}
+
+main blockquote {
+  font-family: var(--as-font-serif);
+  font-size: 1.06rem;
+  line-height: 1.62;
+  color: var(--as-ink-secondary);
+  border-left: 2px solid var(--as-accent);
+  padding: 0.15rem 0 0.15rem 1.15rem;
+  margin: 1.5rem 0;
+}
+
+main hr {
+  border-color: var(--as-border);
+  opacity: 1;
+  margin: 2.25rem 0;
+}
+
+/* Monospace strictly for Auteur syntax, cues, and addresses */
 code, pre, kbd, samp {
   font-family: var(--as-font-mono) !important;
   font-variant-ligatures: contextual common-ligatures;
   font-feature-settings: "calt" 1, "liga" 1;
-  font-size: 0.88em;
+  font-size: 0.86em;
 }
 
-/* Navbar & Header Consistency across Light/Dark Themes */
+p > code, li > code, td > code {
+  padding: 0.12em 0.34em;
+  border-radius: 3px;
+}
+
+/* Quiet editorial notice bar (replaces loud warning banner feel) */
+#quarto-announcement {
+  background-color: var(--as-surface) !important;
+  border-bottom: 1px solid var(--as-border) !important;
+  color: var(--as-muted) !important;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  padding: 0.42rem 1rem;
+}
+
+#quarto-announcement a {
+  color: var(--as-accent);
+}
+
+#quarto-announcement .quarto-announcement-icon {
+  color: var(--as-accent);
+  opacity: 0.8;
+}
+
+#quarto-announcement .btn-close,
+#quarto-announcement .quarto-announcement-action {
+  color: var(--as-muted);
+  opacity: 0.65;
+}
+
+/* Navbar — clean, flat editorial masthead */
 .navbar {
-  --bs-navbar-padding-y: 0.5rem;
-  padding-top: 0.5rem !important;
-  padding-bottom: 0.5rem !important;
-  min-height: 56px;
+  --bs-navbar-padding-y: 0.55rem;
+  padding-top: 0.55rem !important;
+  padding-bottom: 0.55rem !important;
+  min-height: 54px;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  font-size: 0.9rem;
   font-weight: 500;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-}
-
-body.quarto-dark .navbar, .quarto-dark .navbar {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--as-border);
+  box-shadow: none;
 }
 
 .navbar-brand {
-  font-weight: 700 !important;
-  letter-spacing: -0.03em;
+  font-family: var(--as-font-serif);
+  font-weight: 600 !important;
+  font-size: 1.18rem;
+  letter-spacing: -0.02em;
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding-top: 0.3rem;
-  padding-bottom: 0.3rem;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
   margin-top: 0;
   margin-bottom: 0;
 }
 
 /* Secondary Nav & Breadcrumb Normalization */
 .quarto-secondary-nav {
-  min-height: 42px;
+  min-height: 40px;
+  border-bottom: 1px solid var(--as-border);
 }
 
 .quarto-secondary-nav .breadcrumb {
@@ -61,51 +180,145 @@ body.quarto-dark .navbar, .quarto-dark .navbar {
   padding-top: 0 !important;
   padding-bottom: 0 !important;
   background-color: transparent !important;
+  font-size: 0.82rem;
+  color: var(--as-muted);
 }
 
-/* Sidebar styling */
-.sidebar nav[role=doc-toc] ul>li>a, 
+/* Sidebar — calm locked book contents rail */
+.sidebar.sidebar-navigation {
+  border-right: 1px solid var(--as-border);
+}
+
+/* Desktop docked layout: keep left sidebar locked, center reading column
+ * inside the remaining viewport space, and let .column-page-right expand
+ * across the right TOC without ever overlapping the left sidebar. */
+@media (min-width: 992px) {
+  body.docked .page-columns {
+    display: grid;
+    gap: 0;
+    grid-template-columns:
+      [screen-start] 225px [sidebar-end]
+      minmax(1rem, 1fr) [screen-start-inset page-start page-start-inset body-start-outset body-start]
+      1.25rem [body-content-start]
+      minmax(0, 740px) [body-content-end]
+      1.25rem [body-end body-end-outset]
+      200px [page-end-inset page-end]
+      minmax(0.75rem, 1fr) [screen-end-inset screen-end];
+  }
+
+  body.docked #quarto-sidebar.sidebar.sidebar-navigation {
+    grid-column: screen-start / sidebar-end;
+    padding-left: 1rem;
+    padding-right: 0.85rem;
+  }
+
+  body.docked.fullcontent .page-columns {
+    grid-template-columns:
+      [screen-start] 225px [sidebar-end]
+      minmax(1rem, 1fr) [screen-start-inset page-start page-start-inset body-start-outset body-start]
+      1.25rem [body-content-start]
+      minmax(0, 740px) [body-content-end]
+      1.25rem [body-end body-end-outset page-end-inset page-end]
+      minmax(0.75rem, 1fr) [screen-end-inset screen-end];
+  }
+}
+
+@media (min-width: 1200px) {
+  body.docked .page-columns {
+    grid-template-columns:
+      [screen-start] 270px [sidebar-end]
+      minmax(1.5rem, 1fr) [screen-start-inset page-start page-start-inset body-start-outset body-start]
+      1.5rem [body-content-start]
+      minmax(500px, 780px) [body-content-end]
+      1.5rem [body-end body-end-outset]
+      240px [page-end-inset page-end]
+      minmax(1rem, 1fr) [screen-end-inset screen-end];
+  }
+
+  body.docked #quarto-sidebar.sidebar.sidebar-navigation {
+    padding-left: 1.15rem;
+    padding-right: 0.9rem;
+  }
+
+  body.docked.fullcontent .page-columns {
+    grid-template-columns:
+      [screen-start] 270px [sidebar-end]
+      minmax(1.5rem, 1fr) [screen-start-inset page-start page-start-inset body-start-outset body-start]
+      1.5rem [body-content-start]
+      minmax(500px, 780px) [body-content-end]
+      1.5rem [body-end body-end-outset page-end-inset page-end]
+      minmax(1rem, 1fr) [screen-end-inset screen-end];
+  }
+}
+
+.sidebar nav[role=doc-toc] ul > li > a,
 .sidebar-navigation .sidebar-item-text {
-  font-size: 0.88rem;
-  transition: color 0.15s ease, background 0.15s ease;
+  font-size: 0.86rem;
+  line-height: 1.42;
+  transition: color 0.15s ease;
 }
 
-.sidebar-navigation .sidebar-section-header {
-  font-size: 0.76rem;
-  font-weight: 700;
+.sidebar-navigation .sidebar-section-header,
+.sidebar-navigation .sidebar-item-section > .sidebar-item-container .sidebar-item-text {
+  font-size: 0.72rem;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  opacity: 0.85;
-  margin-top: 1.25rem;
+  color: var(--as-muted);
 }
 
-/* Tables refinement */
+.sidebar-navigation .sidebar-item .sidebar-item-text.active,
+.sidebar-navigation a.active {
+  color: var(--as-accent) !important;
+  font-weight: 500;
+}
+
+/* Right margin Table of Contents */
+#TOC .toc-title,
+.sidebar nav[role=doc-toc] > h2 {
+  font-family: var(--as-font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--as-muted);
+}
+
+/* Textbook-style ruled tables (flat hairlines, no box shadow) */
 table {
   width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  margin: 1.5rem 0;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  border-collapse: collapse;
+  margin: 1.6rem 0;
+  border-top: 1.5px solid var(--as-ink);
+  border-bottom: 1.5px solid var(--as-border-strong);
+  box-shadow: none;
+  border-radius: 0;
 }
 
-table th {
+table thead th {
+  font-family: var(--as-font-sans);
   font-weight: 600;
-  font-size: 0.85rem;
+  font-size: 0.76rem;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 0.75rem 1rem !important;
+  letter-spacing: 0.06em;
+  color: var(--as-muted);
+  border-bottom: 1px solid var(--as-border-strong);
+  padding: 0.65rem 0.85rem !important;
+  background: transparent;
 }
 
-table td {
-  padding: 0.75rem 1rem !important;
-  font-size: 0.92rem;
-  vertical-align: middle;
+table tbody td {
+  padding: 0.68rem 0.85rem !important;
+  font-size: 0.91rem;
+  vertical-align: top;
+  border-bottom: 1px solid var(--as-border);
 }
 
-/* Code blocks & pre elements */
-/* Keep Quarto's code defaults from forcing long script lines to scroll. */
+table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Code blocks & plain-text script excerpts */
 pre.auteur-plain-pre > code {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -113,43 +326,35 @@ pre.auteur-plain-pre > code {
 }
 
 div.sourceCode, pre.sourceCode {
-  border-radius: 8px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+  border-radius: 5px;
+  border: 1px solid var(--as-border);
+  box-shadow: none;
 }
 
-body.quarto-dark div.sourceCode, body.quarto-dark pre.sourceCode,
-.quarto-dark div.sourceCode, .quarto-dark pre.sourceCode {
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-}
-
-/* Plain-text and untyped fenced code blocks (match .sourceCode container) */
 pre.text,
 main pre:not(.sourceCode):not([class*="auteur-"]) {
-  background-color: rgba(233, 236, 239, 0.65);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 8px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
-  padding: 0.7rem 0.95rem;
-  margin: 1rem 0 1.25rem 0;
-  line-height: 1.55;
+  background-color: var(--as-surface);
+  border: 1px solid var(--as-border);
+  border-radius: 5px;
+  box-shadow: none;
+  padding: 0.75rem 1rem;
+  margin: 1.15rem 0 1.4rem 0;
+  line-height: 1.58;
 }
 
-body.quarto-dark pre.text,
-.quarto-dark pre.text,
-body.quarto-dark main pre:not(.sourceCode):not([class*="auteur-"]),
-.quarto-dark main pre:not(.sourceCode):not([class*="auteur-"]) {
-  background-color: rgba(50, 57, 74, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-}
-
-/* Callouts modernizing */
+/* Flat editorial callouts */
 .callout {
-  border-radius: 8px !important;
-  border-left-width: 4px !important;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+  border-radius: 4px !important;
+  border: 1px solid var(--as-border) !important;
+  border-left-width: 3px !important;
+  box-shadow: none;
+  background-color: var(--as-surface);
+}
+
+.callout .callout-header {
+  background-color: transparent;
+  font-weight: 600;
+  font-size: 0.88rem;
 }
 
 /* Math block responsive styling & horizontal overflow scrolling */
@@ -178,12 +383,45 @@ mjx-container[display="true"] {
   margin: 0 !important;
 }
 
+/* Footer colophon */
+.nav-footer {
+  border-top: 1px solid var(--as-border);
+  font-size: 0.84rem;
+  color: var(--as-muted);
+  padding-top: 1.25rem;
+  padding-bottom: 1.75rem;
+}
+
+/* Quiet bottom-right Back to top button (never overlaps prose) */
+#quarto-back-to-top {
+  left: auto !important;
+  right: 1.5rem !important;
+  bottom: 1.5rem !important;
+  transform: none !important;
+  background-color: var(--as-surface-elevated);
+  border: 1px solid var(--as-border-strong);
+  border-radius: 999px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  color: var(--as-ink-secondary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.38rem 0.78rem;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+#quarto-back-to-top:hover {
+  color: var(--as-accent);
+  border-color: var(--as-accent-border);
+}
+
 /* Keep example excerpts wrapped cleanly on both desktop and narrow screens. */
 pre[data-source-id], pre[data-source-id] code, pre.text, pre.text code {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
 @media (max-width: 575px) {
   /* Let long inline syntax patterns break between words on narrow screens. */
   main li > code { white-space: normal; overflow-wrap: anywhere; }
+  main h2 { font-size: 1.48rem; }
 }

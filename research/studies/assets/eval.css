@@ -1,10 +1,10 @@
 /* Evaluations — technical-paper layout & colorblind-safe (Okabe–Ito) SVG charts */
 :root {
-  --ev-surface: rgba(15, 23, 42, 0.025);
-  --ev-border: rgba(15, 23, 42, 0.12);
-  --ev-grid: rgba(15, 23, 42, 0.10);
-  --ev-text: #1e293b;
-  --ev-muted: #526071;
+  --ev-surface: var(--as-surface, rgba(31, 31, 28, 0.03));
+  --ev-border: var(--as-border-strong, rgba(31, 31, 28, 0.14));
+  --ev-grid: rgba(31, 31, 28, 0.10);
+  --ev-text: var(--as-ink, #1f1f1c);
+  --ev-muted: var(--as-muted, #5e5b54);
   /* Okabe–Ito colorblind-safe series palette */
   --ev-t1: #D55E00; /* vermilion — test-01 */
   --ev-t2: #0072B2; /* blue      — test-02 */
@@ -16,11 +16,11 @@
   --ev-band-bg: rgba(0, 114, 178, 0.08);
 }
 body.quarto-dark, .quarto-dark {
-  --ev-surface: rgba(255, 255, 255, 0.035);
-  --ev-border: rgba(255, 255, 255, 0.16);
-  --ev-grid: rgba(255, 255, 255, 0.11);
-  --ev-text: #e2e8f0;
-  --ev-muted: #a1b0c2;
+  --ev-surface: var(--as-surface, rgba(255, 255, 255, 0.035));
+  --ev-border: var(--as-border-strong, rgba(234, 230, 222, 0.16));
+  --ev-grid: rgba(234, 230, 222, 0.12);
+  --ev-text: var(--as-ink, #eae6de);
+  --ev-muted: var(--as-muted, #a8a399);
   --ev-t1: #F08A4B; /* light vermilion */
   --ev-t2: #56B4E9; /* sky blue */
   --ev-t3: #4DD4AC; /* light teal */
