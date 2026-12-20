@@ -4,6 +4,7 @@ project:
   brand: _brand.yml
   resources:
     - CNAME
+    - assets/brand/**
     - scripts/posters/*.webp
     - research/studies/assets/**
     - resources/decks/**
@@ -28,13 +29,16 @@ website:
   title: "Auteur Script by Taruma Sakti"
   description: "A plain-text language for preserving and editing cinematic intent. Learn Auteur Script v0.4.0 through complete scenes."
   site-url: "https://auteur-script.taruma.my.id"
+  favicon: assets/brand/favicon.svg
   page-navigation: true
   bread-crumbs: true
   back-to-top-navigation: true
   page-footer:
     center: "[Website v1.0.0](/CHANGELOG.md) · Documents [Auteur Script v0.4.0](/language/document-structure.qmd)"
   navbar:
-    title: "Auteur Script"
+    title: false
+    logo: medium
+    logo-alt: "Auteur Script"
     pinned: true
     left:
       - href: start/first-scene.qmd
@@ -53,6 +57,7 @@ website:
         text: Glossary
   sidebar:
     style: docked
+    logo: false
     search: true
     collapse-level: 1
     contents:

@@ -6,6 +6,17 @@ meta:
     home: "https://auteur-script.taruma.my.id"
     github: "https://github.com/taruma/auteur-script-knowledge"
 
+logo:
+  small:
+    light: assets/brand/mark-light.svg
+    dark: assets/brand/mark-dark.svg
+  medium:
+    light: assets/brand/logo-light.svg
+    dark: assets/brand/logo-dark.svg
+  large:
+    light: assets/brand/logo-light.svg
+    dark: assets/brand/logo-dark.svg
+
 color:
   palette:
     terracotta: "#9e3a20"

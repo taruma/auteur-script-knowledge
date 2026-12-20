@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Auteur Script">
+  <style>
+    .as-bracket { stroke: #1f1f1c; }
+    .as-arrow { stroke: #9e3a20; }
+    @media (prefers-color-scheme: dark) {
+      .as-bracket { stroke: #eae6de; }
+      .as-arrow { stroke: #e08265; }
+    }
+  </style>
+  <path class="as-bracket" d="M21 12H11V52H21" stroke-width="5.2" stroke-linecap="square" stroke-linejoin="miter" fill="none"/>
+  <path class="as-bracket" d="M43 12H53V52H43" stroke-width="5.2" stroke-linecap="square" stroke-linejoin="miter" fill="none"/>
+  <path class="as-arrow" d="M20.6 32H41.6" stroke-width="5.2" stroke-linecap="square" fill="none"/>
+  <path class="as-arrow" d="M32.8 22.5L42.3 32L32.8 41.5" stroke-width="5.2" stroke-linecap="square" stroke-linejoin="miter" fill="none"/>
+</svg>
