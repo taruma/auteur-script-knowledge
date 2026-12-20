@@ -725,13 +725,13 @@ These unresolved tensions are recorded openly for future specification revisions
 
 ## Appendix A — Revision history and editorial notes {#appendix-a-revision-history-and-editorial-notes}
 
-This appendix records revisions to **this RFC document** separately from the historical language evolution (§8.1) and the compatibility-mirror drift registry (§9.3).
+This appendix records revisions to **this RFC document** separately from the historical language evolution (§8.1), the compatibility-mirror drift registry (§9.3), and the decision rationale log ([Design decisions](decisions.qmd)).
 
 | Revision / Date | Summary of document changes |
 |---|---|
 | Baseline consolidation (`v0.4.0`) | Consolidated the Auteur Script `v0.4.0` grammar, two-phase partition rules, Sub-State taxonomy, cue/camera semantics, structural operations, catalog provenance, and scoped practitioner observations into one Active Baseline SSOT. |
 | Compatibility sync (`ScriptFlow 813083c`) | Updated compatibility-mirror mapping and §9.3 drift registry after `ScriptFlow` resolved `taruma/ScriptFlow#9` and `#10` (unified `inferSceneTopologyFromDocument()`, `ONSCREEN_TEXT_REGEX` trim guard, `renderMacroStateLine()`, `cloneIR()` timestamp fix, and synced docs). |
-| Editorial pass (`2026-12-20`) | Adopted a timeless normative voice (moved changelog-style framing out of the Abstract and repetitive commit hashes out of §0–§6); standardized ASCII `->` as the sole canonical arrow across normative prose (Unicode `→` documented once as an accepted input alias in §4.1); tightened §2.3 `S0` vs. `STAGING`; fixed §4.1 MathJax regex rendering and balanced §4.2 table column widths; added §4.2 standalone-vs-inline `【text】` note; reorganized §4.3 around the 3-family Core Triad (Camera, Action, Audio) with `onscreen_text` placed outside the Triad as visible/rendered text (8 Core Triad + 4 outside-Triad = 12 parser `SubStateIR` kinds; `11` vs. `12` drift note moved to §9.3); clarified dialogue delivery modifiers vs. base verbs; added §10.2 items #9–#11 and this appendix. |
+| Editorial pass (`2026-12-20`) | Adopted a timeless normative voice (moved changelog-style framing out of the Abstract and repetitive commit hashes out of §0–§6); standardized ASCII `->` as the sole canonical arrow across normative prose (Unicode `→` documented once as an accepted input alias in §4.1); tightened §2.3 `S0` vs. `STAGING`; fixed §4.1 MathJax regex rendering and balanced §4.2 table column widths; added §4.2 standalone-vs-inline `【text】` note; reorganized §4.3 around the 3-family Core Triad (Camera, Action, Audio) with `onscreen_text` placed outside the Triad as visible/rendered text (8 Core Triad + 4 outside-Triad = 12 parser `SubStateIR` kinds; `11` vs. `12` drift note moved to §9.3); clarified dialogue delivery modifiers vs. base verbs; added §10.2 items #9–#11 and this appendix. Rationale and rejected alternatives recorded in [Design decisions](decisions.qmd) (`DEC-001`–`DEC-007`). |
 
 ---
 

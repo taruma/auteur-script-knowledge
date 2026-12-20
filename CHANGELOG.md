@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 #### Added
 
 - Consolidated the **Active Baseline SSOT** technical reference in the [Auteur Script RFC (v0.4.0)](research/auteur-script-rfc.qmd), documenting the two-phase Macro-Block grammar, 3-family Core Triad mapped onto 12 parser `SubStateIR` kinds (8 dedicated Core Triad kinds plus 4 outside-Triad categories: `onscreen_text`, `tier2`, `timestamp`, and `plain`), canonical ordered-overlap arrow semantics, camera persistence and scene topologies, structural operations, verbatim catalog excerpts with constructed syntax probes, public design evolution notes, known cross-repository discrepancies (compatibility baseline `ScriptFlow 813083c`), open questions for `v0.5+`, and revision history.
+- Added the [Design decisions](research/decisions.qmd) ADR-style log (`DEC-001`–`DEC-007`) under [Research](research/overview.qmd) to record accepted, deferred, and open design rationale (including rejected alternatives and full local conversation ID references) separately from the timeless RFC.
 
 #### Changed
 

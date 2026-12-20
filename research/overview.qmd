@@ -12,6 +12,7 @@ The document below is the primary, portable single source of truth (**Active Bas
 | Document | Role | What it covers |
 |---|---|---|
 | [Auteur Script RFC (v0.4.0)](auteur-script-rfc.qmd) | Active Baseline SSOT | Normative syntax, two-phase Macro-Block grammar, 3-family Core Triad mapped onto 12 parser `SubStateIR` kinds, ordered-overlap arrow semantics, camera persistence and topologies, structural operations, verbatim catalog examples, evolution timeline, `ScriptFlow 813083c` drift registry, open questions, and revision history. |
+| [Design decisions](decisions.qmd) | Decision log (`DEC-###`) | Accepted, deferred, and open design rationale — including rejected alternatives — kept separate so the RFC stays timeless. |
 
 ## Exploratory Proposals (Not in `main`)
 

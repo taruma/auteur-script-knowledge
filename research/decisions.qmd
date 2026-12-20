@@ -1,0 +1,167 @@
+---
+title: "Design decisions"
+subtitle: "Why key Auteur Script choices were accepted, deferred, or left open — including rejected alternatives"
+toc-depth: 2
+---
+
+This log records the **reasoning** behind Auteur Script specification decisions and significant open discussions — especially **rejected alternatives** that do not belong inside the timeless [Auteur Script RFC (v0.4.0)](auteur-script-rfc.qmd).
+
+::: {.callout-note}
+## How to read this log
+
+- **Status values:** `Accepted` (applied to the active specification), `Deferred` (parked for a future minor such as `v0.5.0`), `Open — needs testing` (unresolved pending empirical test or example), or `Superseded`.
+- **No version bump implied:** Entries labeled `v0.4.0` clarify concepts or documentation without changing parser syntax or `SubStateIR` schemas.
+- **`Ref` field:** Author-local conversation ID kept in full for personal traceability; it is non-clickable for external readers.
+- **Boundary:** Only curated decisions and structured open discussions belong here — raw transcripts and informal scratch notes stay private.
+:::
+
+## Summary index
+
+| ID | Date | Topic | Status | Target track |
+|---|---|---|---|---|
+| [DEC-001](#dec-001) | 2026-12-20 | Timeless RFC voice & Appendix A revision history | `Accepted` | `v0.4.0` (editorial) |
+| [DEC-002](#dec-002) | 2026-12-20 | ASCII `->` canonical; Unicode `→` as input alias | `Accepted` | `v0.4.0` |
+| [DEC-003](#dec-003) | 2026-12-19 | `STAGING` (`MB0..MBp`) vs. `$S_0$` (`[OPENING]`) | `Accepted` | `v0.4.0` |
+| [DEC-004](#dec-004) | 2026-12-20 | Core Triad by perspective/role (`8 + 4`) & `onscreen_text` outside Triad | `Accepted` | `v0.4.0` (no `v0.4.1`) |
+| [DEC-005](#dec-005) | 2026-12-20 | Tier 1 / Tier 2 tag unification (`tier2` → `tagged`) | `Deferred` | `v0.5.0` candidate |
+| [DEC-006](#dec-006) | 2026-12-20 | Open dialogue verbs & `dialogue -> 【subtitle】` pairing | `Open — needs testing` | `v0.5+` / testing |
+| [DEC-007](#dec-007) | 2026-12-20 | Unconditional arrow splitting vs. escaping | `Deferred` | Parked / `v0.5+` |
+
+---
+
+## DEC-001 · Timeless RFC voice and Appendix A {#dec-001}
+
+- **Status:** `Accepted` · **Date:** 2026-12-20 · **Track:** `v0.4.0` (editorial)
+- **Ref:** `a2db8202-926b-47d3-b35e-3dbc2de24d65`
+
+**Decision.** Write normative sections (§0–§6) of the RFC in a timeless, declarative voice describing what Auteur Script *is*. Keep historical evolution in §8.1, mirror drift in §9.3, open design questions in §10.2, RFC document edits in **Appendix A**, and decision rationale in this log.
+
+**Why.**
+- Abstract prose like *"It also fixes… resolves… grounds…"* made the RFC read like a changelog instead of a stable specification.
+- Repeating `ScriptFlow 813083c` inside §2–§6 tied timeless grammar rules to one commit snapshot.
+- Editorial contrast notes (e.g., *"not static vs. changing"*) belong in a decision log, not inside the normative contract.
+
+**Alternatives considered & rejected.**
+- *Keep revision notes inline in the Abstract and body:* Rejected — bloats normative reading and goes stale on every editorial pass.
+- *Expand Appendix A with full discussion rationale:* Rejected — quickly turns a compact revision table into an essay.
+
+**Applied in.** [Auteur Script RFC](auteur-script-rfc.qmd) (Abstract, §0–§6, Appendix A).
+
+---
+
+## DEC-002 · ASCII `->` canonical, Unicode `→` as input alias {#dec-002}
+
+- **Status:** `Accepted` · **Date:** 2026-12-20 · **Track:** `v0.4.0`
+- **Ref:** `a2db8202-926b-47d3-b35e-3dbc2de24d65`
+
+**Decision.** Standardize ASCII `->` as the sole canonical chaining operator across normative RFC prose, the glossary, and teaching pages. Document Unicode `→` **once** (RFC §4.1) strictly as an accepted parser input alias that normalizes to `->` on IR recompilation and tagless export.
+
+**Why.**
+- Humans type `->` directly without special-character shortcuts; all catalog scripts use ASCII `->`.
+- Unicode `→` has not been tested broadly across authoring tools or generation workflows.
+- Repeating `(-> or →)` throughout the document obscured which form authors should actually write.
+
+**Alternatives considered & rejected.**
+- *Treat `->` and `→` as co-equal canonical forms:* Rejected — encourages unnecessary divergence when every example uses `->`.
+- *Drop `→` documentation completely:* Rejected — the reference parser (`CHAIN_SPLIT_REGEX`) still accepts `→` and normalizes it, so hiding that fact would misrepresent parser behavior.
+
+**Applied in.** [RFC §4.1](auteur-script-rfc.qmd#4-sub-state-syntax-taxonomy-and-precedence), [Execution](../language/macro-blocks/execution.qmd), [Macro-States and Sub-States](../language/sub-states/structure.qmd), [Glossary](../glossary/index.qmd).
+
+---
+
+## DEC-003 · `STAGING` (`MB0..MBp`) vs. `$S_0$` (`[OPENING]`) {#dec-003}
+
+- **Status:** `Accepted` · **Date:** 2026-12-19 (confirmed 2026-12-20) · **Track:** `v0.4.0`
+- **Ref:** `a2db8202-926b-47d3-b35e-3dbc2de24d65`
+
+**Decision.** Reserve **`STAGING`** (`MB0..MBp`) for the entire Phase 1 header collection, and reserve **`$S_0$`** strictly for the initial framed situation entering `S1` (normally supplied by `[OPENING]`, or inherited from a prior clip). Keep the three-way disambiguation of *"state"* ($S_k$, $\sigma_k$, $x_k$) in §2.3, while tracking legacy `S0`-for-Staging references in §9.3.
+
+**Why.**
+- Previous docs inconsistently used `S0` to mean both *all of Staging* and *the `[OPENING]` frame inside Staging* ($\text{STAGING} = \langle \text{INTENT}, \text{LOGIC}, \text{AESTHETIC}, S_0 \rangle$).
+- Distinguishing the two makes continuation scripts (which omit `[OPENING]`) and the Core Staging Equation coherent.
+
+**Alternatives considered & rejected.**
+- *Use `S0` for all of Staging:* Rejected — collides with `S0` as a term *inside* `STAGING` in the Blueprint equation.
+- *Edit frozen `r2` Rehearsal snapshots immediately:* Rejected — those remain read-only snapshots of `auteur-rehearsal` (`6cf52d8`); alignment is tracked for `r3` and in `taruma/ScriptFlow#11`.
+
+**Applied in.** [Blueprint](../foundations/blueprint.qmd), [Document structure](../language/document-structure.qmd), [Glossary](../glossary/index.qmd), [RFC §2.3 & §9.3](auteur-script-rfc.qmd#23-disambiguating-s0-and-state), [`taruma/ScriptFlow#11`](https://github.com/taruma/ScriptFlow/issues/11).
+
+---
+
+## DEC-004 · Core Triad by perspective/role (`8 + 4`) and `onscreen_text` outside Triad {#dec-004}
+
+- **Status:** `Accepted` · **Date:** 2026-12-20 · **Track:** `v0.4.0` (editorial — **no `v0.4.1` patch bump**)
+- **Ref:** `a2db8202-926b-47d3-b35e-3dbc2de24d65`
+
+**Decision.** Separate the **3-family Core Triad** from the **12 parser `SubStateIR` kinds**:
+- Define the Core Triad strictly by **perspective and role**: **Camera** (*Frame & View*), **Action** (*World & Event*), and **Audio** (*Sound*, pre-split into `dialogue`, `foley`, `score`).
+- Place **editing/time** in document structure and **story/intent** in Phase 1 (`STAGING`).
+- Move **`onscreen_text` (`【text】`) outside the Core Triad** as **visible / rendered text** covering both diegetic inscriptions and non-diegetic overlays (titles, captions, subtitles). Document that `【...】` parses as `onscreen_text` **only** when spanning a full Sub-State segment; inline inside `[ACT]`, it stays literal prose.
+- Use **Primary**, **Specialized built-in kinds**, and **Open (`tier2`)** rather than *"extended tags"*.
+- Do **not** bump `v0.4.0` → `v0.4.1`.
+
+**Why.**
+- Earlier RFC wording (*"9 core dedicated semantic dimensions"*) blurred the 3-pillar conceptual model with the parser's dispatch list.
+- Zero syntax, parser, or `SubStateIR` schema fields change, so a `v0.4.1` bump is unwarranted.
+- Grouping `【text】` under `Camera` strained editorial overlays such as subtitles (`Mark says {something} -> 【sesuatu】`), while grouping it under `Action` strained non-diegetic titles.
+- *"Extended"* collided with open `tier2` extensions and optional Staging headers.
+
+**Alternatives considered & rejected.**
+- *Define `[CAM]` as "static/consistent" and `[ACT]` as "changing":* Rejected — `[CAM]` moves (`PULLING BACK AND ARCING RIGHT`) and `[BLOCK]` updates on cuts, while `[STATE IN]` or steady `[LIGHT]` can persist across lines.
+- *Add a 4th Core Triad family (e.g., Text or Time):* Rejected — time is a structural coordinate carried by syntax, and visible text covers both prop inscriptions and overlays without requiring a 4th in-scene sensory family.
+- *Keep `【text】` under `Camera`:* Rejected — inaccurate for subtitles and post-production overlays.
+- *Redefine "Tier 1 / Tier 2" inside `v0.4.0`:* Rejected — collides directly with `ScriptFlow`'s hardcoded `dimension: 'tier2'` enum.
+
+**Applied in.** [RFC §4.2 & §4.3](auteur-script-rfc.qmd#4-sub-state-syntax-taxonomy-and-precedence), [Research overview](overview.qmd), [Glossary](../glossary/index.qmd), [On-screen text](../language/sub-states/text.qmd), [Changelog](../CHANGELOG.md).
+
+---
+
+## DEC-005 · Tier 1 / Tier 2 tag unification (`tier2` → `tagged`) {#dec-005}
+
+- **Status:** `Deferred` · **Date:** 2026-12-20 · **Track:** `v0.5.0` candidate
+- **Ref:** `a2db8202-926b-47d3-b35e-3dbc2de24d65`
+
+**Decision.** Defer unifying `[BLOCK]`, `[LIGHT]`, and `[STATE IN]`/`[STATE OUT]` with `tier2` into a single uniform open-tag kind (e.g., `tagged`) to **`v0.5.0`**, so **RFC leads and `ScriptFlow` follows** without breaking the active `v0.4.0` baseline.
+
+**Why.**
+- Across the 20-script catalog (`924` Sub-States, per [Rehearsal RFC](rehearsal-rfc.qmd)), `tier2` (`[ENV]`, `[VFX]`, `[TRANS]`, `[FOCUS]`, …) accounts for **`74`** uses while dedicated enums `[BLOCK]` (`21`), `[LIGHT]` (`10`), and `[STATE IN]`/`[STATE OUT]` (`0`) account for far fewer — showing the `[LIGHT]`-vs-`[VFX]` split is an early `ScriptFlow` parser artifact rather than a conceptual boundary.
+- Renaming IR `tier2` → `tagged` (matching `Rehearsal v1 SPEC`) removes the naming collision and frees **Tier 1** (`CAM`, `ACT`, pre-split `Audio`) vs. **Tier 2** (all other uppercase `[LABEL]` tags).
+
+**Alternatives considered & rejected.**
+- *Rewrite `v0.4.0` §4.3 to Tier 1 / Tier 2 immediately (Option B):* Rejected — would make the `v0.4.0` Active Baseline contradict its own compatibility mirror before `v0.5.0` IR changes are scoped.
+
+**Tracked in.** [RFC §10.2 #11](auteur-script-rfc.qmd#open-design-questions-v0.5-candidates), [`taruma/auteur-script-knowledge#4`](https://github.com/taruma/auteur-script-knowledge/issues/4#issuecomment-7877882312).
+
+---
+
+## DEC-006 · Open dialogue verbs and `dialogue -> 【subtitle】` pairing {#dec-006}
+
+- **Status:** `Open — needs testing` · **Date:** 2026-12-20 · **Track:** `v0.5+` / empirical testing
+- **Ref:** `a2db8202-926b-47d3-b35e-3dbc2de24d65`
+
+**Question.** Two authoring patterns remain valid or interesting but untested:
+1. **Dialogue verbs:** `v0.4.0` mandates lowercase `says`, `sings`, or `raps` and puts manner/volume (*shouts*, *yells*, *mutters*) in `(delivery)`. Would allowing open delivery verbs (e.g., `Speaker mutters {...}`) simplify authoring without hurting parse clarity or model adherence?
+2. **Subtitle pairing:** Writing `Mark says {something} -> 【sesuatu】` is valid `v0.4.0` syntax today, but `->` carries no formal cue-binding linking the subtitle to that specific utterance. Does paired `{...} -> 【...】` produce reliable subtitles in practice?
+
+**Alternatives considered (so far).**
+- *Enumerate every expressive verb (`shouts`, `yells`, `whispers`, …) inside `v0.4.0` regex:* Rejected for `v0.4.0` — brittle dictionary maintenance when `(delivery)` already accepts free-form descriptors.
+
+**Tracked in.** [RFC §4.4 & §10.2 #10–#11](auteur-script-rfc.qmd#open-design-questions-v0.5-candidates), [`taruma/auteur-script-knowledge#4`](https://github.com/taruma/auteur-script-knowledge/issues/4#issuecomment-7877882312).
+
+---
+
+## DEC-007 · Unconditional arrow splitting vs. escaping {#dec-007}
+
+- **Status:** `Deferred` (parked) · **Date:** 2026-12-20 · **Track:** Parked / `v0.5+`
+- **Ref:** `a2db8202-926b-47d3-b35e-3dbc2de24d65`
+
+**Decision.** Keep unconditional splitting on `->` (no escaping) in `v0.4.0`, and note explicitly that ordinary dialogue and cue lines are expected not to contain literal `->`.
+
+**Why.**
+- Skipping `->` inside unclosed `{...}` during live typing risks swallowing the rest of an Execution line.
+- Literal `->` inside spoken dialogue or foley rarely occurs in real scripts.
+
+**Alternatives considered & rejected.**
+- *Add delimiter-aware splitting or backslash escaping in `v0.4.0`:* Rejected — adds parser complexity and live-editing fragility without demonstrated need.
+
+**Tracked in.** [RFC §4.1, §10.1, & §10.2 #9](auteur-script-rfc.qmd#open-design-questions-v0.5-candidates), [`taruma/auteur-script-knowledge#4`](https://github.com/taruma/auteur-script-knowledge/issues/4).
