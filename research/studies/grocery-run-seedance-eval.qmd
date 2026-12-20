@@ -22,8 +22,8 @@ include-after-body:
 
 <div class="eval-abstract">
   <span class="eval-abstract-label">Abstract</span>
-  <p>This report evaluates three consecutive <code>30.08s</code> renders of <em>Grocery Run</em> — a deadpan parking-lot dialogue scene written in Auteur Script — in chronological order (<code>test-01 → test-02 → test-03</code>). Each compressed clip was reviewed blindly by an isolated <strong>Gemini Helium (high)</strong> agent via Antigravity, then reconciled with ScriptFlow's automated <strong>Gemini Decision 2</strong> (<code>cinema_v1</code>, <code>high</code> video) reports across <code>431</code> active checks.</p>
-  <p>Automated pass rates rise from <code>55.7%</code> (<code>test-01</code>) to <code>75.0%</code> (<code>test-02</code>), then dip to <code>66.2%</code> (<code>test-03</code>). Two failure patterns dominate: (1) <strong>portrait-outerwear bleed</strong> on <code>Seedance 2.5 480p</code> even with explicit <code>[REFERENCES]</code> steering (<code>test-03</code>, Robert <code>12.0%</code>), and (2) a <strong>sub-second pose-to-word breakdown</strong> inside <code>CAM 07</code> where <code>"Camera."</code> disappears in both <code>test-02</code> and <code>test-03</code>. We separate observed evidence from unproven causes and propose a four-layer Hybrid Evaluation Framework, accompanied by non-scoring director commentary (Layer 4).</p>
+  <p>This study evaluates three consecutive <code>30.08s</code> renders of <em>Grocery Run</em> — a deadpan parking-lot dialogue scene written in Auteur Script — in chronological order (<code>test-01 → test-02 → test-03</code>; <code>n = 1</code> per configuration). Each compressed clip was reviewed blindly by an isolated <strong>Gemini Helium (high)</strong> agent via Antigravity, then reconciled with ScriptFlow's automated <strong>Gemini Decision 2</strong> (<code>cinema_v1</code>, <code>high</code> video) reports across <code>431</code> active checks.</p>
+  <p>Automated pass rates rise from <code>55.7%</code> (<code>test-01</code>) to <code>75.0%</code> (<code>test-02</code>), then dip to <code>66.2%</code> (<code>test-03</code>), driven by two recurring failures: <strong>portrait-outerwear bleed</strong> on <code>Seedance 2.5 480p</code> even with <code>[REFERENCES]</code> (<code>test-03</code>, Robert <code>12.0%</code>), and a <strong>sub-second pose-to-word breakdown</strong> inside <code>CAM 07</code> where <code>"Camera."</code> disappears in both <code>test-02</code> and <code>test-03</code>. Because model, resolution, and script changed together, these results do <strong>not</strong> prove causal prompt effects. The practical takeaways are direct: shoot dense gag montages like <code>CAM 07</code> as standalone <code>3–5s</code> inserts instead of re-rolling <code>30s</code> takes, and for daily take selection, <strong>Gemini Decision 2 plus your own eyes is enough</strong> — reserve blind <strong>Gemini Helium (high)</strong> for ambiguous scores (<code>test-02</code>) or auditing the automated rubric.</p>
 </div>
 ```
 
@@ -1289,13 +1289,30 @@ The observations below record **Taruma Sakti's** direct filmmaker review across 
 
 ## 9. Conclusions {#sec-conclusions}
 
-We close with concise observations drawn strictly from what was measured — leaving broader judgments about Auteur Script or the generator models to the reader — plus three controlled experiments to turn current hypotheses into firmer evidence.
+Below is the practical verdict on what to do next and which evaluator to use, followed by the controlled tests needed for causal proof.
 
-### 9.1 Key observations {#sec-takeaways}
+### 9.1 Practical verdict {#sec-takeaways}
 
-- **Clearer scripts correlated with cleaner hero visuals — up to a timing ceiling.** Adding `[REFERENCES]`, positive blank-surface rules, explicit container ownership, and free-hand gesture separation accompanied `test-02`'s rise to `75.0%`, yet neither model tier kept `"Camera."` inside a compressed `~2s` locked-axis burst.
-- **Model and resolution headroom influenced reference suppression.** Identical `[REFERENCES]` text yielded `96.8% / 96.4%` on `Seedance 2.6 720p`, but Robert reverted completely to his portrait coat on `Seedance 2.5 480p` (`12.0%`).
-- **Entropy flags when automation needs backup.** **Gemini Decision 2** ranked runs accurately and cheaply; its sharp entropy jump on `test-02` (`2.56 bits`, `Δp = 4.2 pt`) pinpointed the exact ambiguous take where blind **Gemini Helium (high)** review added the most insight.
+::: {.callout-important}
+## What this study does *not* prove
+
+With `n = 1` take per configuration and model, resolution, and wording shifting between runs, this study does **not** prove whether Auteur Script outperforms plain prompting, whether `[REFERENCES]` alone caused `test-02`'s jump from `55.7%` to `75.0%`, or which Seedance tier is strictly "better."
+:::
+
+**Which evaluator should you use?**
+
+| Situation | Recommended setup | Why |
+|---|---|---|
+| **Daily take selection** | **Gemini Decision 2 + human eyes** | Fast (`~16s`, `~$0.003`), cleanly ranked `75% > 66% > 56%`, and flagged wardrobe bleed and missing lines. Watch the winning take yourself — human review still caught physical artifacts (`test-01` cart clipping) that **both** AI layers missed. |
+| **Ambiguous take (`H` high / narrow `Δp`)** | **Add blind Gemini Helium (high)** | Worth the extra effort when automated probabilities scatter (like `test-02`: `H = 2.56 bits`, `Δp = 4.2 pt`), pinning down exact timestamps and swapped word-to-pose order without anchoring bias. |
+| **Auditing the automated rubric** | **Run blind Gemini Helium (high)** | Surfaces blind spots inside `cinema_v1` (trouser swap, middle-finger gesture, false-negative key-fob chirp) so Layer 2 checks improve over time. |
+| **Final creative pick** | **Always human** | Taste and post-production cost are asymmetric: missing audio can be patched with VO or cuts, whereas severe visual artifacts force re-generation. |
+
+**Key empirical observations:**
+
+- **Stop re-rolling `30s` takes for dense gag beats.** Neither `2.6 720p` nor `2.5 480p` kept `"Camera."` inside `CAM 07`'s compressed `~2s` locked-axis burst. Generate dense sub-second montages as standalone `3–5s` inserts and splice them in post.
+- **`[REFERENCES]` is not deterministic at `480p`.** Identical `[REFERENCES]` text held outfits cleanly on `Seedance 2.6 720p` (`96.8% / 96.4%`), yet Robert reverted completely to his portrait coat on `Seedance 2.5 480p` (`12.0%`).
+- **Entropy flags when automation needs backup.** **Gemini Decision 2**'s sharp uncertainty jump on `test-02` (`2.56 bits`, `Δp = 4.2 pt`) pinpointed the exact take where blind **Gemini Helium (high)** added the most value.
 
 ### 9.2 Follow-up tests {#sec-followup}
 
@@ -1324,5 +1341,12 @@ To convert these observations into causal tests, hold **model, resolution, and s
 
 Sanitized evaluation provenance ledger. Structured source data lives in `research/studies/data/grocery-run.json`.
 :::
+
+## Revision history {#sec-revisions}
+
+| Date | Revision | Summary |
+|---|---|---|
+| **2026-12-20** | **Rev 1.1** | Sharpened the **Abstract** and **§9 Conclusions** to add a direct *What this study does not prove* disclaimer, state the practical production takeaway (standalone `3–5s` insert for `CAM 07`), and add a decision table clarifying when **Gemini Decision 2 + human eyes** is enough versus when to invoke blind **Gemini Helium (high)**. Underlying data, videos, scripts, figures, and Layer 4 notes are unchanged. |
+| **2026-12-20** | **Rev 1.0** | Initial published study under `research/studies/` (three-run chronological audit `test-01 → test-02 → test-03`, blind **Gemini Helium (high)** review, **Gemini Decision 2** `cinema_v1` reconciliation, `test-03` `@audio1/2` errata, Layer 4 director commentary, interactive charts, OpenArt/Gemini AI Pro disclosure, and sanitized provenance ledger). |
 
 **Related pages:** [Research overview](../overview.qmd) · [Auteur Script RFC (v0.4.0)](../auteur-script-rfc.qmd) · [Document structure](../../language/document-structure.qmd) · [Execution](../../language/macro-blocks/execution.qmd) · [Camera](../../language/sub-states/camera.qmd) · [Reference assets](../../workflows/reference-assets.qmd) · [Script Supervisor](../../craft/script-supervisor.qmd)
