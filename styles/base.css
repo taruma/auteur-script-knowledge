@@ -162,17 +162,18 @@ p > code, li > code, td > code {
 }
 
 .navbar-brand {
-  font-family: 'Caveat', 'Newsreader', Georgia, serif;
-  font-weight: 600 !important;
-  font-size: 1.38rem;
-  line-height: 1;
-  letter-spacing: 0.045em;
+  font-family: 'Petit Formal Script', 'Newsreader', Georgia, serif;
+  font-weight: 400 !important;
+  font-size: 1.08rem;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   padding-top: 0;
   padding-bottom: 0;
   margin: 0;
+  white-space: nowrap;
 }
 
 /* Bracketed nav items: dimmed when inactive, focused in accent brackets when active */
@@ -408,7 +409,8 @@ p > code, li > code, td > code {
 
 @media (min-width: 992px) and (max-width: 1199.98px) {
   .navbar .navbar-brand {
-    font-size: 1.24rem;
+    font-size: 0.96rem;
+    letter-spacing: 0.03em;
   }
 
   .navbar .navbar-container > .navbar-collapse .navbar-nav {

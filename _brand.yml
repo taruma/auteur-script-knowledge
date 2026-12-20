@@ -46,9 +46,9 @@ typography:
       source: google
       weight: [400, 500, 600]
       style: [normal, italic]
-    - family: Caveat
+    - family: Petit Formal Script
       source: google
-      weight: [500, 600]
+      weight: [400]
       style: [normal]
   base:
     family: Inter
