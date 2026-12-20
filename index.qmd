@@ -15,11 +15,14 @@ subtitle: "A plain-text language for expressing, preserving, and editing cinemat
 :::
 
 ::: {.hero-prologue}
-> *Control is an illusion. Intent is everything.*<br>
-> Taruma Sakti
+::: {.book-epigraph}
+[Control is an illusion. Intent is everything.]{.book-epigraph-quote}
+
+[— Taruma Sakti]{.book-epigraph-attr}
+:::
 
 ::: {.book-lead}
-[**Auteur Script**]{term="auteur_script"} is a human-readable, machine-parseable language for expressing, preserving and manipulating cinematic intent. **The script holds the creative idea.** Generated footage is one possible realization of it.
+**Auteur Script** is a human-readable, machine-parseable language for expressing, preserving and manipulating cinematic intent. **The script holds the creative idea.** Generated footage is one possible realization of it.
 :::
 
 ::: {.book-actions}
@@ -35,16 +38,41 @@ subtitle: "A plain-text language for expressing, preserving, and editing cinemat
 
 []{#stage-the-world-before-calling-action}
 
-## Hear the climb {#sec-listen}
+## From plain text to scene {#sec-listen}
 
-Two cyclists have stopped halfway up a hill. Mark is trying to make the ride sound easy. Read this moment on its own. It is line `S1` here and [line `S8` in *Halfway Up*](scripts/halfway-up.qmd#auteur-1-S8.1).
+Two cyclists have stopped halfway up a hill. Mark is trying to make the ride sound easy. Below is the entire moment—it is line `S1` here and [line `S8` in *Halfway Up*](scripts/halfway-up.qmd#auteur-1-S8.1)—shown first as raw text, then read as Auteur Script, and finally realized as footage.
+
+::: {.book-stage-label}
+[01]{.book-stage-num} [Plain-text source]{.book-stage-text} []{.book-stage-rule}
+:::
+
+::: {.book-raw-sample}
+```{.plaintext source-id="script-example-halfway-up" cue="S8" view="timeline"}
+[EXECUTION]
+[CAM 04] -> [ACT] Robert dips his right shoulder to lift his stainless water bottle into chest frame and flips the nozzle open with his thumb -> <sharp plastic nozzle click> -> Mark says in English (O.S., strained) {Good—} -> <sharp nasal inhale off-frame> -> Mark says in English (O.S., clipped) {—for the legs.} -> [ACT] Robert freezes with the bottle halfway to his mouth, shoulders shaking in a quiet laugh
+```
+:::
+
+::: {.book-stage-connector}
+Plain text does not mean simple filmmaking. You can write this line in any editor, diff it in Git, or copy a single cue—yet camera framing, physical gesture, foley sound, off-screen breath, and interrupted speech each keep their own distinct form.
+:::
+
+::: {.book-stage-label}
+[02]{.book-stage-num} [Read as Auteur Script]{.book-stage-text} []{.book-stage-rule}
+:::
 
 ```{.auteur title="Halfway Up" source-id="script-example-halfway-up" cue="S8" view="timeline"}
 [EXECUTION]
 [CAM 04] -> [ACT] Robert dips his right shoulder to lift his stainless water bottle into chest frame and flips the nozzle open with his thumb -> <sharp plastic nozzle click> -> Mark says in English (O.S., strained) {Good—} -> <sharp nasal inhale off-frame> -> Mark says in English (O.S., clipped) {—for the legs.} -> [ACT] Robert freezes with the bottle halfway to his mouth, shoulders shaking in a quiet laugh
 ```
 
+::: {.book-stage-connector}
 The camera stays on Robert. Mark's breath interrupts him off screen. Try reading it again without the inhale. The words are the same. How hard does the climb sound now?
+:::
+
+::: {.book-stage-label}
+[03]{.book-stage-num} [One possible realization]{.book-stage-text} []{.book-stage-rule}
+:::
 
 {{< auteur-card halfway-up select="EXECUTION[8.1-5]" subtitle="Nozzle click and off-screen inhale" caption="Listen for the nozzle click (`S8.3`) and Mark's off-screen inhale (`S8.5`) while the camera holds on Robert." anchor="auteur-1-S8.1" >}}
 

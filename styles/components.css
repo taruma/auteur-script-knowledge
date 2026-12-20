@@ -27,20 +27,54 @@
   margin-bottom: 1.75rem;
 }
 
+/* Homepage Monograph Title Page (scoped strictly to index.qmd via .book-edition) */
+body:has(.book-edition) .quarto-title-breadcrumbs {
+  display: none !important;
+}
+
+body:has(.book-edition) #title-block-header {
+  padding-top: 1.85rem;
+  margin-bottom: 0.75rem;
+}
+
+body:has(.book-edition) h1.title {
+  font-size: clamp(2.6rem, 4.6vw, 3.55rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  margin-bottom: 0;
+}
+
+body:has(.book-edition) main .subtitle,
+body:has(.book-edition) .quarto-title .subtitle {
+  font-size: 1.22rem;
+  line-height: 1.48;
+  margin-top: 0.6rem;
+  max-width: 52ch;
+}
+
 /* Book-cover edition line & opening epigraph (used on index.qmd) */
 .book-edition {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.35rem 0.85rem;
-  padding: 0.6rem 0;
-  margin: 0.25rem 0 1.75rem;
+  padding: 0.68rem 0;
+  margin: 0.85rem 0 2rem;
   border-top: 1px solid var(--as-border-strong);
   border-bottom: 1px solid var(--as-border);
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
+  font-size: 0.74rem;
+  letter-spacing: 0.065em;
   text-transform: uppercase;
   color: var(--as-muted);
+}
+
+.book-edition p {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
 }
 
 .book-edition a {
@@ -61,36 +95,126 @@
 
 .book-lead {
   font-family: var(--as-font-serif);
-  font-size: 1.22rem;
-  line-height: 1.6;
+  font-size: 1.24rem;
+  line-height: 1.62;
   color: var(--as-ink);
-  margin: 1.25rem 0 1.5rem;
-  max-width: 60ch;
+  margin: 1.6rem 0 1.7rem;
+  max-width: 58ch;
 }
 
 .book-actions {
+  margin: 1.5rem 0 1.1rem;
+  font-size: 0.93rem;
+}
+
+.book-actions > p {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.6rem 1.25rem;
-  margin: 1.35rem 0 0.75rem;
-  font-size: 0.92rem;
+  gap: 0.75rem 1.45rem;
+  margin: 0;
 }
 
 .book-actions a.book-primary-link {
-  display: inline-block;
-  padding: 0.48rem 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.56rem 1.2rem;
   border-radius: 4px;
-  background-color: var(--as-ink);
+  background-color: var(--as-accent);
   color: var(--as-bg) !important;
   font-weight: 500;
+  letter-spacing: -0.005em;
   text-decoration: none !important;
-  transition: background-color 0.15s ease, opacity 0.15s ease;
+  transition: background-color 0.15s ease, transform 0.15s ease;
 }
 
 .book-actions a.book-primary-link:hover {
-  background-color: var(--as-accent);
-  color: #faf9f6 !important;
+  background-color: var(--as-accent-hover);
+  color: var(--as-bg) !important;
+}
+
+.book-actions a:not(.book-primary-link) {
+  color: var(--as-accent);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--as-accent) 45%, transparent);
+  text-underline-offset: 0.24em;
+  text-decoration-thickness: 1.2px;
+}
+
+.book-actions a:not(.book-primary-link):hover {
+  color: var(--as-accent-hover);
+  text-decoration-color: var(--as-accent);
+}
+
+/* Homepage plain-text -> structured view progression */
+.book-stage-label {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 1.6rem 0 0.45rem;
+  font-family: var(--as-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--as-muted);
+}
+
+.book-stage-label p {
+  margin: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.book-stage-num {
+  color: var(--as-accent);
+  font-weight: 600;
+}
+
+.book-stage-rule {
+  flex: 1 1 auto;
+  height: 1px;
+  background-color: var(--as-border);
+}
+
+.book-raw-sample pre {
+  margin: 0 0 0.9rem !important;
+  padding: 0.95rem 1.1rem !important;
+  background-color: var(--as-surface);
+  border: 1px solid var(--as-border);
+  border-radius: 5px;
+  white-space: pre-wrap !important;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: var(--as-ink-secondary);
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+}
+
+.book-raw-sample pre code {
+  white-space: pre-wrap !important;
+  font-size: inherit;
+  color: inherit;
+  background: transparent;
+  padding: 0;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+}
+
+.book-stage-connector {
+  margin: 0.9rem 0 0.25rem;
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--as-ink-secondary);
+  max-width: 64ch;
+}
+
+.book-stage-connector p {
+  margin: 0;
 }
 
 /* Ruled Book Contents Index (homepage reading paths) */
@@ -105,6 +229,11 @@
 .book-index-item {
   padding: 1.05rem 0;
   border-bottom: 1px solid var(--as-border);
+  transition: border-bottom-color 0.15s ease;
+}
+
+.book-index-item:hover {
+  border-bottom-color: var(--as-accent-border);
 }
 
 .book-index-item p {
@@ -115,6 +244,7 @@
   display: inline-block;
   font-family: var(--as-font-mono);
   font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
   color: var(--as-accent);
   letter-spacing: 0.04em;
   margin-bottom: 0.25rem;
@@ -186,11 +316,57 @@
   margin-bottom: 0.45rem;
 }
 
-/* Hero Section */
+/* Hero Section & Stylized Monograph Epigraph */
 .hero-prologue {
   font-size: 1.05rem;
   line-height: 1.68;
   color: var(--as-ink-secondary);
+}
+
+.book-epigraph {
+  position: relative;
+  margin: 0.5rem 0 1.9rem;
+  padding: 1.15rem 1.4rem 1.1rem 1.75rem;
+  border-left: 2px solid var(--as-accent);
+  background: linear-gradient(90deg, var(--as-accent-soft), transparent 72%);
+  border-radius: 0 4px 4px 0;
+}
+
+.book-epigraph::before {
+  content: "\201C";
+  position: absolute;
+  top: 0.1rem;
+  left: 0.55rem;
+  font-family: var(--as-font-serif);
+  font-size: 2.8rem;
+  line-height: 1;
+  color: var(--as-accent);
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.book-epigraph p {
+  margin: 0;
+}
+
+.book-epigraph-quote {
+  font-family: var(--as-font-serif);
+  font-style: italic;
+  font-size: 1.32rem;
+  line-height: 1.45;
+  letter-spacing: -0.008em;
+  color: var(--as-ink);
+}
+
+.book-epigraph-attr {
+  display: block;
+  margin-top: 0.45rem;
+  font-family: var(--as-font-sans);
+  font-size: 0.73rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--as-muted);
 }
 
 .hero-prologue blockquote {
