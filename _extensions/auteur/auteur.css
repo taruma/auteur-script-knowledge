@@ -1728,6 +1728,73 @@ body.quarto-dark .auteur-modal-text, .quarto-dark .auteur-modal-text {
 .reference-list .reference-player.portrait .as-player-loop-btn {
   display: none;
 }
+/* Wrap cue Jump-to chip onto a clean second row in narrow portrait cards (outside fullscreen) */
+.auteur-card.is-portrait .as-player:not(:fullscreen):not(:-webkit-full-screen) .as-player-controls-row,
+.reference-player.portrait .as-player:not(:fullscreen):not(:-webkit-full-screen) .as-player-controls-row {
+  flex-wrap: wrap;
+  row-gap: .28rem;
+}
+.auteur-card.is-portrait .as-player:not(:fullscreen):not(:-webkit-full-screen) .as-player-left,
+.reference-player.portrait .as-player:not(:fullscreen):not(:-webkit-full-screen) .as-player-left {
+  display: contents;
+}
+.auteur-card.is-portrait .as-player:not(:fullscreen):not(:-webkit-full-screen) .as-player-play-btn,
+.reference-player.portrait .as-player:not(:fullscreen):not(:-webkit-full-screen) .as-player-play-btn {
+  order: 1;
+}
+.auteur-card.is-portrait .as-player:not(:fullscreen):not(:-webkit-full-screen) .as-player-time,
+.reference-player.portrait .as-player:not(:fullscreen):not(:-webkit-full-screen) .as-player-time {
+  order: 2;
+  margin-right: auto;
+}
+.auteur-card.is-portrait .as-player:not(:fullscreen):not(:-webkit-full-screen) .as-player-right,
+.reference-player.portrait .as-player:not(:fullscreen):not(:-webkit-full-screen) .as-player-right {
+  order: 3;
+}
+.auteur-card.is-portrait .as-player:not(:fullscreen):not(:-webkit-full-screen) .as-player-cue-chip.is-visible,
+.reference-player.portrait .as-player:not(:fullscreen):not(:-webkit-full-screen) .as-player-cue-chip.is-visible {
+  order: 4;
+  display: block;
+  flex: 1 0 100%;
+  width: 100%;
+  max-width: 100%;
+  margin-left: 0;
+  padding: .24rem .5rem;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 480px) {
+  .as-player:not(:fullscreen):not(:-webkit-full-screen) .as-player-controls-row {
+    flex-wrap: wrap;
+    row-gap: .28rem;
+  }
+  .as-player:not(:fullscreen):not(:-webkit-full-screen) .as-player-left {
+    display: contents;
+  }
+  .as-player:not(:fullscreen):not(:-webkit-full-screen) .as-player-play-btn {
+    order: 1;
+  }
+  .as-player:not(:fullscreen):not(:-webkit-full-screen) .as-player-time {
+    order: 2;
+    margin-right: auto;
+  }
+  .as-player:not(:fullscreen):not(:-webkit-full-screen) .as-player-right {
+    order: 3;
+  }
+  .as-player:not(:fullscreen):not(:-webkit-full-screen) .as-player-cue-chip.is-visible {
+    order: 4;
+    display: block;
+    flex: 1 0 100%;
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    padding: .24rem .5rem;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
 
 /* Fullscreen mode: keeps custom bar & hairline toggle intact */
 .as-player:fullscreen,

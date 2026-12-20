@@ -46,6 +46,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 #### Fixed
 
 - Styled document and side-rail scrollbars as thin, arrowless translucent pills matching both Light and Dark themes (`@supports`-guarded so Chromium renders full WebKit styling and Firefox uses `scrollbar-width: thin`), and shifted the floating **`Back to top`** button clear of the open right TOC rail and `VIEW` controls on desktop.
+- Wrapped the `.as-player` **`Jump to …`** cue chip onto a dedicated second row with ellipsis overflow safety on portrait `auteur-card` / `.reference-player.portrait` embeds and narrow mobile screens (`<= 480px`), keeping playback controls unobstructed outside fullscreen.
 
 #### Changed
 
