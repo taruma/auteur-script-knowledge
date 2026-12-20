@@ -16,7 +16,7 @@ include-after-body:
   <div><span class="eval-meta-label">Generators</span><span class="eval-meta-val">Seedance 2.5 &amp; 2.6</span></div>
   <div><span class="eval-meta-label">Blind review</span><span class="eval-meta-val">Gemini Helium (high)</span></div>
   <div><span class="eval-meta-label">Auto eval</span><span class="eval-meta-val">Gemini Decision 2 (<code>cinema_v1</code>)</span></div>
-  <div><span class="eval-meta-label">Status</span><span class="eval-meta-val">Draft · Director notes</span></div>
+  <div><span class="eval-meta-label">Status</span><span class="eval-meta-val">Published · Rev 1.1</span></div>
 </div>
 <p class="eval-disclosure"><strong>Disclosure:</strong> Videos were generated through <strong>OpenArt</strong> using free credits provided under the <strong>OpenArt Creative Partner Program</strong>. All evaluation and analysis (<strong>Gemini Helium (high)</strong> via Antigravity and <strong>Gemini Decision 2</strong>) used the author's own resources on a <strong>Gemini AI Pro</strong> subscription.</p>
 
@@ -1346,7 +1346,9 @@ Sanitized evaluation provenance ledger. Structured source data lives in `researc
 
 | Date | Revision | Summary |
 |---|---|---|
-| **2026-12-20** | **Rev 1.1** | Sharpened the **Abstract** and **§9 Conclusions** to add a direct *What this study does not prove* disclaimer, state the practical production takeaway (standalone `3–5s` insert for `CAM 07`), and add a decision table clarifying when **Gemini Decision 2 + human eyes** is enough versus when to invoke blind **Gemini Helium (high)**. Underlying data, videos, scripts, figures, and Layer 4 notes are unchanged. |
+| **2026-12-20** | **Rev 1.1** | Updated status from `Draft` to `Published · Rev 1.1`, sharpened the **Abstract** and **§9 Conclusions** to add a direct *What this study does not prove* disclaimer, stated the practical production takeaway (standalone `3–5s` insert for `CAM 07`), and added a decision table clarifying when **Gemini Decision 2 + human eyes** is enough versus when to invoke blind **Gemini Helium (high)**. Underlying data, videos, scripts, figures, and Layer 4 notes are unchanged. |
 | **2026-12-20** | **Rev 1.0** | Initial published study under `research/studies/` (three-run chronological audit `test-01 → test-02 → test-03`, blind **Gemini Helium (high)** review, **Gemini Decision 2** `cinema_v1` reconciliation, `test-03` `@audio1/2` errata, Layer 4 director commentary, interactive charts, OpenArt/Gemini AI Pro disclosure, and sanitized provenance ledger). |
+
+: Revision history for this study. {tbl-colwidths="[15, 11, 74]"}
 
 **Related pages:** [Research overview](../overview.qmd) · [Auteur Script RFC (v0.4.0)](../auteur-script-rfc.qmd) · [Document structure](../../language/document-structure.qmd) · [Execution](../../language/macro-blocks/execution.qmd) · [Camera](../../language/sub-states/camera.qmd) · [Reference assets](../../workflows/reference-assets.qmd) · [Script Supervisor](../../craft/script-supervisor.qmd)
