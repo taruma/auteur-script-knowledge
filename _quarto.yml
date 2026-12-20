@@ -40,7 +40,8 @@ website:
   bread-crumbs: true
   back-to-top-navigation: true
   page-footer:
-    left: "[Website v1.0.0](/CHANGELOG.md) · Documents [Auteur Script v0.4.0](/language/document-structure.qmd)"
+    left: "© 2026 Taruma Sakti"
+    center: "[Website v1.0.0](/CHANGELOG.md) · Documents [Auteur Script v0.4.0](/language/document-structure.qmd)"
     right:
       - text: "ScriptFlow"
         href: https://github.com/taruma/ScriptFlow
@@ -49,6 +50,12 @@ website:
       - icon: github
         href: https://github.com/taruma/auteur-script-knowledge
         aria-label: "GitHub"
+      - icon: twitter-x
+        href: https://x.com/tarumainfo
+        aria-label: "X (@tarumainfo)"
+      - icon: instagram
+        href: https://www.instagram.com/tarumainfo/
+        aria-label: "Instagram (@tarumainfo)"
   navbar:
     title: false
     logo: medium
