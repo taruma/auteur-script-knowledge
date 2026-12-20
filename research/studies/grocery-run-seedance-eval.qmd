@@ -21,13 +21,15 @@ include-after-body:
   <div><span class="eval-meta-label">Status</span><span class="eval-meta-val">Published · Rev 1.2</span></div>
 </div>
 <p class="eval-disclosure"><strong>Disclosure:</strong> Videos were generated through <strong>OpenArt</strong> using free credits provided under the <strong>OpenArt Creative Partner Program</strong>. All evaluation and analysis (<strong>Gemini Helium (high)</strong> via Antigravity and <strong>Gemini Decision 2</strong>) used the author's own resources on a <strong>Gemini AI Pro</strong> subscription.</p>
-
-<div class="eval-abstract">
-  <span class="eval-abstract-label">Abstract</span>
-  <p>This study evaluates three consecutive <code>30.08s</code> renders of <em>Grocery Run</em> — a deadpan parking-lot dialogue scene written in Auteur Script — in chronological order (<code>test-01 → test-02 → test-03</code>; <code>n = 1</code> per configuration). Each compressed clip was reviewed blindly by an isolated <strong>Gemini Helium (high)</strong> agent via Antigravity, then reconciled with ScriptFlow's automated <strong>Gemini Decision 2</strong> (<code>cinema_v1</code>, <code>high</code> video) reports across <code>431</code> active checks.</p>
-  <p>Automated pass rates rise from <code>55.7%</code> (<code>test-01</code>) to <code>75.0%</code> (<code>test-02</code>), then dip to <code>66.2%</code> (<code>test-03</code>), driven by two recurring failures: <strong>portrait-outerwear bleed</strong> on <code>Seedance 2.5 480p</code> even with <code>[REFERENCES]</code> (<code>test-03</code>, Robert <code>12.0%</code>), and a <strong>sub-second pose-to-word breakdown</strong> inside <code>CAM 07</code> where <code>"Camera."</code> disappears in both <code>test-02</code> and <code>test-03</code>. Because model, resolution, and script changed together, these results do <strong>not</strong> prove causal prompt effects. The practical takeaways are direct: shoot dense gag montages like <code>CAM 07</code> as standalone <code>3–5s</code> inserts instead of re-rolling <code>30s</code> takes, and for daily take selection, <strong>Gemini Decision 2 plus your own eyes is enough</strong> — reserve blind <strong>Gemini Helium (high)</strong> for ambiguous scores (<code>test-02</code>) or auditing the automated rubric.</p>
-</div>
 ```
+
+::: {.eval-abstract}
+[Abstract]{.eval-abstract-label}
+
+This study evaluates three consecutive $30.08\,\text{s}$ renders of *Grocery Run* — a deadpan parking-lot dialogue scene written in Auteur Script — in chronological order ($\text{test-01} \to \text{test-02} \to \text{test-03}$; $n = 1$ per configuration). Each compressed clip was reviewed blindly by an isolated **Gemini Helium (high)** agent via Antigravity, then reconciled with ScriptFlow's automated **Gemini Decision 2** (`cinema_v1`, high-resolution video) reports across $431$ active checks.
+
+Automated pass rates rise from $55.7\%$ (test-01) to $75.0\%$ (test-02), then dip to $66.2\%$ (test-03), driven by two recurring failures: **portrait-outerwear bleed** on Seedance 2.5 ($480\text{p}$) even with `[REFERENCES]` (test-03, Robert: $12.0\%$), and a **sub-second pose-to-word breakdown** inside `CAM 07` where *"Camera."* disappears in both test-02 and test-03. Because model, resolution, and script changed together, these results do **not** prove causal prompt effects. The practical takeaways are direct: shoot dense gag montages like `CAM 07` as standalone $3\text{–}5\,\text{s}$ inserts instead of re-rolling $30\,\text{s}$ takes, and for daily take selection, **Gemini Decision 2 plus your own eyes is enough** — reserve blind **Gemini Helium (high)** for ambiguous scores (test-02) or auditing the automated rubric.
+:::
 
 ::: {.eval-wide}
 ```{=html}
