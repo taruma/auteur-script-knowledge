@@ -3,7 +3,7 @@
 > *Control is an illusion. Intent is everything.*<br>
 > Taruma Sakti
 
-Auteur Script is a human-readable, machine-parseable language for expressing, preserving, and manipulating cinematic intent. The script holds the creative idea. Generated footage is one possible realization of it.
+Auteur Script is a human-readable, structurally parseable plain-text language for expressing, preserving, and editing cinematic intent. The script holds the creative idea. Generated footage is one possible realization of it.
 
 I want to remember **what I decided** about a scene, right down to when the audience gets to see something. A week later, I might change my mind about the camera. I want to try that change without losing the performance or writing the room all over again.
 

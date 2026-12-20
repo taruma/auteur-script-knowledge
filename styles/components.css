@@ -179,30 +179,30 @@ body:has(.book-edition) .quarto-title .subtitle {
   background-color: var(--as-border);
 }
 
-.book-raw-sample pre {
-  margin: 0 0 0.9rem !important;
-  padding: 0.95rem 1.1rem !important;
+.book-prose-sample {
+  margin: 0 0 0.9rem;
+  padding: 1.05rem 1.25rem;
   background-color: var(--as-surface);
   border: 1px solid var(--as-border);
   border-radius: 5px;
-  white-space: pre-wrap !important;
-  word-break: break-word;
-  overflow-wrap: anywhere;
-  font-size: 0.82rem;
-  line-height: 1.65;
-  color: var(--as-ink-secondary);
-  font-variant-ligatures: none;
-  font-feature-settings: "liga" 0, "calt" 0;
+  font-family: var(--as-font-serif);
+  font-size: 1.08rem;
+  line-height: 1.68;
+  color: var(--as-ink);
 }
 
-.book-raw-sample pre code {
-  white-space: pre-wrap !important;
-  font-size: inherit;
-  color: inherit;
-  background: transparent;
-  padding: 0;
-  font-variant-ligatures: none;
-  font-feature-settings: "liga" 0, "calt" 0;
+.book-prose-sample p {
+  margin: 0;
+  max-width: 60ch;
+}
+
+.book-prose-note {
+  display: block;
+  margin-top: 0.6rem;
+  font-family: var(--as-font-sans);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--as-muted);
 }
 
 .book-stage-connector {

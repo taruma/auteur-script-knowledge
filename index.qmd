@@ -1,7 +1,7 @@
 ---
 title: "Auteur Script"
 pagetitle: "Auteur Script by Taruma Sakti"
-subtitle: "A plain-text language for expressing, preserving, and editing cinematic intent"
+subtitle: "Notes, grammar, and studies for directing in plain text"
 ---
 
 ::: {.book-edition}
@@ -22,7 +22,7 @@ subtitle: "A plain-text language for expressing, preserving, and editing cinemat
 :::
 
 ::: {.book-lead}
-**Auteur Script** is a human-readable, machine-parseable language for expressing, preserving and manipulating cinematic intent. **The script holds the creative idea.** Generated footage is one possible realization of it.
+**Auteur Script** is a human-readable, structurally parseable plain-text language for expressing, preserving, and editing cinematic intent. **The script holds the creative idea.** Generated footage is one possible realization of it.
 :::
 
 ::: {.book-actions}
@@ -38,27 +38,26 @@ subtitle: "A plain-text language for expressing, preserving, and editing cinemat
 
 []{#stage-the-world-before-calling-action}
 
-## From plain text to scene {#sec-listen}
+## From prose to scene {#sec-listen}
 
-Two cyclists have stopped halfway up a hill. Mark is trying to make the ride sound easy. Below is the entire moment—it is line `S1` here and [line `S8` in *Halfway Up*](scripts/halfway-up.qmd#auteur-1-S8.1)—shown first as raw text, then read as Auteur Script, and finally realized as footage.
+Two cyclists have stopped halfway up a hill. Mark is trying to make the ride sound easy. Normally, a writer captures a moment like this in a single paragraph—it is line `S1` below and [line `S8` in *Halfway Up*](scripts/halfway-up.qmd#auteur-1-S8.1).
 
 ::: {.book-stage-label}
-[01]{.book-stage-num} [Plain-text source]{.book-stage-text} []{.book-stage-rule}
+[01]{.book-stage-num} [As ordinary prose]{.book-stage-text} []{.book-stage-rule}
 :::
 
-::: {.book-raw-sample}
-```{.plaintext source-id="script-example-halfway-up" cue="S8" view="timeline"}
-[EXECUTION]
-[CAM 04] -> [ACT] Robert dips his right shoulder to lift his stainless water bottle into chest frame and flips the nozzle open with his thumb -> <sharp plastic nozzle click> -> Mark says in English (O.S., strained) {Good—} -> <sharp nasal inhale off-frame> -> Mark says in English (O.S., clipped) {—for the legs.} -> [ACT] Robert freezes with the bottle halfway to his mouth, shoulders shaking in a quiet laugh
-```
+::: {.book-prose-sample}
+Robert lifts his stainless water bottle toward his chest and clicks the nozzle open. Off-screen, Mark tries to sound fine—"Good—" he starts, catching a sharp breath before finishing, "—for the legs." Robert freezes halfway to a sip, shoulders shaking with a quiet laugh.
+
+[A plain-prose retelling of line `S8` for comparison, not a catalog script.]{.book-prose-note}
 :::
 
 ::: {.book-stage-connector}
-Plain text does not mean simple filmmaking. You can write this line in any editor, diff it in Git, or copy a single cue—yet camera framing, physical gesture, foley sound, off-screen breath, and interrupted speech each keep their own distinct form.
+Prose reads smoothly. That is its strength—and its tradeoff. Camera framing, physical gesture, a plastic click, an off-screen inhale, and interrupted speech all sit fused inside one paragraph. What if there were another way to write the same moment so you could hold the frame on Robert, delete just the inhale, or revise a delivery without rewriting the prose around it?
 :::
 
 ::: {.book-stage-label}
-[02]{.book-stage-num} [Read as Auteur Script]{.book-stage-text} []{.book-stage-rule}
+[02]{.book-stage-num} [As Auteur Script]{.book-stage-text} []{.book-stage-rule}
 :::
 
 ```{.auteur title="Halfway Up" source-id="script-example-halfway-up" cue="S8" view="timeline"}
@@ -67,7 +66,7 @@ Plain text does not mean simple filmmaking. You can write this line in any edito
 ```
 
 ::: {.book-stage-connector}
-The camera stays on Robert. Mark's breath interrupts him off screen. Try reading it again without the inhale. The words are the same. How hard does the climb sound now?
+The camera stays on Robert while each decision gets its own addressable line—still ordinary plain text underneath (click `</>` above or switch **Format → Plain** in the right rail to see the single-line source). Now imagine removing just Mark's inhale (`S8.5`): the spoken words stay identical, yet the climb immediately feels easier. That is what separating cues buys you.
 :::
 
 ::: {.book-stage-label}

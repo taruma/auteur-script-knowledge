@@ -9,7 +9,7 @@
 auteur_script:
   term: "Auteur Script"
   category: "staging"
-  brief: "A human-readable, machine-parseable language for expressing, preserving and manipulating cinematic intent."
+  brief: "A human-readable, structurally parseable plain-text language for expressing, preserving, and editing cinematic intent."
   detail: "The script holds the idea. A creator can visualize, edit and evaluate it across different performances or renders."
 
 film_crew_model:
