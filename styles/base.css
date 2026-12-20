@@ -518,6 +518,102 @@ body.docked.as-toc-collapsed #quarto-back-to-top {
   }
 }
 
+/* Right-rail contextual VIEW controls & reading text size */
+.as-view-controls {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--as-border);
+}
+
+.as-view-title {
+  font-family: var(--as-font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--as-muted);
+  margin: 0 0 0.7rem;
+  padding: 0;
+  border: none;
+}
+
+.as-view-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.52rem;
+}
+
+.as-view-row:last-child {
+  margin-bottom: 0;
+}
+
+.as-view-label {
+  font-family: var(--as-font-sans);
+  font-size: 0.76rem;
+  color: var(--as-ink-secondary);
+  white-space: nowrap;
+}
+
+.as-view-seg {
+  display: inline-flex;
+  border: 1px solid var(--as-border-strong);
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: var(--as-surface);
+}
+
+.as-view-btn {
+  appearance: none;
+  border: none;
+  border-right: 1px solid var(--as-border);
+  background: transparent;
+  color: var(--as-muted);
+  font-family: var(--as-font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  line-height: 1;
+  padding: 0.3rem 0.46rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.14s ease, background-color 0.14s ease;
+}
+
+.as-view-btn:last-child {
+  border-right: none;
+}
+
+.as-view-btn:hover,
+.as-view-btn:focus-visible {
+  color: var(--as-ink);
+  background-color: var(--as-surface-elevated);
+  outline: none;
+}
+
+.as-view-btn.is-active {
+  color: var(--as-accent);
+  background-color: var(--as-accent-soft);
+  font-weight: 600;
+}
+
+/* Reading text size preference */
+html[data-as-size="sm"] main.content {
+  font-size: 0.9375rem;
+}
+
+html[data-as-size="lg"] main.content {
+  font-size: 1.09rem;
+}
+
+html[data-as-size="sm"] .eval-abstract {
+  font-size: 1rem;
+}
+
+html[data-as-size="lg"] .eval-abstract {
+  font-size: 1.16rem;
+}
+
 /* Keep anchor jumps clear of the always-pinned navbar */
 main [id] {
   scroll-margin-top: calc(var(--as-header-h, 5.5rem) + 1rem);

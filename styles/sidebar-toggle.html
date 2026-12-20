@@ -11,6 +11,10 @@
     if (window.localStorage.getItem("as-toc-collapsed") === "true") {
       document.documentElement.classList.add("as-toc-collapsed");
     }
+    const savedSize = window.localStorage.getItem("as-text-size");
+    if (savedSize === "sm" || savedSize === "md" || savedSize === "lg") {
+      document.documentElement.setAttribute("data-as-size", savedSize);
+    }
   } catch (e) {}
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -123,6 +127,212 @@
       } else {
         window.addEventListener("resize", updateHeaderHeight);
       }
+    }
+
+    // Contextual right-rail VIEW controls (only renders controls relevant to the current page).
+    const marginSidebar = document.getElementById("quarto-margin-sidebar");
+    if (marginSidebar && !document.body.classList.contains("fullcontent") && !marginSidebar.querySelector(".as-view-controls")) {
+      const section = document.createElement("section");
+      section.className = "as-view-controls";
+      section.setAttribute("aria-label", "Page view controls");
+
+      const heading = document.createElement("h2");
+      heading.className = "as-view-title";
+      heading.textContent = "View";
+      section.appendChild(heading);
+
+      const syncCallbacks = [];
+
+      function addSegmentedRow(labelText, options, getActive, onSelect) {
+        const row = document.createElement("div");
+        row.className = "as-view-row";
+
+        const label = document.createElement("span");
+        label.className = "as-view-label";
+        label.textContent = labelText;
+
+        const group = document.createElement("div");
+        group.className = "as-view-seg";
+        group.setAttribute("role", "group");
+        group.setAttribute("aria-label", labelText);
+
+        const buttons = options.map((opt) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "as-view-btn";
+          btn.textContent = opt.text;
+          btn.title = opt.title || opt.text;
+          btn.addEventListener("click", () => {
+            onSelect(opt.value);
+            syncAll();
+          });
+          group.appendChild(btn);
+          return { btn, value: opt.value };
+        });
+
+        const sync = () => {
+          const active = getActive();
+          buttons.forEach(({ btn, value }) => {
+            const isActive = active === value;
+            btn.classList.toggle("is-active", isActive);
+            btn.setAttribute("aria-pressed", String(isActive));
+          });
+        };
+
+        syncCallbacks.push(sync);
+        row.appendChild(label);
+        row.appendChild(group);
+        section.appendChild(row);
+      }
+
+      const syncAll = () => syncCallbacks.forEach((fn) => fn());
+
+      // 1. Site-wide reading text size
+      addSegmentedRow(
+        "Text",
+        [
+          { text: "A−", value: "sm", title: "Smaller reading text" },
+          { text: "A", value: "md", title: "Default reading text" },
+          { text: "A+", value: "lg", title: "Larger reading text" },
+        ],
+        () => root.getAttribute("data-as-size") || "md",
+        (val) => {
+          root.setAttribute("data-as-size", val);
+          try {
+            window.localStorage.setItem("as-text-size", val);
+          } catch (err) {}
+        }
+      );
+
+      // 2. Bulk video visibility (only when auteur-card video toggles exist)
+      const videoToggles = Array.from(document.querySelectorAll(".auteur-card .auteur-card-video-toggle"));
+      if (videoToggles.length) {
+        addSegmentedRow(
+          "Videos",
+          [
+            { text: "Show", value: "show", title: "Show all videos" },
+            { text: "Hide", value: "hide", title: "Hide all videos" },
+          ],
+          () => {
+            const collapsedCount = videoToggles.filter((b) =>
+              b.closest(".auteur-card")?.classList.contains("video-collapsed")
+            ).length;
+            if (collapsedCount === 0) return "show";
+            if (collapsedCount === videoToggles.length) return "hide";
+            return null;
+          },
+          (val) => {
+            const wantCollapsed = val === "hide";
+            videoToggles.forEach((b) => {
+              const isCollapsed = b.closest(".auteur-card")?.classList.contains("video-collapsed");
+              if (Boolean(isCollapsed) !== wantCollapsed) b.click();
+            });
+          }
+        );
+      }
+
+      // 3. Bulk script expand/collapse (only when auteur-card script toggles exist)
+      const scriptToggles = Array.from(document.querySelectorAll(".auteur-card .auteur-card-script-toggle"));
+      if (scriptToggles.length) {
+        addSegmentedRow(
+          "Scripts",
+          [
+            { text: "Show", value: "show", title: "Expand all scripts" },
+            { text: "Hide", value: "hide", title: "Collapse all scripts" },
+          ],
+          () => {
+            const collapsedCount = scriptToggles.filter((b) =>
+              b.closest(".auteur-card")?.classList.contains("script-collapsed")
+            ).length;
+            if (collapsedCount === 0) return "show";
+            if (collapsedCount === scriptToggles.length) return "hide";
+            return null;
+          },
+          (val) => {
+            const wantCollapsed = val === "hide";
+            scriptToggles.forEach((b) => {
+              const isCollapsed = b.closest(".auteur-card")?.classList.contains("script-collapsed");
+              if (Boolean(isCollapsed) !== wantCollapsed) b.click();
+            });
+          }
+        );
+      }
+
+      // 4. Bulk script format: Visual / Plain (auteur-card + standalone viewer blocks)
+      const viewButtons = Array.from(
+        document.querySelectorAll(".auteur-card .auteur-card-view-toggle, .auteur-canvas-wrapper .auteur-toggle-btn")
+      );
+      if (viewButtons.length) {
+        const isPlain = (btn) =>
+          (btn.closest(".auteur-card") || btn.closest(".auteur-canvas-wrapper"))?.classList.contains("plain-mode");
+        addSegmentedRow(
+          "Format",
+          [
+            { text: "Visual", value: "visual", title: "Show styled visual script" },
+            { text: "Plain", value: "plain", title: "Show plain-text script" },
+          ],
+          () => {
+            const plainCount = viewButtons.filter(isPlain).length;
+            if (plainCount === 0) return "visual";
+            if (plainCount === viewButtons.length) return "plain";
+            return null;
+          },
+          (val) => {
+            const wantPlain = val === "plain";
+            viewButtons.forEach((b) => {
+              if (Boolean(isPlain(b)) !== wantPlain) b.click();
+            });
+          }
+        );
+      }
+
+      // 5. Bulk collapsible callouts (only when collapsible callouts exist)
+      const calloutPanels = Array.from(document.querySelectorAll(".callout .callout-collapse.collapse"));
+      if (calloutPanels.length) {
+        const setCalloutOpen = (el, open) => {
+          if (window.bootstrap && window.bootstrap.Collapse) {
+            const inst = window.bootstrap.Collapse.getOrCreateInstance(el, { toggle: false });
+            if (open) inst.show();
+            else inst.hide();
+          } else {
+            el.classList.toggle("show", open);
+          }
+        };
+        addSegmentedRow(
+          "Callouts",
+          [
+            { text: "Open", value: "open", title: "Expand all collapsible callouts" },
+            { text: "Close", value: "close", title: "Collapse all collapsible callouts" },
+          ],
+          () => {
+            const openCount = calloutPanels.filter((el) => el.classList.contains("show")).length;
+            if (openCount === calloutPanels.length) return "open";
+            if (openCount === 0) return "close";
+            return null;
+          },
+          (val) => {
+            const wantOpen = val === "open";
+            calloutPanels.forEach((el) => setCalloutOpen(el, wantOpen));
+          }
+        );
+
+        calloutPanels.forEach((el) => {
+          el.addEventListener("shown.bs.collapse", syncAll);
+          el.addEventListener("hidden.bs.collapse", syncAll);
+        });
+      }
+
+      // Keep VIEW toggles synced when users click individual card buttons directly.
+      document.addEventListener("click", (e) => {
+        if (
+          e.target.closest(".auteur-card-video-toggle, .auteur-card-script-toggle, .auteur-card-view-toggle, .auteur-toggle-btn")
+        ) {
+          requestAnimationFrame(syncAll);
+        }
+      });
+
+      marginSidebar.appendChild(section);
+      syncAll();
     }
   });
 })();
