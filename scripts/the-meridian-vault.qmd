@@ -1,5 +1,6 @@
 ---
 title: "The Meridian Vault"
+image: posters/the-meridian-vault.webp
 ---
 
 *Which parts of a fight are still legible when the effects disappear?*

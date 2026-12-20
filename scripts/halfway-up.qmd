@@ -1,5 +1,6 @@
 ---
 title: "Halfway Up"
+image: posters/halfway-up.webp
 ---
 
 *How do you make a hill feel steep while both riders are standing still?*

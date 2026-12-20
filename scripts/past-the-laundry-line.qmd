@@ -1,5 +1,6 @@
 ---
 title: "Past the Laundry Line"
+image: posters/past-the-laundry-line.webp
 ---
 
 *How can a voice guide the audience through a courtyard before its speaker appears?*

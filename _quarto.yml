@@ -29,17 +29,35 @@ website:
   title: "Auteur Script by Taruma Sakti"
   description: "A plain-text language for preserving and editing cinematic intent. Learn Auteur Script v0.4.0 through complete scenes."
   site-url: "https://auteur-script.taruma.my.id"
+  repo-url: "https://github.com/taruma/auteur-script-knowledge"
+  repo-actions: [issue]
   favicon: assets/brand/favicon.svg
+  image: assets/brand/og-default.png
+  open-graph: true
+  twitter-card:
+    card-style: summary_large_image
   page-navigation: true
   bread-crumbs: true
   back-to-top-navigation: true
   page-footer:
-    center: "[Website v1.0.0](/CHANGELOG.md) · Documents [Auteur Script v0.4.0](/language/document-structure.qmd)"
+    left: "[Website v1.0.0](/CHANGELOG.md) · Documents [Auteur Script v0.4.0](/language/document-structure.qmd)"
+    right:
+      - text: "ScriptFlow"
+        href: https://github.com/taruma/ScriptFlow
+      - text: "Studio"
+        href: https://studio.taruma.my.id
+      - icon: github
+        href: https://github.com/taruma/auteur-script-knowledge
+        aria-label: "GitHub"
   navbar:
     title: false
     logo: medium
     logo-alt: "Auteur Script"
     pinned: true
+    tools:
+      - icon: github
+        href: https://github.com/taruma/auteur-script-knowledge
+        aria-label: "GitHub"
     left:
       - href: start/first-scene.qmd
         text: Start here

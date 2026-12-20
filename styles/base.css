@@ -1059,6 +1059,27 @@ mjx-container[display="true"] {
   margin: 0 !important;
 }
 
+/* Quiet right-rail repo action ("Report an issue") */
+.toc-actions {
+  margin-top: 1rem;
+  font-size: 0.78rem;
+}
+
+.toc-actions a {
+  color: var(--as-muted) !important;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.toc-actions a:hover {
+  color: var(--as-accent) !important;
+}
+
+.toc-actions .bi {
+  font-size: 0.85em;
+  opacity: 0.8;
+}
+
 /* Footer colophon */
 .nav-footer {
   border-top: 1px solid var(--as-border);
