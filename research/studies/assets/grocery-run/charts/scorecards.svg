@@ -1,0 +1,97 @@
+<svg class="ev-svg" data-chart="scorecards" viewBox="0 0 880 334" role="img" aria-label="Colorblind-safe dot plot comparing five rubric scorecards on a 0 to 3 scale across all runs.">
+  <text x="18" y="25" class="eval-svg-title">Holistic rubric scorecards (0–3 scale)</text>
+  <text x="18" y="43" class="eval-svg-sub">0 = absent/broken · 1 = major flaws · 2 = mostly solid · 3 = faithful throughout. Hover markers for exact values.</text>
+  <g class="ev-legend-item" data-run-toggle="test-01" tabindex="0" role="button">
+    <circle cx="572" cy="19" r="5.5" fill="var(--ev-t1)"/>
+    <text x="583" y="23" class="eval-svg-legend">test-01 (●)</text>
+  </g>
+  <g class="ev-legend-item" data-run-toggle="test-02" tabindex="0" role="button">
+    <rect x="664" y="13.5" width="11" height="11" rx="1.5" fill="var(--ev-t2)"/>
+    <text x="681" y="23" class="eval-svg-legend">test-02 (■)</text>
+  </g>
+  <g class="ev-legend-item" data-run-toggle="test-03" tabindex="0" role="button">
+    <polygon points="769,13 775.5,25 762.5,25" fill="var(--ev-t3)"/>
+    <text x="781" y="23" class="eval-svg-legend">test-03 (▲)</text>
+  </g>
+  <line x1="185.0" y1="66" x2="185.0" y2="304" class="eval-svg-grid" style="stroke-width:1.25"/>
+  <text x="185.0" y="321" text-anchor="middle" class="eval-svg-muted" style="font-weight:600">0.0</text>
+  <line x1="292.8" y1="66" x2="292.8" y2="304" class="eval-svg-grid" stroke-dasharray="2 3"/>
+  <line x1="400.7" y1="66" x2="400.7" y2="304" class="eval-svg-grid" style="stroke-width:1.25"/>
+  <text x="400.7" y="321" text-anchor="middle" class="eval-svg-muted" style="font-weight:600">1.0</text>
+  <line x1="508.5" y1="66" x2="508.5" y2="304" class="eval-svg-grid" stroke-dasharray="2 3"/>
+  <line x1="616.3" y1="66" x2="616.3" y2="304" class="eval-svg-grid" style="stroke-width:1.25"/>
+  <text x="616.3" y="321" text-anchor="middle" class="eval-svg-muted" style="font-weight:600">2.0</text>
+  <line x1="724.2" y1="66" x2="724.2" y2="304" class="eval-svg-grid" stroke-dasharray="2 3"/>
+  <line x1="832.0" y1="66" x2="832.0" y2="304" class="eval-svg-grid" style="stroke-width:1.25"/>
+  <text x="832.0" y="321" text-anchor="middle" class="eval-svg-muted" style="font-weight:600">3.0</text>
+  <text x="171" y="98" text-anchor="end" class="eval-svg-label">Overall Adherence</text>
+  <line x1="511.7" y1="94" x2="614.5" y2="94" stroke="var(--ev-muted)" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round"/>
+  <g class="ev-datum" data-run="test-01" data-tip="test-01 · Overall Adherence: 1.51 / 3.00" tabindex="0">
+    <circle cx="511.7" cy="94" r="6" fill="var(--ev-t1)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.4"/>
+    <text x="511.7" y="83" text-anchor="middle" class="eval-svg-mono" style="font-size:8.8px;fill:var(--ev-t1)">1.51</text>
+  </g>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02 · Overall Adherence: 1.99 / 3.00" tabindex="0">
+    <rect x="609.0" y="88.5" width="11" height="11" rx="1.5" fill="var(--ev-t2)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.4"/>
+    <text x="623.5" y="97.5" text-anchor="start" class="eval-svg-mono" style="font-size:8.8px;font-weight:700;fill:var(--ev-t2)">1.99</text>
+  </g>
+  <g class="ev-datum" data-run="test-03" data-tip="test-03 · Overall Adherence: 1.68 / 3.00" tabindex="0">
+    <polygon points="547.8,87.5 554.3,99.5 541.3,99.5" fill="var(--ev-t3)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.4"/>
+    <text x="547.8" y="111.5" text-anchor="middle" class="eval-svg-mono" style="font-size:8.8px;fill:var(--ev-t3)">1.68</text>
+  </g>
+  <text x="171" y="142" text-anchor="end" class="eval-svg-label">Aesthetic Consistency</text>
+  <line x1="405.4" y1="138" x2="718.1" y2="138" stroke="var(--ev-muted)" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round"/>
+  <g class="ev-datum" data-run="test-01" data-tip="test-01 · Aesthetic Consistency: 1.02 / 3.00" tabindex="0">
+    <circle cx="405.4" cy="138" r="6" fill="var(--ev-t1)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.4"/>
+    <text x="405.4" y="127" text-anchor="middle" class="eval-svg-mono" style="font-size:8.8px;fill:var(--ev-t1)">1.02</text>
+  </g>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02 · Aesthetic Consistency: 2.47 / 3.00" tabindex="0">
+    <rect x="712.6" y="132.5" width="11" height="11" rx="1.5" fill="var(--ev-t2)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.4"/>
+    <text x="727.1" y="141.5" text-anchor="start" class="eval-svg-mono" style="font-size:8.8px;font-weight:700;fill:var(--ev-t2)">2.47</text>
+  </g>
+  <g class="ev-datum" data-run="test-03" data-tip="test-03 · Aesthetic Consistency: 1.42 / 3.00" tabindex="0">
+    <polygon points="491.5,131.5 498.0,143.5 485.0,143.5" fill="var(--ev-t3)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.4"/>
+    <text x="491.5" y="155.5" text-anchor="middle" class="eval-svg-mono" style="font-size:8.8px;fill:var(--ev-t3)">1.42</text>
+  </g>
+  <text x="171" y="186" text-anchor="end" class="eval-svg-label">Camera &amp; Continuity</text>
+  <line x1="409.9" y1="182" x2="511.0" y2="182" stroke="var(--ev-muted)" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round"/>
+  <g class="ev-datum" data-run="test-01" data-tip="test-01 · Camera &amp; Continuity: 1.04 / 3.00" tabindex="0">
+    <circle cx="409.9" cy="182" r="6" fill="var(--ev-t1)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.4"/>
+    <text x="409.9" y="171" text-anchor="middle" class="eval-svg-mono" style="font-size:8.8px;fill:var(--ev-t1)">1.04</text>
+  </g>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02 · Camera &amp; Continuity: 1.51 / 3.00" tabindex="0">
+    <rect x="505.5" y="176.5" width="11" height="11" rx="1.5" fill="var(--ev-t2)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.4"/>
+    <text x="520.0" y="185.5" text-anchor="start" class="eval-svg-mono" style="font-size:8.8px;font-weight:700;fill:var(--ev-t2)">1.51</text>
+  </g>
+  <g class="ev-datum" data-run="test-03" data-tip="test-03 · Camera &amp; Continuity: 1.43 / 3.00" tabindex="0">
+    <polygon points="494.2,175.5 500.7,187.5 487.7,187.5" fill="var(--ev-t3)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.4"/>
+    <text x="494.2" y="199.5" text-anchor="middle" class="eval-svg-mono" style="font-size:8.8px;fill:var(--ev-t3)">1.43</text>
+  </g>
+  <text x="171" y="230" text-anchor="end" class="eval-svg-label">Action &amp; Chronology</text>
+  <line x1="525.0" y1="226" x2="588.3" y2="226" stroke="var(--ev-muted)" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round"/>
+  <g class="ev-datum" data-run="test-01" data-tip="test-01 · Action &amp; Chronology: 1.58 / 3.00" tabindex="0">
+    <circle cx="525.0" cy="226" r="6" fill="var(--ev-t1)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.4"/>
+    <text x="525.0" y="215" text-anchor="middle" class="eval-svg-mono" style="font-size:8.8px;fill:var(--ev-t1)">1.58</text>
+  </g>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02 · Action &amp; Chronology: 1.87 / 3.00" tabindex="0">
+    <rect x="582.8" y="220.5" width="11" height="11" rx="1.5" fill="var(--ev-t2)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.4"/>
+    <text x="597.3" y="229.5" text-anchor="start" class="eval-svg-mono" style="font-size:8.8px;font-weight:700;fill:var(--ev-t2)">1.87</text>
+  </g>
+  <g class="ev-datum" data-run="test-03" data-tip="test-03 · Action &amp; Chronology: 1.62 / 3.00" tabindex="0">
+    <polygon points="534.6,219.5 541.1,231.5 528.1,231.5" fill="var(--ev-t3)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.4"/>
+    <text x="534.6" y="243.5" text-anchor="middle" class="eval-svg-mono" style="font-size:8.8px;fill:var(--ev-t3)">1.62</text>
+  </g>
+  <text x="171" y="274" text-anchor="end" class="eval-svg-label">Audio &amp; Dialogue</text>
+  <line x1="626.6" y1="270" x2="661.9" y2="270" stroke="var(--ev-muted)" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round"/>
+  <g class="ev-datum" data-run="test-01" data-tip="test-01 · Audio &amp; Dialogue: 2.08 / 3.00" tabindex="0">
+    <circle cx="633.4" cy="270" r="6" fill="var(--ev-t1)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.4"/>
+    <text x="633.4" y="259" text-anchor="middle" class="eval-svg-mono" style="font-size:8.8px;fill:var(--ev-t1)">2.08</text>
+  </g>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02 · Audio &amp; Dialogue: 2.21 / 3.00" tabindex="0">
+    <rect x="656.4" y="264.5" width="11" height="11" rx="1.5" fill="var(--ev-t2)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.4"/>
+    <text x="670.9" y="273.5" text-anchor="start" class="eval-svg-mono" style="font-size:8.8px;font-weight:700;fill:var(--ev-t2)">2.21</text>
+  </g>
+  <g class="ev-datum" data-run="test-03" data-tip="test-03 · Audio &amp; Dialogue: 2.05 / 3.00" tabindex="0">
+    <polygon points="626.6,263.5 633.1,275.5 620.1,275.5" fill="var(--ev-t3)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.4"/>
+    <text x="626.6" y="287.5" text-anchor="middle" class="eval-svg-mono" style="font-size:8.8px;fill:var(--ev-t3)">2.05</text>
+  </g>
+</svg>

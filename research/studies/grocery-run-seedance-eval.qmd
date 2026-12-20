@@ -1,0 +1,1328 @@
+---
+title: "Grocery Run Evaluation"
+subtitle: "A three-run empirical study of single-pass video generation, blind multimodal auditing, and automated evaluation"
+toc-depth: 3
+toc-expand: 1
+include-after-body:
+  - text: '<script src="assets/eval-interactive.js" defer></script>'
+---
+
+```{=html}
+<div class="eval-meta-grid">
+  <div><span class="eval-meta-label">Author</span><span class="eval-meta-val">Taruma Sakti</span></div>
+  <div><span class="eval-meta-label">Date</span><span class="eval-meta-val">Dec 20, 2026</span></div>
+  <div><span class="eval-meta-label">Format</span><span class="eval-meta-val">Auteur Script <code>v0.4.0</code></span></div>
+  <div><span class="eval-meta-label">Sample</span><span class="eval-meta-val">3 takes · <code>30.08s</code> (<code>n = 1</code>)</span></div>
+  <div><span class="eval-meta-label">Generators</span><span class="eval-meta-val">Seedance 2.5 &amp; 2.6</span></div>
+  <div><span class="eval-meta-label">Blind review</span><span class="eval-meta-val">Gemini Helium (high)</span></div>
+  <div><span class="eval-meta-label">Auto eval</span><span class="eval-meta-val">Gemini Decision 2 (<code>cinema_v1</code>)</span></div>
+  <div><span class="eval-meta-label">Status</span><span class="eval-meta-val">Draft · Director notes</span></div>
+</div>
+<p class="eval-disclosure"><strong>Disclosure:</strong> Videos were generated through <strong>OpenArt</strong> using free credits provided under the <strong>OpenArt Creative Partner Program</strong>. All evaluation and analysis (<strong>Gemini Helium (high)</strong> via Antigravity and <strong>Gemini Decision 2</strong>) used the author's own resources on a <strong>Gemini AI Pro</strong> subscription.</p>
+
+<div class="eval-abstract">
+  <span class="eval-abstract-label">Abstract</span>
+  <p>This report evaluates three consecutive <code>30.08s</code> renders of <em>Grocery Run</em> — a deadpan parking-lot dialogue scene written in Auteur Script — in chronological order (<code>test-01 → test-02 → test-03</code>). Each compressed clip was reviewed blindly by an isolated <strong>Gemini Helium (high)</strong> agent via Antigravity, then reconciled with ScriptFlow's automated <strong>Gemini Decision 2</strong> (<code>cinema_v1</code>, <code>high</code> video) reports across <code>431</code> active checks.</p>
+  <p>Automated pass rates rise from <code>55.7%</code> (<code>test-01</code>) to <code>75.0%</code> (<code>test-02</code>), then dip to <code>66.2%</code> (<code>test-03</code>). Two failure patterns dominate: (1) <strong>portrait-outerwear bleed</strong> on <code>Seedance 2.5 480p</code> even with explicit <code>[REFERENCES]</code> steering (<code>test-03</code>, Robert <code>12.0%</code>), and (2) a <strong>sub-second pose-to-word breakdown</strong> inside <code>CAM 07</code> where <code>"Camera."</code> disappears in both <code>test-02</code> and <code>test-03</code>. We separate observed evidence from unproven causes and propose a four-layer Hybrid Evaluation Framework, accompanied by non-scoring director commentary (Layer 4).</p>
+</div>
+```
+
+::: {.column-page}
+```{=html}
+<div class="eval-trio-grid" aria-label="Side-by-side comparison of all three Grocery Run test renders">
+  <div class="eval-trio-card">
+    <div class="eval-trio-head">
+      <span><span class="eval-series-swatch eval-swatch-t1"></span>Test 01 · 1st</span>
+      <span class="eval-trio-gen">2.5 · 480p</span>
+    </div>
+    <div class="auteur-card-player">
+      <video controls playsinline preload="none" poster="../../scripts/posters/grocery-run-test-01.webp" src="https://media.taruma.my.id/tests/grocery-run_test-01_compressed.mp4" aria-label="Grocery Run Test 01 video"></video>
+    </div>
+    <div class="eval-trio-stats">
+      <span class="eval-pill eval-pill-fail">Auto 55.7%</span>
+      <span class="eval-pill eval-pill-partial">Blind: partial</span>
+      <span>12 MS · 61w · no REF</span>
+    </div>
+    <p class="eval-trio-note">Keeps all 3 <code>CAM 07</code> words, but coats bleed, trousers swap, and <code>"first grady"</code> garbles the ending.</p>
+    <a class="eval-trio-link" href="#sec-t1">Jump to 4.1 Test 01 ↓</a>
+  </div>
+
+  <div class="eval-trio-card">
+    <div class="eval-trio-head">
+      <span><span class="eval-series-swatch eval-swatch-t2"></span>Test 02 · 2nd</span>
+      <span class="eval-trio-gen">2.6 · 720p</span>
+    </div>
+    <div class="auteur-card-player">
+      <video controls playsinline preload="none" poster="../../scripts/posters/grocery-run-test-02.webp" src="https://media.taruma.my.id/tests/grocery-run_test-02_compressed.mp4" aria-label="Grocery Run Test 02 video"></video>
+    </div>
+    <div class="eval-trio-stats">
+      <span class="eval-pill eval-pill-pass">Auto 75.0%</span>
+      <span class="eval-pill eval-pill-partial">Blind: partial</span>
+      <span>16 MS · 57w · REF</span>
+    </div>
+    <p class="eval-trio-note">Cleanest outfits, blank carton, and trunk reveal — drops <code>"Camera."</code> and scrambles <code>CAM 07</code>.</p>
+    <a class="eval-trio-link" href="#sec-t2">Jump to 4.2 Test 02 ↓</a>
+  </div>
+
+  <div class="eval-trio-card">
+    <div class="eval-trio-head">
+      <span><span class="eval-series-swatch eval-swatch-t3"></span>Test 03 · 3rd</span>
+      <span class="eval-trio-gen">2.5 · 480p</span>
+    </div>
+    <div class="auteur-card-player">
+      <video controls playsinline preload="none" poster="../../scripts/posters/grocery-run-test-03.webp" src="https://media.taruma.my.id/tests/grocery-run_test-03_compressed.mp4" aria-label="Grocery Run Test 03 video"></video>
+    </div>
+    <div class="eval-trio-stats">
+      <span class="eval-pill eval-pill-partial">Auto 66.2%</span>
+      <span class="eval-pill eval-pill-partial">Blind: partial</span>
+      <span>14 MS · 57w · REF</span>
+    </div>
+    <p class="eval-trio-note">Same dialogue as Test 02: Robert reverts to portrait coat, <code>"Camera."</code> drops again, bakery box swap.</p>
+    <a class="eval-trio-link" href="#sec-t3">Jump to 4.3 Test 03 ↓</a>
+  </div>
+</div>
+```
+:::
+
+## 1. Introduction {#sec-intro}
+
+Single-pass 30-second video generation asks a model to hold identity, wardrobe, spatial continuity, spoken timing, and editing rhythm together at once. This section states what this study tries to convey and why *Grocery Run* makes a useful stress test.
+
+### 1.1 Purpose & framing {#sec-purpose}
+
+This page is **not** a verdict on whether [Auteur Script]{term="auteur_script"} "works" or whether a specific video model is "good." Those conclusions belong to you as the reader and filmmaker.
+
+Instead, this page tries to do three transparent things:
+
+- **Document what actually happened** across three real renders, preserving the exact scripts, footage, and failures without cherry-picking.
+- **Offer technical reasons and educated hypotheses** for why specific drifts appeared — distinguishing clearly between *observed facts* and *unproven guesses*.
+- **Test how we evaluate generated video**, comparing a fast automated scorer against blind multimodal review and proposing a reusable hybrid workflow.
+
+::: {.callout-note}
+## Reading alongside the rest of this site
+
+Concepts already defined in the knowledge base — such as [Auteur Script]{term="auteur_script"}, [Macro-Blocks]{term="macro_block"}, [Macro-States]{term="macro_state"}, [Sub-States]{term="sub_state"}, [reference bindings]{term="reference_binding"}, and [camera slots]{term="camera_slot"} — open as inline glossary popovers. Only two ScriptFlow evaluation terms are new here:
+
+- **`cinema_v1`:** ScriptFlow's evaluation preset that turns a written script into narrow yes/no checks scored by **Gemini Decision 2**.
+- **`noul`:** A calibrated probability from `0` to `1` estimating how likely each check holds in the video (`≥ 0.70` pass, `0.40–0.69` partial, `< 0.40` fail).
+:::
+
+### 1.2 Stress-test design {#sec-design}
+
+*Grocery Run* follows two middle-aged men — **Mark** (`@image1`) and **Robert** (`@image2`) — walking groceries across an overcast supermarket parking lot. As they roll between parked cars, Mark argues that the five classic filmmaking elements (*camera, action, audio, editing, intent*) shrink down to three.
+
+Three deliberate traps make this short scene difficult inside `30.08s`:
+
+- **Heavy studio portraits vs. casual streetwear:** Both headshot references show classic autumn coats, whereas the scene dresses both men in youthful casual outfits (creating strong *portrait-outerwear bleed* pressure).
+- **High setup and cut density:** The script calls for **eight** [camera slots]{term="camera_slot"} (`CAM 01–CAM 08`), **twelve** `[EDIT]` cues, and **fifteen** deadpan spoken beats (`57–61` words).
+- **Rapid pose-to-word montage:** The centerpiece (`CAM 07`) compresses three exaggerated poses — `"Camera."`, `"Action."`, and `"Sound."` — into roughly two to three seconds of locked-axis jump cuts.
+
+Deliberately keeping the premise ordinary (an everyday errand rather than a fantasy or VFX showcase) is part of the test design: when there are no dramatic "happy accidents" to excuse surprises, continuity drift stays immediately legible to any viewer.
+
+@fig-inputs shows the exact cast portrait references (`@image1`, `@image2`) from the Vector Film cast archive (voice reference clips `@audio1` and `@audio2` are intentionally withheld from publication to prevent voice imitation). Notice how strongly both studio portraits foreground autumn outerwear — the exact coats and collars that bleed into `test-01` and `test-03`.
+
+::: {#fig-inputs .eval-plate}
+```{=html}
+<div class="eval-input-grid">
+  <div class="eval-input-card">
+    <img src="assets/grocery-run/input-mark.webp" alt="Canonical cast portrait of Mark (@image1): wavy dark hair with silver temples, mustache, wearing a brown herringbone overcoat, dark olive turtleneck, and vest against a white studio backdrop.">
+    <div class="eval-input-head">
+      <strong>Mark</strong> · <code>@image1</code>
+      <span>Studio portrait: brown herringbone overcoat, olive turtleneck, vest</span>
+    </div>
+  </div>
+  <div class="eval-input-card">
+    <img src="assets/grocery-run/input-robert.webp" alt="Canonical cast portrait of Robert (@image2): salt-and-pepper curly hair, beard, amber tortoiseshell double-bridge glasses, wearing a tan coat, navy knit layer, and grey-blue collared shirt against a white studio backdrop.">
+    <div class="eval-input-head">
+      <strong>Robert</strong> · <code>@image2</code>
+      <span>Studio portrait: tan coat, navy knit layer, dark collared shirt</span>
+    </div>
+  </div>
+</div>
+```
+
+Canonical portrait reference inputs for all three runs (sourced read-only from the Vector Film cast library, unwatermarked; voice clips intentionally unpublished). Click either portrait to enlarge.
+:::
+
+@tbl-snapshot summarizes run provenance and headline verdicts in chronological order (`test-01 → test-02 → test-03`) before we unpack our evaluation method in @sec-method.
+
+::: {.column-page}
+
+::: {#tbl-snapshot}
+
+| Metric | `test-01` (1st) | `test-02` (2nd) | `test-03` (3rd) |
+|---|---|---|---|
+| **Generator & resolution** | Seedance 2.5 · `480p` (`854×480`) | Seedance 2.6 · `720p` (`1280×720`) | Seedance 2.5 · `480p` (`854×480`) |
+| **Script structure** | `12` MS · `78` SS · `61` words | `16` MS · `95` SS · `57` words | `14` MS · `93` SS · `57` words |
+| **`[REFERENCES]` / `@audio`** | Absent (inline in `[INTENT]`) · `@audio1/2` | Present · `@audio1/2` | Present · `@audio1/2` (restored)* |
+| **Blind verdict (Gemini Helium)** | `partial` — `aesthetic_or_character_drift` | `partial` — `chronology_scrambled` | `partial` — `aesthetic_or_character_drift` |
+| **Auto verdict (Gemini Decision 2)** | `55.7%` pass — `aesthetic_or_character_drift` | `75.0%` pass — `camera_or_cut_ignored` | `66.2%` pass — `aesthetic_or_character_drift` |
+| **Scene match (`noul`)** | `95.8%` (`pass`) | `98.5%` (`pass`) | `97.7%` (`pass`) |
+| **First noticeable drift** | `00:02.75` (`S1` / `CAM 04`) | `00:11.60` (`S6–S9` / `CAM 07`) | `00:03.21` (`S1`) & `00:04.13` (`S2`) |
+
+Run provenance and headline verdicts in chronological generation order. *`test-03` included `(voice: @audio1)` and `(voice: @audio2)` during generation; see @sec-errata.
+:::
+
+:::
+
+Look closely at @tbl-snapshot: every run lands on a `partial` blind verdict, yet **where** and **how** each run breaks shifts sharply. @sec-method explains the protocol built to keep those observations honest.
+
+## 2. Methodology {#sec-method}
+
+Automated video scorers cover dozens of checks quickly, but can miss socially obvious errors or blur tight timing swaps. Conversely, a human or agent who reads scores *before* watching tends to echo them. We therefore kept qualitative inspection and automated scoring strictly separated.
+
+### 2.1 Two-layer protocol {#sec-protocol}
+
+- **Blind agent layer — Gemini Helium (high) via Antigravity.** Three isolated subagents ran in parallel — one per run — using identical prompts, rubrics, and schemas. Each agent inspected *only* its own compressed MP4 (with audio), its own `.txt` script, a `1 fps` contact sheet, stream metadata (`ffprobe`), and the two cast portraits.
+- **Strict blinding.** No subagent saw sibling runs, automated eval JSONs, generation order, or generator model names. When fast cuts, hands, props, or speech looked ambiguous at `1 fps`, each agent extracted targeted `2–12 fps` `ffmpeg` strips and short audio clips inside temporary scratch storage.
+- **Automated layer — Gemini Decision 2 (`cinema_v1`).** ScriptFlow compiled each exported script into `131–152` calibrated `noul` checks, five `0–3` scorecards, and a nine-way failure-mode classifier. Unlike the blind layer (which viewed `801–1,420 kbps` compressed copies), **Gemini Decision 2** scored the uncompressed source uploads (`16.0–32.6 MB`) with audio enabled.
+
+### 2.2 Metrics & entropy {#sec-metrics}
+
+To compare runs of slightly different length (`12`, `14`, and `16` lines), we track overall pass rate and per-category averages in @eq-passrate, where $p_i \in [0,1]$ is the calibrated probability for active check $i$ out of $M$ total checks:
+
+::: {.eval-formula}
+$$
+\text{PassRate} = \frac{1}{M}\sum_{i=1}^{M} \mathbb{1}[p_i \ge 0.70]
+\qquad\text{and}\qquad
+c_k = \frac{1}{|I_k|}\sum_{i \in I_k} p_i
+$$ {#eq-passrate}
+
+In plain words: **PassRate** counts the share of active checks clearing `70%`, while **$c_k$** averages one category $k$ (such as `aesthetic` or `AUDIO`) so strong speech never hides broken wardrobe.
+:::
+
+To quantify *how confident* the automated primary failure-mode pick is across its $K = 9$ mutually exclusive labels, @eq-entropy defines **Shannon entropy** $H(P)$ and the **top-two margin** $\Delta p$:
+
+::: {.eval-formula}
+$$
+H(P) = -\sum_{j=1}^{K} P_j \log_2 P_j,
+\qquad
+H_{\text{norm}} = \frac{H(P)}{\log_2 K},
+\qquad
+\Delta p = P_{(1)} - P_{(2)}
+$$ {#eq-entropy}
+
+In plain words: when one failure label dominates clearly, $H(P)$ stays low and $\Delta p$ is wide. As probability scatters toward $H_{\max} = \log_2 9 \approx 3.17$ bits, **automated uncertainty rises** — giving us an objective signal to escalate in @sec-framework.
+:::
+
+### 2.3 Boundaries & confounds {#sec-bounds}
+
+Transparency requires stating what a method cannot see. @tbl-limits separates reliable observations from compression- or design-limited claims.
+
+::: {#tbl-limits}
+
+| Reliable to verify | Cannot establish with certainty |
+|---|---|
+| Macro-structure, cut presence, framing class, chronological order | Sub-frame consonant lip-sync on compressed H.264 / `32 kHz` AAC |
+| Facial identity, outerwear bleed, cross-cut trouser swaps | Ultra-faint micro-foley (`nylon swish`, `glasses click`, `paper scrape`) |
+| Container ownership (cart vs. tote vs. trunk), prop substitutions | Exact glyphs on distant small license plates or signs at `480p` |
+| Omitted/scrambled lines and phonetic garbling (`"first grady"`) | **Causal attribution** when model, resolution, and prompt co-varied |
+| Blind-vs-automated disagreements and entropy spikes | Render-to-render seed variance (`n = 1` take per configuration) |
+
+Verification capabilities and boundaries for this evaluation.
+:::
+
+::: {.callout-warning}
+## Uncontrolled confounds (essential context)
+
+No single variable was isolated between runs:
+
+- **`test-01 → test-02` changed five variables together:** model (`2.5 → 2.6`), resolution (`480p → 720p`), `[REFERENCES]` (`absent → added`), Macro-States (`12 → 16`), and spoken words (`61 → 57`, plus prop, surface, and handedness edits).
+- **`test-02 → test-03` changed three variables together:** model (`2.6 → 2.5`), resolution (`720p → 480p`), and line merging (`16 → 14` Macro-States with minor adjective trims).
+
+We therefore cannot attribute `test-02`'s higher score solely to prompt wording; model tier and resolution likely contributed substantially (see @sec-quant-char).
+:::
+
+With the method and limits clear, @sec-diff examines *exactly what changed in the written scripts* across the three iterations.
+
+## 3. Script evolution {#sec-diff}
+
+Minor prompt edits are easy to misremember after several test renders. Below we compare the exact written artifacts, restore one omitted metadata edit, and measure global versus local pacing density.
+
+### 3.1 Structural changes {#sec-changes}
+
+@tbl-diff records every structural and prose shift across the three scripts. Notice a crucial surprise: **`test-02` and `test-03` are nearly identical** — all [Staging]{term="phase_staging"} blocks, every spoken word, every `CAM 07` pose cue, and the entire trunk finale stayed verbatim unchanged.
+
+::: {.column-page}
+
+::: {#tbl-diff}
+
+| Dimension | `test-01` (Baseline) | `test-02` (Expanded) | `test-03` (Simplified) |
+|---|---|---|---|
+| **Macro-Blocks** | `5` (no `[REFERENCES]`) | `6` (**adds `[REFERENCES]`**) | `6` (keeps `[REFERENCES]`) |
+| **Voice bindings** | `@audio1/2` inline in `[INTENT]` | `@audio1/2` in `[REFERENCES]` | `@audio1/2` in `[REFERENCES]`* |
+| **`[INTENT]` premise** | Mentions *"earnestly youthful streetwear"* | Pure diegetic errand premise | **Identical to `test-02`** |
+| **`[LOGIC]` rules** | `124` words; negative *"free of readable logos"* | `79` words; positive *"plain and blank-surfaced"* | **Identical to `test-02`** |
+| **`[AESTHETIC]` props & BG** | Storefront doors; oat milk; `receipt`; unassigned baguette | Removes storefront; blank cream carton; `paper slip`; baguette in tote | **Identical to `test-02`** |
+| **Execution structure** | `12` MS · `78` SS | `16` MS · `95` SS (splits `S1`, `S4`, `S11`, adds `S16`) | `14` MS · `93` SS (merges `S1+S2`, `S12+S13`) |
+| **Spoken words** | `61` words (includes *"Just listen."*) | `57` words (trimmed `S5`) | **`57` words — verbatim match** |
+| **`CAM 07` text** | `1` `[ACT]` block; *"lower frame-left"* | **`2` chained `[ACT]` blocks**; *"lower frame-right"*; `41` words before `{Camera.}` | **Identical to `test-02`** |
+| **Glasses nudge (`CAM 06`)** | Right hand holding key fob | **Free left hand** index knuckle | **Identical to `test-02`** |
+| **`CAM 08` trunk angle** | Exterior rear-left corner MWS | **Inside-trunk rising-hatch reveal** | **Identical to `test-02`** |
+
+Exact three-way structural and textual comparison (see [Document structure](../../language/document-structure.qmd) and [Reference assets](../../workflows/reference-assets.qmd) for block rules).
+:::
+
+:::
+
+### 3.2 Test 03 errata {#sec-errata}
+
+::: {.callout-note}
+## Provenance & errata note (`test-03` voice bindings)
+
+During actual generation, `test-03` **did** include both `(voice: @audio1)` for Mark and `(voice: @audio2)` for Robert in `[REFERENCES]`, matching `test-02`. Those two tokens were inadvertently missing from the original exported `.txt` snapshot.
+
+The standalone copy embedded in @sec-t3 (`research/studies/src/grocery-run-test-03.txt`) restores both tokens to match what was actually rendered, while keeping the read-only source archive untouched. Note that ScriptFlow's **Gemini Decision 2** run for `test-03` used the unedited export (without those tokens in `[REFERENCES]`).
+:::
+
+### 3.3 Pacing density {#sec-density}
+
+A script that reads calmly on paper can still choke a 30-second window. @eq-density tracks global word and cue density across clip duration $T = 30.08\text{ s}$:
+
+::: {.eval-formula}
+$$
+\rho_w = \frac{W}{T}
+\qquad\text{and}\qquad
+\rho_s = \frac{N_{\text{SS}}}{T}
+$$ {#eq-density}
+
+In plain words: **$\rho_w$** counts spoken words per second, while **$\rho_s$** counts arrow-separated [Sub-States]{term="sub_state"} per second.
+:::
+
+Globally, all three scripts look relaxed: $\rho_w$ drops from `2.03 w/s` (`test-01`) to `1.89 w/s` (`test-02` and `test-03`), while $\rho_s$ rises from `2.59 SS/s` to `3.16 SS/s` and `3.09 SS/s`.
+
+The bottleneck hides **locally**. Inside `CAM 07`, four beats (`"Three." → "Camera." → "Action." → "Sound."`) and three full-body pose changes pack into roughly **`2.0–2.9 s`** — under one second per word-and-pose transition.
+
+Having mapped the scripts and density profile, @sec-runs walks top-to-bottom through each rendered clip, pairing each live video and full script with its blind and automated findings.
+
+## 4. Run evaluations {#sec-runs}
+
+Each subsection below follows the same linear rhythm: watch the clip (expand **Show script** or **Full script** to inspect the exact text), review what worked and broke in the blind **Gemini Helium (high)** audit, check how **Gemini Decision 2** agreed or missed, and follow what motivated the next iteration. Click any contact sheet to zoom in.
+
+### 4.1 Test 01 (baseline) {#sec-t1}
+
+<div class="eval-run-header is-first">
+  <div class="eval-tab-lead"><span class="eval-series-swatch eval-swatch-t1"></span><strong>1st generated</strong> · Seedance 2.5 <code>480p</code> · <code>12</code> MS / <code>61</code> words · No <code>[REFERENCES]</code> · <span class="eval-pill eval-pill-partial">Blind: partial</span> <span class="eval-pill eval-pill-fail">Auto: 55.7%</span></div>
+</div>
+
+{{< auteur-card
+    file="research/studies/src/grocery-run-test-01.txt"
+    footage="grocery-run-test-01"
+    title="Grocery Run — Test 01"
+    subtitle="Baseline draft · Seedance 2.5 480p · 12 MS · 61 words · No [REFERENCES]"
+    caption="Both portraits bleed outerwear, trousers swap after S1, Robert nudges his glasses with a middle finger (00:16.5), and the final word garbles as 'first grady'."
+    video="open"
+    script="collapsed"
+    badge="false" >}}
+
+**What worked.** All `12` [Execution]{term="phase_execution"} lines fire in order, facial likeness locks solidly to both portraits, and the overcast parking-lot mood feels grounded. Surprisingly in hindsight, **`test-01` is the only run where all three `CAM 07` words (`"Camera." / "Action." / "Sound."`) actually fire in order** (`00:12.8–00:15.7`), though with motion-blurred entries instead of crisp snaps.
+
+**What went wrong.** At `00:02.75` (`S1 / CAM 04`), `@image1`'s brown overcoat, turtleneck, and vest replace Mark's casual tee and sling, while `@image2`'s blue collar peeks under Robert's sage tee. At `00:03.9` (`S2`), the two men **swap trousers** (Mark flips jeans → olive; Robert flips olive → jeans).
+
+During `S8` (`00:16.5`), nudging glasses *with the fob-holding right hand* creates an unintended middle finger with two dangling fobs. At the finale (`S10–S12`), `CAM 08` substitutes an inside-trunk view, the baguette teleports from the cart into Robert's tote, the oat milk carton garbles as **`"OASF 6ALNK"`**, and the ending clips into **`"first grady"`**.
+
+**Blind vs. automated reconciliation.** Both evaluators select `aesthetic_or_character_drift` (`52.3%`). **Gemini Decision 2** nails the asymmetric character split (**Mark `28.5%`** vs. **Robert `76.4%`**), Wardrobe (`2.3%`), `S10` (`28%`), and `S12` (`first draft` failed) — yet misses the trouser swap, middle finger, and banned storefront doors behind Mark.
+
+::: {.callout-note collapse="true"}
+## Inspect full `test-01` 1 fps contact sheet (`00s–29s`)
+
+![1 fps timestamped contact sheet of grocery-run test-01 from 00s to 29s.](assets/grocery-run/test-01-contact.jpg){fig-alt="Thirty-frame 1 fps contact sheet of grocery-run test-01 showing timestamps 00s to 29s."}
+:::
+
+*Transition to @sec-t2.* To suppress portrait bleed, remove negative-instruction leakage (*"no storefront doors"*, *"no logos"*), free Robert's glasses hand, and relieve `30.0s` crowding, the next draft added `[REFERENCES]`, positive blank-surface phrasing, and trimmed four spoken words (`61 → 57`) — while upgrading to **Seedance 2.6 at `720p`**.
+
+### 4.2 Test 02 (expanded) {#sec-t2}
+
+<div class="eval-run-header is-first">
+  <div class="eval-tab-lead"><span class="eval-series-swatch eval-swatch-t2"></span><strong>2nd generated</strong> · Seedance 2.6 <code>720p</code> · <code>16</code> MS / <code>57</code> words · <code>[REFERENCES]</code> + <code>@audio1/2</code> · <span class="eval-pill eval-pill-partial">Blind: partial</span> <span class="eval-pill eval-pill-pass">Auto: 75.0%</span></div>
+</div>
+
+{{< auteur-card
+    file="research/studies/src/grocery-run-test-02.txt"
+    footage="grocery-run-test-02"
+    title="Grocery Run — Test 02"
+    subtitle="Expanded draft · Seedance 2.6 720p · 16 MS · 57 words · [REFERENCES] + @audio1/2"
+    caption="Cleanest outfits, blank carton, handedness, and trunk match-cut — but drops 'Camera.', fires 'Action!' first, puts the L-frame on 'Sound!', and spills 'Three.' O.S. over Robert."
+    video="open"
+    script="collapsed"
+    badge="false" >}}
+
+**What worked.** Portrait-outerwear bleed drops to **zero**, with both men holding scripted casual outfits and trousers cleanly across every cut. The cream beverage carton stays **completely blank**, baguette and herbs stay inside Robert's tote, and freeing his left hand fixes the glasses adjustment (`00:15.3`).
+
+The highlight is the ending: the double key-fob chirp match-cuts seamlessly into the rising power-hatch reveal (`00:22–00:24`), followed by an unclipped `"first draft"`, Mark's jeans palm-wipe, and a warm quiet grin.
+
+**What went wrong.** Nearly every major failure compresses into **`00:11.6–00:14.5` (`S6–S10 / CAM 07`)**: **`"Camera."` disappears**, `"Action!"` fires first (finger-pointing lunge), `"Sound!"` fires second wearing the swapped *Camera* L-frame pose, and `"Three."` spills late off-screen over Robert in `CAM 06`. Minor flaws include parked Hyundai/Nissan/Toyota badges, a dropped `S5` hand-slice gesture, an unscripted wallet chain/wedding band, and an early paper slip (`~00:24.8`).
+
+**Blind vs. automated reconciliation.** **Gemini Decision 2** captures the visual jump (**Mark `96.8%`**, **Robert `96.4%`**, *Aesthetic Consistency* `2.47 / 3`) and flags `S6–S9` (`58–64%`) as the weakest window. However, it splits probability between `camera_or_cut_ignored` (`31.7%`) and `no_major_failure` (`27.5%`), missing the actual `chronology_scrambled` swap (`11.5%`) and **falsely failing** the audible double key-fob chirp at `S12`.
+
+::: {.callout-note collapse="true"}
+## Inspect full `test-02` 1 fps contact sheet (`00s–29s`)
+
+![1 fps timestamped contact sheet of grocery-run test-02 from 00s to 29s.](assets/grocery-run/test-02-contact.jpg){fig-alt="Thirty-frame 1 fps contact sheet of grocery-run test-02 showing timestamps 00s to 29s."}
+:::
+
+*Transition to @sec-t3.* Hoping to fix the dropped `"Camera."` beat without rewriting the scene, the final run re-merged two split lines (`16 → 14` MS) and trimmed minor adjectives while keeping the exact same `[REFERENCES]`, dialogue, and `CAM 07` cues — rendered back on **Seedance 2.5 at `480p`**.
+
+### 4.3 Test 03 (simplified) {#sec-t3}
+
+<div class="eval-run-header is-first">
+  <div class="eval-tab-lead"><span class="eval-series-swatch eval-swatch-t3"></span><strong>3rd generated</strong> · Seedance 2.5 <code>480p</code> · <code>14</code> MS / <code>57</code> words · <code>[REFERENCES]</code> + <code>@audio1/2</code> (restored) · <span class="eval-pill eval-pill-partial">Blind: partial</span> <span class="eval-pill eval-pill-partial">Auto: 66.2%</span></div>
+</div>
+
+{{< auteur-card
+    file="research/studies/src/grocery-run-test-03.txt"
+    footage="grocery-run-test-03"
+    title="Grocery Run — Test 03"
+    subtitle="Simplified follow-up · Seedance 2.5 480p · 14 MS · 57 words · [REFERENCES] + @audio1/2"
+    caption="Identical dialogue and CAM 07 text to test-02, back on 2.5 480p: Mark stays mostly clean (cap swap), Robert reverts 100% to portrait outerwear, 'Camera.' vanishes again, and the carton becomes a bakery box."
+    video="open"
+    script="collapsed"
+    badge="false" >}}
+
+**What worked.** The opening four-shot rhythm (`00:00–00:04.13`) lands cleanly with **no trouser swap**, stable screen axis, and intact container ownership. The double key-fob chirp match-cuts smoothly into the rising hatch reveal (`00:21.0–00:23.8`), and 13 of 14 Execution lines deliver clear speech with `~1.6s` of ambient tail.
+
+**What went wrong.** Two decisive regressions occur. First, despite keeping the **exact same `[REFERENCES]` and `Wardrobe:` text** from `test-02`, **Robert reverts 100% to `@image2`'s tan coat, navy knit layer, and dark collared shirt** (`00:04–00:30`), while Mark swaps his beanie for a baseball cap.
+
+Second, **`"Camera."` vanishes *again*** inside `CAM 07` (`00:10.96–00:12.50`): `"Action."` appears as a blurred downward claw gesture and blends continuously (no jump cut) into the `"Sound."` ear-cup. Prop drift also returns — a **bakery gable box** replaces the beverage carton, **two** baguettes appear in the tote, and the paper slip hops **inside the trunk carpet**.
+
+**Blind vs. automated reconciliation.** **Gemini Decision 2** excels here: it flags `aesthetic_or_character_drift` (`51.6%`), nails **Mark (`76.8%`) vs. Robert (`12.0%`)**, fails Wardrobe (`3.4%`) and Props (`11.3%`), **catches the omitted `"Camera."` line (`S6`)**, and flags `S14` (`50%`, paper slip inside trunk). Only the malformed claw gesture on `S7` is slightly softened.
+
+::: {.callout-note collapse="true"}
+## Inspect full `test-03` 1 fps contact sheet (`00s–29s`)
+
+![1 fps timestamped contact sheet of grocery-run test-03 from 00s to 29s.](assets/grocery-run/test-03-contact.jpg){fig-alt="Thirty-frame 1 fps contact sheet of grocery-run test-03 showing timestamps 00s to 29s."}
+:::
+
+Reading individual run logs clarifies each defect in isolation; lining up the exact same moments side by side makes cross-run patterns unmistakable. @sec-visual presents three aligned photographic plates (click any plate to enlarge).
+
+## 5. Visual comparison {#sec-visual}
+
+Three aligned plates capture the decisive moments across all three runs: wardrobe and hero props (@sec-vis-wardrobe), the shared `CAM 07` breakdown (@sec-vis-cam07), and the free-hand glasses fix (@sec-vis-glasses).
+
+### 5.1 Wardrobe & props {#sec-vis-wardrobe}
+
+@fig-wardrobe-props contrasts establishing two-shots (`CAM 05`, top row) against trunk-loading hero props (`CAM 08`, bottom row) — compare the coats in `test-01` and `test-03` directly against the input portraits in @fig-inputs. Notice that even in `test-02`, where every scripted surface stays pristine and blank, parked sedans still display real brand emblems — showing how strongly real-world vehicle [latent priors]{term="latent_priors"} resist blanking.
+
+::: {.column-page}
+
+::: {#fig-wardrobe-props .eval-plate}
+![Six-panel grid comparing test-01, test-02, and test-03 at CAM 05 establishing two-shots and CAM 08 ending prop frames.](assets/grocery-run/comparison-wardrobe-props.jpg)
+
+Establishing wardrobe (`CAM 05`, top row) and trunk-loading hero props (`CAM 08`, bottom row). Top: both bleed in `test-01`, both stay clean in `test-02`, and Robert reverts to his tan coat while Mark wears a baseball cap in `test-03`. Bottom: `"OASF 6ALNK"` (`test-01`), blank cream carton (`test-02`), and bakery gable box with two baguettes (`test-03`).
+:::
+
+:::
+
+### 5.2 CAM 07 montage {#sec-vis-cam07}
+
+@fig-cam07 lines up the comedic centerpiece. Comparing Row 1 against Rows 2 and 3 exposes the central puzzle of this study: **two different model/resolution tiers (`2.6 720p` and `2.5 480p`) both dropped `"Camera."` when given the expanded `CAM 07` wording.**
+
+::: {.column-page}
+
+::: {#fig-cam07 .eval-plate}
+![Nine-panel comparison grid showing the CAM 07 pose sequence across test-01, test-02, and test-03.](assets/grocery-run/comparison-cam07-poses.jpg)
+
+The `CAM 07` pose sequence (`Camera / Action / Sound`). Row 1 (`test-01`) hits all three poses in order despite coat and storefront bleed. Row 2 (`test-02`) drops `"Camera."`, puts the eye-frame L-hand on `"Sound!"`, and spills `"Three."` off-screen over Robert. Row 3 (`test-03`) drops `"Camera."`, shows a downward claw on `"Action."`, and cuts immediately back to Robert.
+:::
+
+:::
+
+### 5.3 Glasses handedness {#sec-vis-glasses}
+
+Not every defect is a model ceiling. @fig-glasses shows one edit that worked cleanly across runs: separating a facial gesture from a held prop removed the unintended middle finger completely (compare `test-01` against `test-02` and `test-03`).
+
+::: {.column-page}
+
+::: {#fig-glasses .eval-plate}
+![Three-panel comparison of Robert adjusting his glasses in test-01, test-02, and test-03.](assets/grocery-run/comparison-glasses-nudge.jpg)
+
+Handedness fix inside `CAM 06`. Using the fob-holding right hand yields an unintended middle finger with two dangling fobs (`test-01`). Reassigning the gesture to the free left hand resolves it cleanly (`test-02`) and keeps the correct hand in `test-03` (though holding the fingertip pressed against the lens corner).
+:::
+
+:::
+
+Visual plates show *what* changed on screen; @sec-quant quantifies *how much*, *when* along the timeline, and *how confidently* **Gemini Decision 2** scored each run — with interactive filtering and moment-level inspection.
+
+## 6. Quantitative results {#sec-quant}
+
+All `431` automated checks and `15` rubric scorecards appear below as five colorblind-safe figures (Okabe–Ito palette paired with distinct hatch/dot textures and marker shapes). Use the filter bar — or click any SVG legend — to spotlight one run across all charts simultaneously; hover any mark for exact values.
+
+```{=html}
+<div class="ev-filter-bar" role="group" aria-label="Filter charts by run">
+  <span class="ev-filter-label">Spotlight run:</span>
+  <button type="button" class="ev-filter-btn is-active" data-ev-filter="all" aria-pressed="true">All</button>
+  <button type="button" class="ev-filter-btn" data-ev-filter="test-01" aria-pressed="false"><span class="eval-series-swatch eval-swatch-t1"></span>test-01</button>
+  <button type="button" class="ev-filter-btn" data-ev-filter="test-02" aria-pressed="false"><span class="eval-series-swatch eval-swatch-t2"></span>test-02</button>
+  <button type="button" class="ev-filter-btn" data-ev-filter="test-03" aria-pressed="false"><span class="eval-series-swatch eval-swatch-t3"></span>test-03</button>
+</div>
+```
+
+### 6.1 Category & scorecard {#sec-quant-cat}
+
+@fig-categories compares mean `noul` probabilities across all eight `cinema_v1` categories. Notice the structural split: `AUDIO`, `LINK`, and `OTHER` cluster tightly (`65–81%`), whereas `aesthetic` swings **50.3 percentage points** — from `86.9%` (`test-02`) down to `36.6%` (`test-03`).
+
+::: {#fig-categories .eval-figure}
+```{=html}
+<svg class="ev-svg" data-chart="categories" viewBox="0 0 880 462" role="img" aria-label="Colorblind-safe grouped bar chart comparing eight category averages across test-01, test-02, test-03.">
+  <defs>
+    <pattern id="f4-p1" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="6" fill="var(--ev-t1)" fill-opacity="0.92"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="var(--bs-body-bg, #ffffff)" stroke-opacity="0.35" stroke-width="2"/>
+    </pattern>
+    <pattern id="f4-p3" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="var(--ev-t3)" fill-opacity="0.88"/>
+      <circle cx="3" cy="3" r="1.2" fill="var(--bs-body-bg, #ffffff)" fill-opacity="0.48"/>
+    </pattern>
+  </defs>
+  <text x="18" y="25" class="eval-svg-title">Category adherence profile across runs</text>
+  <text x="18" y="43" class="eval-svg-sub">Mean calibrated noul probability (0–100%). Hover bars for exact values; click legend to isolate a run. Dashed line = 70% pass cutoff.</text>
+  <g class="ev-legend-item" data-run-toggle="test-01" tabindex="0" role="button" aria-label="Toggle highlight for test-01">
+    <rect x="530" y="14" width="14" height="10" rx="2" fill="url(#f4-p1)"/>
+    <text x="549" y="23" class="eval-svg-legend">test-01 (hatched)</text>
+  </g>
+  <g class="ev-legend-item" data-run-toggle="test-02" tabindex="0" role="button" aria-label="Toggle highlight for test-02">
+    <rect x="656" y="14" width="14" height="10" rx="2" fill="var(--ev-t2)"/>
+    <text x="675" y="23" class="eval-svg-legend">test-02 (solid)</text>
+  </g>
+  <g class="ev-legend-item" data-run-toggle="test-03" tabindex="0" role="button" aria-label="Toggle highlight for test-03">
+    <rect x="770" y="14" width="14" height="10" rx="2" fill="url(#f4-p3)"/>
+    <text x="789" y="23" class="eval-svg-legend">test-03 (dotted)</text>
+  </g>
+  <line x1="128.0" y1="64" x2="128.0" y2="432" class="eval-svg-grid"/>
+  <text x="128.0" y="449" text-anchor="middle" class="eval-svg-muted">0%</text>
+  <line x1="301.0" y1="64" x2="301.0" y2="432" class="eval-svg-grid"/>
+  <text x="301.0" y="449" text-anchor="middle" class="eval-svg-muted">25%</text>
+  <line x1="474.0" y1="64" x2="474.0" y2="432" class="eval-svg-grid"/>
+  <text x="474.0" y="449" text-anchor="middle" class="eval-svg-muted">50%</text>
+  <line x1="612.4" y1="64" x2="612.4" y2="432" class="eval-svg-grid" stroke-dasharray="5 3" style="stroke:var(--ev-pass);stroke-opacity:0.85;stroke-width:1.6"/>
+  <text x="612.4" y="449" text-anchor="middle" class="eval-svg-muted" style="fill:var(--ev-pass);font-weight:700">70%</text>
+  <line x1="820.0" y1="64" x2="820.0" y2="432" class="eval-svg-grid"/>
+  <text x="820.0" y="449" text-anchor="middle" class="eval-svg-muted">100%</text>
+  <text x="116" y="94" text-anchor="end" class="eval-svg-label">Aesthetic</text>
+  <g class="ev-datum" data-run="test-01" data-tip="test-01 · Aesthetic: 41.9% (Partial)" tabindex="0">
+    <rect x="128" y="74" width="289.9" height="10" rx="2" fill="url(#f4-p1)"/>
+    <text x="423.9" y="83" class="eval-svg-mono" style="font-size:9.5px">42%</text>
+  </g>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02 · Aesthetic: 86.9% (Pass)" tabindex="0">
+    <rect x="128" y="86.5" width="601.5" height="10" rx="2" fill="var(--ev-t2)"/>
+    <text x="735.5" y="95.5" class="eval-svg-mono" style="font-size:9.5px">87%</text>
+  </g>
+  <g class="ev-datum" data-run="test-03" data-tip="test-03 · Aesthetic: 36.6% (Fail)" tabindex="0">
+    <rect x="128" y="99" width="253.3" height="10" rx="2" fill="url(#f4-p3)"/>
+    <text x="387.3" y="108" class="eval-svg-mono" style="font-size:9.5px">37%</text>
+  </g>
+  <text x="116" y="138" text-anchor="end" class="eval-svg-label">Consistency</text>
+  <g class="ev-datum" data-run="test-01" data-tip="test-01 · Consistency: 40.6% (Partial)" tabindex="0">
+    <rect x="128" y="118" width="280.6" height="10" rx="2" fill="url(#f4-p1)"/>
+    <text x="414.6" y="127" class="eval-svg-mono" style="font-size:9.5px">41%</text>
+  </g>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02 · Consistency: 84.9% (Pass)" tabindex="0">
+    <rect x="128" y="130.5" width="587.8" height="10" rx="2" fill="var(--ev-t2)"/>
+    <text x="721.8" y="139.5" class="eval-svg-mono" style="font-size:9.5px">85%</text>
+  </g>
+  <g class="ev-datum" data-run="test-03" data-tip="test-03 · Consistency: 53.1% (Partial)" tabindex="0">
+    <rect x="128" y="143" width="367.6" height="10" rx="2" fill="url(#f4-p3)"/>
+    <text x="501.6" y="152" class="eval-svg-mono" style="font-size:9.5px">53%</text>
+  </g>
+  <text x="116" y="182" text-anchor="end" class="eval-svg-label">Logic rules</text>
+  <g class="ev-datum" data-run="test-01" data-tip="test-01 · Logic rules: 30.8% (Fail)" tabindex="0">
+    <rect x="128" y="162" width="213.2" height="10" rx="2" fill="url(#f4-p1)"/>
+    <text x="347.2" y="171" class="eval-svg-mono" style="font-size:9.5px">31%</text>
+  </g>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02 · Logic rules: 63.9% (Partial)" tabindex="0">
+    <rect x="128" y="174.5" width="442.2" height="10" rx="2" fill="var(--ev-t2)"/>
+    <text x="576.2" y="183.5" class="eval-svg-mono" style="font-size:9.5px">64%</text>
+  </g>
+  <g class="ev-datum" data-run="test-03" data-tip="test-03 · Logic rules: 52.4% (Partial)" tabindex="0">
+    <rect x="128" y="187" width="362.5" height="10" rx="2" fill="url(#f4-p3)"/>
+    <text x="496.5" y="196" class="eval-svg-mono" style="font-size:9.5px">52%</text>
+  </g>
+  <text x="116" y="226" text-anchor="end" class="eval-svg-label">ACT (Action)</text>
+  <g class="ev-datum" data-run="test-01" data-tip="test-01 · ACT (Action): 53.6% (Partial)" tabindex="0">
+    <rect x="128" y="206" width="370.8" height="10" rx="2" fill="url(#f4-p1)"/>
+    <text x="504.8" y="215" class="eval-svg-mono" style="font-size:9.5px">54%</text>
+  </g>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02 · ACT (Action): 70.8% (Pass)" tabindex="0">
+    <rect x="128" y="218.5" width="489.9" height="10" rx="2" fill="var(--ev-t2)"/>
+    <text x="623.9" y="227.5" class="eval-svg-mono" style="font-size:9.5px">71%</text>
+  </g>
+  <g class="ev-datum" data-run="test-03" data-tip="test-03 · ACT (Action): 60.5% (Partial)" tabindex="0">
+    <rect x="128" y="231" width="418.5" height="10" rx="2" fill="url(#f4-p3)"/>
+    <text x="552.5" y="240" class="eval-svg-mono" style="font-size:9.5px">60%</text>
+  </g>
+  <text x="116" y="270" text-anchor="end" class="eval-svg-label">CAM (Camera)</text>
+  <g class="ev-datum" data-run="test-01" data-tip="test-01 · CAM (Camera): 59.5% (Partial)" tabindex="0">
+    <rect x="128" y="250" width="411.4" height="10" rx="2" fill="url(#f4-p1)"/>
+    <text x="545.4" y="259" class="eval-svg-mono" style="font-size:9.5px">59%</text>
+  </g>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02 · CAM (Camera): 79.2% (Pass)" tabindex="0">
+    <rect x="128" y="262.5" width="547.8" height="10" rx="2" fill="var(--ev-t2)"/>
+    <text x="681.8" y="271.5" class="eval-svg-mono" style="font-size:9.5px">79%</text>
+  </g>
+  <g class="ev-datum" data-run="test-03" data-tip="test-03 · CAM (Camera): 81.1% (Pass)" tabindex="0">
+    <rect x="128" y="275" width="560.9" height="10" rx="2" fill="url(#f4-p3)"/>
+    <text x="694.9" y="284" class="eval-svg-mono" style="font-size:9.5px">81%</text>
+  </g>
+  <text x="116" y="314" text-anchor="end" class="eval-svg-label">OTHER ([EDIT])</text>
+  <g class="ev-datum" data-run="test-01" data-tip="test-01 · OTHER ([EDIT]): 65.4% (Partial)" tabindex="0">
+    <rect x="128" y="294" width="452.5" height="10" rx="2" fill="url(#f4-p1)"/>
+    <text x="586.5" y="303" class="eval-svg-mono" style="font-size:9.5px">65%</text>
+  </g>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02 · OTHER ([EDIT]): 78.9% (Pass)" tabindex="0">
+    <rect x="128" y="306.5" width="546.0" height="10" rx="2" fill="var(--ev-t2)"/>
+    <text x="680.0" y="315.5" class="eval-svg-mono" style="font-size:9.5px">79%</text>
+  </g>
+  <g class="ev-datum" data-run="test-03" data-tip="test-03 · OTHER ([EDIT]): 77.8% (Pass)" tabindex="0">
+    <rect x="128" y="319" width="538.6" height="10" rx="2" fill="url(#f4-p3)"/>
+    <text x="672.6" y="328" class="eval-svg-mono" style="font-size:9.5px">78%</text>
+  </g>
+  <text x="116" y="358" text-anchor="end" class="eval-svg-label">LINK (Cuts)</text>
+  <g class="ev-datum" data-run="test-01" data-tip="test-01 · LINK (Cuts): 76.1% (Pass)" tabindex="0">
+    <rect x="128" y="338" width="526.7" height="10" rx="2" fill="url(#f4-p1)"/>
+    <text x="660.7" y="347" class="eval-svg-mono" style="font-size:9.5px">76%</text>
+  </g>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02 · LINK (Cuts): 80.0% (Pass)" tabindex="0">
+    <rect x="128" y="350.5" width="553.7" height="10" rx="2" fill="var(--ev-t2)"/>
+    <text x="687.7" y="359.5" class="eval-svg-mono" style="font-size:9.5px">80%</text>
+  </g>
+  <g class="ev-datum" data-run="test-03" data-tip="test-03 · LINK (Cuts): 79.0% (Pass)" tabindex="0">
+    <rect x="128" y="363" width="546.6" height="10" rx="2" fill="url(#f4-p3)"/>
+    <text x="680.6" y="372" class="eval-svg-mono" style="font-size:9.5px">79%</text>
+  </g>
+  <text x="116" y="402" text-anchor="end" class="eval-svg-label">AUDIO</text>
+  <g class="ev-datum" data-run="test-01" data-tip="test-01 · AUDIO: 78.7% (Pass)" tabindex="0">
+    <rect x="128" y="382" width="544.7" height="10" rx="2" fill="url(#f4-p1)"/>
+    <text x="678.7" y="391" class="eval-svg-mono" style="font-size:9.5px">79%</text>
+  </g>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02 · AUDIO: 80.4% (Pass)" tabindex="0">
+    <rect x="128" y="394.5" width="556.2" height="10" rx="2" fill="var(--ev-t2)"/>
+    <text x="690.2" y="403.5" class="eval-svg-mono" style="font-size:9.5px">80%</text>
+  </g>
+  <g class="ev-datum" data-run="test-03" data-tip="test-03 · AUDIO: 79.2% (Pass)" tabindex="0">
+    <rect x="128" y="407" width="548.1" height="10" rx="2" fill="url(#f4-p3)"/>
+    <text x="682.1" y="416" class="eval-svg-mono" style="font-size:9.5px">79%</text>
+  </g>
+</svg>
+```
+
+Category-level averages from **Gemini Decision 2** (`cinema_v1`). `test-02` clears the `70%` pass line in seven of eight categories — lagging only on `logic` (`63.9%`) due to parked car emblems.
+:::
+
+@fig-scorecards translates the five holistic `0–3` rubric scorecards into a shape-encoded dot plot, replacing a raw decimal table. Again, *Audio & Dialogue* barely shifts (`2.05–2.21`), while *Aesthetic Consistency* spans nearly half the entire rubric scale (`1.02 → 2.47 → 1.42`).
+
+::: {#fig-scorecards .eval-figure}
+```{=html}
+<svg class="ev-svg" data-chart="scorecards" viewBox="0 0 880 334" role="img" aria-label="Colorblind-safe dot plot comparing five rubric scorecards on a 0 to 3 scale across all runs.">
+  <text x="18" y="25" class="eval-svg-title">Holistic rubric scorecards (0–3 scale)</text>
+  <text x="18" y="43" class="eval-svg-sub">0 = absent/broken · 1 = major flaws · 2 = mostly solid · 3 = faithful throughout. Hover markers for exact values.</text>
+  <g class="ev-legend-item" data-run-toggle="test-01" tabindex="0" role="button">
+    <circle cx="572" cy="19" r="5.5" fill="var(--ev-t1)"/>
+    <text x="583" y="23" class="eval-svg-legend">test-01 (●)</text>
+  </g>
+  <g class="ev-legend-item" data-run-toggle="test-02" tabindex="0" role="button">
+    <rect x="664" y="13.5" width="11" height="11" rx="1.5" fill="var(--ev-t2)"/>
+    <text x="681" y="23" class="eval-svg-legend">test-02 (■)</text>
+  </g>
+  <g class="ev-legend-item" data-run-toggle="test-03" tabindex="0" role="button">
+    <polygon points="769,13 775.5,25 762.5,25" fill="var(--ev-t3)"/>
+    <text x="781" y="23" class="eval-svg-legend">test-03 (▲)</text>
+  </g>
+  <line x1="185.0" y1="66" x2="185.0" y2="304" class="eval-svg-grid" style="stroke-width:1.25"/>
+  <text x="185.0" y="321" text-anchor="middle" class="eval-svg-muted" style="font-weight:600">0.0</text>
+  <line x1="292.8" y1="66" x2="292.8" y2="304" class="eval-svg-grid" stroke-dasharray="2 3"/>
+  <line x1="400.7" y1="66" x2="400.7" y2="304" class="eval-svg-grid" style="stroke-width:1.25"/>
+  <text x="400.7" y="321" text-anchor="middle" class="eval-svg-muted" style="font-weight:600">1.0</text>
+  <line x1="508.5" y1="66" x2="508.5" y2="304" class="eval-svg-grid" stroke-dasharray="2 3"/>
+  <line x1="616.3" y1="66" x2="616.3" y2="304" class="eval-svg-grid" style="stroke-width:1.25"/>
+  <text x="616.3" y="321" text-anchor="middle" class="eval-svg-muted" style="font-weight:600">2.0</text>
+  <line x1="724.2" y1="66" x2="724.2" y2="304" class="eval-svg-grid" stroke-dasharray="2 3"/>
+  <line x1="832.0" y1="66" x2="832.0" y2="304" class="eval-svg-grid" style="stroke-width:1.25"/>
+  <text x="832.0" y="321" text-anchor="middle" class="eval-svg-muted" style="font-weight:600">3.0</text>
+  <text x="171" y="98" text-anchor="end" class="eval-svg-label">Overall Adherence</text>
+  <line x1="511.7" y1="94" x2="614.5" y2="94" stroke="var(--ev-muted)" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round"/>
+  <g class="ev-datum" data-run="test-01" data-tip="test-01 · Overall Adherence: 1.51 / 3.00" tabindex="0">
+    <circle cx="511.7" cy="94" r="6" fill="var(--ev-t1)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.4"/>
+    <text x="511.7" y="83" text-anchor="middle" class="eval-svg-mono" style="font-size:8.8px;fill:var(--ev-t1)">1.51</text>
+  </g>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02 · Overall Adherence: 1.99 / 3.00" tabindex="0">
+    <rect x="609.0" y="88.5" width="11" height="11" rx="1.5" fill="var(--ev-t2)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.4"/>
+    <text x="623.5" y="97.5" text-anchor="start" class="eval-svg-mono" style="font-size:8.8px;font-weight:700;fill:var(--ev-t2)">1.99</text>
+  </g>
+  <g class="ev-datum" data-run="test-03" data-tip="test-03 · Overall Adherence: 1.68 / 3.00" tabindex="0">
+    <polygon points="547.8,87.5 554.3,99.5 541.3,99.5" fill="var(--ev-t3)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.4"/>
+    <text x="547.8" y="111.5" text-anchor="middle" class="eval-svg-mono" style="font-size:8.8px;fill:var(--ev-t3)">1.68</text>
+  </g>
+  <text x="171" y="142" text-anchor="end" class="eval-svg-label">Aesthetic Consistency</text>
+  <line x1="405.4" y1="138" x2="718.1" y2="138" stroke="var(--ev-muted)" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round"/>
+  <g class="ev-datum" data-run="test-01" data-tip="test-01 · Aesthetic Consistency: 1.02 / 3.00" tabindex="0">
+    <circle cx="405.4" cy="138" r="6" fill="var(--ev-t1)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.4"/>
+    <text x="405.4" y="127" text-anchor="middle" class="eval-svg-mono" style="font-size:8.8px;fill:var(--ev-t1)">1.02</text>
+  </g>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02 · Aesthetic Consistency: 2.47 / 3.00" tabindex="0">
+    <rect x="712.6" y="132.5" width="11" height="11" rx="1.5" fill="var(--ev-t2)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.4"/>
+    <text x="727.1" y="141.5" text-anchor="start" class="eval-svg-mono" style="font-size:8.8px;font-weight:700;fill:var(--ev-t2)">2.47</text>
+  </g>
+  <g class="ev-datum" data-run="test-03" data-tip="test-03 · Aesthetic Consistency: 1.42 / 3.00" tabindex="0">
+    <polygon points="491.5,131.5 498.0,143.5 485.0,143.5" fill="var(--ev-t3)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.4"/>
+    <text x="491.5" y="155.5" text-anchor="middle" class="eval-svg-mono" style="font-size:8.8px;fill:var(--ev-t3)">1.42</text>
+  </g>
+  <text x="171" y="186" text-anchor="end" class="eval-svg-label">Camera &amp; Continuity</text>
+  <line x1="409.9" y1="182" x2="511.0" y2="182" stroke="var(--ev-muted)" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round"/>
+  <g class="ev-datum" data-run="test-01" data-tip="test-01 · Camera &amp; Continuity: 1.04 / 3.00" tabindex="0">
+    <circle cx="409.9" cy="182" r="6" fill="var(--ev-t1)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.4"/>
+    <text x="409.9" y="171" text-anchor="middle" class="eval-svg-mono" style="font-size:8.8px;fill:var(--ev-t1)">1.04</text>
+  </g>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02 · Camera &amp; Continuity: 1.51 / 3.00" tabindex="0">
+    <rect x="505.5" y="176.5" width="11" height="11" rx="1.5" fill="var(--ev-t2)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.4"/>
+    <text x="520.0" y="185.5" text-anchor="start" class="eval-svg-mono" style="font-size:8.8px;font-weight:700;fill:var(--ev-t2)">1.51</text>
+  </g>
+  <g class="ev-datum" data-run="test-03" data-tip="test-03 · Camera &amp; Continuity: 1.43 / 3.00" tabindex="0">
+    <polygon points="494.2,175.5 500.7,187.5 487.7,187.5" fill="var(--ev-t3)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.4"/>
+    <text x="494.2" y="199.5" text-anchor="middle" class="eval-svg-mono" style="font-size:8.8px;fill:var(--ev-t3)">1.43</text>
+  </g>
+  <text x="171" y="230" text-anchor="end" class="eval-svg-label">Action &amp; Chronology</text>
+  <line x1="525.0" y1="226" x2="588.3" y2="226" stroke="var(--ev-muted)" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round"/>
+  <g class="ev-datum" data-run="test-01" data-tip="test-01 · Action &amp; Chronology: 1.58 / 3.00" tabindex="0">
+    <circle cx="525.0" cy="226" r="6" fill="var(--ev-t1)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.4"/>
+    <text x="525.0" y="215" text-anchor="middle" class="eval-svg-mono" style="font-size:8.8px;fill:var(--ev-t1)">1.58</text>
+  </g>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02 · Action &amp; Chronology: 1.87 / 3.00" tabindex="0">
+    <rect x="582.8" y="220.5" width="11" height="11" rx="1.5" fill="var(--ev-t2)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.4"/>
+    <text x="597.3" y="229.5" text-anchor="start" class="eval-svg-mono" style="font-size:8.8px;font-weight:700;fill:var(--ev-t2)">1.87</text>
+  </g>
+  <g class="ev-datum" data-run="test-03" data-tip="test-03 · Action &amp; Chronology: 1.62 / 3.00" tabindex="0">
+    <polygon points="534.6,219.5 541.1,231.5 528.1,231.5" fill="var(--ev-t3)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.4"/>
+    <text x="534.6" y="243.5" text-anchor="middle" class="eval-svg-mono" style="font-size:8.8px;fill:var(--ev-t3)">1.62</text>
+  </g>
+  <text x="171" y="274" text-anchor="end" class="eval-svg-label">Audio &amp; Dialogue</text>
+  <line x1="626.6" y1="270" x2="661.9" y2="270" stroke="var(--ev-muted)" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round"/>
+  <g class="ev-datum" data-run="test-01" data-tip="test-01 · Audio &amp; Dialogue: 2.08 / 3.00" tabindex="0">
+    <circle cx="633.4" cy="270" r="6" fill="var(--ev-t1)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.4"/>
+    <text x="633.4" y="259" text-anchor="middle" class="eval-svg-mono" style="font-size:8.8px;fill:var(--ev-t1)">2.08</text>
+  </g>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02 · Audio &amp; Dialogue: 2.21 / 3.00" tabindex="0">
+    <rect x="656.4" y="264.5" width="11" height="11" rx="1.5" fill="var(--ev-t2)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.4"/>
+    <text x="670.9" y="273.5" text-anchor="start" class="eval-svg-mono" style="font-size:8.8px;font-weight:700;fill:var(--ev-t2)">2.21</text>
+  </g>
+  <g class="ev-datum" data-run="test-03" data-tip="test-03 · Audio &amp; Dialogue: 2.05 / 3.00" tabindex="0">
+    <polygon points="626.6,263.5 633.1,275.5 620.1,275.5" fill="var(--ev-t3)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.4"/>
+    <text x="626.6" y="287.5" text-anchor="middle" class="eval-svg-mono" style="font-size:8.8px;fill:var(--ev-t3)">2.05</text>
+  </g>
+</svg>
+```
+
+Five holistic rubric scorecards (`0–3` scale, generated via `tools/eval-charts.mjs`). Distinct shapes keep every run distinguishable in grayscale.
+:::
+
+### 6.2 Character split {#sec-quant-char}
+
+Why did `test-03` score *below* `test-01` on `aesthetic` in @fig-categories? @fig-characters exposes the exact flip: portrait-outerwear bleed **switched actors** between the two `Seedance 2.5 480p` runs — **Mark** collapsed in `test-01` (`28.5%`), while **Robert** collapsed in `test-03` (`12.0%`) despite identical `[REFERENCES]` wording to `test-02` (`96.8% / 96.4%`).
+
+::: {#fig-characters .eval-figure}
+```{=html}
+<svg class="ev-svg" data-chart="characters" viewBox="0 0 880 240" role="img" aria-label="Colorblind-safe dumbbell chart comparing Mark and Robert consistency scores across runs.">
+  <text x="18" y="25" class="eval-svg-title">Character consistency split: Mark vs. Robert</text>
+  <text x="18" y="43" class="eval-svg-sub">Cross-cut face and wardrobe adherence (noul, 0–100%). Dashed line marks the 70% pass cutoff.</text>
+  <circle cx="635" cy="19" r="5.5" fill="var(--ev-t2)"/>
+  <text x="646" y="23" class="eval-svg-legend">Mark (@image1, ●)</text>
+  <rect x="758" y="13.5" width="11" height="11" rx="1.5" fill="var(--ev-t1)"/>
+  <text x="774" y="23" class="eval-svg-legend">Robert (@image2, ■)</text>
+  <line x1="210.0" y1="62" x2="210.0" y2="212" class="eval-svg-grid"/>
+  <text x="210.0" y="229" text-anchor="middle" class="eval-svg-muted">0%</text>
+  <line x1="360.0" y1="62" x2="360.0" y2="212" class="eval-svg-grid"/>
+  <text x="360.0" y="229" text-anchor="middle" class="eval-svg-muted">25%</text>
+  <line x1="510.0" y1="62" x2="510.0" y2="212" class="eval-svg-grid"/>
+  <text x="510.0" y="229" text-anchor="middle" class="eval-svg-muted">50%</text>
+  <line x1="630.0" y1="62" x2="630.0" y2="212" class="eval-svg-grid" stroke-dasharray="5 3" style="stroke:var(--ev-pass);stroke-opacity:0.85;stroke-width:1.6"/>
+  <text x="630.0" y="229" text-anchor="middle" class="eval-svg-muted" style="fill:var(--ev-pass);font-weight:700">70%</text>
+  <line x1="810.0" y1="62" x2="810.0" y2="212" class="eval-svg-grid"/>
+  <text x="810.0" y="229" text-anchor="middle" class="eval-svg-muted">100%</text>
+  <g class="ev-datum" data-run="test-01" data-tip="test-01: Mark 28.5% vs. Robert 76.4% (gap 47.9%)" tabindex="0">
+    <text x="196" y="95" text-anchor="end" class="eval-svg-label">test-01 · 2.5 480p (no REF)</text>
+    <line x1="381.0" y1="91" x2="668.6" y2="91" stroke="var(--ev-muted)" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="381.0" cy="91" r="6.8" fill="var(--ev-t2)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.5"/>
+    <rect x="662.4" y="84.8" width="12.4" height="12.4" rx="2" fill="var(--ev-t1)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.5"/>
+    <text x="369.0" y="94.5" text-anchor="end" class="eval-svg-mono" style="font-size:9.8px;fill:var(--ev-t2)">M 28.5%</text>
+    <text x="680.6" y="94.5" text-anchor="start" class="eval-svg-mono" style="font-size:9.8px;fill:var(--ev-t1)">R 76.4%</text>
+  </g>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02: Mark 96.8% vs. Robert 96.4% (gap 0.4%)" tabindex="0">
+    <text x="196" y="141" text-anchor="end" class="eval-svg-label">test-02 · 2.6 720p (REF)</text>
+    <line x1="788.3" y1="137" x2="790.8" y2="137" stroke="var(--ev-muted)" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="790.8" cy="137" r="6.8" fill="var(--ev-t2)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.5"/>
+    <rect x="782.1" y="130.8" width="12.4" height="12.4" rx="2" fill="var(--ev-t1)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.5"/>
+    <text x="780.8" y="126" text-anchor="end" class="eval-svg-mono" style="font-size:9.8px;fill:var(--ev-t2)">M 96.8%</text>
+    <text x="790.3" y="126" text-anchor="start" class="eval-svg-mono" style="font-size:9.8px;fill:var(--ev-t1)">R 96.4%</text>
+  </g>
+  <g class="ev-datum" data-run="test-03" data-tip="test-03: Mark 76.8% vs. Robert 12.0% (gap 64.8%)" tabindex="0">
+    <text x="196" y="187" text-anchor="end" class="eval-svg-label">test-03 · 2.5 480p (REF)</text>
+    <line x1="282.1" y1="183" x2="671.1" y2="183" stroke="var(--ev-muted)" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="671.1" cy="183" r="6.8" fill="var(--ev-t2)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.5"/>
+    <rect x="275.9" y="176.8" width="12.4" height="12.4" rx="2" fill="var(--ev-t1)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.5"/>
+    <text x="683.1" y="186.5" text-anchor="start" class="eval-svg-mono" style="font-size:9.8px;fill:var(--ev-t2)">M 76.8%</text>
+    <text x="270.1" y="186.5" text-anchor="end" class="eval-svg-mono" style="font-size:9.8px;fill:var(--ev-t1)">R 12.0%</text>
+  </g>
+</svg>
+```
+
+Cross-cut identity and wardrobe consistency comparing Mark (`●`) and Robert (`■`). Notice the dramatic widening between the two `480p` runs versus tight agreement on `720p`.
+:::
+
+### 6.3 Timeline health {#sec-quant-time}
+
+@fig-moments moves from *who* broke to *when*. **Click or press Enter on any Macro-State tile** to inspect its pass/partial/fail counts and the exact failed cues beneath the chart.
+
+::: {#fig-moments .eval-figure}
+```{=html}
+<svg class="ev-svg" data-chart="moments" viewBox="0 0 880 286" role="img" aria-label="Interactive colorblind-safe moment-by-moment heatmap. Click any Macro-State tile to inspect failed cues.">
+  <text x="18" y="25" class="eval-svg-title">Moment-by-moment health heatmap (click any tile to inspect)</text>
+  <text x="18" y="43" class="eval-svg-sub">Mean item noul per Execution line. Blue ● ≥70% · Amber ▲ 40–69% · Vermilion × &lt;40%. Dashed outline marks CAM 07.</text>
+  <rect x="590" y="13" width="12" height="12" rx="2" fill="var(--ev-pass)" fill-opacity="0.45"/>
+  <text x="606" y="23" class="eval-svg-legend">● Pass (≥70%)</text>
+  <rect x="692" y="13" width="12" height="12" rx="2" fill="var(--ev-partial)" fill-opacity="0.5"/>
+  <text x="708" y="23" class="eval-svg-legend">▲ Partial</text>
+  <rect x="776" y="13" width="12" height="12" rx="2" fill="var(--ev-fail)" fill-opacity="0.72"/>
+  <text x="792" y="23" class="eval-svg-legend">× Fail</text>
+  <text x="92" y="95" text-anchor="end" class="eval-svg-label" style="font-weight:700">test-01</text>
+  <text x="92" y="109" text-anchor="end" class="eval-svg-muted">12 lines</text>
+  <g class="ev-datum ev-moment-tile" data-run="test-01" data-tip="test-01 · S1: 67.5% (Partial) — 2 failed / 14 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-01&quot;,&quot;s&quot;:1,&quot;avg&quot;:&quot;67.5%&quot;,&quot;status&quot;:&quot;Partial&quot;,&quot;sym&quot;:&quot;▲&quot;,&quot;inCam07&quot;:false,&quot;total&quot;:14,&quot;passes&quot;:6,&quot;partials&quot;:6,&quot;fails&quot;:[{&quot;category&quot;:&quot;AUDIO&quot;,&quot;label&quot;:&quot;Cue: soft nylon swish&quot;,&quot;noul&quot;:0.338},{&quot;category&quot;:&quot;OTHER&quot;,&quot;label&quot;:&quot;[EDIT] hard cut into moving side-angle coverage&quot;,&quot;noul&quot;:0.267}]}" tabindex="0" role="button" aria-label="test-01 · S1: 67.5% (Partial) — 2 failed / 14 checks (click for details)">
+    <rect x="105.8" y="78" width="43.8" height="38" rx="4" fill="var(--ev-partial)" fill-opacity="0.30" stroke="var(--ev-border)" stroke-width="0.8"/>
+    <text x="127.7" y="90.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S1</text>
+    <text x="127.7" y="103" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">68</text>
+    <text x="127.7" y="112.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">▲</text>
+  </g>
+  <g class="ev-datum ev-moment-tile" data-run="test-01" data-tip="test-01 · S2: 72.0% (Pass) — 1 failed / 8 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-01&quot;,&quot;s&quot;:2,&quot;avg&quot;:&quot;72.0%&quot;,&quot;status&quot;:&quot;Pass&quot;,&quot;sym&quot;:&quot;●&quot;,&quot;inCam07&quot;:false,&quot;total&quot;:8,&quot;passes&quot;:5,&quot;partials&quot;:2,&quot;fails&quot;:[{&quot;category&quot;:&quot;OTHER&quot;,&quot;label&quot;:&quot;[EDIT] clean dialogue cut on Robert's blink&quot;,&quot;noul&quot;:0.349}]}" tabindex="0" role="button" aria-label="test-01 · S2: 72.0% (Pass) — 1 failed / 8 checks (click for details)">
+    <rect x="153.2" y="78" width="43.8" height="38" rx="4" fill="var(--ev-pass)" fill-opacity="0.22" stroke="var(--ev-border)" stroke-width="0.8"/>
+    <text x="175.1" y="90.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S2</text>
+    <text x="175.1" y="103" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">72</text>
+    <text x="175.1" y="112.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">●</text>
+  </g>
+  <g class="ev-datum ev-moment-tile" data-run="test-01" data-tip="test-01 · S3: 64.3% (Partial) — 3 failed / 10 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-01&quot;,&quot;s&quot;:3,&quot;avg&quot;:&quot;64.3%&quot;,&quot;status&quot;:&quot;Partial&quot;,&quot;sym&quot;:&quot;▲&quot;,&quot;inCam07&quot;:false,&quot;total&quot;:10,&quot;passes&quot;:6,&quot;partials&quot;:1,&quot;fails&quot;:[{&quot;category&quot;:&quot;CAM&quot;,&quot;label&quot;:&quot;Camera Setup 6 (CUT)&quot;,&quot;noul&quot;:0.157},{&quot;category&quot;:&quot;AUDIO&quot;,&quot;label&quot;:&quot;Speaker: Mark (off-screen)&quot;,&quot;noul&quot;:0.078},{&quot;category&quot;:&quot;ACT&quot;,&quot;label&quot;:&quot;Robert's brows lift slightly in dry patience, his eyes dipping once toward his sneakers before locking straight ahead with a flat mouth&quot;,&quot;noul&quot;:0.271}]}" tabindex="0" role="button" aria-label="test-01 · S3: 64.3% (Partial) — 3 failed / 10 checks (click for details)">
+    <rect x="200.6" y="78" width="43.8" height="38" rx="4" fill="var(--ev-partial)" fill-opacity="0.33" stroke="var(--ev-border)" stroke-width="0.8"/>
+    <text x="222.4" y="90.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S3</text>
+    <text x="222.4" y="103" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">64</text>
+    <text x="222.4" y="112.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">▲</text>
+  </g>
+  <g class="ev-datum ev-moment-tile" data-run="test-01" data-tip="test-01 · S4: 71.7% (Pass) — 3 failed / 18 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-01&quot;,&quot;s&quot;:4,&quot;avg&quot;:&quot;71.7%&quot;,&quot;status&quot;:&quot;Pass&quot;,&quot;sym&quot;:&quot;●&quot;,&quot;inCam07&quot;:false,&quot;total&quot;:18,&quot;passes&quot;:13,&quot;partials&quot;:2,&quot;fails&quot;:[{&quot;category&quot;:&quot;ACT&quot;,&quot;label&quot;:&quot;The front right caster drops across an asphalt expansion seam and jolts lightly&quot;,&quot;noul&quot;:0.138},{&quot;category&quot;:&quot;AUDIO&quot;,&quot;label&quot;:&quot;Cue: dull metallic clunk and paper bag rustle&quot;,&quot;noul&quot;:0.07},{&quot;category&quot;:&quot;ACT&quot;,&quot;label&quot;:&quot;Mark snaps his torso upright in stride with his left hand anchored on the handle bar&quot;,&quot;noul&quot;:0.219}]}" tabindex="0" role="button" aria-label="test-01 · S4: 71.7% (Pass) — 3 failed / 18 checks (click for details)">
+    <rect x="247.9" y="78" width="43.8" height="38" rx="4" fill="var(--ev-pass)" fill-opacity="0.22" stroke="var(--ev-border)" stroke-width="0.8"/>
+    <text x="269.8" y="90.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S4</text>
+    <text x="269.8" y="103" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">72</text>
+    <text x="269.8" y="112.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">●</text>
+  </g>
+  <g class="ev-datum ev-moment-tile" data-run="test-01" data-tip="test-01 · S5: 71.0% (Pass) — 1 failed / 7 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-01&quot;,&quot;s&quot;:5,&quot;avg&quot;:&quot;71.0%&quot;,&quot;status&quot;:&quot;Pass&quot;,&quot;sym&quot;:&quot;●&quot;,&quot;inCam07&quot;:true,&quot;total&quot;:7,&quot;passes&quot;:4,&quot;partials&quot;:2,&quot;fails&quot;:[{&quot;category&quot;:&quot;CAM&quot;,&quot;label&quot;:&quot;Camera Setup 7 (CUT)&quot;,&quot;noul&quot;:0.114}]}" tabindex="0" role="button" aria-label="test-01 · S5: 71.0% (Pass) — 1 failed / 7 checks (click for details)">
+    <rect x="295.3" y="78" width="43.8" height="38" rx="4" fill="var(--ev-pass)" fill-opacity="0.21" stroke="var(--ev-text)" stroke-width="1.9" stroke-dasharray="3 2"/>
+    <text x="317.2" y="90.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S5</text>
+    <text x="317.2" y="103" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">71</text>
+    <text x="317.2" y="112.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">●</text>
+  </g>
+  <g class="ev-datum ev-moment-tile" data-run="test-01" data-tip="test-01 · S6: 78.1% (Pass) — 0 failed / 7 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-01&quot;,&quot;s&quot;:6,&quot;avg&quot;:&quot;78.1%&quot;,&quot;status&quot;:&quot;Pass&quot;,&quot;sym&quot;:&quot;●&quot;,&quot;inCam07&quot;:true,&quot;total&quot;:7,&quot;passes&quot;:4,&quot;partials&quot;:3,&quot;fails&quot;:[]}" tabindex="0" role="button" aria-label="test-01 · S6: 78.1% (Pass) — 0 failed / 7 checks (click for details)">
+    <rect x="342.7" y="78" width="43.8" height="38" rx="4" fill="var(--ev-pass)" fill-opacity="0.29" stroke="var(--ev-text)" stroke-width="1.9" stroke-dasharray="3 2"/>
+    <text x="364.6" y="90.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S6</text>
+    <text x="364.6" y="103" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">78</text>
+    <text x="364.6" y="112.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">●</text>
+  </g>
+  <g class="ev-datum ev-moment-tile" data-run="test-01" data-tip="test-01 · S7: 85.3% (Pass) — 0 failed / 7 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-01&quot;,&quot;s&quot;:7,&quot;avg&quot;:&quot;85.3%&quot;,&quot;status&quot;:&quot;Pass&quot;,&quot;sym&quot;:&quot;●&quot;,&quot;inCam07&quot;:true,&quot;total&quot;:7,&quot;passes&quot;:6,&quot;partials&quot;:1,&quot;fails&quot;:[]}" tabindex="0" role="button" aria-label="test-01 · S7: 85.3% (Pass) — 0 failed / 7 checks (click for details)">
+    <rect x="390.1" y="78" width="43.8" height="38" rx="4" fill="var(--ev-pass)" fill-opacity="0.37" stroke="var(--ev-text)" stroke-width="1.9" stroke-dasharray="3 2"/>
+    <text x="411.9" y="90.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S7</text>
+    <text x="411.9" y="103" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">85</text>
+    <text x="411.9" y="112.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">●</text>
+  </g>
+  <g class="ev-datum ev-moment-tile" data-run="test-01" data-tip="test-01 · S8: 69.3% (Partial) — 2 failed / 9 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-01&quot;,&quot;s&quot;:8,&quot;avg&quot;:&quot;69.3%&quot;,&quot;status&quot;:&quot;Partial&quot;,&quot;sym&quot;:&quot;▲&quot;,&quot;inCam07&quot;:false,&quot;total&quot;:9,&quot;passes&quot;:6,&quot;partials&quot;:1,&quot;fails&quot;:[{&quot;category&quot;:&quot;CAM&quot;,&quot;label&quot;:&quot;Camera Setup 6 (RECALL)&quot;,&quot;noul&quot;:0.2},{&quot;category&quot;:&quot;AUDIO&quot;,&quot;label&quot;:&quot;Cue: tiny plastic glasses click&quot;,&quot;noul&quot;:0.092}]}" tabindex="0" role="button" aria-label="test-01 · S8: 69.3% (Partial) — 2 failed / 9 checks (click for details)">
+    <rect x="437.4" y="78" width="43.8" height="38" rx="4" fill="var(--ev-partial)" fill-opacity="0.29" stroke="var(--ev-border)" stroke-width="0.8"/>
+    <text x="459.3" y="90.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S8</text>
+    <text x="459.3" y="103" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">69</text>
+    <text x="459.3" y="112.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">▲</text>
+  </g>
+  <g class="ev-datum ev-moment-tile" data-run="test-01" data-tip="test-01 · S9: 79.9% (Pass) — 0 failed / 12 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-01&quot;,&quot;s&quot;:9,&quot;avg&quot;:&quot;79.9%&quot;,&quot;status&quot;:&quot;Pass&quot;,&quot;sym&quot;:&quot;●&quot;,&quot;inCam07&quot;:false,&quot;total&quot;:12,&quot;passes&quot;:8,&quot;partials&quot;:4,&quot;fails&quot;:[]}" tabindex="0" role="button" aria-label="test-01 · S9: 79.9% (Pass) — 0 failed / 12 checks (click for details)">
+    <rect x="484.8" y="78" width="43.8" height="38" rx="4" fill="var(--ev-pass)" fill-opacity="0.31" stroke="var(--ev-border)" stroke-width="0.8"/>
+    <text x="506.7" y="90.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S9</text>
+    <text x="506.7" y="103" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">80</text>
+    <text x="506.7" y="112.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">●</text>
+  </g>
+  <g class="ev-datum ev-moment-tile" data-run="test-01" data-tip="test-01 · S10: 28.1% (Fail) — 6 failed / 8 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-01&quot;,&quot;s&quot;:10,&quot;avg&quot;:&quot;28.1%&quot;,&quot;status&quot;:&quot;Fail&quot;,&quot;sym&quot;:&quot;×&quot;,&quot;inCam07&quot;:false,&quot;total&quot;:8,&quot;passes&quot;:1,&quot;partials&quot;:1,&quot;fails&quot;:[{&quot;category&quot;:&quot;CAM&quot;,&quot;label&quot;:&quot;Camera Setup 8 (CUT)&quot;,&quot;noul&quot;:0.13},{&quot;category&quot;:&quot;AUDIO&quot;,&quot;label&quot;:&quot;Cue: brief rubber wheel screech dying into quiet breeze&quot;,&quot;noul&quot;:0.082},{&quot;category&quot;:&quot;ACT&quot;,&quot;label&quot;:&quot;Mark plants both palms flat on the handle bar while Robert raises his right hand and presses the fob button with his thumb&quot;,&quot;noul&quot;:0.204},{&quot;category&quot;:&quot;AUDIO&quot;,&quot;label&quot;:&quot;Cue: sharp double key-fob chirp&quot;,&quot;noul&quot;:0.133},{&quot;category&quot;:&quot;ACT&quot;,&quot;label&quot;:&quot;Taillights flash amber as the power hatch swings smoothly upward&quot;,&quot;noul&quot;:0.154},{&quot;category&quot;:&quot;LINK&quot;,&quot;label&quot;:&quot;S9 -&gt; S10 (CUT)&quot;,&quot;noul&quot;:0.248}]}" tabindex="0" role="button" aria-label="test-01 · S10: 28.1% (Fail) — 6 failed / 8 checks (click for details)">
+    <rect x="532.2" y="78" width="43.8" height="38" rx="4" fill="var(--ev-fail)" fill-opacity="0.72" stroke="var(--ev-border)" stroke-width="0.8"/>
+    <text x="554.1" y="90.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S10</text>
+    <text x="554.1" y="103" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">28</text>
+    <text x="554.1" y="112.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">×</text>
+  </g>
+  <g class="ev-datum ev-moment-tile" data-run="test-01" data-tip="test-01 · S11: 67.8% (Partial) — 2 failed / 9 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-01&quot;,&quot;s&quot;:11,&quot;avg&quot;:&quot;67.8%&quot;,&quot;status&quot;:&quot;Partial&quot;,&quot;sym&quot;:&quot;▲&quot;,&quot;inCam07&quot;:false,&quot;total&quot;:9,&quot;passes&quot;:5,&quot;partials&quot;:2,&quot;fails&quot;:[{&quot;category&quot;:&quot;ACT&quot;,&quot;label&quot;:&quot;Robert slides the canvas tote strap off his left shoulder with both hands, lowers the tote neatly into the left corner of the trunk floor, leaves his left hand relaxed at his side, and rests his right hand lightly on a brown paper bag rim inside the cart&quot;,&quot;noul&quot;:0.269},{&quot;category&quot;:&quot;AUDIO&quot;,&quot;label&quot;:&quot;Cue: crisp paper bag crinkle&quot;,&quot;noul&quot;:0.148}]}" tabindex="0" role="button" aria-label="test-01 · S11: 67.8% (Partial) — 2 failed / 9 checks (click for details)">
+    <rect x="579.5" y="78" width="43.8" height="38" rx="4" fill="var(--ev-partial)" fill-opacity="0.30" stroke="var(--ev-border)" stroke-width="0.8"/>
+    <text x="601.4" y="90.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S11</text>
+    <text x="601.4" y="103" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">68</text>
+    <text x="601.4" y="112.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">▲</text>
+  </g>
+  <g class="ev-datum ev-moment-tile" data-run="test-01" data-tip="test-01 · S12: 67.5% (Partial) — 2 failed / 8 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-01&quot;,&quot;s&quot;:12,&quot;avg&quot;:&quot;67.5%&quot;,&quot;status&quot;:&quot;Partial&quot;,&quot;sym&quot;:&quot;▲&quot;,&quot;inCam07&quot;:false,&quot;total&quot;:8,&quot;passes&quot;:6,&quot;partials&quot;:0,&quot;fails&quot;:[{&quot;category&quot;:&quot;AUDIO&quot;,&quot;label&quot;:&quot;Line: \&quot;Yeah. Tell the guy who wrote the first draft.\&quot;&quot;,&quot;noul&quot;:0.227},{&quot;category&quot;:&quot;ACT&quot;,&quot;label&quot;:&quot;Mark wipes his palms once against his jeans while Robert's cheeks lift into a slight grin, eyes dropping down to the groceries as a loose paper receipt skitters across the damp asphalt past their sneakers&quot;,&quot;noul&quot;:0.079}]}" tabindex="0" role="button" aria-label="test-01 · S12: 67.5% (Partial) — 2 failed / 8 checks (click for details)">
+    <rect x="626.9" y="78" width="43.8" height="38" rx="4" fill="var(--ev-partial)" fill-opacity="0.30" stroke="var(--ev-border)" stroke-width="0.8"/>
+    <text x="648.8" y="90.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S12</text>
+    <text x="648.8" y="103" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">67</text>
+    <text x="648.8" y="112.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">▲</text>
+  </g>
+  <text x="364.6" y="73" text-anchor="middle" class="eval-svg-muted" style="font-size:9px;fill:var(--ev-text);font-weight:700">CAM 07</text>
+  <text x="92" y="153" text-anchor="end" class="eval-svg-label" style="font-weight:700">test-02</text>
+  <text x="92" y="167" text-anchor="end" class="eval-svg-muted">16 lines</text>
+  <g class="ev-datum ev-moment-tile" data-run="test-02" data-tip="test-02 · S1: 84.5% (Pass) — 0 failed / 11 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-02&quot;,&quot;s&quot;:1,&quot;avg&quot;:&quot;84.5%&quot;,&quot;status&quot;:&quot;Pass&quot;,&quot;sym&quot;:&quot;●&quot;,&quot;inCam07&quot;:false,&quot;total&quot;:11,&quot;passes&quot;:9,&quot;partials&quot;:2,&quot;fails&quot;:[]}" tabindex="0" role="button" aria-label="test-02 · S1: 84.5% (Pass) — 0 failed / 11 checks (click for details)">
+    <rect x="105.8" y="136" width="43.8" height="38" rx="4" fill="var(--ev-pass)" fill-opacity="0.36" stroke="var(--ev-border)" stroke-width="0.8"/>
+    <text x="127.7" y="148.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S1</text>
+    <text x="127.7" y="161" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">85</text>
+    <text x="127.7" y="170.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">●</text>
+  </g>
+  <g class="ev-datum ev-moment-tile" data-run="test-02" data-tip="test-02 · S2: 92.5% (Pass) — 0 failed / 4 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-02&quot;,&quot;s&quot;:2,&quot;avg&quot;:&quot;92.5%&quot;,&quot;status&quot;:&quot;Pass&quot;,&quot;sym&quot;:&quot;●&quot;,&quot;inCam07&quot;:false,&quot;total&quot;:4,&quot;passes&quot;:4,&quot;partials&quot;:0,&quot;fails&quot;:[]}" tabindex="0" role="button" aria-label="test-02 · S2: 92.5% (Pass) — 0 failed / 4 checks (click for details)">
+    <rect x="153.2" y="136" width="43.8" height="38" rx="4" fill="var(--ev-pass)" fill-opacity="0.45" stroke="var(--ev-border)" stroke-width="0.8"/>
+    <text x="175.1" y="148.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S2</text>
+    <text x="175.1" y="161" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">93</text>
+    <text x="175.1" y="170.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">●</text>
+  </g>
+  <g class="ev-datum ev-moment-tile" data-run="test-02" data-tip="test-02 · S3: 84.6% (Pass) — 0 failed / 8 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-02&quot;,&quot;s&quot;:3,&quot;avg&quot;:&quot;84.6%&quot;,&quot;status&quot;:&quot;Pass&quot;,&quot;sym&quot;:&quot;●&quot;,&quot;inCam07&quot;:false,&quot;total&quot;:8,&quot;passes&quot;:7,&quot;partials&quot;:1,&quot;fails&quot;:[]}" tabindex="0" role="button" aria-label="test-02 · S3: 84.6% (Pass) — 0 failed / 8 checks (click for details)">
+    <rect x="200.6" y="136" width="43.8" height="38" rx="4" fill="var(--ev-pass)" fill-opacity="0.36" stroke="var(--ev-border)" stroke-width="0.8"/>
+    <text x="222.4" y="148.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S3</text>
+    <text x="222.4" y="161" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">85</text>
+    <text x="222.4" y="170.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">●</text>
+  </g>
+  <g class="ev-datum ev-moment-tile" data-run="test-02" data-tip="test-02 · S4: 86.6% (Pass) — 0 failed / 11 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-02&quot;,&quot;s&quot;:4,&quot;avg&quot;:&quot;86.6%&quot;,&quot;status&quot;:&quot;Pass&quot;,&quot;sym&quot;:&quot;●&quot;,&quot;inCam07&quot;:false,&quot;total&quot;:11,&quot;passes&quot;:11,&quot;partials&quot;:0,&quot;fails&quot;:[]}" tabindex="0" role="button" aria-label="test-02 · S4: 86.6% (Pass) — 0 failed / 11 checks (click for details)">
+    <rect x="247.9" y="136" width="43.8" height="38" rx="4" fill="var(--ev-pass)" fill-opacity="0.38" stroke="var(--ev-border)" stroke-width="0.8"/>
+    <text x="269.8" y="148.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S4</text>
+    <text x="269.8" y="161" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">87</text>
+    <text x="269.8" y="170.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">●</text>
+  </g>
+  <g class="ev-datum ev-moment-tile" data-run="test-02" data-tip="test-02 · S5: 75.7% (Pass) — 2 failed / 11 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-02&quot;,&quot;s&quot;:5,&quot;avg&quot;:&quot;75.7%&quot;,&quot;status&quot;:&quot;Pass&quot;,&quot;sym&quot;:&quot;●&quot;,&quot;inCam07&quot;:false,&quot;total&quot;:11,&quot;passes&quot;:8,&quot;partials&quot;:1,&quot;fails&quot;:[{&quot;category&quot;:&quot;ACT&quot;,&quot;label&quot;:&quot;The front right caster drops across an asphalt expansion seam and jolts lightly&quot;,&quot;noul&quot;:0.277},{&quot;category&quot;:&quot;AUDIO&quot;,&quot;label&quot;:&quot;Cue: dull metallic clunk and paper bag rustle&quot;,&quot;noul&quot;:0.133}]}" tabindex="0" role="button" aria-label="test-02 · S5: 75.7% (Pass) — 2 failed / 11 checks (click for details)">
+    <rect x="295.3" y="136" width="43.8" height="38" rx="4" fill="var(--ev-pass)" fill-opacity="0.26" stroke="var(--ev-border)" stroke-width="0.8"/>
+    <text x="317.2" y="148.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S5</text>
+    <text x="317.2" y="161" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">76</text>
+    <text x="317.2" y="170.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">●</text>
+  </g>
+  <g class="ev-datum ev-moment-tile" data-run="test-02" data-tip="test-02 · S6: 59.3% (Partial) — 2 failed / 10 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-02&quot;,&quot;s&quot;:6,&quot;avg&quot;:&quot;59.3%&quot;,&quot;status&quot;:&quot;Partial&quot;,&quot;sym&quot;:&quot;▲&quot;,&quot;inCam07&quot;:false,&quot;total&quot;:10,&quot;passes&quot;:4,&quot;partials&quot;:4,&quot;fails&quot;:[{&quot;category&quot;:&quot;CAM&quot;,&quot;label&quot;:&quot;Camera Setup 5 (HOLD)&quot;,&quot;noul&quot;:0.137},{&quot;category&quot;:&quot;AUDIO&quot;,&quot;label&quot;:&quot;Speaker: Mark&quot;,&quot;noul&quot;:0.179}]}" tabindex="0" role="button" aria-label="test-02 · S6: 59.3% (Partial) — 2 failed / 10 checks (click for details)">
+    <rect x="342.7" y="136" width="43.8" height="38" rx="4" fill="var(--ev-partial)" fill-opacity="0.38" stroke="var(--ev-border)" stroke-width="0.8"/>
+    <text x="364.6" y="148.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S6</text>
+    <text x="364.6" y="161" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">59</text>
+    <text x="364.6" y="170.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">▲</text>
+  </g>
+  <g class="ev-datum ev-moment-tile" data-run="test-02" data-tip="test-02 · S7: 59.2% (Partial) — 1 failed / 8 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-02&quot;,&quot;s&quot;:7,&quot;avg&quot;:&quot;59.2%&quot;,&quot;status&quot;:&quot;Partial&quot;,&quot;sym&quot;:&quot;▲&quot;,&quot;inCam07&quot;:true,&quot;total&quot;:8,&quot;passes&quot;:3,&quot;partials&quot;:4,&quot;fails&quot;:[{&quot;category&quot;:&quot;ACT&quot;,&quot;label&quot;:&quot;Mark drops into a stiff half-squat, shoulders twisted square forward&quot;,&quot;noul&quot;:0.365}]}" tabindex="0" role="button" aria-label="test-02 · S7: 59.2% (Partial) — 1 failed / 8 checks (click for details)">
+    <rect x="390.1" y="136" width="43.8" height="38" rx="4" fill="var(--ev-partial)" fill-opacity="0.38" stroke="var(--ev-text)" stroke-width="1.9" stroke-dasharray="3 2"/>
+    <text x="411.9" y="148.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S7</text>
+    <text x="411.9" y="161" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">59</text>
+    <text x="411.9" y="170.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">▲</text>
+  </g>
+  <g class="ev-datum ev-moment-tile" data-run="test-02" data-tip="test-02 · S8: 58.4% (Partial) — 3 failed / 8 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-02&quot;,&quot;s&quot;:8,&quot;avg&quot;:&quot;58.4%&quot;,&quot;status&quot;:&quot;Partial&quot;,&quot;sym&quot;:&quot;▲&quot;,&quot;inCam07&quot;:true,&quot;total&quot;:8,&quot;passes&quot;:5,&quot;partials&quot;:0,&quot;fails&quot;:[{&quot;category&quot;:&quot;CAM&quot;,&quot;label&quot;:&quot;Camera Setup 7 (HOLD)&quot;,&quot;noul&quot;:0.373},{&quot;category&quot;:&quot;ACT&quot;,&quot;label&quot;:&quot;Mark thrusts his bare right arm straight diagonally forward with palm flat and fingers splayed wide, chin jutted down and eyes wide&quot;,&quot;noul&quot;:0.196},{&quot;category&quot;:&quot;LINK&quot;,&quot;label&quot;:&quot;S7 -&gt; S8 (HOLD)&quot;,&quot;noul&quot;:0.058}]}" tabindex="0" role="button" aria-label="test-02 · S8: 58.4% (Partial) — 3 failed / 8 checks (click for details)">
+    <rect x="437.4" y="136" width="43.8" height="38" rx="4" fill="var(--ev-partial)" fill-opacity="0.38" stroke="var(--ev-text)" stroke-width="1.9" stroke-dasharray="3 2"/>
+    <text x="459.3" y="148.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S8</text>
+    <text x="459.3" y="161" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">58</text>
+    <text x="459.3" y="170.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">▲</text>
+  </g>
+  <g class="ev-datum ev-moment-tile" data-run="test-02" data-tip="test-02 · S9: 63.6% (Partial) — 2 failed / 8 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-02&quot;,&quot;s&quot;:9,&quot;avg&quot;:&quot;63.6%&quot;,&quot;status&quot;:&quot;Partial&quot;,&quot;sym&quot;:&quot;▲&quot;,&quot;inCam07&quot;:true,&quot;total&quot;:8,&quot;passes&quot;:4,&quot;partials&quot;:2,&quot;fails&quot;:[{&quot;category&quot;:&quot;CAM&quot;,&quot;label&quot;:&quot;Camera Setup 7 (HOLD)&quot;,&quot;noul&quot;:0.263},{&quot;category&quot;:&quot;LINK&quot;,&quot;label&quot;:&quot;S8 -&gt; S9 (HOLD)&quot;,&quot;noul&quot;:0.073}]}" tabindex="0" role="button" aria-label="test-02 · S9: 63.6% (Partial) — 2 failed / 8 checks (click for details)">
+    <rect x="484.8" y="136" width="43.8" height="38" rx="4" fill="var(--ev-partial)" fill-opacity="0.34" stroke="var(--ev-text)" stroke-width="1.9" stroke-dasharray="3 2"/>
+    <text x="506.7" y="148.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S9</text>
+    <text x="506.7" y="161" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">64</text>
+    <text x="506.7" y="170.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">▲</text>
+  </g>
+  <g class="ev-datum ev-moment-tile" data-run="test-02" data-tip="test-02 · S10: 81.3% (Pass) — 1 failed / 10 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-02&quot;,&quot;s&quot;:10,&quot;avg&quot;:&quot;81.3%&quot;,&quot;status&quot;:&quot;Pass&quot;,&quot;sym&quot;:&quot;●&quot;,&quot;inCam07&quot;:false,&quot;total&quot;:10,&quot;passes&quot;:8,&quot;partials&quot;:1,&quot;fails&quot;:[{&quot;category&quot;:&quot;AUDIO&quot;,&quot;label&quot;:&quot;Cue: tiny plastic glasses click&quot;,&quot;noul&quot;:0.289}]}" tabindex="0" role="button" aria-label="test-02 · S10: 81.3% (Pass) — 1 failed / 10 checks (click for details)">
+    <rect x="532.2" y="136" width="43.8" height="38" rx="4" fill="var(--ev-pass)" fill-opacity="0.32" stroke="var(--ev-border)" stroke-width="0.8"/>
+    <text x="554.1" y="148.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S10</text>
+    <text x="554.1" y="161" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">81</text>
+    <text x="554.1" y="170.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">●</text>
+  </g>
+  <g class="ev-datum ev-moment-tile" data-run="test-02" data-tip="test-02 · S11: 91.1% (Pass) — 0 failed / 12 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-02&quot;,&quot;s&quot;:11,&quot;avg&quot;:&quot;91.1%&quot;,&quot;status&quot;:&quot;Pass&quot;,&quot;sym&quot;:&quot;●&quot;,&quot;inCam07&quot;:false,&quot;total&quot;:12,&quot;passes&quot;:12,&quot;partials&quot;:0,&quot;fails&quot;:[]}" tabindex="0" role="button" aria-label="test-02 · S11: 91.1% (Pass) — 0 failed / 12 checks (click for details)">
+    <rect x="579.5" y="136" width="43.8" height="38" rx="4" fill="var(--ev-pass)" fill-opacity="0.43" stroke="var(--ev-border)" stroke-width="0.8"/>
+    <text x="601.4" y="148.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S11</text>
+    <text x="601.4" y="161" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">91</text>
+    <text x="601.4" y="170.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">●</text>
+  </g>
+  <g class="ev-datum ev-moment-tile" data-run="test-02" data-tip="test-02 · S12: 59.6% (Partial) — 2 failed / 7 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-02&quot;,&quot;s&quot;:12,&quot;avg&quot;:&quot;59.6%&quot;,&quot;status&quot;:&quot;Partial&quot;,&quot;sym&quot;:&quot;▲&quot;,&quot;inCam07&quot;:false,&quot;total&quot;:7,&quot;passes&quot;:2,&quot;partials&quot;:3,&quot;fails&quot;:[{&quot;category&quot;:&quot;AUDIO&quot;,&quot;label&quot;:&quot;Cue: brief rubber wheel screech dying into faint breeze&quot;,&quot;noul&quot;:0.221},{&quot;category&quot;:&quot;AUDIO&quot;,&quot;label&quot;:&quot;Cue: sharp double key-fob chirp&quot;,&quot;noul&quot;:0.396}]}" tabindex="0" role="button" aria-label="test-02 · S12: 59.6% (Partial) — 2 failed / 7 checks (click for details)">
+    <rect x="626.9" y="136" width="43.8" height="38" rx="4" fill="var(--ev-partial)" fill-opacity="0.37" stroke="var(--ev-border)" stroke-width="0.8"/>
+    <text x="648.8" y="148.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S12</text>
+    <text x="648.8" y="161" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">60</text>
+    <text x="648.8" y="170.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">▲</text>
+  </g>
+  <g class="ev-datum ev-moment-tile" data-run="test-02" data-tip="test-02 · S13: 81.1% (Pass) — 0 failed / 5 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-02&quot;,&quot;s&quot;:13,&quot;avg&quot;:&quot;81.1%&quot;,&quot;status&quot;:&quot;Pass&quot;,&quot;sym&quot;:&quot;●&quot;,&quot;inCam07&quot;:false,&quot;total&quot;:5,&quot;passes&quot;:4,&quot;partials&quot;:1,&quot;fails&quot;:[]}" tabindex="0" role="button" aria-label="test-02 · S13: 81.1% (Pass) — 0 failed / 5 checks (click for details)">
+    <rect x="674.3" y="136" width="43.8" height="38" rx="4" fill="var(--ev-pass)" fill-opacity="0.32" stroke="var(--ev-border)" stroke-width="0.8"/>
+    <text x="696.2" y="148.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S13</text>
+    <text x="696.2" y="161" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">81</text>
+    <text x="696.2" y="170.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">●</text>
+  </g>
+  <g class="ev-datum ev-moment-tile" data-run="test-02" data-tip="test-02 · S14: 89.5% (Pass) — 0 failed / 10 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-02&quot;,&quot;s&quot;:14,&quot;avg&quot;:&quot;89.5%&quot;,&quot;status&quot;:&quot;Pass&quot;,&quot;sym&quot;:&quot;●&quot;,&quot;inCam07&quot;:false,&quot;total&quot;:10,&quot;passes&quot;:10,&quot;partials&quot;:0,&quot;fails&quot;:[]}" tabindex="0" role="button" aria-label="test-02 · S14: 89.5% (Pass) — 0 failed / 10 checks (click for details)">
+    <rect x="721.7" y="136" width="43.8" height="38" rx="4" fill="var(--ev-pass)" fill-opacity="0.41" stroke="var(--ev-border)" stroke-width="0.8"/>
+    <text x="743.6" y="148.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S14</text>
+    <text x="743.6" y="161" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">89</text>
+    <text x="743.6" y="170.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">●</text>
+  </g>
+  <g class="ev-datum ev-moment-tile" data-run="test-02" data-tip="test-02 · S15: 91.5% (Pass) — 0 failed / 10 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-02&quot;,&quot;s&quot;:15,&quot;avg&quot;:&quot;91.5%&quot;,&quot;status&quot;:&quot;Pass&quot;,&quot;sym&quot;:&quot;●&quot;,&quot;inCam07&quot;:false,&quot;total&quot;:10,&quot;passes&quot;:10,&quot;partials&quot;:0,&quot;fails&quot;:[]}" tabindex="0" role="button" aria-label="test-02 · S15: 91.5% (Pass) — 0 failed / 10 checks (click for details)">
+    <rect x="769.0" y="136" width="43.8" height="38" rx="4" fill="var(--ev-pass)" fill-opacity="0.44" stroke="var(--ev-border)" stroke-width="0.8"/>
+    <text x="790.9" y="148.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S15</text>
+    <text x="790.9" y="161" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">91</text>
+    <text x="790.9" y="170.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">●</text>
+  </g>
+  <g class="ev-datum ev-moment-tile" data-run="test-02" data-tip="test-02 · S16: 63.9% (Partial) — 2 failed / 5 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-02&quot;,&quot;s&quot;:16,&quot;avg&quot;:&quot;63.9%&quot;,&quot;status&quot;:&quot;Partial&quot;,&quot;sym&quot;:&quot;▲&quot;,&quot;inCam07&quot;:false,&quot;total&quot;:5,&quot;passes&quot;:3,&quot;partials&quot;:0,&quot;fails&quot;:[{&quot;category&quot;:&quot;ACT&quot;,&quot;label&quot;:&quot;A crumpled blank white paper slip skitters across the damp grey asphalt just behind their sneakers&quot;,&quot;noul&quot;:0.261},{&quot;category&quot;:&quot;AUDIO&quot;,&quot;label&quot;:&quot;Cue: faint parking-lot breeze and soft paper scrape&quot;,&quot;noul&quot;:0.146}]}" tabindex="0" role="button" aria-label="test-02 · S16: 63.9% (Partial) — 2 failed / 5 checks (click for details)">
+    <rect x="816.4" y="136" width="43.8" height="38" rx="4" fill="var(--ev-partial)" fill-opacity="0.33" stroke="var(--ev-border)" stroke-width="0.8"/>
+    <text x="838.3" y="148.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S16</text>
+    <text x="838.3" y="161" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">64</text>
+    <text x="838.3" y="170.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">▲</text>
+  </g>
+  <text x="459.3" y="131" text-anchor="middle" class="eval-svg-muted" style="font-size:9px;fill:var(--ev-text);font-weight:700">CAM 07</text>
+  <text x="92" y="211" text-anchor="end" class="eval-svg-label" style="font-weight:700">test-03</text>
+  <text x="92" y="225" text-anchor="end" class="eval-svg-muted">14 lines</text>
+  <g class="ev-datum ev-moment-tile" data-run="test-03" data-tip="test-03 · S1: 73.5% (Pass) — 2 failed / 13 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-03&quot;,&quot;s&quot;:1,&quot;avg&quot;:&quot;73.5%&quot;,&quot;status&quot;:&quot;Pass&quot;,&quot;sym&quot;:&quot;●&quot;,&quot;inCam07&quot;:false,&quot;total&quot;:13,&quot;passes&quot;:9,&quot;partials&quot;:2,&quot;fails&quot;:[{&quot;category&quot;:&quot;AUDIO&quot;,&quot;label&quot;:&quot;Cue: soft nylon swish&quot;,&quot;noul&quot;:0.39},{&quot;category&quot;:&quot;ACT&quot;,&quot;label&quot;:&quot;Mark stares straight ahead, jaw set&quot;,&quot;noul&quot;:0.229}]}" tabindex="0" role="button" aria-label="test-03 · S1: 73.5% (Pass) — 2 failed / 13 checks (click for details)">
+    <rect x="105.8" y="194" width="43.8" height="38" rx="4" fill="var(--ev-pass)" fill-opacity="0.24" stroke="var(--ev-border)" stroke-width="0.8"/>
+    <text x="127.7" y="206.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S1</text>
+    <text x="127.7" y="219" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">74</text>
+    <text x="127.7" y="228.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">●</text>
+  </g>
+  <g class="ev-datum ev-moment-tile" data-run="test-03" data-tip="test-03 · S2: 77.2% (Pass) — 0 failed / 8 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-03&quot;,&quot;s&quot;:2,&quot;avg&quot;:&quot;77.2%&quot;,&quot;status&quot;:&quot;Pass&quot;,&quot;sym&quot;:&quot;●&quot;,&quot;inCam07&quot;:false,&quot;total&quot;:8,&quot;passes&quot;:6,&quot;partials&quot;:2,&quot;fails&quot;:[]}" tabindex="0" role="button" aria-label="test-03 · S2: 77.2% (Pass) — 0 failed / 8 checks (click for details)">
+    <rect x="153.2" y="194" width="43.8" height="38" rx="4" fill="var(--ev-pass)" fill-opacity="0.28" stroke="var(--ev-border)" stroke-width="0.8"/>
+    <text x="175.1" y="206.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S2</text>
+    <text x="175.1" y="219" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">77</text>
+    <text x="175.1" y="228.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">●</text>
+  </g>
+  <g class="ev-datum ev-moment-tile" data-run="test-03" data-tip="test-03 · S3: 73.2% (Pass) — 2 failed / 11 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-03&quot;,&quot;s&quot;:3,&quot;avg&quot;:&quot;73.2%&quot;,&quot;status&quot;:&quot;Pass&quot;,&quot;sym&quot;:&quot;●&quot;,&quot;inCam07&quot;:false,&quot;total&quot;:11,&quot;passes&quot;:8,&quot;partials&quot;:1,&quot;fails&quot;:[{&quot;category&quot;:&quot;AUDIO&quot;,&quot;label&quot;:&quot;Speaker: Mark (off-screen)&quot;,&quot;noul&quot;:0.165},{&quot;category&quot;:&quot;ACT&quot;,&quot;label&quot;:&quot;Robert drops his eyes briefly downward before locking off-frame screen-right with a flat mouth&quot;,&quot;noul&quot;:0.267}]}" tabindex="0" role="button" aria-label="test-03 · S3: 73.2% (Pass) — 2 failed / 11 checks (click for details)">
+    <rect x="200.6" y="194" width="43.8" height="38" rx="4" fill="var(--ev-pass)" fill-opacity="0.23" stroke="var(--ev-border)" stroke-width="0.8"/>
+    <text x="222.4" y="206.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S3</text>
+    <text x="222.4" y="219" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">73</text>
+    <text x="222.4" y="228.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">●</text>
+  </g>
+  <g class="ev-datum ev-moment-tile" data-run="test-03" data-tip="test-03 · S4: 73.6% (Pass) — 2 failed / 11 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-03&quot;,&quot;s&quot;:4,&quot;avg&quot;:&quot;73.6%&quot;,&quot;status&quot;:&quot;Pass&quot;,&quot;sym&quot;:&quot;●&quot;,&quot;inCam07&quot;:false,&quot;total&quot;:11,&quot;passes&quot;:8,&quot;partials&quot;:1,&quot;fails&quot;:[{&quot;category&quot;:&quot;ACT&quot;,&quot;label&quot;:&quot;The front right caster drops across an asphalt expansion seam and jolts lightly&quot;,&quot;noul&quot;:0.094},{&quot;category&quot;:&quot;AUDIO&quot;,&quot;label&quot;:&quot;Cue: dull metallic clunk and paper bag rustle&quot;,&quot;noul&quot;:0.106}]}" tabindex="0" role="button" aria-label="test-03 · S4: 73.6% (Pass) — 2 failed / 11 checks (click for details)">
+    <rect x="247.9" y="194" width="43.8" height="38" rx="4" fill="var(--ev-pass)" fill-opacity="0.24" stroke="var(--ev-border)" stroke-width="0.8"/>
+    <text x="269.8" y="206.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S4</text>
+    <text x="269.8" y="219" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">74</text>
+    <text x="269.8" y="228.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">●</text>
+  </g>
+  <g class="ev-datum ev-moment-tile" data-run="test-03" data-tip="test-03 · S5: 83.3% (Pass) — 0 failed / 10 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-03&quot;,&quot;s&quot;:5,&quot;avg&quot;:&quot;83.3%&quot;,&quot;status&quot;:&quot;Pass&quot;,&quot;sym&quot;:&quot;●&quot;,&quot;inCam07&quot;:false,&quot;total&quot;:10,&quot;passes&quot;:8,&quot;partials&quot;:2,&quot;fails&quot;:[]}" tabindex="0" role="button" aria-label="test-03 · S5: 83.3% (Pass) — 0 failed / 10 checks (click for details)">
+    <rect x="295.3" y="194" width="43.8" height="38" rx="4" fill="var(--ev-pass)" fill-opacity="0.35" stroke="var(--ev-border)" stroke-width="0.8"/>
+    <text x="317.2" y="206.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S5</text>
+    <text x="317.2" y="219" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">83</text>
+    <text x="317.2" y="228.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">●</text>
+  </g>
+  <g class="ev-datum ev-moment-tile" data-run="test-03" data-tip="test-03 · S6: 61.3% (Partial) — 2 failed / 8 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-03&quot;,&quot;s&quot;:6,&quot;avg&quot;:&quot;61.3%&quot;,&quot;status&quot;:&quot;Partial&quot;,&quot;sym&quot;:&quot;▲&quot;,&quot;inCam07&quot;:true,&quot;total&quot;:8,&quot;passes&quot;:3,&quot;partials&quot;:3,&quot;fails&quot;:[{&quot;category&quot;:&quot;AUDIO&quot;,&quot;label&quot;:&quot;Line: \&quot;Camera.\&quot;&quot;,&quot;noul&quot;:0.117},{&quot;category&quot;:&quot;AUDIO&quot;,&quot;label&quot;:&quot;Speaker: Mark&quot;,&quot;noul&quot;:0.302}]}" tabindex="0" role="button" aria-label="test-03 · S6: 61.3% (Partial) — 2 failed / 8 checks (click for details)">
+    <rect x="342.7" y="194" width="43.8" height="38" rx="4" fill="var(--ev-partial)" fill-opacity="0.36" stroke="var(--ev-text)" stroke-width="1.9" stroke-dasharray="3 2"/>
+    <text x="364.6" y="206.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S6</text>
+    <text x="364.6" y="219" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">61</text>
+    <text x="364.6" y="228.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">▲</text>
+  </g>
+  <g class="ev-datum ev-moment-tile" data-run="test-03" data-tip="test-03 · S7: 74.4% (Pass) — 1 failed / 8 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-03&quot;,&quot;s&quot;:7,&quot;avg&quot;:&quot;74.4%&quot;,&quot;status&quot;:&quot;Pass&quot;,&quot;sym&quot;:&quot;●&quot;,&quot;inCam07&quot;:true,&quot;total&quot;:8,&quot;passes&quot;:6,&quot;partials&quot;:1,&quot;fails&quot;:[{&quot;category&quot;:&quot;LINK&quot;,&quot;label&quot;:&quot;S6 -&gt; S7 (HOLD)&quot;,&quot;noul&quot;:0.07}]}" tabindex="0" role="button" aria-label="test-03 · S7: 74.4% (Pass) — 1 failed / 8 checks (click for details)">
+    <rect x="390.1" y="194" width="43.8" height="38" rx="4" fill="var(--ev-pass)" fill-opacity="0.25" stroke="var(--ev-text)" stroke-width="1.9" stroke-dasharray="3 2"/>
+    <text x="411.9" y="206.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S7</text>
+    <text x="411.9" y="219" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">74</text>
+    <text x="411.9" y="228.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">●</text>
+  </g>
+  <g class="ev-datum ev-moment-tile" data-run="test-03" data-tip="test-03 · S8: 78.3% (Pass) — 1 failed / 8 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-03&quot;,&quot;s&quot;:8,&quot;avg&quot;:&quot;78.3%&quot;,&quot;status&quot;:&quot;Pass&quot;,&quot;sym&quot;:&quot;●&quot;,&quot;inCam07&quot;:true,&quot;total&quot;:8,&quot;passes&quot;:7,&quot;partials&quot;:0,&quot;fails&quot;:[{&quot;category&quot;:&quot;LINK&quot;,&quot;label&quot;:&quot;S7 -&gt; S8 (HOLD)&quot;,&quot;noul&quot;:0.122}]}" tabindex="0" role="button" aria-label="test-03 · S8: 78.3% (Pass) — 1 failed / 8 checks (click for details)">
+    <rect x="437.4" y="194" width="43.8" height="38" rx="4" fill="var(--ev-pass)" fill-opacity="0.29" stroke="var(--ev-text)" stroke-width="1.9" stroke-dasharray="3 2"/>
+    <text x="459.3" y="206.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S8</text>
+    <text x="459.3" y="219" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">78</text>
+    <text x="459.3" y="228.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">●</text>
+  </g>
+  <g class="ev-datum ev-moment-tile" data-run="test-03" data-tip="test-03 · S9: 68.9% (Partial) — 3 failed / 10 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-03&quot;,&quot;s&quot;:9,&quot;avg&quot;:&quot;68.9%&quot;,&quot;status&quot;:&quot;Partial&quot;,&quot;sym&quot;:&quot;▲&quot;,&quot;inCam07&quot;:false,&quot;total&quot;:10,&quot;passes&quot;:7,&quot;partials&quot;:0,&quot;fails&quot;:[{&quot;category&quot;:&quot;CAM&quot;,&quot;label&quot;:&quot;Camera Setup 6 (RECALL)&quot;,&quot;noul&quot;:0.265},{&quot;category&quot;:&quot;ACT&quot;,&quot;label&quot;:&quot;Robert keeps his gaze locked off-frame screen-right and blinks once slowly&quot;,&quot;noul&quot;:0.262},{&quot;category&quot;:&quot;AUDIO&quot;,&quot;label&quot;:&quot;Cue: tiny plastic glasses click&quot;,&quot;noul&quot;:0.171}]}" tabindex="0" role="button" aria-label="test-03 · S9: 68.9% (Partial) — 3 failed / 10 checks (click for details)">
+    <rect x="484.8" y="194" width="43.8" height="38" rx="4" fill="var(--ev-partial)" fill-opacity="0.29" stroke="var(--ev-border)" stroke-width="0.8"/>
+    <text x="506.7" y="206.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S9</text>
+    <text x="506.7" y="219" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">69</text>
+    <text x="506.7" y="228.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">▲</text>
+  </g>
+  <g class="ev-datum ev-moment-tile" data-run="test-03" data-tip="test-03 · S10: 88.0% (Pass) — 0 failed / 12 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-03&quot;,&quot;s&quot;:10,&quot;avg&quot;:&quot;88.0%&quot;,&quot;status&quot;:&quot;Pass&quot;,&quot;sym&quot;:&quot;●&quot;,&quot;inCam07&quot;:false,&quot;total&quot;:12,&quot;passes&quot;:11,&quot;partials&quot;:1,&quot;fails&quot;:[]}" tabindex="0" role="button" aria-label="test-03 · S10: 88.0% (Pass) — 0 failed / 12 checks (click for details)">
+    <rect x="532.2" y="194" width="43.8" height="38" rx="4" fill="var(--ev-pass)" fill-opacity="0.40" stroke="var(--ev-border)" stroke-width="0.8"/>
+    <text x="554.1" y="206.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S10</text>
+    <text x="554.1" y="219" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">88</text>
+    <text x="554.1" y="228.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">●</text>
+  </g>
+  <g class="ev-datum ev-moment-tile" data-run="test-03" data-tip="test-03 · S11: 58.8% (Partial) — 3 failed / 10 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-03&quot;,&quot;s&quot;:11,&quot;avg&quot;:&quot;58.8%&quot;,&quot;status&quot;:&quot;Partial&quot;,&quot;sym&quot;:&quot;▲&quot;,&quot;inCam07&quot;:false,&quot;total&quot;:10,&quot;passes&quot;:4,&quot;partials&quot;:3,&quot;fails&quot;:[{&quot;category&quot;:&quot;ACT&quot;,&quot;label&quot;:&quot;Mark wheels the cart beside the right side of the rear bumper, locks the wheels to a halt, and plants both palms flat on the handle bar&quot;,&quot;noul&quot;:0.235},{&quot;category&quot;:&quot;AUDIO&quot;,&quot;label&quot;:&quot;Cue: brief rubber wheel screech&quot;,&quot;noul&quot;:0.197},{&quot;category&quot;:&quot;ACT&quot;,&quot;label&quot;:&quot;Soft overcast daylight floods the trunk carpet as Robert slips the matte-black key fob into his right trouser pocket&quot;,&quot;noul&quot;:0.248}]}" tabindex="0" role="button" aria-label="test-03 · S11: 58.8% (Partial) — 3 failed / 10 checks (click for details)">
+    <rect x="579.5" y="194" width="43.8" height="38" rx="4" fill="var(--ev-partial)" fill-opacity="0.38" stroke="var(--ev-border)" stroke-width="0.8"/>
+    <text x="601.4" y="206.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S11</text>
+    <text x="601.4" y="219" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">59</text>
+    <text x="601.4" y="228.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">▲</text>
+  </g>
+  <g class="ev-datum ev-moment-tile" data-run="test-03" data-tip="test-03 · S12: 83.6% (Pass) — 0 failed / 10 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-03&quot;,&quot;s&quot;:12,&quot;avg&quot;:&quot;83.6%&quot;,&quot;status&quot;:&quot;Pass&quot;,&quot;sym&quot;:&quot;●&quot;,&quot;inCam07&quot;:false,&quot;total&quot;:10,&quot;passes&quot;:8,&quot;partials&quot;:2,&quot;fails&quot;:[]}" tabindex="0" role="button" aria-label="test-03 · S12: 83.6% (Pass) — 0 failed / 10 checks (click for details)">
+    <rect x="626.9" y="194" width="43.8" height="38" rx="4" fill="var(--ev-pass)" fill-opacity="0.35" stroke="var(--ev-border)" stroke-width="0.8"/>
+    <text x="648.8" y="206.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S12</text>
+    <text x="648.8" y="219" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">84</text>
+    <text x="648.8" y="228.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">●</text>
+  </g>
+  <g class="ev-datum ev-moment-tile" data-run="test-03" data-tip="test-03 · S13: 76.4% (Pass) — 1 failed / 10 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-03&quot;,&quot;s&quot;:13,&quot;avg&quot;:&quot;76.4%&quot;,&quot;status&quot;:&quot;Pass&quot;,&quot;sym&quot;:&quot;●&quot;,&quot;inCam07&quot;:false,&quot;total&quot;:10,&quot;passes&quot;:8,&quot;partials&quot;:1,&quot;fails&quot;:[{&quot;category&quot;:&quot;ACT&quot;,&quot;label&quot;:&quot;Mark lifts the blank unprinted cream gable-top carton with both hands and takes one pace forward beside the rear bumper&quot;,&quot;noul&quot;:0.098}]}" tabindex="0" role="button" aria-label="test-03 · S13: 76.4% (Pass) — 1 failed / 10 checks (click for details)">
+    <rect x="674.3" y="194" width="43.8" height="38" rx="4" fill="var(--ev-pass)" fill-opacity="0.27" stroke="var(--ev-border)" stroke-width="0.8"/>
+    <text x="696.2" y="206.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S13</text>
+    <text x="696.2" y="219" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">76</text>
+    <text x="696.2" y="228.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">●</text>
+  </g>
+  <g class="ev-datum ev-moment-tile" data-run="test-03" data-tip="test-03 · S14: 50.0% (Partial) — 2 failed / 5 checks (click for details)" data-moment="{&quot;run&quot;:&quot;test-03&quot;,&quot;s&quot;:14,&quot;avg&quot;:&quot;50.0%&quot;,&quot;status&quot;:&quot;Partial&quot;,&quot;sym&quot;:&quot;▲&quot;,&quot;inCam07&quot;:false,&quot;total&quot;:5,&quot;passes&quot;:2,&quot;partials&quot;:1,&quot;fails&quot;:[{&quot;category&quot;:&quot;ACT&quot;,&quot;label&quot;:&quot;A crumpled blank white paper slip skitters across the damp grey asphalt just behind their sneakers&quot;,&quot;noul&quot;:0.038},{&quot;category&quot;:&quot;AUDIO&quot;,&quot;label&quot;:&quot;Cue: faint parking-lot breeze and soft paper scrape&quot;,&quot;noul&quot;:0.082}]}" tabindex="0" role="button" aria-label="test-03 · S14: 50.0% (Partial) — 2 failed / 5 checks (click for details)">
+    <rect x="721.7" y="194" width="43.8" height="38" rx="4" fill="var(--ev-partial)" fill-opacity="0.46" stroke="var(--ev-border)" stroke-width="0.8"/>
+    <text x="743.6" y="206.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text);opacity:0.85">S14</text>
+    <text x="743.6" y="219" text-anchor="middle" class="eval-svg-mono" style="font-size:9.8px;font-weight:700">50</text>
+    <text x="743.6" y="228.5" text-anchor="middle" class="eval-svg-muted" style="font-size:8.5px;fill:var(--ev-text)">▲</text>
+  </g>
+  <text x="411.9" y="189" text-anchor="middle" class="eval-svg-muted" style="font-size:9px;fill:var(--ev-text);font-weight:700">CAM 07</text>
+  <text x="104" y="274" class="eval-svg-muted">Timeline progresses left → right across each ~30.08s clip. Integer values show mean noul % per Macro-State.</text>
+</svg>
+```
+
+```{=html}
+<div id="ev-moment-inspector" class="ev-inspector" aria-live="polite">
+  <p class="ev-inspector-placeholder">Click any <strong>S#</strong> tile above (try <code>test-01 · S10</code>, <code>test-02 · S8</code>, or <code>test-03 · S6</code>) to inspect its exact pass/partial/fail breakdown and failed cues.</p>
+</div>
+```
+
+Interactive colorblind-safe timeline heatmap (`●` Pass ≥70%, `▲` Partial 40–69%, `×` Fail <40%; dashed border marks `CAM 07`).
+:::
+
+Each run leaves a distinct temporal fingerprint in @fig-moments: `test-01` craters at `S10` (`28% ×`, trunk angle substitution); `test-02` stays strong blue almost end to end, dipping only inside `CAM 07` (`S7–S9`, `58–64% ▲`) and the brief tail `S16` (`64% ▲`); `test-03` mirrors that `CAM 07` dip at `S6` (`61% ▲`, omitted `"Camera."`) and drops again at `S11` (`59% ▲`) and `S14` (`50% ▲`).
+
+### 6.4 Failure uncertainty {#sec-quant-pfm}
+
+Finally, @fig-pfm tests **Gemini Decision 2**'s own confidence using Shannon entropy from @eq-entropy. On `test-01` (`H = 2.22 bits`, margin `Δp = 38.5 pt`) and `test-03` (`H = 2.28 bits`, `Δp = 38.3 pt`), the classifier is decisive and matches the blind reviewer (`◆`).
+
+On `test-02`, however, entropy jumps to **`2.56 bits` (`80.6%` of max)** with a razor-thin **`4.2 pt` margin** between `camera_or_cut_ignored` (`31.7%`) and `no_major_failure` (`27.5%`) — right where blind inspection discovered the real `chronology_scrambled` swap (`11.5%`).
+
+::: {#fig-pfm .eval-figure}
+```{=html}
+<svg class="ev-svg" data-chart="pfm" viewBox="0 0 880 328" role="img" aria-label="Colorblind-safe small-multiples chart comparing automated failure mode probabilities and entropy against blind verdicts.">
+  <defs>
+    <pattern id="f8-p1" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="6" fill="var(--ev-t1)" fill-opacity="0.92"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="var(--bs-body-bg, #ffffff)" stroke-opacity="0.35" stroke-width="2"/>
+    </pattern>
+    <pattern id="f8-p3" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="var(--ev-t3)" fill-opacity="0.88"/>
+      <circle cx="3" cy="3" r="1.2" fill="var(--bs-body-bg, #ffffff)" fill-opacity="0.48"/>
+    </pattern>
+  </defs>
+  <text x="18" y="25" class="eval-svg-title">Primary failure mode probabilities &amp; entropy escalation</text>
+  <text x="18" y="43" class="eval-svg-sub">Top 6 of 9 modes from Gemini Decision 2. Diamond (◆) = blind Gemini Helium (high) verdict. H = Shannon entropy (max 3.17 bits).</text>
+  <polygon points="656,13 663,20 656,27 649,20" fill="var(--ev-text)"/>
+  <text x="669" y="24" class="eval-svg-legend">Blind verdict (Gemini Helium high)</text>
+  <text x="178" y="105" text-anchor="end" class="eval-svg-label" style="font-size:10.8px">Aesthetic / character drift</text>
+  <text x="178" y="139" text-anchor="end" class="eval-svg-label" style="font-size:10.8px">Camera / cut ignored</text>
+  <text x="178" y="173" text-anchor="end" class="eval-svg-label" style="font-size:10.8px">No major failure</text>
+  <text x="178" y="207" text-anchor="end" class="eval-svg-label" style="font-size:10.8px">Broken shot continuity</text>
+  <text x="178" y="241" text-anchor="end" class="eval-svg-label" style="font-size:10.8px">Chronology scrambled</text>
+  <text x="178" y="275" text-anchor="end" class="eval-svg-label" style="font-size:10.8px">Hallucinated elements</text>
+  <g class="ev-legend-item" data-run-toggle="test-01" tabindex="0" role="button">
+    <text x="192" y="66" class="eval-svg-label" style="font-weight:700;fill:var(--ev-t1)">test-01 · 2.5 480p</text>
+  </g>
+  <text x="192" y="80" class="eval-svg-mono" style="font-size:9px;fill:var(--ev-muted);font-weight:400">H=2.22 (70%) · Δp=38.5pt</text>
+  <line x1="192.0" y1="88" x2="192.0" y2="300" class="eval-svg-grid"/>
+  <text x="192.0" y="315" text-anchor="middle" class="eval-svg-muted" style="font-size:9px">0%</text>
+  <line x1="267.0" y1="88" x2="267.0" y2="300" class="eval-svg-grid"/>
+  <text x="267.0" y="315" text-anchor="middle" class="eval-svg-muted" style="font-size:9px">25%</text>
+  <line x1="342.0" y1="88" x2="342.0" y2="300" class="eval-svg-grid"/>
+  <text x="342.0" y="315" text-anchor="middle" class="eval-svg-muted" style="font-size:9px">50%</text>
+  <g class="ev-datum" data-run="test-01" data-tip="test-01 · Aesthetic / character drift: 52.3% (★ Blind verdict)" tabindex="0">
+    <rect x="192" y="95" width="157.0" height="15" rx="2.5" fill="url(#f8-p1)"/>
+    <polygon points="349.0,96 355.0,102.5 349.0,109 343.0,102.5" fill="var(--ev-text)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.3"/>
+    <text x="358.5" y="106" class="eval-svg-mono" style="font-size:9px;font-weight:700">52.3%</text>
+  </g>
+  <g class="ev-datum" data-run="test-01" data-tip="test-01 · Camera / cut ignored: 13.6%" tabindex="0">
+    <rect x="192" y="129" width="40.9" height="15" rx="2.5" fill="url(#f8-p1)"/>
+    <text x="237.4" y="140" class="eval-svg-mono" style="font-size:9px">13.6%</text>
+  </g>
+  <g class="ev-datum" data-run="test-01" data-tip="test-01 · No major failure: 5.5%" tabindex="0">
+    <rect x="192" y="163" width="16.4" height="15" rx="2.5" fill="url(#f8-p1)"/>
+    <text x="212.8" y="174" class="eval-svg-mono" style="font-size:9px">5.5%</text>
+  </g>
+  <g class="ev-datum" data-run="test-01" data-tip="test-01 · Broken shot continuity: 13.9%" tabindex="0">
+    <rect x="192" y="197" width="41.7" height="15" rx="2.5" fill="url(#f8-p1)"/>
+    <text x="238.2" y="208" class="eval-svg-mono" style="font-size:9px">13.9%</text>
+  </g>
+  <g class="ev-datum" data-run="test-01" data-tip="test-01 · Chronology scrambled: 2.1%" tabindex="0">
+    <rect x="192" y="231" width="6.2" height="15" rx="2.5" fill="url(#f8-p1)"/>
+    <text x="202.7" y="242" class="eval-svg-mono" style="font-size:9px">2.1%</text>
+  </g>
+  <g class="ev-datum" data-run="test-01" data-tip="test-01 · Hallucinated elements: 6.5%" tabindex="0">
+    <rect x="192" y="265" width="19.4" height="15" rx="2.5" fill="url(#f8-p1)"/>
+    <text x="215.9" y="276" class="eval-svg-mono" style="font-size:9px">6.5%</text>
+  </g>
+  <g class="ev-legend-item" data-run-toggle="test-02" tabindex="0" role="button">
+    <text x="420" y="66" class="eval-svg-label" style="font-weight:700;fill:var(--ev-t2)">test-02 · 2.6 720p</text>
+  </g>
+  <text x="420" y="80" class="eval-svg-mono" style="font-size:9px;fill:var(--ev-fail);font-weight:700">H=2.56 (81%) · Δp=4.2pt → ESCALATE</text>
+  <line x1="420.0" y1="88" x2="420.0" y2="300" class="eval-svg-grid"/>
+  <text x="420.0" y="315" text-anchor="middle" class="eval-svg-muted" style="font-size:9px">0%</text>
+  <line x1="495.0" y1="88" x2="495.0" y2="300" class="eval-svg-grid"/>
+  <text x="495.0" y="315" text-anchor="middle" class="eval-svg-muted" style="font-size:9px">25%</text>
+  <line x1="570.0" y1="88" x2="570.0" y2="300" class="eval-svg-grid"/>
+  <text x="570.0" y="315" text-anchor="middle" class="eval-svg-muted" style="font-size:9px">50%</text>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02 · Aesthetic / character drift: 4.3%" tabindex="0">
+    <rect x="420" y="95" width="12.9" height="15" rx="2.5" fill="var(--ev-t2)"/>
+    <text x="437.4" y="106" class="eval-svg-mono" style="font-size:9px">4.3%</text>
+  </g>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02 · Camera / cut ignored: 31.7%" tabindex="0">
+    <rect x="420" y="129" width="95.1" height="15" rx="2.5" fill="var(--ev-t2)"/>
+    <text x="519.6" y="140" class="eval-svg-mono" style="font-size:9px">31.7%</text>
+  </g>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02 · No major failure: 27.6%" tabindex="0">
+    <rect x="420" y="163" width="82.7" height="15" rx="2.5" fill="var(--ev-t2)"/>
+    <text x="507.1" y="174" class="eval-svg-mono" style="font-size:9px">27.6%</text>
+  </g>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02 · Broken shot continuity: 12.6%" tabindex="0">
+    <rect x="420" y="197" width="37.9" height="15" rx="2.5" fill="var(--ev-t2)"/>
+    <text x="462.4" y="208" class="eval-svg-mono" style="font-size:9px">12.6%</text>
+  </g>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02 · Chronology scrambled: 11.5% (★ Blind verdict)" tabindex="0">
+    <rect x="420" y="231" width="34.6" height="15" rx="2.5" fill="var(--ev-t2)"/>
+    <polygon points="454.6,232 460.6,238.5 454.6,245 448.6,238.5" fill="var(--ev-text)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.3"/>
+    <text x="464.1" y="242" class="eval-svg-mono" style="font-size:9px;font-weight:700">11.5%</text>
+  </g>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02 · Hallucinated elements: 2.8%" tabindex="0">
+    <rect x="420" y="265" width="8.4" height="15" rx="2.5" fill="var(--ev-t2)"/>
+    <text x="432.9" y="276" class="eval-svg-mono" style="font-size:9px">2.8%</text>
+  </g>
+  <g class="ev-legend-item" data-run-toggle="test-03" tabindex="0" role="button">
+    <text x="648" y="66" class="eval-svg-label" style="font-weight:700;fill:var(--ev-t3)">test-03 · 2.5 480p</text>
+  </g>
+  <text x="648" y="80" class="eval-svg-mono" style="font-size:9px;fill:var(--ev-muted);font-weight:400">H=2.28 (72%) · Δp=38.3pt</text>
+  <line x1="648.0" y1="88" x2="648.0" y2="300" class="eval-svg-grid"/>
+  <text x="648.0" y="315" text-anchor="middle" class="eval-svg-muted" style="font-size:9px">0%</text>
+  <line x1="723.0" y1="88" x2="723.0" y2="300" class="eval-svg-grid"/>
+  <text x="723.0" y="315" text-anchor="middle" class="eval-svg-muted" style="font-size:9px">25%</text>
+  <line x1="798.0" y1="88" x2="798.0" y2="300" class="eval-svg-grid"/>
+  <text x="798.0" y="315" text-anchor="middle" class="eval-svg-muted" style="font-size:9px">50%</text>
+  <g class="ev-datum" data-run="test-03" data-tip="test-03 · Aesthetic / character drift: 51.6% (★ Blind verdict)" tabindex="0">
+    <rect x="648" y="95" width="154.9" height="15" rx="2.5" fill="url(#f8-p3)"/>
+    <polygon points="802.9,96 808.9,102.5 802.9,109 796.9,102.5" fill="var(--ev-text)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.3"/>
+    <text x="812.4" y="106" class="eval-svg-mono" style="font-size:9px;font-weight:700">51.6%</text>
+  </g>
+  <g class="ev-datum" data-run="test-03" data-tip="test-03 · Camera / cut ignored: 13.4%" tabindex="0">
+    <rect x="648" y="129" width="40.1" height="15" rx="2.5" fill="url(#f8-p3)"/>
+    <text x="692.6" y="140" class="eval-svg-mono" style="font-size:9px">13.4%</text>
+  </g>
+  <g class="ev-datum" data-run="test-03" data-tip="test-03 · No major failure: 10.4%" tabindex="0">
+    <rect x="648" y="163" width="31.2" height="15" rx="2.5" fill="url(#f8-p3)"/>
+    <text x="683.7" y="174" class="eval-svg-mono" style="font-size:9px">10.4%</text>
+  </g>
+  <g class="ev-datum" data-run="test-03" data-tip="test-03 · Broken shot continuity: 8.7%" tabindex="0">
+    <rect x="648" y="197" width="26.0" height="15" rx="2.5" fill="url(#f8-p3)"/>
+    <text x="678.5" y="208" class="eval-svg-mono" style="font-size:9px">8.7%</text>
+  </g>
+  <g class="ev-datum" data-run="test-03" data-tip="test-03 · Chronology scrambled: 1.8%" tabindex="0">
+    <rect x="648" y="231" width="5.3" height="15" rx="2.5" fill="url(#f8-p3)"/>
+    <text x="657.8" y="242" class="eval-svg-mono" style="font-size:9px">1.8%</text>
+  </g>
+  <g class="ev-datum" data-run="test-03" data-tip="test-03 · Hallucinated elements: 5.7%" tabindex="0">
+    <rect x="648" y="265" width="17.0" height="15" rx="2.5" fill="url(#f8-p3)"/>
+    <text x="669.5" y="276" class="eval-svg-mono" style="font-size:9px">5.7%</text>
+  </g>
+</svg>
+```
+
+Top six of nine failure-mode probabilities from **Gemini Decision 2** vs. the blind **Gemini Helium (high)** verdict (`◆`). High entropy and a narrow `Δp` margin automatically flag `test-02` for escalation.
+:::
+
+Together, @fig-wardrobe-props through @fig-pfm separate script-controllable wins from structural ceilings and show *when* automated scores ask for human or blind follow-up. @sec-synth weighs the competing root causes.
+
+## 7. Synthesis {#sec-synth}
+
+Returning to the motivating question — *did drift come from dialogue length, structure, density, or model limits?* — this section separates observed evidence from educated hypotheses and translates them into practical production guidance.
+
+### 7.1 Root-cause matrix {#sec-causes}
+
+@tbl-causes ranks every candidate explanation across all three runs.
+
+::: {.column-page}
+
+::: {#tbl-causes}
+
+| Candidate factor | Observed evidence (`test-01 → test-02 → test-03`) | Assessment |
+|---|---|---|
+| **Local density inside `CAM 07`** | `test-01` kept all 3 words (`~1.0s` each) but garbled `"first grady"` at `30.0s`. Both `test-02` (`2.6 720p`) and `test-03` (`2.5 480p`) **dropped `"Camera."`** inside `~1.5–1.7s`. | **Strongest structural limit.** `8` setups, `57–61` words, trunk reveal, *and* 3 pose-to-word cuts leave zero slack inside `30s`. |
+| **`[ACT]` weight in `CAM 07`** | `test-01` kept `1` concise `[ACT]` block before `{Camera.}`. Both `test-02` and `test-03` expanded `CAM 07` to `41` words plus `2` chained `[ACT]` cues — and *both* dropped `"Camera."`. | **Plausible hypothesis (unproven).** Requires a fixed-model ablation test. |
+| **Portrait bleed vs. model tier** | `test-01` (no `[REFERENCES]`, `2.5 480p`): Mark `28.5%`. `test-02` (`[REFERENCES]`, `2.6 720p`): `96.8% / 96.4%`. `test-03` (same `[REFERENCES]`, `2.5 480p`): Robert `12.0%`. | **Model/resolution confound.** `[REFERENCES]` helps, but is not deterministic against bold coats at `480p`. |
+| **Hero-prop & hand wording** | Positive blank-surface text + free left-hand separation eliminated `"OASF 6ALNK"`, middle finger, storefront leak, and baguette teleport in `test-02`. Car badges failed in **all 3 runs**. | **Script-controllable** for hero props and hands; **weak** against real-world car logo priors. |
+| **Voice bindings (`@audio1/2`)** | Active during generation in **all three runs** (see @sec-errata). | **Held constant** — cannot explain cross-run drift differences. |
+
+Evidence-weighted root-cause matrix distinguishing script limits, model confounds, and constant factors.
+:::
+
+:::
+
+### 7.2 Single-pass limits {#sec-ceiling}
+
+- **Reliably achievable in one `~30s` pass:** Cohesive overcast location and lighting; strong facial identity; steady left-to-right blocking; `~55–60` spoken words *with breathing room*; tactile sound match-cuts (fob chirp → rising hatch); blank hero props; clean gestures on prop-free hands.
+- **Consistently fragile (patch instead of re-rolling endlessly):** Sub-second (`<1.0s`) pose-to-word locked-axis jump cuts; overriding dominant studio coats at `480p`; erasing real-world car emblems and tiny plates; landing final dialogue right at `30.0s`.
+
+For *Grocery Run*, the highest-leverage practical move is **composite finishing**: keep `test-02`'s clean `00:00–00:11` and `00:15–00:30` segments and generate one **standalone `3–5s` `CAM 07` insert clip** (`~1.2–1.5s` per pose) to patch the middle in post.
+
+Just as *Grocery Run* clarifies single-pass limits, comparing **Gemini Decision 2** against **Gemini Helium (high)** clarifies how to evaluate future scenes more reliably — leading directly to @sec-framework.
+
+## 8. Proposed framework {#sec-framework}
+
+Human review of every single take does not scale, yet automated screening alone misses subtle visual anomalies (`test-01`'s trouser swap, middle finger, and `test-02`'s pose-to-word swap). @sec-layers outlines a reusable four-layer **Hybrid Evaluation Framework** combining both strengths.
+
+### 8.1 Four-layer pipeline {#sec-layers}
+
+@fig-framework shows how deterministic linting, cheap calibrated screening, selective blind review, and human direction fit together without wasting compute or attention.
+
+::: {.column-page}
+
+```{mermaid}
+%%| label: fig-framework
+%%| fig-cap: "Proposed four-layer Hybrid Evaluation Framework, routing each render to the layer best suited to catch its likely failure class."
+flowchart LR
+  S["Auteur Script (.txt)"] --> L1["L1: Deterministic Lint<br/>(Pre-gen, $0, ms)<br/>Local density, REFERENCES,<br/>free-hand & surface checks"]
+  L1 -->|"Pass / Flag"| GEN["Video Render<br/>(n >= 1 takes)"]
+  GEN --> L2["L2: Calibrated Screening<br/>(Gemini Decision 2, ~$0.003)<br/>PassRate, character splits,<br/>PFM entropy H & margin Δp"]
+  L2 -->|"H_norm > 0.78 OR Δp < 0.15<br/>OR dense burst (<1.2s/beat)"| L3["L3: Blind Multimodal Audit<br/>(Gemini Helium high + ffmpeg)<br/>2–12 fps strips, swaps,<br/>gestures & word-to-pose order"]
+  L2 -->|"Confident pass / clear fail"| L4["L4: Human Director Gate<br/>(Qualitative notes added)<br/>Timing, subtext, patch-vs-reroll"]
+  L3 --> L4
+  L4 -->|"Calibrated labels"| LOOP["Refine L1 lint &<br/>L2 rubric thresholds"]
+```
+
+:::
+
+- **Layer 1 — Deterministic lint (`$0`, pre-generation):** Catch preventable script risks before rendering — dense bursts under `1.2 s` per word-plus-pose beat, portrait/wardrobe conflicts lacking `[REFERENCES]`, negative-only surface rules (*"no logos"*), and facial gestures on prop-holding hands (see [Script Supervisor](../../craft/script-supervisor.qmd)).
+- **Layer 2 — Calibrated screening (`~$0.003`/run):** Run ScriptFlow's `cinema_v1` preset on every take for fast ranking, character splits (@fig-characters), moment heatmaps (@fig-moments), and uncertainty telemetry (@fig-pfm).
+- **Layer 3 — Blind multimodal audit (selective):** Invoke isolated **Gemini Helium (high)** review with targeted `ffmpeg` burst strips *without* showing Layer 2 scores — avoiding anchoring bias while catching swaps, gestures, and exact word-to-pose order.
+- **Layer 4 — Human director calibration (non-scoring notes in @sec-human):** Only a human director can judge comedic timing, emotional subtext, and whether a flaw is worth patching versus keeping. Calibrated human labels feed back into sharper Layer 1 rules and Layer 2 rubrics.
+
+### 8.2 Escalation rule {#sec-escalation}
+
+Based on @fig-pfm, a practical starting heuristic for triggering Layer 3 automatically is:
+
+- Escalate when normalized entropy **$H_{\text{norm}} > 0.78$**, **OR** top-two margin **$\Delta p < 0.15$** (which automatically catches `test-02`: `0.806` and `0.042`, while letting decisive `test-01`/`test-03` failures pass straight to review).
+- Always escalate windows scripted tighter than **`1.2 s` per word-plus-pose beat** or pairing facial gestures with hand-held props.
+
+### 8.3 Director commentary (Layer 4) {#sec-human}
+
+::: {.callout-note}
+## Non-scoring qualitative addendum
+
+The observations below record **Taruma Sakti's** direct filmmaker review across all three renders. They are intentionally kept **separate from Layers 2 and 3** — no automated or blind scores, rankings, or failure-mode picks were modified.
+:::
+
+- **Overall preference & comedic tone:** **`test-02`** feels closest to the intended film overall (pacing, outfits, and expressions), even though its omitted `"Camera."` line breaks the dialogue logic. From a *sound and performance* standpoint, however, **`test-01`** stood out positively — especially Mark's playful `"It's action!"` and Robert's dry `"Oh, we're doing this now."` (signaling he has already heard Mark rambling before).
+- **Audio-vs-visual editing asymmetry:** Missing or odd dialogue lines (such as `test-02`'s dropped `"Camera."`) can often be patched in post with voiceover or cutting. Severe visual failures force a full re-generation — which is why `test-02` remains easier for an audience to accept than `test-01` or `test-03`.
+- **Visual defect missed by both AI layers:** On `test-01`, the shopping cart's depth geometry breaks near the trunk ending (**cart handle/wire rim clipping against Mark's waist and coat**, verified on the `26–29 s` frames strip) — a jarring physical artifact that **neither Gemini Decision 2 nor Gemini Helium (high) reported**.
+- **Voice consistency & immersion break:** Voice identity, tone, and style held consistently across all three runs and matched prior work with the same cast. The main audio failures were missing dialogue beats and `test-01`'s hallucinated `"first grady"`, which broke immersion immediately.
+- **Taste vs. prompt adherence:** **Gemini Decision 2** works well for fast early screening, and **Gemini Helium (high)** supplies richer detail — yet neither replaces human judgment, because a director sometimes favors a *more alive* take over a strictly *higher-adherence* one.
+- **Why this scene stays mundane:** *Grocery Run* was never meant to showcase flashy editing or polished perfection. Keeping the setting ordinary eliminates fantasy *"happy accidents"* so anyone watching can judge whether the scripted plan held.
+- **Current scope:** Three single takes cannot prove anything conclusive about Auteur Script or the video models; this study establishes a repeatable way to pair **Gemini Decision 2**, **Gemini Helium (high)**, and human commentary as larger sample sets accumulate.
+
+## 9. Conclusions {#sec-conclusions}
+
+We close with concise observations drawn strictly from what was measured — leaving broader judgments about Auteur Script or the generator models to the reader — plus three controlled experiments to turn current hypotheses into firmer evidence.
+
+### 9.1 Key observations {#sec-takeaways}
+
+- **Clearer scripts correlated with cleaner hero visuals — up to a timing ceiling.** Adding `[REFERENCES]`, positive blank-surface rules, explicit container ownership, and free-hand gesture separation accompanied `test-02`'s rise to `75.0%`, yet neither model tier kept `"Camera."` inside a compressed `~2s` locked-axis burst.
+- **Model and resolution headroom influenced reference suppression.** Identical `[REFERENCES]` text yielded `96.8% / 96.4%` on `Seedance 2.6 720p`, but Robert reverted completely to his portrait coat on `Seedance 2.5 480p` (`12.0%`).
+- **Entropy flags when automation needs backup.** **Gemini Decision 2** ranked runs accurately and cheaply; its sharp entropy jump on `test-02` (`2.56 bits`, `Δp = 4.2 pt`) pinpointed the exact ambiguous take where blind **Gemini Helium (high)** review added the most insight.
+
+### 9.2 Follow-up tests {#sec-followup}
+
+To convert these observations into causal tests, hold **model, resolution, and seed count (`n ≥ 3`) constant** while varying one factor at a time:
+
+1. **`[REFERENCES]` ablation:** Toggle only `[REFERENCES]` on/off on identical scripts within the same model tier.
+2. **`CAM 07` syntax vs. duration:** Compare `1`-clause `[ACT]` (`test-01` style), `2`-clause `[ACT]` (`test-02` style), and a standalone `5s` `CAM 07` insert.
+3. **Opening-shot ordering:** Test placing a brief establishing two-shot before foot inserts (or naming trouser colors inside both shoe inserts) to isolate what triggers trouser swaps.
+
+## Appendix {#sec-appendix}
+
+@tbl-provenance records the sanitized provenance ledger for the three ScriptFlow **Gemini Decision 2** exports. Sensitive and internal fields (API key fingerprints, temporary upload URIs, internal file IDs, expiration timestamps, and raw trace payloads) are excluded; all numeric metrics appear interactively in @fig-categories through @fig-pfm.
+
+::: {#tbl-provenance}
+
+| Provenance field | `test-01` | `test-02` | `test-03` |
+|---|---|---|---|
+| **Eval preset & settings** | `cinema_v1` · `high` · unmuted | `cinema_v1` · `high` · unmuted | `cinema_v1` · `high` · unmuted |
+| **Source clip uploaded** | Uncompressed MP4 (`30.08s`) | Uncompressed MP4 (`30.08s`) | Uncompressed MP4 (`30.08s`) |
+| **Compressed review copy** | `854×480` · `866 kbps` · `3.25 MB` | `1280×720` · `1,420 kbps` · `5.34 MB` | `854×480` · `801 kbps` · `3.01 MB` |
+| **Active `noul` checks (`P / Part / F`)** | `131` (`73 / 29 / 29`) | `152` (`114 / 23 / 15`) | `148` (`98 / 25 / 25`) |
+| **Eval runtime & est. cost** | `16.0s` · `~$0.0031` | `20.4s` · `~$0.0034` | `15.2s` · `~$0.0033` |
+| **Human commentary (Layer 4)** | Qualitative (@sec-human) | Qualitative (@sec-human) | Qualitative (@sec-human) |
+| **Generation platform** | OpenArt (Partner credits) | OpenArt (Partner credits) | OpenArt (Partner credits) |
+| **Study ID** | `EVAL-2026-12-20-GR` | `EVAL-2026-12-20-GR` | `EVAL-2026-12-20-GR` |
+
+Sanitized evaluation provenance ledger. Structured source data lives in `research/studies/data/grocery-run.json`.
+:::
+
+**Related pages:** [Research overview](../overview.qmd) · [Auteur Script RFC (v0.4.0)](../auteur-script-rfc.qmd) · [Document structure](../../language/document-structure.qmd) · [Execution](../../language/macro-blocks/execution.qmd) · [Camera](../../language/sub-states/camera.qmd) · [Reference assets](../../workflows/reference-assets.qmd) · [Script Supervisor](../../craft/script-supervisor.qmd)

@@ -1,0 +1,127 @@
+<svg class="ev-svg" data-chart="pfm" viewBox="0 0 880 328" role="img" aria-label="Colorblind-safe small-multiples chart comparing automated failure mode probabilities and entropy against blind verdicts.">
+  <defs>
+    <pattern id="f8-p1" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="6" fill="var(--ev-t1)" fill-opacity="0.92"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="var(--bs-body-bg, #ffffff)" stroke-opacity="0.35" stroke-width="2"/>
+    </pattern>
+    <pattern id="f8-p3" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="var(--ev-t3)" fill-opacity="0.88"/>
+      <circle cx="3" cy="3" r="1.2" fill="var(--bs-body-bg, #ffffff)" fill-opacity="0.48"/>
+    </pattern>
+  </defs>
+  <text x="18" y="25" class="eval-svg-title">Primary failure mode probabilities &amp; entropy escalation</text>
+  <text x="18" y="43" class="eval-svg-sub">Top 6 of 9 modes from Gemini Decision 2. Diamond (◆) = blind Gemini Helium (high) verdict. H = Shannon entropy (max 3.17 bits).</text>
+  <polygon points="656,13 663,20 656,27 649,20" fill="var(--ev-text)"/>
+  <text x="669" y="24" class="eval-svg-legend">Blind verdict (Gemini Helium high)</text>
+  <text x="178" y="105" text-anchor="end" class="eval-svg-label" style="font-size:10.8px">Aesthetic / character drift</text>
+  <text x="178" y="139" text-anchor="end" class="eval-svg-label" style="font-size:10.8px">Camera / cut ignored</text>
+  <text x="178" y="173" text-anchor="end" class="eval-svg-label" style="font-size:10.8px">No major failure</text>
+  <text x="178" y="207" text-anchor="end" class="eval-svg-label" style="font-size:10.8px">Broken shot continuity</text>
+  <text x="178" y="241" text-anchor="end" class="eval-svg-label" style="font-size:10.8px">Chronology scrambled</text>
+  <text x="178" y="275" text-anchor="end" class="eval-svg-label" style="font-size:10.8px">Hallucinated elements</text>
+  <g class="ev-legend-item" data-run-toggle="test-01" tabindex="0" role="button">
+    <text x="192" y="66" class="eval-svg-label" style="font-weight:700;fill:var(--ev-t1)">test-01 · 2.5 480p</text>
+  </g>
+  <text x="192" y="80" class="eval-svg-mono" style="font-size:9px;fill:var(--ev-muted);font-weight:400">H=2.22 (70%) · Δp=38.5pt</text>
+  <line x1="192.0" y1="88" x2="192.0" y2="300" class="eval-svg-grid"/>
+  <text x="192.0" y="315" text-anchor="middle" class="eval-svg-muted" style="font-size:9px">0%</text>
+  <line x1="267.0" y1="88" x2="267.0" y2="300" class="eval-svg-grid"/>
+  <text x="267.0" y="315" text-anchor="middle" class="eval-svg-muted" style="font-size:9px">25%</text>
+  <line x1="342.0" y1="88" x2="342.0" y2="300" class="eval-svg-grid"/>
+  <text x="342.0" y="315" text-anchor="middle" class="eval-svg-muted" style="font-size:9px">50%</text>
+  <g class="ev-datum" data-run="test-01" data-tip="test-01 · Aesthetic / character drift: 52.3% (★ Blind verdict)" tabindex="0">
+    <rect x="192" y="95" width="157.0" height="15" rx="2.5" fill="url(#f8-p1)"/>
+    <polygon points="349.0,96 355.0,102.5 349.0,109 343.0,102.5" fill="var(--ev-text)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.3"/>
+    <text x="358.5" y="106" class="eval-svg-mono" style="font-size:9px;font-weight:700">52.3%</text>
+  </g>
+  <g class="ev-datum" data-run="test-01" data-tip="test-01 · Camera / cut ignored: 13.6%" tabindex="0">
+    <rect x="192" y="129" width="40.9" height="15" rx="2.5" fill="url(#f8-p1)"/>
+    <text x="237.4" y="140" class="eval-svg-mono" style="font-size:9px">13.6%</text>
+  </g>
+  <g class="ev-datum" data-run="test-01" data-tip="test-01 · No major failure: 5.5%" tabindex="0">
+    <rect x="192" y="163" width="16.4" height="15" rx="2.5" fill="url(#f8-p1)"/>
+    <text x="212.8" y="174" class="eval-svg-mono" style="font-size:9px">5.5%</text>
+  </g>
+  <g class="ev-datum" data-run="test-01" data-tip="test-01 · Broken shot continuity: 13.9%" tabindex="0">
+    <rect x="192" y="197" width="41.7" height="15" rx="2.5" fill="url(#f8-p1)"/>
+    <text x="238.2" y="208" class="eval-svg-mono" style="font-size:9px">13.9%</text>
+  </g>
+  <g class="ev-datum" data-run="test-01" data-tip="test-01 · Chronology scrambled: 2.1%" tabindex="0">
+    <rect x="192" y="231" width="6.2" height="15" rx="2.5" fill="url(#f8-p1)"/>
+    <text x="202.7" y="242" class="eval-svg-mono" style="font-size:9px">2.1%</text>
+  </g>
+  <g class="ev-datum" data-run="test-01" data-tip="test-01 · Hallucinated elements: 6.5%" tabindex="0">
+    <rect x="192" y="265" width="19.4" height="15" rx="2.5" fill="url(#f8-p1)"/>
+    <text x="215.9" y="276" class="eval-svg-mono" style="font-size:9px">6.5%</text>
+  </g>
+  <g class="ev-legend-item" data-run-toggle="test-02" tabindex="0" role="button">
+    <text x="420" y="66" class="eval-svg-label" style="font-weight:700;fill:var(--ev-t2)">test-02 · 2.6 720p</text>
+  </g>
+  <text x="420" y="80" class="eval-svg-mono" style="font-size:9px;fill:var(--ev-fail);font-weight:700">H=2.56 (81%) · Δp=4.2pt → ESCALATE</text>
+  <line x1="420.0" y1="88" x2="420.0" y2="300" class="eval-svg-grid"/>
+  <text x="420.0" y="315" text-anchor="middle" class="eval-svg-muted" style="font-size:9px">0%</text>
+  <line x1="495.0" y1="88" x2="495.0" y2="300" class="eval-svg-grid"/>
+  <text x="495.0" y="315" text-anchor="middle" class="eval-svg-muted" style="font-size:9px">25%</text>
+  <line x1="570.0" y1="88" x2="570.0" y2="300" class="eval-svg-grid"/>
+  <text x="570.0" y="315" text-anchor="middle" class="eval-svg-muted" style="font-size:9px">50%</text>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02 · Aesthetic / character drift: 4.3%" tabindex="0">
+    <rect x="420" y="95" width="12.9" height="15" rx="2.5" fill="var(--ev-t2)"/>
+    <text x="437.4" y="106" class="eval-svg-mono" style="font-size:9px">4.3%</text>
+  </g>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02 · Camera / cut ignored: 31.7%" tabindex="0">
+    <rect x="420" y="129" width="95.1" height="15" rx="2.5" fill="var(--ev-t2)"/>
+    <text x="519.6" y="140" class="eval-svg-mono" style="font-size:9px">31.7%</text>
+  </g>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02 · No major failure: 27.6%" tabindex="0">
+    <rect x="420" y="163" width="82.7" height="15" rx="2.5" fill="var(--ev-t2)"/>
+    <text x="507.1" y="174" class="eval-svg-mono" style="font-size:9px">27.6%</text>
+  </g>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02 · Broken shot continuity: 12.6%" tabindex="0">
+    <rect x="420" y="197" width="37.9" height="15" rx="2.5" fill="var(--ev-t2)"/>
+    <text x="462.4" y="208" class="eval-svg-mono" style="font-size:9px">12.6%</text>
+  </g>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02 · Chronology scrambled: 11.5% (★ Blind verdict)" tabindex="0">
+    <rect x="420" y="231" width="34.6" height="15" rx="2.5" fill="var(--ev-t2)"/>
+    <polygon points="454.6,232 460.6,238.5 454.6,245 448.6,238.5" fill="var(--ev-text)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.3"/>
+    <text x="464.1" y="242" class="eval-svg-mono" style="font-size:9px;font-weight:700">11.5%</text>
+  </g>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02 · Hallucinated elements: 2.8%" tabindex="0">
+    <rect x="420" y="265" width="8.4" height="15" rx="2.5" fill="var(--ev-t2)"/>
+    <text x="432.9" y="276" class="eval-svg-mono" style="font-size:9px">2.8%</text>
+  </g>
+  <g class="ev-legend-item" data-run-toggle="test-03" tabindex="0" role="button">
+    <text x="648" y="66" class="eval-svg-label" style="font-weight:700;fill:var(--ev-t3)">test-03 · 2.5 480p</text>
+  </g>
+  <text x="648" y="80" class="eval-svg-mono" style="font-size:9px;fill:var(--ev-muted);font-weight:400">H=2.28 (72%) · Δp=38.3pt</text>
+  <line x1="648.0" y1="88" x2="648.0" y2="300" class="eval-svg-grid"/>
+  <text x="648.0" y="315" text-anchor="middle" class="eval-svg-muted" style="font-size:9px">0%</text>
+  <line x1="723.0" y1="88" x2="723.0" y2="300" class="eval-svg-grid"/>
+  <text x="723.0" y="315" text-anchor="middle" class="eval-svg-muted" style="font-size:9px">25%</text>
+  <line x1="798.0" y1="88" x2="798.0" y2="300" class="eval-svg-grid"/>
+  <text x="798.0" y="315" text-anchor="middle" class="eval-svg-muted" style="font-size:9px">50%</text>
+  <g class="ev-datum" data-run="test-03" data-tip="test-03 · Aesthetic / character drift: 51.6% (★ Blind verdict)" tabindex="0">
+    <rect x="648" y="95" width="154.9" height="15" rx="2.5" fill="url(#f8-p3)"/>
+    <polygon points="802.9,96 808.9,102.5 802.9,109 796.9,102.5" fill="var(--ev-text)" stroke="var(--bs-body-bg,#fff)" stroke-width="1.3"/>
+    <text x="812.4" y="106" class="eval-svg-mono" style="font-size:9px;font-weight:700">51.6%</text>
+  </g>
+  <g class="ev-datum" data-run="test-03" data-tip="test-03 · Camera / cut ignored: 13.4%" tabindex="0">
+    <rect x="648" y="129" width="40.1" height="15" rx="2.5" fill="url(#f8-p3)"/>
+    <text x="692.6" y="140" class="eval-svg-mono" style="font-size:9px">13.4%</text>
+  </g>
+  <g class="ev-datum" data-run="test-03" data-tip="test-03 · No major failure: 10.4%" tabindex="0">
+    <rect x="648" y="163" width="31.2" height="15" rx="2.5" fill="url(#f8-p3)"/>
+    <text x="683.7" y="174" class="eval-svg-mono" style="font-size:9px">10.4%</text>
+  </g>
+  <g class="ev-datum" data-run="test-03" data-tip="test-03 · Broken shot continuity: 8.7%" tabindex="0">
+    <rect x="648" y="197" width="26.0" height="15" rx="2.5" fill="url(#f8-p3)"/>
+    <text x="678.5" y="208" class="eval-svg-mono" style="font-size:9px">8.7%</text>
+  </g>
+  <g class="ev-datum" data-run="test-03" data-tip="test-03 · Chronology scrambled: 1.8%" tabindex="0">
+    <rect x="648" y="231" width="5.3" height="15" rx="2.5" fill="url(#f8-p3)"/>
+    <text x="657.8" y="242" class="eval-svg-mono" style="font-size:9px">1.8%</text>
+  </g>
+  <g class="ev-datum" data-run="test-03" data-tip="test-03 · Hallucinated elements: 5.7%" tabindex="0">
+    <rect x="648" y="265" width="17.0" height="15" rx="2.5" fill="url(#f8-p3)"/>
+    <text x="669.5" y="276" class="eval-svg-mono" style="font-size:9px">5.7%</text>
+  </g>
+</svg>

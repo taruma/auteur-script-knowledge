@@ -5,6 +5,7 @@ project:
   resources:
     - CNAME
     - scripts/posters/*.webp
+    - research/studies/assets/**
     - resources/decks/**
   post-render:
     - tools/legacy-links.ts
@@ -19,6 +20,7 @@ project:
     - workflows/*.qmd
     - scripts/*.qmd
     - research/*.qmd
+    - research/studies/*.qmd
     - resources/*.qmd
     - glossary/*.qmd
     - CHANGELOG.md
@@ -145,6 +147,9 @@ website:
           - href: research/decisions.qmd
           - href: research/rehearsal-rfc.qmd
           - href: research/rehearsal-spec.qmd
+          - section: Studies & essays
+            contents:
+              - href: research/studies/grocery-run-seedance-eval.qmd
       - section: Resources
         contents:
           - text: Overview

@@ -1,0 +1,994 @@
+{
+  "studyId": "EVAL-2026-12-20-GR",
+  "title": "Grocery Run Evaluation",
+  "schemaVersion": "1.0",
+  "blindEvaluator": "Gemini Helium (high) via Antigravity",
+  "automatedEvaluator": "Gemini Decision 2 (cinema_v1, high)",
+  "runs": [
+    {
+      "id": "test-01",
+      "label": "Test 01",
+      "order": 1,
+      "generator": "Seedance 2.5",
+      "resolution": "480p",
+      "videoDims": "854×480",
+      "bitrateKbps": 866,
+      "sizeMb": 3.25,
+      "macroStates": 12,
+      "subStates": 78,
+      "spokenWords": 61,
+      "hasReferences": false,
+      "cam07Range": [
+        5,
+        7
+      ],
+      "blindVerdict": "partial",
+      "blindPrimaryFailure": "aesthetic_or_character_drift",
+      "durationSec": 30.08,
+      "eval": {
+        "presetId": "cinema_v1",
+        "resolution": "high",
+        "muteAudio": false,
+        "durationMs": 15999,
+        "costText": "~$0.0031",
+        "counts": {
+          "totalActiveNoul": 131,
+          "passed": 73,
+          "partial": 29,
+          "failed": 29,
+          "muted": 0,
+          "passRate": 0.5573
+        },
+        "sceneMatchNoul": 0.9578,
+        "categoryAverages": {
+          "aesthetic": 0.419,
+          "logic": 0.3081,
+          "CAM": 0.5945,
+          "ACT": 0.5359,
+          "AUDIO": 0.7871,
+          "OTHER": 0.6539,
+          "LINK": 0.7611,
+          "consistency": 0.4055
+        },
+        "scorecards": [
+          {
+            "label": "Overall Adherence",
+            "score": 1.5148
+          },
+          {
+            "label": "Aesthetic Consistency",
+            "score": 1.0218
+          },
+          {
+            "label": "Camera & Continuity",
+            "score": 1.0426
+          },
+          {
+            "label": "Action & Chronology",
+            "score": 1.5764
+          },
+          {
+            "label": "Audio & Dialogue",
+            "score": 2.0791
+          }
+        ],
+        "characters": [
+          {
+            "name": "Mark",
+            "noul": 0.285,
+            "band": "fail"
+          },
+          {
+            "name": "Robert",
+            "noul": 0.7643,
+            "band": "pass"
+          }
+        ],
+        "primaryFailureMode": {
+          "choice": "aesthetic_or_character_drift",
+          "probabilities": {
+            "hallucinated_elements": 0.0647,
+            "chronology_scrambled": 0.0206,
+            "omitted_later_states": 0.0311,
+            "aesthetic_or_character_drift": 0.5234,
+            "no_major_failure": 0.0545,
+            "other": 0.0126,
+            "camera_or_cut_ignored": 0.1362,
+            "broken_shot_continuity": 0.1389,
+            "missing_audio_or_dialogue": 0.018
+          },
+          "entropyBits": 2.2154,
+          "entropyNorm": 0.6989,
+          "top2Margin": 0.3845
+        },
+        "moments": [
+          {
+            "s": 1,
+            "avg": 0.6753,
+            "total": 14,
+            "passes": 6,
+            "partials": 6,
+            "failCount": 2,
+            "fails": [
+              {
+                "category": "AUDIO",
+                "label": "Cue: soft nylon swish",
+                "noul": 0.338
+              },
+              {
+                "category": "OTHER",
+                "label": "[EDIT] hard cut into moving side-angle coverage",
+                "noul": 0.267
+              }
+            ]
+          },
+          {
+            "s": 2,
+            "avg": 0.7196,
+            "total": 8,
+            "passes": 5,
+            "partials": 2,
+            "failCount": 1,
+            "fails": [
+              {
+                "category": "OTHER",
+                "label": "[EDIT] clean dialogue cut on Robert's blink",
+                "noul": 0.349
+              }
+            ]
+          },
+          {
+            "s": 3,
+            "avg": 0.6432,
+            "total": 10,
+            "passes": 6,
+            "partials": 1,
+            "failCount": 3,
+            "fails": [
+              {
+                "category": "CAM",
+                "label": "Camera Setup 6 (CUT)",
+                "noul": 0.157
+              },
+              {
+                "category": "AUDIO",
+                "label": "Speaker: Mark (off-screen)",
+                "noul": 0.078
+              },
+              {
+                "category": "ACT",
+                "label": "Robert's brows lift slightly in dry patience, his eyes dipping once toward his sneakers before locking straight ahead with a flat mouth",
+                "noul": 0.271
+              }
+            ]
+          },
+          {
+            "s": 4,
+            "avg": 0.7172,
+            "total": 18,
+            "passes": 13,
+            "partials": 2,
+            "failCount": 3,
+            "fails": [
+              {
+                "category": "ACT",
+                "label": "The front right caster drops across an asphalt expansion seam and jolts lightly",
+                "noul": 0.138
+              },
+              {
+                "category": "AUDIO",
+                "label": "Cue: dull metallic clunk and paper bag rustle",
+                "noul": 0.07
+              },
+              {
+                "category": "ACT",
+                "label": "Mark snaps his torso upright in stride with his left hand anchored on the handle bar",
+                "noul": 0.219
+              }
+            ]
+          },
+          {
+            "s": 5,
+            "avg": 0.7097,
+            "total": 7,
+            "passes": 4,
+            "partials": 2,
+            "failCount": 1,
+            "fails": [
+              {
+                "category": "CAM",
+                "label": "Camera Setup 7 (CUT)",
+                "noul": 0.114
+              }
+            ]
+          },
+          {
+            "s": 6,
+            "avg": 0.7806,
+            "total": 7,
+            "passes": 4,
+            "partials": 3,
+            "failCount": 0,
+            "fails": []
+          },
+          {
+            "s": 7,
+            "avg": 0.8534,
+            "total": 7,
+            "passes": 6,
+            "partials": 1,
+            "failCount": 0,
+            "fails": []
+          },
+          {
+            "s": 8,
+            "avg": 0.6932,
+            "total": 9,
+            "passes": 6,
+            "partials": 1,
+            "failCount": 2,
+            "fails": [
+              {
+                "category": "CAM",
+                "label": "Camera Setup 6 (RECALL)",
+                "noul": 0.2
+              },
+              {
+                "category": "AUDIO",
+                "label": "Cue: tiny plastic glasses click",
+                "noul": 0.092
+              }
+            ]
+          },
+          {
+            "s": 9,
+            "avg": 0.7989,
+            "total": 12,
+            "passes": 8,
+            "partials": 4,
+            "failCount": 0,
+            "fails": []
+          },
+          {
+            "s": 10,
+            "avg": 0.2813,
+            "total": 8,
+            "passes": 1,
+            "partials": 1,
+            "failCount": 6,
+            "fails": [
+              {
+                "category": "CAM",
+                "label": "Camera Setup 8 (CUT)",
+                "noul": 0.13
+              },
+              {
+                "category": "AUDIO",
+                "label": "Cue: brief rubber wheel screech dying into quiet breeze",
+                "noul": 0.082
+              },
+              {
+                "category": "ACT",
+                "label": "Mark plants both palms flat on the handle bar while Robert raises his right hand and presses the fob button with his thumb",
+                "noul": 0.204
+              },
+              {
+                "category": "AUDIO",
+                "label": "Cue: sharp double key-fob chirp",
+                "noul": 0.133
+              },
+              {
+                "category": "ACT",
+                "label": "Taillights flash amber as the power hatch swings smoothly upward",
+                "noul": 0.154
+              },
+              {
+                "category": "LINK",
+                "label": "S9 -> S10 (CUT)",
+                "noul": 0.248
+              }
+            ]
+          },
+          {
+            "s": 11,
+            "avg": 0.6777,
+            "total": 9,
+            "passes": 5,
+            "partials": 2,
+            "failCount": 2,
+            "fails": [
+              {
+                "category": "ACT",
+                "label": "Robert slides the canvas tote strap off his left shoulder with both hands, lowers the tote neatly into the left corner of the trunk floor, leaves his left hand relaxed at his side, and rests his right hand lightly on a brown paper bag rim inside the cart",
+                "noul": 0.269
+              },
+              {
+                "category": "AUDIO",
+                "label": "Cue: crisp paper bag crinkle",
+                "noul": 0.148
+              }
+            ]
+          },
+          {
+            "s": 12,
+            "avg": 0.6749,
+            "total": 8,
+            "passes": 6,
+            "partials": 0,
+            "failCount": 2,
+            "fails": [
+              {
+                "category": "AUDIO",
+                "label": "Line: \"Yeah. Tell the guy who wrote the first draft.\"",
+                "noul": 0.227
+              },
+              {
+                "category": "ACT",
+                "label": "Mark wipes his palms once against his jeans while Robert's cheeks lift into a slight grin, eyes dropping down to the groceries as a loose paper receipt skitters across the damp asphalt past their sneakers",
+                "noul": 0.079
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "test-02",
+      "label": "Test 02",
+      "order": 2,
+      "generator": "Seedance 2.6",
+      "resolution": "720p",
+      "videoDims": "1280×720",
+      "bitrateKbps": 1420,
+      "sizeMb": 5.34,
+      "macroStates": 16,
+      "subStates": 95,
+      "spokenWords": 57,
+      "hasReferences": true,
+      "cam07Range": [
+        7,
+        9
+      ],
+      "blindVerdict": "partial",
+      "blindPrimaryFailure": "chronology_scrambled",
+      "durationSec": 30.08,
+      "eval": {
+        "presetId": "cinema_v1",
+        "resolution": "high",
+        "muteAudio": false,
+        "durationMs": 20376,
+        "costText": "~$0.0034",
+        "counts": {
+          "totalActiveNoul": 152,
+          "passed": 114,
+          "partial": 23,
+          "failed": 15,
+          "muted": 0,
+          "passRate": 0.75
+        },
+        "sceneMatchNoul": 0.9853,
+        "categoryAverages": {
+          "aesthetic": 0.8692,
+          "logic": 0.639,
+          "CAM": 0.7916,
+          "ACT": 0.7079,
+          "AUDIO": 0.8037,
+          "OTHER": 0.789,
+          "LINK": 0.8001,
+          "consistency": 0.8494
+        },
+        "scorecards": [
+          {
+            "label": "Overall Adherence",
+            "score": 1.9913
+          },
+          {
+            "label": "Aesthetic Consistency",
+            "score": 2.4718
+          },
+          {
+            "label": "Camera & Continuity",
+            "score": 1.5118
+          },
+          {
+            "label": "Action & Chronology",
+            "score": 1.8699
+          },
+          {
+            "label": "Audio & Dialogue",
+            "score": 2.2113
+          }
+        ],
+        "characters": [
+          {
+            "name": "Mark",
+            "noul": 0.968,
+            "band": "pass"
+          },
+          {
+            "name": "Robert",
+            "noul": 0.9639,
+            "band": "pass"
+          }
+        ],
+        "primaryFailureMode": {
+          "choice": "camera_or_cut_ignored",
+          "probabilities": {
+            "missing_audio_or_dialogue": 0.0632,
+            "aesthetic_or_character_drift": 0.0431,
+            "no_major_failure": 0.2755,
+            "hallucinated_elements": 0.0279,
+            "chronology_scrambled": 0.1152,
+            "broken_shot_continuity": 0.1262,
+            "omitted_later_states": 0.0163,
+            "camera_or_cut_ignored": 0.3169,
+            "other": 0.0157
+          },
+          "entropyBits": 2.556,
+          "entropyNorm": 0.8063,
+          "top2Margin": 0.0415
+        },
+        "moments": [
+          {
+            "s": 1,
+            "avg": 0.845,
+            "total": 11,
+            "passes": 9,
+            "partials": 2,
+            "failCount": 0,
+            "fails": []
+          },
+          {
+            "s": 2,
+            "avg": 0.9254,
+            "total": 4,
+            "passes": 4,
+            "partials": 0,
+            "failCount": 0,
+            "fails": []
+          },
+          {
+            "s": 3,
+            "avg": 0.846,
+            "total": 8,
+            "passes": 7,
+            "partials": 1,
+            "failCount": 0,
+            "fails": []
+          },
+          {
+            "s": 4,
+            "avg": 0.8664,
+            "total": 11,
+            "passes": 11,
+            "partials": 0,
+            "failCount": 0,
+            "fails": []
+          },
+          {
+            "s": 5,
+            "avg": 0.7571,
+            "total": 11,
+            "passes": 8,
+            "partials": 1,
+            "failCount": 2,
+            "fails": [
+              {
+                "category": "ACT",
+                "label": "The front right caster drops across an asphalt expansion seam and jolts lightly",
+                "noul": 0.277
+              },
+              {
+                "category": "AUDIO",
+                "label": "Cue: dull metallic clunk and paper bag rustle",
+                "noul": 0.133
+              }
+            ]
+          },
+          {
+            "s": 6,
+            "avg": 0.5929,
+            "total": 10,
+            "passes": 4,
+            "partials": 4,
+            "failCount": 2,
+            "fails": [
+              {
+                "category": "CAM",
+                "label": "Camera Setup 5 (HOLD)",
+                "noul": 0.137
+              },
+              {
+                "category": "AUDIO",
+                "label": "Speaker: Mark",
+                "noul": 0.179
+              }
+            ]
+          },
+          {
+            "s": 7,
+            "avg": 0.5924,
+            "total": 8,
+            "passes": 3,
+            "partials": 4,
+            "failCount": 1,
+            "fails": [
+              {
+                "category": "ACT",
+                "label": "Mark drops into a stiff half-squat, shoulders twisted square forward",
+                "noul": 0.365
+              }
+            ]
+          },
+          {
+            "s": 8,
+            "avg": 0.5839,
+            "total": 8,
+            "passes": 5,
+            "partials": 0,
+            "failCount": 3,
+            "fails": [
+              {
+                "category": "CAM",
+                "label": "Camera Setup 7 (HOLD)",
+                "noul": 0.373
+              },
+              {
+                "category": "ACT",
+                "label": "Mark thrusts his bare right arm straight diagonally forward with palm flat and fingers splayed wide, chin jutted down and eyes wide",
+                "noul": 0.196
+              },
+              {
+                "category": "LINK",
+                "label": "S7 -> S8 (HOLD)",
+                "noul": 0.058
+              }
+            ]
+          },
+          {
+            "s": 9,
+            "avg": 0.6364,
+            "total": 8,
+            "passes": 4,
+            "partials": 2,
+            "failCount": 2,
+            "fails": [
+              {
+                "category": "CAM",
+                "label": "Camera Setup 7 (HOLD)",
+                "noul": 0.263
+              },
+              {
+                "category": "LINK",
+                "label": "S8 -> S9 (HOLD)",
+                "noul": 0.073
+              }
+            ]
+          },
+          {
+            "s": 10,
+            "avg": 0.8134,
+            "total": 10,
+            "passes": 8,
+            "partials": 1,
+            "failCount": 1,
+            "fails": [
+              {
+                "category": "AUDIO",
+                "label": "Cue: tiny plastic glasses click",
+                "noul": 0.289
+              }
+            ]
+          },
+          {
+            "s": 11,
+            "avg": 0.9107,
+            "total": 12,
+            "passes": 12,
+            "partials": 0,
+            "failCount": 0,
+            "fails": []
+          },
+          {
+            "s": 12,
+            "avg": 0.5957,
+            "total": 7,
+            "passes": 2,
+            "partials": 3,
+            "failCount": 2,
+            "fails": [
+              {
+                "category": "AUDIO",
+                "label": "Cue: brief rubber wheel screech dying into faint breeze",
+                "noul": 0.221
+              },
+              {
+                "category": "AUDIO",
+                "label": "Cue: sharp double key-fob chirp",
+                "noul": 0.396
+              }
+            ]
+          },
+          {
+            "s": 13,
+            "avg": 0.8112,
+            "total": 5,
+            "passes": 4,
+            "partials": 1,
+            "failCount": 0,
+            "fails": []
+          },
+          {
+            "s": 14,
+            "avg": 0.8949,
+            "total": 10,
+            "passes": 10,
+            "partials": 0,
+            "failCount": 0,
+            "fails": []
+          },
+          {
+            "s": 15,
+            "avg": 0.9147,
+            "total": 10,
+            "passes": 10,
+            "partials": 0,
+            "failCount": 0,
+            "fails": []
+          },
+          {
+            "s": 16,
+            "avg": 0.6389,
+            "total": 5,
+            "passes": 3,
+            "partials": 0,
+            "failCount": 2,
+            "fails": [
+              {
+                "category": "ACT",
+                "label": "A crumpled blank white paper slip skitters across the damp grey asphalt just behind their sneakers",
+                "noul": 0.261
+              },
+              {
+                "category": "AUDIO",
+                "label": "Cue: faint parking-lot breeze and soft paper scrape",
+                "noul": 0.146
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "test-03",
+      "label": "Test 03",
+      "order": 3,
+      "generator": "Seedance 2.5",
+      "resolution": "480p",
+      "videoDims": "854×480",
+      "bitrateKbps": 801,
+      "sizeMb": 3.01,
+      "macroStates": 14,
+      "subStates": 93,
+      "spokenWords": 57,
+      "hasReferences": true,
+      "cam07Range": [
+        6,
+        8
+      ],
+      "blindVerdict": "partial",
+      "blindPrimaryFailure": "aesthetic_or_character_drift",
+      "durationSec": 30.08,
+      "eval": {
+        "presetId": "cinema_v1",
+        "resolution": "high",
+        "muteAudio": false,
+        "durationMs": 15196,
+        "costText": "~$0.0033",
+        "counts": {
+          "totalActiveNoul": 148,
+          "passed": 98,
+          "partial": 25,
+          "failed": 25,
+          "muted": 0,
+          "passRate": 0.6622
+        },
+        "sceneMatchNoul": 0.9767,
+        "categoryAverages": {
+          "aesthetic": 0.3661,
+          "logic": 0.5238,
+          "CAM": 0.8106,
+          "ACT": 0.6048,
+          "AUDIO": 0.792,
+          "OTHER": 0.7783,
+          "LINK": 0.7899,
+          "consistency": 0.5312
+        },
+        "scorecards": [
+          {
+            "label": "Overall Adherence",
+            "score": 1.6821
+          },
+          {
+            "label": "Aesthetic Consistency",
+            "score": 1.4211
+          },
+          {
+            "label": "Camera & Continuity",
+            "score": 1.4336
+          },
+          {
+            "label": "Action & Chronology",
+            "score": 1.6211
+          },
+          {
+            "label": "Audio & Dialogue",
+            "score": 2.0478
+          }
+        ],
+        "characters": [
+          {
+            "name": "Mark",
+            "noul": 0.7685,
+            "band": "pass"
+          },
+          {
+            "name": "Robert",
+            "noul": 0.1202,
+            "band": "fail"
+          }
+        ],
+        "primaryFailureMode": {
+          "choice": "aesthetic_or_character_drift",
+          "probabilities": {
+            "chronology_scrambled": 0.0175,
+            "hallucinated_elements": 0.0567,
+            "missing_audio_or_dialogue": 0.0538,
+            "camera_or_cut_ignored": 0.1337,
+            "omitted_later_states": 0.0171,
+            "no_major_failure": 0.1041,
+            "other": 0.0142,
+            "broken_shot_continuity": 0.0867,
+            "aesthetic_or_character_drift": 0.5163
+          },
+          "entropyBits": 2.2772,
+          "entropyNorm": 0.7184,
+          "top2Margin": 0.3826
+        },
+        "moments": [
+          {
+            "s": 1,
+            "avg": 0.735,
+            "total": 13,
+            "passes": 9,
+            "partials": 2,
+            "failCount": 2,
+            "fails": [
+              {
+                "category": "AUDIO",
+                "label": "Cue: soft nylon swish",
+                "noul": 0.39
+              },
+              {
+                "category": "ACT",
+                "label": "Mark stares straight ahead, jaw set",
+                "noul": 0.229
+              }
+            ]
+          },
+          {
+            "s": 2,
+            "avg": 0.7721,
+            "total": 8,
+            "passes": 6,
+            "partials": 2,
+            "failCount": 0,
+            "fails": []
+          },
+          {
+            "s": 3,
+            "avg": 0.7315,
+            "total": 11,
+            "passes": 8,
+            "partials": 1,
+            "failCount": 2,
+            "fails": [
+              {
+                "category": "AUDIO",
+                "label": "Speaker: Mark (off-screen)",
+                "noul": 0.165
+              },
+              {
+                "category": "ACT",
+                "label": "Robert drops his eyes briefly downward before locking off-frame screen-right with a flat mouth",
+                "noul": 0.267
+              }
+            ]
+          },
+          {
+            "s": 4,
+            "avg": 0.7362,
+            "total": 11,
+            "passes": 8,
+            "partials": 1,
+            "failCount": 2,
+            "fails": [
+              {
+                "category": "ACT",
+                "label": "The front right caster drops across an asphalt expansion seam and jolts lightly",
+                "noul": 0.094
+              },
+              {
+                "category": "AUDIO",
+                "label": "Cue: dull metallic clunk and paper bag rustle",
+                "noul": 0.106
+              }
+            ]
+          },
+          {
+            "s": 5,
+            "avg": 0.8334,
+            "total": 10,
+            "passes": 8,
+            "partials": 2,
+            "failCount": 0,
+            "fails": []
+          },
+          {
+            "s": 6,
+            "avg": 0.6127,
+            "total": 8,
+            "passes": 3,
+            "partials": 3,
+            "failCount": 2,
+            "fails": [
+              {
+                "category": "AUDIO",
+                "label": "Line: \"Camera.\"",
+                "noul": 0.117
+              },
+              {
+                "category": "AUDIO",
+                "label": "Speaker: Mark",
+                "noul": 0.302
+              }
+            ]
+          },
+          {
+            "s": 7,
+            "avg": 0.7443,
+            "total": 8,
+            "passes": 6,
+            "partials": 1,
+            "failCount": 1,
+            "fails": [
+              {
+                "category": "LINK",
+                "label": "S6 -> S7 (HOLD)",
+                "noul": 0.07
+              }
+            ]
+          },
+          {
+            "s": 8,
+            "avg": 0.7826,
+            "total": 8,
+            "passes": 7,
+            "partials": 0,
+            "failCount": 1,
+            "fails": [
+              {
+                "category": "LINK",
+                "label": "S7 -> S8 (HOLD)",
+                "noul": 0.122
+              }
+            ]
+          },
+          {
+            "s": 9,
+            "avg": 0.6892,
+            "total": 10,
+            "passes": 7,
+            "partials": 0,
+            "failCount": 3,
+            "fails": [
+              {
+                "category": "CAM",
+                "label": "Camera Setup 6 (RECALL)",
+                "noul": 0.265
+              },
+              {
+                "category": "ACT",
+                "label": "Robert keeps his gaze locked off-frame screen-right and blinks once slowly",
+                "noul": 0.262
+              },
+              {
+                "category": "AUDIO",
+                "label": "Cue: tiny plastic glasses click",
+                "noul": 0.171
+              }
+            ]
+          },
+          {
+            "s": 10,
+            "avg": 0.8797,
+            "total": 12,
+            "passes": 11,
+            "partials": 1,
+            "failCount": 0,
+            "fails": []
+          },
+          {
+            "s": 11,
+            "avg": 0.5881,
+            "total": 10,
+            "passes": 4,
+            "partials": 3,
+            "failCount": 3,
+            "fails": [
+              {
+                "category": "ACT",
+                "label": "Mark wheels the cart beside the right side of the rear bumper, locks the wheels to a halt, and plants both palms flat on the handle bar",
+                "noul": 0.235
+              },
+              {
+                "category": "AUDIO",
+                "label": "Cue: brief rubber wheel screech",
+                "noul": 0.197
+              },
+              {
+                "category": "ACT",
+                "label": "Soft overcast daylight floods the trunk carpet as Robert slips the matte-black key fob into his right trouser pocket",
+                "noul": 0.248
+              }
+            ]
+          },
+          {
+            "s": 12,
+            "avg": 0.8358,
+            "total": 10,
+            "passes": 8,
+            "partials": 2,
+            "failCount": 0,
+            "fails": []
+          },
+          {
+            "s": 13,
+            "avg": 0.7645,
+            "total": 10,
+            "passes": 8,
+            "partials": 1,
+            "failCount": 1,
+            "fails": [
+              {
+                "category": "ACT",
+                "label": "Mark lifts the blank unprinted cream gable-top carton with both hands and takes one pace forward beside the rear bumper",
+                "noul": 0.098
+              }
+            ]
+          },
+          {
+            "s": 14,
+            "avg": 0.4998,
+            "total": 5,
+            "passes": 2,
+            "partials": 1,
+            "failCount": 2,
+            "fails": [
+              {
+                "category": "ACT",
+                "label": "A crumpled blank white paper slip skitters across the damp grey asphalt just behind their sneakers",
+                "noul": 0.038
+              },
+              {
+                "category": "AUDIO",
+                "label": "Cue: faint parking-lot breeze and soft paper scrape",
+                "noul": 0.082
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

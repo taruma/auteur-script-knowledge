@@ -10,7 +10,7 @@
 - [Document structure](language/document-structure.qmd), [Macro-Blocks](language/macro-blocks/overview.qmd), [inline syntax](language/inline-syntax.qmd) and the [Glossary](glossary/index.qmd) describe the written forms.
 - [Directorial craft](craft/directing.qmd) and [review](craft/script-supervisor.qmd) explore choices and tradeoffs.
 - [Creative workflows](workflows/overview.qmd) cover references, alternative edits and multi-part scenes.
-- [Research](research/overview.qmd) hosts the **Active Baseline SSOT** [Auteur Script RFC (v0.4.0)](research/auteur-script-rfc.qmd) alongside exploratory proposals such as the Rehearsal RFC and SPEC (SSOT here; implementation lives on ScriptFlow's isolated `auteur-rehearsal` branch while `r2` is evaluated, not merged into `main`).
+- [Research](research/overview.qmd) hosts the **Active Baseline SSOT** [Auteur Script RFC (v0.4.0)](research/auteur-script-rfc.qmd), exploratory proposals such as the Rehearsal RFC and SPEC (SSOT here; implementation lives on ScriptFlow's isolated `auteur-rehearsal` branch while `r2` is evaluated, not merged into `main`), and empirical studies & essays under `research/studies/` (starting with [Grocery Run Evaluation](research/studies/grocery-run-seedance-eval.qmd)).
 - [Resources](resources/overview.qmd) gathers companion materials meant to be read alongside the site, including webinar slide decks and external tool links.
 
 For a longer study, follow one scene through [the Blueprint](foundations/blueprint.qmd#sec-why-tags), [the opening photograph](language/macro-blocks/opening.qmd#sec-frame-study) and [the choice of camera move](language/sub-states/camera.qmd#sec-one-camera). Then try [reviewing a second scene](craft/script-supervisor.qmd#sec-worked-review) without playing a clip.

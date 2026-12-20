@@ -1,0 +1,140 @@
+<svg class="ev-svg" data-chart="categories" viewBox="0 0 880 462" role="img" aria-label="Colorblind-safe grouped bar chart comparing eight category averages across test-01, test-02, test-03.">
+  <defs>
+    <pattern id="f4-p1" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="6" fill="var(--ev-t1)" fill-opacity="0.92"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="var(--bs-body-bg, #ffffff)" stroke-opacity="0.35" stroke-width="2"/>
+    </pattern>
+    <pattern id="f4-p3" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="var(--ev-t3)" fill-opacity="0.88"/>
+      <circle cx="3" cy="3" r="1.2" fill="var(--bs-body-bg, #ffffff)" fill-opacity="0.48"/>
+    </pattern>
+  </defs>
+  <text x="18" y="25" class="eval-svg-title">Category adherence profile across runs</text>
+  <text x="18" y="43" class="eval-svg-sub">Mean calibrated noul probability (0–100%). Hover bars for exact values; click legend to isolate a run. Dashed line = 70% pass cutoff.</text>
+  <g class="ev-legend-item" data-run-toggle="test-01" tabindex="0" role="button" aria-label="Toggle highlight for test-01">
+    <rect x="530" y="14" width="14" height="10" rx="2" fill="url(#f4-p1)"/>
+    <text x="549" y="23" class="eval-svg-legend">test-01 (hatched)</text>
+  </g>
+  <g class="ev-legend-item" data-run-toggle="test-02" tabindex="0" role="button" aria-label="Toggle highlight for test-02">
+    <rect x="656" y="14" width="14" height="10" rx="2" fill="var(--ev-t2)"/>
+    <text x="675" y="23" class="eval-svg-legend">test-02 (solid)</text>
+  </g>
+  <g class="ev-legend-item" data-run-toggle="test-03" tabindex="0" role="button" aria-label="Toggle highlight for test-03">
+    <rect x="770" y="14" width="14" height="10" rx="2" fill="url(#f4-p3)"/>
+    <text x="789" y="23" class="eval-svg-legend">test-03 (dotted)</text>
+  </g>
+  <line x1="128.0" y1="64" x2="128.0" y2="432" class="eval-svg-grid"/>
+  <text x="128.0" y="449" text-anchor="middle" class="eval-svg-muted">0%</text>
+  <line x1="301.0" y1="64" x2="301.0" y2="432" class="eval-svg-grid"/>
+  <text x="301.0" y="449" text-anchor="middle" class="eval-svg-muted">25%</text>
+  <line x1="474.0" y1="64" x2="474.0" y2="432" class="eval-svg-grid"/>
+  <text x="474.0" y="449" text-anchor="middle" class="eval-svg-muted">50%</text>
+  <line x1="612.4" y1="64" x2="612.4" y2="432" class="eval-svg-grid" stroke-dasharray="5 3" style="stroke:var(--ev-pass);stroke-opacity:0.85;stroke-width:1.6"/>
+  <text x="612.4" y="449" text-anchor="middle" class="eval-svg-muted" style="fill:var(--ev-pass);font-weight:700">70%</text>
+  <line x1="820.0" y1="64" x2="820.0" y2="432" class="eval-svg-grid"/>
+  <text x="820.0" y="449" text-anchor="middle" class="eval-svg-muted">100%</text>
+  <text x="116" y="94" text-anchor="end" class="eval-svg-label">Aesthetic</text>
+  <g class="ev-datum" data-run="test-01" data-tip="test-01 · Aesthetic: 41.9% (Partial)" tabindex="0">
+    <rect x="128" y="74" width="289.9" height="10" rx="2" fill="url(#f4-p1)"/>
+    <text x="423.9" y="83" class="eval-svg-mono" style="font-size:9.5px">42%</text>
+  </g>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02 · Aesthetic: 86.9% (Pass)" tabindex="0">
+    <rect x="128" y="86.5" width="601.5" height="10" rx="2" fill="var(--ev-t2)"/>
+    <text x="735.5" y="95.5" class="eval-svg-mono" style="font-size:9.5px">87%</text>
+  </g>
+  <g class="ev-datum" data-run="test-03" data-tip="test-03 · Aesthetic: 36.6% (Fail)" tabindex="0">
+    <rect x="128" y="99" width="253.3" height="10" rx="2" fill="url(#f4-p3)"/>
+    <text x="387.3" y="108" class="eval-svg-mono" style="font-size:9.5px">37%</text>
+  </g>
+  <text x="116" y="138" text-anchor="end" class="eval-svg-label">Consistency</text>
+  <g class="ev-datum" data-run="test-01" data-tip="test-01 · Consistency: 40.6% (Partial)" tabindex="0">
+    <rect x="128" y="118" width="280.6" height="10" rx="2" fill="url(#f4-p1)"/>
+    <text x="414.6" y="127" class="eval-svg-mono" style="font-size:9.5px">41%</text>
+  </g>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02 · Consistency: 84.9% (Pass)" tabindex="0">
+    <rect x="128" y="130.5" width="587.8" height="10" rx="2" fill="var(--ev-t2)"/>
+    <text x="721.8" y="139.5" class="eval-svg-mono" style="font-size:9.5px">85%</text>
+  </g>
+  <g class="ev-datum" data-run="test-03" data-tip="test-03 · Consistency: 53.1% (Partial)" tabindex="0">
+    <rect x="128" y="143" width="367.6" height="10" rx="2" fill="url(#f4-p3)"/>
+    <text x="501.6" y="152" class="eval-svg-mono" style="font-size:9.5px">53%</text>
+  </g>
+  <text x="116" y="182" text-anchor="end" class="eval-svg-label">Logic rules</text>
+  <g class="ev-datum" data-run="test-01" data-tip="test-01 · Logic rules: 30.8% (Fail)" tabindex="0">
+    <rect x="128" y="162" width="213.2" height="10" rx="2" fill="url(#f4-p1)"/>
+    <text x="347.2" y="171" class="eval-svg-mono" style="font-size:9.5px">31%</text>
+  </g>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02 · Logic rules: 63.9% (Partial)" tabindex="0">
+    <rect x="128" y="174.5" width="442.2" height="10" rx="2" fill="var(--ev-t2)"/>
+    <text x="576.2" y="183.5" class="eval-svg-mono" style="font-size:9.5px">64%</text>
+  </g>
+  <g class="ev-datum" data-run="test-03" data-tip="test-03 · Logic rules: 52.4% (Partial)" tabindex="0">
+    <rect x="128" y="187" width="362.5" height="10" rx="2" fill="url(#f4-p3)"/>
+    <text x="496.5" y="196" class="eval-svg-mono" style="font-size:9.5px">52%</text>
+  </g>
+  <text x="116" y="226" text-anchor="end" class="eval-svg-label">ACT (Action)</text>
+  <g class="ev-datum" data-run="test-01" data-tip="test-01 · ACT (Action): 53.6% (Partial)" tabindex="0">
+    <rect x="128" y="206" width="370.8" height="10" rx="2" fill="url(#f4-p1)"/>
+    <text x="504.8" y="215" class="eval-svg-mono" style="font-size:9.5px">54%</text>
+  </g>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02 · ACT (Action): 70.8% (Pass)" tabindex="0">
+    <rect x="128" y="218.5" width="489.9" height="10" rx="2" fill="var(--ev-t2)"/>
+    <text x="623.9" y="227.5" class="eval-svg-mono" style="font-size:9.5px">71%</text>
+  </g>
+  <g class="ev-datum" data-run="test-03" data-tip="test-03 · ACT (Action): 60.5% (Partial)" tabindex="0">
+    <rect x="128" y="231" width="418.5" height="10" rx="2" fill="url(#f4-p3)"/>
+    <text x="552.5" y="240" class="eval-svg-mono" style="font-size:9.5px">60%</text>
+  </g>
+  <text x="116" y="270" text-anchor="end" class="eval-svg-label">CAM (Camera)</text>
+  <g class="ev-datum" data-run="test-01" data-tip="test-01 · CAM (Camera): 59.5% (Partial)" tabindex="0">
+    <rect x="128" y="250" width="411.4" height="10" rx="2" fill="url(#f4-p1)"/>
+    <text x="545.4" y="259" class="eval-svg-mono" style="font-size:9.5px">59%</text>
+  </g>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02 · CAM (Camera): 79.2% (Pass)" tabindex="0">
+    <rect x="128" y="262.5" width="547.8" height="10" rx="2" fill="var(--ev-t2)"/>
+    <text x="681.8" y="271.5" class="eval-svg-mono" style="font-size:9.5px">79%</text>
+  </g>
+  <g class="ev-datum" data-run="test-03" data-tip="test-03 · CAM (Camera): 81.1% (Pass)" tabindex="0">
+    <rect x="128" y="275" width="560.9" height="10" rx="2" fill="url(#f4-p3)"/>
+    <text x="694.9" y="284" class="eval-svg-mono" style="font-size:9.5px">81%</text>
+  </g>
+  <text x="116" y="314" text-anchor="end" class="eval-svg-label">OTHER ([EDIT])</text>
+  <g class="ev-datum" data-run="test-01" data-tip="test-01 · OTHER ([EDIT]): 65.4% (Partial)" tabindex="0">
+    <rect x="128" y="294" width="452.5" height="10" rx="2" fill="url(#f4-p1)"/>
+    <text x="586.5" y="303" class="eval-svg-mono" style="font-size:9.5px">65%</text>
+  </g>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02 · OTHER ([EDIT]): 78.9% (Pass)" tabindex="0">
+    <rect x="128" y="306.5" width="546.0" height="10" rx="2" fill="var(--ev-t2)"/>
+    <text x="680.0" y="315.5" class="eval-svg-mono" style="font-size:9.5px">79%</text>
+  </g>
+  <g class="ev-datum" data-run="test-03" data-tip="test-03 · OTHER ([EDIT]): 77.8% (Pass)" tabindex="0">
+    <rect x="128" y="319" width="538.6" height="10" rx="2" fill="url(#f4-p3)"/>
+    <text x="672.6" y="328" class="eval-svg-mono" style="font-size:9.5px">78%</text>
+  </g>
+  <text x="116" y="358" text-anchor="end" class="eval-svg-label">LINK (Cuts)</text>
+  <g class="ev-datum" data-run="test-01" data-tip="test-01 · LINK (Cuts): 76.1% (Pass)" tabindex="0">
+    <rect x="128" y="338" width="526.7" height="10" rx="2" fill="url(#f4-p1)"/>
+    <text x="660.7" y="347" class="eval-svg-mono" style="font-size:9.5px">76%</text>
+  </g>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02 · LINK (Cuts): 80.0% (Pass)" tabindex="0">
+    <rect x="128" y="350.5" width="553.7" height="10" rx="2" fill="var(--ev-t2)"/>
+    <text x="687.7" y="359.5" class="eval-svg-mono" style="font-size:9.5px">80%</text>
+  </g>
+  <g class="ev-datum" data-run="test-03" data-tip="test-03 · LINK (Cuts): 79.0% (Pass)" tabindex="0">
+    <rect x="128" y="363" width="546.6" height="10" rx="2" fill="url(#f4-p3)"/>
+    <text x="680.6" y="372" class="eval-svg-mono" style="font-size:9.5px">79%</text>
+  </g>
+  <text x="116" y="402" text-anchor="end" class="eval-svg-label">AUDIO</text>
+  <g class="ev-datum" data-run="test-01" data-tip="test-01 · AUDIO: 78.7% (Pass)" tabindex="0">
+    <rect x="128" y="382" width="544.7" height="10" rx="2" fill="url(#f4-p1)"/>
+    <text x="678.7" y="391" class="eval-svg-mono" style="font-size:9.5px">79%</text>
+  </g>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02 · AUDIO: 80.4% (Pass)" tabindex="0">
+    <rect x="128" y="394.5" width="556.2" height="10" rx="2" fill="var(--ev-t2)"/>
+    <text x="690.2" y="403.5" class="eval-svg-mono" style="font-size:9.5px">80%</text>
+  </g>
+  <g class="ev-datum" data-run="test-03" data-tip="test-03 · AUDIO: 79.2% (Pass)" tabindex="0">
+    <rect x="128" y="407" width="548.1" height="10" rx="2" fill="url(#f4-p3)"/>
+    <text x="682.1" y="416" class="eval-svg-mono" style="font-size:9.5px">79%</text>
+  </g>
+</svg>

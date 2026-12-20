@@ -37,6 +37,18 @@ footage:
     title: "Incompleteness"
     page: "scripts/incompleteness.html"
     youtube: "PJ8qjM8G2Ns"
+  grocery-run-test-01:
+    title: "Grocery Run — Test 01"
+    page: "research/studies/grocery-run-seedance-eval.html"
+    src: "https://media.taruma.my.id/tests/grocery-run_test-01_compressed.mp4"
+  grocery-run-test-02:
+    title: "Grocery Run — Test 02"
+    page: "research/studies/grocery-run-seedance-eval.html"
+    src: "https://media.taruma.my.id/tests/grocery-run_test-02_compressed.mp4"
+  grocery-run-test-03:
+    title: "Grocery Run — Test 03"
+    page: "research/studies/grocery-run-seedance-eval.html"
+    src: "https://media.taruma.my.id/tests/grocery-run_test-03_compressed.mp4"
 
 # Verbatim Auteur Script text sources (single source of truth for auteur-card).
 scripts:
