@@ -64,6 +64,16 @@ local function to_html(inlines)
   return html:gsub("^<p>", ""):gsub("</p>%s*$", ""):gsub("%s+$", ""):gsub("\n", " ")
 end
 
+local function plain_brief(entry)
+  if entry.brief then
+    return pandoc.utils.stringify(entry.brief)
+  end
+  if entry.detail then
+    return pandoc.utils.stringify(entry.detail)
+  end
+  return ""
+end
+
 local function get_rendered_entry(store, term_key, entry)
   local cached = store.rendered[term_key]
   if cached then
@@ -113,9 +123,8 @@ function Span(span)
   local meta = PANDOC_DOCUMENT and PANDOC_DOCUMENT.meta or nil
   local active = popovers_enabled or (meta and is_truthy_meta(meta["glossary-popovers"]))
 
-  -- Non-HTML output or book pages without glossary-popovers: true render plain text
-  -- while keeping source tags available for Master Glossary trackbacks.
-  if not quarto.doc.is_format("html") or not active then
+  -- Non-HTML output degrades to plain text
+  if not quarto.doc.is_format("html") then
     if #span.content > 0 then
       return span.content
     end
@@ -136,6 +145,28 @@ function Span(span)
   end
 
   local rendered = get_rendered_entry(store, term_key, entry)
+
+  -- Book / learning pages (glossary-popovers not enabled): calm non-clickable
+  -- visual marker with native hover hint, distinct from clickable prose links.
+  if not active then
+    local summary = plain_brief(entry)
+    local tip = summary ~= ""
+      and ("Defined in Glossary — " .. rendered.term_title .. ": " .. summary)
+      or ("Defined in Glossary: " .. rendered.term_title)
+    local open_ref = string.format(
+      '<span class="glossary-ref" data-glossary-key="%s" title="%s">',
+      escape_attr(term_key),
+      escape_attr(tip)
+    )
+    local out = pandoc.List({pandoc.RawInline("html", open_ref)})
+    if #span.content > 0 then
+      out:extend(span.content)
+    else
+      out:insert(pandoc.Str(rendered.term_title))
+    end
+    out:insert(pandoc.RawInline("html", "</span>"))
+    return out
+  end
 
   local open_tag = string.format(
     '<span class="glossary-term" tabindex="0" role="button" aria-expanded="false" data-glossary-key="%s" data-glossary-title="%s" data-glossary-brief="%s" data-glossary-detail="%s" data-glossary-def="%s" data-glossary-anchor="%s">',

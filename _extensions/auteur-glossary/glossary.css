@@ -36,6 +36,37 @@
   border-radius: 2px;
 }
 
+/* Non-clickable glossary marker on book/learning pages (visually distinct from links) */
+.glossary-ref {
+  color: inherit;
+  cursor: help;
+  text-decoration: none;
+  border-bottom: 1px dotted var(--as-muted, #5e5b54);
+  padding-bottom: 1px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: border-color 0.14s ease;
+}
+
+.glossary-ref::after {
+  content: "°";
+  display: inline;
+  font-size: 0.72em;
+  line-height: 0;
+  vertical-align: super;
+  margin-left: 1px;
+  color: var(--as-muted, #5e5b54);
+  opacity: 0.65;
+}
+
+.glossary-ref:hover {
+  border-bottom-color: var(--as-ink, #1f1f1c);
+}
+
+.glossary-ref:hover::after {
+  opacity: 1;
+}
+
 /* Pure reading mode when VIEW -> Terms is set to Hide */
 html.as-hide-terms .glossary-term {
   border-bottom-color: transparent;
@@ -46,6 +77,15 @@ html.as-hide-terms .glossary-term:hover,
 html.as-hide-terms .glossary-term:focus-visible {
   border-bottom-color: transparent;
   outline: none;
+}
+
+html.as-hide-terms .glossary-ref {
+  border-bottom-color: transparent;
+  cursor: text;
+}
+
+html.as-hide-terms .glossary-ref::after {
+  display: none;
 }
 
 /* -------------------------------------------------------------------------- */

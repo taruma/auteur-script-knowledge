@@ -80,10 +80,11 @@ main p, main li {
 
 main p a:not(.btn):not(.nav-link):not(.reference-script-link):not(.anchorjs-link),
 main li a:not(.btn):not(.nav-link):not(.reference-script-link):not(.anchorjs-link) {
+  color: var(--as-accent);
   text-decoration: underline;
-  text-decoration-color: var(--as-accent-border);
-  text-underline-offset: 0.18em;
-  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--as-accent) 55%, transparent);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1.25px;
   transition: text-decoration-color 0.15s ease, color 0.15s ease;
 }
 

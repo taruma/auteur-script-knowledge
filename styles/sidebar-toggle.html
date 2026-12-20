@@ -356,12 +356,12 @@
         });
       }
 
-      // 6. Inline glossary terms toggle (only when interactive terms exist on the page, e.g., studies & essays)
-      if (document.querySelector(".glossary-term")) {
+      // 6. Inline glossary terms toggle (when interactive study terms or book glossary markers exist)
+      if (document.querySelector(".glossary-term, .glossary-ref")) {
         addSegmentedRow(
           "Terms",
           [
-            { text: "Show", value: "show", title: "Show inline glossary definitions" },
+            { text: "Show", value: "show", title: "Show inline glossary indicators" },
             { text: "Hide", value: "hide", title: "Hide inline glossary underlines and popovers" },
           ],
           () => (root.classList.contains("as-hide-terms") ? "hide" : "show"),

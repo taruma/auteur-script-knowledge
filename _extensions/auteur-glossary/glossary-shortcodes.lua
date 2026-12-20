@@ -391,8 +391,22 @@ return {
     label = pandoc.utils.stringify(label)
 
     local active = meta and is_truthy_meta(meta["glossary-popovers"])
-    if not quarto.doc.is_format("html") or not active then
+    if not quarto.doc.is_format("html") then
       return pandoc.Str(label)
+    end
+
+    if not active then
+      local summary = entry.brief and pandoc.utils.stringify(entry.brief) or (entry.detail and pandoc.utils.stringify(entry.detail) or "")
+      local tip = summary ~= ""
+        and ("Defined in Glossary — " .. rendered.term_title .. ": " .. summary)
+        or ("Defined in Glossary: " .. rendered.term_title)
+      local ref_html = string.format(
+        '<span class="glossary-ref" data-glossary-key="%s" title="%s">%s</span>',
+        escape_attr(term_key),
+        escape_attr(tip),
+        escape_attr(label)
+      )
+      return pandoc.RawInline("html", ref_html)
     end
 
     local raw_html = string.format(

@@ -6,8 +6,8 @@ subtitle: "A quick guide to framework terminology."
 This glossary lists the core terminology and notation used throughout Auteur Script. Each card provides a concise definition and its practical usage, linking directly to the guides where it is explained in depth.
 
 ::: {.callout-note appearance="simple"}
-### Inline Definitions in Studies & Essays
-Standalone studies and essays under [Research](../research/overview.qmd) show quiet dotted underlines for quick in-place definitions (toggleable under **View → Terms**). Learning guides link straight to the chapters that explain each concept in depth.
+### Reading Glossary Terms Across the Site
+Learning guides mark defined terms with a small `°` marker and muted dotted underline (non-clickable, hover for a brief hint) — visually distinct from terracotta clickable links. Standalone studies and essays under [Research](../research/overview.qmd) use a terracotta dotted underline for quick in-place popovers. Toggle markers anytime under **View → Terms**.
 :::
 
 ::: {.glossary-legend}
