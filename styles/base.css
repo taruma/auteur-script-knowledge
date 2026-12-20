@@ -189,21 +189,22 @@ p > code, li > code, td > code {
   border-right: 1px solid var(--as-border);
 }
 
-/* Desktop docked layout: keep left sidebar locked, center reading column
- * inside the remaining viewport space, and let .column-page-right expand
- * across the right TOC without ever overlapping the left sidebar. */
+/* Desktop docked 2-zone layout: locked left sidebar + true single-axis
+ * centered canvas (no permanent right TOC column). */
 @media (min-width: 992px) {
   body.docked .page-columns {
+    --as-sidebar-w: 225px;
+    --as-body-w: 720px;
+    --as-wide-outset: clamp(0px, calc((100vw - var(--as-sidebar-w) - var(--as-body-w) - 3rem) / 2), 90px);
     display: grid;
     gap: 0;
     grid-template-columns:
-      [screen-start] 225px [sidebar-end]
-      minmax(1rem, 1fr) [screen-start-inset page-start page-start-inset body-start-outset body-start]
-      1.25rem [body-content-start]
-      minmax(0, 740px) [body-content-end]
-      1.25rem [body-end body-end-outset]
-      200px [page-end-inset page-end]
-      minmax(0.75rem, 1fr) [screen-end-inset screen-end];
+      [screen-start] var(--as-sidebar-w) [sidebar-end]
+      minmax(1.5rem, 1fr) [screen-start-inset page-start page-start-inset body-start-outset]
+      var(--as-wide-outset) [body-start body-content-start]
+      minmax(0, var(--as-body-w)) [body-content-end body-end]
+      var(--as-wide-outset) [body-end-outset page-end-inset page-end]
+      minmax(1.5rem, 1fr) [screen-end-inset screen-end];
   }
 
   body.docked #quarto-sidebar.sidebar.sidebar-navigation {
@@ -212,27 +213,40 @@ p > code, li > code, td > code {
     padding-right: 0.85rem;
   }
 
+  /* Keep .column-page-right hook so Quarto JS never collapses the left sidebar,
+   * while expanding symmetrically across both sides of the centered prose. */
+  body.docked .page-columns .column-page-right,
+  body.docked .page-columns .column-page {
+    grid-column: page-start / page-end;
+  }
+
+  body.docked #quarto-margin-sidebar {
+    display: none;
+  }
+
   body.docked.fullcontent .page-columns {
     grid-template-columns:
-      [screen-start] 225px [sidebar-end]
-      minmax(1rem, 1fr) [screen-start-inset page-start page-start-inset body-start-outset body-start]
-      1.25rem [body-content-start]
-      minmax(0, 740px) [body-content-end]
-      1.25rem [body-end body-end-outset page-end-inset page-end]
-      minmax(0.75rem, 1fr) [screen-end-inset screen-end];
+      [screen-start] var(--as-sidebar-w) [sidebar-end]
+      minmax(1.5rem, 1fr) [screen-start-inset page-start page-start-inset body-start-outset]
+      var(--as-wide-outset) [body-start body-content-start]
+      minmax(0, var(--as-body-w)) [body-content-end body-end]
+      var(--as-wide-outset) [body-end-outset page-end-inset page-end]
+      minmax(1.5rem, 1fr) [screen-end-inset screen-end];
   }
 }
 
 @media (min-width: 1200px) {
   body.docked .page-columns {
+    --as-sidebar-w: 270px;
+    --as-body-w: 760px;
+    --as-wide-outset: clamp(0px, calc((100vw - var(--as-sidebar-w) - var(--as-body-w) - 4rem) / 2), 140px);
     grid-template-columns:
-      [screen-start] 270px [sidebar-end]
-      minmax(1.5rem, 1fr) [screen-start-inset page-start page-start-inset body-start-outset body-start]
-      1.5rem [body-content-start]
-      minmax(500px, 780px) [body-content-end]
-      1.5rem [body-end body-end-outset]
-      240px [page-end-inset page-end]
-      minmax(1rem, 1fr) [screen-end-inset screen-end];
+      [screen-start] var(--as-sidebar-w) [sidebar-end]
+      minmax(2rem, 1fr) [screen-start-inset page-start page-start-inset body-start-outset]
+      var(--as-wide-outset) [body-start body-content-start]
+      minmax(500px, var(--as-body-w)) [body-content-end body-end]
+      var(--as-wide-outset) [body-end-outset page-end-inset page-end]
+      minmax(2rem, 1fr) [screen-end-inset screen-end];
   }
 
   body.docked #quarto-sidebar.sidebar.sidebar-navigation {
@@ -242,13 +256,75 @@ p > code, li > code, td > code {
 
   body.docked.fullcontent .page-columns {
     grid-template-columns:
-      [screen-start] 270px [sidebar-end]
-      minmax(1.5rem, 1fr) [screen-start-inset page-start page-start-inset body-start-outset body-start]
-      1.5rem [body-content-start]
-      minmax(500px, 780px) [body-content-end]
-      1.5rem [body-end body-end-outset page-end-inset page-end]
-      minmax(1rem, 1fr) [screen-end-inset screen-end];
+      [screen-start] var(--as-sidebar-w) [sidebar-end]
+      minmax(2rem, 1fr) [screen-start-inset page-start page-start-inset body-start-outset]
+      var(--as-wide-outset) [body-start body-content-start]
+      minmax(500px, var(--as-body-w)) [body-content-end body-end]
+      var(--as-wide-outset) [body-end-outset page-end-inset page-end]
+      minmax(2rem, 1fr) [screen-end-inset screen-end];
   }
+}
+
+/* Inline editorial Contents outline (toc-location: body) */
+main #TOC {
+  margin: 1.25rem 0 2rem;
+  padding: 0.85rem 1.1rem;
+  background-color: var(--as-surface);
+  border-top: 1px solid var(--as-border-strong);
+  border-bottom: 1px solid var(--as-border);
+  border-left: none;
+  border-right: none;
+  border-radius: 0;
+}
+
+main #TOC .toc-title,
+main #TOC > h2 {
+  font-family: var(--as-font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--as-muted);
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+}
+
+main #TOC > ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+@media (min-width: 768px) {
+  main #TOC > ul {
+    columns: 2;
+    column-gap: 2rem;
+  }
+
+  main #TOC > ul > li {
+    break-inside: avoid;
+  }
+}
+
+main #TOC ul ul {
+  padding-left: 1rem;
+  margin-top: 0.15rem;
+  margin-bottom: 0.35rem;
+  font-size: 0.84rem;
+}
+
+main #TOC a {
+  color: var(--as-ink-secondary);
+  text-decoration: none;
+}
+
+main #TOC a:hover,
+main #TOC a.active {
+  color: var(--as-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
 .sidebar nav[role=doc-toc] ul > li > a,

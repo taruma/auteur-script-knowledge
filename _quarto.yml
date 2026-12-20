@@ -183,6 +183,8 @@ format:
       - auteur-glossary
     code-overflow: wrap
     toc: true
+    toc-title: "Contents"
+    toc-location: body
     toc-depth: 3
     toc-expand: 2
     smooth-scroll: true
@@ -192,5 +194,5 @@ format:
     number-sections: false
     grid:
       sidebar-width: 270px
-      body-width: 780px
-      margin-width: 240px
+      body-width: 760px
+      margin-width: 200px

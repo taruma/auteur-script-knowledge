@@ -58,7 +58,7 @@
     function positionMarginCard(triggerEl) {
       const triggerRect = triggerEl.getBoundingClientRect();
       const marginSidebar = document.querySelector("#quarto-margin-sidebar");
-      const contentEl = document.querySelector(".content") || document.querySelector("main") || document.body;
+      const contentEl = document.querySelector("#title-block-header") || document.querySelector(".content") || document.querySelector("main") || document.body;
       const contentRect = contentEl.getBoundingClientRect();
 
       let leftPos = 0;
