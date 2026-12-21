@@ -27,7 +27,7 @@ Learning guides mark defined terms with a small `°` marker and muted dotted und
 
 ## 2. State Mathematics & Timeline {#sec-glossary-math}
 
-*Ways of thinking through a change and pointing to it on the page. [Follow the museum reveal](../foundations/blueprint.qmd#sec-timeline-decomposition).*
+*Ways of thinking through a change and pointing to it on the page. [Follow the museum reveal](../start/blueprint.qmd#sec-timeline-decomposition).*
 
 {{< glossary-entries category="math" >}}
 
@@ -43,7 +43,7 @@ Learning guides mark defined terms with a small `°` marker and muted dotted und
 
 ## 4. Reading and editing {#sec-glossary-editing}
 
-*The difference between the instructions you keep and the versions you share. [Inspect the consequences of an edit](../workflows/editing.qmd#sec-left-behind).*
+*The difference between the instructions you keep and the versions you share. [Inspect the consequences of an edit](../craft/workflows/editing.qmd#sec-left-behind).*
 
 {{< glossary-entries category="editing" >}}
 
@@ -51,5 +51,5 @@ Learning guides mark defined terms with a small `°` marker and muted dotted und
 
 ::: {.callout-tip appearance="simple"}
 ### Exploring the Foundations
-To see how these concepts integrate into an end-to-end directorial workflow, start with [The Auteur Script Blueprint](../foundations/blueprint.qmd) or explore current examples in [Reference Scripts](../scripts/overview.qmd).
+To see how these concepts integrate into an end-to-end directorial workflow, start with [The Auteur Script Blueprint](../start/blueprint.qmd) or explore current examples in [Reference Scripts](../scripts/overview.qmd).
 :::

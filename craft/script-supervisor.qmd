@@ -47,13 +47,13 @@ Four default checks in ScriptFlow flag particular written patterns. Their severi
 - **Screen coordinates.** Actor-relative `stage-left` or `stage-right` in Logic, Opening or Execution raises an error. Translate the direction into the intended screen position. Check which way the person faces separately.
 - **Camera redefinition.** A repeated shot scale on a persistent setup without a movement verb can raise a warning. Decide whether the camera moved, held or cut to another angle.
 - **Dialogue ending.** Speech as the final Sub-State raises a warning. Listen for a missing response or a deliberate hard cut.
-- **Reference isolation.** Asset handles in Execution raise an error. Reusing a declaration across Staging sections can raise a warning, with an exception for the continuity protocol. Check the [binding](../workflows/reference-assets.qmd) before renaming anything.
+- **Reference isolation.** Asset handles in Execution raise an error. Reusing a declaration across Staging sections can raise a warning, with an exception for the continuity protocol. Check the [binding](workflows/reference-assets.qmd) before renaming anything.
 
 Optional semantic review can ask whether a grip is plausible or a description mixes dimensions. It depends on interpretation. A clean text check cannot answer those questions.
 
 ## Compare a realization {#sec-compare}
 
-Write down what the script asked for and what you saw or heard. Compare the actual exported text too. In [*The Meridian Vault*](../workflows/editing.qmd), a removed effect can leave its sound behind. That difference is visible before watching any footage.
+Write down what the script asked for and what you saw or heard. Compare the actual exported text too. In [*The Meridian Vault*](workflows/editing.qmd), a removed effect can leave its sound behind. That difference is visible before watching any footage.
 
 If the words were intact, try changing one decision and compare again. Record what changed, what stayed uncertain and whether the new result serves the scene. Keep an unexpected success if you prefer it.
 

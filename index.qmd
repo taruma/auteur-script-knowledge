@@ -25,7 +25,7 @@ subtitle: "Notes, grammar, and studies for directing in plain text"
 
 ::: {.book-actions}
 [Start your first scene](start/first-scene.qmd){.book-primary-link}
-[Read the Blueprint](foundations/blueprint.qmd)
+[Read the Blueprint](start/blueprint.qmd)
 [Browse reference scripts](scripts/overview.qmd)
 :::
 :::
@@ -83,7 +83,7 @@ The clip below plays the full 30-second scene—`S8` lands at `00:17–00:20`. U
 
 [**Write your first scene**](start/first-scene.qmd) · [Try one edit](start/edit.qmd) · [Read the complete script](scripts/halfway-up.qmd)
 
-Curious about why I write the breath separately? [How I came to think of tags as a directing tool](foundations/blueprint.qmd#sec-why-tags) starts with the problem of an unanswered question.
+Curious about why I write the breath separately? [How I came to think of tags as a directing tool](start/blueprint.qmd#sec-why-tags) starts with the problem of an unanswered question.
 
 []{#directorial-grammar-workflow}
 
@@ -114,7 +114,7 @@ You can start with a fragment in any text editor. Keep the scene as you imagined
 ::: {.pillar-card}
 [Visualize]{.pillar-badge}
 
-[How I think in scenes](foundations/blueprint.qmd)
+[How I think in scenes](start/blueprint.qmd)
 
 Separate what is already true from what happens as we watch.
 :::
@@ -123,7 +123,7 @@ Separate what is already true from what happens as we watch.
 ::: {.pillar-card}
 [Edit]{.pillar-badge}
 
-[Turn off an effect](workflows/editing.qmd)
+[Turn off an effect](craft/workflows/editing.qmd)
 
 Read the performance without the effect. Listen for what remains.
 :::
@@ -145,42 +145,37 @@ Read linearly from the opening essay through craft, or jump straight into a stud
 
 ::::: {.book-index}
 :::: {.book-index-item}
-[01 · Tutorial]{.book-index-num}
+[01 · Onboarding]{.book-index-num}
 [Start here](start/first-scene.qmd){.book-index-title}
-[Write a short scene and make one deliberate edit to hear how intent shifts.]{.book-index-desc}
+[Write a short scene, make one edit, and read the Blueprint behind the design.]{.book-index-desc}
 ::::
 :::: {.book-index-item}
-[02 · Essays]{.book-index-num}
-[Foundations & Blueprint](foundations/overview.qmd){.book-index-title}
-[Why Auteur Script separates what exists in the frame from what unfolds in time.]{.book-index-desc}
-::::
-:::: {.book-index-item}
-[03 · Grammar]{.book-index-num}
+[02 · Grammar]{.book-index-num}
 [Language reference](language/document-structure.qmd){.book-index-title}
 [Macro-Blocks, Sub-States, inline syntax, timing, and scene topologies.]{.book-index-desc}
 ::::
 :::: {.book-index-item}
-[04 · Directing]{.book-index-num}
-[Directorial craft](craft/directing.qmd){.book-index-title}
-[Choices, tradeoffs, and reviewing a scene on paper before watching a clip.]{.book-index-desc}
+[03 · Practice]{.book-index-num}
+[Craft & workflows](craft/directing.qmd){.book-index-title}
+[Directorial choices, review lenses, references, alternate cuts, and multi-part scenes.]{.book-index-desc}
 ::::
 :::: {.book-index-item}
-[05 · Practice]{.book-index-num}
-[Creative workflows](workflows/overview.qmd){.book-index-title}
-[Reference assets, alternate cuts, tagless reading, and multi-part scenes.]{.book-index-desc}
-::::
-:::: {.book-index-item}
-[06 · Gallery]{.book-index-num}
+[04 · Gallery]{.book-index-num}
 [Reference scripts](scripts/overview.qmd){.book-index-title}
 [Ten complete studies pairing original catalog scripts with embedded footage.]{.book-index-desc}
 ::::
 :::: {.book-index-item}
-[07 · Empirical]{.book-index-num}
-[Research & studies](research/overview.qmd){.book-index-title}
-[The v0.4.0 RFC, design decisions, proposals, and blind evaluation essays.]{.book-index-desc}
+[05 · Specs & studies]{.book-index-num}
+[Research](research/overview.qmd){.book-index-title}
+[The v0.4.0 RFC, design decisions, exploratory proposals, and empirical evaluations.]{.book-index-desc}
 ::::
 :::: {.book-index-item}
-[08 · Index]{.book-index-num}
+[06 · Companions]{.book-index-num}
+[Resources](resources/overview.qmd){.book-index-title}
+[Webinar decks, companion tool guides, and external links outside the core spec.]{.book-index-desc}
+::::
+:::: {.book-index-item}
+[07 · Index]{.book-index-num}
 [Glossary](glossary/index.qmd){.book-index-title}
 [Definitions and margin popovers for every term used across the book.]{.book-index-desc}
 ::::

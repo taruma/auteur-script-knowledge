@@ -8,14 +8,14 @@ subtitle: "Normative syntax, semantics, and formal reference for Auteur Script v
 
 This document is the primary, portable single source of truth (**Active Baseline SSOT**) for **Auteur Script v0.4.0** within the knowledge base (**website v1.0.0**), pinned for reference-implementation compatibility against [ScriptFlow `813083c`][flow].
 
-The [language reference](../language/document-structure.qmd) teaches from this contract, and `ScriptFlow 813083c` serves as its compatibility mirror. Exploratory proposals in this section — including the [Rehearsal RFC](rehearsal-rfc.qmd) and [Rehearsal v1 SPEC](rehearsal-spec.qmd) — live on an isolated `ScriptFlow` branch (`auteur-rehearsal`, not merged into `main`) while `r2` is evaluated, and do **not** modify Auteur Script v0.4.0.
+The [language reference](../../language/document-structure.qmd) teaches from this contract, and `ScriptFlow 813083c` serves as its compatibility mirror. Exploratory proposals in this section — including the [Rehearsal RFC](rehearsal-rfc.qmd) and [Rehearsal v1 SPEC](rehearsal-spec.qmd) — live on an isolated `ScriptFlow` branch (`auteur-rehearsal`, not merged into `main`) while `r2` is evaluated, and do **not** modify Auteur Script v0.4.0.
 :::
 
 **Technical request for comments (RFC) · Active Baseline SSOT · Auteur Script v0.4.0**
 
 **Status** · Active specification baseline for plain-text Auteur Script (`v0.4.0`). The grammar, dimension taxonomy, and cue semantics apply independently of any editor, web application, or generation platform. [Section 9](#9-non-normative-reference-implementation-and-adapters) maps this contract to the compatibility mirror (`ScriptFlow 813083c`) and records known cross-repository discrepancies.
 
-**Document authority.** This RFC defines the normative syntax, structural semantics, dimension taxonomy, and open design tensions of Auteur Script v0.4.0. Teaching guides under `language/` present the same rules for readers, and creative guidance lives separately under `craft/` ([Directorial craft](../craft/directing.qmd) · [Script supervisor review](../craft/script-supervisor.qmd)). Where prose documentation and observable parser behavior diverge, [Section 9.3](#93-known-discrepancies-and-drift-registry-baseline-813083c) records the discrepancy explicitly rather than collapsing it silently.
+**Document authority.** This RFC defines the normative syntax, structural semantics, dimension taxonomy, and open design tensions of Auteur Script v0.4.0. Teaching guides under `language/` present the same rules for readers, and creative guidance lives separately under `craft/` ([Directorial craft](../../craft/directing.qmd) · [Script supervisor review](../../craft/script-supervisor.qmd)). Where prose documentation and observable parser behavior diverge, [Section 9.3](#93-known-discrepancies-and-drift-registry-baseline-813083c) records the discrepancy explicitly rather than collapsing it silently.
 
 ## Abstract
 
@@ -85,9 +85,9 @@ This RFC defines **descriptive language rules**: what valid Auteur Script text l
 
 This RFC strictly **excludes** directorial craft, aesthetic prescriptions, pacing heuristics, and review checklists. Decisions about shot duration, cut rhythm, physical continuity habits, or when to tolerate variation belong exclusively to the craft path:
 
-- Creative tradeoffs and directing choices: [Directorial craft](../craft/directing.qmd)
-- Review heuristics and post-draft inspection: [Script supervisor review](../craft/script-supervisor.qmd)
-- Practical editing and multi-part authoring guides: [Creative workflows](../workflows/overview.qmd)
+- Creative tradeoffs and directing choices: [Directorial craft](../../craft/directing.qmd)
+- Review heuristics and post-draft inspection: [Script supervisor review](../../craft/script-supervisor.qmd)
+- Practical editing and multi-part authoring guides: [Creative workflows](../../craft/workflows/overview.qmd)
 
 Software UI markup, vendor-specific prompt wrappers, and model-side API flags are outside the public Auteur Script language contract.
 
@@ -115,7 +115,7 @@ Syntactically, a document partitions those concerns into two **production phases
 
 ### 2.2 Thinking notation (non-formal)
 
-The author's blueprint ([The Auteur Script Blueprint](../foundations/blueprint.qmd)) borrows lightweight mathematical notation as **thinking notation** — visual shorthand for reasoning about separated dimensions and sequential updates. It is **not** a formal proof system, a runtime specification, or a description of model computation.
+The author's blueprint ([The Auteur Script Blueprint](../../start/blueprint.qmd)) borrows lightweight mathematical notation as **thinking notation** — visual shorthand for reasoning about separated dimensions and sequential updates. It is **not** a formal proof system, a runtime specification, or a description of model computation.
 
 Starting from a pipeline metaphor:
 
@@ -247,7 +247,7 @@ Props: worn observatory lanyard (...) -> LNY1 (reference: @LANYARD)
 
 *Syntax patterns (see verbatim catalog lines in [§7.2](#72-verbatim-catalog-excerpts)).* Note the intentional syntactic overloading of `->`: inside `[AESTHETIC]`, `->` assigns a **shorthand alias** (`description -> TOKEN`); inside `[EXECUTION]`, `->` chains **ordered Sub-States**.
 
-**Reference handles.** The authoring workflow guide ([Reference assets](../workflows/reference-assets.qmd)) documents `@image1 as Name (voice: @audio1)` inside `[INTENT]` or `[REFERENCES]`. Bundled catalog scripts additionally use `@video1`, non-numeric named handles such as `@LANYARD` via `(reference: @LANYARD)`, and inline `@imageN` citations inside `[AESTHETIC]` prose (for example, `incompleteness-part-1.txt` skips `@image3` in its prop line and binds `@image4` after `-> LNY1`, and `under-the-glass-part-1.txt` places `@image4` in `Location:`). See [§9.3](#93-known-discrepancies-and-drift-registry-baseline-813083c) and [§10](#10-assumptions-exclusions-and-open-questions).
+**Reference handles.** The authoring workflow guide ([Reference assets](../../craft/workflows/reference-assets.qmd)) documents `@image1 as Name (voice: @audio1)` inside `[INTENT]` or `[REFERENCES]`. Bundled catalog scripts additionally use `@video1`, non-numeric named handles such as `@LANYARD` via `(reference: @LANYARD)`, and inline `@imageN` citations inside `[AESTHETIC]` prose (for example, `incompleteness-part-1.txt` skips `@image3` in its prop line and binds `@image4` after `-> LNY1`, and `under-the-glass-part-1.txt` places `@image4` in `Location:`). See [§9.3](#93-known-discrepancies-and-drift-registry-baseline-813083c) and [§10](#10-assumptions-exclusions-and-open-questions).
 
 ### 3.5 Annotation addresses
 
@@ -291,8 +291,8 @@ After arrow splitting, each trimmed segment is classified by the first matching 
 
 | Priority | Rule | Pattern / Condition | Resulting dimension / behavior |
 |---:|---|---|---|
-| 1 | Leading timestamp | `^\[([^\[\]]+)\](?:\s+(.*))?$` where inner text matches `TIMESTAMP_INNER_REGEX` (§4.5) | If `rest` is empty: `timestamp` (stays in `S#.#`). If `rest` is nonempty: attach `timestamp` and recurse once on `rest` with timestamp matching disabled; on segment index `0`, `parseExecutionLine` lifts it to `S_k.timestamp`. |
-| 2 | Bracketed uppercase tag | `^\[([A-Z0-9 _-]+)\](?:\s+(.*))?$` | Dispatches on normalized tag name: `CAM` / `CAM <id>` → `camera`; `ACT` → `action`; `BLOCK` → `block`; `LIGHT` → `light`; `STATE IN` / `STATE OUT` → `state_boundary`; any other uppercase tag → `tier2`. |
+| 1 | Leading timestamp | `^\[([^\[\]]+)\](../?:\s+(.*))?$` where inner text matches `TIMESTAMP_INNER_REGEX` (§4.5) | If `rest` is empty: `timestamp` (stays in `S#.#`). If `rest` is nonempty: attach `timestamp` and recurse once on `rest` with timestamp matching disabled; on segment index `0`, `parseExecutionLine` lifts it to `S_k.timestamp`. |
+| 2 | Bracketed uppercase tag | `^\[([A-Z0-9 _-]+)\](../?:\s+(.*))?$` | Dispatches on normalized tag name: `CAM` / `CAM <id>` → `camera`; `ACT` → `action`; `BLOCK` → `block`; `LIGHT` → `light`; `STATE IN` / `STATE OUT` → `state_boundary`; any other uppercase tag → `tier2`. |
 | 3 | Diegetic foley | `^<([^<>]+)>$` **and** inner `.trim().length > 0` | `foley` (whitespace-only `<   >` falls through to `plain`). |
 | 4 | On-screen text | `^【([^】]+)】$` **and** inner `.trim().length > 0` | `onscreen_text` (whitespace-only `【   】` falls through to `plain`; see §9.3). |
 | 5 | Opt-in score | `^\(([^()]+)\)$` **and** inner `.trim().length > 0` | `score` (no nested parentheses; whitespace-only `(   )` falls through to `plain`). |
@@ -344,7 +344,7 @@ The parser classifies every trimmed Execution segment into one of **12 discrimin
 
 : All 12 `SubStateIR` parser kinds in Auteur Script `v0.4.0`. {tbl-colwidths="[5, 16, 12, 14, 24, 29]"}
 
-**Conventional open tags (`tier2`).** Eight uppercase `tier2` tags have dedicated KB reference pages — `[FOCUS]`, `[SPEED]`, `[TRANS]`, `[AXIS]`, `[CROWD]`, `[PROP]`, `[ENV]`, and `[VFX]` (see [Sub-States overview](../language/sub-states/overview.qmd)). Syntactically, all eight parse identically to any custom `[LABEL]`.
+**Conventional open tags (`tier2`).** Eight uppercase `tier2` tags have dedicated KB reference pages — `[FOCUS]`, `[SPEED]`, `[TRANS]`, `[AXIS]`, `[CROWD]`, `[PROP]`, `[ENV]`, and `[VFX]` (see [Sub-States overview](../../language/sub-states/overview.qmd)). Syntactically, all eight parse identically to any custom `[LABEL]`.
 
 *(Historical `11` vs. `12` dimension counts and `Rehearsal v1 SPEC` key aliases are tracked in [§9.3](#93-known-discrepancies-and-drift-registry-baseline-813083c).)*
 
@@ -439,7 +439,7 @@ A conforming parser accepts text **losslessly** even when it violates house conv
 | Macro-State whose final Sub-State is `dialogue` | Accepted | `macro-state-resolution` (`warning`) |
 | `@ref` handle inside `[EXECUTION]` (or repeated across Staging blocks) | Accepted | `multimodal-reference-isolation` (`error` in Execution / `warning` on Staging repeat, exempting `[CONTINUITY PROTOCOL]`) |
 
-For the creative rationale behind any of these checks, consult [Script supervisor review](../craft/script-supervisor.qmd).
+For the creative rationale behind any of these checks, consult [Script supervisor review](../../craft/script-supervisor.qmd).
 
 ---
 
@@ -451,12 +451,12 @@ Auteur Script is designed to support mechanical views derived from a single sour
 |---|---|---|---|---|
 | Whitespace formatting (`formatAuteurScript`) | All headers, inline text, tags, arrows, and cues | Normalizes CRLF→LF, trims trailing spaces, drops blank lines inside blocks, enforces `\n\n` between blocks | Semantic yes; whitespace no | — |
 | Plain-text export (`exportPlainText`) | All content including internal blank lines | Normalizes CRLF→LF, trims trailing spaces per line, trims document ends | Text yes; line-ending/edge spaces no | — |
-| Tagless export (`exportTagless`) | Headers, Staging bodies, timing prefixes, cue bodies, `{...}`, `<...>`, `(...)`, `【...】` | Strips leading `[TAG]` labels and empty/bare holds (no dangling arrows), normalizes `→`→`->`, drops newly empty lines; loses camera IDs and tag-filter addresses | **Lossy** | [Tagless copy](../workflows/tagless.qmd) |
-| Dimension extraction | Matching Sub-States with original `cue-map` addresses | Drops non-matching dimensions; adjacency in output implies nothing about elapsed time | **Lossy** | [Editing](../workflows/editing.qmd) |
-| Selective omission | Remaining Sub-States and adjoining cues | Drops selected Sub-States and arrows; leaves prose references inside surviving lines untouched (e.g., `"alongside the smear"` if `[VFX]` is omitted) | **Lossy** | [Editing](../workflows/editing.qmd) |
-| Token mapping (`-> TOKEN`) | Local `[AESTHETIC]` shorthand aliases | Changing a definition does not rewrite inline prose duplicates; extracted views lose definitions unless included | Context-dependent | [Token mapping](../workflows/token-mapping.qmd) |
-| Reference binding (`@image*`, `@audio*`, `@video*`) | Local Staging declarations | Copying plain text does not transport external media files | Reference-only | [Reference assets](../workflows/reference-assets.qmd) |
-| Continuation handoff | `[CONTINUITY PROTOCOL]`, optional omitted `[OPENING]`, local camera numbering | Camera slot numbers are not globally bound across parts | External dependency | [Continuation](../workflows/continuation.qmd) |
+| Tagless export (`exportTagless`) | Headers, Staging bodies, timing prefixes, cue bodies, `{...}`, `<...>`, `(...)`, `【...】` | Strips leading `[TAG]` labels and empty/bare holds (no dangling arrows), normalizes `→`→`->`, drops newly empty lines; loses camera IDs and tag-filter addresses | **Lossy** | [Tagless copy](../../craft/workflows/tagless.qmd) |
+| Dimension extraction | Matching Sub-States with original `cue-map` addresses | Drops non-matching dimensions; adjacency in output implies nothing about elapsed time | **Lossy** | [Editing](../../craft/workflows/editing.qmd) |
+| Selective omission | Remaining Sub-States and adjoining cues | Drops selected Sub-States and arrows; leaves prose references inside surviving lines untouched (e.g., `"alongside the smear"` if `[VFX]` is omitted) | **Lossy** | [Editing](../../craft/workflows/editing.qmd) |
+| Token mapping (`-> TOKEN`) | Local `[AESTHETIC]` shorthand aliases | Changing a definition does not rewrite inline prose duplicates; extracted views lose definitions unless included | Context-dependent | [Token mapping](../../craft/workflows/token-mapping.qmd) |
+| Reference binding (`@image*`, `@audio*`, `@video*`) | Local Staging declarations | Copying plain text does not transport external media files | Reference-only | [Reference assets](../../craft/workflows/reference-assets.qmd) |
+| Continuation handoff | `[CONTINUITY PROTOCOL]`, optional omitted `[OPENING]`, local camera numbering | Camera slot numbers are not globally bound across parts | External dependency | [Continuation](../../craft/workflows/continuation.qmd) |
 
 ---
 
@@ -473,21 +473,21 @@ All narrative examples in this RFC come exclusively from the bundled `ScriptFlow
 
 | Script (KB subset) | `source_id` | Topology | MS | SS | Notable syntax features | Footage / Status |
 |---|---|---|---:|---:|---|---|
-| [Edges in the Wind](../scripts/edges-in-the-wind.qmd) | `script-example-edges-in-the-wind` | `continuous_oner` | 14 | 42 | `[CAM 01]` (4 bare), `@image1`, no dialogue | [Studio][clip-edges-in-the-wind] |
-| [Halfway Up](../scripts/halfway-up.qmd) | `script-example-halfway-up` | `multi_camera_coverage` | 11 | 58 | `[CAM 01–04]`, `O.S.`, split line `S8.4–6` | [Studio][clip-halfway-up] |
-| [Incompleteness, part 0](../scripts/incompleteness.qmd#part-0) | `script-54c95af7-16d1-480e-9649-15c2a0816e58` | `multi_camera_coverage` | 7 | 21 | `[REFERENCES]`, `[CONTINUITY PROTOCOL]`, `@video1`, `(reference: @LANYARD)` | [YouTube][clip-incompleteness-part-0] |
-| [Incompleteness, part 1](../scripts/incompleteness.qmd#part-1) | `script-8c79b246-825d-449c-b42b-5bb7eb069b39` | `multi_camera_coverage` | 11 | 48 | `[CAM 01–04]`, `@image4` after `-> LNY1`, `[ENV]` | [YouTube][clip-incompleteness-part-1] |
-| [Incompleteness, part 2](../scripts/incompleteness.qmd#part-2) | `script-9ced8647-dc0f-48b4-966d-e5b0e8d7ea5f` | `multi_camera_coverage` | 11 | 51 | `[REFERENCES]`, `@audio1`, `[LIGHT]`, `[ENV]` | [YouTube][clip-incompleteness-part-2] |
-| [Incompleteness, part 3](../scripts/incompleteness.qmd#part-3) | `script-e0eec51e-6866-4ef2-9657-e3a60a318259` | `multi_camera_coverage` | 7 | 31 | `[REFERENCES]`, `@audio1`, `(reference: @LANYARD)` | [YouTube][clip-incompleteness-part-3] |
-| [Museum Heist](../scripts/museum-heist.qmd) | `script-example-museum-heist` | `continuous_oner` | 4 | 17 | Only KB script with timestamps (`S2`, `S4`); reveal on `[CAM 01]` | [Studio][clip-museum-heist] |
-| [Past the Laundry Line](../scripts/past-the-laundry-line.qmd) | `script-example-past-the-laundry-line` | `continuous_oner` | 6 | 26 | `[CAM FPV]`, mid-line move, `[ENV]` | [Studio][clip-past-the-laundry-line] |
-| [The Grand Continental](../scripts/the-grand-continental.qmd) | `script-9e58b61c-7652-4472-b1a7-1685bcea812a` | `discontinuous_montage` | 9 | 38 | Only `【text】` (`S9.3`), 9 tokens, `V.O.`, `O.S.` | **Script only** |
-| [The Ice-Ring Thread](../scripts/the-ice-ring-thread.qmd) | `script-example-the-ice-ring-thread` | `multi_camera_coverage` | 16 | 73 | Mid-line slot switches (`S4`, `S7`, `S9`), 4 tokens | [Studio][clip-the-ice-ring-thread] |
-| [The Meridian Vault](../scripts/the-meridian-vault.qmd) | `script-example-the-meridian-vault` | `multi_camera_coverage` | 13 | 82 | `[CAM 01–07]`, `[BLOCK]`: 14, `[VFX]`: 9, `[ENV]`: 12 | [Studio][clip-the-meridian-vault] |
-| [Under the Glass, part 0](../scripts/under-the-glass.qmd#part-0) | `script-8252f8fc-77ae-4e52-94af-3f5123f4b30d` | `multi_camera_coverage` | 4 | 19 | `[CONTINUITY PROTOCOL]`, `@video1`, `[VFX]` | [YouTube][clip-under-the-glass-part-0] |
-| [Under the Glass, part 1](../scripts/under-the-glass.qmd#part-1) | `script-b7832c14-5667-48ef-92be-2da9cc987bd9` | `multi_camera_coverage` | 9 | 42 | `@image4` in `Location:`, `[VFX]` | [YouTube][clip-under-the-glass-part-1] |
-| [Under the Glass, part 2](../scripts/under-the-glass.qmd#part-2) | `script-db766112-6e7c-44c0-8034-a4e6acdc5840` | `multi_camera_coverage` | 11 | 52 | **Omitted `[OPENING]`**, `@video1`, local `CAM 01` handoff | [YouTube][clip-under-the-glass-part-2] |
-| [Where the Room Breaks](../scripts/where-the-room-breaks.qmd) | `script-example-where-the-room-breaks` | `discontinuous_montage` | 10 | 61 | `[TRANS]`: 9, `[LIGHT]`: 3, `[FOCUS]`: 2, 9 tokens | [Studio][clip-where-the-room-breaks] |
+| [Edges in the Wind](../../scripts/edges-in-the-wind.qmd) | `script-example-edges-in-the-wind` | `continuous_oner` | 14 | 42 | `[CAM 01]` (4 bare), `@image1`, no dialogue | [Studio][clip-edges-in-the-wind] |
+| [Halfway Up](../../scripts/halfway-up.qmd) | `script-example-halfway-up` | `multi_camera_coverage` | 11 | 58 | `[CAM 01–04]`, `O.S.`, split line `S8.4–6` | [Studio][clip-halfway-up] |
+| [Incompleteness, part 0](../../scripts/incompleteness.qmd#part-0) | `script-54c95af7-16d1-480e-9649-15c2a0816e58` | `multi_camera_coverage` | 7 | 21 | `[REFERENCES]`, `[CONTINUITY PROTOCOL]`, `@video1`, `(reference: @LANYARD)` | [YouTube][clip-incompleteness-part-0] |
+| [Incompleteness, part 1](../../scripts/incompleteness.qmd#part-1) | `script-8c79b246-825d-449c-b42b-5bb7eb069b39` | `multi_camera_coverage` | 11 | 48 | `[CAM 01–04]`, `@image4` after `-> LNY1`, `[ENV]` | [YouTube][clip-incompleteness-part-1] |
+| [Incompleteness, part 2](../../scripts/incompleteness.qmd#part-2) | `script-9ced8647-dc0f-48b4-966d-e5b0e8d7ea5f` | `multi_camera_coverage` | 11 | 51 | `[REFERENCES]`, `@audio1`, `[LIGHT]`, `[ENV]` | [YouTube][clip-incompleteness-part-2] |
+| [Incompleteness, part 3](../../scripts/incompleteness.qmd#part-3) | `script-e0eec51e-6866-4ef2-9657-e3a60a318259` | `multi_camera_coverage` | 7 | 31 | `[REFERENCES]`, `@audio1`, `(reference: @LANYARD)` | [YouTube][clip-incompleteness-part-3] |
+| [Museum Heist](../../scripts/museum-heist.qmd) | `script-example-museum-heist` | `continuous_oner` | 4 | 17 | Only KB script with timestamps (`S2`, `S4`); reveal on `[CAM 01]` | [Studio][clip-museum-heist] |
+| [Past the Laundry Line](../../scripts/past-the-laundry-line.qmd) | `script-example-past-the-laundry-line` | `continuous_oner` | 6 | 26 | `[CAM FPV]`, mid-line move, `[ENV]` | [Studio][clip-past-the-laundry-line] |
+| [The Grand Continental](../../scripts/the-grand-continental.qmd) | `script-9e58b61c-7652-4472-b1a7-1685bcea812a` | `discontinuous_montage` | 9 | 38 | Only `【text】` (`S9.3`), 9 tokens, `V.O.`, `O.S.` | **Script only** |
+| [The Ice-Ring Thread](../../scripts/the-ice-ring-thread.qmd) | `script-example-the-ice-ring-thread` | `multi_camera_coverage` | 16 | 73 | Mid-line slot switches (`S4`, `S7`, `S9`), 4 tokens | [Studio][clip-the-ice-ring-thread] |
+| [The Meridian Vault](../../scripts/the-meridian-vault.qmd) | `script-example-the-meridian-vault` | `multi_camera_coverage` | 13 | 82 | `[CAM 01–07]`, `[BLOCK]`: 14, `[VFX]`: 9, `[ENV]`: 12 | [Studio][clip-the-meridian-vault] |
+| [Under the Glass, part 0](../../scripts/under-the-glass.qmd#part-0) | `script-8252f8fc-77ae-4e52-94af-3f5123f4b30d` | `multi_camera_coverage` | 4 | 19 | `[CONTINUITY PROTOCOL]`, `@video1`, `[VFX]` | [YouTube][clip-under-the-glass-part-0] |
+| [Under the Glass, part 1](../../scripts/under-the-glass.qmd#part-1) | `script-b7832c14-5667-48ef-92be-2da9cc987bd9` | `multi_camera_coverage` | 9 | 42 | `@image4` in `Location:`, `[VFX]` | [YouTube][clip-under-the-glass-part-1] |
+| [Under the Glass, part 2](../../scripts/under-the-glass.qmd#part-2) | `script-db766112-6e7c-44c0-8034-a4e6acdc5840` | `multi_camera_coverage` | 11 | 52 | **Omitted `[OPENING]`**, `@video1`, local `CAM 01` handoff | [YouTube][clip-under-the-glass-part-2] |
+| [Where the Room Breaks](../../scripts/where-the-room-breaks.qmd) | `script-example-where-the-room-breaks` | `discontinuous_montage` | 10 | 61 | `[TRANS]`: 9, `[LIGHT]`: 3, `[FOCUS]`: 2, 9 tokens | [Studio][clip-where-the-room-breaks] |
 
 ### 7.2 Verbatim catalog excerpts {#72-verbatim-catalog-excerpts}
 
@@ -683,12 +683,12 @@ Every audited mismatch across `ScriptFlow` (originally identified at `2f65781`, 
 | 11 | Linter rule comment numbering | `linter.ts` JSDoc (`2=resolution, 3=ref, 4=cam`) | `LINT_RULE_REGISTRY` (`2=cam, 3=resolution, 4=ref`) | *Resolved in `813083c` (`ScriptFlow#10`):* JSDoc comments match registry order. |
 | 12 | Patch preview & clone timestamp drop | `ir.ts` (`fromAuteurIR` emits `ms.timestamp`) | `patch/preview.ts`, `patch/diagnostics.ts`, `patch/irHelpers.ts` | *Resolved in `813083c` (`ScriptFlow#9`):* shared `renderMacroStateLine()` preserves `ms.timestamp`, and latent `cloneIR()` timestamp drop was fixed. |
 | 13 | Dialogue default verb | `GRAMMAR_CONTRACT.md` ("defaults to `'says'`") | `DIALOGUE_REGEX` (`parser.ts`) | *Resolved in `813083c` (`ScriptFlow#10`):* `GRAMMAR_CONTRACT.md` scopes default `'says'` to JSON draft/IR schemas; plain text requires `says\|sings\|raps`. |
-| 14 | `S0` symbol overload | `foundations/blueprint.qmd:90`, `glossary.yml:33-35` (all Staging) | `blueprint.qmd:146-148`, `glossary.yml:67-71` (`[OPENING]` inside Staging) | *Standardized in KB:* `STAGING` (`MB0..MBp`) denotes Phase 1; `$S_0$` is reserved strictly for `[OPENING]` / initial state (`blueprint.qmd`, `document-structure.qmd`, `glossary.yml`). Frozen `r2` Rehearsal snapshots and `ScriptFlow` UI label `S0 · N Macro-Blocks` still carry legacy `S0` phrasing. |
+| 14 | `S0` symbol overload | `start/blueprint.qmd:90`, `glossary.yml:33-35` (all Staging) | `blueprint.qmd:146-148`, `glossary.yml:67-71` (`[OPENING]` inside Staging) | *Standardized in KB:* `STAGING` (`MB0..MBp`) denotes Phase 1; `$S_0$` is reserved strictly for `[OPENING]` / initial state (`blueprint.qmd`, `document-structure.qmd`, `glossary.yml`). Frozen `r2` Rehearsal snapshots and `ScriptFlow` UI label `S0 · N Macro-Blocks` still carry legacy `S0` phrasing. |
 | 15 | Line-prefix timestamp address | `language/timing.qmd:19` (first cue stays `S1.1`, no prefix address) | `rehearsal-spec.qmd:116` (separate `Sk.time` segment targeting `Sk`) | Optional downstream verifier convention only. |
 | 16 | Zero-indexed lookbook address | `language/document-structure.qmd:28` (now includes `MB2.0`) | `rehearsal-rfc.qmd:280`, `rehearsal-spec.qmd:110` (`MB2.0` / `MBi.0`) | Supported in `ScriptFlow` IR and Rehearsal. *Aligned in KB (`document-structure.qmd`).* |
 | 17 | Arrow symbol in glossary | `glossary/glossary.yml:124` (canonical `` `->` ``, `→` noted as alias) | `language/sub-states/structure.qmd`, `parser.ts:87` (`->` or `→`) | ASCII `->` is canonical across RFC, KB, and glossary; parsers also accept Unicode `→` as an input alias. |
 | 18 | Dimension short names | `irSchemas.ts`, `rehearsal-rfc.qmd` (`tier2`, `state_boundary`, `onscreen_text`) | `rehearsal-spec.qmd:92-93` (`tagged`, `boundary`, `text`) | Pure naming aliases across companion specs. |
-| 19 | Undocumented `@ref` patterns | `workflows/reference-assets.qmd:7` (now covers `@video1`, `(reference: @TOKEN)`, and `[AESTHETIC]` `@image` handles) | Catalog scripts (`@video1`, `(reference: @LANYARD)`, `@image4` in `[AESTHETIC]`) | Valid in bundled `813083c` catalog. *Aligned in KB (`reference-assets.qmd`).* |
+| 19 | Undocumented `@ref` patterns | `craft/workflows/reference-assets.qmd:7` (now covers `@video1`, `(reference: @TOKEN)`, and `[AESTHETIC]` `@image` handles) | Catalog scripts (`@video1`, `(reference: @LANYARD)`, `@image4` in `[AESTHETIC]`) | Valid in bundled `813083c` catalog. *Aligned in KB (`reference-assets.qmd`).* |
 | 20 | Camera slot letter casing | `language/sub-states/camera.qmd:7` (now specifies uppercase `[A-Z0-9 _-]+`) | `parser.ts` / `rehearsal-spec.qmd:122` (uppercase tag grammar) | Canonical uppercase `[A-Z0-9 _-]` required in plain-text tag syntax. *Aligned in KB (`camera.qmd`).* |
 
 ---
@@ -713,7 +713,7 @@ These unresolved tensions are recorded openly for future specification revisions
 2. **Topology ambiguity.** Parallel cross-cutting ($A_k \parallel B_k$) currently collapses into `multi_camera_coverage`, and scripts mixing `[CAM]` with `[CAM 01]` collapse into `mixed`. Should `v0.5+` specify an explicit parallel topology marker?
 3. **Timing force and prefix addressing.** Should line-prefix timestamps remain implicit metadata on `S_k` (first cue `S_k.1`), adopt Rehearsal's explicit `Sk.time` segment address, or standardize validation bounds (e.g., `seconds <= 59`, monotonic range endpoints)?
 4. **`S0` vs. `STAGING` alignment outside the KB.** This knowledge base now reserves $S_0$ strictly for `[OPENING]` / the initial state and uses `STAGING` (`MB0..MBp`) for Phase 1. Should future `ScriptFlow` UI labels (`S0 · N Macro-Blocks`) and a future Rehearsal revision (`r3`: *"replay from `S0`"*) adopt the same split?
-5. **Reference handle scoping (`@handle as LocalName`).** `workflows/reference-assets.qmd` documents positional (`@image1`, `@video1`), named (`@LANYARD`), and `[AESTHETIC]` inline `@imageN` handles. Should `v0.5+` formalize cross-block scoping rules for `@external_handle as LocalName` bindings (distinguishing positional payload slots from named library handles, case/collision rules, and host-layer resolution)?
+5. **Reference handle scoping (`@handle as LocalName`).** `craft/workflows/reference-assets.qmd` documents positional (`@image1`, `@video1`), named (`@LANYARD`), and `[AESTHETIC]` inline `@imageN` handles. Should `v0.5+` formalize cross-block scoping rules for `@external_handle as LocalName` bindings (distinguishing positional payload slots from named library handles, case/collision rules, and host-layer resolution)?
 6. **Syntax vs. lexical policy boundary.** Should any current linter rule (such as `viewport-coordinate-purity` or `multimodal-reference-isolation`) ever tighten into parser syntax, or remain strictly opt-in policy?
 7. **Strict round-trip canonicalization.** Should `v0.5+` preserve dialogue language commas and decide canonical spacing for `[ 00:00 - 00:04 ]` (the `ONSCREEN_TEXT_REGEX` trim guard and `patch/preview.ts` / `cloneIR()` timestamp fixes landed in `813083c`)?
 8. **Relationship to downstream verification.** If the proposed [Rehearsal](rehearsal-rfc.qmd) verifier progresses past Milestone 0, which inferred facts or address rules (`MBi.0`, `Sk.time`, dimension short names) should feed back into the core language specification?

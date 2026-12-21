@@ -2,7 +2,7 @@
 title: "Tagless export"
 ---
 
-A [Tagless copy]{term="tagless"} saves space when you want to read the instructions without most of their labels. Compare `S5` from [*Halfway Up*](../scripts/halfway-up.qmd) with the reading copy below.
+A [Tagless copy]{term="tagless"} saves space when you want to read the instructions without most of their labels. Compare `S5` from [*Halfway Up*](../../scripts/halfway-up.qmd) with the reading copy below.
 
 ```{.text title="Halfway Up" source-id="script-example-halfway-up" cue="S5"}
 [CAM 02] -> [ACT] Robert flicks his bare right index finger up once across Mark's stem phone as Mark's eyes drop to the glass -> <soft swipe on glass> -> Robert says in English (dry) {You didn't scroll down, did you.} -> [ACT] Robert leans back onto his bike while Mark wipes his damp forehead with the back of his gloved right hand

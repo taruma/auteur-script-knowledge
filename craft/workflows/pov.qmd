@@ -8,15 +8,15 @@ A named slot such as `[CAM POV]` can follow an observer across several lines. Es
 
 ## Trace the path {#sec-aerial}
 
-In [*Past the Laundry Line*](../scripts/past-the-laundry-line.qmd) the label `[CAM FPV]` belongs to a moving aerial viewpoint. At `S1.2` the voice arrives before the arc reveals the courtyard. The second camera cue continues the same flight.
+In [*Past the Laundry Line*](../../scripts/past-the-laundry-line.qmd) the label `[CAM FPV]` belongs to a moving aerial viewpoint. At `S1.2` the voice arrives before the arc reveals the courtyard. The second camera cue continues the same flight.
 
 Read `S4` and `S5` together. The wall and laundry establish a gap. The bank follows it. Cover the sound directions. Can you trace the path from the changing landmarks alone? Restore the cloth snap at `S5.2`. It adds a sense of proximity without moving the camera.
 
-For a version from a person's viewpoint, first identify the route a body could follow and which sightlines that route would lose. A camera name alone cannot decide that. See [camera identity](../language/sub-states/camera.qmd).
+For a version from a person's viewpoint, first identify the route a body could follow and which sightlines that route would lose. A camera name alone cannot decide that. See [camera identity](../../language/sub-states/camera.qmd).
 
 ## Fly the route with a finger {#sec-flight}
 
-Draw the parapet, the hanging sheets and the dark archway. Keep a finger pointing in the direction of travel. Follow the [six Macro-States](../scripts/past-the-laundry-line.qmd) in order.
+Draw the parapet, the hanging sheets and the dark archway. Keep a finger pointing in the direction of travel. Follow the [six Macro-States](../../scripts/past-the-laundry-line.qmd) in order.
 
 1. **Approach.** The voice belongs to a person we haven't seen yet. The view arcs around the awning to find him.
 2. **Hover.** Robert stays planted at the parapet. Mark can describe the route while we face him.

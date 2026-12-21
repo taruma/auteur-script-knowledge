@@ -189,7 +189,7 @@ I could have written all of that in one paragraph. I would still have had to mak
 
 A [Sub-State Tag]{term="sub_state_tag"} also gives a program something specific to find. Speech has braces, a physical sound has angle brackets, and a score has parentheses. An assistant can pull out those sounds for me without first deciding which sentences in a paragraph are about sound. Whether the silence is funny is still a question for whoever is directing.
 
-[Try the edit yourself](../start/edit.qmd#sec-try). There’s another instruction in the next line that makes this a little more interesting.
+[Try the edit yourself](edit.qmd#sec-try). There’s another instruction in the next line that makes this a little more interesting.
 
 ## Directing the Frame {#sec-directorial-craft}
 
@@ -267,4 +267,4 @@ Try it on a scene you can already picture. Change one decision. Read it again. W
 
 ## Reading Roadmap {#sec-next-steps}
 
-[Write your first scene](../start/first-scene.qmd), look up a term in the [Glossary](../glossary/index.qmd), or explore [document structure](../language/document-structure.qmd).
+[Write your first scene](first-scene.qmd), look up a term in the [Glossary](../glossary/index.qmd), or explore [document structure](../language/document-structure.qmd).

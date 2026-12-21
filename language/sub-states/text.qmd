@@ -18,4 +18,4 @@ In the source line the seat and paper are already in the picture when the inscri
 
 Imagine a version with a longer title. Selecting the inscription gives you exactly the words to replace. It leaves the illustrated card, the scale of the view and the thud intact. Now consider the lettering. Will it fit on the paper? Can you finish reading before your attention goes to the stamp?
 
-This is a small example of the difference between the scope of an edit and the [decisions it affects](../../workflows/editing.qmd#sec-restore).
+This is a small example of the difference between the scope of an edit and the [decisions it affects](../../craft/workflows/editing.qmd#sec-restore).

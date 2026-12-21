@@ -28,4 +28,4 @@ Look at the museum’s general lighting in [*Museum Heist*](../../scripts/museum
 
 The pattern `Label: description -> TOKEN` gives a recurring description a [short name]{term="token_mapping"}. A semicolon can separate mappings within the same row. Here the arrow assigns a name. Inside Execution it separates cues.
 
-Compare the three location descriptions and the return to `LOC02` in [*The Grand Continental*](../../scripts/the-grand-continental.qmd). See [token mapping](../../workflows/token-mapping.qmd) for the full reading exercise.
+Compare the three location descriptions and the return to `LOC02` in [*The Grand Continental*](../../scripts/the-grand-continental.qmd). See [token mapping](../../craft/workflows/token-mapping.qmd) for the full reading exercise.

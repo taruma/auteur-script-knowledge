@@ -1,6 +1,6 @@
 # Auteur Script knowledge base
 
-Work with Taruma Sakti as a technical editor and structural critic. This repository teaches a language for preserving cinematic intent. Read `FRAMEWORK_INTENT.md` and the active Blueprint, Glossary (including its YAML), block rules, Execution, taxonomy, workflows and audit pages under `foundations/`, `language/`, `craft/`, `workflows/`, and `glossary/` before discussing theory or editing. Check the relevant reference, craft and example pages against one another.
+Work with Taruma Sakti as a technical editor and structural critic. This repository teaches a language for preserving cinematic intent. Read `FRAMEWORK_INTENT.md` and the active Blueprint, Glossary (including its YAML), block rules, Execution, taxonomy, workflows and audit pages under `start/`, `language/`, `craft/` (including `craft/workflows/`), `research/` (`specs/` and `studies/`), and `glossary/` before discussing theory or editing. Check the relevant reference, craft and example pages against one another.
 
 ## 1. Editorial contract
 
@@ -30,7 +30,7 @@ Preserve the original addresses when quoting a catalog line. Use the Macro-State
 When editing or creating documentation files:
 1. **Consult Workspace Skills**: Consult `.agents/skills/quarto-authoring` for Quarto markup, callout boxes (`> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`), cross-references, Mermaid diagrams, and LaTeX math formatting.
 2. **Preserve Relative Markdown Links**: Intra-document links must strictly use relative markdown paths (e.g., `[Camera](language/sub-states/camera.qmd)` or `[Intent](language/macro-blocks/intent.qmd)`). Quarto automatically resolves these to valid HTML paths during compilation.
-   - **Layer 0 Hyperlink Prohibition**: Layer 0 files (`AGENTS.md`, `FRAMEWORK_INTENT.md`) are explicitly excluded from Quarto HTML compilation (outside the render list in `_quarto.yml`). Consequently, **never author clickable markdown links to Layer 0 files** in published documents (such as `CHANGELOG.md`, `language/*`, `workflows/*`, or `scripts/*`). Reference them strictly as unlinked inline code (e.g., `AGENTS.md`) to prevent broken 404 links on the compiled website.
+   - **Layer 0 Hyperlink Prohibition**: Layer 0 files (`AGENTS.md`, `FRAMEWORK_INTENT.md`) are explicitly excluded from Quarto HTML compilation (outside the render list in `_quarto.yml`). Consequently, **never author clickable markdown links to Layer 0 files** in published documents (such as `CHANGELOG.md`, `language/*`, `craft/*`, or `scripts/*`). Reference them strictly as unlinked inline code (e.g., `AGENTS.md`) to prevent broken 404 links on the compiled website.
 3. **CLI & Build Verification Policy**:
    - **Do NOT run full site render automatically**: Never run `quarto render` or `quarto render --to html` across the whole site on routine file edits.
    - **Targeted Single-File Check (If needed)**: If validating LaTeX math, complex callouts, or layout for an edited document, compile only that specific file (e.g., `quarto render path/to/file.md`).

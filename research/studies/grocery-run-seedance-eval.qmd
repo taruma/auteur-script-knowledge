@@ -377,7 +377,7 @@ Minor prompt edits are easy to misremember after several test renders. Below we 
 | **Glasses nudge (`CAM 06`)** | Right hand holding key fob | **Free left hand** index knuckle | **Identical to `test-02`** |
 | **`CAM 08` trunk angle** | Exterior rear-left corner MWS | **Inside-trunk rising-hatch reveal** | **Identical to `test-02`** |
 
-Exact three-way structural and textual comparison (see [Document structure](../../language/document-structure.qmd) and [Reference assets](../../workflows/reference-assets.qmd) for block rules).
+Exact three-way structural and textual comparison (see [Document structure](../../language/document-structure.qmd) and [Reference assets](../../craft/workflows/reference-assets.qmd) for block rules).
 :::
 
 :::
@@ -1469,4 +1469,4 @@ Sanitized evaluation provenance ledger. Structured source data lives in `researc
 
 : Revision history for this study. {tbl-colwidths="[15, 11, 74]"}
 
-**Related pages:** [Research overview](../overview.qmd) · [Auteur Script RFC (v0.4.0)](../auteur-script-rfc.qmd) · [Document structure](../../language/document-structure.qmd) · [Execution](../../language/macro-blocks/execution.qmd) · [Camera](../../language/sub-states/camera.qmd) · [Reference assets](../../workflows/reference-assets.qmd) · [Script Supervisor](../../craft/script-supervisor.qmd)
+**Related pages:** [Research overview](../overview.qmd) · [Auteur Script RFC (v0.4.0)](../specs/auteur-script-rfc.qmd) · [Document structure](../../language/document-structure.qmd) · [Execution](../../language/macro-blocks/execution.qmd) · [Camera](../../language/sub-states/camera.qmd) · [Reference assets](../../craft/workflows/reference-assets.qmd) · [Script Supervisor](../../craft/script-supervisor.qmd)

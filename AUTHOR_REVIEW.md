@@ -12,7 +12,7 @@ The original is knowledge commit [`90c97e4`](https://github.com/taruma/auteur-sc
 
 | Page | Original emphasis | First v0.4.0 alignment | Current draft and question |
 |---|---|---|---|
-| [Blueprint](foundations/blueprint.qmd#sec-why-tags) | Tags help the director think like several crew members. | Tags make instructions easy to find and edit. | The line about tags as a cognitive tool is yours. The walk from lens to hands to unanswered call is new. Does the shift into the sound designer’s role sound like you? |
+| [Blueprint](start/blueprint.qmd#sec-why-tags) | Tags help the director think like several crew members. | Tags make instructions easy to find and edit. | The line about tags as a cognitive tool is yours. The walk from lens to hands to unanswered call is new. Does the shift into the sound designer’s role sound like you? |
 | [Opening](language/macro-blocks/opening.qmd#sec-frame-study) | Six physical dimensions and a mandatory still-frame approach. | A short first-frame definition and the inherited view. | Six optional questions follow a single museum picture into movement. Would you keep all six, and in this order? |
 | [Camera](language/sub-states/camera.qmd#sec-camera-vocabulary) | A list of scales and operator moves. | Identity, persistence and recall. | Both are present. Can a reader explain how a pan would change the museum reveal? |
 
@@ -20,38 +20,38 @@ The original is knowledge commit [`90c97e4`](https://github.com/taruma/auteur-sc
 
 These are editorial proposals based on your stated intentions. The imagined edits are exercises. None is a report of a new experiment.
 
-- [ ] [Origin](foundations/blueprint.qmd#sec-origin). The character-limit paradox and the willingness to spend characters on a reversible VFX edit.
-- [ ] [Pillars](foundations/blueprint.qmd#sec-staging-scaffold) and [state equation](foundations/blueprint.qmd#sec-staging-equation). Taking Mark seriously and distinguishing Robert’s position from the audience’s knowledge.
-- [ ] [Tags](foundations/blueprint.qmd#sec-why-tags), [boundaries](foundations/blueprint.qmd#sec-latent-priors) and [evaluation](foundations/blueprint.qmd#sec-diagnostic-ledger). The silence exercise, freedom in the camera route and the hypothetical change in Robert’s delivery.
-- [ ] [Foundations](foundations/overview.qmd#sec-questions), [Opening](language/macro-blocks/opening.qmd#sec-frame-study) and [Core Triad](language/sub-states/overview.qmd#sec-triad). The conversational asides and hands-on prompts. The home page now links directly to the personal account.
-- [ ] [Performance](craft/directing.qmd#sec-actor), [physical baggage](craft/directing.qmd#sec-handoff-study) and [writing from different starting points](workflows/writing.qmd#sec-ask). Review the language of personal preference.
+- [ ] [Origin](start/blueprint.qmd#sec-origin). The character-limit paradox and the willingness to spend characters on a reversible VFX edit.
+- [ ] [Pillars](start/blueprint.qmd#sec-staging-scaffold) and [state equation](start/blueprint.qmd#sec-staging-equation). Taking Mark seriously and distinguishing Robert’s position from the audience’s knowledge.
+- [ ] [Tags](start/blueprint.qmd#sec-why-tags), [boundaries](start/blueprint.qmd#sec-latent-priors) and [evaluation](start/blueprint.qmd#sec-diagnostic-ledger). The silence exercise, freedom in the camera route and the hypothetical change in Robert’s delivery.
+- [ ] [Foundations](start/blueprint.qmd#sec-questions), [Opening](language/macro-blocks/opening.qmd#sec-frame-study) and [Core Triad](language/sub-states/overview.qmd#sec-triad). The conversational asides and hands-on prompts. The home page now links directly to the personal account.
+- [ ] [Performance](craft/directing.qmd#sec-actor), [physical baggage](craft/directing.qmd#sec-handoff-study) and [writing from different starting points](craft/workflows/writing.qmd#sec-ask). Review the language of personal preference.
 - [ ] `FRAMEWORK_INTENT.md` now explains how separating the disciplines gives the director a chance to stop and reconsider.
 
 ### What was recovered and where
 
 | Treatment | Source idea | Reader benefit |
 |---|---|---|
-| Preserved | The late-night conversation, R inspiration and mathematical aside. Restored the original explanation of thinking notation and closing invitation to experiment. | The [Blueprint](foundations/blueprint.qmd#sec-state-math) retains Taruma’s perspective on why he writes this way. |
+| Preserved | The late-night conversation, R inspiration and mathematical aside. Restored the original explanation of thinking notation and closing invitation to experiment. | The [Blueprint](start/blueprint.qmd#sec-state-math) retains Taruma’s perspective on why he writes this way. |
 | Adapted | Four considerations for Intent, constraints in Logic, open categories for Aesthetic, attention to posture and light in Opening, and detail by shot scale in Execution. | A reader can locate a decision and see where it reappears. [Begin with the bicycle](language/macro-blocks/overview.qmd#sec-bicycle). |
 | Relocated | Techniques for eyelines, withholding a cut, playing a feeling, checking a grip and timing a breath. | The [craft guide](craft/directing.qmd) explains the alternatives. Reference pages keep the written forms and vocabulary close to their examples. |
 | Reworked | Topology, continuity and the five lenses. | A [single passage](craft/script-supervisor.qmd#sec-worked-review) shows how an apparent omission can be a deliberate choice. |
-| Extended | Tagless reading, selective omission, reference scope, lookbook changes, POV and continuation. | Follow a [word left in the camera cue](workflows/editing.qmd#sec-left-behind), a [seat named twice](workflows/token-mapping.qmd#sec-carriage) and a [movement recorded twice](workflows/continuation.qmd#sec-overlap). |
+| Extended | Tagless reading, selective omission, reference scope, lookbook changes, POV and continuation. | Follow a [word left in the camera cue](craft/workflows/editing.qmd#sec-left-behind), a [seat named twice](craft/workflows/token-mapping.qmd#sec-carriage) and a [movement recorded twice](craft/workflows/continuation.qmd#sec-overlap). |
 | Retained in history | Retired syntax, numeric writing quotas, guaranteed generation outcomes and superseded examples. | The gallery stays faithful to the current catalog. The navigation and definitions stay on v0.4.0. |
 
 ### Two reads before approving
 
 1. Read [Your first scene](start/first-scene.qmd) and try the [pause edit](start/edit.qmd#sec-two-edits) without the equations. Can you make the first change without opening a reference page?
-2. Compare the [listener exercise](language/macro-blocks/execution.qmd#sec-follow-listener) with the [effects exercise](workflows/editing.qmd#sec-omit). For each, name a second defensible choice and a consequence elsewhere in the scene.
+2. Compare the [listener exercise](language/macro-blocks/execution.qmd#sec-follow-listener) with the [effects exercise](craft/workflows/editing.qmd#sec-omit). For each, name a second defensible choice and a consequence elsewhere in the scene.
 
 ## Earlier alignment decisions still awaiting review
 
-- [ ] [Origin](foundations/blueprint.qmd#sec-origin). Check the personal account of the character limit, the conversation and the change from Auteur Brief to a reusable script. The crew analogy now describes how you give direction.
-- [ ] [Mapping the motion](foundations/blueprint.qmd#sec-state-math). The R pipe analogy and equation remain. The equation is thinking notation. A written line has an address and can admit different performances.
-- [ ] [Museum reveal](foundations/blueprint.qmd#sec-timeline-decomposition). The older clip and demonstration give way to Museum Heist S4.3–S4.7. The distinction between cue order and overlap is an editorial interpretation. ScriptFlow's prose guidance uses both sequential and synchronized language.
-- [ ] [Inheritance](foundations/blueprint.qmd#sec-state-inheritance). The physical baggage example follows Mark's hands. Confirm that repetition belongs to craft and that independent histories and montage can change inheritance.
-- [ ] [Three activities](foundations/blueprint.qmd#sec-diagnostic-ledger). Editing is now explicit. A mismatch with a clip identifies a question to test, without proving its cause.
+- [ ] [Origin](start/blueprint.qmd#sec-origin). Check the personal account of the character limit, the conversation and the change from Auteur Brief to a reusable script. The crew analogy now describes how you give direction.
+- [ ] [Mapping the motion](start/blueprint.qmd#sec-state-math). The R pipe analogy and equation remain. The equation is thinking notation. A written line has an address and can admit different performances.
+- [ ] [Museum reveal](start/blueprint.qmd#sec-timeline-decomposition). The older clip and demonstration give way to Museum Heist S4.3–S4.7. The distinction between cue order and overlap is an editorial interpretation. ScriptFlow's prose guidance uses both sequential and synchronized language.
+- [ ] [Inheritance](start/blueprint.qmd#sec-state-inheritance). The physical baggage example follows Mark's hands. Confirm that repetition belongs to craft and that independent histories and montage can change inheritance.
+- [ ] [Three activities](start/blueprint.qmd#sec-diagnostic-ledger). Editing is now explicit. A mismatch with a clip identifies a question to test, without proving its cause.
 - [ ] [Glossary](glossary/index.qmd) and [definitions](glossary/glossary.yml). Review the updated 27 original keys and 13 additions. The Core Triad describes disciplines. Speech, Foley, score and on-screen text have distinct forms.
-- [ ] [Selective omission](workflows/editing.qmd). Compare the full, Tagless, omitted and extracted readings. Confirm the treatment of dependencies between the attack, its sounds and Dave's reaction.
+- [ ] [Selective omission](craft/workflows/editing.qmd). Compare the full, Tagless, omitted and extracted readings. Confirm the treatment of dependencies between the attack, its sounds and Dave's reaction.
 
 ## Coverage
 

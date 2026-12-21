@@ -6,14 +6,13 @@
 
 ## Choose a path
 
-- [Foundations](foundations/overview.qmd) and [the Blueprint](foundations/blueprint.qmd) explain how Taruma Sakti developed the language.
+- [Start here](start/first-scene.qmd) walks through a first scene, a single edit, and [the Blueprint](start/blueprint.qmd) behind the language.
 - [Document structure](language/document-structure.qmd), [Macro-Blocks](language/macro-blocks/overview.qmd), [inline syntax](language/inline-syntax.qmd) and the [Glossary](glossary/index.qmd) describe the written forms.
-- [Directorial craft](craft/directing.qmd) and [review](craft/script-supervisor.qmd) explore choices and tradeoffs.
-- [Creative workflows](workflows/overview.qmd) cover references, alternative edits and multi-part scenes.
-- [Research](research/overview.qmd) hosts the **Active Baseline SSOT** [Auteur Script RFC (v0.4.0)](research/auteur-script-rfc.qmd), exploratory proposals such as the Rehearsal RFC and SPEC (SSOT here; implementation lives on ScriptFlow's isolated `auteur-rehearsal` branch while `r2` is evaluated, not merged into `main`), and empirical studies & essays under `research/studies/` (starting with [Grocery Run Evaluation](research/studies/grocery-run-seedance-eval.qmd)).
-- [Resources](resources/overview.qmd) gathers companion materials meant to be read alongside the site, including webinar slide decks and external tool links.
+- [Craft & workflows](craft/directing.qmd) pairs [directorial craft](craft/directing.qmd) and [review](craft/script-supervisor.qmd) with [workflows](craft/workflows/overview.qmd) covering references, alternative edits and multi-part scenes.
+- [Research](research/overview.qmd) splits **Specifications** — the [Auteur Script RFC (v0.4.0)](research/specs/auteur-script-rfc.qmd), [Design decisions](research/specs/decisions.qmd), and Rehearsal proposals under `research/specs/` — from **Studies & essays** under `research/studies/` (starting with [Grocery Run Evaluation](research/studies/grocery-run-seedance-eval.qmd)).
+- [Resources](resources/overview.qmd) gathers companion materials meant to be read alongside the site, including webinar slide decks, external tool links, and future ScriptFlow guides.
 
-For a longer study, follow one scene through [the Blueprint](foundations/blueprint.qmd#sec-why-tags), [the opening photograph](language/macro-blocks/opening.qmd#sec-frame-study) and [the choice of camera move](language/sub-states/camera.qmd#sec-one-camera). Then try [reviewing a second scene](craft/script-supervisor.qmd#sec-worked-review) without playing a clip.
+For a longer study, follow one scene through [the Blueprint](start/blueprint.qmd#sec-why-tags), [the opening photograph](language/macro-blocks/opening.qmd#sec-frame-study) and [the choice of camera move](language/sub-states/camera.qmd#sec-one-camera). Then try [reviewing a second scene](craft/script-supervisor.qmd#sec-worked-review) without playing a clip.
 
 ## Build independently
 
@@ -21,7 +20,7 @@ With Quarto installed, run `quarto preview` to read locally or `quarto render` f
 
 ## Show one Macro-State
 
-For a catalog excerpt, use a single line in a `.text` fence with `title`, `source-id` and `cue`. Use `cue="S4"` for the whole line or `cue="S4.3-7"` for a range, as in the [Blueprint](foundations/blueprint.qmd#sec-timeline-decomposition). If a projection drops cues, record the surviving positions in `cue-map`, for example `cue-map="2,7"` for the [VFX selection](workflows/editing.qmd#sec-extract).
+For a catalog excerpt, use a single line in a `.text` fence with `title`, `source-id` and `cue`. Use `cue="S4"` for the whole line or `cue="S4.3-7"` for a range, as in the [Blueprint](start/blueprint.qmd#sec-timeline-decomposition). If a projection drops cues, record the surviving positions in `cue-map`, for example `cue-map="2,7"` for the [VFX selection](craft/workflows/editing.qmd#sec-extract).
 
 Use `.macro-state` with `title="Syntax pattern"` for a one-line placeholder pattern. Use `.auteur` for a full script or a timeline with its own `[EXECUTION]` header. The reader adds addresses only in the visual view.
 

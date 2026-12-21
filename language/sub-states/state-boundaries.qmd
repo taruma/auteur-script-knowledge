@@ -12,7 +12,7 @@ Read this as a syntax pattern with three placeholders.
 
 The two ends express what should hold. The intervening action describes how it can change. If the conditions differ, the reader still has to account for that difference.
 
-A [continuity section](../../workflows/continuation.qmd) can describe a connection between clips at document level.
+A [continuity section](../../craft/workflows/continuation.qmd) can describe a connection between clips at document level.
 
 ## Test the join from both sides {#sec-join}
 

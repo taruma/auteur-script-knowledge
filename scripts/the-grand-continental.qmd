@@ -4,7 +4,7 @@ title: "The Grand Continental"
 
 *How can a caper leap between locations and keep a recognizable world?*
 
-[On-screen text](../language/sub-states/text.qmd) · [Token mapping](../workflows/token-mapping.qmd) · [Sound](../craft/directing.qmd#sec-sound)
+[On-screen text](../language/sub-states/text.qmd) · [Token mapping](../craft/workflows/token-mapping.qmd) · [Sound](../craft/directing.qmd#sec-sound)
 
 ## Read the scene {#scene}
 
@@ -43,6 +43,6 @@ Audio: distant horse hooves on cobbles, rhythmic iron rail clatter, faint wind
 
 ### A seat gets the last word
 
-Look for the brass rack in `S5.2`. Evan needs it to steady himself. The same carriage provides a seat for the lettering at the end. If the lookbook were reduced to a color palette, which of those two actions could you still stage? Follow [all three visits to the carriage](../workflows/token-mapping.qmd#sec-carriage) before changing the set.
+Look for the brass rack in `S5.2`. Evan needs it to steady himself. The same carriage provides a seat for the lettering at the end. If the lookbook were reduced to a color palette, which of those two actions could you still stage? Follow [all three visits to the carriage](../craft/workflows/token-mapping.qmd#sec-carriage) before changing the set.
 
 [Back to the gallery](overview.qmd)

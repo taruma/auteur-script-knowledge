@@ -1,14 +1,16 @@
 {
   "routes": {
-    "grammar/01_conceptual_model.html": "foundations/blueprint.html",
+    "foundations/blueprint.html": "start/blueprint.html",
+    "foundations/overview.html": "start/blueprint.html",
+    "grammar/01_conceptual_model.html": "start/blueprint.html",
     "grammar/02_block_rules.html": "language/document-structure.html",
     "grammar/03_execution_director.html": "craft/directing.html",
     "grammar/04_tag_taxonomy.html": "language/inline-syntax.html",
-    "grammar/05_directorial_workflows.html": "workflows/writing.html",
+    "grammar/05_directorial_workflows.html": "craft/workflows/writing.html",
     "grammar/06_script_supervisor_audit.html": "craft/script-supervisor.html",
     "grammar/block_rules.html": "language/document-structure.html",
-    "grammar/conceptual_model.html": "foundations/blueprint.html",
-    "grammar/directorial_workflows.html": "workflows/writing.html",
+    "grammar/conceptual_model.html": "start/blueprint.html",
+    "grammar/directorial_workflows.html": "craft/workflows/writing.html",
     "grammar/execution_director.html": "craft/directing.html",
     "grammar/glossary.html": "glossary/index.html",
     "grammar/macroblocks/01_intent.html": "language/macro-blocks/intent.html",
@@ -22,7 +24,7 @@
     "grammar/macroblocks/logic.html": "language/macro-blocks/logic.html",
     "grammar/macroblocks/opening.html": "language/macro-blocks/opening.html",
     "grammar/macroblocks/overview.html": "language/macro-blocks/overview.html",
-    "grammar/overview.html": "foundations/overview.html",
+    "grammar/overview.html": "start/blueprint.html",
     "grammar/script_supervisor_audit.html": "craft/script-supervisor.html",
     "grammar/substates/00_substate_grammar.html": "language/sub-states/structure.html",
     "grammar/substates/overview.html": "language/sub-states/overview.html",
@@ -48,14 +50,18 @@
     "grammar/tag_taxonomy.html": "language/inline-syntax.html",
     "grammar/timing.html": "language/timing.html",
     "grammar/topologies.html": "language/topologies.html",
-    "modules/character_reference.html": "workflows/reference-assets.html",
-    "modules/editing.html": "workflows/editing.html",
-    "modules/overview.html": "workflows/overview.html",
-    "modules/pov.html": "workflows/pov.html",
+    "modules/character_reference.html": "craft/workflows/reference-assets.html",
+    "modules/editing.html": "craft/workflows/editing.html",
+    "modules/overview.html": "craft/workflows/overview.html",
+    "modules/pov.html": "craft/workflows/pov.html",
     "modules/seedance25_syntax.html": "language/inline-syntax.html",
-    "modules/tagless.html": "workflows/tagless.html",
-    "modules/token_mapping.html": "workflows/token-mapping.html",
-    "modules/video_continuation.html": "workflows/continuation.html",
+    "modules/tagless.html": "craft/workflows/tagless.html",
+    "modules/token_mapping.html": "craft/workflows/token-mapping.html",
+    "modules/video_continuation.html": "craft/workflows/continuation.html",
+    "research/auteur-script-rfc.html": "research/specs/auteur-script-rfc.html",
+    "research/decisions.html": "research/specs/decisions.html",
+    "research/rehearsal-rfc.html": "research/specs/rehearsal-rfc.html",
+    "research/rehearsal-spec.html": "research/specs/rehearsal-spec.html",
     "scripts/00_rules_of_thumb_and_patterns.html": "craft/directing.html",
     "scripts/01_baseline_cinema_script.html": "scripts/edges-in-the-wind.html",
     "scripts/02_seedance25_dialogue_script.html": "scripts/halfway-up.html",
@@ -66,39 +72,47 @@
     "scripts/rules_of_thumb.html": "craft/directing.html",
     "scripts/seedance25_dialogue_script.html": "scripts/halfway-up.html",
     "scripts/token_mapping_script.html": "scripts/the-grand-continental.html",
-    "scripts/video_continuation_script.html": "scripts/under-the-glass.html"
+    "scripts/video_continuation_script.html": "scripts/under-the-glass.html",
+    "workflows/continuation.html": "craft/workflows/continuation.html",
+    "workflows/editing.html": "craft/workflows/editing.html",
+    "workflows/overview.html": "craft/workflows/overview.html",
+    "workflows/pov.html": "craft/workflows/pov.html",
+    "workflows/reference-assets.html": "craft/workflows/reference-assets.html",
+    "workflows/tagless.html": "craft/workflows/tagless.html",
+    "workflows/token-mapping.html": "craft/workflows/token-mapping.html",
+    "workflows/writing.html": "craft/workflows/writing.html"
   },
   "fragments": {
     "grammar/01_conceptual_model.html": {
-      "camera-persistence-across-action-beats": "foundations/blueprint.html#sec-camera-persistence",
-      "decomposing-the-timeline-macro-states-sub-states": "foundations/blueprint.html#sec-timeline-decomposition",
-      "diagnostic-post-mortem": "foundations/blueprint.html#sec-diagnostic-ledger",
-      "establishing-fences-for-visual-planning": "foundations/blueprint.html#sec-latent-priors",
-      "pre-visualization-scaffold": "foundations/blueprint.html#sec-staging-scaffold",
-      "state-inheritance-and-physical-baggage": "foundations/blueprint.html#sec-state-inheritance",
-      "the-core-staging-equation": "foundations/blueprint.html#sec-staging-equation",
-      "the-dual-role-pre-visualization-and-diagnostic-debugging": "foundations/blueprint.html#sec-diagnostic-ledger",
-      "the-state-vector-formulation": "foundations/blueprint.html#sec-state-vector",
-      "the-two-production-phases": "foundations/blueprint.html#sec-production-phases",
-      "architectural-foundations": "foundations/blueprint.html",
+      "camera-persistence-across-action-beats": "start/blueprint.html#sec-camera-persistence",
+      "decomposing-the-timeline-macro-states-sub-states": "start/blueprint.html#sec-timeline-decomposition",
+      "diagnostic-post-mortem": "start/blueprint.html#sec-diagnostic-ledger",
+      "establishing-fences-for-visual-planning": "start/blueprint.html#sec-latent-priors",
+      "pre-visualization-scaffold": "start/blueprint.html#sec-staging-scaffold",
+      "state-inheritance-and-physical-baggage": "start/blueprint.html#sec-state-inheritance",
+      "the-core-staging-equation": "start/blueprint.html#sec-staging-equation",
+      "the-dual-role-pre-visualization-and-diagnostic-debugging": "start/blueprint.html#sec-diagnostic-ledger",
+      "the-state-vector-formulation": "start/blueprint.html#sec-state-vector",
+      "the-two-production-phases": "start/blueprint.html#sec-production-phases",
+      "architectural-foundations": "start/blueprint.html",
       "auteur-script-directorial-glossary": "glossary/index.html",
-      "boundaries-not-handcuffs": "foundations/blueprint.html",
-      "camera-persistence-named-anchors-cam-01": "foundations/blueprint.html#sec-camera-persistence",
-      "conceptual-model-state-grammar-terminology": "foundations/blueprint.html",
-      "disambiguation-macro-blocks-vs.-sub-state-tags": "foundations/blueprint.html",
-      "foundational-directorial-laws": "foundations/blueprint.html",
-      "platform-model-agnostic-core-theory": "foundations/blueprint.html",
-      "state-inheritance-physical-baggage": "foundations/blueprint.html#sec-state-inheritance",
-      "the-3-core-pillars": "foundations/blueprint.html#sec-staging-scaffold",
+      "boundaries-not-handcuffs": "start/blueprint.html",
+      "camera-persistence-named-anchors-cam-01": "start/blueprint.html#sec-camera-persistence",
+      "conceptual-model-state-grammar-terminology": "start/blueprint.html",
+      "disambiguation-macro-blocks-vs.-sub-state-tags": "start/blueprint.html",
+      "foundational-directorial-laws": "start/blueprint.html",
+      "platform-model-agnostic-core-theory": "start/blueprint.html",
+      "state-inheritance-physical-baggage": "start/blueprint.html#sec-state-inheritance",
+      "the-3-core-pillars": "start/blueprint.html#sec-staging-scaffold",
       "the-chaining-operator--": "language/sub-states/structure.html#sec-arrow",
       "the-first-frame-anchor-s_0": "language/macro-blocks/opening.html#sec-opening",
-      "the-macro-state-s_n-the-human-pre-visualization-unit": "foundations/blueprint.html",
+      "the-macro-state-s_n-the-human-pre-visualization-unit": "start/blueprint.html",
       "the-open-block-principle-b-in-mathcalb": "language/document-structure.html#sec-open-block",
       "the-repetition-mandate": "craft/directing.html#sec-continuity",
-      "the-single-dimension-law": "foundations/blueprint.html",
-      "the-structural-units-taxonomy": "foundations/blueprint.html",
-      "the-sub-state-s_i": "foundations/blueprint.html",
-      "the-two-production-phases-staging-vs.-execution": "foundations/blueprint.html#sec-production-phases"
+      "the-single-dimension-law": "start/blueprint.html",
+      "the-structural-units-taxonomy": "start/blueprint.html",
+      "the-sub-state-s_i": "start/blueprint.html",
+      "the-two-production-phases-staging-vs.-execution": "start/blueprint.html#sec-production-phases"
     },
     "grammar/02_block_rules.html": {
       "block-syntax-formatting-rules": "language/document-structure.html#sec-syntax-rules",
@@ -136,16 +150,16 @@
       "tag-taxonomy-sub-state-organization": "language/inline-syntax.html"
     },
     "grammar/05_directorial_workflows.html": {
-      "directorial-specification-ambiguity-resolution": "workflows/writing.html#sec-ask",
-      "full-expanded-profile": "workflows/editing.html#sec-versions",
+      "directorial-specification-ambiguity-resolution": "craft/workflows/writing.html#sec-ask",
+      "full-expanded-profile": "craft/workflows/editing.html#sec-versions",
       "pipeline-integration-pre-flight-verification": "craft/script-supervisor.html#sec-checks",
-      "profile-specifications": "workflows/editing.html#sec-versions",
-      "script-density-profiles-compilation-modes": "workflows/editing.html#sec-versions",
-      "standard-baseline-profile-core-triad": "workflows/editing.html#sec-versions",
-      "sub-state-compression-mode": "workflows/editing.html#sec-versions",
-      "tagless-profile": "workflows/tagless.html#sec-retain",
-      "the-directorial-decision-threshold": "workflows/writing.html#sec-ask",
-      "directorial-workflows-density-profiles-pipeline-standards": "workflows/writing.html"
+      "profile-specifications": "craft/workflows/editing.html#sec-versions",
+      "script-density-profiles-compilation-modes": "craft/workflows/editing.html#sec-versions",
+      "standard-baseline-profile-core-triad": "craft/workflows/editing.html#sec-versions",
+      "sub-state-compression-mode": "craft/workflows/editing.html#sec-versions",
+      "tagless-profile": "craft/workflows/tagless.html#sec-retain",
+      "the-directorial-decision-threshold": "craft/workflows/writing.html#sec-ask",
+      "directorial-workflows-density-profiles-pipeline-standards": "craft/workflows/writing.html"
     },
     "grammar/06_script_supervisor_audit.html": {
       "automated-directorial-repair-recipes": "craft/script-supervisor.html#sec-record",
@@ -185,28 +199,28 @@
       "zero-redundancy-the-anti-bloat-law": "language/document-structure.html#sec-orthogonality"
     },
     "grammar/conceptual_model.html": {
-      "camera-persistence-across-action-beats": "foundations/blueprint.html#sec-camera-persistence",
-      "decomposing-the-timeline-macro-states-sub-states": "foundations/blueprint.html#sec-timeline-decomposition",
-      "diagnostic-post-mortem": "foundations/blueprint.html#sec-diagnostic-ledger",
-      "establishing-fences-for-visual-planning": "foundations/blueprint.html#sec-latent-priors",
-      "pre-visualization-scaffold": "foundations/blueprint.html#sec-staging-scaffold",
-      "state-inheritance-and-physical-baggage": "foundations/blueprint.html#sec-state-inheritance",
-      "the-core-staging-equation": "foundations/blueprint.html#sec-staging-equation",
-      "the-dual-role-pre-visualization-and-diagnostic-debugging": "foundations/blueprint.html#sec-diagnostic-ledger",
-      "the-state-vector-formulation": "foundations/blueprint.html#sec-state-vector",
-      "the-two-production-phases": "foundations/blueprint.html#sec-production-phases"
+      "camera-persistence-across-action-beats": "start/blueprint.html#sec-camera-persistence",
+      "decomposing-the-timeline-macro-states-sub-states": "start/blueprint.html#sec-timeline-decomposition",
+      "diagnostic-post-mortem": "start/blueprint.html#sec-diagnostic-ledger",
+      "establishing-fences-for-visual-planning": "start/blueprint.html#sec-latent-priors",
+      "pre-visualization-scaffold": "start/blueprint.html#sec-staging-scaffold",
+      "state-inheritance-and-physical-baggage": "start/blueprint.html#sec-state-inheritance",
+      "the-core-staging-equation": "start/blueprint.html#sec-staging-equation",
+      "the-dual-role-pre-visualization-and-diagnostic-debugging": "start/blueprint.html#sec-diagnostic-ledger",
+      "the-state-vector-formulation": "start/blueprint.html#sec-state-vector",
+      "the-two-production-phases": "start/blueprint.html#sec-production-phases"
     },
     "grammar/directorial_workflows.html": {
-      "directorial-specification-ambiguity-resolution": "workflows/writing.html#sec-ask",
-      "full-expanded-profile": "workflows/editing.html#sec-versions",
+      "directorial-specification-ambiguity-resolution": "craft/workflows/writing.html#sec-ask",
+      "full-expanded-profile": "craft/workflows/editing.html#sec-versions",
       "pipeline-integration-pre-flight-verification": "craft/script-supervisor.html#sec-checks",
-      "profile-specifications": "workflows/editing.html#sec-versions",
-      "script-density-profiles-compilation-modes": "workflows/editing.html#sec-versions",
-      "standard-baseline-profile-core-triad": "workflows/editing.html#sec-versions",
-      "sub-state-compression-mode": "workflows/editing.html#sec-versions",
-      "tagless-profile": "workflows/tagless.html#sec-retain",
-      "the-directorial-decision-threshold": "workflows/writing.html#sec-ask",
-      "2-script-density-profiles--compilation-modes": "workflows/editing.html#sec-versions"
+      "profile-specifications": "craft/workflows/editing.html#sec-versions",
+      "script-density-profiles-compilation-modes": "craft/workflows/editing.html#sec-versions",
+      "standard-baseline-profile-core-triad": "craft/workflows/editing.html#sec-versions",
+      "sub-state-compression-mode": "craft/workflows/editing.html#sec-versions",
+      "tagless-profile": "craft/workflows/tagless.html#sec-retain",
+      "the-directorial-decision-threshold": "craft/workflows/writing.html#sec-ask",
+      "2-script-density-profiles--compilation-modes": "craft/workflows/editing.html#sec-versions"
     },
     "grammar/execution_director.html": {
       "baseline-dialogue-audio-and-environment": "craft/directing.html#sec-sound",
@@ -226,15 +240,15 @@
     "grammar/macroblocks/01_intent.html": {
       "baseline-core-no-production-modules-active": "language/macro-blocks/intent.html#sec-intent",
       "canonical-syntactic-variations-from-verified-production-scripts": "language/macro-blocks/intent.html#sec-intent-evidence",
-      "character-reference-module-character_reference.md": "workflows/reference-assets.html#sec-bind",
-      "character-references-extension-boundaries": "workflows/reference-assets.html#sec-bind",
+      "character-reference-module-character_reference.md": "craft/workflows/reference-assets.html#sec-bind",
+      "character-references-extension-boundaries": "craft/workflows/reference-assets.html#sec-bind",
       "formatting-directorial-invariants": "language/macro-blocks/intent.html#sec-intent-evidence",
       "purpose-functional-role": "language/macro-blocks/intent.html#sec-intent",
       "related-directorial-specifications": "language/macro-blocks/intent.html",
       "system-mechanism-downstream-relations": "language/macro-blocks/intent.html#sec-intent-evidence",
       "the-4-core-semantic-vectors-boundaries-not-handcuffs": "language/macro-blocks/intent.html#sec-four-considerations",
       "the-4-vectors-explained": "language/macro-blocks/intent.html#sec-four-considerations",
-      "video-continuation-module-video_continuation.md": "workflows/continuation.html#sec-clip",
+      "video-continuation-module-video_continuation.md": "craft/workflows/continuation.html#sec-clip",
       "block-specification-intent": "language/macro-blocks/intent.html"
     },
     "grammar/macroblocks/02_logic.html": {
@@ -257,7 +271,7 @@
       "core-lookbook-dimensions-writing-guidelines": "language/macro-blocks/aesthetic.html#sec-senses",
       "directorial-invariants-orthogonality": "language/macro-blocks/aesthetic.html#sec-names",
       "formatting-structural-principles": "language/macro-blocks/aesthetic.html#sec-lookbook",
-      "module-integration-aesthetic-token-mapping": "workflows/token-mapping.html#sec-map",
+      "module-integration-aesthetic-token-mapping": "craft/workflows/token-mapping.html#sec-map",
       "prohibited-anti-patterns-what-to-avoid": "language/macro-blocks/aesthetic.html",
       "purpose-functional-role": "language/macro-blocks/aesthetic.html#sec-lookbook",
       "related-directorial-specifications": "language/macro-blocks/aesthetic.html",
@@ -293,7 +307,7 @@
       "core-lookbook-dimensions-writing-guidelines": "language/macro-blocks/aesthetic.html#sec-senses",
       "directorial-invariants-orthogonality": "language/macro-blocks/aesthetic.html#sec-names",
       "formatting-structural-principles": "language/macro-blocks/aesthetic.html#sec-lookbook",
-      "module-integration-aesthetic-token-mapping": "workflows/token-mapping.html#sec-map",
+      "module-integration-aesthetic-token-mapping": "craft/workflows/token-mapping.html#sec-map",
       "prohibited-anti-patterns-what-to-avoid": "language/macro-blocks/aesthetic.html",
       "purpose-functional-role": "language/macro-blocks/aesthetic.html#sec-lookbook",
       "related-directorial-specifications": "language/macro-blocks/aesthetic.html",
@@ -313,15 +327,15 @@
     "grammar/macroblocks/intent.html": {
       "baseline-core-no-production-modules-active": "language/macro-blocks/intent.html#sec-intent",
       "canonical-syntactic-variations-from-verified-production-scripts": "language/macro-blocks/intent.html#sec-intent-evidence",
-      "character-reference-module-character_reference.md": "workflows/reference-assets.html#sec-bind",
-      "character-references-extension-boundaries": "workflows/reference-assets.html#sec-bind",
+      "character-reference-module-character_reference.md": "craft/workflows/reference-assets.html#sec-bind",
+      "character-references-extension-boundaries": "craft/workflows/reference-assets.html#sec-bind",
       "formatting-directorial-invariants": "language/macro-blocks/intent.html#sec-intent-evidence",
       "purpose-functional-role": "language/macro-blocks/intent.html#sec-intent",
       "related-directorial-specifications": "language/macro-blocks/intent.html",
       "system-mechanism-downstream-relations": "language/macro-blocks/intent.html#sec-intent-evidence",
       "the-4-core-semantic-vectors-boundaries-not-handcuffs": "language/macro-blocks/intent.html#sec-four-considerations",
       "the-4-vectors-explained": "language/macro-blocks/intent.html#sec-four-considerations",
-      "video-continuation-module-video_continuation.md": "workflows/continuation.html#sec-clip"
+      "video-continuation-module-video_continuation.md": "craft/workflows/continuation.html#sec-clip"
     },
     "grammar/macroblocks/logic.html": {
       "core-guardrail-domains": "language/macro-blocks/logic.html#sec-conditions",
@@ -350,13 +364,17 @@
     },
     "grammar/macroblocks/overview.html": {
       "macro-block-specifications-directory": "language/macro-blocks/overview.html",
-      "the-5-block-architecture-production-phases": "foundations/overview.html#sec-staging",
+      "the-5-block-architecture-production-phases": "start/blueprint.html#sec-production-phases",
       "the-block-extension-principle-orthogonality": "language/document-structure.html#sec-orthogonality"
     },
     "grammar/overview.html": {
-      "core-theory-reading-roadmap": "foundations/overview.html#sec-questions",
-      "the-core-staging-equation": "foundations/blueprint.html#sec-staging-equation",
-      "the-two-phase-production-architecture": "foundations/overview.html#sec-staging"
+      "core-theory-reading-roadmap": "start/blueprint.html#sec-staging-scaffold",
+      "sec-modularity": "start/blueprint.html#sec-why-tags",
+      "sec-questions": "start/blueprint.html#sec-staging-scaffold",
+      "sec-staging": "start/blueprint.html#sec-production-phases",
+      "sec-thinking": "start/blueprint.html#sec-state-math",
+      "the-core-staging-equation": "start/blueprint.html#sec-staging-equation",
+      "the-two-phase-production-architecture": "start/blueprint.html#sec-production-phases"
     },
     "grammar/script_supervisor_audit.html": {
       "automated-directorial-repair-recipes": "craft/script-supervisor.html#sec-record",
@@ -533,18 +551,18 @@
       "tag-architecture-overview": "language/inline-syntax.html#sec-forms"
     },
     "modules/character_reference.html": {
-      "activation-scope": "workflows/reference-assets.html#sec-scope",
-      "dedicated-block-approach-characters-or-references": "workflows/reference-assets.html#sec-bind",
-      "directorial-integration-reference-exhibits": "workflows/reference-assets.html",
-      "multimodal-assignment-rules": "workflows/reference-assets.html#sec-bind",
-      "placement-standards": "workflows/reference-assets.html#sec-bind",
-      "reference-binding-syntax-in-intent": "workflows/reference-assets.html#sec-bind",
-      "standard-approach-inline-in-intent": "workflows/reference-assets.html#sec-bind",
-      "strict-scope-rule-tag-isolation-in-intent-only": "workflows/reference-assets.html#sec-scope"
+      "activation-scope": "craft/workflows/reference-assets.html#sec-scope",
+      "dedicated-block-approach-characters-or-references": "craft/workflows/reference-assets.html#sec-bind",
+      "directorial-integration-reference-exhibits": "craft/workflows/reference-assets.html",
+      "multimodal-assignment-rules": "craft/workflows/reference-assets.html#sec-bind",
+      "placement-standards": "craft/workflows/reference-assets.html#sec-bind",
+      "reference-binding-syntax-in-intent": "craft/workflows/reference-assets.html#sec-bind",
+      "standard-approach-inline-in-intent": "craft/workflows/reference-assets.html#sec-bind",
+      "strict-scope-rule-tag-isolation-in-intent-only": "craft/workflows/reference-assets.html#sec-scope"
     },
     "modules/overview.html": {
-      "decoupled-architecture-opt-in-model": "workflows/overview.html",
-      "production-modules-directory": "workflows/overview.html"
+      "decoupled-architecture-opt-in-model": "craft/workflows/overview.html",
+      "production-modules-directory": "craft/workflows/overview.html"
     },
     "modules/seedance25_syntax.html": {
       "activation-scope": "language/inline-syntax.html",
@@ -556,22 +574,22 @@
       "subtitle-text-declarations": "language/sub-states/text.html"
     },
     "modules/token_mapping.html": {
-      "activation-scope": "workflows/token-mapping.html#sec-map",
-      "dictionary-syntax-in-aesthetic": "workflows/token-mapping.html#sec-map",
-      "directorial-benefits": "workflows/token-mapping.html#sec-map",
-      "directorial-integration-reference-exhibits": "workflows/token-mapping.html",
-      "shorthand-usage-in-execution": "workflows/token-mapping.html#sec-follow"
+      "activation-scope": "craft/workflows/token-mapping.html#sec-map",
+      "dictionary-syntax-in-aesthetic": "craft/workflows/token-mapping.html#sec-map",
+      "directorial-benefits": "craft/workflows/token-mapping.html#sec-map",
+      "directorial-integration-reference-exhibits": "craft/workflows/token-mapping.html",
+      "shorthand-usage-in-execution": "craft/workflows/token-mapping.html#sec-follow"
     },
     "modules/video_continuation.html": {
-      "activation-scope": "workflows/continuation.html#sec-clip",
-      "aesthetic-reduced-lookbook": "workflows/continuation.html#sec-clip",
-      "block-specifications-for-video-extension": "workflows/continuation.html#sec-clip",
-      "continuity-protocol": "workflows/continuation.html#sec-clip",
-      "directorial-integration-reference-exhibits": "workflows/continuation.html",
-      "execution": "workflows/continuation.html#sec-clip",
-      "intent-or-goal": "workflows/continuation.html#sec-clip",
-      "multi-clip-scaffold-architecture": "workflows/continuation.html#sec-clip",
-      "opening-boundary-frame-anchor": "workflows/continuation.html#sec-clip"
+      "activation-scope": "craft/workflows/continuation.html#sec-clip",
+      "aesthetic-reduced-lookbook": "craft/workflows/continuation.html#sec-clip",
+      "block-specifications-for-video-extension": "craft/workflows/continuation.html#sec-clip",
+      "continuity-protocol": "craft/workflows/continuation.html#sec-clip",
+      "directorial-integration-reference-exhibits": "craft/workflows/continuation.html",
+      "execution": "craft/workflows/continuation.html#sec-clip",
+      "intent-or-goal": "craft/workflows/continuation.html#sec-clip",
+      "multi-clip-scaffold-architecture": "craft/workflows/continuation.html#sec-clip",
+      "opening-boundary-frame-anchor": "craft/workflows/continuation.html#sec-clip"
     },
     "scripts/00_rules_of_thumb_and_patterns.html": {
       "action-phrasing": "craft/directing.html",
@@ -598,20 +616,20 @@
     "scripts/02_seedance25_dialogue_script.html": {
       "directorial-analysis-theory-connections": "scripts/halfway-up.html",
       "multi-line-cognitive-pacing": "scripts/halfway-up.html#scene",
-      "multimodal-binding-isolation": "workflows/reference-assets.html#sec-bind",
+      "multimodal-binding-isolation": "craft/workflows/reference-assets.html#sec-bind",
       "named-camera-persistence-cam-01-cam-02-cam-03": "scripts/halfway-up.html#scene",
       "seedance-2.5-syntax-overrides": "language/inline-syntax.html#sec-forms",
       "verbatim-production-script": "scripts/halfway-up.html#scene",
       "verified-script-exhibit-seedance-2.5-dialogue-scene": "scripts/halfway-up.html"
     },
     "scripts/03_video_continuation_script.html": {
-      "boundary-state-handoff-state-out": "workflows/continuation.html#sec-clip",
+      "boundary-state-handoff-state-out": "craft/workflows/continuation.html#sec-clip",
       "directorial-analysis-theory-connections": "scripts/under-the-glass.html",
       "elimination-of-lookbook-bloat": "scripts/under-the-glass.html",
-      "ingestion-of-video-ground-truth": "workflows/continuation.html#sec-clip",
+      "ingestion-of-video-ground-truth": "craft/workflows/continuation.html#sec-clip",
       "part-1-fresh-generation": "scripts/under-the-glass.html#part-0",
       "part-2-continuation-from-video1": "scripts/under-the-glass.html#part-1",
-      "the-continuity-protocol-block": "workflows/continuation.html#sec-clip",
+      "the-continuity-protocol-block": "craft/workflows/continuation.html#sec-clip",
       "verbatim-production-scripts": "scripts/under-the-glass.html#part-0",
       "verified-script-exhibit-multi-clip-video-continuation": "scripts/under-the-glass.html"
     },
@@ -619,7 +637,7 @@
       "directorial-analysis-theory-connections": "scripts/the-grand-continental.html",
       "high-velocity-location-transitions": "scripts/the-grand-continental.html#scene",
       "spatial-staging-symmetrical-blocking": "scripts/the-grand-continental.html#scene",
-      "the-description---token-lookup-dictionary": "workflows/token-mapping.html#sec-map",
+      "the-description---token-lookup-dictionary": "craft/workflows/token-mapping.html#sec-map",
       "verbatim-production-script": "scripts/the-grand-continental.html#scene",
       "verified-script-exhibit-aesthetic-token-mapping-dictionary": "scripts/the-grand-continental.html"
     },
@@ -646,7 +664,7 @@
     "scripts/seedance25_dialogue_script.html": {
       "directorial-analysis-theory-connections": "scripts/halfway-up.html",
       "multi-line-cognitive-pacing": "scripts/halfway-up.html#scene",
-      "multimodal-binding-isolation": "workflows/reference-assets.html#sec-bind",
+      "multimodal-binding-isolation": "craft/workflows/reference-assets.html#sec-bind",
       "named-camera-persistence-cam-01-cam-02-cam-03": "scripts/halfway-up.html#scene",
       "seedance-2.5-syntax-overrides": "language/inline-syntax.html#sec-forms",
       "verbatim-production-script": "scripts/halfway-up.html#scene"
@@ -655,17 +673,17 @@
       "directorial-analysis-theory-connections": "scripts/the-grand-continental.html",
       "high-velocity-location-transitions": "scripts/the-grand-continental.html#scene",
       "spatial-staging-symmetrical-blocking": "scripts/the-grand-continental.html#scene",
-      "the-description---token-lookup-dictionary": "workflows/token-mapping.html#sec-map",
+      "the-description---token-lookup-dictionary": "craft/workflows/token-mapping.html#sec-map",
       "verbatim-production-script": "scripts/the-grand-continental.html#scene"
     },
     "scripts/video_continuation_script.html": {
-      "boundary-state-handoff-state-out": "workflows/continuation.html#sec-clip",
+      "boundary-state-handoff-state-out": "craft/workflows/continuation.html#sec-clip",
       "directorial-analysis-theory-connections": "scripts/under-the-glass.html",
       "elimination-of-lookbook-bloat": "scripts/under-the-glass.html",
-      "ingestion-of-video-ground-truth": "workflows/continuation.html#sec-clip",
+      "ingestion-of-video-ground-truth": "craft/workflows/continuation.html#sec-clip",
       "part-1-fresh-generation": "scripts/under-the-glass.html#part-0",
       "part-2-continuation-from-video1": "scripts/under-the-glass.html#part-1",
-      "the-continuity-protocol-block": "workflows/continuation.html#sec-clip",
+      "the-continuity-protocol-block": "craft/workflows/continuation.html#sec-clip",
       "verbatim-production-scripts": "scripts/under-the-glass.html#part-0"
     }
   },
@@ -1661,6 +1679,6 @@
     ]
   },
   "assets": {
-    "grammar/_assets/quote_script_experience.jpg": "foundations/_assets/quote_script_experience.jpg"
+    "grammar/_assets/quote_script_experience.jpg": "start/_assets/quote_script_experience.jpg"
   }
 }

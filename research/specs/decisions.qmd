@@ -68,7 +68,7 @@ This log records the **reasoning** behind Auteur Script specification decisions 
 - *Treat `->` and `→` as co-equal canonical forms:* Rejected — encourages unnecessary divergence when every example uses `->`.
 - *Drop `→` documentation completely:* Rejected — the reference parser (`CHAIN_SPLIT_REGEX`) still accepts `→` and normalizes it, so hiding that fact would misrepresent parser behavior.
 
-**Applied in.** [RFC §4.1](auteur-script-rfc.qmd#4-sub-state-syntax-taxonomy-and-precedence), [Execution](../language/macro-blocks/execution.qmd), [Macro-States and Sub-States](../language/sub-states/structure.qmd), [Glossary](../glossary/index.qmd).
+**Applied in.** [RFC §4.1](auteur-script-rfc.qmd#4-sub-state-syntax-taxonomy-and-precedence), [Execution](../../language/macro-blocks/execution.qmd), [Macro-States and Sub-States](../../language/sub-states/structure.qmd), [Glossary](../../glossary/index.qmd).
 
 ---
 
@@ -87,7 +87,7 @@ This log records the **reasoning** behind Auteur Script specification decisions 
 - *Use `S0` for all of Staging:* Rejected — collides with `S0` as a term *inside* `STAGING` in the Blueprint equation.
 - *Edit frozen `r2` Rehearsal snapshots immediately:* Rejected — those remain read-only snapshots of `auteur-rehearsal` (`6cf52d8`); alignment is tracked for `r3` and in `taruma/ScriptFlow#11`.
 
-**Applied in.** [Blueprint](../foundations/blueprint.qmd), [Document structure](../language/document-structure.qmd), [Glossary](../glossary/index.qmd), [RFC §2.3 & §9.3](auteur-script-rfc.qmd#23-disambiguating-s0-and-state), [`taruma/ScriptFlow#11`](https://github.com/taruma/ScriptFlow/issues/11).
+**Applied in.** [Blueprint](../../start/blueprint.qmd), [Document structure](../../language/document-structure.qmd), [Glossary](../../glossary/index.qmd), [RFC §2.3 & §9.3](auteur-script-rfc.qmd#23-disambiguating-s0-and-state), [`taruma/ScriptFlow#11`](https://github.com/taruma/ScriptFlow/issues/11).
 
 ---
 
@@ -115,7 +115,7 @@ This log records the **reasoning** behind Auteur Script specification decisions 
 - *Keep `【text】` under `Camera`:* Rejected — inaccurate for subtitles and post-production overlays.
 - *Redefine "Tier 1 / Tier 2" inside `v0.4.0`:* Rejected — collides directly with `ScriptFlow`'s hardcoded `dimension: 'tier2'` enum.
 
-**Applied in.** [RFC §4.2 & §4.3](auteur-script-rfc.qmd#4-sub-state-syntax-taxonomy-and-precedence), [Research overview](overview.qmd), [Glossary](../glossary/index.qmd), [On-screen text](../language/sub-states/text.qmd), [Changelog](../CHANGELOG.md).
+**Applied in.** [RFC §4.2 & §4.3](auteur-script-rfc.qmd#4-sub-state-syntax-taxonomy-and-precedence), [Research overview](../overview.qmd), [Glossary](../../glossary/index.qmd), [On-screen text](../../language/sub-states/text.qmd), [Changelog](../../CHANGELOG.md).
 
 ---
 
@@ -176,7 +176,7 @@ This log records the **reasoning** behind Auteur Script specification decisions 
 - **Status:** `Accepted` · **Date:** 2026-12-20 · **Track:** Website / editorial (no `v0.4.0` or `v1.0.0` bump)
 - **Ref:** `15e60daa-c89e-4fbe-bab3-027b1ca25810`
 
-**Decision.** Place empirical evaluations, model comparisons, ablations, and research essays under **`research/studies/`** (nested as `Studies & essays` inside [Research](overview.qmd)), using descriptive type-tagged slugs (e.g., `grocery-run-seedance-eval.qmd`). Permit generator/evaluator model names and funding disclosures strictly inside `research/studies/` as run provenance while keeping all language, craft, and workflow guides vendor-agnostic.
+**Decision.** Place empirical evaluations, model comparisons, ablations, and research essays under **`research/studies/`** (nested as `Studies & essays` inside [Research](../overview.qmd)), using descriptive type-tagged slugs (e.g., `grocery-run-seedance-eval.qmd`). Permit generator/evaluator model names and funding disclosures strictly inside `research/studies/` as run provenance while keeping all language, craft, and workflow guides vendor-agnostic.
 
 **Why.**
 - `evaluations/` proved too narrow for future comparisons, ablations, and essays, and added an unnecessary top-level sidebar section while only a small number of studies exist.
@@ -189,7 +189,7 @@ This log records the **reasoning** behind Auteur Script specification decisions 
 - *Use `notes/`:* Rejected — reserved for private editorial notes outside Git and Quarto.
 - *Bare scene slugs (`grocery-run.qmd`):* Rejected — collides conceptually with potential reference script pages and hides the article type.
 
-**Applied in.** [Research overview](overview.qmd), [Studies standard](studies/README.md), [Grocery Run Evaluation](studies/grocery-run-seedance-eval.qmd), [Changelog](../CHANGELOG.md).
+**Applied in.** [Research overview](../overview.qmd), [Studies standard](../studies/README.md), [Grocery Run Evaluation](../studies/grocery-run-seedance-eval.qmd), [Changelog](../../CHANGELOG.md).
 
 ---
 
@@ -208,7 +208,7 @@ This log records the **reasoning** behind Auteur Script specification decisions 
 - *Embed playable `<audio>` players for `MARK/voice.mp3` and `ROBERT/voice.mp3` alongside portraits:* Rejected — conflicts with the site's voice-imitation protection policy.
 - *Omit `@audio` token mentions from scripts as well:* Rejected — would misrepresent what was actually passed to the generator (especially in `test-03`'s errata note).
 
-**Applied in.** [Grocery Run Evaluation §1.2](studies/grocery-run-seedance-eval.qmd#sec-design), [Changelog](../CHANGELOG.md).
+**Applied in.** [Grocery Run Evaluation §1.2](../studies/grocery-run-seedance-eval.qmd#sec-design), [Changelog](../../CHANGELOG.md).
 
 ---
 
@@ -230,4 +230,4 @@ This log records the **reasoning** behind Auteur Script specification decisions 
 - *Blend human preference directly into automated adherence scores:* Rejected — obscures whether a take failed *fidelity* or simply differed from directorial *taste*.
 - *Draw causal conclusions from `grocery-run` alone:* Rejected — `n = 1` per run with simultaneous model/resolution (`2.5 480p` vs. `2.6 720p`) and prompt changes prevents causal proof.
 
-**Tracked in.** [Grocery Run Evaluation §8 & §9.2](studies/grocery-run-seedance-eval.qmd#sec-framework), [Studies standard](studies/README.md).
+**Tracked in.** [Grocery Run Evaluation §8 & §9.2](../studies/grocery-run-seedance-eval.qmd#sec-framework), [Studies standard](../studies/README.md).
