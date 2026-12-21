@@ -10,6 +10,7 @@ project:
     - resources/decks/**
   post-render:
     - tools/legacy-links.ts
+    - tools/optimize-search.ts
   render:
     - index.qmd
     - start/*.qmd
@@ -74,10 +75,17 @@ website:
         text: Research
       - href: glossary/index.qmd
         text: Glossary
+  search:
+    location: navbar
+    type: overlay
+    show-item-context: root
+    collapse-after: 3
+    limit: 30
+    keyboard-shortcut: ["/", "f", "s"]
   sidebar:
     style: docked
     logo: false
-    search: true
+    search: false
     collapse-level: 1
     contents:
       - section: Start here
@@ -176,6 +184,9 @@ website:
           - href: resources/direct-every-beat-scriptflow.qmd
       - href: glossary/index.qmd
       - href: CHANGELOG.md
+
+language:
+  search-text-placeholder: "Search language, craft, scripts…"
 
 format:
   html:

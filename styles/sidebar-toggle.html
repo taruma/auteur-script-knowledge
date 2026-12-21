@@ -419,6 +419,24 @@
       window.addEventListener("load", scheduleBackToTop, { passive: true });
       updateBackToTopOffset();
     }
+
+    // Surface the "/" keyboard shortcut cleanly on the navbar Search icon button.
+    const applySearchShortcutHint = () => {
+      const btn = document.querySelector("#quarto-search .aa-DetachedSearchButton");
+      if (!btn) return false;
+      btn.setAttribute("title", "Search (/)");
+      btn.setAttribute("aria-label", "Search (press /)");
+      return true;
+    };
+    if (!applySearchShortcutHint()) {
+      const searchHost = document.getElementById("quarto-search");
+      if (searchHost && typeof MutationObserver !== "undefined") {
+        const obs = new MutationObserver(() => {
+          if (applySearchShortcutHint()) obs.disconnect();
+        });
+        obs.observe(searchHost, { childList: true, subtree: true });
+      }
+    }
   });
 })();
 </script>
