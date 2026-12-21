@@ -42,7 +42,7 @@ website:
   back-to-top-navigation: true
   page-footer:
     left: "© 2026 Taruma Sakti · [CC BY 4.0](https://github.com/taruma/auteur-script-knowledge/blob/main/LICENSE) / [MIT](https://github.com/taruma/auteur-script-knowledge/blob/main/LICENSE-CODE)"
-    center: "[Website v1.0.0](/CHANGELOG.md) · Documents [Auteur Script v0.4.0](/language/document-structure.qmd)"
+    center: "[Website v1.1.0](/CHANGELOG.md) · Documents [Auteur Script v0.4.0](/language/document-structure.qmd)"
     right:
       - text: "ScriptFlow"
         href: https://github.com/taruma/ScriptFlow

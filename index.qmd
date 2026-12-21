@@ -9,7 +9,7 @@ subtitle: "Notes, grammar, and studies for directing in plain text"
 [·]{.book-sep}
 [Language [v0.4.0](language/document-structure.qmd){.book-meta-link .book-version}]{.book-meta}
 [·]{.book-sep}
-[Website [v1.0.0](CHANGELOG.md){.book-meta-link .book-version}]{.book-meta}
+[Website [v1.1.0](CHANGELOG.md){.book-meta-link .book-version}]{.book-meta}
 :::
 
 ::: {.hero-prologue}

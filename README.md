@@ -1,6 +1,6 @@
 # Auteur Script
 
-**A plain-text language for expressing, preserving and editing cinematic intent.** This knowledge base (**website v1.0.0**) documents **Auteur Script v0.4.0** (versioned separately). The script holds the idea. Footage is one possible realization.
+**A plain-text language for expressing, preserving and editing cinematic intent.** This knowledge base (**website v1.1.0**) documents **Auteur Script v0.4.0** (versioned separately). The script holds the idea. Footage is one possible realization.
 
 [Read the site](https://auteur-script.taruma.my.id) · [Your first scene](start/first-scene.qmd) · [Reference scripts](scripts/overview.qmd)
 

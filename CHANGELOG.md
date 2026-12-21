@@ -8,7 +8,7 @@ All notable changes to the **Auteur Script Knowledge Base** website are document
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-> **Version tracks:** **Website releases** (this changelog, currently **v1.0.0**) track the published knowledge base, guides, interactive reader, extensions, and site structure. The **Auteur Script specification** (currently **v0.4.0**) tracks the language syntax and semantics independently. Earlier entries (`0.1.0`–`0.3.0`) remain intact as historical releases.
+> **Version tracks:** **Website releases** (this changelog, currently **v1.1.0**) track the published knowledge base, guides, interactive reader, extensions, and site structure. The **Auteur Script specification** (currently **v0.4.0**) tracks the language syntax and semantics independently. Earlier entries (`0.1.0`–`0.3.0`) remain intact as historical releases.
 
 ---
 
@@ -17,6 +17,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 []{#removed}
 
 ## [Unreleased]
+
+---
+
+## [1.1.0] - 2026-12-21
+
+*Website release `v1.1.0` · Documents **Auteur Script `v0.4.0`**.*
 
 ### I. Framework & Theory (Auteur Script Specification)
 
@@ -57,6 +63,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Styled document and side-rail scrollbars as thin, arrowless translucent pills matching both Light and Dark themes (`@supports`-guarded so Chromium renders full WebKit styling and Firefox uses `scrollbar-width: thin`), and shifted the floating **`Back to top`** button clear of the open right TOC rail and `VIEW` controls on desktop.
 - Equalized the width and internal button spacing of all right-rail **`VIEW`** segmented controls (`Text`, `Videos`, `Scripts`, `Format`, `Callouts`, `Terms`) in `styles/layout.css` so every control shares a crisp vertical left edge regardless of label length.
 - Wrapped the `.as-player` **`Jump to …`** cue chip onto a dedicated second row with ellipsis overflow safety on portrait `auteur-card` / `.reference-player.portrait` embeds and narrow mobile screens (`<= 480px`), keeping playback controls unobstructed outside fullscreen.
+- Updated the custom MP4 player (`.as-player`) fullscreen rule so videos scale to fill the screen while preserving aspect ratio, instead of staying capped at their native pixel resolution.
+- Styled plain-text and untyped fenced code blocks with a matching rounded container (subtle background, border, shadow, and padding) in both light and dark themes so they visually separate from surrounding prose like syntax-highlighted blocks.
 
 #### Changed
 
@@ -79,11 +87,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Promoted the [Rehearsal RFC](research/specs/rehearsal-rfc.qmd) and [Rehearsal v1 SPEC](research/specs/rehearsal-spec.qmd) from read-only snapshots to the **SSOT** (originally migrated from `ScriptFlow`'s `auteur-rehearsal` branch at `6cf52d8`; `ScriptFlow` now links here instead of maintaining duplicate copies).
 - Decoupled the global stylesheet into focused modules (base tokens/chrome, landing/structural components, and inline media wrappers), scoped empirical study chart and lightbox CSS directly to study pages (removing it from non-study pages), dropped the duplicate Google Fonts `@import` already compiled from `_brand.yml`, and updated the Auteur extension README's CSS token reference — with zero rule, cascade, or visual changes.
 - Redesigned the site with a **modern digital textbook / film journal** aesthetic: paired **Newsreader** serif headings with **Inter** reading prose and **JetBrains Mono** syntax, introduced warm-paper light (`#faf9f6`) and cinema-charcoal dark (`#161614`) SCSS theme layers with a muted terracotta accent (`#9e3a20` / `#e08265`), flattened chrome to hairline rules and ruled tables, aligned glossary/reader/study neutral tokens (keeping Okabe–Ito chart colors intact), adopted a symmetrical 3-column layout driven by centralized CSS layout tokens (independently collapsible left sidebar and sticky right `On this page` TOC rail, each with a full-height vertical close seam on its inner border and a labeled book-spine rail to reopen when hidden, framing a centered `760px` reading column, landscape `auteur-card` video frames breaking out up to `1000px` while keeping header, playback bar, caption, and controls at body width, and wide `.eval-wide` study blocks expanding up to `1360px` inside the middle pane with captions kept at body measure), pinned the top navbar (`pinned: true`) so scrolling up never obscures text, anchored glossary popovers inside the right margin, moved `Back to top` to the bottom-right corner, softened the experimental notice bar, and refreshed the homepage as a book-cover opening with a ruled table of contents (preserving all legacy anchors).
-
-#### Fixed
-
-- Updated the custom MP4 player (`.as-player`) fullscreen rule so videos scale to fill the screen while preserving aspect ratio, instead of staying capped at their native pixel resolution.
-- Styled plain-text and untyped fenced code blocks with a matching rounded container (subtle background, border, shadow, and padding) in both light and dark themes so they visually separate from surrounding prose like syntax-highlighted blocks.
 
 ---
 

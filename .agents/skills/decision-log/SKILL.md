@@ -46,7 +46,7 @@ Use this skill to maintain the public ADR-style decision log at `research/specs/
 
 - **Full local conversation ID:** Always include the complete UUID in `- **Ref:** \`<uuid>\`` so the author can trace the exact local session.
 - **No `✅` markers:** Never add the author-verified `✅` prefix to YAML `title:`.
-- **No version bumps:** Logging a decision never bumps Auteur Script (`v0.4.0`) or website (`v1.0.0`) versions.
+- **No version bumps:** Logging a decision never bumps Auteur Script (`v0.4.0`) or website (`v1.1.0`) versions.
 - **Superseded entries:** Never delete prior `DEC-###` rows. Mark old entries `Superseded by DEC-###` and add a new entry.
 - **Autonomous sync:** Update `CHANGELOG.md` under `## [Unreleased]` when adding material decision records (concise, domain-first, zero Layer 0 links).
 - **Verification:** Run single-file `quarto render research/specs/decisions.qmd` (and `CHANGELOG.md` if updated). Do not commit or push autonomously.

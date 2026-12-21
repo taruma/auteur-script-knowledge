@@ -7,7 +7,7 @@ This section hosts the **Active Baseline SSOT** specification for **Auteur Scrip
 
 ## Active Baseline
 
-The document below is the primary, portable single source of truth (**Active Baseline SSOT**) for the published **Auteur Script v0.4.0** specification (website `v1.0.0`, compatibility baseline `ScriptFlow 813083c`). The [language reference](../language/document-structure.qmd) teaches from it, and `ScriptFlow 813083c` serves as its compatibility mirror.
+The document below is the primary, portable single source of truth (**Active Baseline SSOT**) for the published **Auteur Script v0.4.0** specification (website `v1.1.0`, compatibility baseline `ScriptFlow 813083c`). The [language reference](../language/document-structure.qmd) teaches from it, and `ScriptFlow 813083c` serves as its compatibility mirror.
 
 | Document | Role | What it covers |
 |---|---|---|

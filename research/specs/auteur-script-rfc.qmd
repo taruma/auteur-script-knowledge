@@ -6,7 +6,7 @@ subtitle: "Normative syntax, semantics, and formal reference for Auteur Script v
 ::: {.callout-note}
 ## Active Baseline SSOT (Specification v0.4.0)
 
-This document is the primary, portable single source of truth (**Active Baseline SSOT**) for **Auteur Script v0.4.0** within the knowledge base (**website v1.0.0**), pinned for reference-implementation compatibility against [ScriptFlow `813083c`][flow].
+This document is the primary, portable single source of truth (**Active Baseline SSOT**) for **Auteur Script v0.4.0** within the knowledge base (**website v1.1.0**), pinned for reference-implementation compatibility against [ScriptFlow `813083c`][flow].
 
 The [language reference](../../language/document-structure.qmd) teaches from this contract, and `ScriptFlow 813083c` serves as its compatibility mirror. Exploratory proposals in this section — including the [Rehearsal RFC](rehearsal-rfc.qmd) and [Rehearsal v1 SPEC](rehearsal-spec.qmd) — live on an isolated `ScriptFlow` branch (`auteur-rehearsal`, not merged into `main`) while `r2` is evaluated, and do **not** modify Auteur Script v0.4.0.
 :::
@@ -75,7 +75,7 @@ The specification and the knowledge base website evolve independently. A change 
 | Track | Current identifier | Scope | Authoritative artifact |
 |---|---|---|---|
 | Auteur Script specification | **`v0.4.0`** | Plain-text grammar, Macro-Blocks, Sub-State taxonomy, cue semantics, structural operations | This RFC (Active Baseline SSOT) |
-| Knowledge Base website | **`v1.0.0`** | Quarto site, guides, gallery, interactive reader extensions, navigation | Published site & `CHANGELOG.md` |
+| Knowledge Base website | **`v1.1.0`** | Quarto site, guides, gallery, interactive reader extensions, navigation | Published site & `CHANGELOG.md` |
 | Compatibility mirror | **`ScriptFlow 813083c`** | Observable TypeScript parser, formatter, exporters, linter, IR/patch/slicer, 20-script catalog | [ScriptFlow at `813083c`][flow] |
 | Exploratory proposals | `r2` (branch `auteur-rehearsal`, not in `main`) | Pre-generation verification research and draft schemas | [Rehearsal RFC](rehearsal-rfc.qmd) · [Rehearsal v1 SPEC](rehearsal-spec.qmd) |
 
