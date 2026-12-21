@@ -429,6 +429,7 @@ Each subsection below follows the same linear rhythm: watch the clip (expand **S
     subtitle="Baseline draft · Seedance 2.5 480p · 12 MS · 61 words · No [REFERENCES]"
     caption="Both portraits bleed outerwear, trousers swap after S1, Robert nudges his glasses with a middle finger (00:16.5), and the final word garbles as 'first grady'."
     video="open"
+    size="wide"
     script="collapsed"
     badge="false" >}}
 
@@ -461,6 +462,7 @@ During `S8` (`00:16.5`), nudging glasses *with the fob-holding right hand* creat
     subtitle="Expanded draft · Seedance 2.6 720p · 16 MS · 57 words · [REFERENCES] + @audio1/2"
     caption="Cleanest outfits, blank carton, handedness, and trunk match-cut — but drops 'Camera.', fires 'Action!' first, puts the L-frame on 'Sound!', and spills 'Three.' O.S. over Robert."
     video="open"
+    size="wide"
     script="collapsed"
     badge="false" >}}
 
@@ -493,6 +495,7 @@ The highlight is the ending: the double key-fob chirp match-cuts seamlessly into
     subtitle="Simplified follow-up · Seedance 2.5 480p · 14 MS · 57 words · [REFERENCES] + @audio1/2"
     caption="Identical dialogue and CAM 07 text to test-02, back on 2.5 480p: Mark stays mostly clean (cap swap), Robert reverts 100% to portrait outerwear, 'Camera.' vanishes again, and the carton becomes a bakery box."
     video="open"
+    size="wide"
     script="collapsed"
     badge="false" >}}
 

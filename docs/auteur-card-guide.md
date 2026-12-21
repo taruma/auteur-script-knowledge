@@ -82,6 +82,7 @@ Every metadata slot and media area is optional. Empty header bars and control ba
 | `page` | root-relative `.html` path | Override the destination URL of the badge pill |
 | `anchor` | HTML id (e.g. `auteur-1-S4.3` or `part-2`) | Fragment appended to the badge link |
 | `video` | `"open"` \| `"collapsed"` \| `"hidden"` | Default: `"open"` when footage exists, `"hidden"` otherwise |
+| `size` | `"compact"` \| `"body"` (default) \| `"wide"` | Landscape video frame width: `compact` (`520px`), `body` (flush at `720px`), or `wide` (breaks only the video frame out up to `1000px`; header, rules, playback bar, caption, and controls stay at body width). Readers can override temporarily via **View → Frame** (`S` / `M` / `L`) and click the active button or `↺` to revert. |
 | `script` | `"open"` \| `"collapsed"` \| `"hidden"` | Default: `"collapsed"` when video is open; `"open"` when video is hidden or collapsed |
 | `full-script` | `"true"` \| `"false"` | Shows the **Full script** popup modal button by default; pass `"false"` to hide it |
 | `tools` | `"false"` (default) \| `"true"` | Keeps inline **Plain** and **Copy** hidden by default (they live inside the **Full script** modal); pass `"true"` to show them inline too |

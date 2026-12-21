@@ -18,6 +18,10 @@
     if (window.localStorage.getItem("as-hide-terms") === "true") {
       document.documentElement.classList.add("as-hide-terms");
     }
+    const savedVideoSize = window.localStorage.getItem("as-video-size");
+    if (savedVideoSize === "compact" || savedVideoSize === "body" || savedVideoSize === "wide") {
+      document.documentElement.setAttribute("data-as-video-size", savedVideoSize);
+    }
   } catch (e) {}
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -268,6 +272,86 @@
             });
           }
         );
+      }
+
+      // 2b. Force landscape auteur-card video frame size (click active button or ↺ to revert to authored default)
+      const landscapeCards = Array.from(document.querySelectorAll(".auteur-card:not(.is-portrait) .auteur-card-player"));
+      if (landscapeCards.length) {
+        const frameRow = document.createElement("div");
+        frameRow.className = "as-view-row";
+
+        const labelWrap = document.createElement("span");
+        labelWrap.className = "as-view-label-wrap";
+
+        const label = document.createElement("span");
+        label.className = "as-view-label";
+        label.textContent = "Frame";
+        labelWrap.appendChild(label);
+
+        const resetBtn = document.createElement("button");
+        resetBtn.type = "button";
+        resetBtn.className = "as-view-reset";
+        resetBtn.textContent = "↺";
+        resetBtn.title = "Reset to authored card sizes";
+        resetBtn.setAttribute("aria-label", "Reset video frame size to authored card default");
+        resetBtn.addEventListener("click", () => {
+          root.removeAttribute("data-as-video-size");
+          try {
+            window.localStorage.removeItem("as-video-size");
+          } catch (err) {}
+          syncAll();
+        });
+        labelWrap.appendChild(resetBtn);
+
+        const group = document.createElement("div");
+        group.className = "as-view-seg";
+        group.setAttribute("role", "group");
+        group.setAttribute("aria-label", "Video frame size");
+
+        const frameOpts = [
+          { text: "S", value: "compact", title: "Force compact video frames (520px); click again to reset" },
+          { text: "M", value: "body", title: "Force body-width video frames (720px); click again to reset" },
+          { text: "L", value: "wide", title: "Force wide breakout video frames (1000px); click again to reset" },
+        ];
+        const frameBtns = frameOpts.map((opt) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "as-view-btn";
+          btn.textContent = opt.text;
+          btn.title = opt.title;
+          btn.addEventListener("click", () => {
+            const current = root.getAttribute("data-as-video-size");
+            if (current === opt.value) {
+              root.removeAttribute("data-as-video-size");
+              try {
+                window.localStorage.removeItem("as-video-size");
+              } catch (err) {}
+            } else {
+              root.setAttribute("data-as-video-size", opt.value);
+              try {
+                window.localStorage.setItem("as-video-size", opt.value);
+              } catch (err) {}
+            }
+            syncAll();
+          });
+          group.appendChild(btn);
+          return { btn, value: opt.value };
+        });
+
+        const syncFrame = () => {
+          const active = root.getAttribute("data-as-video-size");
+          resetBtn.hidden = !active;
+          frameBtns.forEach(({ btn, value }) => {
+            const isActive = active === value;
+            btn.classList.toggle("is-active", isActive);
+            btn.setAttribute("aria-pressed", String(isActive));
+          });
+        };
+
+        syncCallbacks.push(syncFrame);
+        frameRow.appendChild(labelWrap);
+        frameRow.appendChild(group);
+        section.appendChild(frameRow);
       }
 
       // 3. Bulk script expand/collapse (only when auteur-card script toggles exist)

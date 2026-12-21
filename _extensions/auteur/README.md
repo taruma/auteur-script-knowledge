@@ -11,7 +11,7 @@ For authoring examples and the full selector reference, see [`docs/auteur-card-g
 | `_extension.yml` | Registers filters (`auteur.lua`, `auteur-card.lua`), shortcodes (`footage.lua`, `auteur-card-shortcode.lua`), and `auteur.css`. |
 | `auteur.lua` | Unified script-only renderer for `.auteur` (auto-detecting full/standalone scripts, single-line catalog excerpts via `cue=`, and single-line syntax patterns, with optional `mode="excerpt"|"pattern"` and arbitrary starting address `start="S5"` / `start="S5.3"`), keeping legacy `.macro-state` and `.text` (`source-id` + `cue`) aliases working identically on one visual canvas (`── TITLE ──`, floating hover controls, dashed `.auteur-shot-card` monospace waterfall). |
 | `footage.lua` | Renders standalone `{{< footage id >}}` players (used by the gallery, script pages, and legacy inline embeds). |
-| `card-core.lua` | Shared Lua engine for the unified Auteur Card (`M.render(opts)`). |
+| `card-core.lua` | Shared Lua engine for the unified Auteur Card (`M.render(opts)`), including optional `size="compact"|"body"|"wide"` (default `"body"`). |
 | `auteur-card.lua` | Thin Pandoc filter forwarding fenced ```` ```{.auteur-card ...} ```` blocks to `card-core.lua`. |
 | `auteur-card-shortcode.lua` | Thin Quarto shortcode forwarding `{{< auteur-card id ... >}}` calls to `card-core.lua`. |
 | `auteur.css` | Light/dark styles for the script reader, excerpts, `.auteur-card` components, and `.as-player` custom video player. |

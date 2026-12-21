@@ -1055,8 +1055,22 @@ function M.render(opts)
   card_counter = card_counter + 1
   local card_id = "auteur-card-" .. card_counter
 
+  local size_opt = trim(opts.size or ""):lower()
+  if size_opt == "" or size_opt == "default" or size_opt == "normal" then
+    size_opt = "body"
+  elseif size_opt == "sm" or size_opt == "small" then
+    size_opt = "compact"
+  elseif size_opt == "lg" or size_opt == "large" then
+    size_opt = "wide"
+  end
+  assert(
+    size_opt == "compact" or size_opt == "body" or size_opt == "wide",
+    "auteur-card: expected size=\"compact\", \"body\", or \"wide\" (got '" .. size_opt .. "')"
+  )
+
   local classes = { "auteur-card" }
   if clip and clip.portrait then table.insert(classes, "is-portrait") end
+  if size_opt ~= "body" then table.insert(classes, "is-size-" .. size_opt) end
   if script_opt == "collapsed" then table.insert(classes, "script-collapsed") end
   if video_opt == "collapsed" then table.insert(classes, "video-collapsed") end
 
