@@ -54,7 +54,7 @@ When focus is inside the slide deck:
 
 - **ScriptFlow (GitHub):** [github.com/taruma/ScriptFlow](https://github.com/taruma/ScriptFlow)
 - **Film *Incompleteness*:** [Watch on YouTube](https://youtu.be/PJ8qjM8G2Ns) · [Read the script in this knowledge base](../scripts/incompleteness.qmd)
-- **Auteur Script reference:** [Document structure](../language/document-structure.qmd) · [Blueprint](../foundations/blueprint.qmd)
+- **Auteur Script reference:** [Document structure](../language/document-structure.qmd) · [Blueprint](../start/blueprint.qmd)
 - **All companion materials:** [Resources overview](overview.qmd)
 
 ::: {.callout-tip}

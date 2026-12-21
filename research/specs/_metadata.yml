@@ -1,0 +1,2 @@
+# Keep specification TOCs scannable (top-level H2 sections only).
+toc-depth: 2

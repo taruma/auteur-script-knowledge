@@ -4,22 +4,24 @@ project:
   brand: _brand.yml
   resources:
     - CNAME
+    - assets/brand/**
     - scripts/posters/*.webp
     - research/studies/assets/**
     - resources/decks/**
   post-render:
     - tools/legacy-links.ts
+    - tools/optimize-search.ts
   render:
     - index.qmd
     - start/*.qmd
-    - foundations/*.qmd
     - language/*.qmd
     - language/macro-blocks/*.qmd
     - language/sub-states/*.qmd
     - craft/*.qmd
-    - workflows/*.qmd
+    - craft/workflows/*.qmd
     - scripts/*.qmd
     - research/*.qmd
+    - research/specs/*.qmd
     - research/studies/*.qmd
     - resources/*.qmd
     - glossary/*.qmd
@@ -28,37 +30,62 @@ website:
   title: "Auteur Script by Taruma Sakti"
   description: "A plain-text language for preserving and editing cinematic intent. Learn Auteur Script v0.4.0 through complete scenes."
   site-url: "https://auteur-script.taruma.my.id"
+  repo-url: "https://github.com/taruma/auteur-script-knowledge"
+  repo-actions: [issue]
+  favicon: assets/brand/favicon.svg
+  image: assets/brand/og-default.png
+  open-graph: true
+  twitter-card:
+    card-style: summary_large_image
   page-navigation: true
   bread-crumbs: true
   back-to-top-navigation: true
   page-footer:
-    center: "[Website v1.0.0](/CHANGELOG.md) · Documents [Auteur Script v0.4.0](/language/document-structure.qmd)"
-  announcement:
-    icon: cone-striped
-    dismissable: true
-    position: above-navbar
-    type: warning
-    content: "**Website v1.0.0 · Experimental (Auteur Script v0.4.0)**: This specification and knowledge base are still experimental and in active development. Pages marked with ✅ have been verified by the author; all others await review."
+    left: "© 2026 Taruma Sakti · [CC BY 4.0](https://github.com/taruma/auteur-script-knowledge/blob/main/LICENSE) / [MIT](https://github.com/taruma/auteur-script-knowledge/blob/main/LICENSE-CODE)"
+    center: "[Website v1.1.0](/CHANGELOG.md) · Documents [Auteur Script v0.4.0](/language/document-structure.qmd)"
+    right:
+      - text: "ScriptFlow"
+        href: https://github.com/taruma/ScriptFlow
+      - text: "Studio"
+        href: https://studio.taruma.my.id
+      - icon: github
+        href: https://github.com/taruma/auteur-script-knowledge
+        aria-label: "GitHub"
+      - icon: twitter-x
+        href: https://x.com/tarumainfo
+        aria-label: "X (@tarumainfo)"
+      - icon: instagram
+        href: https://www.instagram.com/tarumainfo/
+        aria-label: "Instagram (@tarumainfo)"
   navbar:
-    title: "Auteur Script"
+    title: false
+    logo: medium
+    logo-alt: "Auteur Script"
+    pinned: true
     left:
       - href: start/first-scene.qmd
         text: Start here
-      - href: foundations/overview.qmd
-        text: Foundations
       - href: language/document-structure.qmd
         text: Language
       - href: craft/directing.qmd
         text: Craft
-      - href: workflows/overview.qmd
-        text: Workflows
       - href: scripts/overview.qmd
         text: Scripts
+      - href: research/overview.qmd
+        text: Research
       - href: glossary/index.qmd
         text: Glossary
+  search:
+    location: navbar
+    type: overlay
+    show-item-context: root
+    collapse-after: 3
+    limit: 30
+    keyboard-shortcut: ["/", "f", "s"]
   sidebar:
-    style: floating
-    search: true
+    style: docked
+    logo: false
+    search: false
     collapse-level: 1
     contents:
       - section: Start here
@@ -67,15 +94,10 @@ website:
             text: What is Auteur Script?
           - href: start/first-scene.qmd
           - href: start/edit.qmd
-      - section: Foundations
-        contents:
-          - text: Overview
-            href: foundations/overview.qmd
-          - href: foundations/blueprint.qmd
+          - href: start/blueprint.qmd
       - section: Language reference
         contents:
           - href: language/document-structure.qmd
-          - href: language/sub-states/structure.qmd
           - href: language/inline-syntax.qmd
           - href: language/topologies.qmd
           - href: language/timing.qmd
@@ -92,6 +114,7 @@ website:
             contents:
               - text: Overview
                 href: language/sub-states/overview.qmd
+              - href: language/sub-states/structure.qmd
               - href: language/sub-states/camera.qmd
               - href: language/sub-states/action.qmd
               - href: language/sub-states/dialogue.qmd
@@ -110,21 +133,23 @@ website:
               - href: language/sub-states/transitions.qmd
               - href: language/sub-states/state-boundaries.qmd
               - href: language/sub-states/custom-tags.qmd
-      - section: Directorial craft
+      - section: Craft & workflows
         contents:
-          - href: craft/directing.qmd
-          - href: craft/script-supervisor.qmd
-      - section: Creative workflows
-        contents:
-          - text: Overview
-            href: workflows/overview.qmd
-          - href: workflows/writing.qmd
-          - href: workflows/reference-assets.qmd
-          - href: workflows/token-mapping.qmd
-          - href: workflows/editing.qmd
-          - href: workflows/tagless.qmd
-          - href: workflows/pov.qmd
-          - href: workflows/continuation.qmd
+          - section: Directorial craft
+            contents:
+              - href: craft/directing.qmd
+              - href: craft/script-supervisor.qmd
+          - section: Workflows
+            contents:
+              - text: Overview
+                href: craft/workflows/overview.qmd
+              - href: craft/workflows/writing.qmd
+              - href: craft/workflows/reference-assets.qmd
+              - href: craft/workflows/token-mapping.qmd
+              - href: craft/workflows/editing.qmd
+              - href: craft/workflows/tagless.qmd
+              - href: craft/workflows/pov.qmd
+              - href: craft/workflows/continuation.qmd
       - section: Reference scripts
         contents:
           - text: Overview
@@ -143,10 +168,12 @@ website:
         contents:
           - text: Overview
             href: research/overview.qmd
-          - href: research/auteur-script-rfc.qmd
-          - href: research/decisions.qmd
-          - href: research/rehearsal-rfc.qmd
-          - href: research/rehearsal-spec.qmd
+          - section: Specifications
+            contents:
+              - href: research/specs/auteur-script-rfc.qmd
+              - href: research/specs/decisions.qmd
+              - href: research/specs/rehearsal-rfc.qmd
+              - href: research/specs/rehearsal-spec.qmd
           - section: Studies & essays
             contents:
               - href: research/studies/grocery-run-seedance-eval.qmd
@@ -158,21 +185,29 @@ website:
       - href: glossary/index.qmd
       - href: CHANGELOG.md
 
+language:
+  search-text-placeholder: "Search language, craft, scripts…"
+
 format:
   html:
     theme:
       light:
         - cosmo
         - brand
+        - styles/theme-light.scss
       dark:
         - darkly
         - brand
+        - styles/theme-dark.scss
     css:
       - styles/base.css
+      - styles/layout.css
       - styles/components.css
       - styles/media.css
       - _extensions/auteur/auteur.css
       - _extensions/auteur-glossary/glossary.css
+    include-in-header:
+      - styles/sidebar-toggle.html
     include-after-body:
       - _extensions/auteur-glossary/glossary.html
       - _extensions/auteur/controls.html
@@ -181,6 +216,8 @@ format:
       - auteur-glossary
     code-overflow: wrap
     toc: true
+    toc-title: "On this page"
+    toc-location: right
     toc-depth: 3
     toc-expand: 2
     smooth-scroll: true
@@ -188,7 +225,5 @@ format:
     code-copy: true
     code-link: false
     number-sections: false
-    grid:
-      sidebar-width: 300px
-      body-width: 900px
-      margin-width: 250px
+    # Desktop 3-column widths (--as-left-w, --as-right-w, --as-body-w, --as-wide-w)
+    # live in :root inside styles/layout.css.

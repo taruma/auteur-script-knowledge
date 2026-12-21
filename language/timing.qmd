@@ -32,7 +32,7 @@ Here is the start of `S4` in *Museum Heist*.
 
 The seven-second marker belongs to the line. Mark taps the earpiece, speaks, and the camera starts to move. The marker gives no separate start time to the pullback at `S4.4`. If the first word must coincide with the start of the move, express that relationship directly.
 
-{{< auteur-card museum-heist select="EXECUTION[2.1,3.3,4.1]" subtitle="Timing landmarks vs. silence" caption="Compare the landmarks (`S2` at `00:02`, `S4` at `00:07`) with the spoken rhythm and the wait in `S3.3`." anchor="auteur-1-S4.1" >}}
+{{< auteur-card museum-heist select="EXECUTION[2.1,3.3,4.1]" cues="Script 00:02@2.0, S2.1 Push@2.8-3.3, S2.3 Whisper@3.3-4.7, S3.3 Silence@6.1-7.3, Script 00:07@7.0, S4.3 Call@7.5-8.0" subtitle="Timing landmarks vs. silence" caption="Compare the landmarks (`S2` at `00:02`, `S4` at `00:07`) with the spoken rhythm and the wait in `S3.3`." anchor="auteur-1-S4.1" >}}
 
 Now compare `S2`, marked at two seconds, and `S4`, marked at seven. That gives us a five-second window between the two landmarks. Mark has to make the first call, drop below the plinth, peek up and wait. `S3.3` alone asks for two seconds. Try the remaining business in the other three seconds. Which gestures can happen under speech? Where would you give the actor more time?
 

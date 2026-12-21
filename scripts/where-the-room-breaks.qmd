@@ -1,5 +1,6 @@
 ---
 title: "Where the Room Breaks"
+image: posters/where-the-room-breaks.webp
 ---
 
 *What connects a room and a shoreline when their physical worlds are different?*

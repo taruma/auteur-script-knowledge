@@ -2,6 +2,14 @@
 -- Pandoc filter for native bracketed spans: [phrase]{term="key"} or [Term]{.term}
 
 local glossary_store = nil
+local popovers_enabled = false
+
+local function is_truthy_meta(val)
+  if val == nil then return false end
+  if type(val) == "boolean" then return val end
+  local s = pandoc.utils.stringify(val):lower()
+  return s == "true" or s == "yes" or s == "1"
+end
 
 local function add_deps()
   -- Assets are statically registered in _quarto.yml to avoid duplicate injection
@@ -56,6 +64,16 @@ local function to_html(inlines)
   return html:gsub("^<p>", ""):gsub("</p>%s*$", ""):gsub("%s+$", ""):gsub("\n", " ")
 end
 
+local function plain_brief(entry)
+  if entry.brief then
+    return pandoc.utils.stringify(entry.brief)
+  end
+  if entry.detail then
+    return pandoc.utils.stringify(entry.detail)
+  end
+  return ""
+end
+
 local function get_rendered_entry(store, term_key, entry)
   local cached = store.rendered[term_key]
   if cached then
@@ -84,6 +102,7 @@ local function get_rendered_entry(store, term_key, entry)
 end
 
 function Meta(meta)
+  popovers_enabled = is_truthy_meta(meta["glossary-popovers"])
   return meta
 end
 
@@ -101,7 +120,23 @@ function Span(span)
     return span
   end
 
-  local store = load_glossary_store(PANDOC_DOCUMENT and PANDOC_DOCUMENT.meta)
+  local meta = PANDOC_DOCUMENT and PANDOC_DOCUMENT.meta or nil
+  local active = popovers_enabled or (meta and is_truthy_meta(meta["glossary-popovers"]))
+
+  -- Non-HTML output degrades to plain text
+  if not quarto.doc.is_format("html") then
+    if #span.content > 0 then
+      return span.content
+    end
+    local store = load_glossary_store(meta)
+    local entry = store.data[term_key]
+    if entry then
+      return pandoc.Str(get_rendered_entry(store, term_key, entry).term_title)
+    end
+    return pandoc.Str(term_key)
+  end
+
+  local store = load_glossary_store(meta)
   local entry = store.data[term_key]
 
   if not entry then
@@ -111,16 +146,30 @@ function Span(span)
 
   local rendered = get_rendered_entry(store, term_key, entry)
 
-  -- If non-HTML output, degrade gracefully
-  if not quarto.doc.is_format("html") then
-    if #span.content == 0 then
-      return pandoc.Str(rendered.term_title)
+  -- Book / learning pages (glossary-popovers not enabled): calm non-clickable
+  -- visual marker with native hover hint, distinct from clickable prose links.
+  if not active then
+    local summary = plain_brief(entry)
+    local tip = summary ~= ""
+      and ("Defined in Glossary — " .. rendered.term_title .. ": " .. summary)
+      or ("Defined in Glossary: " .. rendered.term_title)
+    local open_ref = string.format(
+      '<span class="glossary-ref" data-glossary-key="%s" title="%s">',
+      escape_attr(term_key),
+      escape_attr(tip)
+    )
+    local out = pandoc.List({pandoc.RawInline("html", open_ref)})
+    if #span.content > 0 then
+      out:extend(span.content)
+    else
+      out:insert(pandoc.Str(rendered.term_title))
     end
-    return span
+    out:insert(pandoc.RawInline("html", "</span>"))
+    return out
   end
 
   local open_tag = string.format(
-    '<span class="glossary-term" tabindex="0" role="button" data-glossary-key="%s" data-glossary-title="%s" data-glossary-brief="%s" data-glossary-detail="%s" data-glossary-def="%s" data-glossary-anchor="%s">',
+    '<span class="glossary-term" tabindex="0" role="button" aria-expanded="false" data-glossary-key="%s" data-glossary-title="%s" data-glossary-brief="%s" data-glossary-detail="%s" data-glossary-def="%s" data-glossary-anchor="%s">',
     escape_attr(term_key),
     rendered.title_attr,
     rendered.brief_attr,
@@ -133,9 +182,14 @@ function Span(span)
   if #span.content > 0 then
     inlines:extend(span.content)
   else
-    inlines:insert(pandoc.Str(term_title))
+    inlines:insert(pandoc.Str(rendered.term_title))
   end
   inlines:insert(pandoc.RawInline("html", "</span>"))
 
   return inlines
 end
+
+return {
+  { Meta = Meta },
+  { Span = Span }
+}

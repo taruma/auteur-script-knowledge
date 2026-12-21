@@ -7,12 +7,12 @@ This section hosts the **Active Baseline SSOT** specification for **Auteur Scrip
 
 ## Active Baseline
 
-The document below is the primary, portable single source of truth (**Active Baseline SSOT**) for the published **Auteur Script v0.4.0** specification (website `v1.0.0`, compatibility baseline `ScriptFlow 813083c`). The [language reference](../language/document-structure.qmd) teaches from it, and `ScriptFlow 813083c` serves as its compatibility mirror.
+The document below is the primary, portable single source of truth (**Active Baseline SSOT**) for the published **Auteur Script v0.4.0** specification (website `v1.1.0`, compatibility baseline `ScriptFlow 813083c`). The [language reference](../language/document-structure.qmd) teaches from it, and `ScriptFlow 813083c` serves as its compatibility mirror.
 
 | Document | Role | What it covers |
 |---|---|---|
-| [Auteur Script RFC (v0.4.0)](auteur-script-rfc.qmd) | Active Baseline SSOT | Normative syntax, two-phase Macro-Block grammar, 3-family Core Triad mapped onto 12 parser `SubStateIR` kinds, ordered-overlap arrow semantics, camera persistence and topologies, structural operations, verbatim catalog examples, evolution timeline, `ScriptFlow 813083c` drift registry, open questions, and revision history. |
-| [Design decisions](decisions.qmd) | Decision log (`DEC-###`) | Accepted, deferred, and open design rationale — including rejected alternatives — kept separate so the RFC stays timeless. |
+| [Auteur Script RFC (v0.4.0)](specs/auteur-script-rfc.qmd) | Active Baseline SSOT | Normative syntax, two-phase Macro-Block grammar, 3-family Core Triad mapped onto 12 parser `SubStateIR` kinds, ordered-overlap arrow semantics, camera persistence and topologies, structural operations, verbatim catalog examples, evolution timeline, `ScriptFlow 813083c` drift registry, open questions, and revision history. |
+| [Design decisions](specs/decisions.qmd) | Decision log (`DEC-###`) | Accepted, deferred, and open design rationale — including rejected alternatives — kept separate so the RFC stays timeless. |
 
 ## Exploratory Proposals (Not in `main`)
 
@@ -30,15 +30,15 @@ The two documents below are the **single source of truth (SSOT)** for the Rehear
 
 | Document | Role | What it covers |
 |---|---|---|
-| [Rehearsal RFC](rehearsal-rfc.qmd) | Research draft & formal model | State semantics, camera/continuity/timing rules, discovery and verification pipeline, worked JSON trace, counterexamples, validation design, and open questions. |
-| [Rehearsal v1 SPEC](rehearsal-spec.qmd) | Authoritative contract (`r2`) | Record schemas (TypeScript signatures), rule IDs and evidence routes, `Likely Issue` thresholds, correction semantics, optional ScriptFlow adapter, and Milestone 0 acceptance table. |
+| [Rehearsal RFC](specs/rehearsal-rfc.qmd) | Research draft & formal model | State semantics, camera/continuity/timing rules, discovery and verification pipeline, worked JSON trace, counterexamples, validation design, and open questions. |
+| [Rehearsal v1 SPEC](specs/rehearsal-spec.qmd) | Authoritative contract (`r2`) | Record schemas (TypeScript signatures), rule IDs and evidence routes, `Likely Issue` thresholds, correction semantics, optional ScriptFlow adapter, and Milestone 0 acceptance table. |
 
 ::: {.callout-tip}
 ## Which document should I read first?
 
-- For the **normative Auteur Script v0.4.0 specification**, start with the [Auteur Script RFC (v0.4.0)](auteur-script-rfc.qmd).
-- For **Rehearsal's mental model, worked counterexamples, and research design**, read the [Rehearsal RFC](rehearsal-rfc.qmd) (§11 and the Abstract are the fastest entry points).
-- For **Rehearsal's data schemas, rule tables, and acceptance gates**, go straight to the [Rehearsal v1 SPEC](rehearsal-spec.qmd).
+- For the **normative Auteur Script v0.4.0 specification**, start with the [Auteur Script RFC (v0.4.0)](specs/auteur-script-rfc.qmd).
+- For **Rehearsal's mental model, worked counterexamples, and research design**, read the [Rehearsal RFC](specs/rehearsal-rfc.qmd) (§11 and the Abstract are the fastest entry points).
+- For **Rehearsal's data schemas, rule tables, and acceptance gates**, go straight to the [Rehearsal v1 SPEC](specs/rehearsal-spec.qmd).
 - For **empirical render tests and evaluation methodology**, read [Grocery Run Evaluation](studies/grocery-run-seedance-eval.qmd).
 :::
 

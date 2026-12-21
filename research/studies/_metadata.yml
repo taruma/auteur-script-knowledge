@@ -1,0 +1,4 @@
+# Enable quiet inline glossary popovers inside standalone studies and essays.
+# Learning/book pages keep inline term markup invisible (plain text) while
+# preserving automated Master Glossary trackback links.
+glossary-popovers: true

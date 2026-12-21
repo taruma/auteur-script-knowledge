@@ -1,20 +1,25 @@
-/* Auteur Script Knowledge Base — Landing & Structural Components */
+/* Auteur Script Knowledge Base — Editorial Cover, Chapter Cards & Structural Components */
 
-/* Landing page hero card enhancements */
+/* Tabsets */
 .panel-tabset .nav-tabs {
-  border-bottom: 2px solid rgba(0, 0, 0, 0.08);
-}
-
-body.quarto-dark .panel-tabset .nav-tabs,
-.quarto-dark .panel-tabset .nav-tabs {
-  border-bottom: 2px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--as-border);
 }
 
 .panel-tabset .nav-link {
-  font-weight: 600;
-  font-size: 0.95rem;
+  font-weight: 500;
+  font-size: 0.92rem;
+  color: var(--as-muted);
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: 0.55rem 0.9rem;
 }
 
+.panel-tabset .nav-link.active {
+  color: var(--as-ink);
+  border-bottom-color: var(--as-accent);
+  background: transparent;
+}
 
 /* Quarto Grid Spacing & Card Vertical Rhythm */
 .grid {
@@ -22,13 +27,301 @@ body.quarto-dark .panel-tabset .nav-tabs,
   margin-bottom: 1.75rem;
 }
 
-/* Pillar Card Styles */
+/* Homepage Monograph Title Page (scoped strictly to index.qmd via .book-edition) */
+body:has(.book-edition) .quarto-title-breadcrumbs {
+  display: none !important;
+}
+
+body:has(.book-edition) #title-block-header {
+  padding-top: 1.85rem;
+  margin-bottom: 0.75rem;
+}
+
+body:has(.book-edition) h1.title {
+  font-size: clamp(2.6rem, 4.6vw, 3.55rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  margin-bottom: 0;
+}
+
+body:has(.book-edition) main .subtitle,
+body:has(.book-edition) .quarto-title .subtitle {
+  font-size: 1.22rem;
+  line-height: 1.48;
+  margin-top: 0.6rem;
+  max-width: 52ch;
+}
+
+/* Book-cover edition line & opening epigraph (used on index.qmd) */
+.book-edition {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.85rem;
+  padding: 0.68rem 0;
+  margin: 0.85rem 0 2rem;
+  border-top: 1px solid var(--as-border-strong);
+  border-bottom: 1px solid var(--as-border);
+  font-size: 0.74rem;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+  color: var(--as-muted);
+}
+
+.book-edition p {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  color: var(--as-muted);
+}
+
+.book-edition a {
+  color: var(--as-ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--as-border-strong);
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+  transition: color 0.14s ease, text-decoration-color 0.14s ease;
+}
+
+.book-edition a.book-version {
+  text-transform: none;
+  letter-spacing: 0.015em;
+  font-variant-numeric: tabular-nums;
+}
+
+.book-edition a:hover {
+  color: var(--as-accent);
+  text-decoration-color: var(--as-accent);
+}
+
+.book-edition .book-sep {
+  color: var(--as-muted);
+  opacity: 0.65;
+}
+
+.book-lead {
+  font-family: var(--as-font-serif);
+  font-size: 1.24rem;
+  line-height: 1.62;
+  color: var(--as-ink);
+  margin: 1.6rem 0 1.7rem;
+  max-width: 58ch;
+}
+
+.book-actions {
+  margin: 1.5rem 0 1.1rem;
+  font-size: 0.93rem;
+}
+
+.book-actions > p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.45rem;
+  margin: 0;
+}
+
+.book-actions a.book-primary-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.56rem 1.2rem;
+  border-radius: 4px;
+  background-color: var(--as-accent);
+  color: var(--as-bg) !important;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  text-decoration: none !important;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.book-actions a.book-primary-link:hover {
+  background-color: var(--as-accent-hover);
+  color: var(--as-bg) !important;
+}
+
+.book-actions a:not(.book-primary-link) {
+  color: var(--as-accent);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--as-accent) 45%, transparent);
+  text-underline-offset: 0.24em;
+  text-decoration-thickness: 1.2px;
+}
+
+.book-actions a:not(.book-primary-link):hover {
+  color: var(--as-accent-hover);
+  text-decoration-color: var(--as-accent);
+}
+
+/* Homepage plain-text -> structured view progression */
+.book-stage-label {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 1.6rem 0 0.45rem;
+  font-family: var(--as-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--as-muted);
+}
+
+.book-stage-label p {
+  margin: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.book-stage-num {
+  color: var(--as-accent);
+  font-weight: 600;
+}
+
+.book-stage-rule {
+  flex: 1 1 auto;
+  height: 1px;
+  background-color: var(--as-border);
+}
+
+.book-screenplay-sample {
+  margin: 0 0 0.9rem;
+  padding: 1.05rem 1.35rem 0.9rem;
+  background-color: var(--as-surface);
+  border: 1px solid var(--as-border);
+  border-radius: 5px;
+}
+
+.book-screenplay-sample pre {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  font-family: var(--as-font-mono) !important;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--as-ink);
+  overflow-x: auto;
+  white-space: pre !important;
+}
+
+.book-screenplay-sample pre code {
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+}
+
+.book-screenplay-note {
+  display: block;
+  margin-top: 0.7rem;
+  font-family: var(--as-font-sans);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--as-muted);
+}
+
+.book-stage-connector {
+  margin: 0.9rem 0 0.25rem;
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--as-ink-secondary);
+  max-width: 64ch;
+}
+
+.book-stage-connector p {
+  margin: 0;
+}
+
+.book-stage-connector p + p {
+  margin-top: 0.65rem;
+}
+
+/* Ruled Book Contents Index (homepage reading paths) */
+.book-index {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2.5rem;
+  margin: 1.25rem 0 1.75rem;
+  border-top: 1px solid var(--as-border);
+}
+
+.book-index-item {
+  padding: 1.05rem 0;
+  border-bottom: 1px solid var(--as-border);
+  transition: border-bottom-color 0.15s ease;
+}
+
+.book-index-item:hover {
+  border-bottom-color: var(--as-accent-border);
+}
+
+.book-index-item p {
+  margin: 0;
+}
+
+.book-index-num {
+  display: inline-block;
+  font-family: var(--as-font-mono);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--as-accent);
+  letter-spacing: 0.04em;
+  margin-bottom: 0.25rem;
+}
+
+.book-index-title {
+  display: block;
+  font-family: var(--as-font-serif);
+  font-size: 1.18rem;
+  font-weight: 500;
+  line-height: 1.25;
+  margin-bottom: 0.25rem;
+}
+
+.book-index-title a {
+  color: var(--as-ink) !important;
+  text-decoration: none !important;
+}
+
+.book-index-title a:hover {
+  color: var(--as-accent) !important;
+}
+
+.book-index-desc {
+  font-size: 0.89rem;
+  line-height: 1.5;
+  color: var(--as-muted);
+}
+
+@media (max-width: 640px) {
+  .book-index {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Pillar Card Styles — flattened editorial rules */
 .pillar-card {
-  background: linear-gradient(180deg, rgba(243, 244, 246, 0.7) 0%, rgba(255, 255, 255, 0.9) 100%);
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  border-radius: 12px;
-  padding: 1.25rem;
+  background: transparent;
+  border-top: 2px solid var(--as-border-strong);
+  border-bottom: 1px solid var(--as-border);
+  border-left: none;
+  border-right: none;
+  border-radius: 0;
+  padding: 1.1rem 0 1rem;
   height: 100%;
+  transition: border-top-color 0.15s ease;
+}
+
+.pillar-card:hover {
+  border-top-color: var(--as-accent);
 }
 
 .pillar-card p:last-child,
@@ -36,38 +329,81 @@ body.quarto-dark .panel-tabset .nav-tabs,
   margin-bottom: 0;
 }
 
-body.quarto-dark .pillar-card, .quarto-dark .pillar-card {
-  background: linear-gradient(180deg, rgba(30, 34, 42, 0.9) 0%, rgba(20, 23, 30, 0.9) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-}
-
 .pillar-badge {
   display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-family: var(--as-font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  padding: 0.2rem 0.6rem;
-  border-radius: 6px;
-  background: rgba(59, 130, 246, 0.1);
-  color: #2563eb;
-  margin-bottom: 0.5rem;
+  letter-spacing: 0.09em;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--as-accent);
+  margin-bottom: 0.45rem;
 }
 
-body.quarto-dark .pillar-badge, .quarto-dark .pillar-badge {
-  background: rgba(59, 130, 246, 0.2);
-  color: #93c5fd;
-}
-
-/* Hero Section */
+/* Hero Section & Stylized Monograph Epigraph */
 .hero-prologue {
-  font-size: 1.08rem;
-  line-height: 1.7;
-  color: #374151;
+  font-size: 1.05rem;
+  line-height: 1.68;
+  color: var(--as-ink-secondary);
 }
 
-body.quarto-dark .hero-prologue, .quarto-dark .hero-prologue {
-  color: #d1d5db;
+.book-epigraph {
+  position: relative;
+  margin: 0.5rem 0 1.9rem;
+  padding: 1.15rem 1.4rem 1.1rem 1.75rem;
+  border-left: 2px solid var(--as-accent);
+  background: linear-gradient(90deg, var(--as-accent-soft), transparent 72%);
+  border-radius: 0 4px 4px 0;
+}
+
+.book-epigraph::before {
+  content: "\201C";
+  position: absolute;
+  top: 0.1rem;
+  left: 0.55rem;
+  font-family: var(--as-font-serif);
+  font-size: 2.8rem;
+  line-height: 1;
+  color: var(--as-accent);
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.book-epigraph p {
+  margin: 0;
+}
+
+.book-epigraph-quote {
+  font-family: var(--as-font-serif);
+  font-style: italic;
+  font-size: 1.32rem;
+  line-height: 1.45;
+  letter-spacing: -0.008em;
+  color: var(--as-ink);
+}
+
+.book-epigraph-attr {
+  display: block;
+  margin-top: 0.45rem;
+  font-family: var(--as-font-sans);
+  font-size: 0.73rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--as-muted);
+}
+
+.hero-prologue blockquote {
+  font-family: var(--as-font-serif);
+  font-style: italic;
+  font-size: 1.18rem;
+  color: var(--as-ink);
+  border-left: 2px solid var(--as-accent);
+  padding: 0.1rem 0 0.1rem 1.15rem;
+  margin: 0.5rem 0 1.35rem;
 }
 
 /* Workflow Pipeline Banner Component */
@@ -77,16 +413,11 @@ body.quarto-dark .hero-prologue, .quarto-dark .hero-prologue {
   justify-content: center;
   flex-wrap: wrap;
   gap: 0.75rem 1.25rem;
-  padding: 1rem 1.25rem;
-  margin: 1.5rem 0;
-  background: linear-gradient(135deg, rgba(239, 246, 255, 0.85) 0%, rgba(240, 253, 244, 0.85) 100%);
-  border: 1px solid rgba(59, 130, 246, 0.2);
-  border-radius: 10px;
-}
-
-body.quarto-dark .workflow-pipeline {
-  background: linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(20, 35, 30, 0.7) 100%);
-  border: 1px solid rgba(59, 130, 246, 0.3);
+  padding: 1.1rem 1.25rem;
+  margin: 1.6rem 0;
+  background: var(--as-surface);
+  border: 1px solid var(--as-border);
+  border-radius: 5px;
 }
 
 .pipeline-node {
@@ -94,75 +425,54 @@ body.quarto-dark .workflow-pipeline {
   flex-direction: column;
   align-items: center;
   padding: 0.5rem 1rem;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.95);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
-}
-
-body.quarto-dark .pipeline-node {
-  background: rgba(30, 34, 42, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  background: var(--as-bg);
+  border: 1px solid var(--as-border-strong);
+  box-shadow: none;
 }
 
 .pipeline-node-title {
-  font-weight: 700;
-  font-size: 0.92rem;
-  color: #1e293b;
-}
-
-body.quarto-dark .pipeline-node-title {
-  color: #f1f5f9;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--as-ink);
 }
 
 .pipeline-node-sub {
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  color: #64748b;
+  color: var(--as-muted);
   margin-top: 0.15rem;
 }
 
-body.quarto-dark .pipeline-node-sub {
-  color: #94a3b8;
-}
-
 .pipeline-arrow {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--as-accent-primary);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--as-accent);
   display: flex;
   align-items: center;
 }
 
 .quote-highlight {
   font-family: var(--as-font-mono);
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 600;
-  color: #2563eb;
+  color: var(--as-accent);
 }
 
-body.quarto-dark .quote-highlight, .quarto-dark .quote-highlight {
-  color: #60a5fa;
-}
-
-/* Specification Metadata Header Grid */
+/* Specification Metadata Header Grid (legacy-safe, flattened) */
 .spec-header-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   gap: 1rem 1.25rem;
-  padding: 0.85rem 1.25rem;
-  margin: 1.25rem 0 1.75rem 0;
-  background: rgba(248, 250, 252, 0.85);
-  border: 1px solid rgba(226, 232, 240, 0.9);
-  border-radius: 8px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
-}
-
-body.quarto-dark .spec-header-grid, .quarto-dark .spec-header-grid {
-  background: rgba(30, 41, 59, 0.5);
-  border: 1px solid rgba(51, 65, 85, 0.7);
-  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.2);
+  padding: 0.75rem 0;
+  margin: 1rem 0 1.75rem 0;
+  background: transparent;
+  border-top: 1px solid var(--as-border-strong);
+  border-bottom: 1px solid var(--as-border);
+  border-left: none;
+  border-right: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .spec-header-item {
@@ -175,50 +485,36 @@ body.quarto-dark .spec-header-grid, .quarto-dark .spec-header-grid {
 
 .spec-header-label {
   display: block;
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 0.7rem;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #64748b;
-  margin-bottom: 0.2rem;
-}
-
-body.quarto-dark .spec-header-label, .quarto-dark .spec-header-label {
-  color: #94a3b8;
+  letter-spacing: 0.09em;
+  color: var(--as-muted);
+  margin-bottom: 0.18rem;
 }
 
 .spec-header-val {
   display: block;
   font-size: 0.92rem;
-  font-weight: 600;
-  color: #0f172a;
-}
-
-body.quarto-dark .spec-header-val, .quarto-dark .spec-header-val {
-  color: #f8fafc;
+  font-weight: 500;
+  color: var(--as-ink);
 }
 
 .spec-header-val a {
   text-decoration: none;
-  color: var(--as-accent-primary);
-}
-
-body.quarto-dark .spec-header-val a {
-  color: #60a5fa;
+  color: var(--as-accent);
 }
 
 .spec-header-val a:hover {
   text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
-
-/* Keep the prologue readable in dark mode. */
-.quarto-dark .hero-prologue blockquote { color: #cbd5e1; border-color: #64748b; }
 
 @media (max-width: 575px) {
   .spec-header-grid {
     grid-template-columns: 1fr 1fr;
     gap: 0.65rem;
-    padding: 0.8rem;
+    padding: 0.7rem 0;
   }
   .spec-header-val { font-size: 0.85rem; }
 }

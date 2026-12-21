@@ -452,121 +452,52 @@ body.quarto-dark .auteur-modal-text, .quarto-dark .auteur-modal-text {
 .auteur-shot-card, .auteur-waterfall-step, .auteur-waterfall-lead { scroll-margin-top: 8rem; }
 .auteur-token { color: #925005; }
 
-/* A single Macro-State shares the script reader's controls and cue colors. */
-.auteur-excerpt {
-  --excerpt-rule: #d9e2ee;
-  --excerpt-header: #f3f7fc;
-  --excerpt-muted: #506681;
-  --excerpt-tag: #1e4576;
-  max-width: none;
-  margin: 1.1rem 0 1.35rem;
-  border: 1px solid var(--excerpt-rule);
-  border-radius: .65rem;
+/* All script-only forms (.auteur, .text catalog excerpts, .macro-state) share the unified canvas look. */
+.auteur-part-header {
+  min-height: 28px;
+  padding-inline: 4.5rem;
 }
-.quarto-dark .auteur-excerpt {
-  --excerpt-rule: #344358;
-  --excerpt-header: #19263b;
-  --excerpt-muted: #adc1da;
-  --excerpt-tag: #c0dbff;
+.auteur-header-title {
+  text-align: center;
 }
-.auteur-excerpt-header, .auteur-excerpt-heading {
-  display: flex;
-  align-items: baseline;
-  gap: .15rem .7rem;
-}
-.auteur-excerpt-header {
-  align-items: center;
-  justify-content: space-between;
-  padding: .5rem .85rem .5rem 1rem;
-  border-radius: .65rem .65rem 0 0;
-  border-bottom: 1px solid var(--excerpt-rule);
-  background: var(--excerpt-header);
-}
-.auteur-excerpt-heading {
-  flex-wrap: wrap;
-  font: 600 .9rem/1.4 var(--as-font-sans);
-  overflow-wrap: anywhere;
-}
-.auteur-excerpt-heading span, .auteur-excerpt .auteur-address {
-  font: 500 .78rem/1.4 var(--as-font-mono);
-  color: var(--excerpt-muted);
-}
-.auteur-excerpt .auteur-action-group { position: static; flex-shrink: 0; }
-.auteur-excerpt .auteur-plain-view { margin: 0; }
-.auteur-canvas-wrapper.auteur-excerpt :is(.auteur-plain-pre, .auteur-shot-card) {
-  margin: 0;
-  background: none;
-  border: 0;
-  box-shadow: none;
-  color: inherit;
-}
-.auteur-excerpt .auteur-plain-pre { padding-block: .85rem; }
-.auteur-excerpt .auteur-shot-card {
-  padding: .2rem 1rem;
-  font: .94rem/1.55 var(--as-font-sans);
-}
-.auteur-excerpt :is(.auteur-waterfall-lead, .auteur-waterfall-step) {
-  display: grid;
-  grid-template-columns: 5.2rem minmax(0, 1fr);
-  align-items: baseline;
-  gap: 0;
-  position: relative;
-  padding: .64rem 0;
-  margin: 0;
-}
-.auteur-excerpt .auteur-waterfall-step {
-  border-top: 1px solid var(--excerpt-rule);
-}
-.auteur-excerpt .auteur-arrow {
-  position: absolute;
-  left: 3.6rem;
-  top: .7rem;
-}
-.auteur-excerpt .auteur-address { justify-self: start; min-width: 0; }
-.auteur-excerpt .auteur-address:hover { text-decoration: underline; }
-.auteur-excerpt .auteur-tag {
-  color: var(--excerpt-tag);
-  font: .89em var(--as-font-mono);
+.auteur-header-cue {
+  font-weight: 500;
+  opacity: 0.72;
+  white-space: nowrap;
 }
 @media (max-width: 575px) {
-  .auteur-excerpt-header { padding: .5rem .7rem; }
-  .auteur-excerpt .auteur-shot-card, .auteur-excerpt .auteur-plain-pre { padding-inline: .7rem; }
-  .auteur-excerpt :is(.auteur-waterfall-lead, .auteur-waterfall-step) {
-    grid-template-columns: minmax(0, 1fr);
-    gap: .22rem;
-  }
-  .auteur-excerpt .auteur-waterfall-step .auteur-address { padding-left: 1.45rem; }
-  .auteur-excerpt .auteur-arrow { left: 0; top: .52rem; }
+  .auteur-part-header { padding-inline: 0 5rem; justify-content: start; }
+  .auteur-header-title { text-align: left; }
 }
 
 /* ==========================================================================
    Unified Auteur Card — Editorial presentation matching Quarto prose UI
    ========================================================================== */
 .auteur-card {
-  --card-rule: rgba(15, 23, 42, .14);
-  --card-rule-soft: rgba(15, 23, 42, .08);
-  --card-subtle: rgba(15, 23, 42, .03);
-  --card-muted: #526072;
-  --card-accent: #1d4ed8;
-  --dlg-bg: rgba(37, 99, 235, .055);
-  --dlg-border: rgba(37, 99, 235, .36);
+  --card-rule: var(--as-border-strong, rgba(31, 31, 28, .18));
+  --card-rule-soft: var(--as-border, rgba(31, 31, 28, .1));
+  --card-subtle: var(--as-surface, rgba(31, 31, 28, .03));
+  --card-muted: var(--as-muted, #5e5b54);
+  --card-accent: var(--as-accent, #9e3a20);
+  --dlg-bg: rgba(158, 58, 32, .055);
+  --dlg-border: rgba(158, 58, 32, .34);
   display: block;
   width: 100%;
   max-width: 720px;
   margin: 2rem auto 2.25rem;
-  padding: 1rem 0 .85rem;
-  border-top: 1px solid var(--card-rule);
-  border-bottom: 1px solid var(--card-rule);
+  padding: .9rem 0 .85rem;
+  border-top: 1.5px solid var(--card-rule);
+  border-bottom: 1.5px solid var(--card-rule);
   background: transparent;
 }
 .quarto-dark .auteur-card {
-  --card-rule: rgba(226, 232, 240, .2);
-  --card-rule-soft: rgba(226, 232, 240, .1);
-  --card-subtle: rgba(255, 255, 255, .03);
-  --card-muted: #a6b4c8;
-  --card-accent: #93c5fd;
-  --dlg-bg: rgba(96, 165, 250, .09);
-  --dlg-border: rgba(96, 165, 250, .42);
+  --card-rule: var(--as-border-strong, rgba(234, 230, 222, .22));
+  --card-rule-soft: var(--as-border, rgba(234, 230, 222, .1));
+  --card-subtle: var(--as-surface, rgba(255, 255, 255, .035));
+  --card-muted: var(--as-muted, #a8a399);
+  --card-accent: var(--as-accent, #e08265);
+  --dlg-bg: rgba(224, 130, 101, .1);
+  --dlg-border: rgba(224, 130, 101, .42);
 }
 
 /* Editorial Header */
@@ -576,7 +507,9 @@ body.quarto-dark .auteur-modal-text, .quarto-dark .auteur-modal-text {
   align-items: baseline;
   justify-content: space-between;
   gap: .35rem 1rem;
-  margin-bottom: .75rem;
+  margin-bottom: .82rem;
+  padding-bottom: .62rem;
+  border-bottom: 1px solid var(--card-rule-soft);
 }
 .auteur-card-headings {
   min-width: 0;
@@ -628,6 +561,16 @@ body.quarto-dark .auteur-modal-text, .quarto-dark .auteur-modal-text {
 .auteur-card-player {
   margin: 0 auto;
   width: 100%;
+}
+.auteur-card.is-size-compact:not(.is-portrait) .auteur-card-player {
+  max-width: 520px;
+}
+html[data-as-video-size="compact"] .auteur-card:not(.is-portrait) .auteur-card-player {
+  max-width: 520px;
+}
+html[data-as-video-size="body"] .auteur-card:not(.is-portrait) .auteur-card-player,
+html[data-as-video-size="wide"] .auteur-card:not(.is-portrait) .auteur-card-player {
+  max-width: none;
 }
 .auteur-card.is-portrait .auteur-card-player {
   max-width: min(17.5rem, 48vh);
@@ -991,26 +934,26 @@ body.quarto-dark .auteur-modal-text, .quarto-dark .auteur-modal-text {
 
 /* Dedicated Full Script Modal — Editorial Phase 1 (Staging) + Phase 2 (Execution) */
 .auteur-full-modal {
-  --modal-rule: rgba(15, 23, 42, .12);
-  --modal-rule-soft: rgba(15, 23, 42, .07);
-  --modal-subtle: rgba(15, 23, 42, .03);
-  --modal-muted: #526072;
-  --modal-accent: #1d4ed8;
-  --modal-active-bg: #0f172a;
-  --modal-active-fg: #ffffff;
-  --dlg-bg: rgba(37, 99, 235, .055);
-  --dlg-border: rgba(37, 99, 235, .36);
+  --modal-rule: var(--as-border-strong, rgba(31, 31, 28, .15));
+  --modal-rule-soft: var(--as-border, rgba(31, 31, 28, .08));
+  --modal-subtle: var(--as-surface, rgba(31, 31, 28, .03));
+  --modal-muted: var(--as-muted, #5e5b54);
+  --modal-accent: var(--as-accent, #9e3a20);
+  --modal-active-bg: var(--as-ink, #1f1f1c);
+  --modal-active-fg: var(--as-bg, #faf9f6);
+  --dlg-bg: rgba(158, 58, 32, .055);
+  --dlg-border: rgba(158, 58, 32, .34);
 }
 .quarto-dark .auteur-full-modal {
-  --modal-rule: rgba(226, 232, 240, .18);
-  --modal-rule-soft: rgba(226, 232, 240, .09);
-  --modal-subtle: rgba(255, 255, 255, .035);
-  --modal-muted: #a6b4c8;
-  --modal-accent: #93c5fd;
-  --modal-active-bg: #e2e8f0;
-  --modal-active-fg: #0f172a;
-  --dlg-bg: rgba(96, 165, 250, .09);
-  --dlg-border: rgba(96, 165, 250, .42);
+  --modal-rule: var(--as-border-strong, rgba(234, 230, 222, .2));
+  --modal-rule-soft: var(--as-border, rgba(234, 230, 222, .1));
+  --modal-subtle: var(--as-surface, rgba(255, 255, 255, .035));
+  --modal-muted: var(--as-muted, #a8a399);
+  --modal-accent: var(--as-accent, #e08265);
+  --modal-active-bg: var(--as-ink, #eae6de);
+  --modal-active-fg: var(--as-bg, #161614);
+  --dlg-bg: rgba(224, 130, 101, .1);
+  --dlg-border: rgba(224, 130, 101, .42);
 }
 .auteur-full-modal .modal-header {
   display: flex;
@@ -1349,8 +1292,8 @@ body.quarto-dark .auteur-modal-text, .quarto-dark .auteur-modal-text {
   --asp-rule-soft: var(--card-rule-soft, rgba(15, 23, 42, .09));
   --asp-subtle: var(--card-subtle, rgba(15, 23, 42, .04));
   --asp-muted: var(--card-muted, #526072);
-  --asp-accent: var(--card-accent, #1d4ed8);
-  --asp-fg: var(--bs-body-color, #0f172a);
+  --asp-accent: var(--card-accent, var(--as-accent, #9e3a20));
+  --asp-fg: var(--bs-body-color, #1f1f1c);
   --asp-track-bg: rgba(15, 23, 42, .14);
   --asp-buffer-bg: rgba(15, 23, 42, .22);
   --asp-cue-bg: #d97706;
@@ -1364,7 +1307,7 @@ body.quarto-dark .auteur-modal-text, .quarto-dark .auteur-modal-text {
   --asp-rule-soft: var(--card-rule-soft, rgba(226, 232, 240, .1));
   --asp-subtle: var(--card-subtle, rgba(255, 255, 255, .06));
   --asp-muted: var(--card-muted, #a6b4c8);
-  --asp-accent: var(--card-accent, #60a5fa);
+  --asp-accent: var(--card-accent, var(--as-accent, #e08265));
   --asp-fg: var(--bs-body-color, #f1f5f9);
   --asp-track-bg: rgba(226, 232, 240, .18);
   --asp-buffer-bg: rgba(226, 232, 240, .28);
@@ -1561,6 +1504,40 @@ body.quarto-dark .auteur-modal-text, .quarto-dark .auteur-modal-text {
   inset: 0;
   pointer-events: none;
 }
+.as-player-cue-band {
+  position: absolute;
+  top: 50%;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--asp-accent) 30%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--asp-accent) 55%, transparent);
+  transform: translateY(-50%);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background .14s ease, height .14s ease, box-shadow .14s ease;
+  z-index: 1;
+}
+.as-player-cue-band::before {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+}
+.as-player-cue-band:hover,
+.as-player-cue-band:focus-visible {
+  background: color-mix(in srgb, var(--asp-accent) 48%, transparent);
+  height: 8px;
+  outline: none;
+}
+.as-player-cue-band.is-active {
+  background: color-mix(in srgb, var(--asp-accent) 58%, transparent);
+  box-shadow: inset 0 0 0 1px var(--asp-accent);
+  height: 8px;
+}
+.as-player.is-hairline .as-player-cue-band {
+  height: 4px;
+}
 .as-player-cue-tick {
   position: absolute;
   top: 50%;
@@ -1698,6 +1675,11 @@ body.quarto-dark .auteur-modal-text, .quarto-dark .auteur-modal-text {
   color: var(--asp-accent);
   background: var(--asp-subtle);
 }
+.as-player-cue-chip.is-active {
+  border-color: color-mix(in srgb, var(--asp-accent) 65%, transparent);
+  color: var(--asp-accent);
+  background: color-mix(in srgb, var(--asp-accent) 12%, transparent);
+}
 
 /* Hairline expand button (only shown when collapsed to hairline) */
 .as-player-hairline-expand {
@@ -1757,6 +1739,73 @@ body.quarto-dark .auteur-modal-text, .quarto-dark .auteur-modal-text {
 }
 .reference-list .reference-player.portrait .as-player-loop-btn {
   display: none;
+}
+/* Wrap cue Jump-to chip onto a clean second row in narrow portrait cards (outside fullscreen) */
+.auteur-card.is-portrait .as-player:not(:fullscreen):not(:-webkit-full-screen) .as-player-controls-row,
+.reference-player.portrait .as-player:not(:fullscreen):not(:-webkit-full-screen) .as-player-controls-row {
+  flex-wrap: wrap;
+  row-gap: .28rem;
+}
+.auteur-card.is-portrait .as-player:not(:fullscreen):not(:-webkit-full-screen) .as-player-left,
+.reference-player.portrait .as-player:not(:fullscreen):not(:-webkit-full-screen) .as-player-left {
+  display: contents;
+}
+.auteur-card.is-portrait .as-player:not(:fullscreen):not(:-webkit-full-screen) .as-player-play-btn,
+.reference-player.portrait .as-player:not(:fullscreen):not(:-webkit-full-screen) .as-player-play-btn {
+  order: 1;
+}
+.auteur-card.is-portrait .as-player:not(:fullscreen):not(:-webkit-full-screen) .as-player-time,
+.reference-player.portrait .as-player:not(:fullscreen):not(:-webkit-full-screen) .as-player-time {
+  order: 2;
+  margin-right: auto;
+}
+.auteur-card.is-portrait .as-player:not(:fullscreen):not(:-webkit-full-screen) .as-player-right,
+.reference-player.portrait .as-player:not(:fullscreen):not(:-webkit-full-screen) .as-player-right {
+  order: 3;
+}
+.auteur-card.is-portrait .as-player:not(:fullscreen):not(:-webkit-full-screen) .as-player-cue-chip.is-visible,
+.reference-player.portrait .as-player:not(:fullscreen):not(:-webkit-full-screen) .as-player-cue-chip.is-visible {
+  order: 4;
+  display: block;
+  flex: 1 0 100%;
+  width: 100%;
+  max-width: 100%;
+  margin-left: 0;
+  padding: .24rem .5rem;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 480px) {
+  .as-player:not(:fullscreen):not(:-webkit-full-screen) .as-player-controls-row {
+    flex-wrap: wrap;
+    row-gap: .28rem;
+  }
+  .as-player:not(:fullscreen):not(:-webkit-full-screen) .as-player-left {
+    display: contents;
+  }
+  .as-player:not(:fullscreen):not(:-webkit-full-screen) .as-player-play-btn {
+    order: 1;
+  }
+  .as-player:not(:fullscreen):not(:-webkit-full-screen) .as-player-time {
+    order: 2;
+    margin-right: auto;
+  }
+  .as-player:not(:fullscreen):not(:-webkit-full-screen) .as-player-right {
+    order: 3;
+  }
+  .as-player:not(:fullscreen):not(:-webkit-full-screen) .as-player-cue-chip.is-visible {
+    order: 4;
+    display: block;
+    flex: 1 0 100%;
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    padding: .24rem .5rem;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }
 
 /* Fullscreen mode: keeps custom bar & hairline toggle intact */

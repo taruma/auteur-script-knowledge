@@ -28,6 +28,6 @@ The arrow gives each decision a place on the line. It leaves the precise relatio
 
 The close views can show a grip tightening. The exterior view needs the gap between the craft and the rock. The [scale of each view](../sub-states/camera.qmd#sec-scale) helps decide what detail is worth writing.
 
-{{< auteur-card the-ice-ring-thread select="EXECUTION[7]" subtitle="Three camera cuts inside one Macro-State" caption="Watch `S7` switch between Mark in the cockpit (`S7.1`), Cherry (`S7.3`), and the exterior clearance under the overhang (`S7.6`)." anchor="auteur-1-S7.1" >}}
+{{< auteur-card the-ice-ring-thread select="EXECUTION[7]" cues="S7.1@10.8-11.7, S7.3@11.7-12.7, S7.6@12.7-13.8" subtitle="Three camera cuts inside one Macro-State" caption="Watch `S7` switch between Mark in the cockpit (`S7.1`), Cherry (`S7.3`), and the exterior clearance under the overhang (`S7.6`)." anchor="auteur-1-S7.1" >}}
 
 For a different rhythm, read the three views with a pause after each. Does the danger become easier to follow, or does the near miss lose its urgency? You can decide that before working out a duration.

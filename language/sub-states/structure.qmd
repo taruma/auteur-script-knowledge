@@ -16,7 +16,7 @@ Read from left to right. `S1.1` keeps the opening view. `S1.2` places the riders
 
 The line preserves cue order. Durations and dependencies come from the wording and [time cues](../timing.qmd). Two actions described together may be simultaneous. A second camera selection can also occur on the same line.
 
-Each arrow starts another unit, even inside apparent dialogue or a visible inscription. There is no escape form for a literal arrow within such a unit. Empty segments contribute no instruction. In an Aesthetic entry the same arrow can [assign a name](../../workflows/token-mapping.qmd).
+Each arrow starts another unit, even inside apparent dialogue or a visible inscription. There is no escape form for a literal arrow within such a unit. Empty segments contribute no instruction. In an Aesthetic entry the same arrow can [assign a name](../../craft/workflows/token-mapping.qmd).
 
 A [Sub-State Tag]{term="sub_state_tag"} is an optional bracketed label on a unit. [Inline syntax](../inline-syntax.qmd) also includes forms with no such label.
 

@@ -9,9 +9,9 @@ For authoring examples and the full selector reference, see [`docs/auteur-card-g
 | File | Role |
 |---|---|
 | `_extension.yml` | Registers filters (`auteur.lua`, `auteur-card.lua`), shortcodes (`footage.lua`, `auteur-card-shortcode.lua`), and `auteur.css`. |
-| `auteur.lua` | Renders standalone `.auteur` full-script blocks, `.macro-state` patterns, and single-line `.text` catalog excerpts. |
+| `auteur.lua` | Unified script-only renderer for `.auteur` (auto-detecting full/standalone scripts, single-line catalog excerpts via `cue=`, and single-line syntax patterns, with optional `mode="excerpt"|"pattern"` and arbitrary starting address `start="S5"` / `start="S5.3"`), keeping legacy `.macro-state` and `.text` (`source-id` + `cue`) aliases working identically on one visual canvas (`── TITLE ──`, floating hover controls, dashed `.auteur-shot-card` monospace waterfall). |
 | `footage.lua` | Renders standalone `{{< footage id >}}` players (used by the gallery, script pages, and legacy inline embeds). |
-| `card-core.lua` | Shared Lua engine for the unified Auteur Card (`M.render(opts)`). |
+| `card-core.lua` | Shared Lua engine for the unified Auteur Card (`M.render(opts)`), including optional `size="compact"|"body"|"wide"` (default `"body"`). |
 | `auteur-card.lua` | Thin Pandoc filter forwarding fenced ```` ```{.auteur-card ...} ```` blocks to `card-core.lua`. |
 | `auteur-card-shortcode.lua` | Thin Quarto shortcode forwarding `{{< auteur-card id ... >}}` calls to `card-core.lua`. |
 | `auteur.css` | Light/dark styles for the script reader, excerpts, `.auteur-card` components, and `.as-player` custom video player. |
@@ -21,7 +21,7 @@ For authoring examples and the full selector reference, see [`docs/auteur-card-g
 
 1. **Metadata lookup:** Reads `scripts/_metadata.yml` once per render (`cached_meta`), loading both `footage:` (MP4 URLs, portrait flag, YouTube IDs, canonical `page`) and `scripts:` (canonical `file` under `scripts/src/*.txt`, `footage` link, `anchor`, `start`, and `source_id`).
 2. **Source resolution:** Resolves script text in order: explicit `file="..."` → `scripts[id].file` → inline `opts.raw`. Line endings are normalized to `\n`.
-3. **Inline header guardrail:** For inline text only (`is_inline == true`), `has_macro_header()` checks for a standalone `[HEADER]` line. Missing headers fail via `error(...)` unless `opts.block` is explicitly supplied, in which case `[<BLOCK>]` is prepended before parsing.
+3. **Inline header guardrail & observed cues:** For inline text only (`is_inline == true`), `has_macro_header()` checks for a standalone `[HEADER]` line. Missing headers fail via `error(...)` unless `opts.block` is explicitly supplied, in which case `[<BLOCK>]` is prepended before parsing. Optional shortcode `cues="S5@11-15, S8@22-28"` (supporting both point ticks `label@time` and multi-segment ranges `label@start-end` in seconds or `MM:SS`) drives scrubber bands, ticks, and the **Jump to …** control-bar button without modifying the script source; when omitted, `[00:02]` brackets inside the script are used as before.
 4. **Parsing & highlighting:** `parse_script()` mirrors `auteur.lua` (`EXECUTION`, `TIMELINE`, `BEATS`, `SHOTLIST` open Execution; other standalone uppercase headers create Staging blocks). Aesthetic tokens and `@ref as Name` labels are extracted across Staging blocks for inline highlighting.
 5. **Selection & omission tracking:** `apply_selector()` parses comma-separated tokens without splitting inside `[...]`:
    - `STAGING` or named Staging block headers select Staging pills (setting `staging_partial = true` when fewer than all blocks are chosen).
@@ -38,7 +38,6 @@ For authoring examples and the full selector reference, see [`docs/auteur-card-g
 `auteur.css` defines scoped custom properties with light/dark overrides under `.quarto-dark`:
 
 - `.auteur-card` — `--card-rule`, `--card-rule-soft`, `--card-subtle`, `--card-muted`, `--card-accent`, `--dlg-bg`, `--dlg-border`
-- `.auteur-excerpt` — `--excerpt-rule`, `--excerpt-header`, `--excerpt-muted`, `--excerpt-tag`
 - `.auteur-full-modal` — `--modal-rule`, `--modal-rule-soft`, `--modal-subtle`, `--modal-muted`, `--modal-accent`, `--modal-active-bg`, `--modal-active-fg`, `--dlg-bg`, `--dlg-border`
 
 Portrait cards automatically receive `.is-portrait`, constraining `.auteur-card-player` to `min(17.5rem, 48vh)` with `aspect-ratio: 480 / 854`.

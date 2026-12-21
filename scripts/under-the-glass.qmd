@@ -4,7 +4,7 @@ title: "Under the Glass"
 
 *How do a few sparks, a sleeping animal and a ring of keys pass between separately written scenes?*
 
-[Opening](../language/macro-blocks/opening.qmd) · [Continuation](../workflows/continuation.qmd) · [Continuity](../craft/directing.qmd#sec-continuity)
+[Opening](../language/macro-blocks/opening.qmd) · [Continuation](../craft/workflows/continuation.qmd) · [Continuity](../craft/directing.qmd#sec-continuity)
 
 The three parts appear together in the finished film. Listen for the change from the spark crackle to the approaching footsteps. Each player starts at a moment that corresponds to the script below it.
 
@@ -36,7 +36,7 @@ Audio: dry outdoor morning air, crisp distant sparrows, faint wind tapping glass
 
 At `S4.1` the view settles on the walkway. `S4.2` brings in Arthur’s forearm and `S4.3` puts sparks ahead of his fingers. Compare the citrus and the direction of the gesture with the next opening.
 
-Look at the left edge of `S4.2`. You can locate Arthur from a forearm and the direction of his fingers. That small piece of the body gives the next part a place to begin. [Work back from the sparks](../workflows/continuation.qmd#sec-prequel-sparks).
+Look at the left edge of `S4.2`. You can locate Arthur from a forearm and the direction of his fingers. That small piece of the body gives the next part a place to begin. [Work back from the sparks](../craft/workflows/continuation.qmd#sec-prequel-sparks).
 
 [Back to the gallery](overview.qmd)
 

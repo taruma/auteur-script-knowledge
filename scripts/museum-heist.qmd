@@ -1,5 +1,6 @@
 ---
 title: "Museum Heist"
+image: posters/museum-heist.webp
 ---
 
 *How long can a conversation hide the fact that both people are in the same room?*

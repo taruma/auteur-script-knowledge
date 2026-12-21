@@ -50,7 +50,7 @@ Try reading a single Macro-State as a [pre-visualization unit]{term="previs_unit
 
 Use the Staging buttons to open the initial conditions. Switch to plain text to see the complete source. Copying a script includes Staging and Execution. References name external assets that are separate from the text.
 
-For help with an address such as `S8.5`, see [document structure](../language/document-structure.qmd#sec-disambiguation). To try a different cut without losing your source, see [editing](../workflows/editing.qmd).
+For help with an address such as `S8.5`, see [document structure](../language/document-structure.qmd#sec-disambiguation). To try a different cut without losing your source, see [editing](../craft/workflows/editing.qmd).
 
 []{#anatomy-of-a-reference-script-breakdown}
 

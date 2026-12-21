@@ -4,7 +4,7 @@ title: "Incompleteness"
 
 *What lets a quiet conversation continue across changes of scale, light and recording boundaries?*
 
-[References](../workflows/reference-assets.qmd) · [Camera slots](../language/sub-states/camera.qmd) · [Performance](../craft/directing.qmd#sec-performance)
+[References](../craft/workflows/reference-assets.qmd) · [Camera slots](../language/sub-states/camera.qmd) · [Performance](../craft/directing.qmd#sec-performance)
 
 *No Taste* was the working title for *Incompleteness*. The four original scripts still appear under that name in ScriptFlow. The finished film condenses some of the dialogue. Each player starts at a moment that matches the script below it.
 
@@ -52,7 +52,7 @@ Audio: matching the ambient acoustic tone of Part One Clip—brisk coastal wind,
 
 At `S7.2` Robert lowers his gaze toward the cliff edge. `S7.3` leaves the wind and surf audible. Compare his gaze to the movement of Mark’s boots at the start of Part 1.
 
-Follow Robert’s gaze into the next part. Ending on the boots gives him a reason to lift his eyes. [Start with the required ending](../workflows/continuation.qmd#sec-prequel) and see how little of the earlier walk it determines.
+Follow Robert’s gaze into the next part. Ending on the boots gives him a reason to lift his eyes. [Start with the required ending](../craft/workflows/continuation.qmd#sec-prequel) and see how little of the earlier walk it determines.
 
 [Back to the gallery](overview.qmd)
 
@@ -148,7 +148,7 @@ Audio: matching the vocal cadence and acoustics of Prior Scene Audio—brisk coa
 
 At `S1.2` Mark keeps both hands in his pockets. `S11.2` changes the light and `S11.3` changes his distance from the edge. Check the beginning of Part 3 before treating the second view of this movement as another step inland.
 
-Try cutting on the sweep of gold, then on the exhale. In which version does Mark appear to move twice? Compare [the two descriptions of the step](../workflows/continuation.qmd#sec-overlap).
+Try cutting on the sweep of gold, then on the exhale. In which version does Mark appear to move twice? Compare [the two descriptions of the step](../craft/workflows/continuation.qmd#sec-overlap).
 
 [Back to the gallery](overview.qmd)
 

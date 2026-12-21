@@ -4,7 +4,7 @@ title: "Editing and selective omission"
 
 ## Three versions of one decision {#sec-versions}
 
-Imagine asking for a version of [*The Meridian Vault*](../scripts/the-meridian-vault.qmd) with the effects turned off. Does that mean hiding the labels, leaving the effects out, or looking at the effects alone? Keep the original open. Compare these readings of `S2`.
+Imagine asking for a version of [*The Meridian Vault*](../../scripts/the-meridian-vault.qmd) with the effects turned off. Does that mean hiding the labels, leaving the effects out, or looking at the effects alone? Keep the original open. Compare these readings of `S2`.
 
 ```{.text title="The Meridian Vault" source-id="script-example-the-meridian-vault" cue="S2"}
 [CAM 01] -> [VFX] twin amber-orange fireballs erupt downward from the East Upper Gallery on upper screen-right, trailing black soot and sparks through the haze -> <roaring twin flame gusts> -> [CAM 02] low-angle floor-level tracking MS framing Dave from boots to head -> [BLOCK] Dave frame-center MG facing three-quarter screen-right -> [ACT] Dave whips his head right toward the glare, drops into a deep squat, and slams both bare splayed palms downward -> [VFX] an invisible shockwave detonates beneath his palms, rippling the air haze outward -> [ENV] a ring of mist, dust, and stray cream paper blasts across the wet tiles -> <deep pressurized boom>
@@ -12,7 +12,7 @@ Imagine asking for a version of [*The Meridian Vault*](../scripts/the-meridian-v
 
 Camera 01 sees the fireballs. Camera 02 finds Dave. His palms hit the ground, the air ripples, and the room reacts. Two of the nine instructions in this line are marked `[VFX]`.
 
-{{< auteur-card the-meridian-vault select="EXECUTION[2,13]" subtitle="Full effects pass before filtering" caption="Watch the full effects pass (`S2` fireballs, shockwave, boom, and `S13` aftermath) before comparing the filtered copies below." anchor="auteur-1-S2.1" >}}
+{{< auteur-card the-meridian-vault select="EXECUTION[2,13]" cues="S2@2.4-4.2, S13@24.8-30.0" subtitle="Full effects pass before filtering" caption="Watch the full effects pass (`S2` fireballs, shockwave, boom, and `S13` aftermath) before comparing the filtered copies below." anchor="auteur-1-S2.1" >}}
 
 ### 1. Remove labels {#sec-strip}
 
@@ -52,10 +52,10 @@ Make a copy of the full scene. Use the addresses in the original to find the nin
 
 | Passage | Original VFX cues | What to look for in the copy |
 |---|---|---|
-| The first attack | [S2.2](../scripts/the-meridian-vault.qmd#auteur-1-S2.2), [S2.7](../scripts/the-meridian-vault.qmd#auteur-1-S2.7), [S3.3](../scripts/the-meridian-vault.qmd#auteur-1-S3.3) | Dave still drops, strikes the ground and rises. What explains the change in height? |
-| The second barrage | [S5.2](../scripts/the-meridian-vault.qmd#auteur-1-S5.2), [S5.4](../scripts/the-meridian-vault.qmd#auteur-1-S5.4) | Follow camera 02 through the change in Dave’s position. Can you still picture his path? |
-| The stone ring | [S8.5](../scripts/the-meridian-vault.qmd#auteur-1-S8.5), [S9.4](../scripts/the-meridian-vault.qmd#auteur-1-S9.4) | Listen for the danger around Dave. What can you still locate by ear? |
-| The counterattack | [S11.4](../scripts/the-meridian-vault.qmd#auteur-1-S11.4), [S12.3](../scripts/the-meridian-vault.qmd#auteur-1-S12.3) | Look at the smoking gallery in `S13`. What would a viewer infer happened there? |
+| The first attack | [S2.2](../../scripts/the-meridian-vault.qmd#auteur-1-S2.2), [S2.7](../../scripts/the-meridian-vault.qmd#auteur-1-S2.7), [S3.3](../../scripts/the-meridian-vault.qmd#auteur-1-S3.3) | Dave still drops, strikes the ground and rises. What explains the change in height? |
+| The second barrage | [S5.2](../../scripts/the-meridian-vault.qmd#auteur-1-S5.2), [S5.4](../../scripts/the-meridian-vault.qmd#auteur-1-S5.4) | Follow camera 02 through the change in Dave’s position. Can you still picture his path? |
+| The stone ring | [S8.5](../../scripts/the-meridian-vault.qmd#auteur-1-S8.5), [S9.4](../../scripts/the-meridian-vault.qmd#auteur-1-S9.4) | Listen for the danger around Dave. What can you still locate by ear? |
+| The counterattack | [S11.4](../../scripts/the-meridian-vault.qmd#auteur-1-S11.4), [S12.3](../../scripts/the-meridian-vault.qmd#auteur-1-S12.3) | Look at the smoking gallery in `S13`. What would a viewer infer happened there? |
 
 The original contains 82 Sub-States. The copy keeps 73 across all 13 Macro-States. Count 18 camera cues, 14 blocking instructions, 13 actions, 12 environment cues and 16 sounds. The Staging sections still describe the ambush.
 

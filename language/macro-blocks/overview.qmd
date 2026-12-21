@@ -14,7 +14,7 @@ A [Macro-Block]{term="macro_block"} groups related decisions. These five questio
 
 In [*Museum Heist*](../../scripts/museum-heist.qmd), Logic locates Robert in the room. Opening leaves the bench out of view. Execution brings him into the picture. Those choices can be revised separately.
 
-You can [start with any decision](../../workflows/writing.qmd). For the written order and optional sections, see [document structure](../document-structure.qmd).
+You can [start with any decision](../../craft/workflows/writing.qmd). For the written order and optional sections, see [document structure](../document-structure.qmd).
 
 ## A bicycle in three places {#sec-bicycle}
 

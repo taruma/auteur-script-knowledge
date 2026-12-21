@@ -106,7 +106,7 @@ async function main() {
   const projections = new Set();
   const problems = [];
   let extracts = 0;
-  const files = [join(root, 'index.qmd'), ...['start', 'foundations', 'language', 'craft', 'workflows', 'scripts', 'glossary'].flatMap(dir => [...pages(join(root, dir))])];
+  const files = [join(root, 'index.qmd'), ...['start', 'language', 'craft', 'scripts', 'glossary'].flatMap(dir => [...pages(join(root, dir))])];
   for (const file of files) {
     const body = read(file);
     for (const m of body.matchAll(/^```([^\n]*)\n([\s\S]*?)\n```[ \t]*$/gm)) {
@@ -115,6 +115,8 @@ async function main() {
       const id = attr['source-id'];
       if (/\bauteur-card\b/.test(header) && !id) continue;
       if (!id && !header.includes('.auteur') && !attr.cue && !attr.view && !/^\[EXECUTION\]/m.test(script)) continue;
+      // Single-line headerless .auteur syntax patterns (or explicit mode="pattern" without source-id) are non-catalog examples.
+      if (!id && header.includes('.auteur') && (attr.mode === 'pattern' || (!attr.cue && !attr.view && !/^\[EXECUTION\]/m.test(script) && !script.includes('\n')))) continue;
       const location = relative(root, file) + ':' + body.slice(0, m.index).split('\n').length;
       try {
         assert(Object.hasOwn(expected,id), 'Missing or unlisted source-id');
@@ -154,10 +156,10 @@ async function main() {
   const vault = examples.get('script-example-the-meridian-vault').raw;
   const cues = core.sliceAuteurScript(vault, {subStateTags:['VFX']}).macroStates.flatMap(s => s.subStates);
   assert.equal(cues.length, 9, 'Update the VFX lesson');
-  const lesson = read(join(root, 'workflows/editing.qmd'));
-  const links = [...lesson.matchAll(/\[(S\d+\.\d+)\]\(\.\.\/scripts\/the-meridian-vault\.qmd#auteur-1-\1\)/g)];
+  const lesson = read(join(root, 'craft/workflows/editing.qmd'));
+  const links = [...lesson.matchAll(/\[(S\d+\.\d+)\]\(\.\.\/\.\.\/scripts\/the-meridian-vault\.qmd#auteur-1-\1\)/g)];
   assert.deepEqual(links.map(m => m[1]), cues.map(cue => cue.id),
-    'Match the nine links in workflows/editing.qmd to the source VFX addresses');
+    'Match the nine links in craft/workflows/editing.qmd to the source VFX addresses');
   const retained = {};
   for (const state of core.parseAuteurScript(vault).execution.beats) {
     for (const unit of state.subStates) {
@@ -167,7 +169,7 @@ async function main() {
     }
   }
   assert.deepEqual(retained, {camera:18, block:14, action:13, ENV:12, foley:16},
-    'Review the breakdown of retained instructions in workflows/editing.qmd');
+    'Review the breakdown of retained instructions in craft/workflows/editing.qmd');
   const kept = core.exportPromptDeterministic(vault).text;
   const omitted = core.exportPromptDeterministic(vault, {excludedSubStateTags:['VFX']}).text;
   for (const cue of cues) {

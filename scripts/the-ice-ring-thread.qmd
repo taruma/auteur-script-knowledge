@@ -1,5 +1,6 @@
 ---
 title: "The Ice-Ring Thread"
+image: posters/the-ice-ring-thread.webp
 ---
 
 *How do you connect two people in a cockpit with the near miss outside?*

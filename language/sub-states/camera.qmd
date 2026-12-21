@@ -22,7 +22,7 @@ In [*Museum Heist*](../../scripts/museum-heist.qmd), `[CAM 01]` begins at Markâ€
 
 The second hold matters. It keeps the framing reached by the push. Resetting to the opening composition would be another move. The camera retains its identity while its view changes.
 
-{{< auteur-card museum-heist select="OPENING,LOGIC,EXECUTION[1.1,2.1,3.1,4.4]" subtitle="One camera slot across the entire scene" caption="Follow `[CAM 01]` holding its framing (`S1.1`), pushing in (`S2.1`), holding close (`S3.1`), then pulling back and arcing right (`S4.4`)." anchor="auteur-1-S1.1" >}}
+{{< auteur-card museum-heist select="OPENING,LOGIC,EXECUTION[1.1,2.1,3.1,4.4]" cues="S1.1 Hold@0.0-2.8, S2.1 Push in@2.8-4.8, S3.1 Hold@4.8-7.9, S4.4 Pullback@7.9-9.7" subtitle="One camera slot across the entire scene" caption="Follow `[CAM 01]` holding its framing (`S1.1`), pushing in (`S2.1`), holding close (`S3.1`), then pulling back and arcing right (`S4.4`)." anchor="auteur-1-S1.1" >}}
 
 ## Reading an edit {#sec-recall}
 

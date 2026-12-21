@@ -11,7 +11,7 @@ Auteur Script is plain text. The smallest recognizable timeline has an `[EXECUTI
 
 The camera, skater and blade sound occupy one line. A visual line wrap doesn't divide the action. A hard return starts a new Macro-State.
 
-{{< auteur-card edges-in-the-wind select="EXECUTION[1]" subtitle="Opening wide carve" caption="Watch the opening wide carve (`S1`) and listen for the blade sound across the single continuous camera." anchor="auteur-1-S1.1" >}}
+{{< auteur-card edges-in-the-wind select="EXECUTION[1]" cues="S1 Carve@0.0-1.6" subtitle="Opening wide carve" caption="Watch the opening wide carve (`S1`) and listen for the blade sound across the single continuous camera." anchor="auteur-1-S1.1" >}}
 
 ## Headers and boundaries {#sec-syntax-rules}
 
@@ -30,7 +30,7 @@ The three levels let two readers point to the same passage in the same draft.
 | [Macro-State]{term="macro_state"} | Count nonempty Execution lines from one | `S1` |
 | [Sub-State]{term="sub_state"} | Count arrow-separated units within the line from one | `S1.3` is the blade sound above |
 
-Addresses are annotations for talking about the text. They can change after an insertion. `STAGING` (`MB0..MBp`) refers to Phase 1 as a whole; in the [staging equation](../foundations/blueprint.qmd#sec-staging-equation), `S0` denotes the opening state entering `S1` (framed in `[OPENING]`, or inherited from a prior clip). `[BLOCK]` inside Execution describes placement in the frame.
+Addresses are annotations for talking about the text. They can change after an insertion. `STAGING` (`MB0..MBp`) refers to Phase 1 as a whole; in the [staging equation](../start/blueprint.qmd#sec-staging-equation), `S0` denotes the opening state entering `S1` (framed in `[OPENING]`, or inherited from a prior clip). `[BLOCK]` inside Execution describes placement in the frame.
 
 ## The five familiar sections {#sec-block-contracts}
 

@@ -4,7 +4,7 @@ title: "Intent"
 
 ## What the scene is for {#sec-intent}
 
-`[INTENT]` holds the [creative brief]{term="block_intent"}. The body is prose. It can name a setting, people, stakes, tone and the experience the scene is meant to create. It can also introduce [reference bindings](../../workflows/reference-assets.qmd).
+`[INTENT]` holds the [creative brief]{term="block_intent"}. The body is prose. It can name a setting, people, stakes, tone and the experience the scene is meant to create. It can also introduce [reference bindings](../../craft/workflows/reference-assets.qmd).
 
 In [*Halfway Up*](../../scripts/halfway-up.qmd) two friends are stranded on a steep climb. The difference between their expectations and their actual condition gives the exchange its point. The distance of the opening camera is a separate choice in [Opening](opening.qmd).
 

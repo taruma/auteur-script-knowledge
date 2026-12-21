@@ -213,11 +213,16 @@ document.addEventListener("click", async (event) => {
       if (!Array.isArray(parsed)) return [];
       return parsed
         .filter((c) => c && Number.isFinite(Number(c.t)) && Number(c.t) >= 0)
-        .map((c) => ({
-          t: Number(c.t),
-          label: String(c.label || fmtTime(Number(c.t))),
-          text: String(c.text || "")
-        }))
+        .map((c) => {
+          const t = Number(c.t);
+          const rawEnd = c.end !== undefined && c.end !== null && c.end !== "" ? Number(c.end) : NaN;
+          return {
+            t,
+            end: Number.isFinite(rawEnd) && rawEnd > t ? rawEnd : null,
+            label: String(c.label || fmtTime(t)),
+            text: String(c.text || "")
+          };
+        })
         .sort((a, b) => a.t - b.t);
     } catch {
       return [];
@@ -391,19 +396,36 @@ document.addEventListener("click", async (event) => {
       if (cueTicks.length > 0) {
         let activeIdx = -1;
         cueTicks.forEach((entry, idx) => {
-          const passed = cur + 0.08 >= entry.cue.t;
-          if (passed) activeIdx = idx;
+          const isRange = Number.isFinite(entry.cue.end) && entry.cue.end > entry.cue.t;
+          const inside = isRange
+            ? cur + 0.08 >= entry.cue.t && cur <= entry.cue.end + 0.08
+            : cur + 0.08 >= entry.cue.t;
+          if (inside) activeIdx = idx;
           entry.el.classList.toggle("is-active", false);
         });
+        const nextEntry = cueTicks.find((entry) => entry.cue.t > cur + 0.25);
         if (activeIdx >= 0) {
           cueTicks[activeIdx].el.classList.add("is-active");
           const active = cueTicks[activeIdx].cue;
-          cueChip.textContent = active.label;
-          cueChip.title = `${active.label} · ${fmtTime(active.t)} (script landmark) — click for next`;
+          const activeRange = Number.isFinite(active.end) && active.end > active.t
+            ? `${fmtTime(active.t)}–${fmtTime(active.end)}`
+            : fmtTime(active.t);
+          cueChip.classList.add("is-active");
+          cueChip.textContent = `● ${active.label}`;
+          cueChip.title = cueTicks.length > 1
+            ? `${active.label} · ${activeRange} — click to jump to ${(nextEntry || cueTicks[0]).cue.label}`
+            : `${active.label} · ${activeRange} — click to replay ${active.label}`;
+          cueChip.setAttribute("aria-label", cueChip.title);
         } else {
-          const first = cueTicks[0].cue;
-          cueChip.textContent = `${cueTicks.length} cues`;
-          cueChip.title = `Jump to ${first.label} · ${fmtTime(first.t)} (script landmark)`;
+          const target = nextEntry || cueTicks[0];
+          const targetCue = target.cue;
+          const targetRange = Number.isFinite(targetCue.end) && targetCue.end > targetCue.t
+            ? `${fmtTime(targetCue.t)}–${fmtTime(targetCue.end)}`
+            : fmtTime(targetCue.t);
+          cueChip.classList.remove("is-active");
+          cueChip.textContent = `Jump to ${targetCue.label}`;
+          cueChip.title = `Jump to ${targetCue.label} · ${targetRange}`;
+          cueChip.setAttribute("aria-label", cueChip.title);
         }
       }
     }
@@ -418,17 +440,29 @@ document.addEventListener("click", async (event) => {
       }
       cues.forEach((cue) => {
         if (cue.t >= dur) return;
-        const pct = (cue.t / dur) * 100;
-        const tick = document.createElement("button");
-        tick.type = "button";
-        tick.className = "as-player-cue-tick";
-        tick.style.left = `${pct}%`;
+        const isRange = Number.isFinite(cue.end) && cue.end > cue.t;
+        const startPct = (cue.t / dur) * 100;
+        const el = document.createElement("button");
+        el.type = "button";
+        if (isRange) {
+          const clampedEnd = Math.min(cue.end, dur);
+          const widthPct = Math.max(0.8, ((clampedEnd - cue.t) / dur) * 100);
+          el.className = "as-player-cue-band";
+          el.style.left = `${startPct}%`;
+          el.style.width = `${widthPct}%`;
+        } else {
+          el.className = "as-player-cue-tick";
+          el.style.left = `${startPct}%`;
+        }
+        const rangeLabel = isRange
+          ? `${fmtTime(cue.t)}–${fmtTime(Math.min(cue.end, dur))}`
+          : fmtTime(cue.t);
         const summary = cue.text ? ` — ${cue.text}` : "";
-        const tip = `${cue.label} · ${fmtTime(cue.t)} (script landmark)${summary}`;
-        tick.title = tip;
-        tick.setAttribute("aria-label", `Jump to ${cue.label} at ${fmtTime(cue.t)}`);
-        tick.addEventListener("pointerdown", (e) => e.stopPropagation());
-        tick.addEventListener("click", (e) => {
+        const tip = `${cue.label} · ${rangeLabel}${summary}`;
+        el.title = tip;
+        el.setAttribute("aria-label", `Jump to ${cue.label} at ${rangeLabel}`);
+        el.addEventListener("pointerdown", (e) => e.stopPropagation());
+        el.addEventListener("click", (e) => {
           e.stopPropagation();
           video.currentTime = cue.t;
           updateProgressUI();
@@ -436,8 +470,8 @@ document.addEventListener("click", async (event) => {
             video.play().catch(() => {});
           }
         });
-        cuesLayer.appendChild(tick);
-        cueTicks.push({ cue, el: tick });
+        cuesLayer.appendChild(el);
+        cueTicks.push({ cue, el });
       });
       if (cueTicks.length > 0) {
         cueChip.classList.add("is-visible");
@@ -575,9 +609,21 @@ document.addEventListener("click", async (event) => {
     cueChip.addEventListener("click", () => {
       if (cueTicks.length === 0) return;
       const cur = video.currentTime || 0;
-      const next = cueTicks.find((entry) => entry.cue.t > cur + 0.25) || cueTicks[0];
+      const activeIdx = cueTicks.findIndex((entry) =>
+        Number.isFinite(entry.cue.end) && entry.cue.end > entry.cue.t
+          ? cur + 0.08 >= entry.cue.t && cur <= entry.cue.end + 0.08
+          : Math.abs(cur - entry.cue.t) < 0.25
+      );
+      const next = (activeIdx >= 0 && cueTicks.length > 1)
+        ? cueTicks[(activeIdx + 1) % cueTicks.length]
+        : (activeIdx >= 0
+            ? cueTicks[activeIdx]
+            : (cueTicks.find((entry) => entry.cue.t > cur + 0.25) || cueTicks[0]));
       video.currentTime = next.cue.t;
       updateProgressUI();
+      if (video.paused && video.ended) {
+        video.play().catch(() => {});
+      }
     });
 
     // Events: scrubbing with pointer capture

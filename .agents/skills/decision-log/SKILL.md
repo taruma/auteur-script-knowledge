@@ -1,11 +1,11 @@
 ---
 name: decision-log
-description: Record curated Auteur Script design decisions and structured open discussions (including rejected alternatives and the full local conversation ID) in `research/decisions.qmd`. Use when the user asks to log a decision, preserve reasoning from a discussion (even when deferred or unresolved), or reference a prior `DEC-###` entry.
+description: Record curated Auteur Script design decisions and structured open discussions (including rejected alternatives and the full local conversation ID) in `research/specs/decisions.qmd`. Use when the user asks to log a decision, preserve reasoning from a discussion (even when deferred or unresolved), or reference a prior `DEC-###` entry.
 ---
 
-# Decision Log Skill (`research/decisions.qmd`)
+# Decision Log Skill (`research/specs/decisions.qmd`)
 
-Use this skill to maintain the public ADR-style decision log at `research/decisions.qmd` — keeping the RFC timeless while preserving *why* choices were accepted, deferred, or left open.
+Use this skill to maintain the public ADR-style decision log at `research/specs/decisions.qmd` — keeping the RFC timeless while preserving *why* choices were accepted, deferred, or left open.
 
 ## When to log (and when NOT to)
 
@@ -21,7 +21,7 @@ Use this skill to maintain the public ADR-style decision log at `research/decisi
 
 ## Entry Format
 
-1. Read `research/decisions.qmd` first to get the next sequential ID (`DEC-008`, etc.).
+1. Read `research/specs/decisions.qmd` first to get the next sequential ID (`DEC-008`, etc.).
 2. Add a row to the **Summary index** table at the top.
 3. Append a section using this exact structure:
 
@@ -46,7 +46,7 @@ Use this skill to maintain the public ADR-style decision log at `research/decisi
 
 - **Full local conversation ID:** Always include the complete UUID in `- **Ref:** \`<uuid>\`` so the author can trace the exact local session.
 - **No `✅` markers:** Never add the author-verified `✅` prefix to YAML `title:`.
-- **No version bumps:** Logging a decision never bumps Auteur Script (`v0.4.0`) or website (`v1.0.0`) versions.
+- **No version bumps:** Logging a decision never bumps Auteur Script (`v0.4.0`) or website (`v1.1.0`) versions.
 - **Superseded entries:** Never delete prior `DEC-###` rows. Mark old entries `Superseded by DEC-###` and add a new entry.
 - **Autonomous sync:** Update `CHANGELOG.md` under `## [Unreleased]` when adding material decision records (concise, domain-first, zero Layer 0 links).
-- **Verification:** Run single-file `quarto render research/decisions.qmd` (and `CHANGELOG.md` if updated). Do not commit or push autonomously.
+- **Verification:** Run single-file `quarto render research/specs/decisions.qmd` (and `CHANGELOG.md` if updated). Do not commit or push autonomously.

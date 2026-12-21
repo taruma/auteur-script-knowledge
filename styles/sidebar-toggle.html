@@ -1,0 +1,526 @@
+<script>
+(function () {
+  try {
+    // Clear any stale Quarto Reader Mode state from earlier site builds.
+    if (window.localStorage.getItem("quarto-reader-mode") === "true") {
+      window.localStorage.removeItem("quarto-reader-mode");
+    }
+    if (window.localStorage.getItem("as-sidebar-collapsed") === "true") {
+      document.documentElement.classList.add("as-sidebar-collapsed");
+    }
+    if (window.localStorage.getItem("as-toc-collapsed") === "true") {
+      document.documentElement.classList.add("as-toc-collapsed");
+    }
+    const savedSize = window.localStorage.getItem("as-text-size");
+    if (savedSize === "sm" || savedSize === "md" || savedSize === "lg") {
+      document.documentElement.setAttribute("data-as-size", savedSize);
+    }
+    if (window.localStorage.getItem("as-hide-terms") === "true") {
+      document.documentElement.classList.add("as-hide-terms");
+    }
+    const savedVideoSize = window.localStorage.getItem("as-video-size");
+    if (savedVideoSize === "compact" || savedVideoSize === "body" || savedVideoSize === "wide") {
+      document.documentElement.setAttribute("data-as-video-size", savedVideoSize);
+    }
+  } catch (e) {}
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const root = document.documentElement;
+
+    // Sync active top-level navbar item to the current page section (Quarto defaults to Start here).
+    const navLinks = Array.from(document.querySelectorAll(".navbar .navbar-nav > .nav-item > .nav-link[href]"));
+    if (navLinks.length) {
+      const offsetMeta = document.querySelector('meta[name="quarto:offset"]');
+      const offsetHref = offsetMeta ? offsetMeta.getAttribute("content") || "./" : "./";
+      const siteRoot = new URL(offsetHref, window.location.href).pathname;
+      const rawPath = window.location.pathname;
+      const relPath =
+        rawPath + "/" === siteRoot
+          ? ""
+          : rawPath.startsWith(siteRoot)
+            ? rawPath.slice(siteRoot.length).replace(/^\/+/, "")
+            : rawPath.replace(/^\/+/, "");
+      const section = !relPath || relPath === "index.html" ? "start" : relPath.split("/")[0];
+
+      navLinks.forEach((link) => {
+        const linkPath = new URL(link.getAttribute("href"), window.location.href).pathname;
+        const linkRel = linkPath.startsWith(siteRoot)
+          ? linkPath.slice(siteRoot.length).replace(/^\/+/, "")
+          : linkPath.replace(/^\/+/, "");
+        const linkSection = linkRel.split("/")[0];
+        const isActive = linkSection === section;
+        link.classList.toggle("active", isActive);
+        if (isActive) {
+          link.setAttribute("aria-current", "page");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    }
+
+    function wireCollapsibleRail(opts) {
+      const rail = document.querySelector(opts.railSelector);
+      if (!rail) return;
+      if (opts.shouldMount && !opts.shouldMount(rail)) return;
+      if (document.querySelector("." + opts.reopenClass)) return;
+
+      const reopenBtn = document.createElement("button");
+      reopenBtn.type = "button";
+      reopenBtn.className = "as-edge-reopen " + opts.reopenClass;
+      reopenBtn.setAttribute("aria-label", opts.showLabel);
+      reopenBtn.title = opts.showLabel;
+      reopenBtn.innerHTML =
+        '<span class="as-edge-reopen-inner" aria-hidden="true">' +
+        '<i class="bi ' + opts.reopenIcon + '"></i>' +
+        '<span class="as-edge-label">' + opts.edgeLabel + '</span>' +
+        '</span>';
+
+      const edgeCloseBtn = document.createElement("button");
+      edgeCloseBtn.type = "button";
+      edgeCloseBtn.className = "as-edge-close " + opts.closeClass;
+      edgeCloseBtn.setAttribute("aria-label", opts.hideLabel);
+      edgeCloseBtn.title = opts.hideLabel;
+      edgeCloseBtn.innerHTML =
+        '<span class="as-edge-close-inner" aria-hidden="true">' +
+        '<span class="as-edge-close-grip"><i class="bi ' + opts.closeChevron + '"></i></span>' +
+        '</span>';
+
+      const sync = () => {
+        const collapsed = root.classList.contains(opts.stateClass);
+        document.body.classList.toggle(opts.stateClass, collapsed);
+        edgeCloseBtn.setAttribute("aria-expanded", String(!collapsed));
+        reopenBtn.setAttribute("aria-expanded", String(!collapsed));
+      };
+
+      const setCollapsed = (next, moveFocus) => {
+        root.classList.toggle(opts.stateClass, next);
+        try {
+          window.localStorage.setItem(opts.storageKey, String(next));
+        } catch (err) {}
+        sync();
+        if (moveFocus) {
+          (next ? reopenBtn : edgeCloseBtn).focus({ preventScroll: true });
+        }
+      };
+
+      edgeCloseBtn.addEventListener("click", () => setCollapsed(true, true));
+      reopenBtn.addEventListener("click", () => setCollapsed(false, true));
+
+      if (opts.mountHeader) {
+        opts.mountHeader(rail);
+      }
+      const railHost = document.getElementById("quarto-content") || document.body;
+      railHost.appendChild(edgeCloseBtn);
+      railHost.appendChild(reopenBtn);
+      sync();
+    }
+
+    // Left site sidebar toggle
+    wireCollapsibleRail({
+      railSelector: "#quarto-sidebar",
+      storageKey: "as-sidebar-collapsed",
+      stateClass: "as-sidebar-collapsed",
+      reopenClass: "as-edge-reopen-left",
+      closeClass: "as-edge-close-left",
+      closeChevron: "bi-chevron-compact-left",
+      reopenIcon: "bi-layout-sidebar",
+      edgeLabel: "Contents",
+      hideLabel: "Hide sidebar",
+      showLabel: "Open sidebar",
+      mountHeader: (rail) => {
+        const row = document.createElement("div");
+        row.className = "as-rail-header";
+        const label = document.createElement("span");
+        label.className = "as-rail-header-label";
+        label.textContent = "Contents";
+        row.appendChild(label);
+        rail.insertBefore(row, rail.firstChild);
+      },
+    });
+
+    // Right "On this page" TOC toggle
+    wireCollapsibleRail({
+      railSelector: "#quarto-margin-sidebar",
+      storageKey: "as-toc-collapsed",
+      stateClass: "as-toc-collapsed",
+      reopenClass: "as-edge-reopen-right",
+      closeClass: "as-edge-close-right",
+      closeChevron: "bi-chevron-compact-right",
+      reopenIcon: "bi-layout-sidebar-reverse",
+      edgeLabel: "On this page",
+      hideLabel: "Hide table of contents",
+      showLabel: "Open table of contents",
+      shouldMount: (rail) =>
+        !document.body.classList.contains("fullcontent") &&
+        Boolean(rail.querySelector("#TOC a")),
+    });
+
+    // Keep sticky sidebars, edge reopen tabs & anchor offsets synced with pinned header height.
+    const header = document.getElementById("quarto-header");
+    if (header) {
+      const updateHeaderHeight = () => {
+        const h = Math.ceil(header.getBoundingClientRect().height);
+        if (h > 0) {
+          root.style.setProperty("--as-header-h", h + "px");
+        }
+      };
+      updateHeaderHeight();
+      if (window.ResizeObserver) {
+        new window.ResizeObserver(updateHeaderHeight).observe(header);
+      } else {
+        window.addEventListener("resize", updateHeaderHeight);
+      }
+    }
+
+    // Contextual right-rail VIEW controls (only renders controls relevant to the current page).
+    const marginSidebar = document.getElementById("quarto-margin-sidebar");
+    if (marginSidebar && !document.body.classList.contains("fullcontent") && !marginSidebar.querySelector(".as-view-controls")) {
+      const section = document.createElement("section");
+      section.className = "as-view-controls";
+      section.setAttribute("aria-label", "Page view controls");
+
+      const heading = document.createElement("h2");
+      heading.className = "as-view-title";
+      heading.textContent = "View";
+      section.appendChild(heading);
+
+      const syncCallbacks = [];
+
+      function addSegmentedRow(labelText, options, getActive, onSelect) {
+        const row = document.createElement("div");
+        row.className = "as-view-row";
+
+        const label = document.createElement("span");
+        label.className = "as-view-label";
+        label.textContent = labelText;
+
+        const group = document.createElement("div");
+        group.className = "as-view-seg";
+        group.setAttribute("role", "group");
+        group.setAttribute("aria-label", labelText);
+
+        const buttons = options.map((opt) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "as-view-btn";
+          btn.textContent = opt.text;
+          btn.title = opt.title || opt.text;
+          btn.addEventListener("click", () => {
+            onSelect(opt.value);
+            syncAll();
+          });
+          group.appendChild(btn);
+          return { btn, value: opt.value };
+        });
+
+        const sync = () => {
+          const active = getActive();
+          buttons.forEach(({ btn, value }) => {
+            const isActive = active === value;
+            btn.classList.toggle("is-active", isActive);
+            btn.setAttribute("aria-pressed", String(isActive));
+          });
+        };
+
+        syncCallbacks.push(sync);
+        row.appendChild(label);
+        row.appendChild(group);
+        section.appendChild(row);
+      }
+
+      const syncAll = () => syncCallbacks.forEach((fn) => fn());
+
+      // 1. Site-wide reading text size
+      addSegmentedRow(
+        "Text",
+        [
+          { text: "A−", value: "sm", title: "Smaller reading text" },
+          { text: "A", value: "md", title: "Default reading text" },
+          { text: "A+", value: "lg", title: "Larger reading text" },
+        ],
+        () => root.getAttribute("data-as-size") || "md",
+        (val) => {
+          root.setAttribute("data-as-size", val);
+          try {
+            window.localStorage.setItem("as-text-size", val);
+          } catch (err) {}
+        }
+      );
+
+      // 2. Bulk video visibility (only when auteur-card video toggles exist)
+      const videoToggles = Array.from(document.querySelectorAll(".auteur-card .auteur-card-video-toggle"));
+      if (videoToggles.length) {
+        addSegmentedRow(
+          "Videos",
+          [
+            { text: "Show", value: "show", title: "Show all videos" },
+            { text: "Hide", value: "hide", title: "Hide all videos" },
+          ],
+          () => {
+            const collapsedCount = videoToggles.filter((b) =>
+              b.closest(".auteur-card")?.classList.contains("video-collapsed")
+            ).length;
+            if (collapsedCount === 0) return "show";
+            if (collapsedCount === videoToggles.length) return "hide";
+            return null;
+          },
+          (val) => {
+            const wantCollapsed = val === "hide";
+            videoToggles.forEach((b) => {
+              const isCollapsed = b.closest(".auteur-card")?.classList.contains("video-collapsed");
+              if (Boolean(isCollapsed) !== wantCollapsed) b.click();
+            });
+          }
+        );
+      }
+
+      // 2b. Force landscape auteur-card video frame size (click active button or ↺ to revert to authored default)
+      const landscapeCards = Array.from(document.querySelectorAll(".auteur-card:not(.is-portrait) .auteur-card-player"));
+      if (landscapeCards.length) {
+        const frameRow = document.createElement("div");
+        frameRow.className = "as-view-row";
+
+        const labelWrap = document.createElement("span");
+        labelWrap.className = "as-view-label-wrap";
+
+        const label = document.createElement("span");
+        label.className = "as-view-label";
+        label.textContent = "Frame";
+        labelWrap.appendChild(label);
+
+        const resetBtn = document.createElement("button");
+        resetBtn.type = "button";
+        resetBtn.className = "as-view-reset";
+        resetBtn.textContent = "↺";
+        resetBtn.title = "Reset to authored card sizes";
+        resetBtn.setAttribute("aria-label", "Reset video frame size to authored card default");
+        resetBtn.addEventListener("click", () => {
+          root.removeAttribute("data-as-video-size");
+          try {
+            window.localStorage.removeItem("as-video-size");
+          } catch (err) {}
+          syncAll();
+        });
+        labelWrap.appendChild(resetBtn);
+
+        const group = document.createElement("div");
+        group.className = "as-view-seg";
+        group.setAttribute("role", "group");
+        group.setAttribute("aria-label", "Video frame size");
+
+        const frameOpts = [
+          { text: "S", value: "compact", title: "Force compact video frames (520px); click again to reset" },
+          { text: "M", value: "body", title: "Force body-width video frames (720px); click again to reset" },
+          { text: "L", value: "wide", title: "Force wide breakout video frames (1000px); click again to reset" },
+        ];
+        const frameBtns = frameOpts.map((opt) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "as-view-btn";
+          btn.textContent = opt.text;
+          btn.title = opt.title;
+          btn.addEventListener("click", () => {
+            const current = root.getAttribute("data-as-video-size");
+            if (current === opt.value) {
+              root.removeAttribute("data-as-video-size");
+              try {
+                window.localStorage.removeItem("as-video-size");
+              } catch (err) {}
+            } else {
+              root.setAttribute("data-as-video-size", opt.value);
+              try {
+                window.localStorage.setItem("as-video-size", opt.value);
+              } catch (err) {}
+            }
+            syncAll();
+          });
+          group.appendChild(btn);
+          return { btn, value: opt.value };
+        });
+
+        const syncFrame = () => {
+          const active = root.getAttribute("data-as-video-size");
+          resetBtn.hidden = !active;
+          frameBtns.forEach(({ btn, value }) => {
+            const isActive = active === value;
+            btn.classList.toggle("is-active", isActive);
+            btn.setAttribute("aria-pressed", String(isActive));
+          });
+        };
+
+        syncCallbacks.push(syncFrame);
+        frameRow.appendChild(labelWrap);
+        frameRow.appendChild(group);
+        section.appendChild(frameRow);
+      }
+
+      // 3. Bulk script expand/collapse (only when auteur-card script toggles exist)
+      const scriptToggles = Array.from(document.querySelectorAll(".auteur-card .auteur-card-script-toggle"));
+      if (scriptToggles.length) {
+        addSegmentedRow(
+          "Scripts",
+          [
+            { text: "Show", value: "show", title: "Expand all scripts" },
+            { text: "Hide", value: "hide", title: "Collapse all scripts" },
+          ],
+          () => {
+            const collapsedCount = scriptToggles.filter((b) =>
+              b.closest(".auteur-card")?.classList.contains("script-collapsed")
+            ).length;
+            if (collapsedCount === 0) return "show";
+            if (collapsedCount === scriptToggles.length) return "hide";
+            return null;
+          },
+          (val) => {
+            const wantCollapsed = val === "hide";
+            scriptToggles.forEach((b) => {
+              const isCollapsed = b.closest(".auteur-card")?.classList.contains("script-collapsed");
+              if (Boolean(isCollapsed) !== wantCollapsed) b.click();
+            });
+          }
+        );
+      }
+
+      // 4. Bulk script format: Visual / Plain (auteur-card + standalone viewer blocks)
+      const viewButtons = Array.from(
+        document.querySelectorAll(".auteur-card .auteur-card-view-toggle, .auteur-canvas-wrapper .auteur-toggle-btn")
+      );
+      if (viewButtons.length) {
+        const isPlain = (btn) =>
+          (btn.closest(".auteur-card") || btn.closest(".auteur-canvas-wrapper"))?.classList.contains("plain-mode");
+        addSegmentedRow(
+          "Format",
+          [
+            { text: "Visual", value: "visual", title: "Show styled visual script" },
+            { text: "Plain", value: "plain", title: "Show plain-text script" },
+          ],
+          () => {
+            const plainCount = viewButtons.filter(isPlain).length;
+            if (plainCount === 0) return "visual";
+            if (plainCount === viewButtons.length) return "plain";
+            return null;
+          },
+          (val) => {
+            const wantPlain = val === "plain";
+            viewButtons.forEach((b) => {
+              if (Boolean(isPlain(b)) !== wantPlain) b.click();
+            });
+          }
+        );
+      }
+
+      // 5. Bulk collapsible callouts (only when collapsible callouts exist)
+      const calloutPanels = Array.from(document.querySelectorAll(".callout .callout-collapse.collapse"));
+      if (calloutPanels.length) {
+        const setCalloutOpen = (el, open) => {
+          if (window.bootstrap && window.bootstrap.Collapse) {
+            const inst = window.bootstrap.Collapse.getOrCreateInstance(el, { toggle: false });
+            if (open) inst.show();
+            else inst.hide();
+          } else {
+            el.classList.toggle("show", open);
+          }
+        };
+        addSegmentedRow(
+          "Callouts",
+          [
+            { text: "Open", value: "open", title: "Expand all collapsible callouts" },
+            { text: "Close", value: "close", title: "Collapse all collapsible callouts" },
+          ],
+          () => {
+            const openCount = calloutPanels.filter((el) => el.classList.contains("show")).length;
+            if (openCount === calloutPanels.length) return "open";
+            if (openCount === 0) return "close";
+            return null;
+          },
+          (val) => {
+            const wantOpen = val === "open";
+            calloutPanels.forEach((el) => setCalloutOpen(el, wantOpen));
+          }
+        );
+
+        calloutPanels.forEach((el) => {
+          el.addEventListener("shown.bs.collapse", syncAll);
+          el.addEventListener("hidden.bs.collapse", syncAll);
+        });
+      }
+
+      // 6. Inline glossary terms toggle (when interactive study terms or book glossary markers exist)
+      if (document.querySelector(".glossary-term, .glossary-ref")) {
+        addSegmentedRow(
+          "Terms",
+          [
+            { text: "Show", value: "show", title: "Show inline glossary indicators" },
+            { text: "Hide", value: "hide", title: "Hide inline glossary underlines and popovers" },
+          ],
+          () => (root.classList.contains("as-hide-terms") ? "hide" : "show"),
+          (val) => {
+            const hide = val === "hide";
+            root.classList.toggle("as-hide-terms", hide);
+            try {
+              window.localStorage.setItem("as-hide-terms", String(hide));
+            } catch (err) {}
+            window.dispatchEvent(new CustomEvent("as-terms-visibility-change", { detail: { hidden: hide } }));
+          }
+        );
+      }
+
+      // Keep VIEW toggles synced when users click individual card buttons directly.
+      document.addEventListener("click", (e) => {
+        if (
+          e.target.closest(".auteur-card-video-toggle, .auteur-card-script-toggle, .auteur-card-view-toggle, .auteur-toggle-btn")
+        ) {
+          requestAnimationFrame(syncAll);
+        }
+      });
+
+      marginSidebar.appendChild(section);
+      syncAll();
+    }
+
+    // Clamp floating Back to top pill cleanly above the footer border when scrolled to the bottom.
+    const footerEl = document.querySelector("footer.footer");
+    const backToTopEl = document.getElementById("quarto-back-to-top");
+    if (footerEl && backToTopEl) {
+      let bttRaf = 0;
+      let lastBttBottom = -1;
+      const updateBackToTopOffset = () => {
+        bttRaf = 0;
+        const footerRect = footerEl.getBoundingClientRect();
+        const visibleFooter = Math.max(0, window.innerHeight - footerRect.top);
+        const minBottom = 24; // 1.5rem default
+        const nextBottom = visibleFooter > 0 ? Math.max(minBottom, Math.round(visibleFooter + 12)) : minBottom;
+        if (nextBottom !== lastBttBottom) {
+          lastBttBottom = nextBottom;
+          root.style.setProperty("--as-btt-bottom", nextBottom + "px");
+        }
+      };
+      const scheduleBackToTop = () => {
+        if (!bttRaf) bttRaf = window.requestAnimationFrame(updateBackToTopOffset);
+      };
+      window.addEventListener("scroll", scheduleBackToTop, { passive: true });
+      window.addEventListener("resize", scheduleBackToTop, { passive: true });
+      window.addEventListener("load", scheduleBackToTop, { passive: true });
+      updateBackToTopOffset();
+    }
+
+    // Surface the "/" keyboard shortcut cleanly on the navbar Search icon button.
+    const applySearchShortcutHint = () => {
+      const btn = document.querySelector("#quarto-search .aa-DetachedSearchButton");
+      if (!btn) return false;
+      btn.setAttribute("title", "Search (/)");
+      btn.setAttribute("aria-label", "Search (press /)");
+      return true;
+    };
+    if (!applySearchShortcutHint()) {
+      const searchHost = document.getElementById("quarto-search");
+      if (searchHost && typeof MutationObserver !== "undefined") {
+        const obs = new MutationObserver(() => {
+          if (applySearchShortcutHint()) obs.disconnect();
+        });
+        obs.observe(searchHost, { childList: true, subtree: true });
+      }
+    }
+  });
+})();
+</script>

@@ -11,5 +11,3 @@ contributes:
     html:
       css:
         - glossary.css
-      scripts:
-        - glossary.js

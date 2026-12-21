@@ -31,10 +31,10 @@ Compare the first two cues of [*Museum Heist*](../../scripts/museum-heist.qmd#au
 
 `S1.1` carries the opening camera into the timeline. `S1.2` spends the physical preparation in the photograph. Notice how much less we would know about *lowers* if the binoculars had simply been listed in Wardrobe.
 
-{{< auteur-card museum-heist select="OPENING,EXECUTION[4.4]" subtitle="Opening geometry vs. the reveal" caption="Compare the opening crouch framing (bench just off frame-right) with the pullback reveal at `S4.4`." anchor="auteur-1-S1.1" >}}
+{{< auteur-card museum-heist select="OPENING,EXECUTION[4.4]" cues="Opening@0.0-0.6, S4.4 Pullback@8.0-8.7, Bench reveal@8.7-9.6" subtitle="Opening geometry vs. the reveal" caption="Compare the opening crouch framing (bench just off frame-right) with the pullback reveal at `S4.4`." anchor="auteur-1-S1.1" >}}
 
 Now jump to [`S4.4`](../../scripts/museum-heist.qmd#auteur-1-S4.4). The camera can discover Robert because the world was bigger than the first picture. To try a different reveal, compare [what the frame includes](../../craft/directing.qmd#sec-camera) with [what stays true in the room](logic.qmd).
 
 ## An inherited image {#sec-inherited}
 
-A continuation can start from the final image of a prior clip. [*Under the Glass*, Part 2](../../scripts/under-the-glass.qmd#part-2) uses a continuity section and goes straight into the action without a separate Opening. See [scene continuation](../../workflows/continuation.qmd).
+A continuation can start from the final image of a prior clip. [*Under the Glass*, Part 2](../../scripts/under-the-glass.qmd#part-2) uses a continuity section and goes straight into the action without a separate Opening. See [scene continuation](../../craft/workflows/continuation.qmd).

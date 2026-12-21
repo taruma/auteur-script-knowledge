@@ -1,0 +1,82 @@
+/*-- scss:defaults --*/
+
+// Warm Paper + Graphite Ink + Muted Terracotta (Modern Digital Textbook)
+$body-bg: #faf9f6;
+$body-color: #1f1f1c;
+$body-secondary-color: #5e5b54;
+$body-tertiary-bg: #f3f1eb;
+
+$primary: #9e3a20;
+$secondary: #5e5b54;
+$success: #2f6b52;
+$warning: #b4781f;
+$danger: #7c2b16;
+$info: #4b5563;
+
+$link-color: #9e3a20;
+$link-hover-color: #7c2b16;
+$link-decoration: none;
+
+$border-color: #e5e0d5;
+$headings-color: #1a1917;
+$headings-font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+$headings-font-weight: 500;
+$font-family-sans-serif: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+$font-family-monospace: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+$navbar-bg: rgba(250, 249, 246, 0.92);
+$navbar-fg: #1f1f1c;
+$navbar-hl: #9e3a20;
+$navbar-light-color: #4a4741;
+$navbar-light-hover-color: #9e3a20;
+$navbar-light-active-color: #1f1f1c;
+
+$sidebar-bg: #f6f4ee;
+$sidebar-fg: #2c2a26;
+$sidebar-hl: #9e3a20;
+
+$footer-bg: #faf9f6;
+$footer-fg: #5e5b54;
+
+$code-bg: #f1eee7;
+$code-color: #7c2b16;
+$code-block-bg: #f4f1ea;
+$code-block-border-left: false;
+
+$toc-color: #5e5b54;
+$toc-active-border: #9e3a20;
+
+$callout-border-width: 3px;
+$callout-color-note: #5e5b54;
+$callout-color-tip: #2f6b52;
+$callout-color-important: #9e3a20;
+$callout-color-warning: #b4781f;
+
+$border-radius: 0.375rem;
+$border-radius-lg: 0.5rem;
+$enable-shadows: false;
+
+/*-- scss:rules --*/
+
+:root {
+  --as-bg: #faf9f6;
+  --as-bg-wash:
+    radial-gradient(860px 440px at 78% 0px, rgba(158, 58, 32, 0.052), transparent 72%),
+    radial-gradient(620px 340px at 30% 0px, rgba(180, 120, 31, 0.04), transparent 70%);
+  --as-bg-grain: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+PGZpbHRlciBpZD0ibiI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9IjAuODIiIG51bU9jdGF2ZXM9IjMiIHN0aXRjaFRpbGVzPSJzdGl0Y2giLz48ZmVDb2xvck1hdHJpeCB0eXBlPSJtYXRyaXgiIHZhbHVlcz0iMCAwIDAgMCAwLjEyIDAgMCAwIDAgMC4xMCAwIDAgMCAwIDAuMDggMC4xMTUgMCAwIDAgLTAuMDMyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjIwMCIgaGVpZ2h0PSIyMDAiIGZpbHRlcj0idXJsKCNuKSIvPjwvc3ZnPg==");
+  --as-sidebar-bg: #{$sidebar-bg};
+  --as-surface: #f4f1ea;
+  --as-surface-elevated: #ffffff;
+  --as-border: #e5e0d5;
+  --as-border-strong: #d4cdc0;
+  --as-ink: #1f1f1c;
+  --as-ink-secondary: #4a4741;
+  --as-muted: #5e5b54;
+  --as-accent: #9e3a20;
+  --as-accent-hover: #7c2b16;
+  --as-accent-soft: rgba(158, 58, 32, 0.08);
+  --as-accent-border: rgba(158, 58, 32, 0.28);
+  --as-font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --as-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --as-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}

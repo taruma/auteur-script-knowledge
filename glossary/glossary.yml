@@ -9,7 +9,7 @@
 auteur_script:
   term: "Auteur Script"
   category: "staging"
-  brief: "A human-readable, machine-parseable language for expressing, preserving and manipulating cinematic intent."
+  brief: "A human-readable, structurally parseable plain-text language for expressing, preserving, and editing cinematic intent."
   detail: "The script holds the idea. A creator can visualize, edit and evaluate it across different performances or renders."
 
 film_crew_model:
@@ -75,6 +75,12 @@ block_execution:
   brief: "The Macro-Block containing the written timeline."
   detail: "Each nonempty line is a Macro-State. Its cues can change the view, the action, or what the audience hears."
 
+macro_block:
+  term: "Macro-Block"
+  category: "staging"
+  brief: "A document section introduced by a standalone header such as `[LOGIC]`."
+  detail: "In Execution, square brackets label inline instructions instead."
+
 # -----------------------------------------------------------------------------
 # 2. State Mathematics & Timeline (category: "math")
 # -----------------------------------------------------------------------------
@@ -130,7 +136,7 @@ core_triad:
   term: "The Core Triad"
   category: "math"
   brief: "Three conceptual families by perspective and role: Camera (Frame & View), Action (World & Event), and Audio (Sound)."
-  detail: "Specialized forms (`[BLOCK]`, `[LIGHT]`, `[STATE IN]`/`[STATE OUT]`) and conventional open `tier2` tags group under Camera or Action; Audio splits into dialogue, Foley and score. Visible text (`【 】`), editing and time, and story/intent sit outside the Triad."
+  detail: "Specialized forms (`[BLOCK]`, `[LIGHT]`, `[STATE IN]`/`[STATE OUT]`) and open uppercase extension tags group mostly under Camera or Action; Audio splits into dialogue, Foley and score. Visible text (`【 】`), editing/transition tags such as `[TRANS]`, timestamps, and story/intent sit outside the Triad."
 
 # -----------------------------------------------------------------------------
 # 3. Directorial Craft & Continuity (category: "craft")
@@ -186,11 +192,9 @@ diagnostic_ledger:
   brief: "A record of what was intended, observed and worth testing again."
   detail: "It helps locate a discrepancy. A single comparison usually cannot establish its cause."
 
-macro_block:
-  term: "Macro-Block"
-  category: "staging"
-  brief: "A document section introduced by a standalone header such as `[LOGIC]`."
-  detail: "In Execution, square brackets label inline instructions instead."
+# -----------------------------------------------------------------------------
+# 4. Reading and editing (category: "editing")
+# -----------------------------------------------------------------------------
 
 camera_slot:
   term: "Camera slot"
@@ -207,14 +211,14 @@ scene_topology:
 reference_binding:
   term: "Reference binding"
   category: "editing"
-  brief: "A link in Staging between an asset and its role."
-  detail: "A name can carry the identity into Execution without repeating the asset identifier."
+  brief: "A link in Staging between an asset handle (such as `@image1` or `@audio1`) and its role."
+  detail: "A name or `(reference: @TOKEN)` annotation carries the identity into Execution without repeating the asset identifier."
 
 token_mapping:
   term: "Token mapping"
   category: "editing"
-  brief: "A short name assigned to a description in the lookbook."
-  detail: "Each later use refers back to its definition."
+  brief: "A short name assigned to a lookbook description using `Description -> TOKEN`."
+  detail: "Each later use refers back to its definition in `[AESTHETIC]`."
 
 inline_dimension:
   term: "Inline dimension"
@@ -231,8 +235,8 @@ selective_omission:
 tagless:
   term: "Tagless export"
   category: "editing"
-  brief: "An abbreviated reading copy with inline Execution tags removed."
-  detail: "Instructions keep their bodies. Bare camera selections can disappear."
+  brief: "An abbreviated reading copy with inline bracketed Execution tags removed."
+  detail: "Instructions keep their bodies and timestamp cues are preserved. Empty bare camera selections are dropped so lines do not start with a dangling `->`."
 
 extraction:
   term: "Dimension extraction"
@@ -249,14 +253,14 @@ foley:
 score:
   term: "Score"
   category: "editing"
-  brief: "An optional music cue written as `(score)`."
-  detail: "It occupies its own Sub-State. Parentheses on a vocal line describe delivery or an extension."
+  brief: "An optional music cue written as `(music description)`."
+  detail: "It occupies its own Sub-State. Parentheses on a vocal line describe delivery or an extension instead."
 
 dialogue:
   term: "Vocal performance"
   category: "editing"
-  brief: "Words in braces following a speaker and `says`, `sings` or `raps`."
-  detail: "Optional language and delivery information belongs before the braces."
+  brief: "Words in curly braces `{ }` (never quotes) following a speaker and lowercase `says`, `sings` or `raps`."
+  detail: "Optional language, extensions such as `(O.S.)` or `(V.O.)`, and delivery descriptors belong before the braces."
 
 onscreen_text:
   term: "On-screen text"

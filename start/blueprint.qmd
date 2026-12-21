@@ -163,7 +163,7 @@ Mark says in English (urgent stage whisper) {Are you there?} -> [CAM 01] PULLING
 
 Mark asks the question. The camera pulls back. Robert has been sitting only three paces away. Reveal the bench before the question and the audience knows something Mark doesn't. Reveal it after and we share the surprise. I can try both timings without rewriting a word of dialogue.
 
-{{< auteur-card museum-heist select="EXECUTION[3,4.3-7]" subtitle="Silence before the reveal" caption="Watch the silence in `S3` and the pullback reveal of Robert on the bench at `S4.3–S4.7`." anchor="auteur-1-S4.3" >}}
+{{< auteur-card museum-heist select="EXECUTION[3,4.3-7]" cues="S3 Peek@5.7-6.1, S3.3 Silence@6.1-7.3, S4.3@7.5-8.0, S4.4 Reveal@8.0-9.0, S4.6 Copy@9.0-9.5, S4.7 Sip@9.5-10.0" subtitle="Silence before the reveal" caption="Watch the silence in `S3` and the pullback reveal of Robert on the bench at `S4.3–S4.7`." anchor="auteur-1-S4.3" >}}
 
 A Macro-State is one nonempty Execution line. Each [Sub-State]{term="sub_state"} is a unit within it. The [arrow]{term="chaining_operator"} gives me an order to read. A camera movement can continue while somebody speaks. Words like *during* and *after* tell the reader when the distinction matters.
 
@@ -189,7 +189,7 @@ I could have written all of that in one paragraph. I would still have had to mak
 
 A [Sub-State Tag]{term="sub_state_tag"} also gives a program something specific to find. Speech has braces, a physical sound has angle brackets, and a score has parentheses. An assistant can pull out those sounds for me without first deciding which sentences in a paragraph are about sound. Whether the silence is funny is still a question for whoever is directing.
 
-[Try the edit yourself](../start/edit.qmd#sec-try). There’s another instruction in the next line that makes this a little more interesting.
+[Try the edit yourself](edit.qmd#sec-try). There’s another instruction in the next line that makes this a little more interesting.
 
 ## Directing the Frame {#sec-directorial-craft}
 
@@ -267,4 +267,4 @@ Try it on a scene you can already picture. Change one decision. Read it again. W
 
 ## Reading Roadmap {#sec-next-steps}
 
-[Write your first scene](../start/first-scene.qmd), look up a term in the [Glossary](../glossary/index.qmd), or explore [document structure](../language/document-structure.qmd).
+[Write your first scene](first-scene.qmd), look up a term in the [Glossary](../glossary/index.qmd), or explore [document structure](../language/document-structure.qmd).

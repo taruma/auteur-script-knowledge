@@ -21,15 +21,17 @@ include-after-body:
   <div><span class="eval-meta-label">Status</span><span class="eval-meta-val">Published · Rev 1.2</span></div>
 </div>
 <p class="eval-disclosure"><strong>Disclosure:</strong> Videos were generated through <strong>OpenArt</strong> using free credits provided under the <strong>OpenArt Creative Partner Program</strong>. All evaluation and analysis (<strong>Gemini Helium (high)</strong> via Antigravity and <strong>Gemini Decision 2</strong>) used the author's own resources on a <strong>Gemini AI Pro</strong> subscription.</p>
-
-<div class="eval-abstract">
-  <span class="eval-abstract-label">Abstract</span>
-  <p>This study evaluates three consecutive <code>30.08s</code> renders of <em>Grocery Run</em> — a deadpan parking-lot dialogue scene written in Auteur Script — in chronological order (<code>test-01 → test-02 → test-03</code>; <code>n = 1</code> per configuration). Each compressed clip was reviewed blindly by an isolated <strong>Gemini Helium (high)</strong> agent via Antigravity, then reconciled with ScriptFlow's automated <strong>Gemini Decision 2</strong> (<code>cinema_v1</code>, <code>high</code> video) reports across <code>431</code> active checks.</p>
-  <p>Automated pass rates rise from <code>55.7%</code> (<code>test-01</code>) to <code>75.0%</code> (<code>test-02</code>), then dip to <code>66.2%</code> (<code>test-03</code>), driven by two recurring failures: <strong>portrait-outerwear bleed</strong> on <code>Seedance 2.5 480p</code> even with <code>[REFERENCES]</code> (<code>test-03</code>, Robert <code>12.0%</code>), and a <strong>sub-second pose-to-word breakdown</strong> inside <code>CAM 07</code> where <code>"Camera."</code> disappears in both <code>test-02</code> and <code>test-03</code>. Because model, resolution, and script changed together, these results do <strong>not</strong> prove causal prompt effects. The practical takeaways are direct: shoot dense gag montages like <code>CAM 07</code> as standalone <code>3–5s</code> inserts instead of re-rolling <code>30s</code> takes, and for daily take selection, <strong>Gemini Decision 2 plus your own eyes is enough</strong> — reserve blind <strong>Gemini Helium (high)</strong> for ambiguous scores (<code>test-02</code>) or auditing the automated rubric.</p>
-</div>
 ```
 
-::: {.column-page}
+::: {.eval-abstract}
+[Abstract]{.eval-abstract-label}
+
+This study evaluates three consecutive $30.08\,\text{s}$ renders of *Grocery Run* — a deadpan parking-lot dialogue scene written in Auteur Script — in chronological order ($\text{test-01} \to \text{test-02} \to \text{test-03}$; $n = 1$ per configuration). Each compressed clip was reviewed blindly by an isolated **Gemini Helium (high)** agent via Antigravity, then reconciled with ScriptFlow's automated **Gemini Decision 2** (`cinema_v1`, high-resolution video) reports across $431$ active checks.
+
+Automated pass rates rise from $55.7\%$ (test-01) to $75.0\%$ (test-02), then dip to $66.2\%$ (test-03), driven by two recurring failures: **portrait-outerwear bleed** on Seedance 2.5 ($480\text{p}$) even with `[REFERENCES]` (test-03, Robert: $12.0\%$), and a **sub-second pose-to-word breakdown** inside `CAM 07` where *"Camera."* disappears in both test-02 and test-03. Because model, resolution, and script changed together, these results do **not** prove causal prompt effects. The practical takeaways are direct: shoot dense gag montages like `CAM 07` as standalone $3\text{–}5\,\text{s}$ inserts instead of re-rolling $30\,\text{s}$ takes, and for daily take selection, **Gemini Decision 2 plus your own eyes is enough** — reserve blind **Gemini Helium (high)** for ambiguous scores (test-02) or auditing the automated rubric.
+:::
+
+::: {.eval-wide}
 ```{=html}
 <div class="eval-trio-grid" aria-label="Side-by-side comparison of all three Grocery Run test renders">
   <div class="eval-trio-card">
@@ -148,7 +150,7 @@ Canonical portrait reference inputs for all three runs (sourced read-only from t
 
 @tbl-snapshot summarizes run provenance and headline verdicts in chronological order (`test-01 → test-02 → test-03`) before we unpack our evaluation method in @sec-method.
 
-::: {.column-page}
+::: {.eval-wide}
 
 ::: {#tbl-snapshot}
 
@@ -358,7 +360,7 @@ Minor prompt edits are easy to misremember after several test renders. Below we 
 
 @tbl-diff records every structural and prose shift across the three scripts. Notice a crucial surprise: **`test-02` and `test-03` are nearly identical** — all [Staging]{term="phase_staging"} blocks, every spoken word, every `CAM 07` pose cue, and the entire trunk finale stayed verbatim unchanged.
 
-::: {.column-page}
+::: {.eval-wide}
 
 ::: {#tbl-diff}
 
@@ -375,7 +377,7 @@ Minor prompt edits are easy to misremember after several test renders. Below we 
 | **Glasses nudge (`CAM 06`)** | Right hand holding key fob | **Free left hand** index knuckle | **Identical to `test-02`** |
 | **`CAM 08` trunk angle** | Exterior rear-left corner MWS | **Inside-trunk rising-hatch reveal** | **Identical to `test-02`** |
 
-Exact three-way structural and textual comparison (see [Document structure](../../language/document-structure.qmd) and [Reference assets](../../workflows/reference-assets.qmd) for block rules).
+Exact three-way structural and textual comparison (see [Document structure](../../language/document-structure.qmd) and [Reference assets](../../craft/workflows/reference-assets.qmd) for block rules).
 :::
 
 :::
@@ -427,6 +429,7 @@ Each subsection below follows the same linear rhythm: watch the clip (expand **S
     subtitle="Baseline draft · Seedance 2.5 480p · 12 MS · 61 words · No [REFERENCES]"
     caption="Both portraits bleed outerwear, trousers swap after S1, Robert nudges his glasses with a middle finger (00:16.5), and the final word garbles as 'first grady'."
     video="open"
+    size="wide"
     script="collapsed"
     badge="false" >}}
 
@@ -459,6 +462,7 @@ During `S8` (`00:16.5`), nudging glasses *with the fob-holding right hand* creat
     subtitle="Expanded draft · Seedance 2.6 720p · 16 MS · 57 words · [REFERENCES] + @audio1/2"
     caption="Cleanest outfits, blank carton, handedness, and trunk match-cut — but drops 'Camera.', fires 'Action!' first, puts the L-frame on 'Sound!', and spills 'Three.' O.S. over Robert."
     video="open"
+    size="wide"
     script="collapsed"
     badge="false" >}}
 
@@ -491,6 +495,7 @@ The highlight is the ending: the double key-fob chirp match-cuts seamlessly into
     subtitle="Simplified follow-up · Seedance 2.5 480p · 14 MS · 57 words · [REFERENCES] + @audio1/2"
     caption="Identical dialogue and CAM 07 text to test-02, back on 2.5 480p: Mark stays mostly clean (cap swap), Robert reverts 100% to portrait outerwear, 'Camera.' vanishes again, and the carton becomes a bakery box."
     video="open"
+    size="wide"
     script="collapsed"
     badge="false" >}}
 
@@ -518,7 +523,7 @@ Three aligned plates capture the decisive moments across all three runs: wardrob
 
 @fig-wardrobe-props contrasts establishing two-shots (`CAM 05`, top row) against trunk-loading hero props (`CAM 08`, bottom row) — compare the coats in `test-01` and `test-03` directly against the input portraits in @fig-inputs. Notice that even in `test-02`, where every scripted surface stays pristine and blank, parked sedans still display real brand emblems — showing how strongly real-world vehicle [latent priors]{term="latent_priors"} resist blanking.
 
-::: {.column-page}
+::: {.eval-wide}
 
 ::: {#fig-wardrobe-props .eval-plate}
 ![Six-panel grid comparing test-01, test-02, and test-03 at CAM 05 establishing two-shots and CAM 08 ending prop frames.](assets/grocery-run/comparison-wardrobe-props.jpg)
@@ -532,7 +537,7 @@ Establishing wardrobe (`CAM 05`, top row) and trunk-loading hero props (`CAM 08`
 
 @fig-cam07 lines up the comedic centerpiece. Comparing Row 1 against Rows 2 and 3 exposes the central puzzle of this study: **two different model/resolution tiers (`2.6 720p` and `2.5 480p`) both dropped `"Camera."` when given the expanded `CAM 07` wording.**
 
-::: {.column-page}
+::: {.eval-wide}
 
 ::: {#fig-cam07 .eval-plate}
 ![Nine-panel comparison grid showing the CAM 07 pose sequence across test-01, test-02, and test-03.](assets/grocery-run/comparison-cam07-poses.jpg)
@@ -546,7 +551,7 @@ The `CAM 07` pose sequence (`Camera / Action / Sound`). Row 1 (`test-01`) hits a
 
 Not every defect is a model ceiling. @fig-glasses shows one edit that worked cleanly across runs: separating a facial gesture from a held prop removed the unintended middle finger completely (compare `test-01` against `test-02` and `test-03`).
 
-::: {.column-page}
+::: {.eval-wide}
 
 ::: {#fig-glasses .eval-plate}
 ![Three-panel comparison of Robert adjusting his glasses in test-01, test-02, and test-03.](assets/grocery-run/comparison-glasses-nudge.jpg)
@@ -1323,7 +1328,7 @@ Returning to the motivating question — *did drift come from dialogue length, s
 
 @tbl-causes ranks every candidate explanation across all three runs.
 
-::: {.column-page}
+::: {.eval-wide}
 
 ::: {#tbl-causes}
 
@@ -1357,7 +1362,7 @@ Human review of every single take does not scale, yet automated screening alone 
 
 @fig-framework shows how deterministic linting, cheap calibrated screening, selective blind review, and human direction fit together without wasting compute or attention.
 
-::: {.column-page}
+::: {.eval-wide}
 
 ```{mermaid}
 %%| label: fig-framework
@@ -1467,4 +1472,4 @@ Sanitized evaluation provenance ledger. Structured source data lives in `researc
 
 : Revision history for this study. {tbl-colwidths="[15, 11, 74]"}
 
-**Related pages:** [Research overview](../overview.qmd) · [Auteur Script RFC (v0.4.0)](../auteur-script-rfc.qmd) · [Document structure](../../language/document-structure.qmd) · [Execution](../../language/macro-blocks/execution.qmd) · [Camera](../../language/sub-states/camera.qmd) · [Reference assets](../../workflows/reference-assets.qmd) · [Script Supervisor](../../craft/script-supervisor.qmd)
+**Related pages:** [Research overview](../overview.qmd) · [Auteur Script RFC (v0.4.0)](../specs/auteur-script-rfc.qmd) · [Document structure](../../language/document-structure.qmd) · [Execution](../../language/macro-blocks/execution.qmd) · [Camera](../../language/sub-states/camera.qmd) · [Reference assets](../../craft/workflows/reference-assets.qmd) · [Script Supervisor](../../craft/script-supervisor.qmd)

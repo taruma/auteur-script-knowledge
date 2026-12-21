@@ -6,8 +6,13 @@ subtitle: "A quick guide to framework terminology."
 This glossary lists the core terminology and notation used throughout Auteur Script. Each card provides a concise definition and its practical usage, linking directly to the guides where it is explained in depth.
 
 ::: {.callout-note appearance="simple"}
-### Interactive Reading Across the Documentation
-Hover or tap a highlighted term in any guide to see a short definition. Follow the links here to read the term in context.
+### Reading Glossary Terms Across the Site
+Learning guides mark defined terms with a small `°` marker and muted dotted underline (non-clickable, hover for a brief hint) — visually distinct from terracotta clickable links. Standalone studies and essays under [Research](../research/overview.qmd) use a terracotta dotted underline for quick in-place popovers. Toggle markers anytime under **View → Terms**.
+:::
+
+::: {.glossary-legend}
+[[]{.glossary-legend-swatch} Referenced in documents (solid bar + count)]{.glossary-legend-item}
+[[]{.glossary-legend-swatch .is-unref} Not referenced across documents (dashed bar)]{.glossary-legend-item}
 :::
 
 ---
@@ -22,7 +27,7 @@ Hover or tap a highlighted term in any guide to see a short definition. Follow t
 
 ## 2. State Mathematics & Timeline {#sec-glossary-math}
 
-*Ways of thinking through a change and pointing to it on the page. [Follow the museum reveal](../foundations/blueprint.qmd#sec-timeline-decomposition).*
+*Ways of thinking through a change and pointing to it on the page. [Follow the museum reveal](../start/blueprint.qmd#sec-timeline-decomposition).*
 
 {{< glossary-entries category="math" >}}
 
@@ -34,9 +39,11 @@ Hover or tap a highlighted term in any guide to see a short definition. Follow t
 
 {{< glossary-entries category="craft" >}}
 
+---
+
 ## 4. Reading and editing {#sec-glossary-editing}
 
-*The difference between the instructions you keep and the versions you share. [Inspect the consequences of an edit](../workflows/editing.qmd#sec-left-behind).*
+*The difference between the instructions you keep and the versions you share. [Inspect the consequences of an edit](../craft/workflows/editing.qmd#sec-left-behind).*
 
 {{< glossary-entries category="editing" >}}
 
@@ -44,5 +51,5 @@ Hover or tap a highlighted term in any guide to see a short definition. Follow t
 
 ::: {.callout-tip appearance="simple"}
 ### Exploring the Foundations
-To see how these concepts integrate into an end-to-end directorial workflow, start with [The Auteur Script Blueprint](../foundations/blueprint.qmd) or explore current examples in [Reference Scripts](../scripts/overview.qmd).
+To see how these concepts integrate into an end-to-end directorial workflow, start with [The Auteur Script Blueprint](../start/blueprint.qmd) or explore current examples in [Reference Scripts](../scripts/overview.qmd).
 :::

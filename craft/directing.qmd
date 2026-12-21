@@ -22,7 +22,7 @@ Try this with the [museum reveal](../scripts/museum-heist.qmd#auteur-1-S4.3). Re
 
 The third reading gives the camera a very particular job. The joke needs the space between the performers. If the point of the scene were the flatness of the reply, an isolated close-up might serve it beautifully.
 
-{{< auteur-card museum-heist select="EXECUTION[4.3-7]" subtitle="The reveal behind the question" caption="Watch the pullback and arc right (`S4.4`) expose the distance between Mark and Robert on the bench." anchor="auteur-1-S4.3" >}}
+{{< auteur-card museum-heist select="EXECUTION[4.3-7]" cues="S4.3@7.5-8.0, S4.4 Pullback@8.0-8.7, S4.5 Reveal@8.7-9.0, S4.6 Copy@9.0-9.5, S4.7 Sip@9.5-10.0" subtitle="The reveal behind the question" caption="Watch the pullback and arc right (`S4.4`) expose the distance between Mark and Robert on the bench." anchor="auteur-1-S4.3" >}}
 
 When you’re tempted to add a movement, draw the first and last pictures. Circle the thing you learn in the second one. If you can’t find it, try holding the first picture and watching what the actors do instead. An unmotivated drift can also be a deliberate way to make a quiet scene uneasy.
 
@@ -58,7 +58,7 @@ Use a visible change when the emotion is hard to read. Allow a sustained gesture
 
 I find it much easier to write *Mark is embarrassed* than to decide what to do with his hands. Try playing the second line of *Halfway Up*.
 
-{{< auteur-card halfway-up select="EXECUTION[2.2-7]" subtitle="Playable action over adjectives" caption="Watch Mark’s cough into his wrist (`S2.2–S2.7`), then compare with his off-screen inhale (`S8.4–S8.6`) later in the climb." anchor="auteur-1-S2.2" script="open" >}}
+{{< auteur-card halfway-up select="EXECUTION[2.2-7]" cues="S2.2@1.5-3.2, S2 Cough@3.2-3.5, S2.7@3.8-4.6, S8.5 Inhale@17.8-18.0" subtitle="Playable action over adjectives" caption="Watch Mark’s cough into his wrist (`S2.2–S2.7`), then compare with his off-screen inhale (`S8.4–S8.6`) later in the climb." anchor="auteur-1-S2.2" script="open" >}}
 
 The cough gives Mark a plausible excuse to bring his wrist to his mouth. The breath tells on him. His eyes drop after the denial. You could take away the description of embarrassment and still have something quite specific to play.
 

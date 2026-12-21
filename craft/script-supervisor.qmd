@@ -36,7 +36,7 @@ The temptation when checking a scene is to fix the first suspicious thing. Resis
 
 **Decision.** Keep the gap during `S9`. The interruption gives Robert a reason to take so long over a sip. If the bottle’s return feels surprising, try holding the frozen gesture a little longer at `S8.7`. A new insert of the bottle would be a much bigger change.
 
-{{< auteur-card halfway-up select="EXECUTION[8.1-3,8.5,10.4-5]" subtitle="Key beats for the five-lens review" caption="Compare the five-lens review against Robert’s bottle lift (`S8.1–S8.3`), Mark’s off-screen breath (`S8.5`), and the return to the cage (`S10.4–S10.5`)." anchor="auteur-1-S8.1" >}}
+{{< auteur-card halfway-up select="EXECUTION[8.1-3,8.5,10.4-5]" cues="S8.2 Lift@16.9-17.8, S8.5 Inhale@17.8-18.0, S8.3 Click@18.1-18.4, S10.5 Return@27.3-28.5" subtitle="Key beats for the five-lens review" caption="Compare the five-lens review against Robert’s bottle lift (`S8.1–S8.3`), Mark’s off-screen breath (`S8.5`), and the return to the cage (`S10.4–S10.5`)." anchor="auteur-1-S8.1" >}}
 
 This is one plausible reading of the script. A reviewer can defend a different cut by explaining what it lets the audience notice.
 
@@ -47,13 +47,13 @@ Four default checks in ScriptFlow flag particular written patterns. Their severi
 - **Screen coordinates.** Actor-relative `stage-left` or `stage-right` in Logic, Opening or Execution raises an error. Translate the direction into the intended screen position. Check which way the person faces separately.
 - **Camera redefinition.** A repeated shot scale on a persistent setup without a movement verb can raise a warning. Decide whether the camera moved, held or cut to another angle.
 - **Dialogue ending.** Speech as the final Sub-State raises a warning. Listen for a missing response or a deliberate hard cut.
-- **Reference isolation.** Asset handles in Execution raise an error. Reusing a declaration across Staging sections can raise a warning, with an exception for the continuity protocol. Check the [binding](../workflows/reference-assets.qmd) before renaming anything.
+- **Reference isolation.** Asset handles in Execution raise an error. Reusing a declaration across Staging sections can raise a warning, with an exception for the continuity protocol. Check the [binding](workflows/reference-assets.qmd) before renaming anything.
 
 Optional semantic review can ask whether a grip is plausible or a description mixes dimensions. It depends on interpretation. A clean text check cannot answer those questions.
 
 ## Compare a realization {#sec-compare}
 
-Write down what the script asked for and what you saw or heard. Compare the actual exported text too. In [*The Meridian Vault*](../workflows/editing.qmd), a removed effect can leave its sound behind. That difference is visible before watching any footage.
+Write down what the script asked for and what you saw or heard. Compare the actual exported text too. In [*The Meridian Vault*](workflows/editing.qmd), a removed effect can leave its sound behind. That difference is visible before watching any footage.
 
 If the words were intact, try changing one decision and compare again. Record what changed, what stayed uncertain and whether the new result serves the scene. Keep an unexpected success if you prefer it.
 

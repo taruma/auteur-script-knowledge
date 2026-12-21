@@ -1,10 +1,10 @@
 /* Evaluations — technical-paper layout & colorblind-safe (Okabe–Ito) SVG charts */
 :root {
-  --ev-surface: rgba(15, 23, 42, 0.025);
-  --ev-border: rgba(15, 23, 42, 0.12);
-  --ev-grid: rgba(15, 23, 42, 0.10);
-  --ev-text: #1e293b;
-  --ev-muted: #526071;
+  --ev-surface: var(--as-surface, rgba(31, 31, 28, 0.03));
+  --ev-border: var(--as-border-strong, rgba(31, 31, 28, 0.14));
+  --ev-grid: rgba(31, 31, 28, 0.10);
+  --ev-text: var(--as-ink, #1f1f1c);
+  --ev-muted: var(--as-muted, #5e5b54);
   /* Okabe–Ito colorblind-safe series palette */
   --ev-t1: #D55E00; /* vermilion — test-01 */
   --ev-t2: #0072B2; /* blue      — test-02 */
@@ -16,11 +16,11 @@
   --ev-band-bg: rgba(0, 114, 178, 0.08);
 }
 body.quarto-dark, .quarto-dark {
-  --ev-surface: rgba(255, 255, 255, 0.035);
-  --ev-border: rgba(255, 255, 255, 0.16);
-  --ev-grid: rgba(255, 255, 255, 0.11);
-  --ev-text: #e2e8f0;
-  --ev-muted: #a1b0c2;
+  --ev-surface: var(--as-surface, rgba(255, 255, 255, 0.035));
+  --ev-border: var(--as-border-strong, rgba(234, 230, 222, 0.16));
+  --ev-grid: rgba(234, 230, 222, 0.12);
+  --ev-text: var(--as-ink, #eae6de);
+  --ev-muted: var(--as-muted, #a8a399);
   --ev-t1: #F08A4B; /* light vermilion */
   --ev-t2: #56B4E9; /* sky blue */
   --ev-t3: #4DD4AC; /* light teal */
@@ -67,25 +67,60 @@ body.quarto-dark, .quarto-dark {
   line-height: 1.35;
 }
 
+/* Academic paper-style Abstract: inset serif column, hairline rules, no card chrome */
+body.docked main.content .eval-abstract,
 .eval-abstract {
-  padding: 1rem 1.25rem;
-  margin: 1rem 0 1.5rem;
-  border-left: 3px solid var(--ev-t2);
-  border-radius: 0 8px 8px 0;
-  background: var(--ev-surface);
-  font-size: 0.95rem;
-  line-height: 1.62;
+  max-width: 44rem;
+  margin: 1.75rem auto 2.35rem;
+  padding: 1.4rem 0.75rem 1.3rem;
+  border-top: 1px solid var(--as-border-strong, var(--ev-border));
+  border-bottom: 1px solid var(--as-border, var(--ev-border));
+  border-left: none;
+  border-right: none;
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--as-font-serif, Georgia, serif);
+  font-optical-sizing: auto;
+  font-size: 1.08rem;
+  line-height: 1.66;
+  color: var(--as-ink, var(--ev-text));
+  text-align: left;
+}
+.eval-abstract strong {
+  font-weight: 600;
+}
+.eval-abstract > p:first-child {
+  margin: 0 0 0.75rem;
+  text-align: center;
 }
 .eval-abstract-label {
-  display: block;
-  font-size: 0.74rem;
-  font-weight: 700;
+  display: inline-block;
+  font-family: var(--as-font-serif, Georgia, serif);
+  font-size: 0.78rem;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.07em;
-  color: var(--ev-t2);
-  margin-bottom: 0.4rem;
+  letter-spacing: 0.16em;
+  color: var(--as-muted, var(--ev-muted));
 }
-.eval-abstract p:last-child { margin-bottom: 0; }
+.eval-abstract p {
+  margin-bottom: 0.85rem;
+}
+.eval-abstract p:last-child {
+  margin-bottom: 0;
+}
+.eval-abstract code {
+  font-size: 0.78em;
+  padding: 0.08em 0.28em;
+  vertical-align: 0.04em;
+}
+.eval-abstract mjx-container {
+  font-size: 0.94em;
+}
+@media (max-width: 575px) {
+  .eval-abstract {
+    padding: 1.1rem 0.25rem 1rem;
+  }
+}
 
 .eval-kpi-grid {
   display: grid;
@@ -143,6 +178,21 @@ body.quarto-dark, .quarto-dark {
   color: var(--ev-muted);
 }
 .eval-figure figcaption strong { color: var(--ev-text); }
+@media (min-width: 992px) {
+  /* Interactive SVG charts (native 880px viewBox) use the shared --as-media-w tier
+   * while keeping captions at --as-body-w for comfortable reading. */
+  body.docked main.content .eval-figure {
+    width: 100%;
+    max-width: var(--as-media-w, 1000px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+  body.docked main.content .eval-figure figcaption {
+    max-width: var(--as-body-w, 760px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
 .eval-svg-title { fill: var(--ev-text); font-size: 13.5px; font-weight: 650; }
 .eval-svg-sub { fill: var(--ev-muted); font-size: 11px; }
 .eval-svg-label { fill: var(--ev-text); font-size: 11px; font-weight: 500; }
@@ -396,9 +446,20 @@ body.quarto-dark .ev-tooltip {
   .eval-input-grid { grid-template-columns: 1fr; max-width: 340px; }
 }
 
+.eval-wide {
+  width: 100%;
+  max-width: var(--as-wide-w, 1360px);
+  margin: 0 auto;
+}
+.eval-wide .eval-plate img,
+.eval-wide .cell-output-display,
+.eval-wide .mermaid {
+  width: 100%;
+}
+
 .eval-trio-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 0.9rem;
   margin: 0.4rem 0 1.4rem;
 }

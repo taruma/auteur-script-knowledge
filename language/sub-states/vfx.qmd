@@ -6,9 +6,9 @@ title: "Visual effects"
 
 Here are `S2.7–S2.9` from [*The Meridian Vault*](../../scripts/the-meridian-vault.qmd).
 
-{{< auteur-card the-meridian-vault select="EXECUTION[2.7-9]" subtitle="Three instructions behind one impact" caption="Watch the shockwave trigger the reacting mist and paper, then listen for the pressurized boom as its own cue." anchor="auteur-1-S2.7" script="open" >}}
+{{< auteur-card the-meridian-vault select="EXECUTION[2.7-9]" cues="S2.7-9 Impact@3.4-4.2" subtitle="Three instructions behind one impact" caption="Watch the shockwave trigger the reacting mist and paper, then listen for the pressurized boom as its own cue." anchor="auteur-1-S2.7" script="open" >}}
 
-The shockwave, moving matter and boom are three instructions. A view that excludes effects still describes a room reacting to a force. [Compare the edits](../../workflows/editing.qmd).
+The shockwave, moving matter and boom are three instructions. A view that excludes effects still describes a room reacting to a force. [Compare the edits](../../craft/workflows/editing.qmd).
 
 ## An effect can have a long tail {#sec-consequence}
 
@@ -16,4 +16,4 @@ Look at the attack on the gallery at [`S12.3`](../../scripts/the-meridian-vault.
 
 A director reviewing the effect can ask about its origin, direction, scale and end. A director cutting the *event* has another job. Who still reacts? What has been damaged? What would explain the sound?
 
-The [full editing exercise](../../workflows/editing.qmd#sec-whole-scene) follows all nine effects through a copy of the scene.
+The [full editing exercise](../../craft/workflows/editing.qmd#sec-whole-scene) follows all nine effects through a copy of the scene.
