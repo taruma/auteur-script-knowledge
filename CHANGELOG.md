@@ -22,7 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 #### Added
 
-- The [Grocery Run Evaluation](research/studies/grocery-run-seedance-eval.qmd) now shows its illustrated cover in social previews. Readers can expand it below the abstract.
+- The [Grocery Run Evaluation](research/studies/grocery-run-seedance-eval.qmd) now uses an optimized `1200×630` social cover and matching preview description for Open Graph and Twitter/X cards. Readers can expand the cover below the abstract.
 
 ---
 

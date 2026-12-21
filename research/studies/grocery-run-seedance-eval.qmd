@@ -1,12 +1,17 @@
 ---
 title: "Grocery Run Evaluation"
-image: assets/grocery-run/cover.png
+image: assets/grocery-run/cover.jpg
 image-alt: "Grocery Run Evaluation. Three illustrated views of two men in a parking lot show changes in their coats, hats and groceries."
 description-meta: "What changed across three 30-second Seedance takes? Compare wardrobe, props and dialogue timing across 431 checks."
+open-graph:
+  description: "What changed across three 30-second Seedance takes? Compare wardrobe, props and dialogue timing across 431 checks."
+twitter-card:
+  description: "What changed across three 30-second Seedance takes? Compare wardrobe, props and dialogue timing across 431 checks."
 subtitle: "A three-run empirical study of single-pass video generation, blind multimodal auditing, and automated evaluation"
 toc-depth: 3
 toc-expand: 1
 include-in-header:
+  - text: '<meta property="og:type" content="article"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
   - text: '<link rel="stylesheet" href="assets/eval.css">'
 include-after-body:
   - text: '<script src="assets/eval-interactive.js" defer></script>'
@@ -37,7 +42,7 @@ Automated pass rates rise from $55.7\%$ (test-01) to $75.0\%$ (test-02), then di
 <details>
 <summary>View the illustrated cover</summary>
 
-![](assets/grocery-run/cover.png){width="100%" fig-alt="AI-generated illustration of three takes. A brown coat appears in Test 01, a dark T-shirt in Test 02 and baguettes in a tote in Test 03."}
+![](assets/grocery-run/cover.jpg){width="100%" fig-alt="AI-generated illustration of three takes. A brown coat appears in Test 01, a dark T-shirt in Test 02 and baguettes in a tote in Test 03."}
 
 </details>
 
