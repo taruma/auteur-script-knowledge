@@ -285,11 +285,25 @@ function expandGlossaryEntries(glossaryHtml: string, introEntry: SearchEntry): S
   return results;
 }
 
+function normalizeCrumbs(page: string, crumbs?: string[]): string[] | undefined {
+  if (!crumbs || crumbs.length === 0) return crumbs;
+  const isStartPage = page === "index.html" || page.startsWith("start/");
+  if (crumbs[0] === "Start here" && crumbs.length > 1 && !isStartPage) {
+    return crumbs.slice(1);
+  }
+  return crumbs;
+}
+
 const rawJson = await Deno.readTextFile(searchPath);
 const entries = JSON.parse(rawJson) as SearchEntry[];
 
 if (checkMode) {
   const glossaryCount = entries.filter((e) => e.objectID.startsWith("glossary/index.html#")).length;
+  const bogusStart = entries.filter((e) => {
+    const page = e.objectID.split("#")[0];
+    const isStartPage = page === "index.html" || page.startsWith("start/");
+    return !isStartPage && e.crumbs?.[0] === "Start here";
+  });
   const badHits = entries.filter(
     (e) =>
       e.text.includes("auteur-card-controls") ||
@@ -298,6 +312,9 @@ if (checkMode) {
   );
   if (glossaryCount < 20) {
     throw new Error(`Expected individual glossary term entries in ${searchPath}, found ${glossaryCount}.`);
+  }
+  if (bogusStart.length > 0) {
+    throw new Error(`Found ${bogusStart.length} entries with bogus leading "Start here" crumb.`);
   }
   if (badHits.length > 0) {
     throw new Error(`Found ${badHits.length} unoptimized search entries containing card UI chrome.`);
@@ -347,7 +364,8 @@ for (const entry of entries) {
       glossaryHandled = true;
       const gHtml = await loadPage(page);
       if (gHtml) {
-        const introEntry = entries.find((e) => e.objectID === "glossary/index.html") ?? entry;
+        const rawIntro = entries.find((e) => e.objectID === "glossary/index.html") ?? entry;
+        const introEntry = { ...rawIntro, crumbs: normalizeCrumbs(page, rawIntro.crumbs) };
         nextEntries.push(...expandGlossaryEntries(gHtml, introEntry));
         continue;
       }
@@ -383,12 +401,16 @@ for (const entry of entries) {
         }
       }
       if (cleanText.length < entry.text.length) cleanedCount++;
-      nextEntries.push({ ...entry, text: cleanText });
+      nextEntries.push({ ...entry, crumbs: normalizeCrumbs(page, entry.crumbs), text: cleanText });
       continue;
     }
   }
 
-  nextEntries.push({ ...entry, text: entry.text.replace(/\s+/g, " ").trim() });
+  nextEntries.push({
+    ...entry,
+    crumbs: normalizeCrumbs(page, entry.crumbs),
+    text: entry.text.replace(/\s+/g, " ").trim(),
+  });
 }
 
 const outJson = JSON.stringify(nextEntries);
