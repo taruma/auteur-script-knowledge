@@ -1275,9 +1275,9 @@ On `test-02`, however, entropy jumps to **`2.56 bits` (`80.6%` of max)** with a 
     <rect x="420" y="129" width="95.1" height="15" rx="2.5" fill="var(--ev-t2)"/>
     <text x="519.6" y="140" class="eval-svg-mono" style="font-size:9px">31.7%</text>
   </g>
-  <g class="ev-datum" data-run="test-02" data-tip="test-02 · No major failure: 27.6%" tabindex="0">
-    <rect x="420" y="163" width="82.7" height="15" rx="2.5" fill="var(--ev-t2)"/>
-    <text x="507.1" y="174" class="eval-svg-mono" style="font-size:9px">27.6%</text>
+  <g class="ev-datum" data-run="test-02" data-tip="test-02 · No major failure: 27.5%" tabindex="0">
+    <rect x="420" y="163" width="82.6" height="15" rx="2.5" fill="var(--ev-t2)"/>
+    <text x="507.1" y="174" class="eval-svg-mono" style="font-size:9px">27.5%</text>
   </g>
   <g class="ev-datum" data-run="test-02" data-tip="test-02 · Broken shot continuity: 12.6%" tabindex="0">
     <rect x="420" y="197" width="37.9" height="15" rx="2.5" fill="var(--ev-t2)"/>

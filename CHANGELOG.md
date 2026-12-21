@@ -20,6 +20,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### II. Documentation Website (Quarto Platform & Extension)
 
+#### Fixed
+
+- The [Grocery Run Evaluation](research/studies/grocery-run-seedance-eval.qmd) chart and tooltip now show a 27.5% probability of “No major failure” for Test 02, matching the original evaluation and study text.
+
 #### Added
 
 - The [Grocery Run Evaluation](research/studies/grocery-run-seedance-eval.qmd) now uses an optimized `1200×630` social cover and matching preview description for Open Graph and Twitter/X cards. Readers can expand the cover below the abstract.

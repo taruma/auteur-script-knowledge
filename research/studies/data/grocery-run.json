@@ -416,7 +416,7 @@
           "probabilities": {
             "missing_audio_or_dialogue": 0.0632,
             "aesthetic_or_character_drift": 0.0431,
-            "no_major_failure": 0.2755,
+            "no_major_failure": 0.27549083331050733,
             "hallucinated_elements": 0.0279,
             "chronology_scrambled": 0.1152,
             "broken_shot_continuity": 0.1262,
