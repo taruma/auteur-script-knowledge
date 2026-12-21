@@ -94,6 +94,8 @@ html.as-hide-terms .glossary-ref::after {
 
 .glossary-popover {
   position: absolute;
+  top: 0;
+  left: 0;
   width: min(320px, calc(100vw - 24px));
   background: var(--as-surface-elevated, #ffffff);
   border: 1px solid var(--as-border-strong, #d4cdc0);
@@ -107,9 +109,10 @@ html.as-hide-terms .glossary-ref::after {
   color: var(--as-ink, #1f1f1c);
   z-index: 1040;
   opacity: 0;
+  visibility: hidden;
   transform: translateY(4px);
   pointer-events: none;
-  transition: opacity 0.16s cubic-bezier(0.16, 1, 0.3, 1), transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.16s cubic-bezier(0.16, 1, 0.3, 1), transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.16s;
 }
 
 .glossary-popover.is-above {
@@ -118,8 +121,10 @@ html.as-hide-terms .glossary-ref::after {
 
 .glossary-popover.glossary-visible {
   opacity: 1;
+  visibility: visible;
   transform: translateY(0);
   pointer-events: auto;
+  transition: opacity 0.16s cubic-bezier(0.16, 1, 0.3, 1), transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0s;
 }
 
 body.quarto-dark .glossary-popover {
