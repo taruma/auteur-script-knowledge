@@ -60,6 +60,10 @@ $enable-shadows: false;
 
 :root {
   --as-bg: #faf9f6;
+  --as-bg-wash:
+    radial-gradient(860px 440px at 78% 0px, rgba(158, 58, 32, 0.052), transparent 72%),
+    radial-gradient(620px 340px at 30% 0px, rgba(180, 120, 31, 0.04), transparent 70%);
+  --as-bg-grain: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+PGZpbHRlciBpZD0ibiI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9IjAuODIiIG51bU9jdGF2ZXM9IjMiIHN0aXRjaFRpbGVzPSJzdGl0Y2giLz48ZmVDb2xvck1hdHJpeCB0eXBlPSJtYXRyaXgiIHZhbHVlcz0iMCAwIDAgMCAwLjEyIDAgMCAwIDAgMC4xMCAwIDAgMCAwIDAuMDggMC4xMTUgMCAwIDAgLTAuMDMyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjIwMCIgaGVpZ2h0PSIyMDAiIGZpbHRlcj0idXJsKCNuKSIvPjwvc3ZnPg==");
   --as-sidebar-bg: #{$sidebar-bg};
   --as-surface: #f4f1ea;
   --as-surface-elevated: #ffffff;

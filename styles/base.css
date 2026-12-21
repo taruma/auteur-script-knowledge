@@ -10,11 +10,22 @@
 body {
   font-family: var(--as-font-sans);
   background-color: var(--as-bg);
+  /* Layer two chapter-opening ambient washes over a fine tiled paper/film grain. */
+  background-image: var(--as-bg-wash, none), var(--as-bg-grain, none);
+  background-repeat: no-repeat, no-repeat, repeat;
+  background-size: 100% 100%, 100% 100%, 200px 200px;
+  background-position: 0 0, 0 0, 0 0;
   color: var(--as-ink);
   letter-spacing: -0.008em;
   line-height: 1.68;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+}
+
+@media print {
+  body {
+    background-image: none !important;
+  }
 }
 
 /* Editorial serif headings with optical sizing & chapter rhythm */

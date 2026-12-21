@@ -54,6 +54,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 #### Changed
 
+- Added a subtle chapter-opening ambient warm wash and fine monochrome paper/film grain background texture across both Warm Paper light and Cinema Charcoal dark themes (pure CSS + inline SVG data URI with print-mode suppression, zero network overhead).
 - Extracted the desktop 3-column grid, sidebars, collapsible edge rails/tabs, and right-rail `VIEW` controls out of `styles/base.css` into a dedicated `styles/layout.css` with an explicit Quarto/browser override contract, and moved `--as-sidebar-bg` into `styles/theme-light.scss` / `styles/theme-dark.scss` as the single theme-token source of truth.
 - Refined the homepage [Auteur Script](index.qmd) edition strip (`By Taruma Sakti · Language v0.4.0 · Website v1.0.0`): fixed prose link/color specificity so labels stay muted gray and links use calm ink with subtle underlines (shifting to terracotta on hover), kept version prefixes lowercase (`v0.4.0`, `v1.0.0`), raised separator dot contrast, and removed the redundant *Plain-text format* item.
 - Switched the top-left **Auteur Script** navbar brand mark from **Petit Formal Script** to **Newsreader** (`--as-font-serif`, optical sizing, `-0.02em` tracking, weight `700`) so it matches the page title typography with a bolder editorial presence, and removed the unused **Petit Formal Script** font load from `_brand.yml`.
