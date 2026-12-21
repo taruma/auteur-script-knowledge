@@ -469,6 +469,8 @@ main [id] {
 
 .as-view-seg {
   display: inline-flex;
+  flex: 0 0 6.25rem;
+  width: 6.25rem;
   border: 1px solid var(--as-border-strong);
   border-radius: 4px;
   overflow: hidden;
@@ -477,6 +479,9 @@ main [id] {
 
 .as-view-btn {
   appearance: none;
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: center;
   border: none;
   border-right: 1px solid var(--as-border);
   background: transparent;
@@ -485,7 +490,7 @@ main [id] {
   font-size: 0.7rem;
   font-weight: 500;
   line-height: 1;
-  padding: 0.3rem 0.46rem;
+  padding: 0.3rem 0.25rem;
   cursor: pointer;
   white-space: nowrap;
   transition: color 0.14s ease, background-color 0.14s ease;

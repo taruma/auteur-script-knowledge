@@ -61,10 +61,6 @@ website:
     logo: medium
     logo-alt: "Auteur Script"
     pinned: true
-    tools:
-      - icon: github
-        href: https://github.com/taruma/auteur-script-knowledge
-        aria-label: "GitHub"
     left:
       - href: start/first-scene.qmd
         text: Start here
