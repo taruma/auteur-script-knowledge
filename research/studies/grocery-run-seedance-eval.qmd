@@ -1,5 +1,8 @@
 ---
 title: "Grocery Run Evaluation"
+image: assets/grocery-run/cover.png
+image-alt: "Grocery Run Evaluation. Three illustrated views of two men in a parking lot show changes in their coats, hats and groceries."
+description-meta: "What changed across three 30-second Seedance takes? Compare wardrobe, props and dialogue timing across 431 checks."
 subtitle: "A three-run empirical study of single-pass video generation, blind multimodal auditing, and automated evaluation"
 toc-depth: 3
 toc-expand: 1
@@ -30,6 +33,13 @@ This study evaluates three consecutive $30.08\,\text{s}$ renders of *Grocery Run
 
 Automated pass rates rise from $55.7\%$ (test-01) to $75.0\%$ (test-02), then dip to $66.2\%$ (test-03), driven by two recurring failures: **portrait-outerwear bleed** on Seedance 2.5 ($480\text{p}$) even with `[REFERENCES]` (test-03, Robert: $12.0\%$), and a **sub-second pose-to-word breakdown** inside `CAM 07` where *"Camera."* disappears in both test-02 and test-03. Because model, resolution, and script changed together, these results do **not** prove causal prompt effects. The practical takeaways are direct: shoot dense gag montages like `CAM 07` as standalone $3\text{–}5\,\text{s}$ inserts instead of re-rolling $30\,\text{s}$ takes, and for daily take selection, **Gemini Decision 2 plus your own eyes is enough** — reserve blind **Gemini Helium (high)** for ambiguous scores (test-02) or auditing the automated rubric.
 :::
+
+<details>
+<summary>View the illustrated cover</summary>
+
+![](assets/grocery-run/cover.png){width="100%" fig-alt="AI-generated illustration of three takes. A brown coat appears in Test 01, a dark T-shirt in Test 02 and baguettes in a tote in Test 03."}
+
+</details>
 
 ::: {.eval-wide}
 ```{=html}

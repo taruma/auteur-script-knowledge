@@ -18,6 +18,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### II. Documentation Website (Quarto Platform & Extension)
+
+#### Added
+
+- The [Grocery Run Evaluation](research/studies/grocery-run-seedance-eval.qmd) now shows its illustrated cover in social previews. Readers can expand it below the abstract.
+
 ---
 
 ## [1.1.0] - 2026-12-21
