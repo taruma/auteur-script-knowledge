@@ -1,175 +1,137 @@
-# When You Stop Writing the Script
+# You, Everywhere: What Happens When You Let the Model Plan the Shots
 
-*A design study on compiling minimal creative briefs into single-pass cinematic montages — and where Auteur Script breaks*
+*Behind the scenes of a tiny prompt-design app — and what it taught me about intent at every handoff.*
 
-> **Temporary `.md` draft** for easier reading in Antigravity (outside `_quarto.yml`'s `*.qmd` render glob). Will be converted back to `.qmd` with full Quarto markup, glossary popovers, and media plates once reviewed and Phase II footage lands.
+> **Temporary `.md` draft** (Rev 0.2 — pre-generation) for easier reading and editing in Antigravity. Listed temporarily in `_quarto.yml` so `quarto preview` can render it. Once reviewed and the fresh HappyWan clips land, I'll convert it back to `.qmd` with ` ```{mermaid} `, glossary popovers, portrait plates, and video embeds. *(Note: newly drafted first-person prose should be reviewed before publishing and logged in `AUTHOR_REVIEW.md`.)*
 
 | Field | Value |
 |---|---|
 | **Author** | Taruma Sakti |
 | **Date** | Dec 2026 (Pre-run draft) |
 | **Spec relation** | Beyond Auteur Script `v0.4.0` (non-normative) |
-| **Status** | Skeleton · Rev 0.1 (pre-generation) |
-| **Sample policy** | `10s` clips · `n = 1` single-pass |
-| **Generator** | HappyWan (model/mode `TBD`) |
-| **Cast (Vector Film)** | Rosa, Mark, Arthur, Fiona |
-| **Method** | Qualitative traceability (no `eval`) |
+| **Status** | Skeleton · Rev 0.2 (pre-generation, ready for voice & run review) |
+| **Sample policy** | `10s` clips · `n = 1` single-pass (6 logged slots) |
+| **Generator** | HappyWan *(model / mode / resolution `TBD`)* |
+| **Compiler LLM** | Text-only LLM *(exact name / version `TBD`)* |
+| **Cast (Vector Film)** | Rosa, Mark, Arthur, Fiona *(assignments `TBD`)* |
+| **Method** | Qualitative traceability (no `eval`, no numeric scores) |
 
-**Disclosure & funding:** This study is self-funded, self-directed, and personally sponsored by **Taruma Sakti**. All primary clips will be generated on **HappyWan** at single-pass cost (`n = 1` per run, no cherry-picked rerolls). No automated evaluation pipeline, external sponsor, or partner credits are involved. This is a non-normative exploratory study and does not modify the published **Auteur Script `v0.4.0`** specification.
+**Disclosure & funding:** I self-funded and directed this study myself. All primary clips will be generated on **HappyWan** at single-pass cost (`n = 1` per run, no cherry-picked rerolls). No automated evaluation pipeline, external sponsor, or partner credits are involved. This is an exploratory field essay — it doesn't change the published **Auteur Script `v0.4.0`** specification.
 
 ---
 
 ## Abstract
 
-**Auteur Script** (`v0.4.0`) rests on a clear premise: a human director writes, reads, and revises plain-text scene decisions as the persistent source of truth. This exploratory design study examines what happens when that premise is intentionally inverted. Instead of authoring a scene line by line, a creator supplies only a single reference portrait and a short free-form creative brief (or none at all), delegating shot design to a text-only compiler model that emits a disposable intermediate blueprint for a single-pass (`n = 1`), 10-second cinematic montage on **HappyWan**.
+In *Format Doesn't Matter. Intention Does.* (Dec 2026), I ended with a warning about AI prompt enhancers: *"If the model writes half the shot for you, how much of it is still yours?"* This essay is me walking straight into that exact trap on purpose — behind the scenes of a small tool I started building called **You, Everywhere**.
 
-Drawing first on an iterative **Phase I exploratory pilot** — whose late black-box runs exposed a critical reproducibility gap because intermediate compiled prompts were hidden — we dissect the resulting compiler prompt across three overlapping layers: inherited Auteur Script architecture, defensive prompt engineering shaped by observed failure modes, and deliberate interpretive headroom left to the generative models. We then pre-register a logged, reproducible **Phase II showcase** across four canonical Vector Film cast portraits (**Rosa**, **Mark**, **Arthur**, and **Fiona**) spanning four distinct brief-writing styles and three aspect ratios (`21:9`, `16:9`, `9:16`), preserving every verbatim input brief, compiled prompt, and first-pass render side by side.
+The original goal was simple: feed in a single actor portrait, skip writing a script line by line, and get a `10`-second cinematic montage of that person traveling around the world without feeling flat or repetitive. (Honestly, calling it an "app" is generous. At its core, it's prompt engineering wearing a thin UI.)
 
-**[PENDING — Phase II results:]** *After generating and inspecting the logged HappyWan batch, insert 2–3 concise sentences summarizing what transferred cleanly on the first pass, which cross-dimensional leaks or omissions persisted, and where model improvisation altered or elevated the brief.*
+When I tried the naive version — just asking the video model for *"a 10-shot list with different angles"* — the model didn't plan with nearly as much visual variety as an LLM. When I handed it an explicit, pre-solved shot list instead, the adherence jumped right away. That shifted the real problem one step upstream: **how do I get a short initial brief to produce the exact shot list and details that still match my intent?**
 
-Our conceptual thesis reframes the boundary of Auteur Script: minimal-input montage generation does not replace structured scripting; it splits the language into two distinct roles — a **human-facing authoring source** for continuity-dependent scenes, and a **zero-indirection intermediate representation** for compiler-mediated, discontinuous sequences. Because all runs use `n = 1` without repeated seeds or automated scoring, findings describe first-pass architectural behavior rather than general model benchmarks.
+I trace that progression in three parts: the earlier black-box pilot (kept here strictly as text-only backstory because it hid the exact compiled prompts I needed to inspect), a three-layer breakdown of the **Step 1 compiler prompt** (*Auteur Script DNA*, *prompt-engineering scar tissue*, and *deliberate model interpretation*), and a pre-registered batch of **6 fresh `n = 1` HappyWan runs** using one locked compiler prompt stretched across a naive-vs-compiled Travel pair, Fantasy, Drama/Screen Test, Cinematic Teaser/Trailer, and a completely blank brief.
 
-**Keywords:** Auteur Script · prompt compilation · discontinuous montage · single-pass video generation · indirection · reference leakage · creative brief · `n = 1` · qualitative traceability
+**[PENDING — Results:]** *After generating and watching the 6 logged HappyWan clips, add 2–3 plain sentences on what landed on the first pass, where intent drifted or leaked, and what surprised me.*
+
+What I'm really trying to show here has nothing to do with brackets or arrows. **Auteur Script isn't about how you write the script — it's about understanding the intent behind every prompt you hand off to a model.**
+
+**Keywords:** Auteur Script · You, Everywhere · prompt compilation · intent · single-pass (`n = 1`) · discontinuous montage · HappyWan · qualitative traceability
 
 > [!NOTE]
-> **Reading status: pre-generation skeleton.**
-> This document is a pre-registration draft written before the Phase II HappyWan runs are generated. Sections 1–4 and the Appendices define the argument, research questions, theoretical dissection, and run matrix. Sections marked **`[PENDING]`** will be filled strictly from observed footage and verbatim compiled prompts — nothing is pre-claimed or invented here.
+> **Pre-generation draft.**
+> No fresh Phase II footage is claimed here yet. Sections marked **`[PENDING]`** stay empty until the exact briefs, verbatim compiled prompts (`.txt`), and first-pass `10s` renders (`.mp4`) are saved and watched.
 
 ---
 
-## 1. Introduction
+## 1. The Confession: I Built the Thing I Warned About
 
-Auteur Script was designed to solve a director's memory problem. As documented in `FRAMEWORK_INTENT.md` and the [Blueprint](../../start/blueprint.qmd), the script exists so a creator can remember *what they decided* about a scene — right down to the camera, the performance, and the moment an audience gets to hear or see something — and revise one dimension a week later without rebuilding the entire room.
+At the end of *Format Doesn't Matter. Intention Does.*, I wrote something I genuinely meant: formatting doesn't save a scene, intention does — and if an AI prompt enhancer writes half the shot for you, you quietly lose control of what you wanted to make.
 
-That assumption breaks down immediately for a different kind of creative problem: **portrait-to-montage generation**. Suppose someone drops a single headshot and wants a striking 10-second sequence across shifting worlds, outfits, and lighting moods — with no desire to write shot-by-shot syntax, no editing loop over a persistent scene file, and no budget to re-roll a prompt five times until it behaves.
+Naturally, a week later, I wanted to break my own rule. 😅
 
-This study takes that tension seriously. Rather than forcing Auteur Script to pretend a rapid discontinuous montage works like a continuous dramatic scene, it asks what actually happens when you push past the language's usual contract.
+I had a very specific, very practical itch. Usually when I generate video, I start from **a single character image** and write out a scene carefully. This time I didn't want a full dialogue scene. I wanted a **10-second montage** — one actor traveling across completely different places in the world, changing outfits and lighting on every cut, looking unique, cinematic, and alive instead of monotonous.
 
-### 1.1 Why this "breaks" Auteur Script
+So I started putting together a tiny prototype called **You, Everywhere**.
 
-Five core assumptions of ordinary Auteur Script authoring are deliberately violated here:
+Let me be honest right up front: it's not really an app. There's no complex video engine or timeline editor hiding under the hood. It's mostly **prompt design wearing a clean sidebar**.
 
-| Dimension | Authored Auteur Script (`v0.4.0`) | Compiled Montage Blueprint (This Study) |
+And the more I tinkered with it, the clearer a bigger point became — one that actually circles right back to Auteur Script:
+
+> **Auteur Script isn't about learning a syntax. It's about understanding the intent of every single prompt you hand off to the model.**
+
+When you hand a prompt straight to a video generator, you're making a bet on what it can plan on its own. When you hand a brief to an LLM compiler first, you're making a *different* bet — one about which decisions you're willing to delegate, and which ones you refuse to give up.
+
+### 1.1 What this essay wants to achieve
+
+Unlike the [Grocery Run Evaluation](grocery-run-seedance-eval.qmd), there's **no automated `eval`**, no probability scoring, and no model leaderboard here. I'm writing this for three simple reasons:
+
+1. **Test the limit of brief-only interpretation.** How far does a video model actually get when you just say *"create a 10-shot list with different angles"* — before an LLM steps in to plan for it?
+2. **Open up the middle layer.** Dissect what the Step 1 compiler prompt actually *is*: part Auteur Script habits, part scar tissue from failed runs, and part deliberate room for the model to surprise you.
+3. **Keep receipts.** Save every exact input brief, verbatim compiled prompt (`.txt`), and first-pass `10s` clip (`.mp4`) side by side so anyone reading can judge for themselves instead of taking my word for it.
+
+### 1.2 Why `n = 1` (single-pass) is the whole point
+
+Benchmarks love running the same prompt five or ten times to average out seed luck. I get why — that's useful if you're scoring two engines head to head.
+
+That's just not how I actually work. Besides saving money, **sometimes the first pass already gives you what you want.** Reroll math doesn't make sense when you're trying to answer a solo-creator question: *does this prompt structure hold up on the first try?*
+
+The honest tradeoff is simple: with `n = 1`, any single clip could be a lucky roll or an unlucky one. So I'm not claiming pass rates or statistical reliability here — only **what visibly happened on the first pass, and why.**
+
+---
+
+## 2. How I Got Here: The "You, Everywhere" Progression
+
+*A quick, honest recap of the earlier pilot — kept strictly as text-only backstory. I'm not publishing those early video clips because the late app runs hid the exact intermediate prompts (`output_llm`) that went to the video model. If I can't show you the prompt that actually ran, I can't fairly blame the compiler or the renderer for what happened.*
+
+The whole design unfolded in four steps:
+
+1. **Step 1 — The naive ask (*"create a 10-shot list with different angles"*).**
+   My first instinct was the laziest possible one (the good kind of lazy, at first): drop one portrait, describe a vibe, and tell the video model to invent 10 different angles across different places.
+   It didn't plan nearly as well as an LLM. Instead of feeling like a curated world tour, the framing fell back into repetitive, safe patterns. The video model can *draw* astonishing things — it just doesn't *diversify a shot list* with the same editorial variety an LLM does.
+
+2. **Step 2 — Explicit shot lists (playing to what the model is actually good at).**
+   Once I stopped asking the video model to invent the whole plan and handed it a detailed, concrete shot list instead, the jump was obvious. Because the video model has strong **prompt adherence** — and its own distinct visual sensitivity — telling it what each cut should actually *show* let it shine where it was strongest.
+
+3. **Step 3 — The real question moves upstream.**
+   Great — explicit shot lists worked. That immediately created a brand-new problem: *how do I actually get that shot list and all those details without hand-writing every bullet myself?*
+   That's where **You, Everywhere** turned into a two-stage pipeline:
+   **Minimal Brief → Text-Only Compiler LLM → Detailed Shot-List Prompt → Video Model.**
+   One by one, real failures forced real rules into that Step 1 compiler prompt — dropping variable pools that caused missed shots, naming contrasting garments so the portrait's studio outfit wouldn't bleed back in, limiting garment details to what the camera can actually see, guarding against accidental sigh loops or lip-sync during voiceover, and learning why `10s` pacing breaks when you cram too many cuts without breathing room.
+
+4. **Step 4 — Stretching past travel (Fantasy → Drama → Cinematic Teaser / Trailer).**
+   Once the compiler worked for travel montages, I got curious. What happens if I keep the **exact same Step 1 compiler prompt** and just change the brief and controls?
+   I pushed it into **fantasy**, into **quiet drama / screen-test** territory, and most recently into a **cinematic teaser / trailer** feel — the actor looking like they belong inside a movie preview, not a vacation reel.
+
+And right in the middle of those black-box tests, I hit the wall that sparked *this* article: the UI was neat, the outputs looked exciting, and **I couldn't see the exact compiled prompt (`output_llm`) that made each video.** That ruins the learning loop. So I stepped back to re-run it cleanly, with every prompt logged in plain text.
+
+---
+
+## 3. What Actually Broke (and Didn't) in Auteur Script
+
+In `FRAMEWORK_INTENT.md` and the [Blueprint](../../start/blueprint.qmd), Auteur Script is built for a memory problem: *you* write a scene in plain text, the script is the source of truth, and a week later you can open it up and tweak one line without rebuilding the room.
+
+In **You, Everywhere**, that contract flips upside down:
+
+| Habit | Usual Auteur Script (`v0.4.0`) | You, Everywhere (Compiled Montage) |
 |---|---|---|
-| **Author of the shots** | Human director writes and revises each decision. | Text-only compiler model invents every shot from a brief (or nothing). |
-| **Role of the text** | Persistent source of truth — the scene *lives* in the script. | Disposable intermediate representation passed once to the video model. |
-| **Continuity model** | Tracks world, props, and axis across views (unless montage). | Intentionally discontinuous across locations, outfits, and styles. |
-| **Syntax inside `[EXECUTION]`** | Ordered Macro-States containing `->`-chained Sub-States. | Unnumbered natural-language bullet list in `[SHOTLIST]`, plus a closing directive paragraph. |
-| **Inspection loop** | Compare authored intent against the render; patch one line. | *Phase I black-box:* infer hidden prompt from pixels alone. *Phase II:* trace logged brief → compiled prompt → render. |
+| **Who plans the shots?** | I do — line by line. | A text-only LLM compiler invents them from a short brief (or nothing). |
+| **What is the text?** | Persistent source of truth. | A disposable middleman passed once to the video model. |
+| **Continuity** | Same world, props, and axis across views (unless montage). | Intentionally broken on every cut — new place, new outfit, new light. |
+| **Inside `[EXECUTION]`** | Ordered Macro-States with `->`-chained Sub-States. | Plain-English shot bullets in `[SHOTLIST]`, plus a short closing contract. |
+| **How you fix it** | Compare render to script; patch one decision. | Save the brief + compiled prompt + clip; trace where intent drifted. |
 
-In short: the human stops writing the script, the Macro-Blocks mutate into compiler sections, inline chaining operators (`->`) disappear inside shots, and the output artifact is treated as a one-shot render rather than an editable draft.
+If you stop at the surface, it looks like I threw Auteur Script away.
 
-### 1.2 What this study wants to achieve
-
-This page is **not** a product pitch, a model benchmark, or a proposal to rewrite **Auteur Script `v0.4.0`**. Unlike the [Grocery Run Evaluation](grocery-run-seedance-eval.qmd), it uses **no automated evaluation pipeline**, no calibrated probability scores, and no blind-agent rubric.
-
-Instead, it pursues three concrete goals:
-
-1. **Expose the real boundary between authoring and compilation.** Show clearly which Auteur Script ideas still do heavy lifting inside a machine-compiled prompt — and which ones get dropped or transformed.
-2. **Preserve full prompt-to-video traceability.** Replace black-box guesswork from earlier iterations with a clean, inspectable archive where every `10s` clip carries its exact input brief and verbatim compiled prompt.
-3. **Document practical first-pass lessons.** Capture the concrete tradeoffs of delegating visual planning inside a `10s` window — including failure modes (leakage, drift, prior gravity, pacing rigidity) and places where leaving freedom produces stronger work than micromanagement.
-
-### 1.3 Research questions
-
-- **`RQ1` (Structural mutation):** Which elements of Auteur Script `v0.4.0` survive, disappear, or mutate when adapting a human-authored continuity language into a compiled discontinuous montage blueprint?
-- **`RQ2` (Compilation vs. indirection):** On a single-pass `10s` render (`n = 1`), how does resolving all variables into explicit per-shot instructions compare qualitatively with leaving visual planning to the video model in a single pass?
-- **`RQ3` (Cross-dimensional artifacts & blame attribution):** When the exact compiled prompt and rendered clip are both preserved, which observable failures trace back to the **compiler** (ambiguous phrasing, hidden assumptions, default priors, rule dilution) versus the **renderer** (portrait-wardrobe bleed, camera-invisible noun leakage, audio/voiceover drift, occlusion across aspect ratios, metronome pacing)?
-- **`RQ4` (Interpretive headroom & authorial cost):** What visual qualities are *gained* by withholding exact timestamps, frame percentages, and frame-by-frame choreography — and what creative control is *lost* once the human stops editing the blueprint?
-
-### 1.4 Why single-pass (`n = 1`) is intentional
-
-In controlled benchmarks, repeating the same prompt across multiple seeds (`n = 5` or `n = 10`) separates average quality from luck. That is useful when comparing two video engines, but it answers a different question than a filmmaker actually faces.
-
-In day-to-day solo production — and in any minimal-input tool — **cost matters**, and sometimes the first generation already delivers what you need. Testing at `n = 1` enforces **first-pass realism**: if a prompt structure relies on throwing away four failed takes to get one usable clip, it fails the practical test. The tradeoff is explicit throughout Section 8: any single clip can reflect lucky or unlucky seed variance, so this study documents *observable first-pass behavior and failure pathways*, never statistical pass rates.
-
-### 1.5 Cast inputs (Vector Film)
-
-All Phase II runs draw from four clean, unwatermarked studio portraits in the Vector Film cast archive. Each portrait carries distinct visual identity markers **and** a specific studio-wardrobe bleed risk — making it immediately obvious on screen whether the model replaced the reference outfit or accidentally leaked it back in.
-
-| Cast (`@image1`) | Distinguishing visual anchors | Portrait backdrop | Portrait-wardrobe bleed watch |
-|---|---|---|---|
-| **Rosa** | Dark wavy shoulder-length bob with **bleached blonde front streak**; dark brown eyes | Clean white studio | Plain **dark navy crew-neck T-shirt** |
-| **Mark** | Wavy dark hair with silver-grey temples; mustache & light chin stubble | Clean white studio | **Brown herringbone overcoat + dark olive ribbed turtleneck + black vest** |
-| **Arthur** | Receding short light-brown hair; full trimmed auburn/ginger beard; blue-grey eyes | Clean white studio | **Faded navy/charcoal crew-neck sweatshirt** |
-| **Fiona** | Straight chestnut hair with **full straight-across bangs**; pale green-grey eyes | Clean white studio | **Chunky oatmeal/beige cable-knit cardigan** |
-
-*`[PENDING: attach unwatermarked portrait plates once copied into research/studies/assets/]`*
+Look closer, though, and the core idea survived completely intact — it just changed *who* was filling in the slots. In [Scene topologies](../../language/topologies.qmd), unnumbered `[CAM]` already lets you sever state inheritance between lines for montage cuts (like in [*Where the Room Breaks*](../../scripts/where-the-room-breaks.qmd)). This workflow just pushes that idea off a cliff: every cut is a brand-new world, yet the discipline of **explicit per-shot binding** is the exact reason it holds together.
 
 ---
 
-## 2. Background & Related Concepts
+## 4. What the Step 1 Compiler Prompt Really Is (Three Layers)
 
-*This section stays brief and descriptive — connecting the study to concepts already published in this knowledge base without duplicating the language reference.*
+When I stepped back and actually read my own Step 1 compiler prompt from top to bottom, I realized it wasn't one neat template. It was **three different disciplines mashed into one plain-text instruction**.
 
-- **Discontinuous montage as a scene topology.** In [Scene topologies](../../language/topologies.qmd), unnumbered `[CAM]` explicitly severs state inheritance between Execution lines (illustrated in [*Where the Room Breaks*](../../scripts/where-the-room-breaks.qmd)). That relaxation is the exact foothold that lets this study swap worlds, outfits, and lighting on every cut.
-- **Reference isolation & reference bindings.** Auteur Script normally confines `@image1` to Phase 1 Staging so Execution stays clean and readable. The compiler prompt keeps that exact convention inside `[CHARACTERS]`.
-- **Reverse brief vs. forward compilation.** Many editing workflows compress a finished script down into a shorter prose summary or pitch (*Script → Creative Brief*). This study runs the arrow backward (*Minimal Brief → Compiler → Explicit Blueprint → Video*), asking what happens when the detailed text exists only as a transient machine artifact.
-- **Boundaries, Not Handcuffs & latent priors.** The [film crew mental model](../../start/blueprint.qmd) already argues for directing decisions that matter and leaving room for interpretation. Here, that philosophy gets pushed to an extreme: *what is the smallest human boundary that still prevents the model's defaults from taking over?*
+*(The full locked compiler prompt sits collapsed in [Appendix A](#appendix-a-locked-step-1-compiler-prompt) so this body stays readable — and so anyone can inspect or re-test it verbatim.)*
 
-`[PENDING: Add compact directional diagram comparing (1) Human-authored script -> optional shorter export vs. (2) Minimal brief -> LLM compiler -> explicit blueprint -> HappyWan render.]`
-
----
-
-## 3. Methodology & Research Design
-
-This study separates exploratory discovery from reproducible verification in two explicit phases.
-
-### 3.1 Two-phase design: why Phase I forced Phase II
-
-- **Phase I — Exploratory pilot (hypothesis-generating).** An iterative design session that progressed through four prompt shapes (*loose paragraph → variable pool → explicit pre-solved contract → black-box app UI*). Phase I surfaced the practical design rules dissected in Section 4, **but** changed multiple variables between runs and, in its late black-box app tests, hid the intermediate compiled prompts (`output_llm`) completely. Because you cannot attribute blame reliably when you cannot read the prompt that actually ran, Phase I is treated strictly as **background design history**, not controlled evidence.
-- **Phase II — Logged primary runs (reproducible verification).** Fresh `10s`, `n = 1` generations on **HappyWan** where every run archives a complete, inspectable triplet:
-  1. **Input record:** Cast portrait, exact user brief, settings (`Shot Count`, `Hold Beats`, `Voiceover`, `Aspect Ratio`), date, compiler model name/version, and HappyWan model/mode/resolution.
-  2. **Verbatim compiled prompt (`<case-id>_prompt.txt`):** The exact plain text handed to HappyWan — unedited, no manual cherry-picking or secret rewrites.
-  3. **First-pass render (`<case-id>.mp4`):** The exact `10s`, `n = 1` output with audio intact.
-
-```mermaid
-flowchart LR
-  P["Portrait (@image1)"] --> V["HappyWan (10s, n=1)"]
-  B["Minimal Brief + Controls"] --> C["Text-Only Compiler LLM"]
-  C --> BP["Logged Verbatim Blueprint (.txt)"]
-  BP --> V
-  V --> O["Clip (.mp4) + Contact Strip"]
-  BP --> A["Qualitative Traceability"]
-  O --> A
-```
-
-### 3.2 Qualitative traceability protocol (no `eval`)
-
-Instead of automated scoring (`eval`), every Phase II clip is inspected manually in two separate passes:
-
-1. **Prompt-only audit (before watching the video).** Inspect `<case-id>_prompt.txt` against the compiler's own rules to catch **compiler-side issues**: echoed prompt examples, portrait assumptions, forbidden brand/stock terms, front-only accessories named on rear angles, duplicate camera-motion families, or missing `[HOLD FOR 2 SECONDS]` tags.
-2. **Traceable video/audio inspection.** Map each shot bullet and global instruction in the compiled prompt to timestamped visual/audio observations using five plain-language descriptive tags (no numeric pass rates or aggregate scores):
-
-| Tag | Meaning | Why it matters |
-|---|---|---|
-| **Realized** | The written cue appears visibly or audibly as directed. | Shows what first-pass compilation actually controls. |
-| **Drifted / Leaked** | Present, but altered by a competing cue or portrait reference. | Pinpoints cross-dimensional bleed or wording literalism. |
-| **Omitted** | Explicitly written in the compiled blueprint, absent or merged in the render. | Reveals `10s` shot-budget and attention ceilings. |
-| **Improvised (Helpful)** | Unscripted detail added by the model that strengthens the frame. | Captures where leaving headroom actually pays off. |
-| **Ambiguous** | Too brief or occluded to judge honestly from the footage. | Prevents guessing or over-claiming on fast cuts. |
-
-### 3.3 Pre-registered Phase II run matrix
-
-Each planned clip serves a distinct research question. Aspect ratios stay strictly in HappyWan's render setting (never hard-coded as literal ratios inside the compiler output); creative briefs test four distinct writing styles and deliberately contrast with each portrait's reference wardrobe:
-
-| Case ID | Role | Cast | Aspect | Shots | Hold | V.O. | Brief writing style & world | Primary RQs |
-|---|---|---|---|---|---|---|---|---|
-| `rosa-01` | Core | **Rosa** | `21:9` | `8` | On | Off | **Director's beat notes** — midnight rain train station (silent acting test) | `RQ1`, `RQ3`, `RQ4` |
-| `mark-01` | Core | **Mark** | `21:9` | `8` | On | Off | **Structured keyword soup** — sunlit mythic ruins (action-fantasy) | `RQ1`, `RQ3`, `RQ4` |
-| `arthur-01` | Core | **Arthur** | `16:9` | `10` | Off | Off | **Movie-prose paragraph** — 1940s sea-cliff airstrip (historical drama) | `RQ2`, `RQ3`, `RQ4` |
-| `fiona-01` | Core | **Fiona** | `9:16` | `10` | Off | Custom | **Short casual prompt** — turquoise alpine lakes (travel joy) | `RQ3`, `RQ4` |
-| `mark-raw` | Recommended control | **Mark** | `21:9` | — | — | Off | Same mythic brief, **no Step 1 compiler** (single loose paragraph) | **`RQ2`** (direct contrast) |
-| `blank-01` | Optional probe | *Any 1* | `9:16` | `10` | Off | Off | Completely blank brief (no user direction) | **`RQ4`** (prior gravity) |
-
-`[PENDING: Confirm final Phase II run count (4 core vs. 6 full) before generation.]`
-
----
-
-## 4. Anatomy of the Compiler Prompt
-
-*This section is the theoretical heart of the essay.* The Step 1 compiler prompt is not merely a creative template — it is **three separate engineering disciplines layered inside one plain-text instruction**.
-
-### 4.1 Layer 1 — Auteur Script DNA (what survived vs. what mutated)
+### 4.1 Layer 1 — Auteur Script DNA (what survived, dropped, and mutated)
 
 ```mermaid
 flowchart LR
@@ -187,7 +149,7 @@ flowchart LR
     C2["[CHARACTERS] — @image1 isolated"]
     C3["[EMOTION] — noun -> noun arc"]
     C4["[AESTHETIC] — mood, world, audio"]
-    C5["[SHOTLIST] — explicit prose bullets"]
+    C5["[SHOTLIST] — prose bullets"]
     C6["[EXECUTION] — closing contract"]
   end
   A1 --> C1
@@ -198,149 +160,226 @@ flowchart LR
   A5 -. "repurposed" .-> C6
 ```
 
-- **What stayed intact:** Macro-Block separation (`[INTENT]`, `[AESTHETIC]`, `[EXECUTION]`), strict reference isolation (`@image1` bound once in `[CHARACTERS]`, never repeated per shot), bracketed anchor tags (`[HOLD FOR 2 SECONDS]`), and vocal performance bracing (`Subject says (V.O., ...) {...}`).
-- **What disappeared:** `[LOGIC]` (no persistent physical world rules to maintain), `[OPENING]` (no shared `S0` anchor), numbered camera slots (`[CAM 01]`), and inline `->` Sub-State syntax inside shots.
-- **What mutated — the hidden slot schema:** Even though `->` disappeared from individual shots, every `[SHOTLIST]` bullet secretly enforces a **fixed 9-slot prose schema**: *optional hold tag → framing & qualitative scale → subject/body part → camera-visible wardrobe → unique landmark → natural posture → expression (or `no face`) → unique kinetic camera move → `Style:` → `Sound:`*. Structured natural language took over the separation-of-concerns job that inline tags perform in standard Auteur Script.
+- **What stayed:** Clean Macro-Block separation (`[INTENT]`, `[AESTHETIC]`, `[EXECUTION]`), isolating `@image1` once inside `[CHARACTERS]` so it never leaks into every shot line, bracketed pacing markers like `[HOLD FOR 2 SECONDS]`, and curly-brace vocal delivery (`Subject says (V.O., ...) {...}`).
+- **What disappeared:** `[LOGIC]` (no persistent room physics to protect), `[OPENING]` (no shared opening anchor), numbered `[CAM 01]` setups, and inline `->` chaining operators.
+- **What mutated:** Even without `->`, every `[SHOTLIST]` bullet secretly enforces a **fixed 9-slot prose layout**: *optional hold tag → framing & qualitative scale → subject/body part → camera-visible wardrobe → unique landmark → natural posture → expression (or `no face`) → unique camera move → `Style:` → `Sound:`*. Plain prose took over the exact separation-of-concerns job that inline tags normally handle.
 
-### 4.2 Layer 2 — Prompt engineering as empirical scar tissue
+### 4.2 Layer 2 — Prompt engineering as scar tissue
 
-Nearly every strict rule inside the compiler exists because a previous failure forced it in:
+Almost every strict line in the compiler is there because an earlier run bit me first. None of this came from theory — it's accumulated scar tissue:
 
-| Compiler rule | Discipline | Specific failure mode it targets |
+| Compiler rule | What it really is | The failure it tries to stop |
 |---|---|---|
-| Inline all concrete details per bullet (no pool lookups) | Zero-indirection flattening | Dropped shot slots & missed locations when the renderer must cross-reference a list. |
-| Named contrasting garment per shot, **camera-visible only** | Positive binding + optical visibility | Reference-coat bleed; front accessories (e.g., necklaces) hallucinated onto rear-tracking shots. |
-| No `"breath"` word in V.O. tone; no global sighs or vocal chants | Negative hygiene guard | Accidental sigh/pant loops and percussion chant hits triggered by verbal leakage. |
-| Off-screen V.O. rule (`mouth stays closed / smiling quietly`) | Cross-modal decoupling | On-camera lip-sync when a voiceover line is read as diegetic dialogue. |
-| Two non-adjacent, non-macro `[HOLD FOR 2 SECONDS]` tags; anti-stall rule when Off | Temporal budget math | `10s` hold starvation (>8 cuts cramped) or `3–4s` finale stalls crowding out earlier cuts. |
-| Open-parallax safety (no opaque center foreground pillars) | Aspect-ratio geometry | Thick foreground wipes working in wide frames but occluding the subject in vertical `9:16`. |
-| Portrait-blind neutrality rule | Epistemic honesty | Step 1 LLM hallucinating hair, age, skin tone, or gender for an unseen `@image1` image. |
-| Anti-repetition bans & motion-family diversity | Prior-gravity resistance | LLM converging on identical regions, boot-macro openers, hand-on-wall inserts, and wide horizon endings. |
+| Write every detail inline per bullet (no pool lookups) | Zero-indirection flattening | Dropped shots and missed locations when the video model has to cross-reference a list. |
+| Name a contrasting outfit per shot — **camera-visible only** | Positive binding + optical check | Studio portrait outfit bleeding back in, or front-only items (like necklaces) showing up on rear-angle shots. |
+| Avoid the word `"breath"`, global sighs, and vocal chants | Negative hygiene guard | Accidental sigh/pant loops or chant hits triggered by stray words. |
+| Keep mouth closed / quiet smile during off-screen V.O. | Audio-visual separation | The video model lip-syncing a narration line as if it's dialogue. |
+| Cap `[HOLD FOR 2 SECONDS]` tags; anti-stall note when Off | `10s` pacing math | Cramped micro-cuts when holds eat too much time, or a slow finale stalling out the front half. |
+| Open-parallax framing (no thick foreground pillars dead center) | Aspect-ratio safety | Wipes that feel cinematic wide, but swallow the actor whole in vertical `9:16`. |
+| Never guess hair, age, skin tone, or gender of unseen `@image1` | Blind-input honesty | Step 1 LLM inventing traits for a portrait it literally cannot see. |
+| Anti-repetition bans & varied camera-motion families | Fighting default priors | The LLM falling back on the same postcard locations, boot-macro openers, and wide horizon endings. |
 
-### 4.3 Layer 3 — Deliberate model interpretation (where direction stops)
+### 4.3 Layer 3 — Deliberate model interpretation (where I stop talking)
 
-Just as important as what the compiler locks is what it **refuses** to specify:
+Just as important as the rules I *added* is the stuff I intentionally **left out**.
 
-- **Qualitative scale and timing (no timestamps, no percentages):** Lets the video renderer allocate micro-durations and natural cut cadence inside `10s` instead of enforcing brittle arithmetic.
-- **Free-form user input (including blank):** Lets users write casual vibes, prose paragraphs, keyword soup, or beat notes — delegating world cohesion, garment styling, and match-cut selection to the compiler.
-- **Open-parallax boundaries (not exact blocking):** Constrains only what must *not* obstruct the subject, leaving exact staging, reflections, weather, and depth layers free.
-- **Plain-language optics (no brand/stock names):** Avoids proprietary references while trusting native visual synthesis for texture, halation, and light response.
-- **Micro-performance headroom:** Directs emotional state rather than muscle-level choreography, allowing cloth physics, wind, hair motion, and subtle expressions to emerge naturally.
+This goes straight back to **Boundaries, Not Handcuffs** in the [Blueprint](../../start/blueprint.qmd) — pushing it to see how small the boundary can get before the model drifts:
 
-### 4.4 Honest tension inside the compiler itself
+- **Qualitative scale and timing (no timestamps, no percentages).** I'd rather let the video model feel natural cut cadence inside `10s` than force brittle arithmetic it fights against.
+- **Free-form user input (even completely blank).** A brief can be casual vibes, keyword soup, beat notes, or a movie-prose paragraph — the compiler decides the cohesion, styling, and match cuts.
+- **Open-parallax bounds, not rigid blocking.** Only block what hides the face; let depth layers, weather, and reflections breathe.
+- **Plain-language optics.** No camera brands or film-stock jargon — trust native light, texture, and lens behavior.
+- **Emotional intent over muscle choreography.** Give the feeling, not eyebrow coordinates, so small movements and wind/cloth physics stay natural.
 
-Two internal contradictions deserve explicit scrutiny during Phase II:
+### 4.4 Two uncomfortable flaws hiding inside my own compiler
 
-1. **Rule fatigue & attention dilution.** Stacking twenty-plus negative constraints (`"Do NOT..."`, `"Never..."`, `"zero..."`) inside one prompt risks weaker compliance on edge rules — especially in single-prompt nodes without a separate system instruction.
-2. **Replacement priors.** Giving concrete examples of "non-cliché" alternatives (*e.g., volcanic black-sand coast, lantern canal town*) can quietly replace an old default cliché with a *new* one. Phase II's prompt-only audit will check whether those exact phrases leak straight into the compiled outputs.
+To stay honest, there are two contradictions baked right into this prompt that I want to watch closely in the fresh runs:
 
----
-
-## 5. Phase I Recap: How the Rules Emerged *(Exploratory Pilot)*
-
-*This section summarizes the iterative pilot history that motivated the compiler prompt above. Because Phase I varied prompts, cast portraits, and aspect ratios together — and hid `output_llm` inside late black-box runs — treat these as **design observations**, not controlled proofs.*
-
-- **Phase A — Loose paragraph `[EXECUTION]`.** `[PENDING: Brief, verified recap of what worked visually and why single-paragraph direction collapsed into repetitive Wide → CU patterns.]`
-- **Phase B — Variable pool + unnumbered `[SHOTLIST]`.** `[PENDING: Brief recap of pool indirection, dropped shots, monochrome vs. color wardrobe behavior, and portrait-coat bleed.]`
-- **Phase C — Explicit pre-solved 8-shot contract (`Brief → LLM → Blueprint`).** `[PENDING: Brief recap of jump in adherence, 10s hold-budget vs. 12-cut metronome rhythm, audio/breath leakage, vertical pillar occlusion, and rear-view noun leak.]`
-- **Phase D — Black-box UI & silent screen test pivot.** `[PENDING: Brief recap of merging inputs, pivoting toward genre/acting screen tests, and why losing access to output_llm exposed the reproducibility blind spot that motivated Phase II.]`
-
-`[PENDING: Optional visual slots — 4-phase progression card strip and purely observational 10s cut-boundary strip illustrating hold budget vs. metronome spacing.]`
+1. **Rule fatigue.** Cramming twenty-plus *"Do NOT"* and *"Never"* lines into one prompt increases the odds the compiler quietly skips a rule — especially on edge cases.
+2. **Replacement priors.** Whenever you tell an LLM *"don't use clichés — try something like X or Y,"* you haven't really removed the cliché. You may have just handed it a brand-new default to repeat. Checking `<case-id>_prompt.txt` *before* watching the video will tell me right away if my own examples leaked straight through.
 
 ---
 
-## 6. Phase II: Logged HappyWan Case Study (`n = 1`)
+## 5. The Fresh Test Plan (6 Logged HappyWan Runs, `n = 1`)
 
-*All runs below will be generated fresh on **HappyWan** (`10s`, `n = 1`) with exact briefs, verbatim compiled prompts, and unedited first-pass outputs preserved.*
+This time there are **zero hidden prompts**. Every run saves a clean three-part record before I write a single conclusion:
 
-`[PENDING: Insert 4-card Vector Film cast gallery strip once Phase II MP4s are generated.]`
+1. **Input record:** Cast portrait, verbatim brief, controls (`Shot Count`, `Hold Beats`, `Voiceover`, `Aspect Ratio`), date, exact compiler LLM name/version, and HappyWan model/mode/resolution.
+2. **Verbatim compiled prompt (`<case-id>_prompt.txt`):** The exact text handed to HappyWan — unedited.
+3. **First-pass clip (`<case-id>.mp4`):** The exact `10s`, `n = 1` output, audio untouched.
 
-### 6.1 `rosa-01` — Director's beat notes (`21:9`, `8` shots, Hold On, V.O. Off)
-- **Settings & input brief:** `[PENDING: exact settings + verbatim brief + compiler/HappyWan versions + date]`
-- **Prompt-only audit (Step 1):** `[PENDING]`
-- **Compiled blueprint (`output_llm`):** `[PENDING: collapsible verbatim <case-id>_prompt.txt]`
-- **First-pass render (`10s`, `n = 1`):** `[PENDING: embedded video + contact strip]`
-- **Traceable observations (`Realized` / `Drifted` / `Omitted` / `Improvised` / `Ambiguous`):** `[PENDING]`
+```mermaid
+flowchart LR
+  P["Portrait (@image1)"] --> V["HappyWan (10s, n=1)"]
+  B["Minimal Brief + Controls"] --> C["Text-Only Compiler LLM"]
+  C --> BP["Saved Verbatim Prompt (.txt)"]
+  BP --> V
+  V --> O["First-Pass Clip (.mp4) + Strip"]
+  BP --> A["Manual Dual Audit"]
+  O --> A
+```
 
-### 6.2 `mark-01` — Keyword soup (`21:9`, `8` shots, Hold On, V.O. Off)
-- **Settings & input brief:** `[PENDING]`
-- **Prompt-only audit (Step 1):** `[PENDING]`
-- **Compiled blueprint (`output_llm`):** `[PENDING]`
-- **First-pass render (`10s`, `n = 1`):** `[PENDING]`
-- **Traceable observations:** `[PENDING]`
+### 5.1 What I'm testing (four questions, no scores)
 
-### 6.3 `arthur-01` — Movie-prose paragraph (`16:9`, `10` shots, Hold Off, V.O. Off)
-- **Settings & input brief:** `[PENDING]`
-- **Prompt-only audit (Step 1):** `[PENDING]`
-- **Compiled blueprint (`output_llm`):** `[PENDING]`
-- **First-pass render (`10s`, `n = 1`):** `[PENDING]`
-- **Traceable observations:** `[PENDING]`
+- **Baseline limit:** How far does a video model actually get on *"create a 10-shot list with different angles"* with **no** compiler LLM?
+- **Same prompt, stretched wide:** Using the **exact same Step 1 compiler prompt**, what shifts when I swap only the brief and controls across **Travel, Fantasy, Drama / Screen Test, and Cinematic Teaser / Trailer**?
+- **Compiler vs. renderer blame:** When something goes wrong (or feels off), was the bug *already inside `<case-id>_prompt.txt`*, or did HappyWan introduce it during rendering?
+- **What stays mine:** What do I gain by letting the model plan — and what quiet creative control do I give up?
 
-### 6.4 `fiona-01` — Casual prompt + Custom V.O. (`9:16`, `10` shots, Hold Off)
-- **Settings & input brief:** `[PENDING]`
-- **Prompt-only audit (Step 1):** `[PENDING]`
-- **Compiled blueprint (`output_llm`):** `[PENDING]`
-- **First-pass render (`10s`, `n = 1`):** `[PENDING]`
-- **Traceable observations:** `[PENDING]`
+### 5.2 The 6-slot matrix (`10s`, `n = 1`, zero wasted slots)
 
-### 6.5 Optional controls: `mark-raw` (`RQ2`) & `blank-01` (`RQ4`)
-- **`mark-raw` (uncompiled single-paragraph control):** `[PENDING: skip or fill if generated]`
-- **`blank-01` (blank-brief prior-gravity probe):** `[PENDING: skip or fill if generated]`
+I'm keeping **cast-to-world pairings and aspect ratios as editable slots** until I lock the actual generation run. One actor plays both `naive-travel` and `compiled-travel` so the naive-vs-compiled contrast stays apples-to-apples; the other three actors cover Fantasy, Drama / Screen Test, and Cinematic Teaser / Trailer; slot 6 drops the brief completely.
 
-### 6.6 Cross-run qualitative synthesis
-`[PENDING: Populate summary matrix comparing rosa-01, mark-01, arthur-01, fiona-01 (and controls if run) across compiler-side hygiene, shot landing, wardrobe separation, identity anchors, pacing feel, audio/V.O. behavior, and surprising improvisations.]`
+| Slot | Case ID | Cast (`@image1`) | Aspect | Mode / Brief | Compiler | Controls (`Shots / Hold / V.O.`) | What this slot tests |
+|---|---|---|---|---|---|---|---|
+| 1 | `naive-travel` | `[TBD — Actor A]` | `[TBD]` | **Travel** — naive *"create a 10-shot list with different angles"* | **None** (direct) | — | Raw planning limit of the video model |
+| 2 | `compiled-travel` | `[TBD — Actor A]` | `[TBD]` | **Travel** — same world/intent as Slot 1 | Locked Step 1 | `[TBD]` | Direct contrast vs. Slot 1 (same actor, same world) |
+| 3 | `compiled-fantasy` | `[TBD — Actor B]` | `[TBD]` | **Fantasy** | Locked Step 1 | `[TBD]` | One compiler stretched into world-building/action |
+| 4 | `compiled-drama` | `[TBD — Actor C]` | `[TBD]` | **Drama / Screen Test** | Locked Step 1 | `[TBD]` | Quiet presence, face & pacing headroom |
+| 5 | `compiled-teaser` | `[TBD — Actor D]` | `[TBD]` | **Cinematic Teaser / Trailer** | Locked Step 1 | `[TBD]` | Movie-preview scale without genre buzzwords |
+| 6 | `blank-probe` | `[TBD — Any 1]` | `[TBD]` | **Blank brief** (zero user direction) | Locked Step 1 | `[TBD]` | Default compiler + video-model taste (prior gravity) |
+
+### 5.3 Cast portraits (Vector Film archive)
+
+All four portraits are clean, unwatermarked studio shots on white backdrops. Better yet, each actor's studio outfit creates an easy visual alarm bell: if that shirt, coat, sweatshirt, or cardigan sneaks back into a shot, I'll spot the bleed immediately.
+
+| Cast (`@image1`) | Unmistakable visual anchors | Studio backdrop | Outfit bleed watch | Assigned slot |
+|---|---|---|---|---|
+| **Rosa** | Dark wavy shoulder-length bob with **bleached blonde front streak**; dark brown eyes | White studio | Plain **dark navy crew-neck T-shirt** | `[TBD]` |
+| **Mark** | Wavy dark hair with silver-grey temples; mustache & light chin stubble | White studio | **Brown herringbone overcoat + dark olive ribbed turtleneck + black vest** | `[TBD]` |
+| **Arthur** | Receding short light-brown hair; full trimmed auburn/ginger beard; blue-grey eyes | White studio | **Faded navy/charcoal crew-neck sweatshirt** | `[TBD]` |
+| **Fiona** | Straight chestnut hair with **full straight-across bangs**; pale green-grey eyes | White studio | **Chunky oatmeal/beige cable-knit cardigan** | `[TBD]` |
+
+*`[PENDING: add unwatermarked portrait plates under research/studies/assets/ once published]`*
+
+### 5.4 Manual two-pass inspection (no `eval`)
+
+1. **Prompt-only check (before hitting play on the video).** Read `<case-id>_prompt.txt` against the compiler's own rules first — catch leaked examples, portrait guesses, front-only props on rear shots, duplicate camera moves, or broken hold pacing *before* blaming HappyWan.
+2. **Clip inspection.** Watch each `10s` clip with sound and tag what actually happened using five plain words (no scores, no percentages):
+
+| Tag | What it means |
+|---|---|
+| **Realized** | The written cue shows up visibly or audibly as asked. |
+| **Drifted / Leaked** | There, but pulled sideways by another cue or the portrait outfit. |
+| **Omitted** | Written clearly in the prompt, missing or merged in the video. |
+| **Improvised (Helpful)** | Unscripted detail the model added that made the shot stronger. |
+| **Ambiguous** | Too fast or covered to judge honestly — no guessing. |
 
 ---
 
-## 7. Discussion: Two Layers, Not One Broken Language
+## 6. Logged HappyWan Runs (`n = 1`)
 
-*Draft working thesis — to be refined or challenged strictly by Phase II evidence.*
+*All 6 slots stay empty until the fresh triplets (`.txt` + `.mp4`) are saved.*
 
-### 7.1 Compiler vs. renderer blame attribution
-`[PENDING: Fill from Phase II dual-audit findings — separating flaws already present inside <case-id>_prompt.txt from flaws introduced during HappyWan rendering.]`
+### 6.1 Slot 1 — `naive-travel` (no compiler)
+- **Actor / Aspect / Date / HappyWan version:** `[PENDING]`
+- **Exact prompt sent:** `[PENDING]`
+- **First-pass render (`10s`, `n = 1`):** `[PENDING]`
+- **Notes (`Realized` / `Drifted` / `Omitted` / `Improvised` / `Ambiguous`):** `[PENDING]`
 
-### 7.2 Why Auteur Script's core intuition survived
-On the surface, replacing human-authored `[EXECUTION]` lines with an LLM-compiled bullet list looks like abandoning Auteur Script. Underneath, the design progression points to the opposite conclusion: **the principle of explicit, per-shot binding held — even when a machine did the binding.** Vague global instructions invited clichés and bleed; concrete per-shot decisions made the output legible and steerable.
+### 6.2 Slot 2 — `compiled-travel` (direct pair with Slot 1)
+- **Actor / Aspect / Controls / Date / Versions:** `[PENDING]`
+- **Verbatim brief:** `[PENDING]`
+- **Prompt-only check (Step 1):** `[PENDING]`
+- **Compiled prompt (`<case-id>_prompt.txt`):** `[PENDING]`
+- **First-pass render (`10s`, `n = 1`):** `[PENDING]`
+- **Notes & side-by-side vs. `naive-travel`:** `[PENDING]`
 
-### 7.3 The two-layer mental model
+### 6.3 Slot 3 — `compiled-fantasy`
+- **Actor / Aspect / Controls / Date / Versions:** `[PENDING]`
+- **Verbatim brief:** `[PENDING]`
+- **Prompt-only check (Step 1):** `[PENDING]`
+- **Compiled prompt:** `[PENDING]`
+- **First-pass render (`10s`, `n = 1`):** `[PENDING]`
+- **Notes:** `[PENDING]`
 
-| Situation | Use | Why |
+### 6.4 Slot 4 — `compiled-drama` (Drama / Screen Test)
+- **Actor / Aspect / Controls / Date / Versions:** `[PENDING]`
+- **Verbatim brief:** `[PENDING]`
+- **Prompt-only check (Step 1):** `[PENDING]`
+- **Compiled prompt:** `[PENDING]`
+- **First-pass render (`10s`, `n = 1`):** `[PENDING]`
+- **Notes:** `[PENDING]`
+
+### 6.5 Slot 5 — `compiled-teaser` (Cinematic Teaser / Trailer)
+- **Actor / Aspect / Controls / Date / Versions:** `[PENDING]`
+- **Verbatim brief:** `[PENDING]`
+- **Prompt-only check (Step 1):** `[PENDING]`
+- **Compiled prompt:** `[PENDING]`
+- **First-pass render (`10s`, `n = 1`):** `[PENDING]`
+- **Notes:** `[PENDING]`
+
+### 6.6 Slot 6 — `blank-probe` (Blank brief)
+- **Actor / Aspect / Controls / Date / Versions:** `[PENDING]`
+- **Prompt-only check (Step 1 — did compiler examples leak?):** `[PENDING]`
+- **Compiled prompt:** `[PENDING]`
+- **First-pass render (`10s`, `n = 1`):** `[PENDING]`
+- **Notes:** `[PENDING]`
+
+### 6.7 Side-by-side summary
+`[PENDING: Populate one compact comparison table after all 6 clips are watched — shot variety, wardrobe separation, identity lock, pacing feel, audio/V.O. behavior, and unexpected improvisations.]`
+
+---
+
+## 7. Reflections: Intent at Every Handoff
+
+*Working notes before footage lands — I'll revise or throw out anything the 6 clips contradict.*
+
+### 7.1 Compiler vs. renderer: who actually broke it?
+`[PENDING: Trace real examples from the 6 clips — what was already flawed in <case-id>_prompt.txt vs. what HappyWan drifted on its own.]`
+
+### 7.2 Why this still circles back to Auteur Script
+In *Format Doesn't Matter. Intention Does.*, I realized I'd been slightly sloppy saying *"phrasing doesn't matter"* when I meant **formatting doesn't matter**.
+
+**You, Everywhere** teaches the next half of that lesson: **handoffs matter.**
+
+When you give a video model *"create 10 different angles,"* you're handing off **planning** to a tool built mainly for **rendering**. When you insert an LLM compiler in front of it, you're explicitly splitting the job — letting the LLM plan variety while letting the video model stay in its lane and execute concrete frames.
+
+| What you're actually trying to make | Where the intent lives | Why |
 |---|---|---|
-| Continuity, blocking, dialogue timing, iterative revision of one scene | **Authored Auteur Script (`v0.4.0`)** | You need a persistent, human-editable source of truth with explicit state inheritance. |
-| Rapid discontinuous montage, portrait showcase, one-shot `10s` exploration | **Compiled Brief → Explicit Blueprint** | Indirection fails at render time, yet hand-writing every shot defeats the fast exploratory goal. |
+| A continuous scene with blocking, props, dialogue timing, and revisions | **Authored Auteur Script (`v0.4.0`)** | You need a readable text file you own and patch line by line. |
+| A fast `10s` montage, screen test, or trailer spark from one portrait | **Brief → Compiler LLM → Explicit Shot List** | Hand-writing 10 cuts slows exploration down, yet vague prompts fall flat on the first pass. |
 
-### 7.4 What the author gives up
-`[PENDING: Concrete reflections grounded in Phase II — e.g., losing shot-level revisability, accepting compiler taste/bias, trading surgical edits for speed and surprise.]`
+### 7.3 What you trade away
+`[PENDING: Concrete honest tradeoffs grounded in the 6 runs — e.g., losing line-level control, inheriting the compiler LLM's taste, deciding when speed and surprise are worth giving up half the shot.]`
 
 ---
 
-## 8. Threats to Validity, Limitations & Conclusion
+## 8. Limits & Conclusion
 
-### 8.1 Threats to validity & what this study does *not* prove
+### 8.1 What this does *not* prove
 
-| Threat | Scope in this study | Mitigation / honest boundary |
+| Limit | What it means here | How I'm keeping it honest |
 |---|---|---|
-| **Sampling (`n = 1`)** | Cannot separate systematic behavior from single-seed variance. | Treated explicitly as first-pass feasibility evidence, not reliability rates. |
-| **Phase I confounds** | Pilot runs changed prompts, cast, and aspect ratios simultaneously; late runs lacked logged `output_llm`. | Segregated as hypothesis-generating history; Phase II enforces triplet logging. |
-| **Cross-run confounding** | In the 4-cast showcase, portrait, brief style, genre, and aspect ratio change together. | Frame runs as diverse stress tests rather than controlled A/B comparisons. |
-| **Single-rater observation** | Direct qualitative inspection carries author confirmation bias. | All verbatim briefs, compiled prompts, and unedited `10s` clips are published for reader inspection. |
-| **Model shelf life** | Results reflect one compiler LLM and one HappyWan version on the generation date. | Record exact model names, modes, and dates in Phase II metadata. |
+| **Single pass (`n = 1`)** | One unlucky or lucky seed can sway any single clip. | Framed strictly as first-pass behavior — never reliability percentages. |
+| **No old pilot videos** | Earlier black-box runs lacked saved `output_llm` prompts. | Used only as text-only design history, never as visual proof. |
+| **Mixed genre runs** | Slots 2–5 change actor, genre, brief style, and aspect ratio together. | Read them as range checks, not controlled A/B tests (only Slots 1 vs. 2 match actor & world). |
+| **One viewer (me)** | Watching my own experiments invites bias. | Verbatim briefs, compiled prompts, and unedited `10s` clips stay inspectable for readers. |
+| **Model shelf life** | One compiler LLM and one HappyWan version on one date. | Exact versions and dates recorded in each slot. |
 
 ### 8.2 Conclusion
-`[PENDING: Final 2–3 paragraph synthesis written after Phase II footage is inspected — directly answering RQ1–RQ4 and closing with concrete follow-up experiments (e.g., running one winning blueprint verbatim across multiple actors for a true apples-to-apples screen test, or injecting an external random seed into compilation to break LLM prior gravity).]`
+`[PENDING: Short closing written after watching all 6 HappyWan clips — answering directly: (1) where brief-only planning hit its wall, (2) how far one Step 1 compiler prompt stretched across Travel, Fantasy, Drama, and Teaser/Trailer, (3) what the blank brief revealed about default taste, and (4) one grounded piece of advice for anyone building similar prompt-design tools.]`
 
 ---
 
 ## Appendix
 
-### A. Verbatim Step 1 compiler prompt
-`[PENDING: Paste the exact locked Step 1 compiler prompt used for Phase II (and record any edits made relative to the Phase I prompt).]`
+### Appendix A. Locked Step 1 Compiler Prompt
 
-### B. Raw Phase II logs & replication
-`[PENDING: Link standalone research/studies/src/<case-id>-prompt.txt logs and document the exact ffmpeg command used to generate 1 fps / burst contact strips.]`
+<details>
+<summary>Expand verbatim Step 1 compiler prompt (locked for all compiled Phase II runs)</summary>
+
+`[PENDING: Paste the exact locked Step 1 compiler prompt text used for Slots 2–6 here before running HappyWan, and note if even a single word changed from the earlier pilot.]`
+
+</details>
+
+### Appendix B. Raw prompt logs & contact-strip command
+
+`[PENDING: Link standalone research/studies/src/<case-id>-prompt.txt logs and paste the exact ffmpeg command used to generate contact strips.]`
 
 ---
 
 ## Revision history
 
-- **Rev 0.1 (Dec 23, 2026):** Pre-generation skeleton drafted with Abstract template, `RQ1`–`RQ4`, three-lens compiler dissection, Vector Film cast table, qualitative traceability protocol, and Phase II pre-registered run matrix. Converted temporarily to `.md` for easier reading in Antigravity before Phase II footage is generated.
+- **Rev 0.2 (Dec 23, 2026):** Reframed around the behind-the-scenes story of **You, Everywhere** and *"intent at every handoff."* Retitled to *You, Everywhere: What Happens When You Let the Model Plan the Shots*. Rewritten in Taruma's first-person `vector-film/notebook` voice as a sequel to *Format Doesn't Matter. Intention Does.* Locked the 6-slot zero-waste HappyWan matrix (`naive-travel`, `compiled-travel`, `compiled-fantasy`, `compiled-drama`, `compiled-teaser`, `blank-probe`), same Step 1 compiler prompt across all compiled slots, cast/aspect left `[TBD]`, compiler prompt collapsed in Appendix A, and Phase I kept strictly as text-only backstory.
+- **Rev 0.1 (Dec 23, 2026):** Initial pre-generation skeleton (`when-you-stop-writing-the-script.md`).
