@@ -25,7 +25,7 @@ include-in-header:
   <div><span class="study-meta-label">Platform</span><span class="study-meta-val">eachlabs.ai <em>(free credits)</em></span></div>
   <div><span class="study-meta-label">Video generator</span><span class="study-meta-val">HappyWan <em>(<code>TBD</code>)</em></span></div>
   <div><span class="study-meta-label">Evaluation</span><span class="study-meta-val">Gemini Helium + human review</span></div>
-  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Draft in progress · Rev 0.22</span></div>
+  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Draft in progress · Rev 0.23</span></div>
 </div>
 <p class="study-disclosure"><strong>Disclosure &amp; funding:</strong> All video generations in this study are run through <strong>eachlabs.ai</strong> using free credits provided courtesy of eachlabs.ai, on <strong>HappyWan</strong> (<code>n = 1</code> per run, without rerolls or cherry-picking). I am not paid to conduct or publish this study. Every observation, opinion, and conclusion here is strictly my own and does not reflect the views of eachlabs.ai or any other company. This draft was co-written with <strong>Gemini Helium</strong>, which also assists with structured evaluation alongside my own human review. This is a non-normative observational study and does not alter the <strong>Auteur Script <code>v0.4.0</code></strong> specification.</p>
 ```
@@ -391,7 +391,7 @@ Triad A asks how much planning variety comes from adding structure alone before 
 
 #### `R1` — Coastal Brazil ($L_0$, baseline) {#sec-r1}
 
-`R1` tests the plainest possible starting point: one natural-language paragraph asking for `10` distinct shots across `5` locations with varied angles and movement — zero structural blocks, zero shot slots, zero timestamps, and zero aspect-ratio text. Press play below, scrub any cut on the `2 fps` filmstrip or right-hand shot rail, expand the verbatim prompt underneath, or open **Full studio** for Pass 2 audit tags and the full contact strip.
+`R1` tests the plainest possible starting point: one natural-language paragraph asking for `10` distinct shots across `5` locations with varied angles and movement — zero structural blocks, zero shot slots, zero timestamps, and zero aspect-ratio text. Press play below, scrub any cut on the `2 fps` filmstrip or right-hand shot rail, expand the verbatim prompt underneath, or open **Inspect** for Pass 2 audit tags, the full contact strip, and clip metadata.
 
 ::: {.study-outset}
 
@@ -592,6 +592,7 @@ On `R1`, both PySceneDetect (`detect-content` and `detect-adaptive`) and raw `ff
 
 | Date | Revision | Summary |
 |---|---|---|
+| **2026-12-23** | **Rev 0.23** | Aligned the Run Card shot rail into a 5-column CSS grid with a live active-shot detail readout and bottom-anchored `Flagged issues` jump links, added a centered frosted play overlay button, and redesigned the modal as **Inspect** (fixed tab-bar scrollbar and invisible shot status dots, sized to `min(680px, 88dvh)`, renamed `2 fps Strip` to **Contact strip** with `Enlarge` and `Input reference`, added Audit tag counts, widened Prompt reading scale, and switched `Meta` to a single-column ruled specimen sheet). |
 | **2026-12-23** | **Rev 0.22** | Restyled the Run Card as a compact, borderless editorial monograph plate (inline SVG icons, flat hairline transport strip, separate `Loop clip` [default ON] & `Loop shot` controls, single-active-video guard, 3s `Ref` auto-collapse, `pointer`/`grabbing` scrubber cursor, `Audit`-only inline action, no `n = 1` in card headers, and fixed global `pre` box/margin bleed inside `Prompt used`). Archived only the selected verbatim prompt (`B`) on `R1` and removed redundant technical file metrics from `R1`'s observation prose (retained in Full Studio `Meta`). |
 | **2026-12-23** | **Rev 0.21** | Upgraded the V2 Run Card with a borderless `2 fps` **filmstrip playback scrubber** (`r1-scrubber.jpg`, drag/click scrubbing, live playhead, shot color bands, and hover timecode tooltip), replaced the side-over drawer with a **centered full-screen Studio Modal** hosting a synced playable video alongside tabbed inspection, and saved the PySceneDetect `list-scenes` CSV beside the clip. |
 | **2026-12-23** | **Rev 0.20** | Built the reusable V2 **Run Card** (`assets/you-everywhere.css` + `assets/you-everywhere.js`: inline hosted HTML5 `<video>`, corner portrait overlay with auto-fade on play, clickable proportional cut ruler, live-synced shot rail, slide-over drawer, copy-prompt button, and lightbox). Converted `R1` to a single-file inline JSON payload paired with calm essay prose, recorded the `5.33 Mbps` vs. `1.30 Mbps` fidelity check (`SSIM 0.9802`), and documented the hybrid PySceneDetect `0.7.1` + `2 fps` contact-strip workflow in the Appendix. |

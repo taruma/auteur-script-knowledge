@@ -8,7 +8,7 @@
  *   - Single-active-video guard (starting any player pauses all others)
  *   - Corner portrait overlay (auto-collapses after 3s of playback; restores on pause)
  *   - Specialized 2 fps filmstrip playback scrubber (pointer/grabbing cursor, rAF playhead, hover timecode)
- *   - Centered full-screen Studio Modal synced seamlessly to inline playback
+ *   - Centered Inspector Modal synced seamlessly to inline playback
  *   - Collapsed-by-default verbatim Prompt used strip with Copy button
  */
 (() => {
@@ -141,6 +141,7 @@
           : ''
       }
       <div class="ye-shot-hud" data-hud>#1 · ${esc(data.shots[0]?.size || '')} · 0.0s</div>
+      <button type="button" class="ye-center-play" data-center-play aria-label="Play video" title="Play">${ICON.play}</button>
     </div>
   `;
 
@@ -215,6 +216,7 @@
     const bands = Array.from(root.querySelectorAll('[data-seg]'));
 
     const playBtn = root.querySelector('[data-tr-play]');
+    const centerPlayBtn = root.querySelector('[data-center-play]');
     const prevBtn = root.querySelector('[data-tr-prev]');
     const nextBtn = root.querySelector('[data-tr-next]');
     const curEl = root.querySelector('[data-tr-cur]');
@@ -314,6 +316,7 @@
 
     video.addEventListener('click', togglePlay);
     playBtn?.addEventListener('click', togglePlay);
+    centerPlayBtn?.addEventListener('click', togglePlay);
 
     prevBtn?.addEventListener('click', () => {
       const target = Math.max(0, activeIdx - 1);
@@ -518,7 +521,7 @@
     };
   };
 
-  // ==== Centered Full-Screen Studio Modal ====
+  // ==== Centered Inspector Modal ====
   const modalBackdrop = document.createElement('div');
   modalBackdrop.className = 'ye-modal-backdrop';
   modalBackdrop.setAttribute('role', 'dialog');
@@ -528,7 +531,7 @@
     <div class="ye-modal">
       <div class="ye-modal-head">
         <div class="ye-modal-title-wrap" data-md-head></div>
-        <button type="button" class="ye-modal-close" data-md-close aria-label="Close studio view">${ICON.close}</button>
+        <button type="button" class="ye-modal-close" data-md-close aria-label="Close inspector">${ICON.close}</button>
       </div>
       <div class="ye-modal-grid">
         <div class="ye-modal-left" data-md-left></div>
@@ -586,8 +589,12 @@
     const noteEl = modalBackdrop.querySelector('[data-md-active-note]');
     const s = data.shots[idx];
     if (noteEl && s) {
-      noteEl.innerHTML = `<div><strong>#${s.n} ${esc(s.size)} · ${esc(s.loc)}</strong> <span style="color:var(--as-muted);font-family:var(--as-font-mono);font-size:0.74rem;">${s.start.toFixed(2)}–${s.end.toFixed(2)}s</span></div>
-        <div class="ye-modal-active-meta">${esc(s.outfit)} · ${esc(s.motion)} — ${esc(s.note)}</div>`;
+      const tag = s.flag ? `<span class="ye-rail-detail-tag">${flagDot(s.flag)}<span>${flagLabel(s.flag)}</span></span>` : '';
+      noteEl.innerHTML = `<div class="ye-modal-active-head">
+          <div><strong>#${s.n} ${esc(s.size)} · ${esc(s.loc)}</strong><span class="ye-modal-active-time">${s.start.toFixed(2)}–${s.end.toFixed(2)}s</span></div>
+          ${tag}
+        </div>
+        <div class="ye-modal-active-meta">${esc(s.motion)} · ${esc(s.outfit)} — ${esc(s.note)}</div>`;
     }
     modalBackdrop.querySelectorAll('[data-md-shot]').forEach((btn) => {
       btn.classList.toggle('is-active', Number(btn.dataset.mdShot) === idx);
@@ -606,7 +613,7 @@
       { k: 'shots', l: `Shots (${data.shots.length})` },
       { k: 'audit', l: 'Audit' },
       { k: 'prompts', l: prompts.length > 1 ? `Prompts (${prompts.map((p) => p.key).join('/')})` : 'Prompt' },
-      { k: 'strip', l: '2 fps Strip' },
+      { k: 'strip', l: 'Contact strip' },
       { k: 'meta', l: 'Meta' },
     ];
 
@@ -638,7 +645,7 @@
                   <div><strong>#${s.n} ${esc(s.loc)}</strong> · ${esc(s.outfit)}</div>
                   <div class="ye-shot-row-detail">${esc(s.motion)} — ${esc(s.note)}</div>
                 </div>
-                <span>${flagDot(s.flag)}</span>
+                <span class="ye-rail-dot-slot">${flagDot(s.flag)}</span>
               </button>`
             )
             .join('')}
@@ -649,7 +656,23 @@
         });
       });
     } else if (modalState.tab === 'audit') {
+      const counts = data.audit.reduce((acc, a) => {
+        const k = a.tag.split(' ')[0];
+        acc[k] = (acc[k] || 0) + 1;
+        return acc;
+      }, {});
+      const summary = [
+        ['Realized', 'ye-pill-realized'],
+        ['Drifted', 'ye-pill-drifted'],
+        ['Omitted', 'ye-pill-omitted'],
+        ['Improvised', 'ye-pill-improvised'],
+        ['Ambiguous', 'ye-pill-ambiguous'],
+      ]
+        .filter(([k]) => counts[k])
+        .map(([k, cls]) => `<span class="${cls}">${counts[k]} ${k}</span>`)
+        .join('');
       bodyEl.innerHTML = `
+        ${summary ? `<div class="ye-audit-summary">${summary}</div>` : ''}
         <div class="ye-audit-list">
           ${data.audit
             .map(
@@ -670,9 +693,9 @@
       }
       const refNote = data.promptRef
         ? `Reuses exact prompt from ${data.promptRef} without wording edits.`
-        : `Exact verbatim prompt passed to the video generator for ${data.id} (n = 1).`;
+        : `Exact verbatim prompt passed to the video generator for ${data.id}.`;
       bodyEl.innerHTML = `
-        <div style="display:flex;flex-direction:column;gap:0.6rem;">
+        <div style="display:flex;flex-direction:column;gap:0.65rem;">
           <div class="ye-prompt-bar">
             ${
               prompts.length > 1
@@ -709,13 +732,33 @@
         }, 1400);
       });
     } else if (modalState.tab === 'strip') {
+      const refHTML = data.portrait?.src
+        ? `<div class="ye-ref-row">
+             <button type="button" class="ye-ref-thumb" data-md-ref-zoom title="Click to enlarge reference portrait">
+               <img src="${esc(data.portrait.src)}" alt="Reference portrait of ${esc(data.portrait.name)} (display copy)">
+             </button>
+             <div class="ye-ref-meta">
+               <strong>Input reference · ${esc(data.portrait.name)}</strong>
+               <span>${esc(data.portrait.note || '')}</span>
+             </div>
+           </div>`
+        : '';
       bodyEl.innerHTML = data.strip
-        ? `<div style="display:flex;flex-direction:column;gap:0.5rem;">
+        ? `<div class="ye-strip-stack">
              <img src="${esc(data.strip)}" alt="2 fps contact strip for ${esc(data.id)}" class="ye-strip-img" data-md-zoom>
-             <div class="ye-prompt-foot">Click strip to enlarge. ${esc(data.cutMethod || '')}</div>
+             <div class="ye-strip-cap">
+               <div class="ye-prompt-foot">${esc(data.cutMethod || '')}</div>
+               <button type="button" class="ye-btn" data-md-zoom>${ICON.expand}<span>Enlarge</span></button>
+             </div>
+             ${refHTML}
            </div>`
         : '<p class="ye-prompt-foot">No contact strip attached yet.</p>';
-      bodyEl.querySelector('[data-md-zoom]')?.addEventListener('click', () => openLightbox(data.strip, `${data.id} 2 fps contact strip`));
+      bodyEl.querySelectorAll('[data-md-zoom]').forEach((el) => {
+        el.addEventListener('click', () => openLightbox(data.strip, `${data.id} 2 fps contact strip`));
+      });
+      bodyEl.querySelector('[data-md-ref-zoom]')?.addEventListener('click', () => {
+        openLightbox(data.portrait.src, `${data.portrait.name} reference portrait (web display copy)`);
+      });
     } else if (modalState.tab === 'meta') {
       bodyEl.innerHTML = `
         <dl class="ye-meta-rows">
@@ -727,7 +770,7 @@
           <div><dt>Original Mode / Date</dt><dd>${esc(data.generatorMeta || 'TBD')} · ${esc(data.date || 'TBD')}</dd></div>
           <div><dt>Cut Rhythm</dt><dd>${esc(data.rhythm)}</dd></div>
           <div><dt>Audio (human-verified)</dt><dd>${esc(data.audio)}</dd></div>
-          <div style="grid-column:1 / -1;"><dt>Cut Detection Method</dt><dd>${esc(data.cutMethod || 'TBD')}</dd></div>
+          <div><dt>Cut Detection</dt><dd>${esc(data.cutMethod || 'TBD')}</dd></div>
         </dl>`;
     }
   };
@@ -752,12 +795,33 @@
       <span class="ye-modal-sub">${esc(data.variant)} · ${esc(data.portrait?.name || '')} · ${esc(data.aspect)} · ${data.duration.toFixed(2)}s</span>
     `;
 
+    const leftIssues = data.shots.some((s) => s.flag === 'warn')
+      ? `<div class="ye-modal-issues" aria-label="Flagged issues">
+           <div class="ye-rail-issues-label">Flagged issues</div>
+           ${data.shots
+             .map((s, idx) =>
+               s.flag === 'warn'
+                 ? `<button type="button" class="ye-rail-issue-btn" data-md-jump="${idx}" title="Jump to shot #${s.n}: ${esc(s.note)}">
+                      <span class="ye-flag-dot ye-flag-warn"></span>
+                      <span class="ye-rail-issue-num">#${s.n}</span>
+                      <span class="ye-rail-issue-text">${esc(s.note)}</span>
+                    </button>`
+                 : ''
+             )
+             .join('')}
+         </div>`
+      : '';
+
     const leftEl = modalBackdrop.querySelector('[data-md-left]');
     leftEl.innerHTML = `
       ${buildPlayerStageHTML(data)}
       ${buildTransportHTML(data)}
       ${buildScrubberHTML(data)}
       <div class="ye-modal-active-note" data-md-active-note></div>
+      <div class="ye-modal-left-foot">
+        ${leftIssues}
+        <div class="ye-modal-hints">Click frame to play · ← / → scrub timeline · Esc close</div>
+      </div>
     `;
 
     modalBackdrop.hidden = false;
@@ -765,6 +829,9 @@
 
     modalState.playerApi?.destroy();
     modalState.playerApi = wirePlayerUnit(leftEl, data, (idx) => updateModalActiveNote(data, idx));
+    leftEl.querySelectorAll('[data-md-jump]').forEach((btn) => {
+      btn.addEventListener('click', () => modalState.playerApi?.seekToShot(Number(btn.dataset.mdJump)));
+    });
     modalState.playerApi.seekToTime(startTime);
     updateModalActiveNote(data, findShotIdx(data, startTime));
     renderModalTabs();
@@ -812,7 +879,7 @@
               <button type="button" data-view="minimal" class="${startMinimal ? 'is-active' : ''}" title="Player only (fits 760px body column)">Player</button>
               <button type="button" data-view="rail" class="${!startMinimal ? 'is-active' : ''}" title="Player + live shot rail">Rail</button>
             </div>
-            <button type="button" class="ye-btn ye-btn-accent" data-open="shots">${ICON.expand}<span>Full studio</span></button>
+            <button type="button" class="ye-btn ye-btn-accent" data-open="shots">${ICON.expand}<span>Inspect</span></button>
           </div>
         </div>
 
