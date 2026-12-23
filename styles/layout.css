@@ -150,7 +150,9 @@
   body.docked main.content > :where(:not(.eval-wide):not(.study-wide):not(.study-outset):not(section)),
   body.docked main.content > section > :where(:not(.eval-wide):not(.study-wide):not(.study-outset):not(section)),
   body.docked main.content > section > section > :where(:not(.eval-wide):not(.study-wide):not(.study-outset):not(section)),
-  body.docked main.content > section > section > section > :where(:not(.eval-wide):not(.study-wide):not(.study-outset):not(section)) {
+  body.docked main.content > section > section > section > :where(:not(.eval-wide):not(.study-wide):not(.study-outset):not(section)),
+  body.docked main.content > section > section > section > section > :where(:not(.eval-wide):not(.study-wide):not(.study-outset):not(section)),
+  body.docked main.content > section > section > section > section > section > :where(:not(.eval-wide):not(.study-wide):not(.study-outset):not(section)) {
     max-width: var(--as-body-w);
     margin-left: auto;
     margin-right: auto;

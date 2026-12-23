@@ -838,6 +838,7 @@
   };
 
   // Mount every inline editorial plate
+  const playerApis = new Map();
   document.querySelectorAll('.ye-run-card[data-ye-run]').forEach((mount) => {
     const id = mount.dataset.yeRun;
     const data = runs[id];
@@ -965,6 +966,7 @@
       railItems.forEach((el, i) => el.classList.toggle('is-active', i === idx));
       if (railDetail) railDetail.innerHTML = renderRailDetailHTML(data.shots[idx]);
     });
+    playerApis.set(id, playerApi);
 
     mount.querySelectorAll('[data-rail-shot]').forEach((el) => {
       el.addEventListener('click', () => playerApi.seekToShot(Number(el.dataset.railShot)));
@@ -985,4 +987,402 @@
       });
     }
   });
+
+  // ==== Interactive Two-Track Arithmetic Grid Simulator ====
+  const GRID_PLACES = ['Boardwalk', 'Painted steps', 'Glasshouse', 'Overlook', 'Sunset cliffs', 'Place 6'];
+  const GRID_SIZES = ['WS', 'MCU', 'MW', 'CU/OTS', 'EWS', 'MCU/CU', 'WS', 'MS rear', 'WS', 'MCU/CU', 'MS', 'CU', 'WS', 'CU'];
+
+  function fmtDur(v) {
+    return `${v.toFixed(2).replace(/\.00$/, '.0')}s`;
+  }
+
+  function buildSimulatedShots(state, baseData) {
+    const baseShots = (baseData && Array.isArray(baseData.shots)) ? baseData.shots : [];
+    const pairColors = ['var(--ye-p1)', 'var(--ye-p2)', 'var(--ye-p3)', 'var(--ye-p4)', 'var(--ye-p5)', 'var(--ye-p6)'];
+
+    if (state.mode === 'cutoff') {
+      const total = 10;
+      const locCount = 5;
+      const shots = Array.from({ length: total }, (_, i) => {
+        const bs = baseShots[i] || {};
+        const start = i * 1.0;
+        const end = i === total - 1 ? 10.0 : (i + 1) * 1.0;
+        const pairIdx = Math.floor(i / 2);
+        return {
+          n: i + 1,
+          start,
+          end,
+          dur: end - start,
+          pairIdx,
+          color: pairColors[pairIdx % pairColors.length],
+          size: bs.size || GRID_SIZES[i] || 'MS',
+          role: (i % 2 === 0) ? 'Wide' : (bs.size && bs.size.includes('rear') ? 'Follow' : 'Tight'),
+          isTight: i % 2 === 1,
+          isHold: false,
+          flag: bs.flag || null,
+          budget: 'ok',
+          seekIdx: i,
+        };
+      });
+      const locs = Array.from({ length: locCount }, (_, i) => ({
+        idx: i,
+        name: GRID_PLACES[i] || `Place ${i + 1}`,
+        start: i * 2.0,
+        end: (i + 1) * 2.0,
+        dur: 2.0,
+        color: pairColors[i % pairColors.length],
+      }));
+      return { total, shots, locs, holdCount: 0, nonHoldDur: 1.0 };
+    }
+
+    const D = state.duration;
+    const L = state.locations;
+    const S = state.shots;
+    const holdCount = (state.hold && S >= 4 && D > 4.5) ? 2 : 0;
+    const holdDur = holdCount ? 2.0 : 0;
+    const nonHoldCount = S - holdCount;
+    const remDur = Math.max(0.2, D - holdCount * holdDur);
+    const nonHoldDur = nonHoldCount > 0 ? remDur / nonHoldCount : D / S;
+    const holdIndices = holdCount === 2 ? new Set([Math.floor(S / 3), S - 1]) : new Set();
+
+    const matchesR1 = state.duration === 10 && state.locations === 5 && state.shots === 10 && !state.hold;
+    let cursor = 0;
+    const shots = Array.from({ length: S }, (_, i) => {
+      const isHold = holdIndices.has(i);
+      const dur = isHold ? holdDur : nonHoldDur;
+      const start = cursor;
+      const end = cursor + dur;
+      cursor = end;
+      const locIdx = Math.min(L - 1, Math.floor((i * L) / S));
+      const bs = matchesR1 ? (baseShots[i] || {}) : {};
+      const budget = isHold ? 'hold' : (dur < 0.7 ? 'starved' : (dur < 0.9 ? 'tight' : 'ok'));
+      return {
+        n: i + 1,
+        start,
+        end,
+        dur,
+        pairIdx: locIdx,
+        color: pairColors[locIdx % pairColors.length],
+        size: matchesR1 ? (bs.size || GRID_SIZES[i]) : (isHold ? 'HOLD' : (i % 2 === 0 ? 'WS' : (i % 4 === 3 ? 'MS' : 'CU'))),
+        role: isHold ? '2s hold' : (i % 2 === 0 ? 'Wide' : (matchesR1 && bs.size && bs.size.includes('rear') ? 'Follow' : 'Tight')),
+        isTight: i % 2 === 1,
+        isHold,
+        flag: matchesR1 ? (bs.flag || null) : null,
+        budget,
+        seekIdx: matchesR1 ? i : null,
+      };
+    });
+
+    const locs = Array.from({ length: L }, (_, i) => {
+      const locShots = shots.filter((s) => s.pairIdx === i);
+      const start = locShots.length ? locShots[0].start : (i * D) / L;
+      const end = locShots.length ? locShots[locShots.length - 1].end : ((i + 1) * D) / L;
+      return {
+        idx: i,
+        name: matchesR1 ? GRID_PLACES[i] : (i < 5 ? GRID_PLACES[i] : `Place ${i + 1}`),
+        start,
+        end,
+        dur: end - start,
+        color: pairColors[i % pairColors.length],
+      };
+    });
+    return { total: D, shots, locs, holdCount, nonHoldDur };
+  }
+
+  function mountArithmeticGrid(el) {
+    const runId = el.dataset.yeGrid;
+    const baseData = runId ? runs[runId] : null;
+    const PRESETS = {
+      r1: { mode: 'divide', duration: 10, locations: 5, shots: 10, hold: false, cutoff: 10 },
+      cut6: { mode: 'cutoff', duration: 10, locations: 5, shots: 10, hold: false, cutoff: 6 },
+      r7: { mode: 'divide', duration: 10, locations: 3, shots: 6, hold: true, cutoff: 10 },
+      r9: { mode: 'divide', duration: 10, locations: 5, shots: 12, hold: true, cutoff: 10 },
+    };
+
+    const state = { ...PRESETS.r1 };
+
+    const isDefaultR1 = () => state.mode === 'divide' && state.duration === 10 && state.locations === 5 && state.shots === 10 && !state.hold;
+
+    const activePresetKey = () => {
+      if (state.mode === 'cutoff' && state.cutoff === 6) return 'cut6';
+      if (state.mode === 'divide' && state.duration === 10 && state.locations === 3 && state.shots === 6 && state.hold) return 'r7';
+      if (state.mode === 'divide' && state.duration === 10 && state.locations === 5 && state.shots === 12 && state.hold) return 'r9';
+      if (isDefaultR1()) return 'r1';
+      return '';
+    };
+
+    el.innerHTML = `
+      <div class="ye-grid-formulas" data-g-formulas></div>
+      <div class="ye-sim-bar">
+        <div class="ye-sim-modes" role="tablist" aria-label="Grid mode">
+          <button type="button" class="ye-sim-mode-btn" data-sim-mode="divide">Uniform divide</button>
+          <button type="button" class="ye-sim-mode-btn" data-sim-mode="cutoff">Duration cutoff</button>
+        </div>
+        <div class="ye-sim-presets">
+          <span class="ye-sim-preset-label">Presets</span>
+          <button type="button" class="ye-sim-preset" data-sim-preset="r1">R1</button>
+          <button type="button" class="ye-sim-preset" data-sim-preset="cut6">Cut 6s</button>
+          <button type="button" class="ye-sim-preset" data-sim-preset="r7">R7 (6+H)</button>
+          <button type="button" class="ye-sim-preset" data-sim-preset="r9">R9 (12+H)</button>
+        </div>
+      </div>
+      <div class="ye-sim-controls" data-g-controls></div>
+      <div class="ye-grid-scroll" data-g-scroll></div>
+      <div class="ye-grid-foot">
+        <div class="ye-grid-legend">
+          <span class="ye-grid-legend-item"><span class="ye-flag-dot ye-flag-warn"></span>Framing / motion slip</span>
+          <span class="ye-grid-legend-item"><span class="ye-flag-dot ye-flag-note"></span>Axis flip</span>
+          <span class="ye-grid-legend-item"><span class="ye-flag-dot ye-flag-good"></span>Strong likeness</span>
+        </div>
+        <span class="ye-grid-omitted" data-g-foot></span>
+      </div>
+    `;
+
+    const formulasEl = el.querySelector('[data-g-formulas]');
+    const controlsEl = el.querySelector('[data-g-controls]');
+    const scrollEl = el.querySelector('[data-g-scroll]');
+    const footEl = el.querySelector('[data-g-foot]');
+
+    // Rebuild control strip only when mode/preset/reset changes (keeps slider drag silky-smooth)
+    function renderControls() {
+      const html = state.mode === 'cutoff'
+        ? `<label class="ye-sim-ctrl is-cutoff">Cutoff <input type="range" min="1" max="10" step="0.5" value="${state.cutoff}" data-sim="cutoff"><strong data-sim-val="cutoff">${state.cutoff.toFixed(1)}s</strong></label>`
+          + `<span style="font-size:0.65rem">Holds R1 shots fixed at 1.00s to show what drops when clipped short.</span>`
+        : `<label class="ye-sim-ctrl">Duration <input type="range" min="4" max="20" step="1" value="${state.duration}" data-sim="duration"><strong data-sim-val="duration">${state.duration}s</strong></label>`
+          + `<label class="ye-sim-ctrl">Places <input type="range" min="1" max="6" step="1" value="${state.locations}" data-sim="locations"><strong data-sim-val="locations">${state.locations}</strong></label>`
+          + `<label class="ye-sim-ctrl">Shots <input type="range" min="2" max="14" step="1" value="${state.shots}" data-sim="shots"><strong data-sim-val="shots">${state.shots}</strong></label>`
+          + `<button type="button" class="ye-sim-hold-toggle${state.hold ? ' is-active' : ''}" data-sim-hold="1">${state.hold ? 'Hold: 2× 2s ON' : 'Hold: Off'}</button>`;
+
+      controlsEl.innerHTML = `${html}<button type="button" class="ye-sim-reset" data-sim-reset>Reset to R1</button>`;
+
+      controlsEl.querySelectorAll('input[data-sim]').forEach((inp) => {
+        inp.addEventListener('input', () => {
+          const key = inp.dataset.sim;
+          state[key] = Number(inp.value);
+          const valEl = controlsEl.querySelector(`[data-sim-val="${key}"]`);
+          if (valEl) {
+            valEl.textContent = key === 'cutoff' ? `${state[key].toFixed(1)}s` : (key === 'duration' ? `${state[key]}s` : String(state[key]));
+          }
+          updateView();
+        });
+      });
+
+      const holdBtn = controlsEl.querySelector('[data-sim-hold]');
+      if (holdBtn) {
+        holdBtn.addEventListener('click', () => {
+          state.hold = !state.hold;
+          holdBtn.classList.toggle('is-active', state.hold);
+          holdBtn.textContent = state.hold ? 'Hold: 2× 2s ON' : 'Hold: Off';
+          updateView();
+        });
+      }
+
+      const resetBtn = controlsEl.querySelector('[data-sim-reset]');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          Object.assign(state, PRESETS.r1);
+          renderControls();
+          updateView();
+        });
+      }
+    }
+
+    function updateView() {
+      const sim = buildSimulatedShots(state, baseData);
+      const isR1 = isDefaultR1();
+      const preset = activePresetKey();
+      const total = sim.total;
+
+      el.querySelectorAll('[data-sim-mode]').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.simMode === state.mode);
+      });
+      el.querySelectorAll('[data-sim-preset]').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.simPreset === preset);
+      });
+      const resetBtn = controlsEl.querySelector('[data-sim-reset]');
+      if (resetBtn) resetBtn.hidden = isR1;
+
+      // Formula header
+      let formulaHTML = '';
+      let statusHTML = '';
+      if (state.mode === 'cutoff') {
+        const completeShots = sim.shots.filter((s) => s.end <= state.cutoff + 0.001).length;
+        const partialShots = sim.shots.filter((s) => s.start < state.cutoff - 0.001 && s.end > state.cutoff + 0.001).length;
+        const droppedShots = sim.shots.length - completeShots - partialShots;
+        const completeLocs = sim.locs.filter((l) => l.end <= state.cutoff + 0.001).length;
+        formulaHTML = `<span><strong>Cutoff:</strong> ${state.cutoff.toFixed(1)}s of 10.0s (fixed 1.00s shots)</span>`
+          + `<span><strong>Fit:</strong> ${completeShots}/${sim.shots.length} full shots · ${completeLocs}/${sim.locs.length} places complete</span>`;
+        statusHTML = droppedShots > 0 || partialShots > 0
+          ? `<span class="ye-grid-formula-status">${droppedShots} dropped${partialShots ? ` · ${partialShots} clipped` : ''}</span>`
+          : `<span class="ye-grid-formula-status is-ok">Full R1 clip fits</span>`;
+      } else {
+        const placeAvg = total / state.locations;
+        const holdStr = sim.holdCount ? ` + ${sim.holdCount} × 2.0s hold` : '';
+        formulaHTML = `<span><strong>Track 1:</strong> ${total}s ÷ ${state.locations} places = <strong>${placeAvg.toFixed(2)}s</strong> avg</span>`
+          + `<span><strong>Track 2:</strong> ${sim.shots.length - sim.holdCount} × <strong>${sim.nonHoldDur.toFixed(2)}s</strong>${holdStr}</span>`;
+        if (isR1) {
+          statusHTML = `<span class="ye-grid-formula-status">0 timestamps written in prompt (actual R1)</span>`;
+        } else if (sim.nonHoldDur < 0.7) {
+          statusHTML = `<span class="ye-grid-formula-status">Starved (&lt; 0.70s/cut) — drop/merge risk</span>`;
+        } else if (sim.nonHoldDur < 0.9) {
+          statusHTML = `<span class="ye-grid-formula-status">Tight budget (&lt; 0.90s/cut)</span>`;
+        } else if (sim.holdCount) {
+          statusHTML = `<span class="ye-grid-formula-status is-good">Spacious pacing (${sim.nonHoldDur.toFixed(2)}s/cut)</span>`;
+        } else {
+          statusHTML = `<span class="ye-grid-formula-status is-ok">Uniform metronome (no holds)</span>`;
+        }
+      }
+      formulasEl.innerHTML = `<div class="ye-grid-formula-group">${formulaHTML}</div>${statusHTML}`;
+
+      // Ruler ticks
+      const tickStep = total <= 12 ? 1 : 2;
+      const ticks = [];
+      for (let t = 0; t <= total; t += tickStep) {
+        const pct = (t / total) * 100;
+        const cls = t === 0 ? ' is-edge-start' : (t === total ? ' is-edge-end' : '');
+        ticks.push(`<span class="ye-grid-tick${cls}" style="left:${pct}%">${t}s</span>`);
+      }
+      if (total % tickStep !== 0) {
+        ticks.push(`<span class="ye-grid-tick is-edge-end" style="left:100%">${total}s</span>`);
+      }
+
+      const locsHTML = sim.locs.map((loc) => {
+        const isDropped = state.mode === 'cutoff' && loc.start >= state.cutoff - 0.001;
+        const isPartial = state.mode === 'cutoff' && !isDropped && loc.end > state.cutoff + 0.001;
+        const cls = `ye-loc-block${isDropped ? ' is-dropped' : ''}${isPartial ? ' is-partial' : ''}`;
+        return `<div class="${cls}" style="--ye-c:${loc.color};flex:${loc.dur} 1 0">`
+          + `<span class="ye-loc-name">${loc.idx + 1} · ${esc(loc.name)}</span>`
+          + `<span class="ye-loc-dur">${fmtDur(loc.dur)}</span>`
+          + `</div>`;
+      }).join('');
+
+      const shotsHTML = sim.shots.map((sh) => {
+        const isDropped = state.mode === 'cutoff' && sh.start >= state.cutoff - 0.001;
+        const isPartial = state.mode === 'cutoff' && !isDropped && sh.end > state.cutoff + 0.001;
+        const roleText = isDropped ? 'CUT'
+          : isPartial ? 'CLIPPED'
+            : sh.budget === 'starved' ? 'STARVED'
+              : sh.budget === 'tight' ? 'TIGHT'
+                : sh.role;
+        const cls = [
+          'ye-shot-cell',
+          sh.isTight ? 'is-tight' : '',
+          sh.isHold ? 'is-hold' : '',
+          sh.budget === 'tight' && !isDropped ? 'is-tight-budget' : '',
+          sh.budget === 'starved' && !isDropped ? 'is-starved' : '',
+          isDropped ? 'is-dropped' : '',
+          isPartial ? 'is-partial' : '',
+          sh.seekIdx != null && !isDropped && playerApis.has(runId) ? 'is-clickable' : '',
+        ].filter(Boolean).join(' ');
+        const durTag = isR1 ? '' : ` · ${sh.dur.toFixed(1)}s`;
+        const titleAttr = sh.seekIdx != null && !isDropped ? ` title="Jump R1 player to #${sh.n} (${sh.start.toFixed(1)}s)"` : '';
+        const dataSeek = sh.seekIdx != null && !isDropped ? ` data-grid-seek="${sh.seekIdx}"` : '';
+        return `<div class="${cls}" style="--ye-c:${sh.color};flex:${sh.dur} 1 0"${dataSeek}${titleAttr}>`
+          + `<div class="ye-shot-cell-top"><span>#${sh.n}${durTag}</span>${!isDropped ? flagDot(sh.flag) : ''}</div>`
+          + `<div class="ye-shot-cell-size">${esc(sh.size)}</div>`
+          + `<div class="ye-shot-cell-role">${esc(roleText)}</div>`
+          + `</div>`;
+      }).join('');
+
+      const bracketsHTML = sim.locs.map((loc) => {
+        const label = isR1
+          ? `Pair ${loc.idx + 1} · Wide → ${loc.idx === 3 ? 'Follow' : 'Tight'}`
+          : `${loc.dur.toFixed(1)}s slot`;
+        return `<div class="ye-pair-bracket" style="--ye-c:${loc.color};flex:${loc.dur} 1 0">${esc(label)}</div>`;
+      }).join('');
+
+      const cutTicks = [];
+      for (let i = 0; i < sim.shots.length - 1; i++) {
+        const t = sim.shots[i].end;
+        if (state.mode === 'cutoff' && t > state.cutoff + 0.001) continue;
+        const pct = (t / total) * 100;
+        const isSoft = isR1 && Math.abs(t - 3.0) < 0.05;
+        cutTicks.push(`<span class="ye-audio-cut${isSoft ? ' is-soft' : ''}" style="left:${pct}%"></span>`);
+        if (isSoft) cutTicks.push(`<span class="ye-audio-tag" style="left:${pct}%">3s same-palette</span>`);
+      }
+
+      const cutoffPct = Math.max(0, Math.min(100, (state.cutoff / total) * 100));
+      const cutoffOverlayHTML = (state.mode === 'cutoff' && state.cutoff < 10)
+        ? `<div class="ye-cutoff-overlay" style="width:${100 - cutoffPct}%"><span class="ye-cutoff-badge">Cut at ${state.cutoff.toFixed(1)}s</span></div>`
+        : '';
+
+      scrollEl.innerHTML = `
+        <div class="ye-grid-canvas">
+          <div class="ye-grid-row">
+            <div class="ye-grid-label"><span class="ye-grid-label-main">Duration</span></div>
+            <div class="ye-grid-ruler" aria-hidden="true">${ticks.join('')}</div>
+          </div>
+          <div class="ye-grid-row">
+            <div class="ye-grid-label"><span class="ye-grid-label-main">Track 1 · Place</span><span class="ye-grid-label-sub">${state.mode === 'cutoff' ? '5 × 2.00s fixed' : `${state.locations} × ${(total / state.locations).toFixed(2)}s`}</span></div>
+            <div class="ye-grid-flex" style="position:relative">${locsHTML}${cutoffOverlayHTML}</div>
+          </div>
+          <div class="ye-grid-row">
+            <div class="ye-grid-label"><span class="ye-grid-label-main">Track 2 · Shots</span><span class="ye-grid-label-sub">${state.mode === 'cutoff' ? '10 × 1.00s fixed' : `${sim.shots.length} cuts (${sim.holdCount ? 'w/ holds' : 'even'})`}</span></div>
+            <div class="ye-grid-flex" style="position:relative">${shotsHTML}${cutoffOverlayHTML}</div>
+          </div>
+          <div class="ye-grid-row">
+            <div class="ye-grid-label"></div>
+            <div class="ye-grid-flex">${bracketsHTML}</div>
+          </div>
+          <div class="ye-grid-row">
+            <div class="ye-grid-label"><span class="ye-grid-label-main">Cut &amp; score</span><span class="ye-grid-label-sub">${isR1 ? 'Music swell after cut' : 'Cut boundaries'}</span></div>
+            <div class="ye-audio-line" aria-hidden="true">${cutTicks.join('')}</div>
+          </div>
+          <div class="ye-grid-contrast-wrap">
+            <div class="ye-grid-row">
+              <div class="ye-grid-label"><span class="ye-grid-label-main">Illustrative</span><span class="ye-grid-label-sub">Not generated</span></div>
+              <div class="ye-grid-contrast">
+                <span class="ye-contrast-seg is-hold" style="flex:2.2">2.2s hold</span>
+                <span class="ye-contrast-seg" style="flex:0.8">0.8s</span>
+                <span class="ye-contrast-seg" style="flex:1.6">1.6s</span>
+                <span class="ye-contrast-seg" style="flex:0.6">ins.</span>
+                <span class="ye-contrast-seg" style="flex:1.3">1.3s</span>
+                <span class="ye-contrast-seg is-hold" style="flex:2.0">2.0s hold</span>
+                <span class="ye-contrast-seg" style="flex:1.5">1.5s</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      scrollEl.querySelectorAll('[data-grid-seek]').forEach((cell) => {
+        cell.addEventListener('click', () => {
+          const api = playerApis.get(runId);
+          if (api) api.seekToShot(Number(cell.dataset.gridSeek));
+        });
+      });
+
+      footEl.innerHTML = state.mode === 'cutoff'
+        ? `Fixed 1.00s shots · cutoff simulates abrupt truncation`
+        : isR1
+          ? `Missing from 10s grid: <strong>0</strong> holds · <strong>0</strong> inserts · <strong>0</strong> empty B-roll (<strong>10/10</strong> on subject)`
+          : sim.holdCount
+            ? `Hold budget active: <strong>2 × 2.0s</strong> reserved, leaving <strong>${(total - 4).toFixed(1)}s</strong> for <strong>${sim.shots.length - 2}</strong> cuts`
+            : `No holds reserved — generator divides entire <strong>${total}s</strong> evenly`;
+    }
+
+    el.querySelectorAll('[data-sim-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextMode = btn.dataset.simMode;
+        if (nextMode === state.mode) return;
+        state.mode = nextMode;
+        if (nextMode === 'cutoff' && state.cutoff === 10) state.cutoff = 6.5;
+        renderControls();
+        updateView();
+      });
+    });
+
+    el.querySelectorAll('[data-sim-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        Object.assign(state, PRESETS[btn.dataset.simPreset]);
+        renderControls();
+        updateView();
+      });
+    });
+
+    renderControls();
+    updateView();
+  }
+
+  document.querySelectorAll('[data-ye-grid]').forEach(mountArithmeticGrid);
 })();
