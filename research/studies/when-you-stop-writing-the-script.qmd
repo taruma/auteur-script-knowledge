@@ -8,6 +8,7 @@ twitter-card:
   description: "How far can generative models plan a 10-second montage from a single portrait? A 20-run single-pass observational design across five prompt levels (L0-L4)."
 toc-depth: 3
 toc-expand: 1
+number-sections: false
 include-in-header:
   - text: '<meta property="og:type" content="article">'
   - text: '<link rel="stylesheet" href="assets/study.css">'
@@ -22,7 +23,7 @@ include-in-header:
   <div><span class="study-meta-label">Platform</span><span class="study-meta-val">eachlabs.ai <em>(free credits)</em></span></div>
   <div><span class="study-meta-label">Video generator</span><span class="study-meta-val">HappyWan <em>(<code>TBD</code>)</em></span></div>
   <div><span class="study-meta-label">Evaluation</span><span class="study-meta-val">Gemini Helium + human review</span></div>
-  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Pre-run draft · Rev 0.12</span></div>
+  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Pre-run draft · Rev 0.14</span></div>
 </div>
 <p class="study-disclosure"><strong>Disclosure &amp; funding:</strong> All video generations in this study are run through <strong>eachlabs.ai</strong> using free credits provided courtesy of eachlabs.ai, on <strong>HappyWan</strong> (<code>n = 1</code> per run, without rerolls or cherry-picking). I am not paid to conduct or publish this study. Every observation, opinion, and conclusion here is strictly my own and does not reflect the views of eachlabs.ai or any other company. This draft was co-written with <strong>Gemini Helium</strong>, which also assists with structured evaluation alongside my own human review. This is a non-normative observational study and does not alter the <strong>Auteur Script <code>v0.4.0</code></strong> specification.</p>
 ```
@@ -41,26 +42,25 @@ The underlying thesis reframes the purpose of structured prompting: **Auteur Scr
 *Keywords:* Auteur Script · shot planning · prompt compilation · handoffs · intent · discontinuous montage · single-pass ($n = 1$) · qualitative traceability
 :::
 
-## Narrative Outline {#sec-outline}
-
-@tbl-outline summarizes the six-chapter progression and current drafting status of this study.
+<details>
+<summary><strong>Drafting checklist (temporary — remove before publishing)</strong></summary>
 
 | Chapter | Role | Current status |
 |---|---|---|
-| **1. Introduction** | Defines the authoring-vs-delegation problem, states $\text{RQ}_1$–$\text{RQ}_4$, explains $n = 1$, and sets scope boundaries. | **Drafted** (ready for review) |
-| **2. Methodology** | Establishes the $L_0$–$L_4$ prompt ladder, triplet logging, 20-run triad design, inspection protocol, limits, and pre-run hypotheses ($H_1$–$H_6$). | **Drafted** (ready for review) |
-| **3. Anatomy of the Intermediate Prompt** | Dissects the locked compiler prompt across three layers: Auteur Script inheritance, defensive constraints, and intentional interpretive headroom. | Outlined |
-| **4. Observations** | Presents the logged briefs, verbatim compiled prompts, rendered clips, and two-pass audit notes across all 20 runs (`R1`–`R20`). | Outlined (awaiting footage) |
-| **5. Discussion: Intent at Every Handoff** | Separates brief-side, compiler-side, and renderer-side failures; reframes the boundary between authored scripting and compiled generation. | Outlined (awaiting footage) |
-| **6. Conclusion** | Directly answers $\text{RQ}_1$–$\text{RQ}_4$, summarizes practical takeaways, and proposes targeted follow-up experiments. | Outlined (awaiting footage) |
+| **Introduction** | Defines the authoring-vs-delegation problem, states $\text{RQ}_1$–$\text{RQ}_4$, explains $n = 1$, and sets scope boundaries. | **Drafted** (ready for review) |
+| **Methodology** | Establishes the $L_0$–$L_4$ prompt ladder, triplet logging, 20-run triad design, inspection protocol, limits, and pre-run hypotheses ($H_1$–$H_6$). | **Drafted** (ready for review) |
+| **Prompt anatomy** | Dissects the locked compiler prompt across three layers: Auteur Script inheritance, defensive constraints, and intentional interpretive headroom. | Outlined |
+| **Observations** | Presents the logged briefs, verbatim compiled prompts, rendered clips, and two-pass audit notes across all 20 runs (`R1`–`R20`). | Outlined (awaiting footage) |
+| **Discussion** | Separates brief-side, compiler-side, and renderer-side failures; reframes the boundary between authored scripting and compiled generation. | Outlined (awaiting footage) |
+| **Conclusions** | Directly answers $\text{RQ}_1$–$\text{RQ}_4$, summarizes practical takeaways, and proposes targeted follow-up experiments. | Outlined (awaiting footage) |
 
-: Study structure and drafting status. {#tbl-outline tbl-colwidths="[28,54,18]"}
+</details>
 
-## 1. Introduction {#sec-intro}
+## Introduction {#sec-intro}
 
 Every generative workflow rests on a quiet decision about who is responsible for planning the shot. This chapter frames that tension against Auteur Script's original design, sets out the four questions guiding the observations, explains why each run stops at a single pass, and defines the boundaries of the study.
 
-### 1.1 The authoring assumption and its opposite {#sec-authoring}
+### Authoring vs. delegation {#sec-authoring}
 
 Auteur Script was designed to solve a director's memory problem. As introduced in the [Blueprint](../../start/blueprint.qmd), the script exists so a creator can read back what they decided about a scene — framing, performance, sound, and pacing — and revise a single detail later without rebuilding the entire room.
 
@@ -70,7 +70,7 @@ A different creative problem pulls in the opposite direction. Suppose a creator 
 
 This study, **You, Everywhere**, examines the gap between those two extremes. Rather than chasing a better syntax template, it asks what actually happens at each point where creative decisions pass from human to model.
 
-### 1.2 Research questions {#sec-rqs}
+### Research questions {#sec-rqs}
 
 To look closely at that handoff without turning the study into guesswork, four questions anchor the observations from start to finish:
 
@@ -81,7 +81,7 @@ To look closely at that handoff without turning the study into guesswork, four q
 
 Answering those questions fairly depends on how each clip is sampled, because repeating prompts until something works hides the exact failures worth studying.
 
-### 1.3 Why single-pass ($n = 1$) is intentional {#sec-single-pass}
+### Single-pass design {#sec-single-pass}
 
 Controlled benchmarks typically repeat the same prompt across multiple seeds ($n = 5$ or $n = 10$) to estimate average quality. That answers a statistical question about an engine, yet averaging identical prompts teaches surprisingly little about *why* a direction broke or which words quietly pushed the model off course.
 
@@ -89,7 +89,7 @@ A single pass ($n = 1$) keeps failure honest. Rather than smoothing over randomn
 
 The limitation follows directly from that choice: a single clip can still reflect fortunate or unfortunate seed variance. This study therefore reports **observable first-pass behavior and failure pathways**, never statistical pass rates or model rankings.
 
-### 1.4 Scope and boundaries {#sec-scope}
+### Scope and boundaries {#sec-scope}
 
 Keeping the claim honest also means drawing a clear line around what this study does and how observations are reviewed:
 
@@ -98,11 +98,11 @@ Keeping the claim honest also means drawing a clear line around what this study 
 
 With the questions, sampling policy, and review roles defined, the next chapter translates them into a structured, 20-run observational procedure.
 
-## 2. Methodology {#sec-methodology}
+## Methodology {#sec-methodology}
 
 Changing several prompt rules at once can yield better-looking clips while hiding which change actually solved the problem. This chapter avoids that trap by separating **prompt architecture** from **genre, audio, and randomness**. It introduces a five-level prompt abstraction ladder as a conceptual model, sets up a logged triplet pipeline, allocates 20 single-pass runs into six three-run triads plus two capstone checks, outlines the two-pass inspection workflow and its limits, and closes with six falsifiable hypotheses ($H_1$–$H_6$) to test before any clip is generated.
 
-### 2.1 Conceptual model: the prompt abstraction ladder ($L_0$–$L_4$) {#sec-ladder}
+### Prompt ladder ($L_0$–$L_4$) {#sec-ladder}
 
 Delegating a discontinuous $10\,\text{s}$ montage is not a binary choice between *"human writes everything"* and *"model invents everything."* In practice, control shifts gradually across **five distinct levels of abstraction** (@tbl-ladder), depending on **who plans the individual shots** and **whether the renderer must resolve indirect references**:
 
@@ -122,7 +122,7 @@ Delegating a discontinuous $10\,\text{s}$ montage is not a binary choice between
 
 The ladder rests on a simple working premise: **visual synthesis and editorial shot planning are separate competencies.** When one model is asked to handle both simultaneously inside an indirect or under-specified prompt ($L_0$–$L_2$), planning variety, outfit replacement, and landmark recall are expected to degrade before pixel quality does. Moving to $L_3$ removes that planning burden manually; moving to $L_4$ delegates it to a language model upstream. Testing the transitions step by step reveals *where* each gain actually comes from.
 
-### 2.2 System architecture and triplet logging {#sec-pipeline}
+### Pipeline and logging {#sec-pipeline}
 
 To inspect each handoff separately rather than guessing backward from finished pixels, every run archives a complete, unedited **three-part triplet** following the pipeline in @fig-pipeline:
 
@@ -152,7 +152,7 @@ flowchart LR
 
 In all $L_4$ runs, the text-only compiler operates inside a **single plain-text prompt with no separate system instruction**. Structural formatting, behavioral guardrails, and user variables therefore compete inside one context window. Literal aspect-ratio numbers stay out of prompt text across every run and live strictly in the video generator's render settings.
 
-### 2.3 The 20-run triad design ($6 \times 3 + 2$) {#sec-triads}
+### 20-run triad design {#sec-triads}
 
 Rather than scattering runs across unrelated ideas, the study divides **20 single-pass ($n = 1$), $10\,\text{s}$ runs** into **six diagnostic triads (18 runs)** plus **two capstone checks (2 runs)**. Every triad is designed to answer **one bounded question** before moving on.
 
@@ -277,18 +277,18 @@ Three operating rules bind the 20 runs together:
 
 With the run matrix defined, the next section sets a light, consistent policy for the reference portraits fed into those runs.
 
-### 2.4 Reference input policy {#sec-references}
+### Reference portraits {#sec-references}
 
 Cast identity is intentionally **not** an experimental variable in this study. Runs may use any clean, unwatermarked studio portrait with a neutral backdrop and clearly identifiable everyday clothing — allowing both facial likeness and unintended **reference-wardrobe bleed** to be spotted immediately on screen.
 
 Two constraints keep comparisons honest:
 
 1. **Hold the portrait constant inside direct pairs:** `R1`–`R4`, `R5`–`R6`, `R10`, and `R20` must share the exact same reference portrait so differences reflect prompt design rather than facial features or source clothing.
-2. **Variety elsewhere is welcome:** Later exploratory runs (`R11`–`R19`) may keep the same portrait or swap across clean studio portraits to watch how similar ideas behave across different faces without conflating cast with structure. Exact portrait IDs will be recorded per run inside @sec-observations.
+2. **Variety elsewhere is welcome:** Later exploratory runs (`R11`–`R19`) may keep the same portrait or swap across clean studio portraits to watch how similar ideas behave across different faces without conflating cast with structure. Exact portrait IDs will be recorded per run inside [Observations](#sec-observations).
 
 Once each run produces its verbatim prompt and $10\,\text{s}$ clip, the same two-pass review workflow evaluates both text and footage.
 
-### 2.5 Two-pass qualitative observation protocol {#sec-protocol}
+### Observation protocol {#sec-protocol}
 
 To separate upstream wording flaws from downstream rendering artifacts without numeric scoring, every run undergoes **two sequential inspections** — structured first with an AI evaluator, then reviewed, corrected, and expanded through my own human observation:
 
@@ -315,7 +315,7 @@ To separate upstream wording flaws from downstream rendering artifacts without n
 Contact strips and automated frame sampling at roughly `1` frame per second (`~10` frames across $10\,\text{s}$) can miss ultra-brief `0.5–0.6s` flashes — especially in `R9`. Any cut that cannot be verified cleanly against playback is marked **`Ambiguous`** rather than guessed.
 :::
 
-### 2.6 Methodological limits and threats to validity {#sec-limits}
+### Limits and validity {#sec-limits}
 
 Even a 20-run triad design carries clear boundaries that govern what the eventual findings can legitimately claim, summarized in @tbl-limits:
 
@@ -336,7 +336,7 @@ Even a 20-run triad design carries clear boundaries that govern what the eventua
 
 Taken together, the ladder, triad matrix, logging protocol, and stated limits let the study commit to sharp expectations before generating a single frame.
 
-### 2.7 Pre-run hypotheses ($H_1$–$H_6$) {#sec-hypotheses}
+### Hypotheses ($H_1$–$H_6$) {#sec-hypotheses}
 
 Grounded in prior observation of single-pass montage behavior, @tbl-hypotheses registers six falsifiable hypotheses ahead of generation, mapping each directly to its primary runs and falsification criteria:
 
@@ -355,36 +355,36 @@ Grounded in prior observation of single-pass montage behavior, @tbl-hypotheses r
 
 :::
 
-## 3. Anatomy of the Intermediate Prompt {#sec-anatomy}
+## Prompt anatomy {#sec-anatomy}
 
 This chapter turns from experimental procedure to the text artifact itself, unpacking why the locked compiler prompt looks the way it does before examining rendered footage.
 
 *Status: Outlined — to be drafted once Chapter 2 is finalized.*
 
 - Dissect the locked compiler prompt (stored collapsed in [Appendix A](#sec-appendix-a)) as three distinct layers: **(1) inherited Auteur Script structure** (what survived, dropped, and mutated into an implicit per-shot slot schema), **(2) defensive constraints** (zero-indirection flattening, camera-visible wardrobe, audio/V.O. decoupling, pacing budgets, open-parallax safety, portrait-blind neutrality, and anti-repetition rules), and **(3) deliberate interpretive headroom** ([boundaries, not handcuffs]{term="boundaries_not_handcuffs"}: qualitative timing/scale, plain-language optics, emotional intent over micro-blocking, free-form briefs).
-- Surface two internal tensions to test directly in @sec-observations: **rule fatigue** inside a single-prompt node and **replacement priors** triggered by negative-example phrasing.
+- Surface two internal tensions to test directly in [Observations](#sec-observations): **rule fatigue** inside a single-prompt node and **replacement priors** triggered by negative-example phrasing.
 
-## 4. Observations {#sec-observations}
+## Observations {#sec-observations}
 
 With the experimental design and compiler anatomy established, this chapter records the raw evidence from all 20 single-pass runs in triad order.
 
 *Status: Outlined — awaiting `R1`–`R20` generation.*
 
 - Present **Triads A–F (`R1`–`R18`)** and **Capstone checks (`R19`–`R20`)** in sequence, checking each triad's stated question against $H_1$–$H_6$ without numeric grades.
-- For each run, archive the input record, Pass 1 prompt-only audit (where applicable), collapsed verbatim prompt, unedited $10\,\text{s}$ clip with contact strip, and Pass 2 observation tags from @sec-protocol.
+- For each run, archive the input record, Pass 1 prompt-only audit (where applicable), collapsed verbatim prompt, unedited $10\,\text{s}$ clip with contact strip, and Pass 2 observation tags from [Observation protocol](#sec-protocol).
 - Close with one compact cross-triad synthesis table summarizing confirmed, partial, and falsified hypotheses.
 
-## 5. Discussion: Intent at Every Handoff {#sec-discussion}
+## Discussion {#sec-discussion}
 
 Stepping back from individual clips, this chapter interprets what broke where — and what that means for writing scenes versus delegating montages.
 
-*Status: Outlined — awaiting @sec-observations evidence.*
+*Status: Outlined — awaiting [Observations](#sec-observations) evidence.*
 
 - Separate observed breakdowns across all **three handoff layers**: **brief-side narrowing** (how phrasing and repeated emotional arcs bias the result before compilation even starts), **compiler-side habits** (rule fatigue, prior gravity, leaked examples), and **renderer-side artifacts** (outfit bleed, literal interpretation, occlusion, pacing collapse).
 - Map the practical boundary between **authored Auteur Script** (persistent human-editable source of truth for continuous scenes) and **compiled intermediate blueprints** (disposable one-shot representation for rapid discontinuous montages).
 - Examine what the author trades away — revisability, predictable taste, and shot-level ownership — in exchange for speed and surprise.
 
-## 6. Conclusions {#sec-conclusions}
+## Conclusions {#sec-conclusions}
 
 This closing chapter brings the findings back to the four research questions and six pre-run hypotheses defined at the outset.
 
@@ -396,7 +396,7 @@ This closing chapter brings the findings back to the four research questions and
 
 ## Appendix {#sec-appendix}
 
-### A. Locked compiler prompt (verbatim) {#sec-appendix-a}
+### A. Locked compiler prompt {#sec-appendix-a}
 
 <details>
 <summary>Expand locked single-prompt compiler instruction (used unchanged for R10–R19)</summary>
@@ -405,7 +405,7 @@ This closing chapter brings the findings back to the four research questions and
 
 </details>
 
-### B. Run prompts, raw logs, and contact-strip procedure {#sec-appendix-b}
+### B. Run prompts and logs {#sec-appendix-b}
 
 `[PENDING: Link standalone research/studies/src/<run-id>-prompt.txt files (R1–R20) and document the exact command used to extract observational frame strips from each 10s render.]`
 
@@ -415,6 +415,8 @@ This closing chapter brings the findings back to the four research questions and
 
 | Date | Revision | Summary |
 |---|---|---|
+| **2026-12-23** | **Rev 0.14** | Disabled automatic section numbering (`number-sections: false`), moved the temporary drafting outline out of the sections and TOC into a collapsed `<details>` checklist, and switched `@sec-*` references to standard section links. |
+| **2026-12-23** | **Rev 0.13** | Simplified chapter and section titles to fit cleanly in the right-hand outline, removed hardcoded section numbers, enabled Quarto automatic numbering (`number-sections: true`, `number-depth: 3`) with `.unnumbered` on front/back matter, and aligned Table 1 chapter titles. |
 | **2026-12-23** | **Rev 0.12** | Switched conceptual series identifiers in reading prose, headings, and tables to LaTeX math notation ($L_0$–$L_4$, $H_1$–$H_6$, $\text{RQ}_1$–$\text{RQ}_4$), keeping run IDs (`R1`–`R20`), YAML metadata, and diagram labels in plain/code text. |
 | **2026-12-23** | **Rev 0.11** | Replaced Quarto's `.column-body-outset` wrappers with `.study-outset` (`1000px`) to avoid nested `.page-columns` grid collisions and documented Override Contract #5 for future Quarto upgrades. |
 | **2026-12-23** | **Rev 0.10** | Decoupled from `assets/eval.css` onto shared `assets/study.css` (`.study-meta-grid`, `.study-disclosure`, `.study-abstract`), wrapped Chapter 2 multi-column tables and `Figure 1` in Quarto's `.column-body-outset` (`1000px`), and widened `Table 2`'s `Structural shape` column. |
