@@ -9,6 +9,12 @@ twitter-card:
 toc-depth: 3
 toc-expand: 1
 number-sections: false
+crossref:
+  custom:
+    - kind: float
+      key: med
+      reference-prefix: "Media"
+      caption-prefix: "Media"
 include-in-header:
   - text: '<meta property="og:type" content="article">'
   - text: '<link rel="stylesheet" href="assets/study.css">'
@@ -25,7 +31,7 @@ include-in-header:
   <div><span class="study-meta-label">Platform</span><span class="study-meta-val">eachlabs.ai <em>(free credits)</em></span></div>
   <div><span class="study-meta-label">Video generator</span><span class="study-meta-val">HappyWan <em>(<code>TBD</code>)</em></span></div>
   <div><span class="study-meta-label">Evaluation</span><span class="study-meta-val">Gemini Helium + human review</span></div>
-  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Draft in progress · Rev 0.27</span></div>
+  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Draft in progress · Rev 0.28</span></div>
 </div>
 <p class="study-disclosure"><strong>Disclosure &amp; funding:</strong> All video generations in this study are run through <strong>eachlabs.ai</strong> using free credits provided courtesy of eachlabs.ai, on <strong>HappyWan</strong> (<span class="math inline">\(n = 1\)</span> per run, without rerolls or cherry-picking). I am not paid to conduct or publish this study. Every observation, opinion, and conclusion here is strictly my own and does not reflect the views of eachlabs.ai or any other company. This draft was co-written with <strong>Gemini Helium</strong>, which also assists with structured evaluation alongside my own human review. This is a non-normative observational study and does not alter the <strong>Auteur Script <code>v0.4.0</code></strong> specification.</p>
 ```
@@ -391,14 +397,14 @@ Triad A asks how much planning variety comes from adding structure alone before 
 
 #### `R1` — Coastal Brazil ($L_0$, baseline) {#sec-r1}
 
-`R1` tests the plainest possible starting point: one natural-language paragraph asking for $10$ distinct shots across $5$ locations with varied angles and movement — zero structural blocks, zero shot slots, zero timestamps, and zero aspect-ratio text. @fig-r1-card packages the unedited first-pass clip alongside its controls: the left stage holds the playable clip, corner `Ref` portrait overlay, and clickable $2\,\text{fps}$ filmstrip scrubber; the right rail indexes all $10$ cuts with live active-shot readouts and bottom-anchored issue jumps; the collapsed strip beneath stores the verbatim prompt; and **Inspect** opens the full tabbed audit, contact strip, and metadata view.
+`R1` tests the plainest possible starting point: one natural-language paragraph asking for $10$ distinct shots across $5$ locations with varied angles and movement — zero structural blocks, zero shot slots, zero timestamps, and zero aspect-ratio text. @med-r1-card packages the unedited first-pass clip alongside its controls: the left stage holds the playable clip, corner `Ref` portrait overlay, and clickable $2\,\text{fps}$ filmstrip scrubber; the right rail indexes all $10$ cuts with live active-shot readouts and bottom-anchored issue jumps; the collapsed strip beneath stores the verbatim prompt; and **Inspect** opens the full tabbed audit, contact strip, and metadata view.
 
 ::: {.study-outset .ye-run-figure}
-::: {#fig-r1-card}
+::: {#med-r1-card}
 
 <div class="ye-run-card" data-ye-run="R1"></div>
 
-Interactive run plate for `R1` ($L_0$, Coastal Brazil, `FIONA`, $16\text{:}9$, $10.04\,\text{s}$). Use **Player | Rail** to switch width, scrub any cut on the $2\,\text{fps}$ filmstrip or right-hand cue sheet, expand **Prompt used** for the verbatim brief, or open **Inspect** for the Pass 2 audit, contact strip, and metadata.
+`R1` run plate — Coastal Brazil ($L_0$, `FIONA`, $10\,\text{s}$).
 :::
 
 <script type="application/json" data-ye-data="R1">
@@ -421,17 +427,17 @@ Interactive run plate for `R1` ($L_0$, Coastal Brazil, `FIONA`, $16\text{:}9$, $
   "video": "https://media.taruma.my.id/tests/you-everywhere/R1_B_FIONA%20-%20compressed.mp4",
   "scrubber": "assets/you-everywhere/r1-scrubber.jpg",
   "strip": "assets/you-everywhere/r1-strip-2fps.jpg",
-  "cutMethod": "PySceneDetect 0.7.1 detected 8 integer-second cuts (1, 2, 4, 5, 6, 7, 8, 9s); the 2 fps strip & manual check caught the same-palette #3→#4 cut at 3.000s.",
-  "rhythm": "10 × 1.00s even · 5× WS→CU",
+  "cutMethod": "PySceneDetect 0.7.1 detected 8 integer-second cuts (1, 2, 4, 5, 6, 7, 8, 9s); the 2 fps strip & manual check caught the same-palette #3→#4 cut at 3s.",
+  "rhythm": "10 × 1s even · 5× Wide → Tight",
   "audio": "Upbeat acoustic instrumental + ambient/footsteps · No dialogue",
   "shots": [
     { "n": 1, "pair": 1, "start": 0.0, "end": 1.0, "loc": "Beach boardwalk", "size": "WS", "motion": "Low pull-back", "outfit": "White linen sundress, tan sandals", "note": "Clean silhouette", "flag": null },
     { "n": 2, "pair": 1, "start": 1.0, "end": 2.0, "loc": "Boardwalk railing", "size": "MCU", "motion": "Side track", "outfit": "Same white sundress", "note": "Crisp right profile", "flag": null },
-    { "n": 3, "pair": 2, "start": 2.0, "end": 3.0, "loc": "Painted steps", "size": "MW", "motion": "Side track up", "outfit": "Coral tank + white skirt", "note": "Head cropped 2.00–2.50s, recovers at 2.83s", "flag": "warn" },
-    { "n": 4, "pair": 2, "start": 3.0, "end": 4.0, "loc": "Painted steps", "size": "CU/OTS", "motion": "Rear follow", "outfit": "Same coral tank", "note": "Strong 3/4 likeness; minor axis flip vs. #3", "flag": "note" },
+    { "n": 3, "pair": 2, "start": 2.0, "end": 3.0, "loc": "Painted steps", "size": "MW", "motion": "Side track up", "outfit": "Coral tank + white skirt", "note": "Head briefly outside top edge at entry; back in frame by 2.8s (ambiguous: framing choice vs. crop)", "flag": "note" },
+    { "n": 4, "pair": 2, "start": 3.0, "end": 4.0, "loc": "Painted steps", "size": "CU/OTS", "motion": "Rear follow", "outfit": "Same coral tank", "note": "Strong 3/4 likeness; opposite stair diagonal vs. #3", "flag": "note" },
     { "n": 5, "pair": 3, "start": 4.0, "end": 5.0, "loc": "Glasshouse", "size": "EWS", "motion": "Glide past fronds", "outfit": "Sage linen jumpsuit", "note": "Strong emerald palette", "flag": null },
     { "n": 6, "pair": 3, "start": 5.0, "end": 6.0, "loc": "Glasshouse", "size": "MCU/CU", "motion": "Subtle arc", "outfit": "Same sage jumpsuit", "note": "Strongest likeness shot", "flag": "good" },
-    { "n": 7, "pair": 4, "start": 6.0, "end": 7.0, "loc": "Elevated overlook", "size": "WS", "motion": "Nearly static", "outfit": "Butter-yellow blouse + terracotta skirt", "note": "Feels static; drier hills than lush Brazil", "flag": "warn" },
+    { "n": 7, "pair": 4, "start": 6.0, "end": 7.0, "loc": "Elevated overlook", "size": "WS", "motion": "Nearly static", "outfit": "Butter-yellow blouse + terracotta skirt", "note": "Feels static instead of handheld; dry hills with no clear coastal-Brazil cues", "flag": "warn" },
     { "n": 8, "pair": 4, "start": 7.0, "end": 8.0, "loc": "Elevated overlook", "size": "MS rear", "motion": "Rear follow", "outfit": "Same yellow blouse + terracotta skirt", "note": "Wardrobe continuous across cut", "flag": null },
     { "n": 9, "pair": 5, "start": 8.0, "end": 9.0, "loc": "Sunset cliffs", "size": "WS", "motion": "Minimal drift", "outfit": "Pale sky-blue sundress", "note": "Golden-hour arc lands cleanly", "flag": null },
     { "n": 10, "pair": 5, "start": 9.0, "end": 10.04, "loc": "Sunset cliffs", "size": "MCU/CU", "motion": "Profile float", "outfit": "Same sky-blue sundress", "note": "Strong left-profile likeness", "flag": "good" }
@@ -441,11 +447,12 @@ Interactive run plate for `R1` ($L_0$, Coastal Brazil, `FIONA`, $16\text{:}9$, $
     { "tag": "Realized", "cue": "10 shots & likeness", "text": "Ten distinct cuts land cleanly; brown bob, straight bangs, and facial structure hold closely (#2, #4, #6, #10)." },
     { "tag": "Realized", "cue": "Wardrobe replacement", "text": "Five distinct warm-weather outfits; zero oatmeal cable-knit cardigan bleed. No text or watermarks." },
     { "tag": "Realized", "cue": "Audio (human-verified)", "text": "Upbeat instrumental acoustic music across cuts with zero dialogue or voiceover." },
-    { "tag": "Drifted / Leaked", "cue": "Editorial rhythm & variety", "text": "Collapsed into an exact 1.000s metronome and five identical WS → MCU/CU (or rear MS) pairs." },
-    { "tag": "Drifted / Leaked", "cue": "Framing & motion slips", "text": "#3 crops the subject's head for >0.5s; #7 reads nearly static instead of handheld; minor stair axis flip (#3 → #4)." },
-    { "tag": "Drifted / Leaked", "cue": "Regional feel", "text": "Stairs use solid primary paint (not tiled steps) and the overlook reads drier than lush tropical coastal greenery." },
+    { "tag": "Drifted / Leaked", "cue": "Editorial rhythm & variety", "text": "Collapsed into an exact 1s metronome and five identical Wide → Tight (or rear follow) pairs." },
+    { "tag": "Drifted / Leaked", "cue": "Handheld feel", "text": "#7 reads nearly static despite the requested handheld cinema style." },
+    { "tag": "Drifted / Leaked", "cue": "Regional distinctiveness", "text": "Stairs use solid primary paint and the overlook reads generic with dry ridges; hard to recognize as uniquely coastal Brazil." },
     { "tag": "Omitted", "cue": "Cutaways / holds", "text": "Zero inserts, macro details, empty scenery B-roll, or breathing holds; subject occupies 10/10 shots." },
     { "tag": "Improvised (Helpful)", "cue": "Ambient & footstep foley", "text": "Added subtle natural ambience and footsteps beneath the score, reinforcing walking shots." },
+    { "tag": "Ambiguous", "cue": "Entry framing (#3)", "text": "Head exits the top frame briefly before returning by 2.8s — could be a step-focused angle or an incidental crop." },
     { "tag": "Ambiguous", "cue": "Film grain", "text": "Barely present even in the original generation — soft look comes from the generator, not compression." }
   ],
   "prompts": [
@@ -461,7 +468,7 @@ Interactive run plate for `R1` ($L_0$, Coastal Brazil, `FIONA`, $16\text{:}9$, $
 
 :::
 
-**AI evaluator note.** The initial multimodal pass accurately verified shot count, exact integer-second cadence, wardrobe continuity between `#7` and `#8`, the `#3` head crop, and zero cardigan bleed. Comparing the web review copy against the original archive confirmed no visible sunset banding or detail loss — and showed that pronounced film grain was absent even before compression. On the quiet non-speech soundtrack, an automated transcript emitted a false English sentence at `00:00`, confirming that human audio verification remains mandatory and automated transcripts should not be run on instrumental-only clips.
+**AI evaluator note.** The initial multimodal pass accurately verified shot count, exact integer-second cadence, wardrobe continuity between `#7` and `#8`, and zero cardigan bleed. Comparing the web review copy against the original archive confirmed no visible sunset banding or detail loss — and showed that pronounced film grain was absent even before compression. On the quiet non-speech soundtrack, an automated transcript emitted a false English sentence at `00:00`, confirming that human audio verification remains mandatory and automated transcripts should not be run on instrumental-only clips.
 
 ::: {.study-outset}
 ::: {.ye-evidence-split .is-media-left}
@@ -473,23 +480,23 @@ Interactive run plate for `R1` ($L_0$, Coastal Brazil, `FIONA`, $16\text{:}9$, $
 :::
 
 ::: {.ye-pair-slot .ye-pair-slot-frame}
-![](assets/you-everywhere/r1-shot6-likeness.jpg){.lightbox group="r1-evidence" fig-alt="Frame from shot 6 at 5.50 seconds inside the botanical glasshouse showing Fiona in a sage linen jumpsuit."}
+![](assets/you-everywhere/r1-shot6-likeness.jpg){.lightbox group="r1-evidence" fig-alt="Frame from shot 6 at 5.5 seconds inside the botanical glasshouse showing Fiona in a sage linen jumpsuit."}
 :::
 :::
 
 ::: {.ye-pair-labels}
 <span>Ref · `FIONA`</span>
-<span>`#6` Glasshouse · $5.50\,\text{s}$ (`MCU/CU`)</span>
+<span>`#6` Glasshouse · $5.5\,\text{s}$ (`MCU/CU`)</span>
 :::
 
-Reference portrait (watermarked display copy) beside the strongest likeness frame (`#6`). Facial structure, brown bob, and straight bangs carry cleanly while the oatmeal cardigan is fully replaced with a sage linen jumpsuit.
+Reference portrait beside glasshouse close-up (`#6`).
 :::
 :::
 
 ::: {.ye-evidence-copy}
 ##### What worked on the first pass
 
-As a plain $L_0$ prompt, `R1` worked better than expected. The music is genuinely upbeat acoustic guitar paired with subtle ambient footsteps and zero dialogue. Visually, the generator held facial likeness closely across profile and close-up frames and replaced the studio cardigan cleanly across all five locations — visible side by side in @fig-r1-likeness.
+As a plain $L_0$ prompt, `R1` worked better than expected. The music is genuinely upbeat acoustic guitar paired with subtle ambient footsteps and zero dialogue. Visually, the generator held facial likeness, brown bob, and straight bangs closely across profile and close-up frames — and completely replaced the oatmeal cable-knit cardigan across all five locations, visible side by side in @fig-r1-likeness.
 
 If the goal were simply a pleasant clip, it would be easy to stop right here. Stepping back, though, two deeper structural patterns explain why this result still matters for prompt planning.
 :::
@@ -498,14 +505,14 @@ If the goal were simply a pleasant clip, it would be easy to stop right here. St
 
 ##### The hidden arithmetic grid
 
-Without a single timestamp or shot duration written in the prompt, asking for $10$ shots across $10\,\text{s}$ and $5$ locations pushed the generator straight onto a perfectly uniform two-track schedule (@fig-r1-grid). Reading the figure from top to bottom reveals how rigid that default division actually is:
+Without a single timestamp or shot duration written in the prompt, asking for $10$ shots across $10\,\text{s}$ and $5$ locations pushed the generator straight onto a uniform two-track schedule (@fig-r1-grid):
 
-- **Track 1 (`Place`)** splits the $10\,\text{s}$ bar into five identical $2.00\,\text{s}$ blocks ($10\,\text{s} \div 5$), one per named location in exact written order.
-- **Track 2 (`Shots`)** splits each place in half into ten identical $1.00\,\text{s}$ cuts ($10\,\text{s} \div 10$), shaded light then dark to expose five repeating **Wide → Tight** pairs (with `#8` shifting to a rear follow).
-- **Cut & score** marks every integer-second boundary where the acoustic track swells slightly; the hollow dot at $3\,\text{s}$ flags the same-palette cut between `#3` and `#4`.
-- **Illustrative *(not generated)*** shows what uneven editorial pacing looks like across the same $10\,\text{s}$ — longer holds balanced against a brief insert — strictly as visual contrast.
+- **Visual** holds two stacked layers: **`Place`** splits the $10\,\text{s}$ bar into five identical $2\,\text{s}$ blocks ($10\,\text{s} \div 5$) in exact written order, while **`Shots`** splits each place in half into ten identical $1\,\text{s}$ cuts ($10\,\text{s} \div 10$) forming five repeating **Wide $\to$ Tight** pairs (with `#8` shifting to a rear follow).
+- **Audio** likewise stacks two layers: **`Music`** carries a continuous acoustic instrumental track that swells gently after each $1\,\text{s}$ cut (the hollow dot at $3\,\text{s}$ marks the same-palette cut between `#3` and `#4`), and **`Foley / SFX`** adds unscripted ambient footsteps underneath across the walking shots.
 
-People often try to force pacing with literal stopwatch timestamps, even though human directors never write scenes that way. The generator already schedules rhythm internally; when given equal-weight nouns and a bare shot count, even arithmetic division is simply its cleanest default. What drops out completely is editorial variety: zero breathing holds, zero object inserts, zero empty scenery B-roll. Clicking any shot block in @fig-r1-grid jumps the player in @fig-r1-card straight to that cut *(duration-cutoff and hold-budget simulation controls are held back until Triad C, `R7`–`R9`)*.
+People often try to force pacing with literal stopwatch timestamps, even though human directors never write scenes that way. The generator already schedules rhythm internally; when given equal-weight nouns and a bare shot count, even arithmetic division is simply its cleanest default. What drops out completely is editorial variety: zero breathing holds, zero object inserts, zero empty scenery B-roll.
+
+You can inspect `R1`'s schedule directly inside @fig-r1-grid: press **Play** to watch the live playhead sweep across both tracks in sync with @med-r1-card, toggle **All | Wide | Tight** to isolate the alternating **Wide $\to$ Tight** rhythm, or click any `Place`, `Shot`, `3s` cut marker, or audio layer to read its note and jump back to **Media 1**.
 
 ::: {.study-outset}
 ::: {#fig-r1-grid}
@@ -520,12 +527,12 @@ People often try to force pacing with literal stopwatch timestamps, even though 
      data-ye-grid="R1"
      data-ye-grid-sim="false"
      data-ye-grid-seek="true"
-     data-ye-grid-contrast="true"
+     data-ye-grid-contrast="false"
      role="region"
-     aria-label="R1 two-track arithmetic grid across 10 seconds"></div>
+     aria-label="R1 interactive two-track Visual and Audio timeline across 10 seconds"></div>
 ```
 
-Actual two-track arithmetic grid produced by `R1` from an unscheduled brief ($5 \times 2.00\,\text{s}$ locations and $10 \times 1.00\,\text{s}$ alternating **Wide → Tight** shots inside $10\,\text{s}$ with zero written timestamps). Click any shot block to jump the player in @fig-r1-card to that cut. The dashed bottom row illustrates uneven editorial pacing strictly for visual contrast *(not generated)*.
+`R1` two-track timeline ($10\,\text{s}$, unscheduled brief).
 :::
 :::
 
@@ -534,50 +541,36 @@ Actual two-track arithmetic grid produced by `R1` from an unscheduled brief ($5 
 ::: {.ye-evidence-copy}
 ##### Hidden intention: "could be anywhere"
 
-The second gap feels subtler. Watching `R1`, my first reaction was that it looks like *"this could be anywhere"* rather than unmistakably coastal Brazil. Yet it isn't fair to blame the generator for that. It faithfully rendered every concrete noun I actually wrote: *boardwalk, painted steps, glasshouse, overlook, cliffs.*
+The second gap feels subtler. Watching `R1`, my first reaction was that it looks like *"this could be anywhere"* rather than unmistakably coastal Brazil. To be honest, I don't know coastal Brazil firsthand either — that overlook might even be accurate for somewhere along its coast — yet from the screen alone I can't see anything distinctly recognizable or unique about it.
 
-@fig-r1-intent stacks two consecutive locations side by side in tone and density to show how differently the same brief lands. On top, inside the enclosed glasshouse (`#5`), the dense palms and cool emerald glass match the line directly — almost any botanical phrase helps fill the frame. Below it, stepping out onto the open overlook (`#7`), one country label (*coastal Brazil*) gives way to a concrete deck, plain steel railing, and dry scrubby ridges that read generic — while camera movement nearly freezes compared with the handheld energy asked for. Feeling a mismatch didn't reveal a generator bug; it surfaced **unspoken expectations** that didn't become visible until the output arrived.
+It also isn't fair to blame the generator for that. It faithfully rendered every concrete noun I actually wrote: *boardwalk, painted steps, glasshouse, overlook, cliffs.* @fig-r1-intent stacks two consecutive locations to show how differently the same brief lands: inside the enclosed glasshouse (`#5`), the dense palms and cool emerald glass match the line directly, while out on the open overlook (`#7`), one country label gives way to a concrete deck, plain steel railing, and dry scrubby ridges — and camera motion nearly freezes despite the handheld style asked for.
+
+That mismatch didn't reveal a generator bug; it surfaced unspoken taste. **Often you don't know what you actually want until an output shows you what you don't want.**
 :::
 
 ::: {.ye-evidence-media}
 ::: {#fig-r1-intent}
 ::: {.ye-pair-stack}
 ::: {.ye-stack-item}
-![](assets/you-everywhere/r1-shot5-glasshouse.jpg){.lightbox group="r1-evidence" fig-alt="Shot 5 at 4.50 seconds showing Fiona walking through a lush emerald botanical glasshouse."}
-[`#5` Glasshouse · $4.50\,\text{s}$ — Lush emerald foliage realized]{.ye-stack-tag}
+![](assets/you-everywhere/r1-shot5-glasshouse.jpg){.lightbox group="r1-evidence" fig-alt="Shot 5 at 4.5 seconds showing Fiona walking through a lush emerald botanical glasshouse."}
+[`#5` Glasshouse · $4.5\,\text{s}$]{.ye-stack-tag}
 :::
 
 ::: {.ye-stack-item}
-![](assets/you-everywhere/r1-shot7-overlook.jpg){.lightbox group="r1-evidence" fig-alt="Shot 7 at 6.50 seconds showing Fiona walking across a concrete overlook with drier coastal hills behind a metal railing."}
-[`#7` Overlook · $6.50\,\text{s}$ — Static feel; drier hills than tropical Brazil]{.ye-stack-tag}
+![](assets/you-everywhere/r1-shot7-overlook.jpg){.lightbox group="r1-evidence" fig-alt="Shot 7 at 6.5 seconds showing Fiona walking across a concrete overlook with drier coastal hills behind a metal railing."}
+[`#7` Overlook · $6.5\,\text{s}$]{.ye-stack-tag}
 :::
 :::
 
-Two consecutive locations from `R1` illustrating how one country label loses to generic nouns: the enclosed glasshouse (`#5`) hits the emerald palette, while the open overlook (`#7`) drifts toward generic dry ridges and nearly static framing.
+Glasshouse (`#5`) versus overlook (`#7`).
 :::
 :::
-:::
-:::
-
-##### Framing and axis slips
-
-Two smaller craft slips are easier to diagnose in stills than at full playback speed. Reading @fig-r1-stairs from left to right distinguishes an entry error from a cut error: in **(a)** ($2.13\,\text{s}$), Fiona enters `#3` with her head cropped off the top edge above solid primary-painted steps; by **(b)** ($2.83\,\text{s}$), the framing recovers cleanly right before the $3.00\,\text{s}$ cut — proving the crop was transient rather than a locked bad frame; and in **(c)** ($3.40\,\text{s}$), the hard cut into `#4` preserves the coral tank and likeness cleanly, yet flips the stair diagonal from rising left-to-right to right-to-left behind her shoulder. That discontinuity is harmless in a travel montage, but worth logging because it happened on the clip's only same-palette hard cut (the hollow dot in @fig-r1-grid).
-
-::: {.study-outset .ye-strip-figure}
-::: {#fig-r1-stairs layout-ncol=3}
-![`#3` entry ($2.13\,\text{s}$) — head cropped off the top edge over solid primary-painted steps.](assets/you-everywhere/r1-shot3-crop.jpg){#fig-r1-stairs-a .lightbox group="r1-evidence" description="Figure 6 (a): #3 entry (2.13 s) — head cropped off the top edge over solid primary-painted steps." fig-alt="Shot 3 entry at 2.13 seconds where Fiona's head is cropped above the top edge while climbing painted steps."}
-
-![`#3` late ($2.83\,\text{s}$) — framing recovers cleanly just before the cut.](assets/you-everywhere/r1-shot3-recover.jpg){#fig-r1-stairs-b .lightbox group="r1-evidence" description="Figure 6 (b): #3 late (2.83 s) — framing recovers cleanly just before the cut." fig-alt="Shot 3 at 2.83 seconds showing Fiona fully in frame climbing painted steps."}
-
-![`#4` cut ($3.40\,\text{s}$) — rear OTS keeps likeness, but stair axis flips right-to-left.](assets/you-everywhere/r1-shot4-stairs.jpg){#fig-r1-stairs-c .lightbox group="r1-evidence" description="Figure 6 (c): #4 cut (3.40 s) — rear OTS keeps likeness, but stair axis flips right-to-left." fig-alt="Shot 4 at 3.40 seconds showing a rear over-the-shoulder close-up with the painted stairs ascending in the opposite screen direction."}
-
-Frame progression across the `#3 → #4` painted-steps pair, distinguishing a transient entry crop from a hard-cut axis flip.
 :::
 :::
 
 ##### Why move to `R2`
 
-That leaves a crisp reason to step up to `R2` — *not* because `R1` failed, but to isolate what changes next. `R1` already proved the generator can hold likeness, replace wardrobe, and build a musical montage from one plain paragraph. The next question is whether introducing global pillars (`[INTENT]`, `[CHARACTERS]`, `[AESTHETIC]`, and a paragraph `[EXECUTION]`) with **qualitative pacing intent** can break the $1.000\,\text{s}$ grid and repeating `Wide → Tight` pairing in @fig-r1-grid without resorting to timestamps or a shot list.
+That leaves a crisp reason to step up to `R2` — *not* because `R1` failed, but to isolate what changes next. `R1` already proved the generator can hold likeness, replace wardrobe, and build a musical montage from one plain paragraph. The next question is whether introducing global pillars (`[INTENT]`, `[CHARACTERS]`, `[AESTHETIC]`, and a paragraph `[EXECUTION]`) with **qualitative pacing intent** can break the $1\,\text{s}$ grid and repeating **Wide $\to$ Tight** pairing in @fig-r1-grid without resorting to timestamps or a shot list.
 
 #### `R2` — Global pillars ($L_1$) {#sec-r2}
 
@@ -702,7 +695,7 @@ ffmpeg -y -v error -i "$clipDir\<clip.mp4>" `
   -frames:v 1 -q:v 4 "<scrubber-20x1.jpg>"
 ```
 
-On `R1`, both PySceneDetect (`detect-content` and `detect-adaptive`) and raw `ffmpeg` (`gt(scene,0.25)`) returned exact integer-second cuts ($1, 2, 4, 5, 6, 7, 8, 9\,\text{s}$) while missing the same-palette painted-stairs cut at $3.000\,\text{s}$. Pairing PySceneDetect with the $2\,\text{fps}$ contact strip catches both cleanly without adding low-threshold motion noise.
+On `R1`, both PySceneDetect (`detect-content` and `detect-adaptive`) and raw `ffmpeg` (`gt(scene,0.25)`) returned exact integer-second cuts ($1, 2, 4, 5, 6, 7, 8, 9\,\text{s}$) while missing the same-palette painted-stairs cut at $3\,\text{s}$. Pairing PySceneDetect with the $2\,\text{fps}$ contact strip catches both cleanly without adding low-threshold motion noise.
 
 ## Revision history {#sec-revisions}
 
@@ -710,6 +703,7 @@ On `R1`, both PySceneDetect (`detect-content` and `detect-adaptive`) and raw `ff
 
 | Date | Revision | Summary |
 |---|---|---|
+| **2026-12-23** | **Rev 0.28** | Added custom **`Media`** cross-reference category (`#med-r1-card` → `Media 1`), shortened all `R1` captions, simplified the arithmetic grid to 2 tracks (**Visual**: `Place` + `Shots`; **Audio**: `Music` + `Foley / SFX`) without the dashed `Illustrative` row, added `R1`-scoped interactivity (synced `Play`/`Pause`, live playhead, `All`/`Wide`/`Tight` filters, clickable layers + `↑ Media 1` detail bar), reframed `#3` entry framing neutrally and removed the over-critical *Framing and axis slips* section (`#fig-r1-stairs`), clarified the coastal-Brazil reflection and *what you don't want* takeaway, removed trailing zeros on whole seconds (`1 s`, `2 s`, `3 s`), and bolded **`Wide → Tight`**. |
 | **2026-12-23** | **Rev 0.27** | Added declarative `data-ye-grid-*` feature flags (`sim`, `modes`, `presets`, `controls`, `seek`, `contrast`) to the two-track arithmetic grid so simulator controls stay turned off on `R1` (keeping `R1` calm and spoiler-free with click-to-seek only) and can be switched on cleanly later for Triad C (`R7`–`R9`). |
 | **2026-12-23** | **Rev 0.26** | Fixed `styles/layout.css` prose width cap for nested depth-4/5 sections (`#####`/`######`, fixing `R1` prose stretching to `1000px`), wrapped the `R1` Run Card in a numbered cross-referenceable figure (`#fig-r1-card`), upgraded `#fig-r1-grid` into a zero-dependency **interactive two-track arithmetic grid simulator** (**Uniform divide** + **Duration cutoff** modes, `R1`/`Cut 6s`/`R7`/`R9` presets, hold toggle, click-to-seek `R1` player), tightened `Ref · FIONA` label wrap, and added guided reading walkthroughs for every complex figure in `R1`. |
 | **2026-12-23** | **Rev 0.25** | Standardized numeric quantities, durations, aspect ratios, frame rates, and counts across prose, captions, tables, and metadata to LaTeX math notation ($10\,\text{s}$, $16\text{:}9$, $2\,\text{fps}$, $n = 1$), keeping code spans strictly for identifiers, tags, filenames, versions, and commands. |

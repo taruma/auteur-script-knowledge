@@ -2448,8 +2448,336 @@ main h5 {
   color: #6fcf8e;
 }
 
-/* Run Card caption polish inside Quarto #fig-* */
-.ye-run-figure figure.quarto-float-fig {
+/* ==== Two-Track (Visual + Audio) interactive layer groups & R1 controls ==== */
+.ye-grid-play-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 1px solid var(--as-border-strong, rgba(31, 31, 28, 0.28));
+  background: transparent;
+  color: var(--as-ink, #1f1f1c);
+  font-family: var(--as-font-mono, monospace);
+  font-size: 0.66rem;
+  font-weight: 600;
+  padding: 0.16rem 0.48rem;
+  border-radius: 3px;
+  cursor: pointer;
+  line-height: 1.2;
+  transition: color 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+
+.ye-grid-play-btn .ye-ico {
+  width: 10px;
+  height: 10px;
+}
+
+.ye-grid-play-btn:hover,
+.ye-grid-play-btn.is-active {
+  color: var(--as-accent, #9e3a20);
+  border-color: var(--as-accent, #9e3a20);
+  background: color-mix(in srgb, var(--as-accent, #9e3a20) 8%, transparent);
+}
+
+.ye-grid-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--as-font-mono, monospace);
+  font-size: 0.65rem;
+  color: var(--as-muted, #5e5b54);
+}
+
+.ye-grid-filter > span {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.6rem;
+}
+
+.ye-grid-filter-btn {
+  appearance: none;
+  border: none;
+  border-bottom: 1.5px solid transparent;
+  background: transparent;
+  color: var(--as-muted, #5e5b54);
+  font: inherit;
+  padding: 0.08rem 0.05rem;
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+.ye-grid-filter-btn:hover {
+  color: var(--as-ink, #1f1f1c);
+}
+
+.ye-grid-filter-btn.is-active {
+  color: var(--as-ink, #1f1f1c);
+  border-bottom-color: var(--as-accent, #9e3a20);
+  font-weight: 600;
+}
+
+.ye-grid-tracks-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Live vertical playhead rail aligned exactly to the track column (0s–10s) */
+.ye-grid-playhead-rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(140px + 0.75rem);
+  right: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.ye-grid-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.ye-grid-playhead.is-visible {
+  opacity: 1;
+}
+
+.ye-grid-playhead::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1.5px;
+  background: var(--as-accent, #9e3a20);
+  transform: translateX(-50%);
+}
+
+.ye-grid-playhead::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 0;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid var(--as-accent, #9e3a20);
+}
+
+.ye-track-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  padding: 0.28rem 0 0.28rem 0.5rem;
+  border-left: 2px solid var(--as-border-strong, rgba(31, 31, 28, 0.24));
+}
+
+.ye-track-group.is-audio {
+  border-left-color: var(--as-accent, #9e3a20);
+  padding-top: 0.34rem;
+}
+
+.ye-track-group .ye-grid-row {
+  grid-template-columns: calc(140px - 0.5rem - 2px) minmax(0, 1fr);
+}
+
+.ye-layer-label {
+  gap: 0.04rem;
+}
+
+.ye-track-tag {
+  font-family: var(--as-font-mono, monospace);
+  font-size: 0.59rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--as-accent, #9e3a20);
+  line-height: 1.1;
+}
+
+.ye-track-group.is-visual .ye-track-tag {
+  color: var(--as-ink, #1f1f1c);
+}
+
+.ye-layer-name {
+  font-family: var(--as-font-mono, monospace);
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: var(--as-ink, #1f1f1c);
+  line-height: 1.2;
+}
+
+.ye-loc-block.is-clickable,
+.ye-shot-cell.is-clickable,
+.ye-audio-music.is-clickable,
+.ye-audio-foley.is-clickable {
+  cursor: pointer;
+  transition: opacity 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+}
+
+.ye-loc-block.is-clickable:hover,
+.ye-shot-cell.is-clickable:hover,
+.ye-audio-music.is-clickable:hover,
+.ye-audio-foley.is-clickable:hover {
+  filter: brightness(0.95);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--as-ink, #1f1f1c) 32%, transparent);
+}
+
+.ye-loc-block.is-selected,
+.ye-shot-cell.is-selected {
+  box-shadow: inset 0 0 0 1.5px var(--as-accent, #9e3a20);
+}
+
+.ye-shot-cell.is-dimmed {
+  opacity: 0.28;
+}
+
+.ye-pair-bracket strong {
+  color: var(--as-ink, #1f1f1c);
+  font-weight: 600;
+}
+
+/* Track 2 · Audio layers (Music + Foley / SFX) */
+.ye-audio-music,
+.ye-audio-foley {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 0.52rem;
+  border-radius: 2px;
+  border-left: 3px solid color-mix(in srgb, var(--as-accent, #9e3a20) 68%, transparent);
+  background: color-mix(in srgb, var(--as-accent, #9e3a20) 8%, transparent);
+}
+
+.ye-audio-music {
+  margin-bottom: 0.35rem;
+}
+
+.ye-audio-foley {
+  min-height: 23px;
+  border-left-color: color-mix(in srgb, var(--as-ink, #1f1f1c) 35%, transparent);
+  background: color-mix(in srgb, var(--as-ink, #1f1f1c) 5%, transparent);
+}
+
+.ye-audio-music.is-selected,
+.ye-audio-foley.is-selected {
+  box-shadow: inset 0 0 0 1.5px var(--as-accent, #9e3a20);
+}
+
+.ye-audio-bar-label {
+  position: relative;
+  z-index: 2;
+  font-family: var(--as-font-mono, monospace);
+  font-size: 0.62rem;
+  color: var(--as-muted, #5e5b54);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.ye-audio-music .ye-audio-cut {
+  z-index: 3;
+}
+
+button.ye-audio-cut.is-soft {
+  padding: 0;
+  width: 9px;
+  height: 9px;
+  cursor: pointer;
+}
+
+button.ye-audio-cut.is-soft:hover,
+button.ye-audio-cut.is-soft.is-selected {
+  transform: translate(-50%, -50%) scale(1.25);
+  background: var(--as-accent, #9e3a20);
+}
+
+.ye-audio-music .ye-audio-tag {
+  top: calc(100% + 1px);
+  z-index: 3;
+}
+
+/* Inline interactive readout bar below the 2 tracks */
+.ye-grid-detail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem 1rem;
+  margin-top: 0.5rem;
+  padding: 0.4rem 0.55rem;
+  background: var(--as-surface, rgba(31, 31, 28, 0.035));
+  border-left: 2px solid var(--as-accent, #9e3a20);
+  font-size: 0.72rem;
+  line-height: 1.38;
+  color: var(--as-ink, #1f1f1c);
+}
+
+.ye-grid-detail[hidden] {
+  display: none;
+}
+
+.ye-grid-detail-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.42rem;
+  min-width: 0;
+}
+
+.ye-grid-detail-role {
+  font-family: var(--as-font-mono, monospace);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--as-accent, #9e3a20);
+}
+
+.ye-grid-detail-time {
+  font-family: var(--as-font-mono, monospace);
+  font-size: 0.67rem;
+  color: var(--as-muted, #5e5b54);
+  font-variant-numeric: tabular-nums;
+}
+
+.ye-grid-detail-sep {
+  color: var(--as-muted, #5e5b54);
+}
+
+.ye-grid-jump {
+  appearance: none;
+  border: none;
+  border-bottom: 1px solid var(--as-border-strong, rgba(31, 31, 28, 0.28));
+  background: transparent;
+  color: var(--as-accent, #9e3a20);
+  font-family: var(--as-font-mono, monospace);
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 0.04rem 0;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ye-grid-jump:hover {
+  border-bottom-color: var(--as-accent, #9e3a20);
+}
+
+/* Run Card caption polish inside Quarto #fig-* and custom #med-* */
+.ye-run-figure figure.quarto-float-fig,
+.ye-run-figure figure.quarto-float-med,
+.ye-run-figure figure.quarto-float {
   margin-top: 0;
   margin-bottom: 1.4rem;
 }

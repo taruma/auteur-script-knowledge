@@ -2,7 +2,7 @@
 
 This internal maintainer document is the single source of truth for the bespoke components, configuration flags, layout conventions, and Quarto gotchas used in `research/studies/when-you-stop-writing-the-script.qmd` (`assets/you-everywhere.css` + `assets/you-everywhere.js`).
 
-> **Scope note:** This is an internal maintainer guide (alongside `docs/layout-and-design.md` and `docs/auteur-card-guide.md`), outside `_quarto.yml`'s public site build. The study itself is currently a **draft in progress** (`Rev 0.27`) — not yet wired into `_quarto.yml`, `research/overview.qmd`, or `CHANGELOG.md` — and does not alter **Auteur Script `v0.4.0`** or **Website `v1.1.0`**.
+> **Scope note:** This is an internal maintainer guide (alongside `docs/layout-and-design.md` and `docs/auteur-card-guide.md`), outside `_quarto.yml`'s public site build. The study itself is currently a **draft in progress** (`Rev 0.28`) — not yet wired into `_quarto.yml`, `research/overview.qmd`, or `CHANGELOG.md` — and does not alter **Auteur Script `v0.4.0`** or **Website `v1.1.0`**.
 
 ---
 
@@ -34,15 +34,15 @@ include-in-header:
 
 Mounted via `<div class="ye-run-card" data-ye-run="R1"></div>` paired with an adjacent JSON payload `<script type="application/json" data-ye-data="R1">…</script>`.
 
-To give a Run Card a numbered Quarto caption and cross-reference (`@fig-r1-card`), wrap **only** the mount `<div>` inside `::: {#fig-r1-card}` (leaving the `<script type="application/json">` outside `::: {#fig-r1-card}` inside `.study-outset.ye-run-figure`):
+To give a Run Card a numbered Quarto **`Media`** caption and cross-reference (`@med-r1-card` → `Media 1`), declare the custom `med` float in YAML frontmatter (`crossref: custom: [{ kind: float, key: med, reference-prefix: "Media", caption-prefix: "Media" }]`) and wrap **only** the mount `<div>` inside `::: {#med-r1-card}` (leaving the `<script type="application/json">` outside `::: {#med-r1-card}` inside `.study-outset.ye-run-figure`):
 
 ```markdown
 ::: {.study-outset .ye-run-figure}
-::: {#fig-r1-card}
+::: {#med-r1-card}
 
 <div class="ye-run-card" data-ye-run="R1"></div>
 
-Interactive run plate caption text referencing `R1`.
+`R1` run plate — Coastal Brazil ($L_0$, `FIONA`, $10\,\text{s}$).
 :::
 
 <script type="application/json" data-ye-data="R1">{ ... }</script>
@@ -72,35 +72,41 @@ Interactive run plate caption text referencing `R1`.
 
 ---
 
-### B. Interactive Two-Track Arithmetic Grid (`.ye-grid-diagram`)
+### B. Interactive Two-Track (`Visual` + `Audio`) Timeline (`.ye-grid-diagram`)
 
 Mounted via `<div class="ye-grid-diagram" data-ye-grid="R1" …></div>` inside `::: {.study-outset}` → `::: {#fig-*}`. Pulls shot labels, pairs, and flags directly from `runs[id]` (the same inline JSON payload used by the Run Card) — zero duplicate HTML tables.
+
+Each diagram renders **two grouped tracks**:
+- **Visual:** `Place` layer (`5 × 2s` clickable blocks) + `Shots` layer (`10 × 1s` clickable cells with alternating **Wide → Tight** pair brackets).
+- **Audio:** `Music` layer (acoustic instrumental bar, cut-boundary ticks, clickable `3s` same-palette dot) + `Foley / SFX` layer (unscripted ambience/footsteps strip).
+
+Even with `data-ye-grid-sim="false"`, `R1` remains interactively inspectable within its own clip context: a synced **`Play` / `Pause`** button, a live vertical playhead sweeping across both tracks (aligned via `.ye-grid-playhead-rail`), **`All | Wide | Tight`** role filter pills, clickable layers, and an inline active-detail readout bar with **`↑ Media 1`** scroll jump.
 
 #### Declarative Feature Flags (`data-ye-grid-*`)
 
 | Attribute | Values | Default | Behavior |
 |---|---|---|---|
 | `data-ye-grid` | Run ID (e.g., `"R1"`) | *(required)* | Links grid labels, flags, and optional click-to-seek to `runs[id]`. |
-| `data-ye-grid-sim` | `"false"` \| `"toggle"` \| `"true"` | `"false"` | `"false"` hides all simulator chrome (calm editorial plate); `"toggle"` adds a quiet `Simulate` / `Hide controls` link in the formula bar; `"true"` opens simulator controls on load. |
-| `data-ye-grid-modes` | Comma list: `"divide"`, `"cutoff"` | All when sim enabled; none when `"false"` | Mode tabs: **Uniform divide** (re-computes even slots + hold budgets) and **Duration cutoff** (locks `R1`'s `1.00s` shots and drapes a hatched cutoff curtain). |
+| `data-ye-grid-sim` | `"false"` \| `"toggle"` \| `"true"` | `"false"` | `"false"` hides all simulator chrome (keeps only clip-scoped playback/filter/inspect); `"toggle"` adds a quiet `Simulate` / `Hide controls` link in the formula bar; `"true"` opens simulator controls on load. |
+| `data-ye-grid-modes` | Comma list: `"divide"`, `"cutoff"` | All when sim enabled; none when `"false"` | Mode tabs: **Uniform divide** (re-computes even slots + hold budgets) and **Duration cutoff** (locks `R1`'s `1s` shots and drapes a hatched cutoff curtain). |
 | `data-ye-grid-presets` | Comma list: `"r1"`, `"cut6"`, `"r7"`, `"r8"`, `"r9"` | `r1,cut6,r7,r9` when sim enabled | One-click preset links. |
 | `data-ye-grid-controls` | Comma list: `"duration"`, `"locations"`, `"shots"`, `"hold"` | All 4 when sim enabled | Sliders (`4–20s`, `1–6` places, `2–14` shots) and `Hold: 2× 2s` toggle. DOM nodes stay mounted during `input` events so dragging never drops focus. |
 | `data-ye-grid-mode` | `"divide"` \| `"cutoff"` | `"divide"` | Initial active mode. |
 | `data-ye-grid-duration`, `-locations`, `-shots`, `-cutoff` | Number | `10`, `5`, `10`, `10` | Initial simulator parameters. |
 | `data-ye-grid-hold` | `"true"` \| `"false"` | `"false"` | Initial `2× 2s` hold state (`tight < 0.90s`, `starved < 0.70s` budget indicators). |
-| `data-ye-grid-seek` | `"true"` \| `"false"` | `"true"` | Clicking any shot block in actual `R1` mode seeks the matching Run Card player (`playerApis.get(runId)`). |
-| `data-ye-grid-contrast` | `"true"` \| `"false"` | `"true"` | Shows/hides the dashed *Illustrative *(not generated)** uneven-rhythm comparison row. |
+| `data-ye-grid-seek` | `"true"` \| `"false"` | `"true"` | Enables bidirectional playhead sync, clickable layers, detail readout bar, and Run Card seeking (`playerApis.get(runId)` + `gridTimeListeners`). |
+| `data-ye-grid-contrast` | `"true"` \| `"false"` | `"false"` | Opt-in dashed *Illustrative (not generated)* uneven-rhythm comparison row (off on `R1`). |
 
-**Calm `R1` usage (current, spoiler-free):**
+**Calm `R1` usage (current, clip-scoped interactivity):**
 
 ```html
 <div class="ye-grid-diagram"
      data-ye-grid="R1"
      data-ye-grid-sim="false"
      data-ye-grid-seek="true"
-     data-ye-grid-contrast="true"
+     data-ye-grid-contrast="false"
      role="region"
-     aria-label="R1 two-track arithmetic grid across 10 seconds"></div>
+     aria-label="R1 interactive two-track Visual and Audio timeline across 10 seconds"></div>
 ```
 
 **Full Triad C (`R7`–`R9`) simulator example (reuse same code, just flip flags):**
@@ -126,7 +132,7 @@ All placed inside `::: {.study-outset}` (`1000px`) — **never** built-in Quarto
 
 | Class | Pattern | Usage |
 |---|---|---|
-| `.ye-run-figure` | Quarto `#fig-*` wrapper around `.ye-run-card` | Gives Run Cards auto-numbered captions capped at `--as-body-w` (`760px`). |
+| `.ye-run-figure` | Quarto `#med-*` / `#fig-*` wrapper around `.ye-run-card` | Gives Run Cards auto-numbered **`Media`** captions capped at `--as-body-w` (`760px`). |
 | `.ye-evidence-split` (`.is-media-left` / `.is-media-right`) | Responsive 2-column CSS Grid (stacks `<= 820px`) | Pairs narrative prose directly beside a `#fig-*` plate. |
 | `.ye-pair-equal-h` | Flex ratio `0.75 : 1.779` (`.ye-pair-slot-portrait` + `.ye-pair-slot-frame`) + `.ye-pair-labels` | Aligns a `3:4` studio portrait and a `16:9` clip frame to identical height. |
 | `.ye-pair-stack` + `.ye-stack-item` + `.ye-stack-tag` | Vertical 2-frame stack with translucent corner tags | Contrasts consecutive locations (e.g., `#5` glasshouse vs. `#7` overlook). |
