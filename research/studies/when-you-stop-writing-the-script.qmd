@@ -23,7 +23,7 @@ include-in-header:
   <div><span class="study-meta-label">Platform</span><span class="study-meta-val">eachlabs.ai <em>(free credits)</em></span></div>
   <div><span class="study-meta-label">Video generator</span><span class="study-meta-val">HappyWan <em>(<code>TBD</code>)</em></span></div>
   <div><span class="study-meta-label">Evaluation</span><span class="study-meta-val">Gemini Helium + human review</span></div>
-  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Pre-run draft · Rev 0.15</span></div>
+  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Pre-run draft · Rev 0.16</span></div>
 </div>
 <p class="study-disclosure"><strong>Disclosure &amp; funding:</strong> All video generations in this study are run through <strong>eachlabs.ai</strong> using free credits provided courtesy of eachlabs.ai, on <strong>HappyWan</strong> (<code>n = 1</code> per run, without rerolls or cherry-picking). I am not paid to conduct or publish this study. Every observation, opinion, and conclusion here is strictly my own and does not reflect the views of eachlabs.ai or any other company. This draft was co-written with <strong>Gemini Helium</strong>, which also assists with structured evaluation alongside my own human review. This is a non-normative observational study and does not alter the <strong>Auteur Script <code>v0.4.0</code></strong> specification.</p>
 ```
@@ -130,7 +130,7 @@ To inspect each handoff separately rather than guessing backward from finished p
 2. **Verbatim prompt handed to the generator (`<run-id>_prompt.txt`):** The exact plain-text instruction sent to the video generator — unedited, with no secret retries or cherry-picking. For $L_0$–$L_3$ runs, this is the authored text itself; for $L_4$ runs, this is the exact raw output emitted by the text-only compiler.
 3. **First-pass clip (`<run-id>.mp4`):** The unedited $10\,\text{s}$, $n = 1$ video output with original audio preserved.
 
-::: {.study-outset}
+::: {.study-wide}
 
 ```{mermaid}
 %%| label: fig-pipeline
@@ -425,6 +425,7 @@ For full traceability, the locked compiler instruction and standalone run files 
 
 | Date | Revision | Summary |
 |---|---|---|
+| **2026-12-23** | **Rev 0.16** | Expanded Figure 1 (pipeline Mermaid diagram) from `.study-outset` to `.study-wide`. |
 | **2026-12-23** | **Rev 0.15** | Expanded Table 1 to `.study-wide`, generalized the `Input record` and diagram settings label before introducing controls, standardized *generator* terminology in place of *renderer*, and added linear lead-in transitions at the end of every chapter. |
 | **2026-12-23** | **Rev 0.14** | Disabled automatic section numbering (`number-sections: false`), moved the temporary drafting outline out of the sections and TOC into a collapsed `<details>` checklist, and switched `@sec-*` references to standard section links. |
 | **2026-12-23** | **Rev 0.13** | Simplified chapter and section titles to fit cleanly in the right-hand outline, removed hardcoded section numbers, enabled Quarto automatic numbering (`number-sections: true`, `number-depth: 3`) with `.unnumbered` on front/back matter, and aligned Table 1 chapter titles. |
