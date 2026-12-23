@@ -1354,6 +1354,16 @@
         else if (activeTab === 'a') apiA?.seekToTime(t);
         else apiB?.seekToTime(t);
       },
+      pauseAll: () => {
+        if (cmpPlaying) setCmpPlaying(false);
+        if (apiA?.video && !apiA.video.paused) apiA.video.pause();
+        if (apiB?.video && !apiB.video.paused) apiB.video.pause();
+      },
+      isAnyPlaying: () => Boolean(
+        cmpPlaying
+        || (apiA?.video && !apiA.video.paused && !apiA.video.ended)
+        || (apiB?.video && !apiB.video.paused && !apiB.video.ended)
+      ),
     };
     pairApis.set(idA, controller);
     pairApis.set(idB, controller);
@@ -2467,6 +2477,9 @@
     const labelA = el.dataset.yeLabelA || 'Seed A';
     const labelB = el.dataset.yeLabelB || 'Seed B';
     const mediaLbl = el.dataset.yeMediaLabel || tlA.mediaLabel || 'Media 2';
+    const sharedAudioBar = el.dataset.yeSharedAudio || `Subtle music + coastal foley (${labelA}: foghorn at #8) · zero dialogue`;
+    const sharedAudioNote = el.dataset.yeSharedAudioNote || `Subtle music bed and coastal foley across both seeds (${labelA} adds a low foghorn drone at #8); zero dialogue.`;
+    const compareWarnLabel = el.dataset.yeLegendWarn || 'Collar bleed';
     const total = Math.max(dataA.duration, dataB.duration);
 
     let activeView = el.dataset.yeDefaultTab || 'compare'; // 'compare' | 'a' | 'b'
@@ -2474,6 +2487,7 @@
     let activeTime = 0;
     let activeFocus = { kind: 'shot', seed: 'a', idx: 0 };
     let isPlaying = false;
+    let renderedPlaying = null;
     let previewOpen = false;
     let miniAudio = 'a'; // 'a' | 'b' | 'mute'
     let miniVidSingle = null;
@@ -2703,14 +2717,35 @@
       }
     };
 
+    const updatePlayBtnUI = (playing) => {
+      const pBtn = headEl.querySelector('[data-dg-play]');
+      if (!pBtn) return;
+      if (renderedPlaying === playing && pBtn.dataset.bound === '1') return;
+      renderedPlaying = playing;
+      pBtn.dataset.bound = '1';
+      const playLabel = activeView === 'compare'
+        ? (playing ? 'Pause both' : 'Play both')
+        : (playing ? 'Pause' : `Play ${labelFor(activeView)}`);
+      pBtn.innerHTML = `${playing ? ICON.pause : ICON.play}<span>${esc(playLabel)}</span>`;
+      pBtn.classList.toggle('is-active', playing);
+      pBtn.setAttribute('aria-label', playLabel);
+    };
+
     const toggleMiniPlayback = () => {
-      if (isPlaying) {
+      const pairCtrl = pairApis.get(pairKey);
+      const miniRunning = Boolean(
+        (miniVidSingle && !miniVidSingle.paused && !miniVidSingle.ended)
+        || (miniVidA && !miniVidA.paused && !miniVidA.ended)
+        || (miniVidB && !miniVidB.paused && !miniVidB.ended)
+      );
+      if (miniRunning || pairCtrl?.isAnyPlaying()) {
         isPlaying = false;
         stopMiniTick();
         if (miniVidSingle) miniVidSingle.pause();
         if (miniVidA) miniVidA.pause();
         if (miniVidB) miniVidB.pause();
-        updateHead();
+        if (pairCtrl?.isAnyPlaying()) pairCtrl.pauseAll();
+        updatePlayBtnUI(false);
         updateMonitorBadges();
         return;
       }
@@ -2725,14 +2760,14 @@
         isPlaying = true;
         miniVidA.play().catch(() => {});
         miniVidB.play().catch(() => {});
-        updateHead();
+        updatePlayBtnUI(true);
         startMiniTick();
       } else if (miniVidSingle) {
         pauseOthers(miniVidSingle);
         syncAudioMini();
         isPlaying = true;
         miniVidSingle.play().catch(() => {});
-        updateHead();
+        updatePlayBtnUI(true);
         startMiniTick();
       }
     };
@@ -2838,10 +2873,10 @@
         : (isPlaying ? 'Pause' : `Play ${labelFor(activeView)}`);
       headEl.innerHTML = `
         <div class="ye-grid-formula-group">
-          <button type="button" class="ye-grid-play-btn${isPlaying ? ' is-active' : ''}" data-dg-play>${isPlaying ? ICON.pause : ICON.play}<span>${esc(playLabel)}</span></button>
+          <button type="button" class="ye-grid-play-btn${isPlaying ? ' is-active' : ''}" data-dg-play data-bound="1">${isPlaying ? ICON.pause : ICON.play}<span>${esc(playLabel)}</span></button>
           <button type="button" class="ye-grid-video-btn${previewOpen ? ' is-active' : ''}" data-dg-vtoggle aria-pressed="${previewOpen}">Video</button>
           <span class="ye-grid-shape-note">${activeView === 'compare'
-            ? `<strong>${esc(labelA)}:</strong> 8 cuts · <strong>${esc(labelB)}:</strong> 8 cuts`
+            ? `<strong>${esc(labelA)}:</strong> ${dataA.shots.length} cuts · <strong>${esc(labelB)}:</strong> ${dataB.shots.length} cuts`
             : `<strong>${esc(labelFor(activeView))}:</strong> ${esc((tlFor(activeView).formulaHTML || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim())}`}</span>
         </div>
         <div class="ye-pair-switch" role="tablist" aria-label="Timeline seed view">
@@ -2850,6 +2885,7 @@
           <button type="button" role="tab" class="ye-pair-tab${activeView === 'b' ? ' is-active' : ''}" aria-selected="${activeView === 'b'}" data-dg-tab="b">${esc(labelB)}</button>
         </div>
       `;
+      renderedPlaying = isPlaying;
       headEl.querySelector('[data-dg-play]')?.addEventListener('click', toggleMiniPlayback);
       headEl.querySelector('[data-dg-vtoggle]')?.addEventListener('click', () => {
         previewOpen = !previewOpen;
@@ -2864,7 +2900,7 @@
     const renderFooter = () => {
       if (activeView === 'compare') {
         footEl.innerHTML = `<div class="ye-grid-legend">`
-          + `<span class="ye-grid-legend-item"><span class="ye-flag-dot ye-flag-warn"></span>Collar bleed</span>`
+          + `<span class="ye-grid-legend-item"><span class="ye-flag-dot ye-flag-warn"></span>${esc(compareWarnLabel)}</span>`
           + `<span class="ye-grid-legend-item"><span class="ye-flag-dot ye-flag-note"></span>Detail note</span>`
           + `<span class="ye-grid-legend-item"><span class="ye-flag-dot ye-flag-good"></span>Strong hold</span>`
           + `</div><span class="ye-grid-omitted">Thin top bar = <strong>Place</strong> · bottom bar = <strong>Shots</strong> · synced with ${esc(mediaLbl)}</span>`;
@@ -2903,7 +2939,7 @@
 
       if (activeFocus.kind === 'audio') {
         if (activeView === 'compare') {
-          detailEl.innerHTML = `<div class="ye-grid-detail-main"><strong>Shared audio · human-verified</strong><span class="ye-grid-detail-sep">·</span><span>Subtle music bed and coastal foley across both seeds (${esc(labelA)} adds a low foghorn drone at #8); zero dialogue.</span></div>${jumpBtn}`;
+          detailEl.innerHTML = `<div class="ye-grid-detail-main"><strong>Shared audio · human-verified</strong><span class="ye-grid-detail-sep">·</span><span>${esc(sharedAudioNote)}</span></div>${jumpBtn}`;
         } else {
           const au = tlFor(activeFocus.seed).audio || {};
           const txt = activeFocus.part === 'foley' ? au.foleyNote : au.musicNote;
@@ -2937,6 +2973,7 @@
         ph.style.left = `${pct.toFixed(3)}%`;
         ph.classList.toggle('is-visible', t > 0.01 || playing);
       }
+      updatePlayBtnUI(playing);
       if (shotIdx !== activeShotIdx) {
         activeShotIdx = shotIdx;
         if (playing) activeFocus = { kind: 'shot', seed: activeView === 'b' ? 'b' : 'a', idx: shotIdx };
@@ -2955,7 +2992,7 @@
              <div class="ye-grid-row">
                <div class="ye-grid-label ye-layer-label"><span class="ye-track-tag">Audio</span><span class="ye-grid-label-sub">Shared mix</span></div>
                <div class="ye-audio-music is-clickable" data-dg-audio="a:shared" title="Inspect shared audio summary">
-                 <span class="ye-audio-bar-label">Subtle music + coastal foley (${esc(labelA)}: foghorn at #8) · zero dialogue</span>
+                 <span class="ye-audio-bar-label">${esc(sharedAudioBar)}</span>
                </div>
              </div>
            </div>`
@@ -3433,7 +3470,7 @@
     const emphases = Array.isArray(cfg.emphasis) ? cfg.emphasis : [];
 
     const parsedBlocks = [];
-    const tagRe = /^\[([A-Z]+)\]\s*\n?/gm;
+    const tagRe = /^\[([A-Z][A-Z ]*)\]\s*\n?/gm;
     const matches = Array.from(rawPrompt.matchAll(tagRe));
     matches.forEach((m, i) => {
       const tag = `[${m[1]}]`;
@@ -3657,7 +3694,7 @@
         lensBodyHTML = `
           <div class="ye-dis-insp-title">${esc(d.title || d.tag)}</div>
           <p class="ye-dis-insp-copy">${d.why || ''}</p>
-          ${d.vsR1 ? `<div class="ye-dis-vs-box"><strong>Compared to R1:</strong> ${d.vsR1}</div>` : ''}
+          ${d.vsR1 ? `<div class="ye-dis-vs-box"><strong>${esc(cfg.compareLabel || 'Compared to R1')}:</strong> ${d.vsR1}</div>` : ''}
         `;
       } else if (activeLens === 'auteur') {
         const br = d.bridge || parentBlock?.bridge || {};
@@ -3668,11 +3705,11 @@
           </div>
           <div class="ye-dis-bridge-box">
             <div class="ye-dis-bridge-row"><span class="ye-dis-bridge-lbl">Auteur v0.4.0</span><span>${br.auteur || ''}</span></div>
-            <div class="ye-dis-bridge-row"><span class="ye-dis-bridge-lbl">R2 (L₁)</span><span>${br.r2 || ''}</span></div>
+            <div class="ye-dis-bridge-row"><span class="ye-dis-bridge-lbl">${esc(cfg.bridgeTargetLabel || 'R2 (L₁)')}</span><span>${br.target || br.r2 || ''}</span></div>
           </div>
           ${br.note ? `<p class="ye-dis-insp-copy">${br.note}</p>` : ''}
           ${br.docHref ? `<p class="ye-dis-insp-sub"><a href="${esc(br.docHref)}">Read ${esc(br.docLabel || 'canonical reference')} →</a></p>` : ''}
-          ${cfg.stillAbsent ? `<div class="ye-dis-absent"><strong>Still absent at L₁:</strong> ${cfg.stillAbsent}</div>` : ''}
+          ${cfg.stillAbsent ? `<div class="ye-dis-absent"><strong>${esc(cfg.stillAbsentLabel || 'Still absent at L₁')}:</strong> ${cfg.stillAbsent}</div>` : ''}
         `;
       } else {
         const g = d.guess || {};
@@ -3681,7 +3718,7 @@
           <div class="ye-dis-insp-title">${esc(d.title || d.tag)}</div>
           <div class="ye-dis-reveal-bar" role="group" aria-label="Prediction visibility">
             <button type="button" class="ye-dis-reveal-btn${!revealed ? ' is-active' : ''}" data-dis-rev="0">Pre-run guess</button>
-            <button type="button" class="ye-dis-reveal-btn${revealed ? ' is-active' : ''}" data-dis-rev="1">Reveal R2a / R2b</button>
+            <button type="button" class="ye-dis-reveal-btn${revealed ? ' is-active' : ''}" data-dis-rev="1">${esc(cfg.revealLabel || 'Reveal R2a / R2b')}</button>
           </div>
           ${d.rangeDial ? renderRangeDial(d.rangeDial) : ''}
           ${!revealed
@@ -3793,5 +3830,35 @@
     renderInspector();
   }
 
+  function mountDissectorPair(el) {
+    const ids = (el.dataset.yeDissectorPair || '').split(',').map((s) => s.trim()).filter(Boolean);
+    if (ids.length < 2) return;
+    const labels = [el.dataset.yeLabelA || ids[0], el.dataset.yeLabelB || ids[1]];
+    el.innerHTML = `
+      <div class="ye-dis-pair-bar">
+        <span class="ye-dis-pair-hint">Two distinct prompts — switch to inspect each verbatim anatomy</span>
+        <div class="ye-pair-switch" role="tablist" aria-label="Prompt anatomy selector">
+          ${ids.map((id, i) => `<button type="button" role="tab" class="ye-pair-tab${i === 0 ? ' is-active' : ''}" aria-selected="${i === 0}" data-dp-tab="${esc(id)}">${esc(labels[i])}</button>`).join('')}
+        </div>
+      </div>
+      ${ids.map((id, i) => `<div class="ye-dis-pair-pane" data-dp-pane="${esc(id)}"${i > 0 ? ' hidden' : ''}><div class="ye-dissector" data-ye-dissector="${esc(id)}"></div></div>`).join('')}
+    `;
+    el.querySelectorAll('[data-ye-dissector]').forEach(mountPromptDissector);
+    el.querySelectorAll('[data-dp-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.dpTab;
+        el.querySelectorAll('[data-dp-tab]').forEach((b) => {
+          const on = b.dataset.dpTab === target;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-selected', String(on));
+        });
+        el.querySelectorAll('[data-dp-pane]').forEach((p) => {
+          p.hidden = p.dataset.dpPane !== target;
+        });
+      });
+    });
+  }
+
   document.querySelectorAll('[data-ye-dissector]').forEach(mountPromptDissector);
+  document.querySelectorAll('[data-ye-dissector-pair]').forEach(mountDissectorPair);
 })();

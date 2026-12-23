@@ -4818,6 +4818,23 @@ button.ye-audio-cut.is-soft.is-selected {
   padding-top: 0.1rem;
 }
 
+.ye-dis-pair-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.65rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--as-border, rgba(31, 31, 28, 0.14));
+}
+
+.ye-dis-pair-hint {
+  font-family: var(--as-font-mono, monospace);
+  font-size: 0.68rem;
+  color: var(--as-muted, #5e5b54);
+}
+
 @media (max-width: 820px) {
   .ye-morph-grid-row {
     grid-template-columns: 1fr;

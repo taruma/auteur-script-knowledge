@@ -2,7 +2,7 @@
 
 This internal maintainer document is the single source of truth for the bespoke components, configuration flags, layout conventions, and Quarto gotchas used in `research/studies/when-you-stop-writing-the-script.qmd` (`assets/you-everywhere.css` + `assets/you-everywhere.js`).
 
-> **Scope note:** This is an internal maintainer guide (alongside `docs/layout-and-design.md` and `docs/auteur-card-guide.md`), outside `_quarto.yml`'s public site build. The study itself is currently a **draft in progress** (`Rev 0.37`) — not yet wired into `_quarto.yml`, `research/overview.qmd`, or `CHANGELOG.md` — and does not alter **Auteur Script `v0.4.0`** or **Website `v1.1.0`**.
+> **Scope note:** This is an internal maintainer guide (alongside `docs/layout-and-design.md` and `docs/auteur-card-guide.md`), outside `_quarto.yml`'s public site build. The study itself is currently a **draft in progress** (`Rev 0.38`) — not yet wired into `_quarto.yml`, `research/overview.qmd`, or `CHANGELOG.md` — and does not alter **Auteur Script `v0.4.0`** or **Website `v1.1.0`**.
 
 ---
 
@@ -170,8 +170,10 @@ Designed for **`R2` (`R2a`/`R2b`)** and reusable for twin pairs (`R4`↔`R6`, `R
   - **Tabs:** `Compare` (`2-up sync` side-by-side clips with shared scrubber and single-active-audio switch **`A | B | Mute`**, plus aligned `2 fps strips` stacked view) | `Seed A` (full Run Card) | `Seed B` (full Run Card).
   - Deduplicates the shared verbatim `Prompt used` strip at the bottom (`hidePrompt: true` on child Run Cards).
   - **Distinct-prompt pairs (`Rev 0.37`, e.g. `R3`):** add `data-ye-separate-prompts="true"` (and optional `data-ye-pair-sub="..."` to override the default `2 seeds` subtitle). Hides the single shared bottom prompt strip on `Compare` and mounts each child Run Card with its own verbatim `Prompt used` strip (`hidePrompt: false`). Audio dot `aria-label` dynamically reflects `data-ye-label-a` / `data-ye-label-b`.
-- **Merged Shared-Ruler Timeline (2-way synced, `Rev 0.31`):** `<div class="ye-grid-diagram" data-ye-grid-pair="R2a,R2b" data-ye-label-a="Seed A" data-ye-label-b="Seed B" data-ye-media-label="Media 2"></div>`
+- **Merged Shared-Ruler Timeline (2-way synced, `Rev 0.31` / `Rev 0.38`):** `<div class="ye-grid-diagram" data-ye-grid-pair="R2a,R2b" data-ye-label-a="Seed A" data-ye-label-b="Seed B" data-ye-media-label="Media 2"></div>`
   - Shares **`Compare | Seed A | Seed B`** state 2-way with `Media 2` (`pairTabListeners`): switching either control updates both.
+  - **`Rev 0.38` playback sync fix:** `syncPlayhead` now updates the timeline's Play/Pause button live (`updatePlayBtnUI`), and `toggleMiniPlayback` pauses the active `Media` plate player (`pairApis.get(pairKey).pauseAll()`) when it is playing instead of launching a competing mini preview.
+  - Optional per-pair overrides: `data-ye-shared-audio`, `data-ye-shared-audio-note`, and `data-ye-legend-warn` (prevents `R2` foghorn/collar-bleed copy leaking into other paired timelines).
   - **`Compare` mode:** compact color-coded `Place` micro-strips (dot visual indicator on `< 1.6s` segments, short text on wider segments) right above slim proportional `Shots` cut-timing bars, plus a default-closed compact **`2-up` mini video preview** (`Audio: A | B | Mute`).
   - **`Seed A` / `Seed B` mode:** expands only the active seed's full 2-track timeline (`Place` + `Shots` + `Brackets` + `Music`/`Foley` + `cutMarkers`) with a single-stream mini preview and `↑ Media 2` jump link.
 
@@ -185,9 +187,11 @@ Two reusable pre-generation monograph plates designed to introduce a run's inten
   - Renders all states stacked vertically on one shared `0–10s` ruler (`R1 grid`, `R2 intent`, `Actual A`, `Actual B`) plus an aligned inline SVG **shot-duration dynamics** line graph plotting seconds per cut (dashed `1s` reference line vs. U-shaped `R2` curves) with hover tooltips, click-to-isolate rows/legend pills, and **`Play sweep`**.
   - States with `"runId": "R2a"` pull exact shot start/end widths, shot sizes, and pair colors directly from `runs[runId]`.
   - Optional `jumpTarget` + `jumpPairId` + `jumpLabel` links straight into `Media 2` (`Seed A` / `Seed B`) via `pairApis.get(id).showAndSeek(id, 0)`.
-- **Interactive Prompt Dissector (`data-ye-dissector` + `data-ye-dissector-data`, `Rev 0.34`):**
+- **Interactive Prompt Dissector (`data-ye-dissector` + `data-ye-dissector-data`, `Rev 0.34` / `Rev 0.38`):**
   - Explicitly overrides Quarto `<figure>` `text-align: center` inheritance (`text-align: left` across both prompt and inspector columns).
-  - Splits `runs[sourceRunId].prompts[0].text` into **collapsible** `[TAG]` Macro-Block sections (`Collapse all` / `Expand all`), auto-renders `[AESTHETIC]` `Key: value` lines as crisp 2-column rows, wraps `cues[].match` into clickable highlight buttons, and styles non-clickable `emphasis[]` phrases with subtle bold dotted underlines.
+  - Splits `runs[sourceRunId].prompts[0].text` into **collapsible** `[TAG]` Macro-Block sections (supports multi-word tags like `[LOCATION POOL]` and `[WARDROBE POOL]`, `Rev 0.38`), auto-renders `[AESTHETIC]` `Key: value` lines as crisp 2-column rows, wraps `cues[].match` into clickable highlight buttons, and styles non-clickable `emphasis[]` phrases with subtle bold dotted underlines.
+  - Optional labels (`compareLabel`, `bridgeTargetLabel`, `stillAbsentLabel`, `revealLabel`, `br.target`) generalize the inspector across $L_1$, $L_2$, and future levels.
+  - **Paired switcher (`data-ye-dissector-pair="R3a,R3b"`):** mounts two distinct dissectors behind a compact **Var B | Var C** tab header (`data-ye-label-a`, `data-ye-label-b`).
   - Sticky right inspector places the **`← n / total →`** pager inside a **fixed top bar** (never shifted by note length) above **3 underline lenses**: **`Why written`**, **`Auteur bridge`** (`Kept` / `Split out` / `Expanded` / `Flattened`, compiled `.html` URLs in `docHref`), and spoiler-safe **`Guess → Result`** (`Pre-run guess` → `Reveal R2a / R2b`, plus optional `rangeDial`). Uses `<div>` (not `<h6>`) for the inspector title.
 
 ---
