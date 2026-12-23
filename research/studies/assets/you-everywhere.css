@@ -13,7 +13,7 @@
   border-right: none;
   border-radius: 0;
   background: transparent;
-  margin: 1.75rem auto 2rem;
+  margin: 1.25rem auto 1.4rem;
   width: 100%;
   transition: max-width 180ms ease;
   --ye-p1: #2b7a78;
@@ -43,8 +43,8 @@
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.45rem 1.2rem;
-  padding: 0.62rem 0 0.52rem;
+  gap: 0.35rem 1rem;
+  padding: 0.48rem 0 0.4rem;
   border-bottom: 1px solid var(--as-border, rgba(31, 31, 28, 0.14));
   font-size: 0.84rem;
 }
@@ -171,22 +171,22 @@
 .ye-stage-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 268px;
-  gap: 1.35rem;
-  padding: 0.9rem 0 0.85rem;
+  gap: 1.1rem;
+  padding: 0.62rem 0 0.52rem;
   align-items: stretch;
 }
 
 @media (max-width: 860px) {
   .ye-stage-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
+    gap: 0.85rem;
   }
 }
 
 .ye-player-col {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.32rem;
   width: 100%;
   min-width: 0;
 }
@@ -325,8 +325,8 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.3rem 0.7rem;
-  padding: 0.28rem 0 0.24rem;
+  gap: 0.25rem 0.65rem;
+  padding: 0.18rem 0 0.16rem;
   border-bottom: 1px solid var(--as-border, rgba(31, 31, 28, 0.12));
   background: transparent;
 }
@@ -404,7 +404,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.24rem;
+  gap: 0.18rem;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -412,7 +412,7 @@
 .ye-scrubber {
   position: relative;
   width: 100%;
-  height: 46px;
+  height: 44px;
   border-radius: 3px;
   overflow: hidden;
   border: 1px solid var(--as-border, rgba(31, 31, 28, 0.16));
@@ -611,7 +611,7 @@
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--as-muted, #5e5b54);
-  padding: 0 0 0.38rem;
+  padding: 0 0 0.28rem;
   border-bottom: 1px solid var(--as-border-strong, rgba(31, 31, 28, 0.22));
 }
 
@@ -640,14 +640,14 @@
   text-align: left;
   display: flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.32rem 0.25rem 0.32rem 0;
+  gap: 0.42rem;
+  padding: 0.23rem 0.2rem 0.23rem 0;
   border: none;
   border-bottom: 1px solid var(--as-border, rgba(31, 31, 28, 0.1));
   background: transparent;
   color: var(--as-ink, #1f1f1c);
-  font-size: 0.76rem;
-  line-height: 1.25;
+  font-size: 0.75rem;
+  line-height: 1.22;
   cursor: pointer;
   transition: background 110ms ease, color 110ms ease;
 }
@@ -716,10 +716,10 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.2rem 0.7rem;
+  gap: 0.18rem 0.65rem;
   font-size: 0.68rem;
   color: var(--as-muted, #5e5b54);
-  padding: 0.5rem 0 0.25rem;
+  padding: 0.32rem 0 0.2rem;
   margin-top: auto;
 }
 
@@ -732,27 +732,30 @@
 .ye-rail-quick {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 0.6rem;
-  padding-top: 0.35rem;
+  padding-top: 0.24rem;
   border-top: 1px solid var(--as-border, rgba(31, 31, 28, 0.14));
 }
 
 /* Seamless collapsible used-prompt strip */
-.ye-used-prompt {
+.ye-card .ye-used-prompt {
+  margin: 0;
   border-top: 1px solid var(--as-border, rgba(31, 31, 28, 0.12));
   background: transparent;
 }
 
-.ye-used-prompt summary {
+.ye-card .ye-used-prompt summary {
   list-style: none;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.6rem;
-  padding: 0.52rem 0;
-  font-size: 0.76rem;
+  margin: 0;
+  padding: 0.36rem 0;
+  font-size: 0.75rem;
+  line-height: 1.3;
   color: var(--as-muted, #5e5b54);
   user-select: none;
 }
@@ -763,6 +766,14 @@
 
 .ye-used-prompt summary:hover {
   color: var(--as-ink, #1f1f1c);
+}
+
+.ye-used-prompt-state::after {
+  content: 'Expand';
+}
+
+.ye-used-prompt[open] .ye-used-prompt-state::after {
+  content: 'Collapse';
 }
 
 .ye-used-prompt-label {
@@ -786,11 +797,12 @@
   transform: rotate(90deg);
 }
 
-.ye-used-prompt-body {
-  padding: 0.15rem 0 0.85rem;
+.ye-card .ye-used-prompt-body {
+  margin: 0;
+  padding: 0 0 0.45rem;
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.28rem;
 }
 
 .ye-used-prompt-foot {
@@ -799,6 +811,7 @@
   align-items: center;
   gap: 0.5rem;
   font-size: 0.72rem;
+  line-height: 1.25;
   color: var(--as-muted, #5e5b54);
 }
 
@@ -1105,18 +1118,20 @@
   border-bottom-color: var(--as-ink, #1f1f1c);
 }
 
-.ye-prompt-pre {
+/* Override global main pre:not(.sourceCode):not([class*="auteur-"]) spacing & box chrome */
+main .ye-card .ye-used-prompt pre.ye-prompt-pre,
+.ye-modal pre.ye-prompt-pre,
+pre.ye-prompt-pre {
   margin: 0;
-  padding: 0.75rem 0.9rem;
-  border-left: 2px solid var(--as-border-strong, rgba(31, 31, 28, 0.24));
-  border-top: none;
-  border-right: none;
-  border-bottom: none;
+  padding: 0.48rem 0.72rem;
+  border: none;
+  border-left: 2px solid var(--as-border-strong, rgba(31, 31, 28, 0.26));
   border-radius: 0;
-  background: var(--as-surface, rgba(31, 31, 28, 0.035));
+  box-shadow: none;
+  background: transparent;
   font-family: var(--as-font-mono, monospace);
   font-size: 0.78rem;
-  line-height: 1.56;
+  line-height: 1.54;
   white-space: pre-wrap;
   word-break: break-word;
   color: var(--as-ink, #1f1f1c);

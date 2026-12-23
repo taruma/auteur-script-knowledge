@@ -730,7 +730,7 @@
       <span class="ye-badge-id">${esc(data.id)}</span>
       <span class="ye-badge-lvl">${esc(data.level)}</span>
       <span class="ye-modal-title">${esc(data.title)}</span>
-      <span class="ye-modal-sub">${esc(data.variant)} · ${esc(data.portrait?.name || '')} · ${esc(data.aspect)} · ${data.duration.toFixed(2)}s · n = 1</span>
+      <span class="ye-modal-sub">${esc(data.variant)} · ${esc(data.portrait?.name || '')} · ${esc(data.aspect)} · ${data.duration.toFixed(2)}s</span>
     `;
 
     const leftEl = modalBackdrop.querySelector('[data-md-left]');
@@ -767,7 +767,7 @@
                <span class="ye-used-prompt-caret" aria-hidden="true">${ICON.chevron}</span>
                <span><strong>Prompt used</strong> · ${esc(data.promptRef ? `Exact copy of ${data.promptRef}` : `${data.variant || `Variant ${usedPrompt.key}`} — ${usedPrompt.label}`)}</span>
              </span>
-             <span>${cardPrompts.length > 1 ? `+${cardPrompts.length - 1} alts` : 'Expand'}</span>
+             <span>${cardPrompts.length > 1 ? `+${cardPrompts.length - 1} alts` : '<span class="ye-used-prompt-state"></span>'}</span>
            </summary>
            <div class="ye-used-prompt-body">
              <pre class="ye-prompt-pre">${esc(usedPrompt.text)}</pre>
@@ -786,7 +786,7 @@
             <span class="ye-badge-id">${esc(data.id)}</span>
             <span class="ye-badge-lvl">${esc(data.level)}</span>
             <span class="ye-head-title">${esc(data.title)}</span>
-            <span class="ye-head-sub">${esc(data.variant)} · ${esc(data.aspect)} · ${data.duration.toFixed(2)}s · n = 1</span>
+            <span class="ye-head-sub">${esc(data.variant)} · ${esc(data.aspect)} · ${data.duration.toFixed(2)}s</span>
           </div>
           <div class="ye-head-actions">
             <div class="ye-seg-toggle" role="group" aria-label="Embedded layout">
@@ -803,10 +803,7 @@
             ${buildTransportHTML(data)}
             ${buildScrubberHTML(data)}
             <div class="ye-minimal-links">
-              <button type="button" class="ye-btn" data-open="shots">Shots</button>
               <button type="button" class="ye-btn" data-open="audit">Audit</button>
-              <button type="button" class="ye-btn" data-open="prompts">Prompt</button>
-              <button type="button" class="ye-btn" data-open="strip">2 fps</button>
             </div>
           </div>
 
@@ -836,8 +833,6 @@
             </div>
             <div class="ye-rail-quick">
               <button type="button" class="ye-btn" data-open="audit">Audit</button>
-              <button type="button" class="ye-btn" data-open="prompts">Prompt</button>
-              <button type="button" class="ye-btn" data-open="strip">2 fps</button>
             </div>
           </div>
         </div>
