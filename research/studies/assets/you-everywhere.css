@@ -2211,6 +2211,11 @@ main h5 {
   color: inherit !important;
 }
 
+.ye-stack-tag .math,
+.ye-stack-tag mjx-container {
+  color: inherit !important;
+}
+
 /* Equal-height 3-panel comparison (portrait 0.75 + two 16:9 frames) */
 .ye-evidence-trio {
   display: flex;

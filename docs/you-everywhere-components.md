@@ -2,7 +2,7 @@
 
 This internal maintainer document is the single source of truth for the bespoke components, configuration flags, layout conventions, and Quarto gotchas used in `research/studies/when-you-stop-writing-the-script.qmd` (`assets/you-everywhere.css` + `assets/you-everywhere.js`).
 
-> **Scope note:** This is an internal maintainer guide (alongside `docs/layout-and-design.md` and `docs/auteur-card-guide.md`), outside `_quarto.yml`'s public site build. The study itself is currently a **draft in progress** (`Rev 0.32`) — not yet wired into `_quarto.yml`, `research/overview.qmd`, or `CHANGELOG.md` — and does not alter **Auteur Script `v0.4.0`** or **Website `v1.1.0`**.
+> **Scope note:** This is an internal maintainer guide (alongside `docs/layout-and-design.md` and `docs/auteur-card-guide.md`), outside `_quarto.yml`'s public site build. The study itself is currently a **draft in progress** (`Rev 0.33`) — not yet wired into `_quarto.yml`, `research/overview.qmd`, or `CHANGELOG.md` — and does not alter **Auteur Script `v0.4.0`** or **Website `v1.1.0`**.
 
 ---
 
@@ -193,7 +193,10 @@ Two reusable pre-generation monograph plates designed to introduce a run's inten
 
 ## 3. Study-Specific Authoring & Typography Rules
 
-- **LaTeX by default for numbers (`Rev 0.25`):** Durations (`$10\,\text{s}$`, `$2.13\,\text{s}$`), aspect ratios (`$16\text{:}9$`, `$9\text{:}16$`), frame rates (`$2\,\text{fps}$`, `$\sim 1\,\text{fps}$`), sample sizes (`$n = 1$`), formulas (`$10\,\text{s} \div 5$`), and numeric counts in prose/tables/captions use LaTeX math. Reserve backticks strictly for identifiers (`R1`, `#3`, `FIONA`), tags (`[INTENT]`), filenames (`<run-id>.mp4`), versions (`v0.4.0`, `0.7.1`), commands, and literal timecodes (`` `00:00` ``).
+- **3-Tier Typography Standard for Long-Form Readability (`Rev 0.25` + `Rev 0.33`):**
+  1. **LaTeX math (`$...$`):** Run identifiers (`$R_1$`–`$R_{20}$`, `$R_{2a}$`, `$R_{2b}$`), conceptual series (`$L_0$`–`$L_4$`, `$H_1$`–`$H_6$`, `$\text{RQ}_1$`–`$\text{RQ}_4$`), durations (`$10\,\text{s}$`, `$2.13\,\text{s}$`), aspect ratios (`$16\text{:}9$`, `$9\text{:}16$`), frame rates (`$2\,\text{fps}$`), sample sizes (`$n = 1$`), formulas (`$10\,\text{s} \div 5$`), and numeric counts in prose/tables/captions. *(Keep literal `R1`/`R2a`/`R2b` inside YAML, JSON, HTML attributes, filenames, and UI plate badges.)*
+  2. **Inline `` `code` ``:** Strictly literal script/prompt syntax and technical tokens — Macro-Blocks (`[INTENT]`, `[CHARACTERS]`, `[AESTHETIC]`, `[EXECUTION]`, `[EMOTION]`), `->`, `@image1`, prompt fields/toggles (`Shot Count`, `Pacing`, `Optional V.O.`, `Hold On`, `Hold Off`, `V.O. Off`, `Auto V.O.`, `Custom V.O.`), filenames (`<run-id>.mp4`), versions (`v0.4.0`, `0.7.1`), CLI commands, and literal timecodes (`` `00:00` ``).
+  3. **Plain / Bold text (no pill boxes):** Shot references (`#1`, `#7`), cast names (`FIONA`, `ROBERT`), variant labels (`Variant B`, `Variant C`), and UI/tab/track names (**Place**, **Shots**, **Music**, **Compare**, **Seed A**, **Seed B**, **Media 1**, **Media 2**).
 - **Platform-agnostic body:** `HappyWan`, `eachlabs.ai`, and `Gemini Helium` appear strictly in Metadata, Disclosure, Abstract, Introduction, and Revision history.
 - **No `notes/` or unpublished internal paths:** Never link or cite `notes/` or `FRAMEWORK_INTENT.md` in the `.qmd`.
 - **Observation prose vs. `Meta`:** Keep technical file metrics (`Mbps`, `SSIM`, `PSNR`, `dB`) out of narrative observations — store them strictly inside `Inspect` → `Meta`.
