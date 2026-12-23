@@ -294,6 +294,77 @@
   font-size: 0.72rem;
 }
 
+/* Collapsible used-prompt bar tucked cleanly at bottom of card */
+.ye-used-prompt {
+  border-top: 1px solid var(--as-border, rgba(31, 31, 28, 0.1));
+  background: var(--as-surface, rgba(31, 31, 28, 0.025));
+}
+
+.ye-used-prompt summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.48rem 0.95rem;
+  font-size: 0.76rem;
+  color: var(--as-muted, #5e5b54);
+  user-select: none;
+}
+
+.ye-used-prompt summary::-webkit-details-marker {
+  display: none;
+}
+
+.ye-used-prompt summary:hover {
+  color: var(--as-ink, #1f1f1c);
+}
+
+.ye-used-prompt-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.ye-used-prompt-label strong {
+  color: var(--as-ink, #1f1f1c);
+  font-weight: 600;
+}
+
+.ye-used-prompt-caret {
+  font-size: 0.7rem;
+  transition: transform 140ms ease;
+  display: inline-block;
+}
+
+.ye-used-prompt[open] .ye-used-prompt-caret {
+  transform: rotate(90deg);
+}
+
+.ye-used-prompt-body {
+  padding: 0 0.95rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ye-used-prompt-body .ye-prompt-pre {
+  font-size: 0.76rem;
+  line-height: 1.5;
+  padding: 0.65rem 0.8rem;
+}
+
+.ye-used-prompt-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  color: var(--as-muted, #5e5b54);
+}
+
 /* Corner PiP Portrait Overlay */
 .ye-pip {
   position: absolute;

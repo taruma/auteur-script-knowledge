@@ -46,6 +46,14 @@
     return val.toFixed(2).padStart(5, '0');
   };
 
+  // Registry of all active <video> elements so only one plays at a time
+  const allVideos = new Set();
+  const pauseOthers = (current) => {
+    allVideos.forEach((v) => {
+      if (v !== current && !v.paused) v.pause();
+    });
+  };
+
   // Load all inline JSON payloads keyed by run id
   const runs = {};
   document.querySelectorAll('script[type="application/json"][data-ye-data]').forEach((el) => {
@@ -80,10 +88,10 @@
     if (e.target === lb || e.target.classList.contains('ye-lightbox-close')) closeLightbox();
   });
 
-  // Reusable video stage (no native browser controls; click frame toggles play/pause)
+  // Reusable video stage (loop on by default; click frame toggles play/pause)
   const buildPlayerStageHTML = (data) => `
     <div class="ye-video-wrap" data-vwrap>
-      <video playsinline preload="metadata" ${data.poster ? `poster="${esc(data.poster)}"` : ''} src="${esc(data.video)}" aria-label="${esc(data.id)} ${esc(data.title)} video"></video>
+      <video loop playsinline preload="metadata" ${data.poster ? `poster="${esc(data.poster)}"` : ''} src="${esc(data.video)}" aria-label="${esc(data.id)} ${esc(data.title)} video"></video>
       ${
         data.portrait?.src
           ? `<div class="ye-pip" data-pip>
@@ -109,7 +117,7 @@
         <span class="ye-tr-time"><strong data-tr-cur>00.00</strong> / ${fmtTime(data.duration)}s</span>
       </div>
       <div class="ye-tr-group">
-        <button type="button" class="ye-tr-btn" data-tr-loop title="Loop active shot">Loop shot</button>
+        <button type="button" class="ye-tr-btn is-active" data-tr-loop title="Loop mode: Clip (default) → Active Shot → Off">Loop: Clip</button>
         <button type="button" class="ye-tr-btn ye-tr-speed" data-tr-speed title="Playback speed">1×</button>
         <button type="button" class="ye-tr-btn" data-tr-mute aria-label="Mute" title="${esc(data.audio || 'Mute / Unmute')}">🔊</button>
       </div>
@@ -177,11 +185,30 @@
     const muteBtn = root.querySelector('[data-tr-mute]');
 
     let activeIdx = 0;
+    let loopMode = 'clip'; // 'clip' (default) | 'shot' | 'off'
     let lockedShotIdx = null;
     let speedIdx = 0;
-    let pipHidden = false;
+    let pipHidden = false; // manual toggle state
+    let pipAutoCollapsed = false;
+    let pipTimer = null;
     let rafId = null;
     let scrubbing = false;
+
+    allVideos.add(video);
+    video.loop = true;
+
+    const clearPipTimer = () => {
+      if (pipTimer != null) {
+        clearTimeout(pipTimer);
+        pipTimer = null;
+      }
+    };
+
+    const syncPipDOM = () => {
+      const hidden = pipHidden || pipAutoCollapsed;
+      pip?.classList.toggle('is-hidden', hidden);
+      if (pipToggle) pipToggle.textContent = hidden ? 'Show Ref' : 'Ref';
+    };
 
     const setPlayhead = (t) => {
       const clamped = Math.max(0, Math.min(data.duration, t));
@@ -255,14 +282,24 @@
     });
 
     loopBtn?.addEventListener('click', () => {
-      if (lockedShotIdx == null) {
+      if (loopMode === 'clip') {
+        loopMode = 'shot';
         lockedShotIdx = activeIdx;
+        video.loop = false;
         loopBtn.classList.add('is-active');
-        loopBtn.textContent = `Loop #${data.shots[lockedShotIdx].n}`;
-      } else {
+        loopBtn.textContent = `Loop: #${data.shots[lockedShotIdx].n}`;
+      } else if (loopMode === 'shot') {
+        loopMode = 'off';
         lockedShotIdx = null;
+        video.loop = false;
         loopBtn.classList.remove('is-active');
-        loopBtn.textContent = 'Loop shot';
+        loopBtn.textContent = 'Loop: Off';
+      } else {
+        loopMode = 'clip';
+        lockedShotIdx = null;
+        video.loop = true;
+        loopBtn.classList.add('is-active');
+        loopBtn.textContent = 'Loop: Clip';
       }
     });
 
@@ -280,10 +317,18 @@
     });
 
     video.addEventListener('play', () => {
+      pauseOthers(video);
       vwrap.classList.add('is-playing');
       if (playBtn) {
         playBtn.textContent = '❚❚';
         playBtn.setAttribute('aria-label', 'Pause');
+      }
+      clearPipTimer();
+      if (!pipHidden && !pipAutoCollapsed) {
+        pipTimer = setTimeout(() => {
+          pipAutoCollapsed = true;
+          syncPipDOM();
+        }, 3000);
       }
       startTick();
     });
@@ -293,6 +338,11 @@
         playBtn.textContent = '▶';
         playBtn.setAttribute('aria-label', 'Play');
       }
+      clearPipTimer();
+      if (pipAutoCollapsed) {
+        pipAutoCollapsed = false;
+        syncPipDOM();
+      }
       stopTick();
       setPlayhead(video.currentTime);
     });
@@ -301,6 +351,11 @@
       if (playBtn) {
         playBtn.textContent = '▶';
         playBtn.setAttribute('aria-label', 'Play');
+      }
+      clearPipTimer();
+      if (pipAutoCollapsed) {
+        pipAutoCollapsed = false;
+        syncPipDOM();
       }
       stopTick();
       setPlayhead(video.currentTime);
@@ -377,9 +432,11 @@
     }
 
     pipToggle?.addEventListener('click', () => {
-      pipHidden = !pipHidden;
-      pip?.classList.toggle('is-hidden', pipHidden);
-      pipToggle.textContent = pipHidden ? 'Show Ref' : 'Ref';
+      clearPipTimer();
+      const currentlyHidden = pipHidden || pipAutoCollapsed;
+      pipHidden = !currentlyHidden;
+      pipAutoCollapsed = false;
+      syncPipDOM();
     });
 
     root.querySelector('[data-pip-zoom]')?.addEventListener('click', () => {
@@ -408,7 +465,11 @@
           setPlayhead(s.start + 0.01);
         }
       },
-      destroy: stopTick,
+      destroy: () => {
+        clearPipTimer();
+        stopTick();
+        allVideos.delete(video);
+      },
     };
   };
 
@@ -669,6 +730,26 @@
     if (!data) return;
 
     const startMinimal = data.defaultView === 'minimal';
+    const cardPrompts = resolvePrompts(data);
+    const usedPrompt = cardPrompts.find((p) => p.selected) || cardPrompts[0] || null;
+    const usedPromptHTML = usedPrompt
+      ? `<details class="ye-used-prompt">
+           <summary>
+             <span class="ye-used-prompt-label">
+               <span class="ye-used-prompt-caret" aria-hidden="true">▸</span>
+               <span><strong>Prompt used</strong> · ${esc(data.promptRef ? `Exact copy of ${data.promptRef}` : `Variant ${usedPrompt.key} — ${usedPrompt.label}`)}</span>
+             </span>
+             <span>${cardPrompts.length > 1 ? `+${cardPrompts.length - 1} reader alts in studio` : 'Click to expand'}</span>
+           </summary>
+           <div class="ye-used-prompt-body">
+             <pre class="ye-prompt-pre">${esc(usedPrompt.text)}</pre>
+             <div class="ye-used-prompt-foot">
+               <span>${esc(data.promptRef ? `Reused verbatim from ${data.promptRef}.` : 'Verbatim prompt passed to the video generator.')}</span>
+               <button type="button" class="ye-btn" data-card-copy>Copy prompt</button>
+             </div>
+           </div>
+         </details>`
+      : '';
 
     mount.innerHTML = `
       <div class="ye-card ${startMinimal ? 'is-minimal' : ''}" data-card>
@@ -727,6 +808,7 @@
             </div>
           </div>
         </div>
+        ${usedPromptHTML}
       </div>
     `;
 
@@ -752,5 +834,16 @@
     mount.querySelectorAll('[data-open]').forEach((btn) => {
       btn.addEventListener('click', () => openModal(id, btn.dataset.open, playerApi));
     });
+
+    const cardCopyBtn = mount.querySelector('[data-card-copy]');
+    if (cardCopyBtn && usedPrompt) {
+      cardCopyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(usedPrompt.text);
+        } catch {}
+        cardCopyBtn.textContent = 'Copied!';
+        setTimeout(() => { cardCopyBtn.textContent = 'Copy prompt'; }, 1400);
+      });
+    }
   });
 })();
