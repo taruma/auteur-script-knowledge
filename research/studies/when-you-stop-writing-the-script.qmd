@@ -10,25 +10,25 @@ toc-depth: 3
 toc-expand: 1
 include-in-header:
   - text: '<meta property="og:type" content="article">'
-  - text: '<link rel="stylesheet" href="assets/eval.css">'
+  - text: '<link rel="stylesheet" href="assets/study.css">'
 ---
 
 ```{=html}
-<div class="eval-meta-grid">
-  <div><span class="eval-meta-label">Author</span><span class="eval-meta-val">Taruma Sakti <em>(co-written with Gemini Helium)</em></span></div>
-  <div><span class="eval-meta-label">Date</span><span class="eval-meta-val">Dec 2026</span></div>
-  <div><span class="eval-meta-label">Spec relation</span><span class="eval-meta-val">Beyond Auteur Script <code>v0.4.0</code></span></div>
-  <div><span class="eval-meta-label">Sample</span><span class="eval-meta-val">20 runs · <code>10s</code> (<code>n = 1</code>)</span></div>
-  <div><span class="eval-meta-label">Platform</span><span class="eval-meta-val">eachlabs.ai <em>(free credits)</em></span></div>
-  <div><span class="eval-meta-label">Video generator</span><span class="eval-meta-val">HappyWan <em>(<code>TBD</code>)</em></span></div>
-  <div><span class="eval-meta-label">Evaluation</span><span class="eval-meta-val">Gemini Helium + human review</span></div>
-  <div><span class="eval-meta-label">Status</span><span class="eval-meta-val">Pre-run draft · Rev 0.9</span></div>
+<div class="study-meta-grid">
+  <div><span class="study-meta-label">Author</span><span class="study-meta-val">Taruma Sakti <em>(co-written with Gemini Helium)</em></span></div>
+  <div><span class="study-meta-label">Date</span><span class="study-meta-val">Dec 2026</span></div>
+  <div><span class="study-meta-label">Spec relation</span><span class="study-meta-val">Beyond Auteur Script <code>v0.4.0</code></span></div>
+  <div><span class="study-meta-label">Sample</span><span class="study-meta-val">20 runs · <code>10s</code> (<code>n = 1</code>)</span></div>
+  <div><span class="study-meta-label">Platform</span><span class="study-meta-val">eachlabs.ai <em>(free credits)</em></span></div>
+  <div><span class="study-meta-label">Video generator</span><span class="study-meta-val">HappyWan <em>(<code>TBD</code>)</em></span></div>
+  <div><span class="study-meta-label">Evaluation</span><span class="study-meta-val">Gemini Helium + human review</span></div>
+  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Pre-run draft · Rev 0.10</span></div>
 </div>
-<p class="eval-disclosure"><strong>Disclosure &amp; funding:</strong> All video generations in this study are run through <strong>eachlabs.ai</strong> using free credits provided courtesy of eachlabs.ai, on <strong>HappyWan</strong> (<code>n = 1</code> per run, without rerolls or cherry-picking). I am not paid to conduct or publish this study. Every observation, opinion, and conclusion here is strictly my own and does not reflect the views of eachlabs.ai or any other company. This draft was co-written with <strong>Gemini Helium</strong>, which also assists with structured evaluation alongside my own human review. This is a non-normative observational study and does not alter the <strong>Auteur Script <code>v0.4.0</code></strong> specification.</p>
+<p class="study-disclosure"><strong>Disclosure &amp; funding:</strong> All video generations in this study are run through <strong>eachlabs.ai</strong> using free credits provided courtesy of eachlabs.ai, on <strong>HappyWan</strong> (<code>n = 1</code> per run, without rerolls or cherry-picking). I am not paid to conduct or publish this study. Every observation, opinion, and conclusion here is strictly my own and does not reflect the views of eachlabs.ai or any other company. This draft was co-written with <strong>Gemini Helium</strong>, which also assists with structured evaluation alongside my own human review. This is a non-normative observational study and does not alter the <strong>Auteur Script <code>v0.4.0</code></strong> specification.</p>
 ```
 
-::: {.eval-abstract}
-[Abstract]{.eval-abstract-label}
+::: {.study-abstract}
+[Abstract]{.study-abstract-label}
 
 [Auteur Script]{term="auteur_script"} (`v0.4.0`) assumes a human director writes, reads, and revises every scene decision in plain text as the persistent source of truth. This observational study examines what happens when that responsibility is deliberately delegated: given a single reference portrait and a short creative brief (or none at all), how far can generative models plan a coherent, visually varied $10\,\text{s}$ discontinuous montage on a single pass ($n = 1$)?
 
@@ -106,6 +106,8 @@ Changing several prompt rules at once can yield better-looking clips while hidin
 
 Delegating a discontinuous $10\,\text{s}$ montage is not a binary choice between *"human writes everything"* and *"model invents everything."* In practice, control shifts gradually across **five distinct levels of abstraction** (@tbl-ladder), depending on **who plans the individual shots** and **whether the renderer must resolve indirect references**:
 
+::: {.column-body-outset}
+
 | Level | Label | Structural shape | Who plans each shot? | Expected tradeoff |
 |---|---|---|---|---|
 | **`L0`** | **Brief-Only** | Plain natural-language request (no blocks, no shot slots) | Video generator | Lowest authoring effort; highest reliance on default planning priors. |
@@ -114,7 +116,9 @@ Delegating a discontinuous $10\,\text{s}$ montage is not a binary choice between
 | **`L3`** | **Explicit Shot Contract** | Zero indirection — every unnumbered bullet binds landmark, camera-visible outfit, framing, posture, expression, camera move, style, and sound | Human author | Removes cross-referencing burden from the renderer; highest manual authoring cost. |
 | **`L4`** | **Compiled Blueprint** | Short brief → **text-only compiler** → **`L3`-shaped output** → video generator | Text-only compiler *(executes shot design)*; video generator *(executes pixels)* | Separates planning from rendering while keeping user effort low; adds compiler bias and wording risk. |
 
-: Five-level prompt abstraction ladder separating planning effort from indirection. {#tbl-ladder tbl-colwidths="[7,18,29,21,25]"}
+: Five-level prompt abstraction ladder separating planning effort from indirection. {#tbl-ladder tbl-colwidths="[7,15,34,17,27]"}
+
+:::
 
 The ladder rests on a simple working premise: **visual synthesis and editorial shot planning are separate competencies.** When one model is asked to handle both simultaneously inside an indirect or under-specified prompt (`L0`–`L2`), planning variety, outfit replacement, and landmark recall are expected to degrade before pixel quality does. Moving to `L3` removes that planning burden manually; moving to `L4` delegates it to a language model upstream. Testing the transitions step by step reveals *where* each gain actually comes from.
 
@@ -125,6 +129,8 @@ To inspect each handoff separately rather than guessing backward from finished p
 1. **Input record:** Reference portrait identifier, verbatim brief (or prompt), control settings (`Shot Count`, `Hold Beats`, `Voiceover`), aspect ratio setting, generation date, and recorded model identifiers.
 2. **Verbatim prompt handed to renderer (`<run-id>_prompt.txt`):** The exact plain-text instruction sent to the video generator — unedited, with no secret retries or cherry-picking. For `L0`–`L3` runs, this is the authored text itself; for `L4` runs, this is the exact raw output emitted by the text-only compiler.
 3. **First-pass render (`<run-id>.mp4`):** The unedited $10\,\text{s}$, $n = 1$ video output with original audio preserved.
+
+::: {.column-body-outset}
 
 ```{mermaid}
 %%| label: fig-pipeline
@@ -142,6 +148,8 @@ flowchart LR
   A --> A2
 ```
 
+:::
+
 In all `L4` runs, the text-only compiler operates inside a **single plain-text prompt with no separate system instruction**. Structural formatting, behavioral guardrails, and user variables therefore compete inside one context window. Literal aspect-ratio numbers stay out of prompt text across every run and live strictly in the video generator's render settings.
 
 ### 2.3 The 20-run triad design ($6 \times 3 + 2$) {#sec-triads}
@@ -154,6 +162,8 @@ Crucially, **Triads A, B, and C (`R1`–`R9`) hold a single shared Travel world 
 
 How much visual variety comes purely from adding prompt structure before eliminating indirection? @tbl-triad-a compares `L0`, `L1`, and `L2` across the shared Travel world.
 
+::: {.column-body-outset}
+
 | Run | Level | Variable isolated | What we do | Insight expected |
 |---|---|---|---|---|
 | **`R1`** | `L0` | Unstructured baseline | Plain brief asking for 10 varied shots across the shared Travel world. | Establishes the renderer's raw default planning floor. |
@@ -162,9 +172,13 @@ How much visual variety comes purely from adding prompt structure before elimina
 
 : Triad A (`R1`–`R3`): baseline floor versus prompt structure before removing indirection. {#tbl-triad-a tbl-colwidths="[7,7,22,33,31]"}
 
+:::
+
 #### Triad B — Explicit binding and visual robustness (`R4`–`R6`)
 
 Does zero-indirection `L3` hold up under monochrome styling and vertical geometry? @tbl-triad-b isolates both shifts against the wide-frame `R4` control.
+
+::: {.column-body-outset}
 
 | Run | Level | Variable isolated | What we do | Insight expected |
 |---|---|---|---|---|
@@ -174,9 +188,13 @@ Does zero-indirection `L3` hold up under monochrome styling and vertical geometr
 
 : Triad B (`R4`–`R6`): explicit zero-indirection binding under monochrome styling and vertical geometry. {#tbl-triad-b tbl-colwidths="[7,7,22,33,31]"}
 
+:::
+
 #### Triad C — Ten-second pacing and time-budget physics (`R7`–`R9`)
 
 Where does shot density shift from breathing rhythm into mechanical pacing or dropped cuts? @tbl-triad-c sweeps three `L3` hold-and-cut budgets inside $10\,\text{s}$.
+
+::: {.column-body-outset}
 
 | Run | Level | Variable isolated | What we do | Insight expected |
 |---|---|---|---|---|
@@ -186,9 +204,13 @@ Where does shot density shift from breathing rhythm into mechanical pacing or dr
 
 : Triad C (`R7`–`R9`): ten-second pacing and time-budget curve across shot densities. {#tbl-triad-c tbl-colwidths="[7,7,22,33,31]"}
 
+:::
+
 #### Triad D — Compiler parity and voiceover separation (`R10`–`R12`)
 
 Can a single-prompt compiler match hand-written `L3`, and how cleanly does off-screen voiceover separate from video? @tbl-triad-d compares compiled `L4` against `R4` and adds two voiceover modes.
+
+::: {.column-body-outset}
 
 | Run | Level | Variable isolated | What we do | Insight expected |
 |---|---|---|---|---|
@@ -198,9 +220,13 @@ Can a single-prompt compiler match hand-written `L3`, and how cleanly does off-s
 
 : Triad D (`R10`–`R12`): single-prompt compiler parity against human `L3` and off-screen voiceover separation. {#tbl-triad-d tbl-colwidths="[7,7,22,33,31]"}
 
+:::
+
 #### Triad E — One locked compiler across creative registers (`R13`–`R15`)
 
 Without editing the compiler instruction, how far does one prompt architecture stretch across distinct genres? @tbl-triad-e tests three contrasting creative registers.
+
+::: {.column-body-outset}
 
 | Run | Level | Variable isolated | What we do | Insight expected |
 |---|---|---|---|---|
@@ -210,9 +236,13 @@ Without editing the compiler instruction, how far does one prompt architecture s
 
 : Triad E (`R13`–`R15`): generalization of one locked compiler across fantasy, drama, and teaser briefs. {#tbl-triad-e tbl-colwidths="[7,7,22,33,31]"}
 
+:::
+
 #### Triad F — Brief format and compiler prior gravity (`R16`–`R18`)
 
 What does the compiler default to when given nothing, and how strongly does brief writing style shift the plan? @tbl-triad-f pairs two identical blank briefs with a keyword-soup rewrite.
+
+::: {.column-body-outset}
 
 | Run | Level | Variable isolated | What we do | Insight expected |
 |---|---|---|---|---|
@@ -222,9 +252,13 @@ What does the compiler default to when given nothing, and how strongly does brie
 
 : Triad F (`R16`–`R18`): compiler prior gravity under blank briefs and prose versus keyword-soup input. {#tbl-triad-f tbl-colwidths="[7,7,22,33,31]"}
 
+:::
+
 #### Capstone pair — Edge-case literalism and variance check (`R19`–`R20`)
 
 Do targeted defensive rules hold under stress, and how stable is one compiled prompt on a fresh seed? @tbl-capstone closes the matrix with a rear-view literalism test and a seed-variance check.
+
+::: {.column-body-outset}
 
 | Run | Level | Variable isolated | What we do | Insight expected |
 |---|---|---|---|---|
@@ -232,6 +266,8 @@ Do targeted defensive rules hold under stress, and how stable is one compiled pr
 | **`R20`** | `L4` | Seed variance check | Exact `R10` compiled prompt (`<R10>_prompt.txt`) re-run untouched on a new seed. | Gives one concrete visual check of how much variation stems from seed luck versus structure. |
 
 : Capstone pair (`R19`–`R20`): rear-view wardrobe literalism stress test and seed-variance check. {#tbl-capstone tbl-colwidths="[7,7,22,33,31]"}
+
+:::
 
 Three operating rules bind the 20 runs together:
 
@@ -259,6 +295,8 @@ To separate upstream wording flaws from downstream rendering artifacts without n
 1. **Pass 1 — Prompt-only audit (before viewing video).** For `L4` runs (`R10`–`R19`), inspect `<run-id>_prompt.txt` directly against the input brief and compiler constraints *before* playing the clip. Log compiler-side defects first: echoed example phrases, guessed physical traits of an unseen portrait, front-only accessories named on rear-view shots, repeated camera-motion families, recurring emotional arcs, or missing hold markers.
 2. **Pass 2 — Clip and audio inspection.** Watch each unedited $10\,\text{s}$ clip with audio intact (supplemented by sampled contact strips), tagging written cues with the five descriptive labels defined in @tbl-tags:
 
+::: {.column-body-outset}
+
 | Tag | Definition | Analytical role |
 |---|---|---|
 | **Realized** | The directed element appears visibly or audibly as written. | Identifies what first-pass control reliably delivers. |
@@ -269,6 +307,8 @@ To separate upstream wording flaws from downstream rendering artifacts without n
 
 : Descriptive observation tags used in Pass 2 review. {#tbl-tags tbl-colwidths="[22,42,36]"}
 
+:::
+
 ::: {.callout-note}
 ## Sampling precision note
 
@@ -278,6 +318,8 @@ Contact strips and automated frame sampling at roughly `1` frame per second (`~1
 ### 2.6 Methodological limits and threats to validity {#sec-limits}
 
 Even a 20-run triad design carries clear boundaries that govern what the eventual findings can legitimately claim, summarized in @tbl-limits:
+
+::: {.column-body-outset}
 
 | Threat | Scope in this study | Boundary / mitigation |
 |---|---|---|
@@ -290,11 +332,15 @@ Even a 20-run triad design carries clear boundaries that govern what the eventua
 
 : Threats to validity and observational boundaries. {#tbl-limits tbl-colwidths="[25,35,40]"}
 
+:::
+
 Taken together, the ladder, triad matrix, logging protocol, and stated limits let the study commit to sharp expectations before generating a single frame.
 
 ### 2.7 Pre-run hypotheses (`H1`–`H6`) {#sec-hypotheses}
 
 Grounded in prior observation of single-pass montage behavior, @tbl-hypotheses registers six falsifiable hypotheses ahead of generation, mapping each directly to its primary runs and falsification criteria:
+
+::: {.column-body-outset}
 
 | ID | Hypothesis (educated prediction) | Primary test runs | Evidence that would **falsify** it |
 |---|---|---|---|
@@ -306,6 +352,8 @@ Grounded in prior observation of single-pass montage behavior, @tbl-hypotheses r
 | **`H6`** | **Visibility rules curb literalism; seeds shift micro-detail.** Camera-visible-only wardrobe phrasing avoids hallucinated front-only accessories on rear-tracking shots (`R19`), while re-running `<R10>_prompt.txt` on a new seed (`R20`) preserves macro structure and adherence while shifting local visual details and cut micro-timing. | `R19`, `R20` *(vs. `R10`)* | `R19` still paints front-only items onto rear-facing shots despite clean Pass 1 wording, or `R20` diverges structurally (dropping shots/holds or leaking reference wardrobe). |
 
 : Pre-run falsifiable hypotheses mapped to experimental runs. {#tbl-hypotheses tbl-colwidths="[7,41,17,35]"}
+
+:::
 
 ## 3. Anatomy of the Intermediate Prompt {#sec-anatomy}
 
@@ -367,6 +415,7 @@ This closing chapter brings the findings back to the four research questions and
 
 | Date | Revision | Summary |
 |---|---|---|
+| **2026-12-23** | **Rev 0.10** | Decoupled from `assets/eval.css` onto shared `assets/study.css` (`.study-meta-grid`, `.study-disclosure`, `.study-abstract`), wrapped Chapter 2 multi-column tables and `Figure 1` in Quarto's `.column-body-outset` (`1000px`), and widened `Table 2`'s `Structural shape` column. |
 | **2026-12-23** | **Rev 0.9** | Reframed Section 2.1 from “foundational theory” to “conceptual model” and aligned related wording across the Chapter 2 intro, Table 2 column header, and working-premise paragraph. |
 | **2026-12-23** | **Rev 0.8** | Standardized all tables and the pipeline diagram with numbered Quarto cross-reference labels (`#tbl-*`, `#fig-pipeline`), consistent column widths and captions, and explicit in-paragraph references across the study. |
 | **2026-12-23** | **Rev 0.7** | Converted from temporary `.md` draft to canonical `.qmd` matching `research/studies/` styling (`assets/eval.css`, `.eval-meta-grid`, `.eval-disclosure`, `.eval-abstract`, section anchors, `{mermaid}` diagram, glossary popovers, column-width tables, and callout note). Removed temporary `.md` target from `_quarto.yml`. |

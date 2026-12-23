@@ -135,12 +135,21 @@
     display: none !important;
   }
 
-  /* Center prose cleanly inside the middle pane while letting .eval-wide and landscape media expand */
-  body.docked main.content > :where(:not(.eval-wide):not(section)),
-  body.docked main.content > section > :where(:not(.eval-wide):not(section)),
-  body.docked main.content > section > section > :where(:not(.eval-wide):not(section)),
-  body.docked main.content > section > section > section > :where(:not(.eval-wide):not(section)) {
+  /* Center prose cleanly inside the middle pane while letting .column-body-outset,
+   * .eval-wide, and landscape media expand without collapsing either sidebar. */
+  body.docked main.content > :where(:not(.eval-wide):not(.column-body-outset):not(section)),
+  body.docked main.content > section > :where(:not(.eval-wide):not(.column-body-outset):not(section)),
+  body.docked main.content > section > section > :where(:not(.eval-wide):not(.column-body-outset):not(section)),
+  body.docked main.content > section > section > section > :where(:not(.eval-wide):not(.column-body-outset):not(section)) {
     max-width: var(--as-body-w);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Quarto built-in outset container mapped to the medium tier (--as-media-w) */
+  body.docked .column-body-outset {
+    width: 100%;
+    max-width: var(--as-media-w);
     margin-left: auto;
     margin-right: auto;
   }
@@ -152,7 +161,16 @@
     margin-right: auto;
   }
 
-  /* Keep figure & table captions inside wide blocks at body reading measure */
+  body.docked .column-body-outset .cell-output-display,
+  body.docked .column-body-outset .mermaid,
+  body.docked .eval-wide .cell-output-display,
+  body.docked .eval-wide .mermaid {
+    width: 100%;
+  }
+
+  /* Keep figure & table captions inside wider blocks at body reading measure */
+  body.docked .column-body-outset figcaption,
+  body.docked .column-body-outset .quarto-float-caption,
   body.docked .eval-wide figcaption,
   body.docked .eval-wide .quarto-float-caption {
     max-width: var(--as-body-w);
