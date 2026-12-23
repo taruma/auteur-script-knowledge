@@ -170,8 +170,8 @@
 /* 2-column embedded plate body */
 .ye-stage-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 268px;
-  gap: 1.1rem;
+  grid-template-columns: minmax(0, 1fr) 288px;
+  gap: 1.15rem;
   padding: 0.62rem 0 0.52rem;
   align-items: stretch;
 }
@@ -638,9 +638,10 @@
   appearance: none;
   width: 100%;
   text-align: left;
-  display: flex;
+  display: grid;
+  grid-template-columns: 3px 1.65rem 3.7rem minmax(0, 1fr) 8px;
   align-items: center;
-  gap: 0.42rem;
+  gap: 0.36rem;
   padding: 0.23rem 0.2rem 0.23rem 0;
   border: none;
   border-bottom: 1px solid var(--as-border, rgba(31, 31, 28, 0.1));
@@ -677,15 +678,16 @@
   font-size: 0.7rem;
   color: var(--as-muted, #5e5b54);
   font-variant-numeric: tabular-nums;
-  flex-shrink: 0;
-  min-width: 1.25rem;
+  text-align: right;
+  padding-right: 0.15rem;
 }
 
 .ye-rail-size {
   font-weight: 600;
-  font-size: 0.71rem;
-  flex-shrink: 0;
-  min-width: 2.3rem;
+  font-size: 0.7rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .ye-rail-loc {
@@ -693,12 +695,17 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  flex: 1;
   min-width: 0;
 }
 
 .ye-rail-item.is-active .ye-rail-loc {
   color: var(--as-ink, #1f1f1c);
+}
+
+.ye-rail-dot-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
 }
 
 .ye-flag-dot {
@@ -712,30 +719,149 @@
 .ye-flag-good { background: #2d7a46; }
 .ye-flag-note { background: #2e6d9e; }
 
-.ye-rail-legend {
+/* Active-shot live editorial readout below the cue list */
+.ye-rail-detail {
+  padding: 0.48rem 0 0.42rem;
+  font-size: 0.73rem;
+  line-height: 1.38;
   display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+}
+
+.ye-rail-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-family: var(--as-font-mono, monospace);
+  font-size: 0.67rem;
+  color: var(--as-muted, #5e5b54);
+  font-variant-numeric: tabular-nums;
+}
+
+.ye-rail-detail-head strong {
+  color: var(--as-ink, #1f1f1c);
+  font-weight: 600;
+}
+
+.ye-rail-detail-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  text-transform: lowercase;
+}
+
+.ye-rail-detail-meta {
+  color: var(--as-muted, #5e5b54);
+  font-size: 0.71rem;
+}
+
+.ye-rail-detail-note {
+  color: var(--as-ink, #1f1f1c);
+  font-size: 0.72rem;
+}
+
+/* Bottom-anchored rail stack (issues + footer never jump as active-shot text wraps) */
+.ye-rail-bottom {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Compact clickable flagged-issues list */
+.ye-rail-issues {
+  padding: 0.36rem 0 0.34rem;
+  border-top: 1px solid var(--as-border, rgba(31, 31, 28, 0.1));
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.ye-rail-issues-label {
+  font-family: var(--as-font-mono, monospace);
+  font-size: 0.63rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--as-muted, #5e5b54);
+  margin-bottom: 0.05rem;
+}
+
+.ye-rail-issue-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 0.08rem 0;
+  margin: 0;
+  text-align: left;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 6px 1.35rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.3rem;
+  font-size: 0.7rem;
+  line-height: 1.3;
+  color: var(--as-muted, #5e5b54);
+  cursor: pointer;
+  transition: color 110ms ease;
+}
+
+.ye-rail-issue-btn:hover {
+  color: var(--as-ink, #1f1f1c);
+}
+
+.ye-rail-issue-btn .ye-flag-dot {
+  transform: translateY(-0.5px);
+}
+
+.ye-rail-issue-num {
+  font-family: var(--as-font-mono, monospace);
+  font-size: 0.67rem;
+  font-weight: 600;
+  color: var(--as-ink, #1f1f1c);
+}
+
+.ye-rail-issue-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ye-rail-issue-btn:hover .ye-rail-issue-text {
+  white-space: normal;
+}
+
+/* Single bottom footer row: legend left, Audit right — aligns with scrubber meta */
+.ye-rail-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.32rem;
+  border-top: 1px solid var(--as-border, rgba(31, 31, 28, 0.14));
+}
+
+.ye-rail-legend {
+  display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.18rem 0.65rem;
-  font-size: 0.68rem;
+  gap: 0.18rem 0.55rem;
+  font-size: 0.67rem;
   color: var(--as-muted, #5e5b54);
-  padding: 0.32rem 0 0.2rem;
-  margin-top: auto;
+  line-height: 1.2;
 }
 
 .ye-rail-legend-item {
   display: inline-flex;
   align-items: center;
-  gap: 0.28rem;
+  gap: 0.24rem;
 }
 
-.ye-rail-quick {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.6rem;
-  padding-top: 0.24rem;
-  border-top: 1px solid var(--as-border, rgba(31, 31, 28, 0.14));
+.ye-rail-foot .ye-btn {
+  padding: 0.05rem 0;
+  font-size: 0.72rem;
+  white-space: nowrap;
 }
 
 /* Seamless collapsible used-prompt strip */

@@ -52,6 +52,25 @@
   };
 
   const segColor = (pairIdx) => `var(--ye-p${((pairIdx - 1) % 6) + 1})`;
+  const flagLabel = (flag) => {
+    if (flag === 'warn') return 'issue';
+    if (flag === 'good') return 'strong';
+    if (flag === 'note') return 'note';
+    return '';
+  };
+
+  const renderRailDetailHTML = (s) => {
+    if (!s) return '';
+    const tag = s.flag ? `<span class="ye-rail-detail-tag">${flagDot(s.flag)}<span>${flagLabel(s.flag)}</span></span>` : '';
+    return `
+      <div class="ye-rail-detail-head">
+        <span><strong>#${s.n} ${esc(s.size)}</strong> · ${s.start.toFixed(1)}–${s.end.toFixed(1)}s</span>
+        ${tag}
+      </div>
+      <div class="ye-rail-detail-meta">${esc(s.motion)} · ${esc(s.outfit)}</div>
+      <div class="ye-rail-detail-note">${esc(s.note)}</div>
+    `;
+  };
   const SPEEDS = [1, 0.5, 0.25];
 
   const findShotIdx = (data, t) => {
@@ -821,18 +840,41 @@
                     <span class="ye-rail-time">${s.start.toFixed(0)}s</span>
                     <span class="ye-rail-size">${esc(s.size)}</span>
                     <span class="ye-rail-loc">${esc(s.loc)}</span>
-                    ${flagDot(s.flag)}
+                    <span class="ye-rail-dot-slot">${flagDot(s.flag)}</span>
                   </button>`
                 )
                 .join('')}
             </div>
-            <div class="ye-rail-legend" aria-label="Dot legend">
-              <span class="ye-rail-legend-item"><span class="ye-flag-dot ye-flag-warn"></span>issue</span>
-              <span class="ye-rail-legend-item"><span class="ye-flag-dot ye-flag-good"></span>strong</span>
-              <span class="ye-rail-legend-item"><span class="ye-flag-dot ye-flag-note"></span>note</span>
+            <div class="ye-rail-detail" data-rail-detail>
+              ${renderRailDetailHTML(data.shots[0])}
             </div>
-            <div class="ye-rail-quick">
-              <button type="button" class="ye-btn" data-open="audit">Audit</button>
+            <div class="ye-rail-bottom">
+              ${
+                data.shots.some((s) => s.flag === 'warn')
+                  ? `<div class="ye-rail-issues" aria-label="Flagged issues">
+                       <div class="ye-rail-issues-label">Flagged issues</div>
+                       ${data.shots
+                         .map((s, idx) =>
+                           s.flag === 'warn'
+                             ? `<button type="button" class="ye-rail-issue-btn" data-rail-shot="${idx}" title="Jump to shot #${s.n}: ${esc(s.note)}">
+                                  <span class="ye-flag-dot ye-flag-warn"></span>
+                                  <span class="ye-rail-issue-num">#${s.n}</span>
+                                  <span class="ye-rail-issue-text">${esc(s.note)}</span>
+                                </button>`
+                             : ''
+                         )
+                         .join('')}
+                     </div>`
+                  : ''
+              }
+              <div class="ye-rail-foot">
+                <div class="ye-rail-legend" aria-label="Dot legend">
+                  <span class="ye-rail-legend-item"><span class="ye-flag-dot ye-flag-warn"></span>issue</span>
+                  <span class="ye-rail-legend-item"><span class="ye-flag-dot ye-flag-good"></span>strong</span>
+                  <span class="ye-rail-legend-item"><span class="ye-flag-dot ye-flag-note"></span>note</span>
+                </div>
+                <button type="button" class="ye-btn" data-open="audit">Audit</button>
+              </div>
             </div>
           </div>
         </div>
@@ -850,12 +892,14 @@
       });
     });
 
-    const railItems = Array.from(mount.querySelectorAll('[data-rail-shot]'));
+    const railItems = Array.from(mount.querySelectorAll('.ye-rail-item[data-rail-shot]'));
+    const railDetail = mount.querySelector('[data-rail-detail]');
     const playerApi = wirePlayerUnit(mount.querySelector('[data-player-host]'), data, (idx) => {
       railItems.forEach((el, i) => el.classList.toggle('is-active', i === idx));
+      if (railDetail) railDetail.innerHTML = renderRailDetailHTML(data.shots[idx]);
     });
 
-    railItems.forEach((el) => {
+    mount.querySelectorAll('[data-rail-shot]').forEach((el) => {
       el.addEventListener('click', () => playerApi.seekToShot(Number(el.dataset.railShot)));
     });
 
