@@ -23,7 +23,7 @@ include-in-header:
   <div><span class="study-meta-label">Platform</span><span class="study-meta-val">eachlabs.ai <em>(free credits)</em></span></div>
   <div><span class="study-meta-label">Video generator</span><span class="study-meta-val">HappyWan <em>(<code>TBD</code>)</em></span></div>
   <div><span class="study-meta-label">Evaluation</span><span class="study-meta-val">Gemini Helium + human review</span></div>
-  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Pre-run draft · Rev 0.17</span></div>
+  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Pre-run draft · Rev 0.18</span></div>
 </div>
 <p class="study-disclosure"><strong>Disclosure &amp; funding:</strong> All video generations in this study are run through <strong>eachlabs.ai</strong> using free credits provided courtesy of eachlabs.ai, on <strong>HappyWan</strong> (<code>n = 1</code> per run, without rerolls or cherry-picking). I am not paid to conduct or publish this study. Every observation, opinion, and conclusion here is strictly my own and does not reflect the views of eachlabs.ai or any other company. This draft was co-written with <strong>Gemini Helium</strong>, which also assists with structured evaluation alongside my own human review. This is a non-normative observational study and does not alter the <strong>Auteur Script <code>v0.4.0</code></strong> specification.</p>
 ```
@@ -49,8 +49,9 @@ The underlying thesis reframes the purpose of structured prompting: **Auteur Scr
 |---|---|---|
 | **Introduction** | Defines the authoring-vs-delegation problem, states $\text{RQ}_1$–$\text{RQ}_4$, explains $n = 1$, and sets scope boundaries. | **Drafted** (ready for review) |
 | **Methodology** | Establishes the $L_0$–$L_4$ prompt ladder, triplet logging, 20-run triad design, inspection protocol, limits, and pre-run hypotheses ($H_1$–$H_6$). | **Drafted** (ready for review) |
-| **Prompt anatomy** | Dissects the locked compiler prompt across three layers: Auteur Script inheritance, defensive constraints, and intentional interpretive headroom. | Outlined |
-| **Observations** | Presents the logged briefs, verbatim compiled prompts, generated clips, and two-pass audit notes across all 20 runs (`R1`–`R20`). | Outlined (awaiting footage) |
+| **Manual trials** | Live sequential log for `R1`–`R9` (Triads A–C, $L_0$–$L_3$): design note, collapsible prompt, clip/strip, and real-time Pass 2 eval. | **Structured** (ready for `R1`) |
+| **Prompt anatomy** | Dissects the locked Step 1 compiler prompt (hosted inline, collapsible) built ahead of `R10` across inheritance, guardrails, and headroom. | Outlined (lock before `R10`) |
+| **Compiled trials** | Live sequential log for `R10`–`R20` (Triads D–F + Capstone, $L_4$): brief, Pass 1 audit, compiled prompt, clip/strip, Pass 2 eval, and cross-run synthesis. | Outlined (awaiting `R10`–`R20`) |
 | **Discussion** | Separates brief-side, compiler-side, and generator-side failures; reframes the boundary between authored scripting and compiled generation. | Outlined (awaiting footage) |
 | **Conclusions** | Directly answers $\text{RQ}_1$–$\text{RQ}_4$, summarizes practical takeaways, and proposes targeted follow-up experiments. | Outlined (awaiting footage) |
 
@@ -273,8 +274,9 @@ Four operating rules bind the 20 runs together:
 
 1. **Horizontal `16:9` default:** Every run uses `16:9` landscape framing except `R6` (`9:16` vertical twin of `R4`).
 2. **Distinct worlds, comparable intent:** Every independent run uses a different location and visual style (mood may stay similar); only `R4`↔`R6` and `R10`↔`R20` repeat identical prompt text.
-3. **One locked compiler prompt (`R10`–`R19`):** The Step 1 compiler instruction is frozen before `R10` runs (archived in [Appendix A](#sec-appendix-a) once locked).
-4. **Every slot stays traceable:** No failed run is silently replaced or skipped; unexpected failures are treated as primary findings.
+3. **Sequential drafting, frozen contract:** While the table contracts and hypotheses stay fixed, each run's creative concept and prompt are written one iteration at a time — paused, generated, and reviewed before moving on, with completed runs never edited retroactively.
+4. **One locked compiler prompt (`R10`–`R19`):** Finalized before `R10` begins (and archived inline in [Prompt anatomy](#sec-anatomy)), then held untouched through `R19`.
+5. **Every slot stays traceable:** No failed run is silently replaced or skipped; unexpected failures are treated as primary findings.
 
 With the run matrix defined, the next section sets a light, consistent policy for the reference portraits fed into those runs.
 
@@ -285,7 +287,7 @@ Cast identity is intentionally **not** an experimental variable in this study. R
 Two rules balance variety against clean pair checks:
 
 1. **Randomize across independent runs (duplicates allowed):** Repeating the same face across 18 distinct scenes invites viewer familiarity bias and risks mistaking quirks of one portrait's features or clothing for general prompt behavior. Assigning portraits randomly across `R1`–`R3`, `R5`, `R7`–`R9`, and `R11`–`R19` (with repeats permitted) keeps observations focused on prompt adherence and shot planning.
-2. **Lock the portrait strictly inside exact-prompt twin pairs:** `R4` and `R6` must share one exact portrait (`16:9` vs. `9:16`), and `R10` and `R20` must share one exact portrait (seed-variance check) so visual differences cannot be blamed on a swapped face or outfit. The two pairs do not need to share the same portrait with each other. Exact portrait IDs will be recorded per run inside [Observations](#sec-observations).
+2. **Lock the portrait strictly inside exact-prompt twin pairs:** `R4` and `R6` must share one exact portrait (`16:9` vs. `9:16`), and `R10` and `R20` must share one exact portrait (seed-variance check) so visual differences cannot be blamed on a swapped face or outfit. The two pairs do not need to share the same portrait with each other. Exact portrait IDs are recorded per run inside [Manual trials](#sec-manual-trials) and [Compiled trials](#sec-compiled-trials).
 
 Once each run produces its verbatim prompt and $10\,\text{s}$ clip, the same two-pass review workflow evaluates both text and footage.
 
@@ -357,36 +359,112 @@ Grounded in prior observation of single-pass montage behavior, @tbl-hypotheses r
 
 :::
 
-Before any of these runs can be inspected, the compiled prompt itself needs to be unpacked. The next chapter examines the anatomy of the locked single-prompt compiler and the tensions built into it.
+With the ladder, triad matrix, logging protocol, limits, and hypotheses locked, the next chapter puts the first half of the plan in motion — authoring, generating, and evaluating the nine manual runs (`R1`–`R9`) one iteration at a time.
+
+## Manual trials {#sec-manual-trials}
+
+Before delegating any shot planning to a compiler, these first nine runs test what happens when I write the prompt directly across $L_0$ through $L_3$. Each run is designed, paused for review, generated once ($n = 1$), and evaluated using the Pass 2 tags in [Observation protocol](#sec-protocol) before drafting the next iteration — keeping completed entries untouched while letting each fresh location and wording sharpen the next question. @tbl-manual-index tracks all nine slots as they move from pending to reviewed.
+
+::: {.study-outset}
+
+| Run | Level | Triad role | Location / style | Portrait | Frame | Status |
+|---|---|---|---|---|---|---|
+| **`R1`** | $L_0$ | Unstructured baseline | `TBD` | `TBD` | `16:9` | Pending |
+| **`R2`** | $L_1$ | Global pillars | `TBD` | `TBD` | `16:9` | Pending |
+| **`R3`** | $L_2$ | Abstract shot slots + pool | `TBD` | `TBD` | `16:9` | Pending |
+| **`R4`** | $L_3$ | Explicit contract (anchor) | `TBD` | `TBD` *(pair A)* | `16:9` | Pending |
+| **`R5`** | $L_3$ | Monochrome bias | `TBD` | `TBD` | `16:9` | Pending |
+| **`R6`** | $L_3$ | Aspect twin (`R4` exact) | Same as `R4` | Same as `R4` | `9:16` | Pending |
+| **`R7`** | $L_3$ | Spacious budget (`6` + hold) | `TBD` | `TBD` | `16:9` | Pending |
+| **`R8`** | $L_3$ | Uniform budget (`10`, no hold) | `TBD` | `TBD` | `16:9` | Pending |
+| **`R9`** | $L_3$ | Starved budget (`12` + hold) | `TBD` | `TBD` | `16:9` | Pending |
+
+: Live tracker for the nine manual runs (`R1`–`R9`) across Triads A–C. {#tbl-manual-index tbl-colwidths="[7,7,23,24,16,8,15]"}
+
+:::
+
+### Triad A: floor vs. structure {#sec-manual-triad-a}
+
+Triad A asks how much planning variety comes from adding structure alone before removing pool indirection, escalating from $L_0$ to $L_2$ across three distinct `16:9` worlds to test $H_1$.
+
+- **`R1` ($L_0$, unstructured baseline)** — *Pending design & generation.*
+  - Format: design note → input & settings → collapsible verbatim prompt → clip & `~1 fps` strip → Pass 2 cue-tag table + AI evaluator note + my observation.
+- **`R2` ($L_1$, global pillars)** — *Pending `R1` review.*
+- **`R3` ($L_2$, abstract shot slots + pool)** — *Pending `R2` review.*
+
+**Triad A recap:** *Pending `R1`–`R3` footage (early read on $H_1$).*
+
+### Triad B: explicit binding {#sec-manual-triad-b}
+
+Triad B removes indirection entirely ($L_3$) to test monochrome wardrobe stability and vertical framing geometry against $H_2$.
+
+- **`R4` ($L_3$, explicit anchor, `16:9`)** — *Pending `R3` review. Serves as the exact-prompt and portrait anchor for `R6`.*
+- **`R5` ($L_3$, monochrome world, `16:9`)** — *Pending `R4` review.*
+- **`R6` ($L_3$, vertical twin, `9:16`)** — *Pending `R4` generation. Uses `R4`'s byte-identical prompt and portrait with only aspect changed in settings (linked back rather than duplicated).*
+
+**Triad B recap:** *Pending `R4`–`R6` footage (early read on $H_2$).*
+
+### Triad C: pacing budget {#sec-manual-triad-c}
+
+Triad C holds explicit $L_3$ binding constant while varying shot count and hold allocation across $10\,\text{s}$ (`6` + hold, `10` without hold, `12` + hold) to test $H_3$.
+
+- **`R7` ($L_3$, spacious budget)** — *Pending `R6` review.*
+- **`R8` ($L_3$, uniform budget, no holds)** — *Pending `R7` review.*
+- **`R9` ($L_3$, starved budget)** — *Pending `R8` review.*
+
+**Triad C recap:** *Pending `R7`–`R9` footage (early read on $H_3$).*
+
+::: {.callout-note collapse="true"}
+## Verbatim prompt template used per manual run (`R1`–`R9`)
+
+Each completed run stores its exact, unedited prompt directly inside the run entry using this collapsible callout pattern so the page stays readable while every prompt remains copyable in full (no duplicate copy required in the Appendix):
+
+```text
+[Exact plain-text prompt handed to the video generator for this run.]
+```
+:::
+
+Once `R1`–`R9` are complete, the manual phase will be summarized here — separating what explicit human direction reliably solved from what remained tedious or fragile. That friction directly motivates the next chapter: dissecting the single-prompt compiler built to handle the remaining eleven runs (`R10`–`R20`).
 
 ## Prompt anatomy {#sec-anatomy}
 
-This chapter turns from experimental procedure to the text artifact itself, unpacking why the locked compiler prompt looks the way it does before examining generated footage.
+After seeing what manual prompting ($L_0$–$L_3$) solves and where hand-writing every bullet becomes costly, this chapter turns to the text-only compiler itself — unpacking the locked instruction before any $L_4$ brief is generated.
 
-*Status: Outlined — to be drafted once Methodology is finalized.*
+*Status: Outlined — to be drafted and frozen before `R10` runs.*
 
-- Dissect the locked compiler prompt (stored collapsed in [Appendix A](#sec-appendix-a)) as three distinct layers: **(1) inherited Auteur Script structure** (what survived, dropped, and mutated into an implicit per-shot slot schema), **(2) defensive constraints** (zero-indirection flattening, camera-visible wardrobe, audio/V.O. decoupling, pacing budgets, open-parallax safety, portrait-blind neutrality, and anti-repetition rules), and **(3) deliberate interpretive headroom** ([boundaries, not handcuffs]{term="boundaries_not_handcuffs"}: qualitative timing/scale, plain-language optics, emotional intent over micro-blocking, free-form briefs).
-- Surface two internal tensions to test directly in [Observations](#sec-observations): **rule fatigue** inside a single-prompt node and **replacement priors** triggered by negative-example phrasing.
+- Dissect the locked compiler prompt (embedded inline below inside a collapsible block) as three distinct layers: **(1) inherited Auteur Script structure** (what survived, dropped, and mutated into an implicit per-shot slot schema), **(2) defensive constraints** (zero-indirection flattening, camera-visible wardrobe, audio/V.O. decoupling, pacing budgets, open-parallax safety, portrait-blind neutrality, and anti-repetition rules), and **(3) deliberate interpretive headroom** ([boundaries, not handcuffs]{term="boundaries_not_handcuffs"}: qualitative timing/scale, plain-language optics, emotional intent over micro-blocking, free-form briefs).
+- Surface two internal tensions to test directly in [Compiled trials](#sec-compiled-trials): **rule fatigue** inside a single-prompt node and **replacement priors** triggered by negative-example phrasing.
 
-With the compiler prompt's structure, guardrails, and deliberate headroom laid out, the next chapter records the logged inputs, intermediate prompts, and footage across all 20 runs.
+::: {.callout-note collapse="true"}
+## Locked single-prompt compiler instruction (frozen unchanged for `R10`–`R19`)
 
-## Observations {#sec-observations}
+```text
+[PENDING: Paste the exact verbatim compiler prompt frozen before generating Triad D (R10)–Capstone (R19).]
+```
+:::
 
-With the experimental design and compiler anatomy established, this chapter records the raw evidence from all 20 single-pass runs in triad order.
+With the compiler prompt's structure, guardrails, and deliberate headroom frozen on the page, the next chapter puts it through the remaining eleven single-pass runs (`R10`–`R20`).
 
-*Status: Outlined — awaiting `R1`–`R20` generation.*
+## Compiled trials {#sec-compiled-trials}
 
-- Present **Triads A–F (`R1`–`R18`)** and **Capstone checks (`R19`–`R20`)** in sequence, checking each triad's stated question against $H_1$–$H_6$ without numeric grades.
-- For each run, archive the input record, Pass 1 prompt-only audit (where applicable), collapsed verbatim prompt, unedited $10\,\text{s}$ clip with contact strip, and Pass 2 observation tags from [Observation protocol](#sec-protocol).
-- Close with one compact cross-triad synthesis table summarizing confirmed, partial, and falsified hypotheses.
+This chapter tests one locked text-only compiler instruction across **Triads D–F and the Capstone pair (`R10`–`R20`)**, logging every run sequentially with **Pass 1 prompt-only audits** *before* viewing footage and **Pass 2 clip inspection** afterward.
 
-Once the 20 logged runs are documented side by side, the next chapter steps back to trace where breakdowns actually occurred across the three handoffs.
+*Status: Outlined — awaiting `R1`–`R9` completion and frozen compiler prompt.*
+
+- **Triad D: compiler parity & V.O. (`R10`–`R12`)** — tests $H_4$ across `V.O. Off`, `Auto V.O.`, and `Custom V.O.`, ending with a Triad D recap.
+- **Triad E: creative registers (`R13`–`R15`)** — Fantasy, Drama/screen test, and physical-cue Teaser (`16:9`), ending with a Triad E recap.
+- **Triad F: brief format & prior gravity (`R16`–`R18`)** — two identical blank briefs plus one terse `field | tokens` brief, ending with a Triad F recap.
+- **Capstone pair (`R19`–`R20`)** — rear-view/accessory stress test and untouched seed-variance twin of `R10`, testing $H_6$.
+- For each run: **design note → input & settings → Pass 1 prompt-only audit → collapsible raw compiled prompt → clip & `~1 fps` strip → Pass 2 cue-tag table + AI evaluator note + my observation**. (`R20` links directly back to `R10`'s prompt rather than duplicating it.)
+- Close with one compact **cross-run synthesis table** mapping all 20 runs (`R1`–`R20`) against $H_1$–$H_6$ (confirmed, partial, or falsified) without numeric grades.
+
+Once all 20 logged runs are recorded side by side, the next chapter steps back to trace where breakdowns actually occurred across the three handoffs.
 
 ## Discussion {#sec-discussion}
 
 Stepping back from individual clips, this chapter interprets what broke where — and what that means for writing scenes versus delegating montages.
 
-*Status: Outlined — awaiting [Observations](#sec-observations) evidence.*
+*Status: Outlined — awaiting [Manual trials](#sec-manual-trials) and [Compiled trials](#sec-compiled-trials) evidence.*
 
 - Separate observed breakdowns across all **three handoff layers**: **brief-side narrowing** (how phrasing and repeated emotional arcs bias the result before compilation even starts), **compiler-side habits** (rule fatigue, prior gravity, leaked examples), and **generator-side artifacts** (outfit bleed, literal interpretation, occlusion, pacing collapse).
 - Map the practical boundary between **authored Auteur Script** (persistent human-editable source of truth for continuous scenes) and **compiled intermediate blueprints** (disposable one-shot representation for rapid discontinuous montages).
@@ -398,28 +476,19 @@ Having weighed those handoffs and tradeoffs, the final chapter returns directly 
 
 This closing chapter brings the findings back to the four research questions and six pre-run hypotheses defined at the outset.
 
-*Status: Outlined — awaiting Observations and Discussion synthesis.*
+*Status: Outlined — awaiting Discussion synthesis.*
 
 - Answer $\text{RQ}_1$–$\text{RQ}_4$ and report final verdicts on $H_1$–$H_6$ concisely against the logged evidence.
 - Offer grounded guidance for creators deciding where to place the boundary between human direction and model planning.
 - Propose concrete follow-up studies (e.g., running one winning brief across multiple portraits as a controlled screen test, repeating one prompt across $n = 5$ seeds to quantify variance, or injecting external randomization before compilation to break default priors).
 
-For full traceability, the locked compiler instruction and standalone run files referenced throughout these chapters are archived in the Appendix below.
+For technical reproducibility without duplicating prompts, frame-extraction commands and archived source notes sit in the Appendix below.
 
 ## Appendix {#sec-appendix}
 
-### A. Locked compiler prompt {#sec-appendix-a}
+### Frame-strip extraction & archive notes {#sec-appendix-repro}
 
-<details>
-<summary>Expand locked single-prompt compiler instruction (used unchanged for R10–R19)</summary>
-
-`[PENDING: Paste the exact verbatim compiler prompt locked for R10–R19 before generating Triad D–Capstone.]`
-
-</details>
-
-### B. Run prompts and logs {#sec-appendix-b}
-
-`[PENDING: Link standalone research/studies/src/<run-id>-prompt.txt files (R1–R20) and document the exact command used to extract observational frame strips from each 10s clip.]`
+`[PENDING: Record the exact command used to extract observational ~1 fps contact strips from each 10s clip, plus links to archived raw files if stored separately.]`
 
 ## Revision history {#sec-revisions}
 
@@ -427,6 +496,7 @@ For full traceability, the locked compiler instruction and standalone run files 
 
 | Date | Revision | Summary |
 |---|---|---|
+| **2026-12-23** | **Rev 0.18** | Reorganized the post-Methodology flow into two sequential phases (**Manual trials** `R1`–`R9` → **Prompt anatomy** → **Compiled trials** `R10`–`R20` → **Discussion** → **Conclusions**), added the `Manual trials` live tracker table and collapsible Quarto callout prompt pattern, moved the locked compiler prompt inline inside **Prompt anatomy**, and simplified the Appendix to reproducibility notes. |
 | **2026-12-23** | **Rev 0.17** | Replaced the shared Travel world with distinct locations and visual styles per independent run (default `16:9` horizontal frame; mood may stay comparable), kept exact-prompt and portrait locks strictly on the `R4`↔`R6` (`16:9` vs. `9:16`) and `R10`↔`R20` (seed variance) twin pairs, randomized portraits across all other runs, and aligned the Abstract, Limits, and Hypotheses ($H_1$–$H_6$). |
 | **2026-12-23** | **Rev 0.16** | Expanded Figure 1 (pipeline Mermaid diagram) from `.study-outset` to `.study-wide`. |
 | **2026-12-23** | **Rev 0.15** | Expanded Table 1 to `.study-wide`, generalized the `Input record` and diagram settings label before introducing controls, standardized *generator* terminology in place of *renderer*, and added linear lead-in transitions at the end of every chapter. |
