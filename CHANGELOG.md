@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 #### Fixed
 
+- The glossary filter and shortcodes now resolve the project root safely when `quarto.project.directory` is unavailable, preventing crashes during standalone or emulated-filter renders.
 - The [Grocery Run Evaluation](research/studies/grocery-run-seedance-eval.qmd) chart and tooltip now show a 27.5% probability of “No major failure” for Test 02, matching the original evaluation and study text.
 
 #### Added

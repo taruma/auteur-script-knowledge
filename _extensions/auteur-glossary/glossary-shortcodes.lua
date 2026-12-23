@@ -4,18 +4,40 @@
 local glossary_store = nil
 local trackback_cache = nil
 
+local function resolve_project_root()
+  if quarto and quarto.project and quarto.project.directory and quarto.project.directory ~= "" then
+    return quarto.project.directory
+  end
+  if quarto and quarto.project and quarto.project.offset and quarto.project.offset ~= "" and quarto.project.offset ~= "." then
+    return quarto.project.offset
+  end
+  if PANDOC_SCRIPT_FILE then
+    local normalized = PANDOC_SCRIPT_FILE:gsub("\\", "/")
+    local root = normalized:match("^(.*)/_extensions/auteur%-glossary/[^/]+$")
+    if root and root ~= "" then
+      return root
+    end
+  end
+  return nil
+end
+
 local function load_glossary_store(meta)
   if glossary_store then
     return glossary_store
   end
 
-  local candidate_paths = {quarto.project.directory .. "/glossary/glossary.yml"}
+  local candidate_paths = {}
+  local root = resolve_project_root()
+  if root then
+    table.insert(candidate_paths, root .. "/glossary/glossary.yml")
+  end
   if meta and meta.glossary and meta.glossary.path then
     table.insert(candidate_paths, pandoc.utils.stringify(meta.glossary.path))
   end
 
   table.insert(candidate_paths, "glossary/glossary.yml")
   table.insert(candidate_paths, "../glossary/glossary.yml")
+  table.insert(candidate_paths, "../../glossary/glossary.yml")
   table.insert(candidate_paths, "glossary.yml")
   table.insert(candidate_paths, "../glossary.yml")
 
@@ -108,8 +130,12 @@ local function build_trackbacks(meta)
   trackback_cache = {}
 
   -- Discover reader pages from the navigation manifest. Do not traverse private folders.
-  local root = quarto.project.directory
-  local manifest = assert(io.open(root .. "/_quarto.yml", "r"))
+  local root = resolve_project_root() or "."
+  local manifest = io.open(root .. "/_quarto.yml", "r")
+  if not manifest then
+    quarto.log.warning("Quarto Glossary: Could not locate _quarto.yml for trackbacks.")
+    return trackback_cache
+  end
   local candidate_files, seen = {}, {}
   for line in manifest:lines() do
     local path = line:match("href:%s+([%w_./%-]+%.q?md)%s*$")
