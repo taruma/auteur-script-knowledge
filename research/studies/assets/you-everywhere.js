@@ -1127,6 +1127,11 @@
     let activeTime = 0;
     let activeFocus = { kind: 'shot', idx: 0 }; // 'shot' | 'place' | 'cut' | 'music' | 'foley'
     let isPlaying = false;
+    let renderedPlaying = null;
+    let previewOpen = false;
+    let miniVideo = null;
+    let miniRaf = null;
+    let miniMuted = false;
 
     const PRESETS = {
       r1: { mode: 'divide', duration: 10, locations: 5, shots: 10, hold: false, cutoff: 10 },
@@ -1170,6 +1175,7 @@
       <div class="ye-grid-formulas" data-g-formulas></div>
       ${showBar ? `<div class="ye-sim-bar" data-g-bar${!simOpen ? ' hidden' : ''}>${modesHTML}${presetsHTML}</div>` : ''}
       ${hasAnySimUI ? `<div class="ye-sim-controls" data-g-controls${!simOpen ? ' hidden' : ''}></div>` : ''}
+      <div class="ye-grid-monitor" data-g-monitor hidden></div>
       <div class="ye-grid-scroll" data-g-scroll></div>
       <div class="ye-grid-detail" data-g-detail${allowSeek && baseData ? '' : ' hidden'}></div>
       <div class="ye-grid-foot">
@@ -1185,11 +1191,159 @@
     const formulasEl = el.querySelector('[data-g-formulas]');
     const barEl = el.querySelector('[data-g-bar]');
     const controlsEl = el.querySelector('[data-g-controls]');
+    const monitorEl = el.querySelector('[data-g-monitor]');
     const scrollEl = el.querySelector('[data-g-scroll]');
     const detailEl = el.querySelector('[data-g-detail]');
     const footEl = el.querySelector('[data-g-foot]');
 
     const fmtRange = (s) => `${fmtDur(s.start).replace(/s$/, '')}–${fmtDur(s.end)}`;
+
+    function stopMiniTick() {
+      if (miniRaf != null) {
+        cancelAnimationFrame(miniRaf);
+        miniRaf = null;
+      }
+    }
+
+    function startMiniTick() {
+      if (miniRaf != null || !miniVideo) return;
+      const step = () => {
+        if (!miniVideo || miniVideo.paused || miniVideo.ended) {
+          miniRaf = null;
+          return;
+        }
+        const t = miniVideo.currentTime;
+        const idx = findShotIdx(baseData, t);
+        syncPlayheadDOM(t, idx, true);
+        miniRaf = requestAnimationFrame(step);
+      };
+      miniRaf = requestAnimationFrame(step);
+    }
+
+    function updateMonitorMeta() {
+      if (!monitorEl || !baseData || monitorEl.hidden) return;
+      const s = baseData.shots[activeShotIdx];
+      const badge = monitorEl.querySelector('[data-gm-badge]');
+      if (badge && s) badge.textContent = `#${s.n} · ${s.size} · ${fmtTime(activeTime)}s`;
+      const metaEl = monitorEl.querySelector('[data-gm-meta]');
+      if (metaEl && s) {
+        const dot = s.flag ? flagDot(s.flag) : '';
+        metaEl.innerHTML = `<div class="ye-gm-title">${dot}<strong>#${s.n} ${esc(s.size)}</strong> · ${esc(s.loc)} <span class="ye-grid-detail-time">${fmtRange(s)}</span></div>`
+          + `<div class="ye-gm-sub">${esc(s.motion)} · ${esc(s.outfit)}</div>`
+          + `<div class="ye-gm-note">${esc(s.note)}</div>`;
+      }
+      const centerBtn = monitorEl.querySelector('[data-gm-center]');
+      if (centerBtn) {
+        const playing = miniVideo ? (!miniVideo.paused && !miniVideo.ended) : false;
+        centerBtn.classList.toggle('is-hidden', playing);
+      }
+    }
+
+    function ensureMiniVideo() {
+      if (!monitorEl || !baseData?.video) return null;
+      if (miniVideo) return miniVideo;
+      monitorEl.innerHTML = `
+        <div class="ye-gm-stage">
+          <video loop playsinline preload="metadata" src="${esc(baseData.video)}" aria-label="${esc(runId)} inline preview video"></video>
+          <span class="ye-gm-badge" data-gm-badge>#1 · ${esc(baseData.shots[0]?.size || '')} · 00.00s</span>
+          <button type="button" class="ye-gm-center" data-gm-center aria-label="Play preview">${ICON.play}</button>
+        </div>
+        <div class="ye-gm-info">
+          <div class="ye-gm-meta" data-gm-meta></div>
+          <div class="ye-gm-actions">
+            <button type="button" class="ye-btn" data-gm-mute title="Mute or unmute preview">${miniMuted ? ICON.volOff : ICON.volOn}<span>${miniMuted ? 'Muted' : 'Audio'}</span></button>
+            <button type="button" class="ye-btn" data-gm-jump title="Scroll to full plate in Media 1">↑ Media 1</button>
+            <button type="button" class="ye-btn" data-gm-close title="Hide video frame">${ICON.close}<span>Hide</span></button>
+          </div>
+        </div>
+      `;
+      miniVideo = monitorEl.querySelector('video');
+      miniVideo.muted = miniMuted;
+      allVideos.add(miniVideo);
+
+      const toggleMini = () => {
+        if (!miniVideo) return;
+        if (miniVideo.paused || miniVideo.ended) {
+          if (miniVideo.ended) miniVideo.currentTime = 0;
+          miniVideo.play().catch(() => {});
+        } else {
+          miniVideo.pause();
+        }
+      };
+
+      miniVideo.addEventListener('click', toggleMini);
+      monitorEl.querySelector('[data-gm-center]')?.addEventListener('click', toggleMini);
+      miniVideo.addEventListener('play', () => {
+        pauseOthers(miniVideo);
+        syncPlayheadDOM(miniVideo.currentTime, findShotIdx(baseData, miniVideo.currentTime), true);
+        updateMonitorMeta();
+        startMiniTick();
+      });
+      const onMiniStop = () => {
+        stopMiniTick();
+        const mainPlaying = Boolean(playerApis.get(runId)?.video && !playerApis.get(runId).video.paused);
+        syncPlayheadDOM(miniVideo.currentTime, findShotIdx(baseData, miniVideo.currentTime), mainPlaying);
+        updateMonitorMeta();
+      };
+      miniVideo.addEventListener('pause', onMiniStop);
+      miniVideo.addEventListener('ended', onMiniStop);
+      miniVideo.addEventListener('timeupdate', () => {
+        if (!miniRaf && !miniVideo.paused) {
+          syncPlayheadDOM(miniVideo.currentTime, findShotIdx(baseData, miniVideo.currentTime), true);
+        }
+      });
+
+      const muteBtn = monitorEl.querySelector('[data-gm-mute]');
+      muteBtn?.addEventListener('click', () => {
+        miniMuted = !miniMuted;
+        if (miniVideo) miniVideo.muted = miniMuted;
+        muteBtn.innerHTML = `${miniMuted ? ICON.volOff : ICON.volOn}<span>${miniMuted ? 'Muted' : 'Audio'}</span>`;
+      });
+      monitorEl.querySelector('[data-gm-jump]')?.addEventListener('click', () => {
+        const target = playerApis.get(runId)?.cardEl;
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+      monitorEl.querySelector('[data-gm-close]')?.addEventListener('click', () => {
+        setPreviewOpen(false);
+      });
+
+      return miniVideo;
+    }
+
+    function seekMiniTo(t) {
+      if (!miniVideo) return;
+      const target = Math.max(0, Math.min(baseData.duration, t));
+      if (miniVideo.readyState >= 1) miniVideo.currentTime = target;
+      else miniVideo.addEventListener('loadedmetadata', () => { if (miniVideo) miniVideo.currentTime = target; }, { once: true });
+    }
+
+    function setPreviewOpen(open) {
+      previewOpen = open;
+      if (monitorEl) monitorEl.hidden = !open;
+      const vBtn = formulasEl.querySelector('[data-g-video-toggle]');
+      if (vBtn) {
+        vBtn.classList.toggle('is-active', open);
+        vBtn.setAttribute('aria-pressed', String(open));
+      }
+      if (open) {
+        const mv = ensureMiniVideo();
+        if (mv) seekMiniTo(activeTime);
+        updateMonitorMeta();
+      } else if (miniVideo && !miniVideo.paused) {
+        miniVideo.pause();
+      }
+    }
+
+    function updatePlayBtnUI(playing) {
+      const pBtn = formulasEl.querySelector('[data-g-play]');
+      if (!pBtn) return;
+      if (renderedPlaying === playing && pBtn.dataset.bound === '1') return;
+      renderedPlaying = playing;
+      pBtn.dataset.bound = '1';
+      pBtn.innerHTML = `${playing ? ICON.pause : ICON.play}<span>${playing ? 'Pause' : 'Play'}</span>`;
+      pBtn.classList.toggle('is-active', playing);
+      pBtn.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
+    }
 
     function renderDetail() {
       if (!detailEl || !baseData || !allowSeek) return;
@@ -1235,17 +1389,14 @@
         ph.style.left = `${pct.toFixed(3)}%`;
         ph.classList.toggle('is-visible', t > 0.01 || playing);
       }
-      const pBtn = formulasEl.querySelector('[data-g-play]');
-      if (pBtn) {
-        pBtn.innerHTML = `${playing ? ICON.pause : ICON.play}<span>${playing ? 'Pause' : 'Play'}</span>`;
-        pBtn.classList.toggle('is-active', playing);
-      }
+      updatePlayBtnUI(playing);
       if (shotIdx !== activeShotIdx) {
         activeShotIdx = shotIdx;
         if (playing) activeFocus = { kind: 'shot', idx: shotIdx };
         updateSelectionClasses();
         renderDetail();
       }
+      updateMonitorMeta();
     }
 
     function updateSelectionClasses() {
@@ -1366,9 +1517,10 @@
           + `<span><strong>Shots:</strong> ${fmtDur(total)} ÷ ${sim.shots.length} = <strong>${fmtDur(sim.nonHoldDur)}</strong>${holdStr}</span>`;
       }
 
-      const canPlaySync = allowSeek && isR1 && playerApis.has(runId);
+      const canPlaySync = allowSeek && isR1 && Boolean(baseData?.video);
       const playCtrlHTML = canPlaySync
-        ? `<button type="button" class="ye-grid-play-btn${isPlaying ? ' is-active' : ''}" data-g-play title="Play or pause synced Media 1 video">${isPlaying ? ICON.pause : ICON.play}<span>${isPlaying ? 'Pause' : 'Play'}</span></button>`
+        ? `<button type="button" class="ye-grid-play-btn${isPlaying ? ' is-active' : ''}" data-g-play aria-label="${isPlaying ? 'Pause video' : 'Play video'}" title="Play or pause (opens mini video frame)">${isPlaying ? ICON.pause : ICON.play}<span>${isPlaying ? 'Pause' : 'Play'}</span></button>`
+          + `<button type="button" class="ye-grid-video-btn${previewOpen ? ' is-active' : ''}" data-g-video-toggle aria-pressed="${previewOpen}" title="Show or hide compact video preview">Video</button>`
         : '';
       const filterHTML = isR1
         ? `<div class="ye-grid-filter" role="group" aria-label="Highlight shot role">`
@@ -1383,16 +1535,31 @@
         : '';
 
       formulasEl.innerHTML = `<div class="ye-grid-formula-group">${playCtrlHTML}${formulaHTML}</div><div class="ye-grid-header-right">${filterHTML}${toggleBtnHTML}</div>`;
+      renderedPlaying = isPlaying;
+      const pBtnNew = formulasEl.querySelector('[data-g-play]');
+      if (pBtnNew) pBtnNew.dataset.bound = '1';
 
       formulasEl.querySelector('[data-g-play]')?.addEventListener('click', () => {
-        const api = playerApis.get(runId);
-        if (!api) return;
-        if (api.video.paused || api.video.ended) {
-          if (api.video.ended) api.video.currentTime = 0;
-          api.video.play().catch(() => {});
-        } else {
-          api.video.pause();
+        const mainApi = playerApis.get(runId);
+        // Pause whichever player is currently running (mini preview or Media 1)
+        if (miniVideo && !miniVideo.paused && !miniVideo.ended) {
+          miniVideo.pause();
+          return;
         }
+        if (mainApi && !mainApi.video.paused && !mainApi.video.ended) {
+          mainApi.video.pause();
+          return;
+        }
+        // Otherwise open the inline mini video frame and play it directly here
+        setPreviewOpen(true);
+        const mv = ensureMiniVideo();
+        if (!mv) return;
+        if (mv.ended || mv.currentTime >= baseData.duration - 0.05) mv.currentTime = 0;
+        mv.play().catch(() => {});
+      });
+
+      formulasEl.querySelector('[data-g-video-toggle]')?.addEventListener('click', () => {
+        setPreviewOpen(!previewOpen);
       });
 
       formulasEl.querySelectorAll('[data-g-filter]').forEach((btn) => {
@@ -1553,10 +1720,15 @@
       scrollEl.querySelectorAll('[data-grid-seek]').forEach((cell) => {
         cell.addEventListener('click', () => {
           const idx = Number(cell.dataset.gridSeek);
+          const s = baseData?.shots[idx];
+          const targetT = s ? s.start + 0.01 : 0;
           activeShotIdx = idx;
+          activeTime = targetT;
           activeFocus = { kind: 'shot', idx };
           const api = playerApis.get(runId);
           if (api) api.seekToShot(idx);
+          seekMiniTo(targetT);
+          syncPlayheadDOM(targetT, idx, isPlaying);
           updateSelectionClasses();
           renderDetail();
         });
@@ -1565,10 +1737,15 @@
       scrollEl.querySelectorAll('[data-grid-place]').forEach((blk) => {
         blk.addEventListener('click', () => {
           const pIdx = Number(blk.dataset.gridPlace);
+          const s = baseData?.shots[pIdx * 2];
+          const targetT = s ? s.start + 0.01 : pIdx * 2;
           activeShotIdx = pIdx * 2;
+          activeTime = targetT;
           activeFocus = { kind: 'place', idx: pIdx };
           const api = playerApis.get(runId);
           if (api) api.seekToShot(pIdx * 2);
+          seekMiniTo(targetT);
+          syncPlayheadDOM(targetT, pIdx * 2, isPlaying);
           updateSelectionClasses();
           renderDetail();
         });
@@ -1587,9 +1764,12 @@
           e.stopPropagation();
           const t = Number(btn.dataset.gridCut);
           activeShotIdx = 3;
+          activeTime = t + 0.01;
           activeFocus = { kind: 'cut', idx: 3 };
           const api = playerApis.get(runId);
           if (api) api.seekToTime(t + 0.01);
+          seekMiniTo(t + 0.01);
+          syncPlayheadDOM(t + 0.01, 3, isPlaying);
           updateSelectionClasses();
           renderDetail();
         });

@@ -2479,6 +2479,161 @@ main h5 {
   background: color-mix(in srgb, var(--as-accent, #9e3a20) 8%, transparent);
 }
 
+.ye-grid-video-btn {
+  appearance: none;
+  border: none;
+  border-bottom: 1.5px solid transparent;
+  background: transparent;
+  color: var(--as-muted, #5e5b54);
+  font-family: var(--as-font-mono, monospace);
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.12rem 0.05rem;
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+.ye-grid-video-btn:hover {
+  color: var(--as-ink, #1f1f1c);
+}
+
+.ye-grid-video-btn.is-active {
+  color: var(--as-accent, #9e3a20);
+  border-bottom-color: var(--as-accent, #9e3a20);
+  font-weight: 600;
+}
+
+/* Collapsible inline mini video monitor (hidden by default inside Figure 3) */
+.ye-grid-monitor {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 0.85rem 1.1rem;
+  align-items: stretch;
+  padding: 0 0 0.62rem;
+  margin-bottom: 0.55rem;
+  border-bottom: 1px solid var(--as-border, rgba(31, 31, 28, 0.12));
+}
+
+.ye-grid-monitor[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 680px) {
+  .ye-grid-monitor {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+}
+
+.ye-gm-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid var(--as-border, rgba(31, 31, 28, 0.16));
+  background: #0d0d0c;
+}
+
+.ye-gm-stage video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.ye-gm-badge {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.35rem;
+  padding: 0.12rem 0.38rem;
+  border-radius: 2px;
+  background: rgba(18, 18, 16, 0.72);
+  color: #f4f1ea;
+  font-family: var(--as-font-mono, monospace);
+  font-size: 0.62rem;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.ye-gm-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  background: rgba(18, 18, 16, 0.58);
+  color: #f4f1ea;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.ye-gm-center .ye-ico {
+  width: 15px;
+  height: 15px;
+  transform: translateX(1px);
+}
+
+.ye-gm-center.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ye-gm-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.1rem 0;
+}
+
+.ye-gm-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.ye-gm-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--as-ink, #1f1f1c);
+}
+
+.ye-gm-sub {
+  font-family: var(--as-font-mono, monospace);
+  font-size: 0.66rem;
+  color: var(--as-muted, #5e5b54);
+}
+
+.ye-gm-note {
+  font-size: 0.74rem;
+  color: var(--as-ink, #1f1f1c);
+}
+
+.ye-gm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.9rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--as-border, rgba(31, 31, 28, 0.1));
+}
+
 .ye-grid-filter {
   display: inline-flex;
   align-items: center;

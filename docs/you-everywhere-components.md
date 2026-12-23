@@ -80,7 +80,7 @@ Each diagram renders **two grouped tracks**:
 - **Visual:** `Place` layer (`5 × 2s` clickable blocks) + `Shots` layer (`10 × 1s` clickable cells with alternating **Wide → Tight** pair brackets).
 - **Audio:** `Music` layer (acoustic instrumental bar, cut-boundary ticks, clickable `3s` same-palette dot) + `Foley / SFX` layer (unscripted ambience/footsteps strip).
 
-Even with `data-ye-grid-sim="false"`, `R1` remains interactively inspectable within its own clip context: a synced **`Play` / `Pause`** button, a live vertical playhead sweeping across both tracks (aligned via `.ye-grid-playhead-rail`), **`All | Wide | Tight`** role filter pills, clickable layers, and an inline active-detail readout bar with **`↑ Media 1`** scroll jump.
+Even with `data-ye-grid-sim="false"`, `R1` remains interactively inspectable within its own clip context: a synced **`Play` / `Pause`** button (state-guarded so `rAF` never replaces button DOM during clicks), a **`Video`** toggle opening a compact inline `16:9` mini monitor (**collapsed by default**; auto-opens on **`Play`** and shares the single-active-video guard with `Media 1`), a live vertical playhead sweeping across both tracks (aligned via `.ye-grid-playhead-rail`), **`All | Wide | Tight`** role filter pills, clickable layers, and an inline active-detail readout bar with **`↑ Media 1`** scroll jump.
 
 #### Declarative Feature Flags (`data-ye-grid-*`)
 
