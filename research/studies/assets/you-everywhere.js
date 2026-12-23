@@ -3073,9 +3073,9 @@
   document.querySelectorAll('[data-ye-grid-pair]').forEach(mountPairedGrid);
 
   /* =========================================================================
-   * Animated "Grid → Curve" Pacing Morph ([data-ye-morph])
-   * Reads adjacent <script type="application/json" data-ye-morph-data="...">
-   * and pulls actual durations straight from runs[id] so numbers stay synced.
+   * Stacked Pacing Comparison + Duration Dynamics Line Graph ([data-ye-morph])
+   * Shows all states stacked on one shared 0-10s ruler plus an aligned SVG
+   * shot-duration curve (flat 1s line vs. U-shaped breathing arch).
    * ========================================================================= */
   function mountPacingMorph(el) {
     const key = el.dataset.yeMorph;
@@ -3090,49 +3090,67 @@
     }
 
     const total = Number(cfg.duration) || 10;
-    const states = Array.isArray(cfg.states) ? cfg.states : [];
-    if (!states.length) return;
+    const rawStates = Array.isArray(cfg.states) ? cfg.states : [];
+    if (!rawStates.length) return;
 
-    // Resolve state bars (either inline conceptual bars or pulled from runs[runId])
-    const resolveBars = (st) => {
+    const ROW_COLORS = [
+      'var(--as-muted, #6f6c64)',
+      'var(--as-accent, #9e3a20)',
+      'var(--ye-p1, #2b7a78)',
+      'var(--ye-p5, #5a79a8)',
+    ];
+
+    const series = rawStates.map((st, idx) => {
+      let bars = [];
       if (st.runId && runs[st.runId]) {
         const d = runs[st.runId];
         const roles = d.timeline?.roles || [];
-        return d.shots.map((s, i) => {
+        bars = d.shots.map((s, i) => {
           const role = roles[i] || '';
-          const dur = Math.max(0.2, s.end - s.start);
+          const dur = Math.max(0.1, s.end - s.start);
           const isHold = /hold/i.test(role) || dur >= 1.9;
           const isEmpty = /empty/i.test(role);
           return {
             start: s.start,
             end: Math.min(total, s.end),
+            dur,
             label: `#${s.n}`,
             sub: `${s.size} · ${fmtDur(dur)}`,
             color: segColor(s.pair || 1),
-            height: isHold ? 100 : isEmpty ? 94 : Math.max(38, Math.min(78, 34 + dur * 30)),
             isHold,
             isEmpty,
-            tight: dur < 1.0,
+            tip: `${d.id} #${s.n} ${s.size} · ${fmtDur(dur)} (${fmtDur(s.start).replace(/s$/,'')}–${fmtDur(s.end)})`,
+          };
+        });
+      } else {
+        bars = (st.bars || []).map((b, i) => {
+          const dur = Math.max(0.1, b.end - b.start);
+          return {
+            start: b.start,
+            end: Math.min(total, b.end),
+            dur,
+            label: b.label || `#${i + 1}`,
+            sub: b.sub || '',
+            color: b.color || ROW_COLORS[idx % ROW_COLORS.length],
+            isHold: Boolean(b.isHold),
+            isEmpty: Boolean(b.isEmpty),
+            tip: `${st.label} · ${b.label || ('#' + (i + 1))}${b.sub ? ' (' + b.sub + ')' : ''}`,
           };
         });
       }
-      return (st.bars || []).map((b) => ({
-        start: b.start,
-        end: b.end,
-        label: b.label || '',
-        sub: b.sub || '',
-        color: b.color || 'var(--as-ink)',
-        height: Number(b.height) || 54,
-        isHold: Boolean(b.isHold),
-        isEmpty: Boolean(b.isEmpty),
-        tight: (b.end - b.start) < 0.92,
-      }));
-    };
+      return {
+        ...st,
+        idx,
+        bars,
+        rowColor: st.rowColor || ROW_COLORS[idx % ROW_COLORS.length],
+        dashed: idx === 1,
+        shortSub: st.shortSub || (st.stat || ''),
+      };
+    });
 
-    const MAX_BARS = Math.max(10, ...states.map((st) => resolveBars(st).length));
-    let activeIdx = 0;
-    let morphTimer = null;
-    let hasMorphed = false;
+    const maxDur = Math.max(3, Math.ceil(Math.max(...series.flatMap((s) => s.bars.map((b) => b.dur))) * 2) / 2);
+    let focusIdx = null;
+    let playTimer = null;
 
     const rulerTicks = [];
     for (let t = 0; t <= total; t += 1) {
@@ -3140,28 +3158,111 @@
       rulerTicks.push(`<span class="ye-morph-tick${cls}" style="left:${(t / total) * 100}%">${t}s</span>`);
     }
 
+    const VW = 720, VH = 148;
+    const PL = 28, PR = 6, PT = 14, PB = 22;
+    const CW = VW - PL - PR;
+    const CH = VH - PT - PB;
+    const xOf = (sec) => PL + (Math.max(0, Math.min(total, sec)) / total) * CW;
+    const yOf = (dur) => PT + CH - (Math.max(0, Math.min(maxDur, dur)) / maxDur) * CH;
+
+    const smoothPath = (pts) => {
+      if (pts.length < 2) return '';
+      let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[i], p1 = pts[i + 1];
+        const mx = (p0.x + p1.x) / 2;
+        d += ` C ${mx.toFixed(1)} ${p0.y.toFixed(1)}, ${mx.toFixed(1)} ${p1.y.toFixed(1)}, ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
+      }
+      return d;
+    };
+
+    const yGridTicks = [0, 1, 2, 3].filter((v) => v <= maxDur);
+    const svgGridHTML = yGridTicks.map((v) => {
+      const y = yOf(v).toFixed(1);
+      const isRef = v === 1;
+      return `<line class="ye-morph-grid-line${isRef ? ' is-ref' : ''}" x1="${PL}" x2="${VW - PR}" y1="${y}" y2="${y}"/>`
+        + `<text class="ye-morph-axis-lbl" x="${PL - 6}" y="${Number(y) + 3}" text-anchor="end">${v}s</text>`;
+    }).join('');
+
+    const svgXLabels = [0, 2, 4, 6, 8, 10].filter((v) => v <= total).map((v) => {
+      const anchor = v === 0 ? 'start' : v === total ? 'end' : 'middle';
+      return `<text class="ye-morph-axis-lbl" x="${xOf(v).toFixed(1)}" y="${VH - 5}" text-anchor="${anchor}">${v}s</text>`;
+    }).join('');
+
+    const svgSeriesHTML = series.map((s) => {
+      const pts = s.bars.map((b) => ({
+        x: xOf((b.start + b.end) / 2),
+        y: yOf(b.dur),
+        tip: b.tip,
+      }));
+      const pathD = s.idx === 0
+        ? pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ')
+        : smoothPath(pts);
+      const dash = s.dashed ? ' stroke-dasharray="5 4"' : '';
+      const sw = s.idx === 0 ? '1.6' : s.idx === 1 ? '2.1' : '2.2';
+      const dots = pts.map((p) =>
+        `<circle class="ye-morph-dot" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${s.idx === 0 ? 2.6 : 3.4}" fill="${s.rowColor}" stroke="var(--as-bg, #f7f4ee)" stroke-width="1.2" data-m-tip="${esc(p.tip)}" data-m-series="${s.idx}"/>`
+      ).join('');
+      return `<g class="ye-morph-series" data-m-svg-series="${s.idx}">
+        <path d="${pathD}" fill="none" stroke="${s.rowColor}" stroke-width="${sw}" stroke-linecap="round"${dash}/>
+        ${dots}
+      </g>`;
+    }).join('');
+
     el.innerHTML = `
       <div class="ye-morph-head">
-        <div class="ye-morph-tabs" role="tablist" aria-label="Pacing state">
-          ${states.map((st, i) => `<button type="button" class="ye-morph-tab" role="tab" data-m-tab="${i}">${esc(st.label)}</button>`).join('')}
+        <div class="ye-morph-head-left">
+          <div class="ye-morph-view-tabs" role="tablist" aria-label="Highlight pacing row">
+            <button type="button" class="ye-morph-tab is-active" role="tab" data-m-focus="all">All stacked</button>
+            ${series.map((s) => `<button type="button" class="ye-morph-tab" role="tab" data-m-focus="${s.idx}">${esc(s.label)}</button>`).join('')}
+          </div>
         </div>
-        <div class="ye-morph-actions">
-          <button type="button" class="ye-morph-play" data-m-play aria-label="Animate transition from even grid to qualitative arch">
-            ${ICON.play}<span data-m-play-lbl>Play morph</span>
-          </button>
-        </div>
+        <button type="button" class="ye-morph-play" data-m-play aria-label="Step through pacing rows from R1 baseline to R2 seeds">
+          ${ICON.play}<span data-m-play-lbl>Play sweep</span>
+        </button>
       </div>
       <div class="ye-morph-stage">
-        <div class="ye-morph-ruler" aria-hidden="true">${rulerTicks.join('')}</div>
-        <div class="ye-morph-track" data-m-track>
-          ${Array.from({ length: MAX_BARS }, (_, i) => `
-            <div class="ye-morph-bar is-hidden" data-m-bar="${i}">
-              <span class="ye-morph-bar-lbl"></span>
-              <span class="ye-morph-bar-sub"></span>
-            </div>
-          `).join('')}
+        <div class="ye-morph-grid-row" style="padding-bottom:0.15rem;">
+          <div class="ye-morph-row-label" style="border-left-color:transparent;"><span class="ye-morph-row-sub">Shared time</span></div>
+          <div class="ye-morph-ruler" aria-hidden="true">${rulerTicks.join('')}</div>
         </div>
-        <div class="ye-morph-guide" data-m-guide></div>
+        ${series.map((s) => `
+          <div class="ye-morph-grid-row is-interactive" data-m-row="${s.idx}" style="--ye-row-c:${s.rowColor};">
+            <div class="ye-morph-row-label">
+              <span class="ye-morph-row-name">${esc(s.label)}</span>
+              <span class="ye-morph-row-sub">${esc(s.shortSub)}</span>
+            </div>
+            <div class="ye-morph-lane">
+              ${s.bars.map((b) => {
+                const dur = Math.max(0.1, b.end - b.start);
+                const cls = `ye-morph-seg${b.isHold ? ' is-hold' : ''}${b.isEmpty ? ' is-empty' : ''}`;
+                const txt = dur >= 1.55 ? `${b.label} · ${fmtDur(dur)}` : (dur >= 0.72 ? b.label : '·');
+                return `<div class="${cls}" style="flex:${dur.toFixed(3)} 1 0;--ye-seg-c:${b.color};" title="${esc(b.tip)}"><span class="ye-morph-seg-txt">${esc(txt)}</span></div>`;
+              }).join('')}
+            </div>
+          </div>
+        `).join('')}
+        <div class="ye-morph-chart-wrap">
+          <div class="ye-morph-chart-head">
+            <span class="ye-morph-chart-title">Shot-duration dynamics (seconds per cut · dashed 1s line = R1 baseline)</span>
+            <div class="ye-morph-legend">
+              ${series.map((s) => `
+                <button type="button" class="ye-morph-leg-btn" data-m-leg="${s.idx}" style="--ye-row-c:${s.rowColor};">
+                  <span class="ye-morph-leg-swatch${s.dashed ? ' is-dashed' : ''}"></span>
+                  <span>${esc(s.label)}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="ye-morph-svg-box">
+            <svg class="ye-morph-svg" viewBox="0 0 ${VW} ${VH}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Line graph comparing flat 1-second R1 shot duration against U-shaped R2 intent, R2a, and R2b duration curves">
+              ${svgGridHTML}
+              ${svgXLabels}
+              ${svgSeriesHTML}
+            </svg>
+            <div class="ye-morph-tip" data-m-tip-box hidden></div>
+          </div>
+        </div>
       </div>
       <div class="ye-morph-foot">
         <span class="ye-morph-note" data-m-note></span>
@@ -3172,98 +3273,118 @@
       </div>
     `;
 
-    const barEls = Array.from(el.querySelectorAll('[data-m-bar]'));
-    const tabEls = Array.from(el.querySelectorAll('[data-m-tab]'));
-    const guideEl = el.querySelector('[data-m-guide]');
     const noteEl = el.querySelector('[data-m-note]');
     const statEl = el.querySelector('[data-m-stat]');
     const jumpEl = el.querySelector('[data-m-jump]');
     const playBtn = el.querySelector('[data-m-play]');
     const playLbl = el.querySelector('[data-m-play-lbl]');
+    const tipBox = el.querySelector('[data-m-tip-box]');
+    const svgBox = el.querySelector('.ye-morph-svg-box');
 
-    const applyState = (idx) => {
-      activeIdx = Math.max(0, Math.min(states.length - 1, idx));
-      const st = states[activeIdx];
-      const bars = resolveBars(st);
-
-      tabEls.forEach((tb, i) => {
-        const on = i === activeIdx;
-        tb.classList.toggle('is-active', on);
-        tb.setAttribute('aria-selected', String(on));
+    const applyFocus = (next) => {
+      focusIdx = next;
+      el.querySelectorAll('[data-m-focus]').forEach((tb) => {
+        const match = (next === null && tb.dataset.mFocus === 'all') || (next !== null && Number(tb.dataset.mFocus) === next);
+        tb.classList.toggle('is-active', match);
+        tb.setAttribute('aria-selected', String(match));
+      });
+      el.querySelectorAll('[data-m-row]').forEach((r) => {
+        const ri = Number(r.dataset.mRow);
+        r.classList.toggle('is-dim', next !== null && ri !== next);
+        r.classList.toggle('is-focus', next !== null && ri === next);
+      });
+      el.querySelectorAll('[data-m-svg-series]').forEach((g) => {
+        const gi = Number(g.dataset.mSvgSeries);
+        g.classList.toggle('is-dim', next !== null && gi !== next);
+      });
+      el.querySelectorAll('[data-m-leg]').forEach((lb) => {
+        const li = Number(lb.dataset.mLeg);
+        lb.classList.toggle('is-dim', next !== null && li !== next);
+        lb.classList.toggle('is-focus', next !== null && li === next);
       });
 
-      const gapPct = 0.35;
-      barEls.forEach((bEl, i) => {
-        const b = bars[i];
-        if (!b) {
-          bEl.classList.add('is-hidden');
-          bEl.style.left = '98%';
-          bEl.style.width = '1%';
-          bEl.style.height = '18%';
-          return;
-        }
-        const leftPct = (b.start / total) * 100;
-        const rawW = ((b.end - b.start) / total) * 100;
-        const widthPct = Math.max(1.2, rawW - gapPct);
-        bEl.classList.remove('is-hidden');
-        bEl.classList.toggle('is-hold', Boolean(b.isHold));
-        bEl.classList.toggle('is-empty', Boolean(b.isEmpty));
-        bEl.classList.toggle('is-tight', Boolean(b.tight));
-        bEl.style.setProperty('--ye-bar-c', b.color);
-        bEl.style.left = `${leftPct.toFixed(3)}%`;
-        bEl.style.width = `${widthPct.toFixed(3)}%`;
-        bEl.style.height = `${Math.max(22, Math.min(100, b.height)).toFixed(1)}%`;
-        bEl.querySelector('.ye-morph-bar-lbl').textContent = b.label;
-        bEl.querySelector('.ye-morph-bar-sub').textContent = b.sub;
-        bEl.title = `${b.label}${b.sub ? ` · ${b.sub}` : ''}`;
-      });
-
-      if (guideEl) {
-        guideEl.innerHTML = (st.zones || [])
-          .map((z) => `<div class="ye-morph-zone" style="flex:${z.span} 1 0">${z.html}</div>`)
-          .join('');
-      }
-      if (noteEl) noteEl.innerHTML = st.note || '';
-      if (statEl) statEl.textContent = st.stat || '';
-      if (jumpEl) {
-        if (st.jumpTarget && st.jumpLabel) {
-          jumpEl.hidden = false;
-          jumpEl.textContent = st.jumpLabel;
-          jumpEl.dataset.target = st.jumpTarget;
-          jumpEl.dataset.pairTab = st.jumpPairTab || '';
-          jumpEl.dataset.pairId = st.jumpPairId || '';
-        } else {
-          jumpEl.hidden = true;
+      if (next === null) {
+        if (noteEl) noteEl.innerHTML = '<strong>Comparison:</strong> R1 stays flat along 1s; both R2a and R2b dip into a crisp U-curve (0.67–1.21s middle, 2–2.62s edges) with zero timestamps written.';
+        if (statEl) statEl.textContent = 'Click any row or legend item to isolate';
+        if (jumpEl) jumpEl.hidden = true;
+      } else {
+        const st = series[next];
+        if (noteEl) noteEl.innerHTML = st.note || '';
+        if (statEl) statEl.textContent = st.stat || '';
+        if (jumpEl) {
+          if (st.jumpTarget && st.jumpLabel) {
+            jumpEl.hidden = false;
+            jumpEl.textContent = st.jumpLabel;
+            jumpEl.dataset.target = st.jumpTarget;
+            jumpEl.dataset.pairId = st.jumpPairId || '';
+          } else {
+            jumpEl.hidden = true;
+          }
         }
       }
     };
 
-    const stopAuto = () => {
-      if (morphTimer) {
-        clearTimeout(morphTimer);
-        morphTimer = null;
+    const stopSweep = () => {
+      if (playTimer) {
+        clearTimeout(playTimer);
+        playTimer = null;
       }
       playBtn?.classList.remove('is-running');
-      if (playLbl) playLbl.textContent = hasMorphed ? 'Replay morph' : 'Play morph';
+      if (playLbl) playLbl.textContent = 'Play sweep';
     };
 
-    tabEls.forEach((tb) => {
+    el.querySelectorAll('[data-m-focus]').forEach((tb) => {
       tb.addEventListener('click', () => {
-        stopAuto();
-        applyState(Number(tb.dataset.mTab));
+        stopSweep();
+        applyFocus(tb.dataset.mFocus === 'all' ? null : Number(tb.dataset.mFocus));
+      });
+    });
+    el.querySelectorAll('[data-m-row]').forEach((r) => {
+      r.addEventListener('click', () => {
+        stopSweep();
+        const ri = Number(r.dataset.mRow);
+        applyFocus(focusIdx === ri ? null : ri);
+      });
+    });
+    el.querySelectorAll('[data-m-leg]').forEach((lb) => {
+      lb.addEventListener('click', () => {
+        stopSweep();
+        const li = Number(lb.dataset.mLeg);
+        applyFocus(focusIdx === li ? null : li);
+      });
+    });
+
+    el.querySelectorAll('[data-m-tip]').forEach((dot) => {
+      dot.addEventListener('mouseenter', () => {
+        if (!tipBox || !svgBox) return;
+        const dr = dot.getBoundingClientRect();
+        const br = svgBox.getBoundingClientRect();
+        tipBox.textContent = dot.dataset.mTip || '';
+        tipBox.style.left = `${((dr.left + dr.width / 2) - br.left).toFixed(1)}px`;
+        tipBox.style.top = `${(dr.top - br.top).toFixed(1)}px`;
+        tipBox.hidden = false;
+      });
+      dot.addEventListener('mouseleave', () => {
+        if (tipBox) tipBox.hidden = true;
       });
     });
 
     playBtn?.addEventListener('click', () => {
-      stopAuto();
+      stopSweep();
       playBtn.classList.add('is-running');
-      if (playLbl) playLbl.textContent = 'Morphing…';
-      applyState(0);
-      morphTimer = setTimeout(() => {
-        applyState(1);
-        hasMorphed = true;
-        morphTimer = setTimeout(stopAuto, 820);
-      }, 360);
+      if (playLbl) playLbl.textContent = 'Sweeping…';
+      let step = 0;
+      const runStep = () => {
+        if (step < series.length) {
+          applyFocus(step);
+          step++;
+          playTimer = setTimeout(runStep, 1100);
+        } else {
+          applyFocus(null);
+          stopSweep();
+        }
+      };
+      runStep();
     });
 
     jumpEl?.addEventListener('click', () => {
@@ -3275,16 +3396,19 @@
       target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
 
-    applyState(0);
+    applyFocus(null);
   }
 
   document.querySelectorAll('[data-ye-morph]').forEach(mountPacingMorph);
 
   /* =========================================================================
    * Interactive Prompt Dissector ([data-ye-dissector])
-   * Pulls the exact verbatim prompt from runs[sourceRunId] (zero duplication),
-   * highlights pillars + key cues, and switches across 3 lenses:
-   *   Why written | Auteur bridge | Guess -> Result (spoiler-safe default)
+   * Pulls exact verbatim prompt from runs[sourceRunId] (zero duplication):
+   *   - Left-aligned text (blocks Quarto <figure> center inheritance)
+   *   - Auto key:value layout for [AESTHETIC]
+   *   - Collapsible Macro-Blocks with cue counts
+   *   - Non-clickable emphasis[] highlights distinct from clickable cue chips
+   *   - Sticky right inspector with fixed TOP < n / total > pager
    * ========================================================================= */
   function mountPromptDissector(el) {
     const key = el.dataset.yeDissector;
@@ -3304,8 +3428,8 @@
 
     const blocks = Array.isArray(cfg.blocks) ? cfg.blocks : [];
     const cues = Array.isArray(cfg.cues) ? cfg.cues : [];
+    const emphases = Array.isArray(cfg.emphasis) ? cfg.emphasis : [];
 
-    // Parse verbatim prompt into [TAG] sections preserving exact wording
     const parsedBlocks = [];
     const tagRe = /^\[([A-Z]+)\]\s*\n?/gm;
     const matches = Array.from(rawPrompt.matchAll(tagRe));
@@ -3315,10 +3439,11 @@
       const end = i + 1 < matches.length ? matches[i + 1].index : rawPrompt.length;
       const body = rawPrompt.slice(start, end).trimEnd();
       const meta = blocks.find((b) => b.tag === tag) || { id: tag.toLowerCase(), tag, title: tag };
-      parsedBlocks.push({ ...meta, body });
+      const kvLines = body.split('\n').map((l) => l.trim()).filter(Boolean);
+      const isKV = kvLines.length >= 2 && kvLines.every((l) => /^[A-Za-z][A-Za-z0-9 &./-]{1,22}:\s+/.test(l));
+      parsedBlocks.push({ ...meta, body, isKV });
     });
 
-    // Build flat ordered navigation list (blocks + their inline cues in order)
     const items = [];
     const itemMap = new Map();
     parsedBlocks.forEach((b) => {
@@ -3332,9 +3457,10 @@
       });
     });
 
-    let activeLens = 'why'; // 'why' | 'auteur' | 'guess'
-    let revealed = false; // spoiler-safe default for Guess -> Result
+    let activeLens = 'why';
+    let revealed = false;
     let activeId = cfg.defaultItem || items[0]?.id || '';
+    const collapsedSet = new Set();
 
     const bridgeChipClass = (status) => {
       const s = String(status || '').toLowerCase();
@@ -3344,23 +3470,63 @@
       return 'is-flattened';
     };
 
-    const renderHighlightedText = (block) => {
-      const bCues = cues.filter((c) => c.blockId === block.id && c.match && block.body.includes(c.match));
-      if (!bCues.length) return esc(block.body);
-      const ranges = bCues
-        .map((c) => ({ cue: c, start: block.body.indexOf(c.match), end: block.body.indexOf(c.match) + c.match.length }))
-        .sort((a, b) => a.start - b.start);
+    const renderRichSegment = (text, blockId) => {
+      const tokens = [];
+      cues.filter((c) => c.blockId === blockId && c.match).forEach((c) => {
+        const pos = text.indexOf(c.match);
+        if (pos >= 0) tokens.push({ kind: 'cue', cue: c, start: pos, end: pos + c.match.length, prio: 2 });
+      });
+      emphases.forEach((phrase) => {
+        if (!phrase) return;
+        const pos = text.indexOf(phrase);
+        if (pos >= 0) tokens.push({ kind: 'emph', start: pos, end: pos + phrase.length, prio: 1 });
+      });
+      if (!tokens.length) return esc(text);
+
+      tokens.sort((a, b) => (b.prio - a.prio) || (a.start - b.start));
+      const kept = [];
+      tokens.forEach((tk) => {
+        if (!kept.some((k) => tk.start < k.end && tk.end > k.start)) kept.push(tk);
+      });
+      kept.sort((a, b) => a.start - b.start);
 
       let out = '';
       let cursor = 0;
-      ranges.forEach((r) => {
-        if (r.start < cursor) return;
-        out += esc(block.body.slice(cursor, r.start));
-        out += `<button type="button" class="ye-dis-cue" data-dis-cue="${esc(r.cue.id)}" title="${esc(r.cue.shortLabel || r.cue.title)}">${esc(r.cue.match)}</button>`;
-        cursor = r.end;
+      kept.forEach((tk) => {
+        out += esc(text.slice(cursor, tk.start));
+        const slice = esc(text.slice(tk.start, tk.end));
+        if (tk.kind === 'cue') {
+          out += `<button type="button" class="ye-dis-cue" data-dis-cue="${esc(tk.cue.id)}" title="${esc(tk.cue.shortLabel || tk.cue.title)}">${slice}</button>`;
+        } else {
+          out += `<span class="ye-dis-emph">${slice}</span>`;
+        }
+        cursor = tk.end;
       });
-      out += esc(block.body.slice(cursor));
+      out += esc(text.slice(cursor));
       return out;
+    };
+
+    const renderBlockBody = (b) => {
+      if (b.isKV) {
+        const rows = b.body.split('\n').map((l) => l.trim()).filter(Boolean);
+        return `<div class="ye-dis-kv-list">${rows.map((line) => {
+          const m = line.match(/^([^:]+):\s*(.*)$/);
+          if (!m) return `<div class="ye-dis-block-text">${renderRichSegment(line, b.id)}</div>`;
+          const k = m[1], v = m[2];
+          const fullLineCue = cues.find((c) => c.blockId === b.id && c.match === line);
+          if (fullLineCue) {
+            return `<div class="ye-dis-kv-row">
+              <span class="ye-dis-kv-key">${esc(k)}</span>
+              <span class="ye-dis-kv-val"><button type="button" class="ye-dis-cue" data-dis-cue="${esc(fullLineCue.id)}" title="${esc(fullLineCue.shortLabel || fullLineCue.title)}">${esc(v)}</button></span>
+            </div>`;
+          }
+          return `<div class="ye-dis-kv-row">
+            <span class="ye-dis-kv-key">${esc(k)}</span>
+            <span class="ye-dis-kv-val">${renderRichSegment(v, b.id)}</span>
+          </div>`;
+        }).join('')}</div>`;
+      }
+      return `<div class="ye-dis-block-text">${renderRichSegment(b.body, b.id)}</div>`;
     };
 
     el.innerHTML = `
@@ -3369,7 +3535,7 @@
           <span class="ye-badge-id">${esc(cfg.idLabel || key)}</span>
           <span class="ye-badge-lvl">${esc(cfg.levelLabel || '')}</span>
           <span class="ye-dis-title">${esc(cfg.title || 'Verbatim Prompt Anatomy')}</span>
-          <span class="ye-dis-hint">Click any pillar or underlined cue</span>
+          <span class="ye-dis-hint">Click any pillar or highlighted cue</span>
         </div>
         <div class="ye-dis-lenses" role="tablist" aria-label="Inspector lens">
           <button type="button" class="ye-dis-lens-btn" role="tab" data-dis-lens="why">Why written</button>
@@ -3379,18 +3545,30 @@
       </div>
       <div class="ye-dis-body">
         <div class="ye-dis-prompt-col">
-          ${parsedBlocks.map((b) => `
-            <div class="ye-dis-block" data-dis-block-wrap="${esc(b.id)}">
-              <button type="button" class="ye-dis-block-head" data-dis-block="${esc(b.id)}">
-                <span class="ye-dis-block-tag">${esc(b.tag)}</span>
-                <span class="ye-dis-bridge-chip ${bridgeChipClass(b.bridge?.status)}" data-dis-chip hidden>${esc(b.bridge?.status || '')}</span>
-              </button>
-              <div class="ye-dis-block-text">${renderHighlightedText(b)}</div>
-            </div>
-          `).join('')}
+          ${parsedBlocks.map((b) => {
+            const cCount = cues.filter((c) => c.blockId === b.id).length;
+            return `
+              <div class="ye-dis-block" data-dis-block-wrap="${esc(b.id)}">
+                <div class="ye-dis-block-bar">
+                  <button type="button" class="ye-dis-block-head" data-dis-block="${esc(b.id)}">
+                    <span class="ye-dis-block-tag">${esc(b.tag)}</span>
+                    ${cCount ? `<span class="ye-dis-block-meta">${cCount} ${cCount === 1 ? 'cue' : 'cues'}</span>` : ''}
+                    <span class="ye-dis-bridge-chip ${bridgeChipClass(b.bridge?.status)}" data-dis-chip hidden>${esc(b.bridge?.status || '')}</span>
+                  </button>
+                  <button type="button" class="ye-dis-collapse-btn" data-dis-toggle="${esc(b.id)}" aria-label="Collapse or expand ${esc(b.tag)}" aria-expanded="true">
+                    ${ICON.chevron}
+                  </button>
+                </div>
+                <div class="ye-dis-block-body">${renderBlockBody(b)}</div>
+              </div>
+            `;
+          }).join('')}
           <div class="ye-dis-prompt-foot">
-            <span>Exact verbatim text sent to the generator (${parsedBlocks.length} pillars · ${cues.length} annotated cues).</span>
-            <button type="button" class="ye-btn" data-dis-copy>${ICON.copy}<span>Copy prompt</span></button>
+            <span>Exact verbatim prompt (${parsedBlocks.length} pillars · ${cues.length} cues). Dotted text marks key phrases.</span>
+            <div class="ye-dis-foot-actions">
+              <button type="button" class="ye-btn" data-dis-toggle-all>Collapse all</button>
+              <button type="button" class="ye-btn" data-dis-copy>${ICON.copy}<span>Copy prompt</span></button>
+            </div>
           </div>
         </div>
         <div class="ye-dis-inspector" data-dis-inspector></div>
@@ -3400,6 +3578,20 @@
     const inspEl = el.querySelector('[data-dis-inspector]');
     const lensBtns = Array.from(el.querySelectorAll('[data-dis-lens]'));
     const copyBtn = el.querySelector('[data-dis-copy]');
+    const toggleAllBtn = el.querySelector('[data-dis-toggle-all]');
+
+    const syncCollapseDOM = () => {
+      parsedBlocks.forEach((b) => {
+        const w = el.querySelector(`[data-dis-block-wrap="${b.id}"]`);
+        const btn = el.querySelector(`[data-dis-toggle="${b.id}"]`);
+        const isCol = collapsedSet.has(b.id);
+        w?.classList.toggle('is-collapsed', isCol);
+        btn?.setAttribute('aria-expanded', String(!isCol));
+      });
+      if (toggleAllBtn) {
+        toggleAllBtn.textContent = collapsedSet.size === parsedBlocks.length ? 'Expand all' : 'Collapse all';
+      }
+    };
 
     const renderRangeDial = (dial) => {
       if (!dial) return '';
@@ -3429,11 +3621,14 @@
     const renderInspector = () => {
       const entry = itemMap.get(activeId) || items[0];
       if (!entry || !inspEl) return;
+      if (collapsedSet.has(entry.blockId)) {
+        collapsedSet.delete(entry.blockId);
+        syncCollapseDOM();
+      }
       const d = entry.data;
       const parentBlock = parsedBlocks.find((b) => b.id === entry.blockId);
       const posIdx = items.findIndex((it) => it.id === entry.id);
 
-      // Update active states in prompt column & lens tabs
       lensBtns.forEach((btn) => {
         const on = btn.dataset.disLens === activeLens;
         btn.classList.toggle('is-active', on);
@@ -3460,12 +3655,12 @@
         lensBodyHTML = `
           <div class="ye-dis-insp-title">${esc(d.title || d.tag)}</div>
           <p class="ye-dis-insp-copy">${d.why || ''}</p>
-          ${d.vsR1 ? `<p class="ye-dis-insp-sub"><strong>Compared to R1:</strong> ${d.vsR1}</p>` : ''}
+          ${d.vsR1 ? `<div class="ye-dis-vs-box"><strong>Compared to R1:</strong> ${d.vsR1}</div>` : ''}
         `;
       } else if (activeLens === 'auteur') {
         const br = d.bridge || parentBlock?.bridge || {};
         lensBodyHTML = `
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-top:0.1rem;">
+          <div class="ye-dis-insp-title-row">
             <div class="ye-dis-insp-title" style="margin:0;">${esc(d.title || d.tag)}</div>
             ${br.status ? `<span class="ye-dis-bridge-chip ${bridgeChipClass(br.status)}">${esc(br.status)}</span>` : ''}
           </div>
@@ -3504,25 +3699,23 @@
         : '';
 
       const jumpHTML = (revealed || activeLens !== 'guess') && d.jumpTarget
-        ? `<button type="button" class="ye-grid-jump" data-dis-jump>${esc(d.jumpLabel || 'Jump to evidence')}</button>`
-        : '<span></span>';
+        ? `<div class="ye-dis-jump-row"><button type="button" class="ye-grid-jump" data-dis-jump>${esc(d.jumpLabel || 'Jump to evidence')}</button></div>`
+        : '';
 
       inspEl.innerHTML = `
-        <div class="ye-dis-insp-fade">
-          <div class="ye-dis-kicker-row">
-            <span class="ye-dis-kicker">${esc(kickerText)}</span>
-          </div>
-          ${lensBodyHTML}
-        </div>
-        ${cuePillsHTML}
-        <div class="ye-dis-insp-foot">
-          ${jumpHTML}
+        <div class="ye-dis-insp-top">
+          <span class="ye-dis-kicker">${esc(kickerText)}</span>
           <div class="ye-dis-pager">
             <button type="button" class="ye-dis-pager-btn" data-dis-prev aria-label="Previous note">←</button>
             <span>${posIdx + 1} / ${items.length}</span>
             <button type="button" class="ye-dis-pager-btn" data-dis-next aria-label="Next note">→</button>
           </div>
         </div>
+        <div class="ye-dis-insp-fade">
+          ${lensBodyHTML}
+        </div>
+        ${jumpHTML}
+        ${cuePillsHTML}
       `;
 
       inspEl.querySelectorAll('[data-dis-rev]').forEach((rb) => {
@@ -3538,18 +3731,15 @@
         });
       });
       inspEl.querySelector('[data-dis-prev]')?.addEventListener('click', () => {
-        const nextIdx = (posIdx - 1 + items.length) % items.length;
-        activeId = items[nextIdx].id;
+        activeId = items[(posIdx - 1 + items.length) % items.length].id;
         renderInspector();
       });
       inspEl.querySelector('[data-dis-next]')?.addEventListener('click', () => {
-        const nextIdx = (posIdx + 1) % items.length;
-        activeId = items[nextIdx].id;
+        activeId = items[(posIdx + 1) % items.length].id;
         renderInspector();
       });
       inspEl.querySelector('[data-dis-jump]')?.addEventListener('click', () => {
-        const target = document.querySelector(d.jumpTarget);
-        target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        document.querySelector(d.jumpTarget)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       });
     };
 
@@ -3567,6 +3757,21 @@
       });
     });
 
+    el.querySelectorAll('[data-dis-toggle]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const bid = btn.dataset.disToggle;
+        if (collapsedSet.has(bid)) collapsedSet.delete(bid);
+        else collapsedSet.add(bid);
+        syncCollapseDOM();
+      });
+    });
+
+    toggleAllBtn?.addEventListener('click', () => {
+      if (collapsedSet.size === parsedBlocks.length) collapsedSet.clear();
+      else parsedBlocks.forEach((b) => collapsedSet.add(b.id));
+      syncCollapseDOM();
+    });
+
     el.querySelectorAll('[data-dis-cue]').forEach((btn) => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -3582,6 +3787,7 @@
       }).catch(() => {});
     });
 
+    syncCollapseDOM();
     renderInspector();
   }
 

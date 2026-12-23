@@ -31,7 +31,7 @@ include-in-header:
   <div><span class="study-meta-label">Platform</span><span class="study-meta-val">eachlabs.ai <em>(free credits)</em></span></div>
   <div><span class="study-meta-label">Video generator</span><span class="study-meta-val">HappyWan <em>(<code>TBD</code>)</em></span></div>
   <div><span class="study-meta-label">Evaluation</span><span class="study-meta-val">Gemini Helium + human review</span></div>
-  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Draft in progress · Rev 0.33</span></div>
+  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Draft in progress · Rev 0.34</span></div>
 </div>
 <p class="study-disclosure"><strong>Disclosure &amp; funding:</strong> All video generations in this study are run through <strong>eachlabs.ai</strong> using free credits provided courtesy of eachlabs.ai, on <strong>HappyWan</strong> (<span class="math inline">\(n = 1\)</span> per run, without rerolls or cherry-picking). I am not paid to conduct or publish this study. Every observation, opinion, and conclusion here is strictly my own and does not reflect the views of eachlabs.ai or any other company. This draft was co-written with <strong>Gemini Helium</strong>, which also assists with structured evaluation alongside my own human review. This is a non-normative observational study and does not alter the <strong>Auteur Script <code>v0.4.0</code></strong> specification.</p>
 ```
@@ -576,7 +576,7 @@ That leaves a crisp reason to step up to $R_2$ — *not* because $R_1$ failed, b
 
 $R_1$ showed what a single paragraph can already hold — likeness, wardrobe swap, and musical mood — yet its timing fell flat into ten identical $1\,\text{s}$ cuts and five repeating **Wide $\to$ Tight** pairs. Rather than jumping straight to stopwatch timestamps or a written shot list, $R_2$ tests a gentler shift on a completely different world (a foggy morning ferry crossing along a Norwegian fjord): **can naming *where* to hold and *where* to accelerate bend that flat metronome?**
 
-To picture that shift before inspecting the prompt itself, press **Play morph** inside @fig-r2-morph. It starts on $R_1$'s rigid $10 \times 1\,\text{s}$ grid and reshapes it into $R_2$'s qualitative intent — an extended opening hold, a brisk middle cluster, and an unhurried final exhale — written entirely in words with **zero timestamps**. Once you are ready to compare the guess against footage, the **Actual A** and **Actual B** tabs snap those bars directly onto both generated seeds.
+To picture that shift before inspecting the prompt itself, read all four timelines stacked on one shared $0\text{–}10\,\text{s}$ ruler inside @fig-r2-morph, with a **shot-duration dynamics** line graph directly underneath. $R_1$ sits completely flat along the dashed $1\,\text{s}$ reference line, while $R_2$'s qualitative intent bends into a deep U-curve — an extended opening hold, a brisk middle cluster, and an unhurried final exhale — written entirely in words with **zero timestamps** ([boundaries, not handcuffs]{term="boundaries_not_handcuffs"}). Press **Play sweep** (or click any row or legend item) to isolate each curve from baseline to both generated seeds.
 
 ::: {.study-outset}
 ::: {#fig-r2-morph}
@@ -584,10 +584,10 @@ To picture that shift before inspecting the prompt itself, press **Play morph** 
 <div class="ye-morph"
      data-ye-morph="R2"
      role="region"
-     aria-label="Animated pacing shift from R1 uniform 1-second grid to R2 qualitative arch and actual R2a/R2b cut widths"></div>
+     aria-label="Stacked pacing comparison and duration dynamics line graph across R1 grid, R2 intent, R2a, and R2b"></div>
 ```
 
-$R_1$ uniform grid morphed into $R_2$ qualitative pacing intent.
+Stacked pacing comparison and shot-duration dynamics ($R_1$ vs. $R_2$ intent, $R_{2a}$, $R_{2b}$).
 :::
 
 <script type="application/json" data-ye-morph-data="R2">
@@ -669,7 +669,7 @@ $R_1$ uniform grid morphed into $R_2$ qualitative pacing intent.
 
 ##### Translating Auteur Script to an $L_1$ prompt
 
-Moving from plain prose into structured pillars also connects directly back to **Auteur Script `v0.4.0`** — though $R_2$ deliberately adapts that grammar for rapid delegation rather than writing a full scene script. Familiar headings return (`[INTENT]`, `[AESTHETIC]`, `[EXECUTION]`), yet their jobs shift: a new `[CHARACTERS]` pillar splits out cast identity and wardrobe replacement, `[AESTHETIC]` expands into nine fields (adding `Shot Count`, qualitative `Pacing`, and `Optional V.O.`), and `[EXECUTION]` flattens into one prose micro-arc instead of `->`-chained Macro-State lines. Still absent are shot-list bullets, `[EMOTION]` chains, separate pools, timestamps, and aspect-ratio numbers.
+Moving from plain prose into structured pillars also connects directly back to **Auteur Script `v0.4.0`** — though $R_2$ deliberately adapts [the 3 core pillars]{term="core_pillars"} for rapid delegation rather than writing a full scene script. Familiar [Macro-Blocks]{term="macro_block"} return (`[INTENT]`, `[AESTHETIC]`, `[EXECUTION]`), yet their jobs shift: a new `[CHARACTERS]` pillar splits out `@image1` [reference binding]{term="reference_binding"} and wardrobe replacement, `[AESTHETIC]` expands into nine fields (adding `Shot Count`, qualitative `Pacing`, and `Optional V.O.`), and `[EXECUTION]` flattens into one prose micro-arc instead of [Macro-State]{term="macro_state"} lines using the `->` [chaining operator]{term="chaining_operator"}. Still absent are shot-list bullets, `[EMOTION]` chains, separate pools, timestamps, and aspect-ratio numbers.
 
 Before reading the footage, use @fig-r2-prompt to walk through the **exact verbatim $R_2$ prompt**:
 
@@ -696,6 +696,17 @@ Annotated verbatim $R_2$ prompt across rationale, Auteur Script bridge, and pre-
   "levelLabel": "L1 · Pillar Brief",
   "title": "Verbatim Prompt Anatomy",
   "defaultItem": "shot_count",
+  "emphasis": [
+    "no on-screen text, subtitles, or watermarks",
+    "exact face, curly salt-and-pepper hair, trimmed beard, age, build, and tortoiseshell glasses",
+    "Keep his face clearly readable in key close-ups",
+    "vast negative space",
+    "three-act micro-arc",
+    "extended breath-like hold",
+    "brief kinetic middle sequence",
+    "unhurried stillness",
+    "text or logos"
+  ],
   "stillAbsent": "Macro-State lines, -> Sub-State chains, shot-list bullets, explicit [EMOTION] tags, separate landmark/outfit pools, and timestamps.",
   "blocks": [
     {
@@ -1152,7 +1163,7 @@ Having two untouched seeds from one verbatim $L_1$ prompt exposes the split betw
 
 :::
 
-Look first at likeness and wardrobe in @fig-r2-bleed. In $R_1$, a warm tropical beach replaced FIONA's oatmeal cardigan effortlessly. In $R_2$, cold coastal layers match the visual weight of ROBERT's studio portrait far more closely — and **both seeds kept the exact studio collar stack tucked straight beneath the new waterproof shell**. In $R_{2a}$ #7, you can read all three reference layers in inside-out portrait order under the red parka (charcoal shirt, dark navy knit, tan lapel); in $R_{2b}$ #7, the exact same stack peeks through beneath the dark navy shell. One broad line — *"replace his studio clothing naturally with maritime foul-weather layers"* — swapped the outer coat while leaving the neckline anchored to the reference photo.
+Look first at likeness and wardrobe in @fig-r2-bleed. In $R_1$, a warm tropical beach replaced FIONA's oatmeal cardigan effortlessly. In $R_2$, cold coastal layers match the visual weight of ROBERT's studio portrait far more closely — and **both seeds kept the exact studio collar stack tucked straight beneath the new waterproof shell**. In $R_{2a}$ #7, you can read all three reference layers in inside-out portrait order under the red parka (charcoal shirt, dark navy knit, tan lapel); in $R_{2b}$ #7, the exact same stack peeks through beneath the dark navy shell. One broad line — *"replace his studio clothing naturally with maritime foul-weather layers"* — swapped the outer coat while carrying the neckline straight through as unremoved [physical baggage]{term="physical_baggage"} from the reference photo.
 
 ::: {.study-outset}
 ::: {#fig-r2-bleed}
@@ -1340,6 +1351,7 @@ On $R_1$, both PySceneDetect (`detect-content` and `detect-adaptive`) and raw `f
 
 | Date | Revision | Summary |
 |---|---|---|
+| **2026-12-23** | **Rev 0.34** | Upgraded **`@fig-r2-morph`** into a stacked 4-row comparison paired with an interactive SVG **shot-duration dynamics** line graph (flat `1s` baseline vs. U-shaped `R2` intent, `R2a`, and `R2b` curves with hover tooltips and **`Play sweep`**). Fixed Quarto `<figure>` `text-align: center` leak inside both **`@fig-r2-morph`** and **`@fig-r2-prompt`**, rendered `[AESTHETIC]` as structured `KEY : VALUE` rows, added subtle dotted emphasis on key phrases, made Macro-Blocks collapsible (`Collapse all` / `Expand all`), moved the `< n / 10 >` pager to the fixed top bar of the sticky inspector, and linked existing Auteur Script glossary popovers across `R2` prose. |
 | **2026-12-23** | **Rev 0.33** | Standardized prose readability typography across the entire study (366 inline code spans cleaned): moved run identifiers ($R_1$–$R_{20}$, $R_{2a}$, $R_{2b}$) to LaTeX math alongside $L_0$–$L_4$, $H_1$–$H_6$, and $\text{RQ}_1$–$\text{RQ}_4$; removed pill boxes from shot references (`#1`, `#7`), cast names, UI labels, and plate names; reserved inline `` `code` `` strictly for literal script/prompt syntax, controls, versions, filenames, timecodes, and CLI commands. |
 | **2026-12-23** | **Rev 0.32** | Added pre-generation setup and Auteur Script `v0.4.0` → $L_1$ bridge ahead of **`Media 2`**: an animated **`R1` grid → `R2` qualitative pacing morph** (`@fig-r2-morph`, toggling straight to `Actual A` / `Actual B` widths) and an interactive **Prompt Dissector** (`@fig-r2-prompt`, pulling verbatim text directly from `R2a` JSON across **`Why written` | `Auteur bridge` | `Guess → Result`** with spoiler-safe pre-run predictions and a built-in `7–8–9` shot-count range dial). Synced metadata status line to `Rev 0.32`. |
 | **2026-12-23** | **Rev 0.31** | Synced **`Media 2`** and **`Figure 5`** two-way on **`Compare | Seed A | Seed B`**: selecting `Seed A` or `Seed B` isolates that seed's full two-track timeline; `Compare` switches to compact color-coded `Place` micro-strips above slim proportional cut-timing bars (dots on narrow zones) with an optional default-closed `2-up` synced mini video preview. Cleaned `R2b` `mediaLabel` to `Media 2`. |

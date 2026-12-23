@@ -2,7 +2,7 @@
 
 This internal maintainer document is the single source of truth for the bespoke components, configuration flags, layout conventions, and Quarto gotchas used in `research/studies/when-you-stop-writing-the-script.qmd` (`assets/you-everywhere.css` + `assets/you-everywhere.js`).
 
-> **Scope note:** This is an internal maintainer guide (alongside `docs/layout-and-design.md` and `docs/auteur-card-guide.md`), outside `_quarto.yml`'s public site build. The study itself is currently a **draft in progress** (`Rev 0.33`) — not yet wired into `_quarto.yml`, `research/overview.qmd`, or `CHANGELOG.md` — and does not alter **Auteur Script `v0.4.0`** or **Website `v1.1.0`**.
+> **Scope note:** This is an internal maintainer guide (alongside `docs/layout-and-design.md` and `docs/auteur-card-guide.md`), outside `_quarto.yml`'s public site build. The study itself is currently a **draft in progress** (`Rev 0.34`) — not yet wired into `_quarto.yml`, `research/overview.qmd`, or `CHANGELOG.md` — and does not alter **Auteur Script `v0.4.0`** or **Website `v1.1.0`**.
 
 ---
 
@@ -180,14 +180,14 @@ Designed for **`R2` (`R2a`/`R2b`)** and reusable for twin pairs (`R4`↔`R6`, `R
 
 Two reusable pre-generation monograph plates designed to introduce a run's intent, Auteur Script mapping, and educated guesses *before* showing footage (zero prompt duplication — both read straight from the run's inline `data-ye-data` JSON):
 
-- **Pacing Morph (`data-ye-morph` + `data-ye-morph-data`):**
-  - Animates 10 absolutely positioned CSS bars across named states (`R1 grid` → `R2 intent` → `Actual A` → `Actual B`), transitioning `left`, `width`, `height`, and `opacity` smoothly when clicking **`Play morph`** or any state tab (respects `prefers-reduced-motion`).
+- **Stacked Pacing Comparison & Duration Dynamics (`data-ye-morph` + `data-ye-morph-data`, `Rev 0.34`):**
+  - Renders all states stacked vertically on one shared `0–10s` ruler (`R1 grid`, `R2 intent`, `Actual A`, `Actual B`) plus an aligned inline SVG **shot-duration dynamics** line graph plotting seconds per cut (dashed `1s` reference line vs. U-shaped `R2` curves) with hover tooltips, click-to-isolate rows/legend pills, and **`Play sweep`**.
   - States with `"runId": "R2a"` pull exact shot start/end widths, shot sizes, and pair colors directly from `runs[runId]`.
   - Optional `jumpTarget` + `jumpPairId` + `jumpLabel` links straight into `Media 2` (`Seed A` / `Seed B`) via `pairApis.get(id).showAndSeek(id, 0)`.
-- **Interactive Prompt Dissector (`data-ye-dissector` + `data-ye-dissector-data`):**
-  - Splits `runs[sourceRunId].prompts[0].text` into clickable `[TAG]` pillar blocks and wraps exact substring matches (`cues[].match`) into inline highlight buttons.
-  - Sticky right inspector with **3 underline lenses**: **`Why written`** (rationale vs. prior run), **`Auteur bridge`** (`Kept` / `Split out` / `Expanded` / `Flattened` side-by-side `v0.4.0` → prompt table — remember to use compiled `.html` URLs in `docHref`, since raw JSON bypasses Pandoc link rewriting!), and **`Guess → Result`** (defaults **spoiler-safe** to `Pre-run guess`, flips cleanly to `Reveal R2a / R2b` outcome cards).
-  - Supports an optional built-in `rangeDial` (`values`, `caps`, `hits`) on open-range cues like `7–9 shots`. Uses `<div>` (not `<h6>`) for the inspector title so it never pollutes Quarto's outline.
+- **Interactive Prompt Dissector (`data-ye-dissector` + `data-ye-dissector-data`, `Rev 0.34`):**
+  - Explicitly overrides Quarto `<figure>` `text-align: center` inheritance (`text-align: left` across both prompt and inspector columns).
+  - Splits `runs[sourceRunId].prompts[0].text` into **collapsible** `[TAG]` Macro-Block sections (`Collapse all` / `Expand all`), auto-renders `[AESTHETIC]` `Key: value` lines as crisp 2-column rows, wraps `cues[].match` into clickable highlight buttons, and styles non-clickable `emphasis[]` phrases with subtle bold dotted underlines.
+  - Sticky right inspector places the **`← n / total →`** pager inside a **fixed top bar** (never shifted by note length) above **3 underline lenses**: **`Why written`**, **`Auteur bridge`** (`Kept` / `Split out` / `Expanded` / `Flattened`, compiled `.html` URLs in `docHref`), and spoiler-safe **`Guess → Result`** (`Pre-run guess` → `Reveal R2a / R2b`, plus optional `rangeDial`). Uses `<div>` (not `<h6>`) for the inspector title.
 
 ---
 
