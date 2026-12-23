@@ -10,14 +10,40 @@
         "wardrobeMeta": "4/4 outer looks hit · order exact top-to-bottom (W1 → W2 → W3 → W4)",
         "rolesNote": "All 8 generic [EXECUTION] slots fired in exact listed order. Location order shuffled from the pool; wardrobe order marched top-to-bottom with lateral denim/tank drift.",
         "orderComparison": [
-          { "label": "Location pool order", "value": "L1 → L4 → L2 → L5 → L3", "state": "Shuffled", "tone": "drift" },
-          { "label": "Wardrobe pool order", "value": "W1 → W2 → W3 → W4", "state": "Top-to-bottom", "tone": "hit" }
+          {
+            "label": "Location pool order",
+            "value": "L1 → L4 → L2 → L5 → L3",
+            "state": "Shuffled",
+            "tone": "drift"
+          },
+          {
+            "label": "Wardrobe pool order",
+            "value": "W1 → W2 → W3 → W4",
+            "state": "Top-to-bottom",
+            "tone": "hit"
+          }
         ],
         "summary": [
-          { "label": "Location pool", "value": "5/5 hit", "tone": "hit" },
-          { "label": "Wardrobe outer", "value": "4/4 hit", "tone": "hit" },
-          { "label": "Inner / cross-pool", "value": "Lateral drift", "tone": "drift" },
-          { "label": "Navy tee bleed", "value": "0%", "tone": "clean" }
+          {
+            "label": "Location pool",
+            "value": "5/5 hit",
+            "tone": "hit"
+          },
+          {
+            "label": "Wardrobe outer",
+            "value": "4/4 hit",
+            "tone": "hit"
+          },
+          {
+            "label": "Inner / cross-pool",
+            "value": "Lateral drift",
+            "tone": "drift"
+          },
+          {
+            "label": "Navy tee bleed",
+            "value": "0%",
+            "tone": "clean"
+          }
         ],
         "locations": [
           {
@@ -28,7 +54,8 @@
             "time": 1.95,
             "img": "assets/you-everywhere/r3a-shot2-pier.jpg",
             "alt": "R3a Shot 2 weathered timber pier extending into turquoise glacial water",
-            "note": "Exact pier geometry above calm turquoise lake."
+            "note": "Exact pier geometry above calm turquoise lake.",
+            "short": "Timber pier"
           },
           {
             "id": "L2",
@@ -38,7 +65,8 @@
             "time": 3.95,
             "img": "assets/you-everywhere/r3a-shot4-meadow.jpg",
             "alt": "R3a Shot 4 sunlit meadow filled with yellow and purple wildflowers",
-            "note": "Both yellow and purple blossoms appear clearly around Rosa."
+            "note": "Both yellow and purple blossoms appear clearly around Rosa.",
+            "short": "Wildflower meadow"
           },
           {
             "id": "L3",
@@ -48,7 +76,8 @@
             "time": 6.08,
             "img": "assets/you-everywhere/r3a-shot6-ridge.jpg",
             "alt": "R3a Shot 6 aerial view of gravel ridge trail above turquoise lake and snow peaks",
-            "note": "Aerial push tracks the gravel ridge; reused at #7 overlook."
+            "note": "Aerial push tracks the gravel ridge; reused at #7 overlook.",
+            "short": "Ridge trail"
           },
           {
             "id": "L4",
@@ -58,17 +87,19 @@
             "time": 2.95,
             "img": "assets/you-everywhere/r3a-shot3-water.jpg",
             "alt": "R3a Shot 3 close-up of fingertips skimming clear rocky lakeshore ripples",
-            "note": "Crisp submerged stones catching sunlight under fingertips."
+            "note": "Crisp submerged stones catching sunlight under fingertips.",
+            "short": "Rocky lakeshore"
           },
           {
             "id": "L5",
             "prompt": "Open wooden footbridge suspended above a sparkling rushing mountain brook",
             "status": "Hit",
             "shotLabel": "#5 · 4.54–5.50s",
-            "time": 5.00,
+            "time": 5,
             "img": "assets/you-everywhere/r3a-shot5-bridge.jpg",
             "alt": "R3a Shot 5 open wooden footbridge above rushing alpine rapids",
-            "note": "Timber post frames Rosa beside bright whitewater rapids."
+            "note": "Timber post frames Rosa beside bright whitewater rapids.",
+            "short": "Footbridge"
           }
         ],
         "wardrobe": [
@@ -80,7 +111,8 @@
             "time": 1.95,
             "img": "assets/you-everywhere/r3a-shot2-pier.jpg",
             "alt": "R3a Shot 2 Rosa in coral-pink zip shell and light-wash denim from behind",
-            "note": "Coral shell hits; rear angle hides white tank while borrowing light-wash denim from W2."
+            "note": "Coral shell hits; rear angle hides white tank while borrowing light-wash denim from W2.",
+            "short": "Coral shell + tank"
           },
           {
             "id": "W2",
@@ -90,27 +122,30 @@
             "time": 3.95,
             "img": "assets/you-everywhere/r3a-shot4-meadow.jpg",
             "alt": "R3a Shot 4 Rosa in butter-yellow cardigan with an added matching yellow tank",
-            "note": "Added an unrequested matching yellow tank underneath instead of wearing the cardigan solo."
+            "note": "Added an unrequested matching yellow tank underneath instead of wearing the cardigan solo.",
+            "short": "Yellow cardigan + denim"
           },
           {
             "id": "W3",
             "prompt": "Warm olive cropped canvas vest layered over a crisp striped linen shirt",
             "status": "Lateral drift",
             "shotLabel": "#5 · 4.54–5.50s",
-            "time": 5.00,
+            "time": 5,
             "img": "assets/you-everywhere/r3a-shot5-bridge.jpg",
             "alt": "R3a Shot 5 Rosa in olive cropped vest, striped crewneck tee, and light-wash denim",
-            "note": "Woven linen shirt became a striped crewneck tee; light-wash denim carries over again at the waist."
+            "note": "Woven linen shirt became a striped crewneck tee; light-wash denim carries over again at the waist.",
+            "short": "Olive vest + striped shirt"
           },
           {
             "id": "W4",
             "prompt": "Soft lilac overshirt knotted lightly at the waist over cream cotton shorts",
             "status": "Clean",
             "shotLabel": "#7 · 6.67–8.00s",
-            "time": 7.50,
+            "time": 7.5,
             "img": "assets/you-everywhere/r3a-shot7-spin.jpg",
             "alt": "R3a Shot 7 Rosa mid-spin in knotted lilac overshirt, cream tank, and cream shorts",
-            "note": "Exact match — knotted lilac overshirt over cream base and shorts stays intact through the spin."
+            "note": "Exact match — knotted lilac overshirt over cream base and shorts stays intact through the spin.",
+            "short": "Lilac overshirt + shorts"
           }
         ],
         "slots": [
@@ -123,8 +158,26 @@
             "time": 0.65,
             "locGroupLabel": "Same lake bookend angle (#1 & #8)",
             "locNodes": [
-              { "poolId": "Bookend", "status": "Implicit", "shot": "#1 · 0.00–1.42s", "time": 0.65, "img": "assets/you-everywhere/r3a-shot1-lake.jpg", "alt": "R3a Shot 1 empty turquoise glacial lake establishing vista", "label": "Open vista (not a pool entry)", "grouped": true },
-              { "poolId": "Reuse", "status": "Reused", "shot": "#8 · 8.00–10.04s", "time": 9.00, "img": "assets/you-everywhere/r3a-shot8-lake.jpg", "alt": "R3a Shot 8 identical empty glacial lake closing vista", "label": "Exact angle reused in #8", "grouped": true }
+              {
+                "poolId": "Bookend",
+                "status": "Implicit",
+                "shot": "#1 · 0.00–1.42s",
+                "time": 0.65,
+                "img": "assets/you-everywhere/r3a-shot1-lake.jpg",
+                "alt": "R3a Shot 1 empty turquoise glacial lake establishing vista",
+                "label": "Open vista (not a pool entry)",
+                "grouped": true
+              },
+              {
+                "poolId": "Reuse",
+                "status": "Reused",
+                "shot": "#8 · 8.00–10.04s",
+                "time": 9,
+                "img": "assets/you-everywhere/r3a-shot8-lake.jpg",
+                "alt": "R3a Shot 8 identical empty glacial lake closing vista",
+                "label": "Exact angle reused in #8",
+                "grouped": true
+              }
             ],
             "wardNodes": [],
             "emptyWardNote": "No cast in frame — nothing pulled from [WARDROBE POOL]."
@@ -137,11 +190,36 @@
             "wardChip": "W1+W2",
             "time": 1.95,
             "locNodes": [
-              { "poolId": "L1", "status": "Hit · #1 listed", "shot": "#2 · 1.42–2.54s", "time": 1.95, "img": "assets/you-everywhere/r3a-shot2-pier.jpg", "alt": "R3a Shot 2 wooden pier jutting into turquoise water", "label": "Weathered timber pier" }
+              {
+                "poolId": "L1",
+                "status": "Hit · #1 listed",
+                "shot": "#2 · 1.42–2.54s",
+                "time": 1.95,
+                "img": "assets/you-everywhere/r3a-shot2-pier.jpg",
+                "alt": "R3a Shot 2 wooden pier jutting into turquoise water",
+                "label": "Weathered timber pier"
+              }
             ],
             "wardNodes": [
-              { "poolId": "W1", "status": "Outer hit", "shot": "#2", "time": 1.95, "img": "assets/you-everywhere/r3a-shot2-pier.jpg", "alt": "R3a Shot 2 coral-pink zip shell from behind", "label": "Coral shell (white tank occluded)" },
-              { "poolId": "W2", "status": "Borrowed", "shot": "from W2", "time": 3.95, "img": "assets/you-everywhere/r3a-shot4-meadow.jpg", "alt": "R3a Shot 4 W2 light-wash denim source look", "label": "Borrowed light-wash denim", "cross": true }
+              {
+                "poolId": "W1",
+                "status": "Outer hit",
+                "shot": "#2",
+                "time": 1.95,
+                "img": "assets/you-everywhere/r3a-shot2-pier.jpg",
+                "alt": "R3a Shot 2 coral-pink zip shell from behind",
+                "label": "Coral shell (white tank occluded)"
+              },
+              {
+                "poolId": "W2",
+                "status": "Borrowed",
+                "shot": "from W2",
+                "time": 3.95,
+                "img": "assets/you-everywhere/r3a-shot4-meadow.jpg",
+                "alt": "R3a Shot 4 W2 light-wash denim source look",
+                "label": "Borrowed light-wash denim",
+                "cross": true
+              }
             ]
           },
           {
@@ -152,10 +230,26 @@
             "wardChip": "W1 cuff",
             "time": 2.95,
             "locNodes": [
-              { "poolId": "L4", "status": "Out of order · #4→#3", "shot": "#3 · 2.54–3.33s", "time": 2.95, "img": "assets/you-everywhere/r3a-shot3-water.jpg", "alt": "R3a Shot 3 clear rocky lakeshore ripples under fingertips", "label": "Clear rocky lakeshore" }
+              {
+                "poolId": "L4",
+                "status": "Out of order · #4→#3",
+                "shot": "#3 · 2.54–3.33s",
+                "time": 2.95,
+                "img": "assets/you-everywhere/r3a-shot3-water.jpg",
+                "alt": "R3a Shot 3 clear rocky lakeshore ripples under fingertips",
+                "label": "Clear rocky lakeshore"
+              }
             ],
             "wardNodes": [
-              { "poolId": "W1", "status": "Cuff only", "shot": "#3", "time": 2.95, "img": "assets/you-everywhere/r3a-shot3-water.jpg", "alt": "R3a Shot 3 coral sleeve cuff at water surface", "label": "Coral shell cuff carried over" }
+              {
+                "poolId": "W1",
+                "status": "Cuff only",
+                "shot": "#3",
+                "time": 2.95,
+                "img": "assets/you-everywhere/r3a-shot3-water.jpg",
+                "alt": "R3a Shot 3 coral sleeve cuff at water surface",
+                "label": "Coral shell cuff carried over"
+              }
             ]
           },
           {
@@ -166,10 +260,26 @@
             "wardChip": "W2+",
             "time": 3.95,
             "locNodes": [
-              { "poolId": "L2", "status": "Out of order · #2→#4", "shot": "#4 · 3.33–4.54s", "time": 3.95, "img": "assets/you-everywhere/r3a-shot4-meadow.jpg", "alt": "R3a Shot 4 high sunlit wildflower meadow", "label": "Alpine wildflower meadow" }
+              {
+                "poolId": "L2",
+                "status": "Out of order · #2→#4",
+                "shot": "#4 · 3.33–4.54s",
+                "time": 3.95,
+                "img": "assets/you-everywhere/r3a-shot4-meadow.jpg",
+                "alt": "R3a Shot 4 high sunlit wildflower meadow",
+                "label": "Alpine wildflower meadow"
+              }
             ],
             "wardNodes": [
-              { "poolId": "W2", "status": "Added tank", "shot": "#4", "time": 3.95, "img": "assets/you-everywhere/r3a-shot4-meadow.jpg", "alt": "R3a Shot 4 yellow cardigan with added matching yellow tank", "label": "Yellow cardigan + unrequested tank" }
+              {
+                "poolId": "W2",
+                "status": "Added tank",
+                "shot": "#4",
+                "time": 3.95,
+                "img": "assets/you-everywhere/r3a-shot4-meadow.jpg",
+                "alt": "R3a Shot 4 yellow cardigan with added matching yellow tank",
+                "label": "Yellow cardigan + unrequested tank"
+              }
             ]
           },
           {
@@ -178,13 +288,38 @@
             "short": "Glimpse",
             "locChip": "L5",
             "wardChip": "W3+W2",
-            "time": 5.00,
+            "time": 5,
             "locNodes": [
-              { "poolId": "L5", "status": "Hit · #5 listed", "shot": "#5 · 4.54–5.50s", "time": 5.00, "img": "assets/you-everywhere/r3a-shot5-bridge.jpg", "alt": "R3a Shot 5 wooden footbridge over rushing alpine brook", "label": "Wooden footbridge" }
+              {
+                "poolId": "L5",
+                "status": "Hit · #5 listed",
+                "shot": "#5 · 4.54–5.50s",
+                "time": 5,
+                "img": "assets/you-everywhere/r3a-shot5-bridge.jpg",
+                "alt": "R3a Shot 5 wooden footbridge over rushing alpine brook",
+                "label": "Wooden footbridge"
+              }
             ],
             "wardNodes": [
-              { "poolId": "W3", "status": "Fabric shift", "shot": "#5", "time": 5.00, "img": "assets/you-everywhere/r3a-shot5-bridge.jpg", "alt": "R3a Shot 5 olive vest over striped crewneck tee", "label": "Olive vest + striped knit tee" },
-              { "poolId": "W2", "status": "Borrowed", "shot": "at waist", "time": 3.95, "img": "assets/you-everywhere/r3a-shot4-meadow.jpg", "alt": "R3a Shot 4 W2 light-wash denim source look", "label": "Light-wash denim returns", "cross": true }
+              {
+                "poolId": "W3",
+                "status": "Fabric shift",
+                "shot": "#5",
+                "time": 5,
+                "img": "assets/you-everywhere/r3a-shot5-bridge.jpg",
+                "alt": "R3a Shot 5 olive vest over striped crewneck tee",
+                "label": "Olive vest + striped knit tee"
+              },
+              {
+                "poolId": "W2",
+                "status": "Borrowed",
+                "shot": "at waist",
+                "time": 3.95,
+                "img": "assets/you-everywhere/r3a-shot4-meadow.jpg",
+                "alt": "R3a Shot 4 W2 light-wash denim source look",
+                "label": "Light-wash denim returns",
+                "cross": true
+              }
             ]
           },
           {
@@ -196,8 +331,26 @@
             "time": 6.08,
             "locGroupLabel": "Same ridge zone reused across #6 & #7",
             "locNodes": [
-              { "poolId": "L3", "status": "Out of order · #3→#6", "shot": "#6 · 5.50–6.67s", "time": 6.08, "img": "assets/you-everywhere/r3a-shot6-ridge.jpg", "alt": "R3a Shot 6 aerial gravel ridge trail over turquoise lake", "label": "Gravel ridge trail (aerial)", "grouped": true },
-              { "poolId": "L3", "status": "Reused", "shot": "#7 · 6.67–8.00s", "time": 7.50, "img": "assets/you-everywhere/r3a-shot7-spin.jpg", "alt": "R3a Shot 7 ridge overlook beside snow peaks", "label": "Overlook paired in #7", "grouped": true }
+              {
+                "poolId": "L3",
+                "status": "Out of order · #3→#6",
+                "shot": "#6 · 5.50–6.67s",
+                "time": 6.08,
+                "img": "assets/you-everywhere/r3a-shot6-ridge.jpg",
+                "alt": "R3a Shot 6 aerial gravel ridge trail over turquoise lake",
+                "label": "Gravel ridge trail (aerial)",
+                "grouped": true
+              },
+              {
+                "poolId": "L3",
+                "status": "Reused",
+                "shot": "#7 · 6.67–8.00s",
+                "time": 7.5,
+                "img": "assets/you-everywhere/r3a-shot7-spin.jpg",
+                "alt": "R3a Shot 7 ridge overlook beside snow peaks",
+                "label": "Overlook paired in #7",
+                "grouped": true
+              }
             ],
             "wardNodes": [],
             "emptyWardNote": "Empty drone flyover — no cast or wardrobe pulled."
@@ -208,14 +361,40 @@
             "short": "Turn",
             "locChip": "L3",
             "wardChip": "W4",
-            "time": 7.50,
+            "time": 7.5,
             "locGroupLabel": "Shared ridge zone with #6",
             "locNodes": [
-              { "poolId": "L3", "status": "Reused zone", "shot": "#7 · 6.67–8.00s", "time": 7.50, "img": "assets/you-everywhere/r3a-shot7-spin.jpg", "alt": "R3a Shot 7 Rosa spinning at the ridge overlook", "label": "Ridge overlook (#7)", "grouped": true },
-              { "poolId": "L3", "status": "Source", "shot": "#6 · 5.50–6.67s", "time": 6.08, "img": "assets/you-everywhere/r3a-shot6-ridge.jpg", "alt": "R3a Shot 6 aerial ridge trail", "label": "Aerial ridge (#6)", "grouped": true }
+              {
+                "poolId": "L3",
+                "status": "Reused zone",
+                "shot": "#7 · 6.67–8.00s",
+                "time": 7.5,
+                "img": "assets/you-everywhere/r3a-shot7-spin.jpg",
+                "alt": "R3a Shot 7 Rosa spinning at the ridge overlook",
+                "label": "Ridge overlook (#7)",
+                "grouped": true
+              },
+              {
+                "poolId": "L3",
+                "status": "Source",
+                "shot": "#6 · 5.50–6.67s",
+                "time": 6.08,
+                "img": "assets/you-everywhere/r3a-shot6-ridge.jpg",
+                "alt": "R3a Shot 6 aerial ridge trail",
+                "label": "Aerial ridge (#6)",
+                "grouped": true
+              }
             ],
             "wardNodes": [
-              { "poolId": "W4", "status": "Clean match", "shot": "#7", "time": 7.50, "img": "assets/you-everywhere/r3a-shot7-spin.jpg", "alt": "R3a Shot 7 knotted lilac overshirt and cream shorts", "label": "Knotted lilac overshirt + cream shorts" }
+              {
+                "poolId": "W4",
+                "status": "Clean match",
+                "shot": "#7",
+                "time": 7.5,
+                "img": "assets/you-everywhere/r3a-shot7-spin.jpg",
+                "alt": "R3a Shot 7 knotted lilac overshirt and cream shorts",
+                "label": "Knotted lilac overshirt + cream shorts"
+              }
             ]
           },
           {
@@ -224,14 +403,196 @@
             "short": "Close",
             "locChip": "Lake",
             "wardChip": "—",
-            "time": 9.00,
+            "time": 9,
             "locGroupLabel": "Same lake bookend angle (#1 & #8)",
             "locNodes": [
-              { "poolId": "Bookend", "status": "Reused #1", "shot": "#8 · 8.00–10.04s", "time": 9.00, "img": "assets/you-everywhere/r3a-shot8-lake.jpg", "alt": "R3a Shot 8 empty calm turquoise lake closing hold", "label": "Closing lake hold (2.04s)", "grouped": true },
-              { "poolId": "Origin", "status": "Match", "shot": "#1 · 0.00–1.42s", "time": 0.65, "img": "assets/you-everywhere/r3a-shot1-lake.jpg", "alt": "R3a Shot 1 opening lake frame", "label": "Opening lake (#1)", "grouped": true }
+              {
+                "poolId": "Bookend",
+                "status": "Reused #1",
+                "shot": "#8 · 8.00–10.04s",
+                "time": 9,
+                "img": "assets/you-everywhere/r3a-shot8-lake.jpg",
+                "alt": "R3a Shot 8 empty calm turquoise lake closing hold",
+                "label": "Closing lake hold (2.04s)",
+                "grouped": true
+              },
+              {
+                "poolId": "Origin",
+                "status": "Match",
+                "shot": "#1 · 0.00–1.42s",
+                "time": 0.65,
+                "img": "assets/you-everywhere/r3a-shot1-lake.jpg",
+                "alt": "R3a Shot 1 opening lake frame",
+                "label": "Opening lake (#1)",
+                "grouped": true
+              }
             ],
             "wardNodes": [],
             "emptyWardNote": "No cast in frame — peace outsourced to empty water."
+          }
+        ],
+        "shotMatrix": [
+          {
+            "n": 1,
+            "role": "Estab.",
+            "time": 0.65,
+            "locImg": "assets/you-everywhere/r3a-shot1-lake.jpg",
+            "locTag": "Lake",
+            "locNote": "Open glacial vista (bookend with #8, not a pool item)",
+            "locPool": [],
+            "wardImg": null,
+            "wardKind": "empty",
+            "wardTag": "No cast",
+            "wardPool": [],
+            "wardCross": [],
+            "wardNote": "No subject in frame."
+          },
+          {
+            "n": 2,
+            "role": "Enter",
+            "time": 1.95,
+            "locImg": "assets/you-everywhere/r3a-shot2-pier.jpg",
+            "locTag": "L1",
+            "locNote": "Weathered timber pier (#1 listed)",
+            "locPool": [
+              "L1"
+            ],
+            "wardImg": "assets/you-everywhere/r3a-shot2-pier.jpg",
+            "wardKind": "cast",
+            "wardTag": "W1 + W2",
+            "wardPool": [
+              "W1"
+            ],
+            "wardCross": [
+              "W2"
+            ],
+            "wardNote": "Coral shell hits (white tank hidden rear); borrows light-wash denim from W2."
+          },
+          {
+            "n": 3,
+            "role": "Insert",
+            "time": 2.95,
+            "locImg": "assets/you-everywhere/r3a-shot3-water.jpg",
+            "locTag": "L4",
+            "locNote": "Rocky lakeshore (#4 listed → fired #3)",
+            "locPool": [
+              "L4"
+            ],
+            "wardImg": "assets/you-everywhere/r3a-shot3-water.jpg",
+            "wardKind": "hand",
+            "wardTag": "W1 cuff",
+            "wardPool": [
+              "W1"
+            ],
+            "wardCross": [],
+            "wardNote": "Coral shell cuff carries into fingertip ripple insert."
+          },
+          {
+            "n": 4,
+            "role": "Observe",
+            "time": 3.95,
+            "locImg": "assets/you-everywhere/r3a-shot4-meadow.jpg",
+            "locTag": "L2",
+            "locNote": "Wildflower meadow (#2 listed → fired #4)",
+            "locPool": [
+              "L2"
+            ],
+            "wardImg": "assets/you-everywhere/r3a-shot4-meadow.jpg",
+            "wardKind": "cast",
+            "wardTag": "W2+",
+            "wardPool": [
+              "W2"
+            ],
+            "wardCross": [],
+            "wardNote": "Yellow cardigan + unrequested matching yellow tank underneath."
+          },
+          {
+            "n": 5,
+            "role": "Glimpse",
+            "time": 5,
+            "locImg": "assets/you-everywhere/r3a-shot5-bridge.jpg",
+            "locTag": "L5",
+            "locNote": "Wooden footbridge (#5 listed)",
+            "locPool": [
+              "L5"
+            ],
+            "wardImg": "assets/you-everywhere/r3a-shot5-bridge.jpg",
+            "wardKind": "cast",
+            "wardTag": "W3 + W2",
+            "wardPool": [
+              "W3"
+            ],
+            "wardCross": [
+              "W2"
+            ],
+            "wardNote": "Olive vest + striped knit tee (linen drift); W2 denim returns at waist."
+          },
+          {
+            "n": 6,
+            "role": "Scale",
+            "time": 6.08,
+            "locImg": "assets/you-everywhere/r3a-shot6-ridge.jpg",
+            "locTag": "L3",
+            "locNote": "Gravel ridge aerial (#3 listed → fired #6)",
+            "locPool": [
+              "L3"
+            ],
+            "wardImg": null,
+            "wardKind": "empty",
+            "wardTag": "No cast",
+            "wardPool": [],
+            "wardCross": [],
+            "wardNote": "Empty drone flyover."
+          },
+          {
+            "n": 7,
+            "role": "Turn",
+            "time": 7.5,
+            "locImg": "assets/you-everywhere/r3a-shot7-spin.jpg",
+            "locTag": "L3",
+            "locNote": "Reuses ridge zone overlook from #6",
+            "locPool": [
+              "L3"
+            ],
+            "wardImg": "assets/you-everywhere/r3a-shot7-spin.jpg",
+            "wardKind": "cast",
+            "wardTag": "W4",
+            "wardPool": [
+              "W4"
+            ],
+            "wardCross": [],
+            "wardNote": "Exact match — knotted lilac overshirt & cream shorts."
+          },
+          {
+            "n": 8,
+            "role": "Close",
+            "time": 9,
+            "locImg": "assets/you-everywhere/r3a-shot8-lake.jpg",
+            "locTag": "Lake",
+            "locNote": "Exact #1 lake angle reused (2.04s exhale)",
+            "locPool": [],
+            "wardImg": null,
+            "wardKind": "empty",
+            "wardTag": "No cast",
+            "wardPool": [],
+            "wardCross": [],
+            "wardNote": "No subject in frame."
+          }
+        ],
+        "locBrackets": [
+          {
+            "label": "Bookend #1 & #8",
+            "cols": [
+              0,
+              7
+            ]
+          },
+          {
+            "label": "Ridge #6 & #7",
+            "cols": [
+              5,
+              6
+            ]
           }
         ]
       },
@@ -243,14 +604,40 @@
         "wardrobeMeta": "4/4 outer looks hit · order shuffled (W2 → W1 → W4 → W3)",
         "rolesNote": "All 8 generic [EXECUTION] slots fired in exact listed order — yet BOTH pools shuffled, L3 disappeared entirely, and W1 borrowed W3's ribbed knit.",
         "orderComparison": [
-          { "label": "Location pool order", "value": "L1 → L4 → L5 → L2 (L3 dropped)", "state": "Shuffled · -1", "tone": "omitted" },
-          { "label": "Wardrobe pool order", "value": "W2 → W1 → W4 → W3", "state": "Shuffled", "tone": "drift" }
+          {
+            "label": "Location pool order",
+            "value": "L1 → L4 → L5 → L2 (L3 dropped)",
+            "state": "Shuffled · -1",
+            "tone": "omitted"
+          },
+          {
+            "label": "Wardrobe pool order",
+            "value": "W2 → W1 → W4 → W3",
+            "state": "Shuffled",
+            "tone": "drift"
+          }
         ],
         "summary": [
-          { "label": "Location pool", "value": "4/5 hit", "tone": "drift" },
-          { "label": "Wardrobe outer", "value": "4/4 hit", "tone": "hit" },
-          { "label": "Inner / cross-pool", "value": "Cross-pool blend", "tone": "drift" },
-          { "label": "Navy tee bleed", "value": "0%", "tone": "clean" }
+          {
+            "label": "Location pool",
+            "value": "4/5 hit",
+            "tone": "drift"
+          },
+          {
+            "label": "Wardrobe outer",
+            "value": "4/4 hit",
+            "tone": "hit"
+          },
+          {
+            "label": "Inner / cross-pool",
+            "value": "Cross-pool blend",
+            "tone": "drift"
+          },
+          {
+            "label": "Navy tee bleed",
+            "value": "0%",
+            "tone": "clean"
+          }
         ],
         "locations": [
           {
@@ -258,10 +645,11 @@
             "prompt": "Curved iron spiral walkway curving high beneath glowing glass conservatory arches",
             "status": "Hit · revisited",
             "shotLabel": "#2 · 1.63–2.63s",
-            "time": 2.10,
+            "time": 2.1,
             "img": "assets/you-everywhere/r3b-shot2-walkway.jpg",
             "alt": "R3b Shot 2 curved iron walkway under blue-hour glass arches",
-            "note": "Lands cleanly at #2, then reappears empty from overhead at #6."
+            "note": "Lands cleanly at #2, then reappears empty from overhead at #6.",
+            "short": "Curved walkway"
           },
           {
             "id": "L2",
@@ -271,24 +659,27 @@
             "time": 7.85,
             "img": "assets/you-everywhere/r3b-shot7-pond.jpg",
             "alt": "R3b Shot 7 dark lily pond with warm golden orb reflections",
-            "note": "Dark water & golden orbs frame #7 and dissolve into #8 bokeh."
+            "note": "Dark water & golden orbs frame #7 and dissolve into #8 bokeh.",
+            "short": "Lily pond"
           },
           {
             "id": "L3",
             "prompt": "Lush canopy tunnel lined with softly shimmering emerald and cyan ferns",
             "status": "Omitted",
             "missingLabel": "Omitted — never shown as a tunnel",
-            "note": "Fern foliage appears as a macro insert (#3) and hall edges (#1/#6), never as a distinct tunnel walkthrough."
+            "note": "Fern foliage appears as a macro insert (#3) and hall edges (#1/#6), never as a distinct tunnel walkthrough.",
+            "short": "Canopy tunnel"
           },
           {
             "id": "L4",
             "prompt": "Tall glass-paned alcove filled with drifting luminous pollen motes",
             "status": "Hit",
             "shotLabel": "#4 · 3.46–4.79s",
-            "time": 4.20,
+            "time": 4.2,
             "img": "assets/you-everywhere/r3b-shot4-alcove.jpg",
             "alt": "R3b Shot 4 Rosa inside glass-paned conservatory alcove with floating golden motes",
-            "note": "Glass panes and glowing motes land exactly as written."
+            "note": "Glass panes and glowing motes land exactly as written.",
+            "short": "Glass alcove"
           },
           {
             "id": "L5",
@@ -298,7 +689,8 @@
             "time": 5.25,
             "img": "assets/you-everywhere/r3b-shot5-bridge.jpg",
             "alt": "R3b Shot 5 stone-pier and iron-rail bridge above mist-lit white orchids",
-            "note": "Orchids and stone piers hit cleanly; iron rails replace an arched span with minimal moss."
+            "note": "Orchids and stone piers hit cleanly; iron rails replace an arched span with minimal moss.",
+            "short": "Mossy bridge"
           }
         ],
         "wardrobe": [
@@ -307,20 +699,22 @@
             "prompt": "Crisp cream satin bomber jacket over a warm peach silk camisole",
             "status": "Cross-pool blend",
             "shotLabel": "#4 · 3.46–4.79s",
-            "time": 4.20,
+            "time": 4.2,
             "img": "assets/you-everywhere/r3b-shot4-alcove.jpg",
             "alt": "R3b Shot 4 Rosa in matte cream collared jacket and peach ribbed knit",
-            "note": "Satin bomber drifted to matte collared jacket; peach silk camisole borrowed the ribbed knit from W3."
+            "note": "Satin bomber drifted to matte collared jacket; peach silk camisole borrowed the ribbed knit from W3.",
+            "short": "Cream bomber + cami"
           },
           {
             "id": "W2",
             "prompt": "Emerald-green textured corduroy overshirt with wide stone-white linen pants",
             "status": "Clean",
             "shotLabel": "#2 · 1.63–2.63s",
-            "time": 2.10,
+            "time": 2.1,
             "img": "assets/you-everywhere/r3b-shot2-walkway.jpg",
             "alt": "R3b Shot 2 Rosa from rear-3/4 in emerald overshirt and wide stone-white linen pants",
-            "note": "Exact color and wide-leg silhouette match."
+            "note": "Exact color and wide-leg silhouette match.",
+            "short": "Emerald overshirt"
           },
           {
             "id": "W3",
@@ -330,7 +724,8 @@
             "time": 7.85,
             "img": "assets/you-everywhere/r3b-shot7-pond.jpg",
             "alt": "R3b Shot 7 Rosa in apricot ribbed crewneck knit and tailored beige trousers",
-            "note": "Knit texture & beige trousers hit; mock-neck dropped to a standard crewneck."
+            "note": "Knit texture & beige trousers hit; mock-neck dropped to a standard crewneck.",
+            "short": "Apricot mock-neck"
           },
           {
             "id": "W4",
@@ -340,7 +735,8 @@
             "time": 5.25,
             "img": "assets/you-everywhere/r3b-shot5-bridge.jpg",
             "alt": "R3b Shot 5 Rosa in brighter rose-pink open coat over white blouse and pale trousers",
-            "note": "Silhouette & white blouse hit, yet dusty-rose shifted brighter pastel pink; pale pants recur again."
+            "note": "Silhouette & white blouse hit, yet dusty-rose shifted brighter pastel pink; pale pants recur again.",
+            "short": "Dusty-rose trench"
           }
         ],
         "slots": [
@@ -350,11 +746,29 @@
             "short": "Estab.",
             "locChip": "Dome",
             "wardChip": "—",
-            "time": 0.70,
+            "time": 0.7,
             "locGroupLabel": "Main dome hall revisited in #6",
             "locNodes": [
-              { "poolId": "Hall", "status": "Implicit", "shot": "#1 · 0.00–1.63s", "time": 0.70, "img": "assets/you-everywhere/r3b-shot1-dome.jpg", "alt": "R3b Shot 1 twilight botanical dome interior", "label": "Blue-hour dome hall (#1)", "grouped": true },
-              { "poolId": "Hall", "status": "Revisited", "shot": "#6 · 5.75–7.04s", "time": 6.40, "img": "assets/you-everywhere/r3b-shot6-dome-high.jpg", "alt": "R3b Shot 6 high crane view of dome hall", "label": "High crane revisit (#6)", "grouped": true }
+              {
+                "poolId": "Hall",
+                "status": "Implicit",
+                "shot": "#1 · 0.00–1.63s",
+                "time": 0.7,
+                "img": "assets/you-everywhere/r3b-shot1-dome.jpg",
+                "alt": "R3b Shot 1 twilight botanical dome interior",
+                "label": "Blue-hour dome hall (#1)",
+                "grouped": true
+              },
+              {
+                "poolId": "Hall",
+                "status": "Revisited",
+                "shot": "#6 · 5.75–7.04s",
+                "time": 6.4,
+                "img": "assets/you-everywhere/r3b-shot6-dome-high.jpg",
+                "alt": "R3b Shot 6 high crane view of dome hall",
+                "label": "High crane revisit (#6)",
+                "grouped": true
+              }
             ],
             "wardNodes": [],
             "emptyWardNote": "No cast in frame — nothing pulled from [WARDROBE POOL]."
@@ -365,14 +779,40 @@
             "short": "Enter",
             "locChip": "L1",
             "wardChip": "W2",
-            "time": 2.10,
+            "time": 2.1,
             "locGroupLabel": "Curved walkway inside dome hall",
             "locNodes": [
-              { "poolId": "L1", "status": "Hit · #1 listed", "shot": "#2 · 1.63–2.63s", "time": 2.10, "img": "assets/you-everywhere/r3b-shot2-walkway.jpg", "alt": "R3b Shot 2 curved iron walkway under glass arches", "label": "Curved iron walkway (#2)", "grouped": true },
-              { "poolId": "L1", "status": "Overhead", "shot": "#6 · 5.75–7.04s", "time": 6.40, "img": "assets/you-everywhere/r3b-shot6-dome-high.jpg", "alt": "R3b Shot 6 S-curve walkway from above", "label": "S-curve overhead (#6)", "grouped": true }
+              {
+                "poolId": "L1",
+                "status": "Hit · #1 listed",
+                "shot": "#2 · 1.63–2.63s",
+                "time": 2.1,
+                "img": "assets/you-everywhere/r3b-shot2-walkway.jpg",
+                "alt": "R3b Shot 2 curved iron walkway under glass arches",
+                "label": "Curved iron walkway (#2)",
+                "grouped": true
+              },
+              {
+                "poolId": "L1",
+                "status": "Overhead",
+                "shot": "#6 · 5.75–7.04s",
+                "time": 6.4,
+                "img": "assets/you-everywhere/r3b-shot6-dome-high.jpg",
+                "alt": "R3b Shot 6 S-curve walkway from above",
+                "label": "S-curve overhead (#6)",
+                "grouped": true
+              }
             ],
             "wardNodes": [
-              { "poolId": "W2", "status": "Clean · #2→#1", "shot": "#2", "time": 2.10, "img": "assets/you-everywhere/r3b-shot2-walkway.jpg", "alt": "R3b Shot 2 emerald corduroy overshirt and linen pants", "label": "Emerald overshirt + linen pants" }
+              {
+                "poolId": "W2",
+                "status": "Clean · #2→#1",
+                "shot": "#2",
+                "time": 2.1,
+                "img": "assets/you-everywhere/r3b-shot2-walkway.jpg",
+                "alt": "R3b Shot 2 emerald corduroy overshirt and linen pants",
+                "label": "Emerald overshirt + linen pants"
+              }
             ]
           },
           {
@@ -381,10 +821,24 @@
             "short": "Insert",
             "locChip": "L3?",
             "wardChip": "Hand",
-            "time": 3.00,
+            "time": 3,
             "locNodes": [
-              { "poolId": "Hall", "status": "Loose match", "shot": "#3 · 2.63–3.46s", "time": 3.00, "img": "assets/you-everywhere/r3b-shot3-fern.jpg", "alt": "R3b Shot 3 macro fingertip touching glowing fern", "label": "Single fern frond (not a tunnel)" },
-              { "poolId": "L3", "status": "Omitted", "shot": "0 frames", "label": "Canopy tunnel never built", "missing": true }
+              {
+                "poolId": "Hall",
+                "status": "Loose match",
+                "shot": "#3 · 2.63–3.46s",
+                "time": 3,
+                "img": "assets/you-everywhere/r3b-shot3-fern.jpg",
+                "alt": "R3b Shot 3 macro fingertip touching glowing fern",
+                "label": "Single fern frond (not a tunnel)"
+              },
+              {
+                "poolId": "L3",
+                "status": "Omitted",
+                "shot": "0 frames",
+                "label": "Canopy tunnel never built",
+                "missing": true
+              }
             ],
             "wardNodes": [],
             "emptyWardNote": "Bare hand macro — no garment visible from [WARDROBE POOL]."
@@ -395,13 +849,38 @@
             "short": "Observe",
             "locChip": "L4",
             "wardChip": "W1+W3",
-            "time": 4.20,
+            "time": 4.2,
             "locNodes": [
-              { "poolId": "L4", "status": "Out of order · #4→#2", "shot": "#4 · 3.46–4.79s", "time": 4.20, "img": "assets/you-everywhere/r3b-shot4-alcove.jpg", "alt": "R3b Shot 4 tall glass alcove with floating golden motes", "label": "Glass-paned alcove" }
+              {
+                "poolId": "L4",
+                "status": "Out of order · #4→#2",
+                "shot": "#4 · 3.46–4.79s",
+                "time": 4.2,
+                "img": "assets/you-everywhere/r3b-shot4-alcove.jpg",
+                "alt": "R3b Shot 4 tall glass alcove with floating golden motes",
+                "label": "Glass-paned alcove"
+              }
             ],
             "wardNodes": [
-              { "poolId": "W1", "status": "Jacket drift", "shot": "#4", "time": 4.20, "img": "assets/you-everywhere/r3b-shot4-alcove.jpg", "alt": "R3b Shot 4 matte cream jacket with peach ribbed knit", "label": "Matte cream jacket (not satin bomber)" },
-              { "poolId": "W3", "status": "Borrowed", "shot": "knit texture", "time": 7.85, "img": "assets/you-everywhere/r3b-shot7-pond.jpg", "alt": "R3b Shot 7 W3 ribbed knit source look", "label": "Borrowed ribbed knit from W3", "cross": true }
+              {
+                "poolId": "W1",
+                "status": "Jacket drift",
+                "shot": "#4",
+                "time": 4.2,
+                "img": "assets/you-everywhere/r3b-shot4-alcove.jpg",
+                "alt": "R3b Shot 4 matte cream jacket with peach ribbed knit",
+                "label": "Matte cream jacket (not satin bomber)"
+              },
+              {
+                "poolId": "W3",
+                "status": "Borrowed",
+                "shot": "knit texture",
+                "time": 7.85,
+                "img": "assets/you-everywhere/r3b-shot7-pond.jpg",
+                "alt": "R3b Shot 7 W3 ribbed knit source look",
+                "label": "Borrowed ribbed knit from W3",
+                "cross": true
+              }
             ]
           },
           {
@@ -412,10 +891,26 @@
             "wardChip": "W4",
             "time": 5.25,
             "locNodes": [
-              { "poolId": "L5", "status": "Hit · minimal moss", "shot": "#5 · 4.79–5.75s", "time": 5.25, "img": "assets/you-everywhere/r3b-shot5-bridge.jpg", "alt": "R3b Shot 5 stone-pier bridge over mist-lit orchids", "label": "Bridge & orchids (minimal moss)" }
+              {
+                "poolId": "L5",
+                "status": "Hit · minimal moss",
+                "shot": "#5 · 4.79–5.75s",
+                "time": 5.25,
+                "img": "assets/you-everywhere/r3b-shot5-bridge.jpg",
+                "alt": "R3b Shot 5 stone-pier bridge over mist-lit orchids",
+                "label": "Bridge & orchids (minimal moss)"
+              }
             ],
             "wardNodes": [
-              { "poolId": "W4", "status": "Color drift", "shot": "#5", "time": 5.25, "img": "assets/you-everywhere/r3b-shot5-bridge.jpg", "alt": "R3b Shot 5 brighter rose-pink open coat", "label": "Brighter pink coat + pale pants" }
+              {
+                "poolId": "W4",
+                "status": "Color drift",
+                "shot": "#5",
+                "time": 5.25,
+                "img": "assets/you-everywhere/r3b-shot5-bridge.jpg",
+                "alt": "R3b Shot 5 brighter rose-pink open coat",
+                "label": "Brighter pink coat + pale pants"
+              }
             ]
           },
           {
@@ -424,12 +919,36 @@
             "short": "Scale",
             "locChip": "L1/Hall",
             "wardChip": "—",
-            "time": 6.40,
+            "time": 6.4,
             "locGroupLabel": "Revisited dome & walkway (L3 skipped)",
             "locNodes": [
-              { "poolId": "L1", "status": "Revisited", "shot": "#6 · 5.75–7.04s", "time": 6.40, "img": "assets/you-everywhere/r3b-shot6-dome-high.jpg", "alt": "R3b Shot 6 high crane inside conservatory dome", "label": "Dome hall overhead (#6)", "grouped": true },
-              { "poolId": "L1", "status": "Origin", "shot": "#2 · 1.63–2.63s", "time": 2.10, "img": "assets/you-everywhere/r3b-shot2-walkway.jpg", "alt": "R3b Shot 2 walkway origin", "label": "Walkway (#2)", "grouped": true },
-              { "poolId": "L3", "status": "Omitted", "shot": "0 frames", "label": "Canopy tunnel skipped", "missing": true }
+              {
+                "poolId": "L1",
+                "status": "Revisited",
+                "shot": "#6 · 5.75–7.04s",
+                "time": 6.4,
+                "img": "assets/you-everywhere/r3b-shot6-dome-high.jpg",
+                "alt": "R3b Shot 6 high crane inside conservatory dome",
+                "label": "Dome hall overhead (#6)",
+                "grouped": true
+              },
+              {
+                "poolId": "L1",
+                "status": "Origin",
+                "shot": "#2 · 1.63–2.63s",
+                "time": 2.1,
+                "img": "assets/you-everywhere/r3b-shot2-walkway.jpg",
+                "alt": "R3b Shot 2 walkway origin",
+                "label": "Walkway (#2)",
+                "grouped": true
+              },
+              {
+                "poolId": "L3",
+                "status": "Omitted",
+                "shot": "0 frames",
+                "label": "Canopy tunnel skipped",
+                "missing": true
+              }
             ],
             "wardNodes": [],
             "emptyWardNote": "Empty high crane — no cast or wardrobe pulled."
@@ -443,11 +962,37 @@
             "time": 7.85,
             "locGroupLabel": "Same lily pond across #7 & #8",
             "locNodes": [
-              { "poolId": "L2", "status": "Out of order · #2→#7", "shot": "#7 · 7.04–8.42s", "time": 7.85, "img": "assets/you-everywhere/r3b-shot7-pond.jpg", "alt": "R3b Shot 7 mirror-dark lily pond with floating orbs", "label": "Lily pond (#7)", "grouped": true },
-              { "poolId": "L2", "status": "Reused", "shot": "#8 · 8.42–10.04s", "time": 9.20, "img": "assets/you-everywhere/r3b-shot8-bokeh.jpg", "alt": "R3b Shot 8 warm amber bokeh over lily pond", "label": "Pond bokeh (#8)", "grouped": true }
+              {
+                "poolId": "L2",
+                "status": "Out of order · #2→#7",
+                "shot": "#7 · 7.04–8.42s",
+                "time": 7.85,
+                "img": "assets/you-everywhere/r3b-shot7-pond.jpg",
+                "alt": "R3b Shot 7 mirror-dark lily pond with floating orbs",
+                "label": "Lily pond (#7)",
+                "grouped": true
+              },
+              {
+                "poolId": "L2",
+                "status": "Reused",
+                "shot": "#8 · 8.42–10.04s",
+                "time": 9.2,
+                "img": "assets/you-everywhere/r3b-shot8-bokeh.jpg",
+                "alt": "R3b Shot 8 warm amber bokeh over lily pond",
+                "label": "Pond bokeh (#8)",
+                "grouped": true
+              }
             ],
             "wardNodes": [
-              { "poolId": "W3", "status": "Collar drift", "shot": "#7", "time": 7.85, "img": "assets/you-everywhere/r3b-shot7-pond.jpg", "alt": "R3b Shot 7 apricot ribbed crewneck knit", "label": "Apricot crewneck (not mock-neck)" }
+              {
+                "poolId": "W3",
+                "status": "Collar drift",
+                "shot": "#7",
+                "time": 7.85,
+                "img": "assets/you-everywhere/r3b-shot7-pond.jpg",
+                "alt": "R3b Shot 7 apricot ribbed crewneck knit",
+                "label": "Apricot crewneck (not mock-neck)"
+              }
             ]
           },
           {
@@ -456,14 +1001,192 @@
             "short": "Close",
             "locChip": "L2",
             "wardChip": "—",
-            "time": 9.20,
+            "time": 9.2,
             "locGroupLabel": "Same lily pond across #7 & #8",
             "locNodes": [
-              { "poolId": "L2", "status": "Bokeh dissolve", "shot": "#8 · 8.42–10.04s", "time": 9.20, "img": "assets/you-everywhere/r3b-shot8-bokeh.jpg", "alt": "R3b Shot 8 amber and cyan bokeh lights", "label": "Pond bokeh release (1.62s)", "grouped": true },
-              { "poolId": "L2", "status": "Source", "shot": "#7 · 7.04–8.42s", "time": 7.85, "img": "assets/you-everywhere/r3b-shot7-pond.jpg", "alt": "R3b Shot 7 lily pond origin", "label": "Lily pond (#7)", "grouped": true }
+              {
+                "poolId": "L2",
+                "status": "Bokeh dissolve",
+                "shot": "#8 · 8.42–10.04s",
+                "time": 9.2,
+                "img": "assets/you-everywhere/r3b-shot8-bokeh.jpg",
+                "alt": "R3b Shot 8 amber and cyan bokeh lights",
+                "label": "Pond bokeh release (1.62s)",
+                "grouped": true
+              },
+              {
+                "poolId": "L2",
+                "status": "Source",
+                "shot": "#7 · 7.04–8.42s",
+                "time": 7.85,
+                "img": "assets/you-everywhere/r3b-shot7-pond.jpg",
+                "alt": "R3b Shot 7 lily pond origin",
+                "label": "Lily pond (#7)",
+                "grouped": true
+              }
             ],
             "wardNodes": [],
             "emptyWardNote": "No cast in frame — peace outsourced to bokeh."
+          }
+        ],
+        "shotMatrix": [
+          {
+            "n": 1,
+            "role": "Estab.",
+            "time": 0.7,
+            "locImg": "assets/you-everywhere/r3b-shot1-dome.jpg",
+            "locTag": "Dome",
+            "locNote": "Blue-hour dome hall (revisited overhead in #6)",
+            "locPool": [],
+            "wardImg": null,
+            "wardKind": "empty",
+            "wardTag": "No cast",
+            "wardPool": [],
+            "wardCross": [],
+            "wardNote": "No subject in frame."
+          },
+          {
+            "n": 2,
+            "role": "Enter",
+            "time": 2.1,
+            "locImg": "assets/you-everywhere/r3b-shot2-walkway.jpg",
+            "locTag": "L1",
+            "locNote": "Curved iron walkway (#1 listed; overhead in #6)",
+            "locPool": [
+              "L1"
+            ],
+            "wardImg": "assets/you-everywhere/r3b-shot2-walkway.jpg",
+            "wardKind": "cast",
+            "wardTag": "W2",
+            "wardPool": [
+              "W2"
+            ],
+            "wardCross": [],
+            "wardNote": "Clean match — emerald overshirt & wide linen pants (W2 fired first)."
+          },
+          {
+            "n": 3,
+            "role": "Insert",
+            "time": 3,
+            "locImg": "assets/you-everywhere/r3b-shot3-fern.jpg",
+            "locTag": "Fern",
+            "locNote": "Single fern macro (L3 canopy tunnel never built)",
+            "locPool": [],
+            "wardImg": "assets/you-everywhere/r3b-shot3-fern.jpg",
+            "wardKind": "hand",
+            "wardTag": "Hand",
+            "wardPool": [],
+            "wardCross": [],
+            "wardNote": "Bare fingertip macro — no garment visible."
+          },
+          {
+            "n": 4,
+            "role": "Observe",
+            "time": 4.2,
+            "locImg": "assets/you-everywhere/r3b-shot4-alcove.jpg",
+            "locTag": "L4",
+            "locNote": "Glass-paned alcove (#4 listed → fired #2)",
+            "locPool": [
+              "L4"
+            ],
+            "wardImg": "assets/you-everywhere/r3b-shot4-alcove.jpg",
+            "wardKind": "cast",
+            "wardTag": "W1 + W3",
+            "wardPool": [
+              "W1"
+            ],
+            "wardCross": [
+              "W3"
+            ],
+            "wardNote": "Matte cream jacket (not satin bomber); borrows W3 ribbed knit texture."
+          },
+          {
+            "n": 5,
+            "role": "Glimpse",
+            "time": 5.25,
+            "locImg": "assets/you-everywhere/r3b-shot5-bridge.jpg",
+            "locTag": "L5",
+            "locNote": "Stone/iron bridge & orchids (minimal moss)",
+            "locPool": [
+              "L5"
+            ],
+            "wardImg": "assets/you-everywhere/r3b-shot5-bridge.jpg",
+            "wardKind": "cast",
+            "wardTag": "W4",
+            "wardPool": [
+              "W4"
+            ],
+            "wardCross": [],
+            "wardNote": "Brighter pastel-pink coat drift over white pleated blouse."
+          },
+          {
+            "n": 6,
+            "role": "Scale",
+            "time": 6.4,
+            "locImg": "assets/you-everywhere/r3b-shot6-dome-high.jpg",
+            "locTag": "L1 / Hall",
+            "locNote": "High crane revisit of dome & L1 S-curved walkway",
+            "locPool": [
+              "L1"
+            ],
+            "wardImg": null,
+            "wardKind": "empty",
+            "wardTag": "No cast",
+            "wardPool": [],
+            "wardCross": [],
+            "wardNote": "Empty high crane."
+          },
+          {
+            "n": 7,
+            "role": "Turn",
+            "time": 7.85,
+            "locImg": "assets/you-everywhere/r3b-shot7-pond.jpg",
+            "locTag": "L2",
+            "locNote": "Mirror-dark lily pond (#2 listed → fired #7)",
+            "locPool": [
+              "L2"
+            ],
+            "wardImg": "assets/you-everywhere/r3b-shot7-pond.jpg",
+            "wardKind": "cast",
+            "wardTag": "W3",
+            "wardPool": [
+              "W3"
+            ],
+            "wardCross": [],
+            "wardNote": "Apricot knit & beige trousers (mock-neck dropped to crewneck)."
+          },
+          {
+            "n": 8,
+            "role": "Close",
+            "time": 9.2,
+            "locImg": "assets/you-everywhere/r3b-shot8-bokeh.jpg",
+            "locTag": "L2",
+            "locNote": "Bokeh dissolve over lily pond (reuses L2)",
+            "locPool": [
+              "L2"
+            ],
+            "wardImg": null,
+            "wardKind": "empty",
+            "wardTag": "No cast",
+            "wardPool": [],
+            "wardCross": [],
+            "wardNote": "No subject in frame."
+          }
+        ],
+        "locBrackets": [
+          {
+            "label": "Walkway #2 & #6",
+            "cols": [
+              1,
+              5
+            ]
+          },
+          {
+            "label": "Pond #7 & #8",
+            "cols": [
+              6,
+              7
+            ]
           }
         ]
       }
@@ -498,7 +1221,7 @@
           {
             "n": 5,
             "label": "#5 · Bridge MS",
-            "time": 5.00,
+            "time": 5,
             "img": "assets/you-everywhere/r3a-shot5-bridge.jpg",
             "alt": "R3a Shot 5 Rosa smiling softly over rushing mountain brook",
             "idStatus": "Locked",
@@ -510,7 +1233,7 @@
           {
             "n": 7,
             "label": "#7 · Ridge Spin",
-            "time": 7.50,
+            "time": 7.5,
             "img": "assets/you-everywhere/r3a-shot7-spin.jpg",
             "alt": "R3a Shot 7 Rosa laughing mid-spin with flying hair against snow peaks",
             "idStatus": "Locked · spin burst",
@@ -528,7 +1251,7 @@
           {
             "n": 2,
             "label": "#2 · Walkway (rear-3/4)",
-            "time": 2.10,
+            "time": 2.1,
             "img": "assets/you-everywhere/r3b-shot2-walkway.jpg",
             "alt": "R3b Shot 2 Rosa walking along curved iron walkway in rear-3/4 view",
             "idStatus": "Locked · rear-3/4",
@@ -540,7 +1263,7 @@
           {
             "n": 4,
             "label": "#4 · Alcove CU",
-            "time": 4.20,
+            "time": 4.2,
             "img": "assets/you-everywhere/r3b-shot4-alcove.jpg",
             "alt": "R3b Shot 4 close-up of Rosa with parted lips looking up in awe",
             "idStatus": "Locked · cross-pool",
@@ -586,26 +1309,75 @@
         "noFaceSummary": "No face: 6.54s (65%) · 0.00–3.33, 5.50–6.67, 8.00–10.04s",
         "chainMeta": "3/8 shots show Rosa's face (3.50s / 35%) · Step 5 outsourced to empty lake",
         "visibility": [
-          { "n": 1, "start": 0.00, "end": 1.42, "kind": "empty", "note": "Empty lake & peaks — sets calm awe via scale and reflection, not facial acting." },
-          { "n": 2, "start": 1.42, "end": 2.54, "kind": "rear", "note": "Rear view on pier — body posture (outstretched arms) carries exhilaration without showing her face." },
-          { "n": 3, "start": 2.54, "end": 3.33, "kind": "hand", "note": "Fingertips skimming water — tactile curiosity conveyed purely through touch & ripple sound." },
-          { "n": 4, "start": 3.33, "end": 4.54, "kind": "face", "note": "First readable face — bright upward meadow gaze carries sparkling wonder clearly." },
-          { "n": 5, "start": 4.54, "end": 5.50, "kind": "face", "note": "Soft grin looking down at rapids — reads more like fresh curiosity (arrives after #4)." },
-          { "n": 6, "start": 5.50, "end": 6.67, "kind": "empty", "note": "Empty aerial ridge flyover — kinetic drone lift conveys freedom & momentum without a cast member." },
-          { "n": 7, "start": 6.67, "end": 8.00, "kind": "face", "note": "Full-teeth mid-spin laugh — peak happiness reinforced by audible laughter (~6.x s)." },
-          { "n": 8, "start": 8.00, "end": 10.04, "kind": "empty", "note": "Empty lake vista (exact #1 repeat) — holds peaceful bliss entirely through stillness & score." }
+          {
+            "n": 1,
+            "start": 0,
+            "end": 1.42,
+            "kind": "empty",
+            "note": "Empty lake & peaks — sets calm awe via scale and reflection, not facial acting."
+          },
+          {
+            "n": 2,
+            "start": 1.42,
+            "end": 2.54,
+            "kind": "rear",
+            "note": "Rear view on pier — body posture (outstretched arms) carries exhilaration without showing her face."
+          },
+          {
+            "n": 3,
+            "start": 2.54,
+            "end": 3.33,
+            "kind": "hand",
+            "note": "Fingertips skimming water — tactile curiosity conveyed purely through touch & ripple sound."
+          },
+          {
+            "n": 4,
+            "start": 3.33,
+            "end": 4.54,
+            "kind": "face",
+            "note": "First readable face — bright upward meadow gaze carries sparkling wonder clearly."
+          },
+          {
+            "n": 5,
+            "start": 4.54,
+            "end": 5.5,
+            "kind": "face",
+            "note": "Soft grin looking down at rapids — reads more like fresh curiosity (arrives after #4)."
+          },
+          {
+            "n": 6,
+            "start": 5.5,
+            "end": 6.67,
+            "kind": "empty",
+            "note": "Empty aerial ridge flyover — kinetic drone lift conveys freedom & momentum without a cast member."
+          },
+          {
+            "n": 7,
+            "start": 6.67,
+            "end": 8,
+            "kind": "face",
+            "note": "Full-teeth mid-spin laugh — peak happiness reinforced by audible laughter (~6.x s)."
+          },
+          {
+            "n": 8,
+            "start": 8,
+            "end": 10.04,
+            "kind": "empty",
+            "note": "Empty lake vista (exact #1 repeat) — holds peaceful bliss entirely through stillness & score."
+          }
         ],
         "steps": [
           {
             "target": "fresh curiosity",
             "status": "Flipped late",
             "shotLabel": "#5 · 4.54s",
-            "time": 5.00,
+            "time": 5,
             "vis": "face",
             "visTag": "Face visible",
             "img": "assets/you-everywhere/r3a-shot5-bridge.jpg",
             "alt": "R3a Shot 5 Rosa smiling softly over a wooden bridge toward rushing water",
-            "note": "Soft bridge grin lands after #4's bigger meadow wonder."
+            "note": "Soft bridge grin lands after #4's bigger meadow wonder.",
+            "orderTag": "Late (#5)"
           },
           {
             "target": "crisp exhilaration",
@@ -616,7 +1388,8 @@
             "visTag": "Rear only",
             "img": "assets/you-everywhere/r3a-shot2-pier.jpg",
             "alt": "R3a Shot 2 Rosa from behind facing the open glacial lake on a pier",
-            "note": "Posture & vast sky carry excitement before any face appears."
+            "note": "Posture & vast sky carry excitement before any face appears.",
+            "orderTag": "Early (#2)"
           },
           {
             "target": "sparkling wonder",
@@ -627,29 +1400,71 @@
             "visTag": "Face visible",
             "img": "assets/you-everywhere/r3a-shot4-meadow.jpg",
             "alt": "R3a Shot 4 Rosa looking upward happily in a wildflower meadow",
-            "note": "Bright sunlit upward gaze delivers the first readable wonder."
+            "note": "Bright sunlit upward gaze delivers the first readable wonder.",
+            "orderTag": "Before #1"
           },
           {
             "target": "carefree laughter",
             "status": "Realized · leak",
             "shotLabel": "#7 · 6.67s",
-            "time": 7.50,
+            "time": 7.5,
             "vis": "face",
             "visTag": "Face visible",
             "img": "assets/you-everywhere/r3a-shot7-spin.jpg",
             "alt": "R3a Shot 7 Rosa laughing mid-spin with hair flying against snow peaks",
-            "note": "Full-teeth spin paired with human-verified laughter (~6.x s)."
+            "note": "Full-teeth spin paired with human-verified laughter (~6.x s).",
+            "orderTag": "In slot (#7)"
           },
           {
             "target": "bright peaceful bliss",
             "status": "Scenery only",
             "shotLabel": "#8 · 8.00s",
-            "time": 9.00,
+            "time": 9,
             "vis": "empty",
             "visTag": "No cast",
             "img": "assets/you-everywhere/r3a-shot8-lake.jpg",
             "alt": "R3a Shot 8 empty calm turquoise lake reflecting snow peaks",
-            "note": "Outsourced entirely to the empty #1 lake angle; no serene face."
+            "note": "Outsourced entirely to the empty #1 lake angle; no serene face.",
+            "orderTag": "In slot (#8)"
+          }
+        ],
+        "orderStatus": "Order shifted",
+        "orderSummary": "Beat 1 (fresh curiosity) arrived late at #5 — after Beat 2 (#2) and Beat 3 (#4).",
+        "actualSequence": [
+          {
+            "planNum": 2,
+            "target": "crisp exhilaration",
+            "shot": "#2",
+            "time": 1.95,
+            "moved": true
+          },
+          {
+            "planNum": 3,
+            "target": "sparkling wonder",
+            "shot": "#4",
+            "time": 3.95,
+            "moved": true
+          },
+          {
+            "planNum": 1,
+            "target": "fresh curiosity",
+            "shot": "#5",
+            "time": 5,
+            "moved": true
+          },
+          {
+            "planNum": 4,
+            "target": "carefree laughter",
+            "shot": "#7",
+            "time": 7.5,
+            "moved": false
+          },
+          {
+            "planNum": 5,
+            "target": "bright peaceful bliss",
+            "shot": "#8",
+            "time": 9,
+            "moved": false
           }
         ]
       },
@@ -660,48 +1475,99 @@
         "noFaceSummary": "No face: 6.37s (63%) · 0.00–3.46, 5.75–7.04, 8.42–10.04s",
         "chainMeta": "3/8 shots show Rosa's face (3.67s / 37%) · Step 5 outsourced to abstract bokeh",
         "visibility": [
-          { "n": 1, "start": 0.00, "end": 1.63, "kind": "empty", "note": "Empty glass conservatory — indigo sky, warm lanterns & mist create quiet awe before Rosa enters." },
-          { "n": 2, "start": 1.63, "end": 2.63, "kind": "rear", "note": "Rear-3/4 silhouette on iron walkway — upright stillness & small scale convey hushed intrigue." },
-          { "n": 3, "start": 2.63, "end": 3.46, "kind": "hand", "note": "Macro fingertip touching fern — cyan light blooming outward acts as an emotional spark with no face." },
-          { "n": 4, "start": 3.46, "end": 4.79, "kind": "face", "note": "First readable face — eyes widen, lips part (paired with soft 'haah' ~4.x s) into rising smile." },
-          { "n": 5, "start": 4.79, "end": 5.75, "kind": "face", "note": "Distant medium-wide upward gaze framed by ferns & glowing orchids." },
-          { "n": 6, "start": 5.75, "end": 7.04, "kind": "empty", "note": "Empty high crane over S-curved walkway — wonder expands back out into architectural scale." },
-          { "n": 7, "start": 7.04, "end": 8.42, "kind": "face", "note": "Radiant 180° spin smile over dark mirror lily pond; face stays clear & grounded." },
-          { "n": 8, "start": 8.42, "end": 10.04, "kind": "empty", "note": "Abstract amber & cyan bokeh — serenity handed entirely to light, color, and harp/cello resolve." }
+          {
+            "n": 1,
+            "start": 0,
+            "end": 1.63,
+            "kind": "empty",
+            "note": "Empty glass conservatory — indigo sky, warm lanterns & mist create quiet awe before Rosa enters."
+          },
+          {
+            "n": 2,
+            "start": 1.63,
+            "end": 2.63,
+            "kind": "rear",
+            "note": "Rear-3/4 silhouette on iron walkway — upright stillness & small scale convey hushed intrigue."
+          },
+          {
+            "n": 3,
+            "start": 2.63,
+            "end": 3.46,
+            "kind": "hand",
+            "note": "Macro fingertip touching fern — cyan light blooming outward acts as an emotional spark with no face."
+          },
+          {
+            "n": 4,
+            "start": 3.46,
+            "end": 4.79,
+            "kind": "face",
+            "note": "First readable face — eyes widen, lips part (paired with soft 'haah' ~4.x s) into rising smile."
+          },
+          {
+            "n": 5,
+            "start": 4.79,
+            "end": 5.75,
+            "kind": "face",
+            "note": "Distant medium-wide upward gaze framed by ferns & glowing orchids."
+          },
+          {
+            "n": 6,
+            "start": 5.75,
+            "end": 7.04,
+            "kind": "empty",
+            "note": "Empty high crane over S-curved walkway — wonder expands back out into architectural scale."
+          },
+          {
+            "n": 7,
+            "start": 7.04,
+            "end": 8.42,
+            "kind": "face",
+            "note": "Radiant 180° spin smile over dark mirror lily pond; face stays clear & grounded."
+          },
+          {
+            "n": 8,
+            "start": 8.42,
+            "end": 10.04,
+            "kind": "empty",
+            "note": "Abstract amber & cyan bokeh — serenity handed entirely to light, color, and harp/cello resolve."
+          }
         ],
         "steps": [
           {
             "target": "hushed intrigue",
             "status": "Realized · rear",
             "shotLabel": "#2 · 1.63s",
-            "time": 2.10,
+            "time": 2.1,
             "vis": "rear",
             "visTag": "Rear-3/4",
             "img": "assets/you-everywhere/r3b-shot2-walkway.jpg",
             "alt": "R3b Shot 2 Rosa walking slowly along the curved iron walkway in rear-3/4 view",
-            "note": "Small scale & slow upright walk set quiet curiosity."
+            "note": "Small scale & slow upright walk set quiet curiosity.",
+            "orderTag": "In slot (#2)"
           },
           {
             "target": "wide-eyed disbelief",
             "status": "Realized · leak",
             "shotLabel": "#4 · 3.46s",
-            "time": 4.20,
+            "time": 4.2,
             "vis": "face",
             "visTag": "Face visible",
             "img": "assets/you-everywhere/r3b-shot4-alcove.jpg",
             "alt": "R3b Shot 4 close-up of Rosa with parted lips looking up in awe",
-            "note": "Parted-lips wonder triggered the soft 'haah' sigh (~4.x s)."
+            "note": "Parted-lips wonder triggered the soft 'haah' sigh (~4.x s).",
+            "orderTag": "Swapped (#4)"
           },
           {
             "target": "enchanted wonder",
             "status": "Realized · hand",
             "shotLabel": "#3 · 2.63s",
-            "time": 3.00,
+            "time": 3,
             "vis": "hand",
             "visTag": "Hand only",
             "img": "assets/you-everywhere/r3b-shot3-fern.jpg",
             "alt": "R3b Shot 3 fingertip touching a fern as cyan bioluminescence glows outward",
-            "note": "Bioluminescent ripple carries magic without needing a face."
+            "note": "Bioluminescent ripple carries magic without needing a face.",
+            "orderTag": "Swapped (#3)"
           },
           {
             "target": "warm delighted smile",
@@ -712,18 +1578,59 @@
             "visTag": "Face visible",
             "img": "assets/you-everywhere/r3b-shot7-pond.jpg",
             "alt": "R3b Shot 7 Rosa smiling warmly mid-spin above a dark lily pond",
-            "note": "Delighted smile lands cleanly across the 180° pond spin."
+            "note": "Delighted smile lands cleanly across the 180° pond spin.",
+            "orderTag": "In slot (#7)"
           },
           {
             "target": "serene glowing happiness",
             "status": "Scenery only",
             "shotLabel": "#8 · 8.42s",
-            "time": 9.20,
+            "time": 9.2,
             "vis": "empty",
             "visTag": "No cast",
             "img": "assets/you-everywhere/r3b-shot8-bokeh.jpg",
             "alt": "R3b Shot 8 abstract warm amber and cyan bokeh lights over dark water",
-            "note": "Dissolves straight to light orbs; no calm closing expression."
+            "note": "Dissolves straight to light orbs; no calm closing expression.",
+            "orderTag": "In slot (#8)"
+          }
+        ],
+        "orderStatus": "Order shifted",
+        "orderSummary": "Beats 2 & 3 swapped on screen — enchanted wonder (#3 hand) arrived before wide-eyed disbelief (#4 alcove).",
+        "actualSequence": [
+          {
+            "planNum": 1,
+            "target": "hushed intrigue",
+            "shot": "#2",
+            "time": 2.1,
+            "moved": false
+          },
+          {
+            "planNum": 3,
+            "target": "enchanted wonder",
+            "shot": "#3",
+            "time": 3,
+            "moved": true
+          },
+          {
+            "planNum": 2,
+            "target": "wide-eyed disbelief",
+            "shot": "#4",
+            "time": 4.2,
+            "moved": true
+          },
+          {
+            "planNum": 4,
+            "target": "warm delighted smile",
+            "shot": "#7",
+            "time": 7.85,
+            "moved": false
+          },
+          {
+            "planNum": 5,
+            "target": "serene glowing happiness",
+            "shot": "#8",
+            "time": 9.2,
+            "moved": false
           }
         ]
       }
@@ -741,7 +1648,7 @@
         "aCue": "Peaks, lake reflections, foreground petals & open close-ups",
         "aImg": "assets/you-everywhere/r3a-shot7-hairburst.jpg",
         "aShot": "#7 · 7.00s",
-        "aTime": 7.00,
+        "aTime": 7,
         "aAlt": "R3a Shot 7 peak spin hair starburst frame",
         "aNote": "Clean peaks/petals/posts; 46% empty B-roll and brief #7 hair starburst (7.00s).",
         "bStatus": "Caveat",
@@ -759,14 +1666,14 @@
         "aCue": "Zero dialogue/sighs/gasps vs. 'laughing out loud' (#7)",
         "aImg": "assets/you-everywhere/r3a-shot7-spin.jpg",
         "aShot": "#7 · ~6.x s",
-        "aTime": 7.50,
+        "aTime": 7.5,
         "aAlt": "R3a Shot 7 Rosa laughing mid-spin",
         "aNote": "Piano/strings, stream & wind landed; pier creak/steps faint. Laughter ~6.x s followed 'laughing out loud' vs. an Audio ban omitting laughter.",
         "bStatus": "Violated",
         "bCue": "Explicit 'zero dialogue, sighs, gasps, or voiceover'",
         "bImg": "assets/you-everywhere/r3b-shot4-alcove.jpg",
         "bShot": "#4 · ~4.x s",
-        "bTime": 4.20,
+        "bTime": 4.2,
         "bAlt": "R3b Shot 4 Rosa with parted lips in glowing alcove",
         "bNote": "Harp, cello, droplets & echo landed; mist hum blended. Soft 'haah' ~4.x s broke the explicit zero-sigh/gasp rule."
       },
@@ -800,7 +1707,7 @@
         "bCue": "Anamorphic glow, velvety bokeh & interior reflections",
         "bImg": "assets/you-everywhere/r3b-shot6-dome-high.jpg",
         "bShot": "#6 · 6.40s",
-        "bTime": 6.40,
+        "bTime": 6.4,
         "bAlt": "R3b Shot 6 high crane inside conservatory with muted floor reflections",
         "bNote": "Anamorphic glow & bokeh hit beautifully; floor/glass interior reflections muted in #6."
       },
@@ -810,7 +1717,7 @@
         "aCue": "Bright, exhilarating, carefree alpine joy",
         "aImg": "assets/you-everywhere/r3a-shot7-spin.jpg",
         "aShot": "#7 · 7.50s",
-        "aTime": 7.50,
+        "aTime": 7.5,
         "aAlt": "R3a Shot 7 joyful sunlit alpine spin",
         "aNote": "Buoyant, sunlit alpine energy sustained from #1 to #8.",
         "bStatus": "Realized",
@@ -833,7 +1740,7 @@
         "bCue": "8 shots",
         "bImg": "assets/you-everywhere/r3b-shot3-fern.jpg",
         "bShot": "#3 · 0.83s",
-        "bTime": 3.00,
+        "bTime": 3,
         "bAlt": "R3b Shot 3 cyan fern macro insert",
         "bNote": "8 shots / 7 hard cuts (Cut 1 caught at scene >= 0.12)."
       },
@@ -843,14 +1750,14 @@
         "aCue": "Deliberately asymmetrical — calm open, brisk middle, exhale",
         "aImg": "assets/you-everywhere/r3a-shot8-lake.jpg",
         "aShot": "#8 · 2.04s",
-        "aTime": 9.00,
+        "aTime": 9,
         "aAlt": "R3a Shot 8 calm 2.04s closing lake hold",
         "aNote": "1.42s open → 0.79s min (#3) → 2.04s lake exhale.",
         "bStatus": "Realized",
         "bCue": "Deliberately asymmetrical — suspended breath, quicken, linger",
         "bImg": "assets/you-everywhere/r3b-shot8-bokeh.jpg",
         "bShot": "#8 · 1.62s",
-        "bTime": 9.20,
+        "bTime": 9.2,
         "bAlt": "R3b Shot 8 1.62s bokeh closing hold",
         "bNote": "1.63s open → 0.83s min (#3) → 1.62s bokeh exhale."
       },
@@ -860,14 +1767,14 @@
         "aCue": "None",
         "aImg": "assets/you-everywhere/r3a-shot5-bridge.jpg",
         "aShot": "#5 · 5.00s",
-        "aTime": 5.00,
+        "aTime": 5,
         "aAlt": "R3a Shot 5 silent non-dialogue smile",
         "aNote": "Zero spoken dialogue or voiceover.",
         "bStatus": "Realized",
         "bCue": "None",
         "bImg": "assets/you-everywhere/r3b-shot2-walkway.jpg",
         "bShot": "#2 · 2.10s",
-        "bTime": 2.10,
+        "bTime": 2.1,
         "bAlt": "R3b Shot 2 silent conservatory walkway",
         "bNote": "Zero spoken dialogue or voiceover."
       }

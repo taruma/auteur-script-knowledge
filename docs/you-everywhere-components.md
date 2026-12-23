@@ -2,7 +2,7 @@
 
 This internal maintainer document is the single source of truth for the bespoke components, configuration flags, layout conventions, and Quarto gotchas used in `research/studies/when-you-stop-writing-the-script.qmd` (`assets/you-everywhere.css` + `assets/you-everywhere.js`).
 
-> **Scope note:** This is an internal maintainer guide (alongside `docs/layout-and-design.md` and `docs/auteur-card-guide.md`), outside `_quarto.yml`'s public site build. The study itself is currently a **draft in progress** (`Rev 0.41`) — not yet wired into `_quarto.yml`, `research/overview.qmd`, or `CHANGELOG.md` — and does not alter **Auteur Script `v0.4.0`** or **Website `v1.1.0`**.
+> **Scope note:** This is an internal maintainer guide (alongside `docs/layout-and-design.md` and `docs/auteur-card-guide.md`), outside `_quarto.yml`'s public site build. The study itself is currently a **draft in progress** (`Rev 0.42`) — not yet wired into `_quarto.yml`, `research/overview.qmd`, or `CHANGELOG.md` — and does not alter **Auteur Script `v0.4.0`** or **Website `v1.1.0`**.
 
 ---
 
@@ -210,9 +210,9 @@ Designed for **`R2` (`R2a`/`R2b`)** and reusable for twin pairs (`R4`↔`R6`, `R
 
 Two reusable pre-generation monograph plates designed to introduce a run's intent, Auteur Script mapping, and educated guesses *before* showing footage (zero prompt duplication — both read straight from the run's inline `data-ye-data` JSON):
 
-- **Stacked Pacing Comparison & Duration Dynamics (`data-ye-morph` + `data-ye-morph-data`, `Rev 0.34` / `Rev 0.41`):**
-  - Renders all states stacked vertically on one shared `0–10s` ruler plus an aligned inline SVG **shot-duration dynamics** line graph with hover tooltips, click-to-isolate rows/legend pills, and **`Play sweep`**.
-  - Optional `chartTitle`, `summaryHTML`, `playAria`, `svgAria`, per-state `dashed` / `straight` overrides, and `compareRunIds` (renders a per-shot `|Δ|` strip beneath the graph, e.g., `r3-morph.json`).
+- **Stacked Pacing Comparison & Paired Duration Bars (`data-ye-morph` + `data-ye-morph-data`, `Rev 0.34` / `Rev 0.42`):**
+  - Default mode renders all states stacked vertically on one shared `0–10s` ruler plus an aligned inline SVG **shot-duration dynamics** line graph with hover tooltips, click-to-isolate rows/legend pills, and **`Play sweep`**.
+  - `"mode": "paired-bars"` (`r3-morph.json`) renders a clean 2-variant comparison with aligned cut-seam lanes above shoulder-to-shoulder SVG grouped bars (`#1`–`#8`), cap/tie whiskers, and hover cross-highlighting + `↑ Media` jumps.
   - States with `"runId": "R2a"` pull exact shot start/end widths, shot sizes, and pair colors directly from `runs[runId]`.
   - Optional `jumpTarget` + `jumpPairId` + `jumpLabel` links straight into `Media 2` (`Seed A` / `Seed B`) via `pairApis.get(id).showAndSeek(id, 0)`.
 - **Interactive Prompt Dissector (`data-ye-dissector` + `data-ye-dissector-data`, `Rev 0.34` / `Rev 0.38`):**
@@ -229,9 +229,9 @@ Two reusable pre-generation monograph plates designed to introduce a run's inten
 
 Replaces static Markdown comparison tables with theme-aware, data-driven visual plates powered by `script[type="application/json"][data-ye-audit-data="<key>"]`:
 
-- **Script-to-Screen Branching Pool Proof (`data-ye-pool-proof="<key>"`):** Default **Branch view** anchors written `[EXECUTION]` shot slots (`#1`–`#8`) along the center axis and draws dynamic `ResizeObserver`-backed SVG curves up to grabbed `[LOCATION POOL]` frames (grouped when reused) and down to `[WARDROBE POOL]` frames (dashed amber for cross-pool borrows, dashed red for omitted entries). Quiet **All items** toggle reveals the full 5+4 pool grid. Order-comparison pills sit right above the diagram.
+- **8-Column Pool-Indirection Matrix (`data-ye-pool-proof="<key>"`):** Always-visible 5-tier layout (no toggle): `[LOCATION POOL]` chips → `8` location frames → center `[EXECUTION]` bar (`#1`–`#8`) → `8` wardrobe frames (dashed `No cast`/`Hand` slots) → `[WARDROBE POOL]` chips. Hovering/clicking any column highlights both frames and draws live SVG wires (dashed amber = cross-pool borrow); hovering any pool chip lights up every shot pulling or borrowing from it.
 - **Identity & Written `[EMOTION]` Check (`data-ye-identity-check="<key>"`):** Keeps the studio reference portrait locked on the left beside an interactive visible-shot switcher verifying both likeness/exclusion and whether the written `[EMOTION]` beat appeared.
-- **Face-Visibility Bar & Emotion Chain (`data-ye-emotion-strip="<key>"`):** Proportional `0–10s` shot bar color-coded across **Face visible**, **Rear / profile**, **Hand only**, and **Empty scenery** (click any segment for exact no-face timestamps and jump link), stacked above the 5-beat `[EMOTION]` frame strip.
+- **Face-Visibility Bar & Emotion Chain (`data-ye-emotion-strip="<key>"`):** Proportional `0–10s` shot bar color-coded across **Face visible**, **Rear / profile**, **Hand only**, and **Empty scenery** (click any segment for exact no-face timestamps and jump link), stacked above an explicit **Planned vs. On-screen `[EMOTION]` order check** strip and the 5-beat frame cards with per-card order tags.
 - **`[AESTHETIC]` Visual Key Viewer (`data-ye-aesthetic-board="<key>"`):** Interactive key-pill bar (default **Key viewer**) rendering side-by-side real shot frames (`Var B` | `Var C`, lightbox-zoomable) with prompt cues, status badges, and `↑ Media` jump links. Quiet **All keys** toggle opens the compact 2-column summary grid.
 
 ---

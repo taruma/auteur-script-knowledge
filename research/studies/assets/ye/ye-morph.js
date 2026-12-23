@@ -6,6 +6,209 @@
   const YE = (window.YE = window.YE || {});
 
   /* =========================================================================
+   * Paired Shot-Duration Comparison (mode: "paired-bars")
+   * Pure 2-variant comparison (e.g. R3 Var B vs. Var C) with NO prior runs:
+   * - Top: aligned 2-row 0–10s timeline showing cut seams
+   * - Bottom: shoulder-to-shoulder SVG grouped bars (#1–#8) with gap whiskers
+   * Hovering/clicking any shot highlights both its timeline block & bar pair.
+   * ========================================================================= */
+  function mountPairedDurationBars(el, cfg) {
+    const rA = YE.runs[cfg.runIdA];
+    const rB = YE.runs[cfg.runIdB];
+    if (!rA?.shots?.length || !rB?.shots?.length) return;
+
+    const total = Number(cfg.duration) || Math.max(rA.duration || 10, rB.duration || 10);
+    const shortA = cfg.shortA || cfg.runIdA;
+    const shortB = cfg.shortB || cfg.runIdB;
+    const labelA = cfg.labelA || shortA;
+    const labelB = cfg.labelB || shortB;
+    const colorA = cfg.colorA || 'var(--ye-p1, #2b7a78)';
+    const colorB = cfg.colorB || 'var(--as-accent, #9e3a20)';
+    const mediaLabel = cfg.mediaLabel || 'Media 3';
+    const count = Math.min(rA.shots.length, rB.shots.length);
+
+    const pairs = Array.from({ length: count }, (_, i) => {
+      const sa = rA.shots[i];
+      const sb = rB.shots[i];
+      const da = Math.max(0.05, sa.end - sa.start);
+      const db = Math.max(0.05, sb.end - sb.start);
+      return {
+        n: sa.n,
+        idx: i,
+        sa,
+        sb,
+        da,
+        db,
+        diff: Math.abs(da - db),
+      };
+    });
+
+    const maxDur = Math.max(2.2, Math.ceil(Math.max(...pairs.flatMap((p) => [p.da, p.db])) * 4) / 4);
+    const VW = 740, VH = 196;
+    const PL = 36, PR = 14, PT = 22, PB = 30;
+    const CW = VW - PL - PR;
+    const CH = VH - PT - PB;
+    const yOf = (v) => PT + CH - (Math.max(0, Math.min(maxDur, v)) / maxDur) * CH;
+    const groupW = CW / count;
+    const barW = Math.min(28, groupW * 0.30);
+    const barGap = 4;
+
+    const yTicks = [];
+    for (let v = 0; v <= maxDur + 0.01; v += 0.5) yTicks.push(Number(v.toFixed(1)));
+    const gridHTML = yTicks.map((v) => {
+      const y = yOf(v).toFixed(1);
+      const isWhole = v % 1 === 0;
+      return `<line class="ye-pbar-grid${isWhole ? ' is-major' : ''}" x1="${PL}" x2="${VW - PR}" y1="${y}" y2="${y}"/>`
+        + (isWhole ? `<text class="ye-morph-axis-lbl" x="${PL - 8}" y="${Number(y) + 3}" text-anchor="end">${v}s</text>` : '');
+    }).join('');
+
+    const groupsHTML = pairs.map((p) => {
+      const cx = PL + groupW * p.idx + groupW / 2;
+      const xA = cx - barGap / 2 - barW;
+      const xB = cx + barGap / 2;
+      const yA = yOf(p.da);
+      const yB = yOf(p.db);
+      const yBase = yOf(0);
+      const yTop = Math.min(yA, yB);
+      const yLo = Math.max(yA, yB);
+      const isEqual = p.diff < 0.01;
+      const isTight = p.diff <= 0.125;
+
+      // Subtle cap whisker / twin-match marker showing visual closeness between bar tops
+      const capHTML = isEqual
+        ? `<line class="ye-pbar-cap is-equal" x1="${(xA - 2).toFixed(1)}" x2="${(xB + barW + 2).toFixed(1)}" y1="${yTop.toFixed(1)}" y2="${yTop.toFixed(1)}"/>`
+          + `<text class="ye-pbar-diff is-equal" x="${cx.toFixed(1)}" y="${(yTop - 6).toFixed(1)}" text-anchor="middle">tie</text>`
+        : `<path class="ye-pbar-cap${isTight ? ' is-tight' : ''}" d="M ${(xA + barW / 2).toFixed(1)} ${(yA - 3).toFixed(1)} L ${(xA + barW / 2).toFixed(1)} ${(yTop - 6).toFixed(1)} L ${(xB + barW / 2).toFixed(1)} ${(yTop - 6).toFixed(1)} L ${(xB + barW / 2).toFixed(1)} ${(yB - 3).toFixed(1)}" fill="none"/>`
+          + (p.diff >= 0.2 ? `<text class="ye-pbar-diff" x="${cx.toFixed(1)}" y="${(yTop - 10).toFixed(1)}" text-anchor="middle">${p.diff.toFixed(2)}s gap</text>` : '');
+
+      // Faint inner band shading between the two tops when heights differ
+      const shadeHTML = (!isEqual && yLo - yTop > 1)
+        ? `<rect class="ye-pbar-gap-band" x="${xA.toFixed(1)}" y="${yTop.toFixed(1)}" width="${(barW * 2 + barGap).toFixed(1)}" height="${(yLo - yTop).toFixed(1)}" rx="2"/>`
+        : '';
+
+      return `<g class="ye-pbar-group" data-pb-idx="${p.idx}" tabindex="0" role="button" aria-label="Shot #${p.n}: ${shortA} ${p.da.toFixed(2)}s vs ${shortB} ${p.db.toFixed(2)}s">
+        <rect class="ye-pbar-hit" x="${(PL + groupW * p.idx + 2).toFixed(1)}" y="${PT - 14}" width="${(groupW - 4).toFixed(1)}" height="${CH + 36}" rx="3"/>
+        ${shadeHTML}
+        <rect class="ye-pbar-bar" x="${xA.toFixed(1)}" y="${yA.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(1, yBase - yA).toFixed(1)}" rx="2" fill="${colorA}"/>
+        <rect class="ye-pbar-bar" x="${xB.toFixed(1)}" y="${yB.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(1, yBase - yB).toFixed(1)}" rx="2" fill="${colorB}"/>
+        ${capHTML}
+        <text class="ye-pbar-xlbl" x="${cx.toFixed(1)}" y="${VH - 12}" text-anchor="middle">#${p.n}</text>
+      </g>`;
+    }).join('');
+
+    const rulerTicks = [];
+    for (let t = 0; t <= Math.ceil(total); t += 2) {
+      const isEnd = t >= total - 0.1;
+      const pct = isEnd ? 100 : (t / total) * 100;
+      const cls = t === 0 ? ' is-start' : isEnd ? ' is-end' : '';
+      rulerTicks.push(`<span class="ye-morph-tick${cls}" style="left:${pct.toFixed(2)}%">${t}s</span>`);
+    }
+
+    const renderLane = (run, color, lbl) => `
+      <div class="ye-morph-grid-row ye-pbar-lane-row" style="--ye-row-c:${color};">
+        <div class="ye-morph-row-label">
+          <span class="ye-morph-row-name">${YE.esc(lbl)}</span>
+        </div>
+        <div class="ye-morph-lane ye-pbar-lane">
+          ${run.shots.map((s, i) => {
+            const dur = Math.max(0.05, s.end - s.start);
+            return `<button type="button" class="ye-morph-seg ye-pbar-seg" data-pb-idx="${i}" style="flex:${dur.toFixed(3)} 1 0;--ye-seg-c:${color};" title="#${s.n} ${s.size} · ${dur.toFixed(2)}s"><span class="ye-morph-seg-txt">#${s.n}</span></button>`;
+          }).join('')}
+        </div>
+      </div>
+    `;
+
+    el.innerHTML = `
+      <div class="ye-morph-head">
+        <div class="ye-morph-head-left">
+          <span class="ye-audit-kicker">Duration comparison</span>
+          <span class="ye-audit-title">${YE.esc(cfg.title || 'Shot durations side by side')}</span>
+        </div>
+        <div class="ye-pbar-legend">
+          <span><i style="background:${colorA}"></i>${YE.esc(labelA)}</span>
+          <span><i style="background:${colorB}"></i>${YE.esc(labelB)}</span>
+        </div>
+      </div>
+      <div class="ye-morph-stage">
+        <div class="ye-morph-grid-row" style="padding-bottom:0.12rem;">
+          <div class="ye-morph-row-label" style="border-left-color:transparent;"><span class="ye-morph-row-sub">Cut seams</span></div>
+          <div class="ye-morph-ruler" aria-hidden="true">${rulerTicks.join('')}</div>
+        </div>
+        ${renderLane(rA, colorA, shortA)}
+        ${renderLane(rB, colorB, shortB)}
+        <div class="ye-morph-chart-wrap">
+          <div class="ye-pbar-svg-box">
+            <svg class="ye-morph-svg" viewBox="0 0 ${VW} ${VH}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${YE.esc(cfg.title || 'Paired shot duration bar chart')}">
+              ${gridHTML}
+              ${groupsHTML}
+            </svg>
+          </div>
+          <div class="ye-pbar-readout" data-pb-readout></div>
+        </div>
+      </div>
+      <div class="ye-morph-foot">
+        <span class="ye-morph-note">${cfg.summaryHTML || ''}</span>
+        <span class="ye-morph-stat">Hover any shot bar or segment</span>
+      </div>
+    `;
+
+    const readout = el.querySelector('[data-pb-readout]');
+    let lockedIdx = null;
+    let hoverIdx = null;
+
+    const updateReadout = (idx) => {
+      el.querySelectorAll('[data-pb-idx]').forEach((node) => {
+        const ni = Number(node.dataset.pbIdx);
+        node.classList.toggle('is-active', idx !== null && ni === idx);
+        node.classList.toggle('is-dim', idx !== null && ni !== idx);
+      });
+      if (!readout) return;
+      if (idx === null) {
+        readout.innerHTML = `<span class="ye-pbar-hint">Tip: hover or click any shot (#1–#${count}) to inspect exact timings and jump straight into ${YE.esc(mediaLabel)}.</span>`;
+        return;
+      }
+      const p = pairs[idx];
+      const tag = p.diff < 0.01 ? 'Exact tie' : (p.diff <= 0.125 ? `Within ${p.diff.toFixed(2)}s` : `${p.diff.toFixed(2)}s apart`);
+      readout.innerHTML = `
+        <div class="ye-pbar-ro-main">
+          <strong>Shot #${p.n}</strong>
+          <span class="ye-pbar-ro-chip" style="--ye-c:${colorA}">${YE.esc(shortA)}: <strong>${p.da.toFixed(2)}s</strong> (${YE.esc(p.sa.loc)})</span>
+          <span class="ye-pbar-ro-chip" style="--ye-c:${colorB}">${YE.esc(shortB)}: <strong>${p.db.toFixed(2)}s</strong> (${YE.esc(p.sb.loc)})</span>
+          <span class="ye-proof-status ${p.diff <= 0.125 ? 'is-good' : 'is-warn'}">${tag}</span>
+        </div>
+        <div class="ye-pbar-ro-jumps">
+          <button type="button" class="ye-proof-jump" data-pb-jump="${YE.esc(cfg.runIdA)}" data-pb-time="${p.sa.start + 0.05}">↑ ${YE.esc(shortA)} · ${YE.fmtTime(p.sa.start)}s</button>
+          <button type="button" class="ye-proof-jump" data-pb-jump="${YE.esc(cfg.runIdB)}" data-pb-time="${p.sb.start + 0.05}">↑ ${YE.esc(shortB)} · ${YE.fmtTime(p.sb.start)}s</button>
+        </div>
+      `;
+      readout.querySelectorAll('[data-pb-jump]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const api = YE.pairApis.get(btn.dataset.pbJump);
+          api?.showAndSeek(btn.dataset.pbJump, Math.max(0, Number(btn.dataset.pbTime) || 0));
+        });
+      });
+    };
+
+    el.querySelectorAll('[data-pb-idx]').forEach((node) => {
+      const idx = Number(node.dataset.pbIdx);
+      node.addEventListener('mouseenter', () => {
+        hoverIdx = idx;
+        updateReadout(idx);
+      });
+      node.addEventListener('mouseleave', () => {
+        hoverIdx = null;
+        updateReadout(lockedIdx);
+      });
+      node.addEventListener('click', () => {
+        lockedIdx = lockedIdx === idx ? null : idx;
+        updateReadout(lockedIdx ?? hoverIdx);
+      });
+    });
+
+    updateReadout(null);
+  }
+
+  /* =========================================================================
    * Stacked Pacing Comparison + Duration Dynamics Line Graph ([data-ye-morph])
    * Shows all states stacked on one shared 0-10s ruler plus an aligned SVG
    * shot-duration curve (flat 1s line vs. U-shaped breathing arch).
@@ -19,6 +222,11 @@
       cfg = JSON.parse(cfgEl.textContent || '{}');
     } catch (err) {
       console.error('Failed to parse pacing morph JSON:', key, err);
+      return;
+    }
+
+    if (cfg.mode === 'paired-bars') {
+      mountPairedDurationBars(el, cfg);
       return;
     }
 

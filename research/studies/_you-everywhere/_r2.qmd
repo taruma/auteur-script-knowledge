@@ -174,7 +174,11 @@ Selected $R_2$ inserts, glass cut, and empty closing hold.
 :::
 :::
 
-*(One quiet technical footnote: heavy coastal fog defeated default cut detection far more often than $R_1$'s sunlit beach — automated scene detection caught $6$ of $7$ cuts in $R_{2a}$ and only $3$ of $7$ cuts in $R_{2b}$, requiring I-frame and visual strip cross-checking to verify the exact $24\,\text{fps}$ boundaries recorded in both Run Cards.)*
+::: {.callout-note appearance="minimal" collapse="true"}
+## Technical cut-detection note
+
+Heavy coastal fog defeated default cut detection far more often than $R_1$'s sunlit beach — automated scene detection caught $6$ of $7$ cuts in $R_{2a}$ and only $3$ of $7$ cuts in $R_{2b}$, requiring I-frame and visual strip cross-checking to verify the exact $24\,\text{fps}$ boundaries recorded in both Run Cards.
+:::
 
 ::: {.callout-note appearance="minimal"}
 **$R_2$ at a glance**

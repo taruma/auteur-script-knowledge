@@ -52,11 +52,15 @@
   };
 
   /* -------------------------------------------------------------------------
-   * 1. Script-to-Screen Branching Pool Proof ([data-ye-pool-proof])
-   * Center bar = written [EXECUTION] slots (#1–#8). Clicking a slot expands
-   * curved SVG connectors UP to grabbed [LOCATION POOL] frames (grouped when
-   * reused) and DOWN to grabbed [WARDROBE POOL] frames (dashed = cross-pool).
-   * Toggle "All items" reveals the full 5-location + 4-wardrobe grid.
+   * 1. Always-Visible 8-Column Pool-Indirection Matrix ([data-ye-pool-proof])
+   * 5 symmetrical tiers from top to bottom (NO Branch/All toggle):
+   *   [LOCATION POOL] (L1–L5)  <-- SVG curves -->
+   *   8 rendered Location frames (#1–#8)
+   *   Center [EXECUTION] slot axis (#1–#8)
+   *   8 rendered Wardrobe frames (#1–#8; dashed No cast / Hand slots)
+   *   [WARDROBE POOL] (W1–W4)  <-- SVG curves -->
+   * Hovering/clicking any shot column activates its frames & pool wires;
+   * hovering any pool chip lights up every shot that pulled or borrowed it.
    * ------------------------------------------------------------------------- */
   function mountPoolProof(el) {
     const key = el.dataset.yePoolProof;
@@ -65,44 +69,22 @@
     if (!pools || !Array.isArray(pools.variants) || !pools.variants.length) return;
 
     let activeIdx = 0;
-    let slotIdx = 1; // Default to #2 (Enter: shows L1 + cross-pool W1/W2 on Var B!)
-    let viewMode = 'branch'; // 'branch' | 'all'
+    let lockedShot = null; // 0..7 or null
+    let hoverShot = null;  // 0..7 or null
+    let hoverPool = null;  // e.g. 'L1' or 'W2'
     let ro = null;
 
-    const renderNodeCard = (node, kind, runId, mediaLabel) => {
-      const tone = statusTone(node.status);
-      const cls = `ye-branch-node is-${kind} ${tone}${node.missing ? ' is-missing' : ''}${node.cross ? ' is-cross' : ''}`;
-      const mediaHTML = node.img
-        ? `<button type="button" class="ye-branch-thumb" data-proof-zoom="${YE.esc(node.img)}" data-proof-alt="${YE.esc(node.alt || node.label)}" title="Click to enlarge frame">
-             <img src="${YE.esc(node.img)}" alt="${YE.esc(node.alt || node.label)}" loading="lazy">
-             <span class="ye-branch-shot-tag">${YE.esc(node.shot || '')}</span>
-           </button>`
-        : `<div class="ye-branch-thumb is-empty-slot"><span>0 frames</span></div>`;
-
-      const jumpHTML = node.time != null
-        ? `<button type="button" class="ye-proof-jump" data-proof-jump="${YE.esc(runId)}" data-proof-time="${YE.esc(node.time)}">↑ ${YE.esc(mediaLabel)} · ${YE.fmtTime(node.time)}s</button>`
-        : `<span class="ye-proof-jump is-disabled">Never appeared</span>`;
-
-      return `
-        <article class="${cls}" data-branch-node="${YE.esc(kind)}" data-branch-cross="${node.cross ? '1' : '0'}" data-branch-missing="${node.missing ? '1' : '0'}">
-          ${mediaHTML}
-          <div class="ye-branch-meta">
-            <div class="ye-branch-meta-top">
-              <span class="ye-proof-idx">${YE.esc(node.poolId || '')}</span>
-              <span class="ye-proof-status ${tone}">${YE.esc(node.status || '')}</span>
-            </div>
-            <div class="ye-branch-label">${YE.esc(node.label || '')}</div>
-            <div class="ye-branch-foot">${jumpHTML}</div>
-          </div>
-        </article>
-      `;
+    const getPoolMap = (v) => {
+      const m = new Map();
+      (v.locations || []).forEach((x) => { if (x.id) m.set(x.id, { ...x, kind: 'loc' }); });
+      (v.wardrobe || []).forEach((x) => { if (x.id) m.set(x.id, { ...x, kind: 'ward' }); });
+      return m;
     };
 
-    const drawBranchConnectors = () => {
-      const stage = el.querySelector('[data-branch-stage]');
-      const svg = el.querySelector('[data-branch-svg]');
-      const activeBtn = el.querySelector('.ye-branch-slot.is-active');
-      if (!stage || !svg || !activeBtn) return;
+    const drawMatrixWires = () => {
+      const stage = el.querySelector('[data-pm-stage]');
+      const svg = el.querySelector('[data-pm-svg]');
+      if (!stage || !svg) return;
 
       const sr = stage.getBoundingClientRect();
       if (sr.width < 10 || sr.height < 10) return;
@@ -111,113 +93,149 @@
       svg.setAttribute('width', sr.width.toFixed(1));
       svg.setAttribute('height', sr.height.toFixed(1));
 
-      const ar = activeBtn.getBoundingClientRect();
-      const ax = (ar.left + ar.right) / 2 - sr.left;
-      const aTop = ar.top - sr.top;
-      const aBot = ar.bottom - sr.top;
-
+      const v = pools.variants[activeIdx];
+      const shots = v.shotMatrix || [];
+      const activeShotIdx = hoverShot ?? lockedShot;
       const paths = [];
-      const addCurve = (x1, y1, x2, y2, stroke, dashed) => {
+
+      const connect = (fromEl, toEl, fromSide, toSide, stroke, dashed, strong) => {
+        if (!fromEl || !toEl) return;
+        const fr = fromEl.getBoundingClientRect();
+        const tr = toEl.getBoundingClientRect();
+        const x1 = (fr.left + fr.right) / 2 - sr.left;
+        const y1 = (fromSide === 'top' ? fr.top : fr.bottom) - sr.top;
+        const x2 = (tr.left + tr.right) / 2 - sr.left;
+        const y2 = (toSide === 'top' ? tr.top : tr.bottom) - sr.top;
         const my = (y1 + y2) / 2;
         const d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${x1.toFixed(1)} ${my.toFixed(1)}, ${x2.toFixed(1)} ${my.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
-        paths.push(`<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${dashed ? '1.8' : '2.2'}" stroke-linecap="round"${dashed ? ' stroke-dasharray="5 4"' : ''}/>`);
-        paths.push(`<circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="3.2" fill="${stroke}"/>`);
+        const op = strong ? '0.96' : '0.22';
+        const sw = strong ? (dashed ? '2.1' : '2.4') : '1.25';
+        paths.push(`<path d="${d}" fill="none" stroke="${stroke}" stroke-opacity="${op}" stroke-width="${sw}" stroke-linecap="round"${dashed ? ' stroke-dasharray="5 3.5"' : ''}/>`);
+        if (strong) {
+          paths.push(`<circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="2.8" fill="${stroke}"/>`);
+          paths.push(`<circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="3.2" fill="${stroke}"/>`);
+        }
       };
 
-      stage.querySelectorAll('[data-branch-node="loc"]').forEach((card) => {
-        const cr = card.getBoundingClientRect();
-        const cx = (cr.left + cr.right) / 2 - sr.left;
-        const cy = cr.bottom - sr.top;
-        const isMiss = card.dataset.branchMissing === '1';
-        const stroke = isMiss ? 'var(--ye-p2, #c95b48)' : 'var(--ye-p1, #2b7a78)';
-        addCurve(ax, aTop, cx, cy, stroke, isMiss);
-      });
+      shots.forEach((sh, i) => {
+        const isShotStrong = activeShotIdx === i;
+        const locCard = stage.querySelector(`[data-pm-loc-col="${i}"]`);
+        const wardCard = stage.querySelector(`[data-pm-ward-col="${i}"]`);
 
-      stage.querySelectorAll('[data-branch-node="ward"]').forEach((card) => {
-        const cr = card.getBoundingClientRect();
-        const cx = (cr.left + cr.right) / 2 - sr.left;
-        const cy = cr.top - sr.top;
-        const isCross = card.dataset.branchCross === '1';
-        const stroke = isCross ? 'var(--ye-p4, #b9892f)' : 'var(--as-accent, #9e3a20)';
-        addCurve(ax, aBot, cx, cy, stroke, isCross);
-      });
+        (sh.locPool || []).forEach((pid) => {
+          const chip = stage.querySelector(`[data-pm-chip="${pid}"]`);
+          const isStrong = isShotStrong || hoverPool === pid;
+          connect(locCard, chip, 'top', 'bottom', 'var(--ye-p1, #2b7a78)', false, isStrong);
+        });
 
-      paths.push(`<circle cx="${ax.toFixed(1)}" cy="${aTop.toFixed(1)}" r="3.5" fill="var(--ye-p1, #2b7a78)"/>`);
-      if (stage.querySelector('[data-branch-node="ward"]')) {
-        paths.push(`<circle cx="${ax.toFixed(1)}" cy="${aBot.toFixed(1)}" r="3.5" fill="var(--as-accent, #9e3a20)"/>`);
-      }
+        (sh.wardPool || []).forEach((pid) => {
+          const chip = stage.querySelector(`[data-pm-chip="${pid}"]`);
+          const isStrong = isShotStrong || hoverPool === pid;
+          connect(wardCard, chip, 'bottom', 'top', 'var(--as-accent, #9e3a20)', false, isStrong);
+        });
+
+        (sh.wardCross || []).forEach((pid) => {
+          const chip = stage.querySelector(`[data-pm-chip="${pid}"]`);
+          const isStrong = isShotStrong || hoverPool === pid;
+          connect(wardCard, chip, 'bottom', 'top', 'var(--ye-p4, #b9892f)', true, isStrong);
+        });
+      });
 
       svg.innerHTML = paths.join('');
     };
 
-    const renderPoolCards = (items, kind, runId, mediaLabel) => items.map((item, i) => {
-      const tone = statusTone(item.status);
-      const hasImg = Boolean(item.img);
-      const mediaHTML = hasImg
-        ? `<button type="button" class="ye-proof-thumb" data-proof-zoom="${YE.esc(item.img)}" data-proof-alt="${YE.esc(item.alt || item.prompt)}" title="Click to enlarge frame">
-             <img src="${YE.esc(item.img)}" alt="${YE.esc(item.alt || item.prompt)}" loading="lazy">
-             <span class="ye-proof-shot-tag">${YE.esc(item.shotLabel || '')}</span>
-           </button>`
-        : `<div class="ye-proof-thumb is-missing" aria-label="Not rendered on screen">
-             <span class="ye-proof-missing-code">0 frames</span>
-             <span class="ye-proof-missing-sub">${YE.esc(item.missingLabel || 'Omitted on screen')}</span>
-           </div>`;
+    const applyHighlight = () => {
+      const v = pools.variants[activeIdx];
+      const shots = v.shotMatrix || [];
+      const mediaLabel = cfg.mediaLabel || 'Media 3';
+      const activeShotIdx = hoverShot ?? lockedShot;
+      const hasFocus = activeShotIdx !== null || hoverPool !== null;
+      const poolMap = getPoolMap(v);
 
-      const jumpHTML = item.time != null
-        ? `<button type="button" class="ye-proof-jump" data-proof-jump="${YE.esc(runId)}" data-proof-time="${YE.esc(item.time)}">↑ ${YE.esc(mediaLabel)} · ${YE.fmtTime(item.time)}s</button>`
-        : `<span class="ye-proof-jump is-disabled">Never appeared</span>`;
+      const litShots = new Set();
+      const litChips = new Set();
 
-      return `
-        <article class="ye-proof-card ${tone}${hasImg ? '' : ' is-omitted'}">
-          ${mediaHTML}
-          <div class="ye-proof-body">
-            <div class="ye-proof-top">
-              <span class="ye-proof-idx">${YE.esc(item.id || `${kind === 'loc' ? 'L' : 'W'}${i + 1}`)}</span>
-              <span class="ye-proof-status ${tone}">${YE.esc(item.status)}</span>
+      if (hoverPool) {
+        litChips.add(hoverPool);
+        shots.forEach((sh, i) => {
+          if ((sh.locPool || []).includes(hoverPool) || (sh.wardPool || []).includes(hoverPool) || (sh.wardCross || []).includes(hoverPool)) {
+            litShots.add(i);
+          }
+        });
+      } else if (activeShotIdx !== null) {
+        litShots.add(activeShotIdx);
+        const sh = shots[activeShotIdx];
+        if (sh) {
+          (sh.locPool || []).forEach((p) => litChips.add(p));
+          (sh.wardPool || []).forEach((p) => litChips.add(p));
+          (sh.wardCross || []).forEach((p) => litChips.add(p));
+        }
+      }
+
+      el.querySelectorAll('[data-pm-col]').forEach((node) => {
+        const ci = Number(node.dataset.pmCol);
+        node.classList.toggle('is-active', hasFocus && litShots.has(ci));
+        node.classList.toggle('is-dim', hasFocus && !litShots.has(ci));
+        node.classList.toggle('is-locked', lockedShot === ci);
+      });
+
+      el.querySelectorAll('[data-pm-chip]').forEach((chip) => {
+        const pid = chip.dataset.pmChip;
+        chip.classList.toggle('is-active', hasFocus && litChips.has(pid));
+        chip.classList.toggle('is-dim', hasFocus && !litChips.has(pid));
+      });
+
+      drawMatrixWires();
+
+      const readout = el.querySelector('[data-pm-readout]');
+      if (!readout) return;
+
+      if (hoverPool && poolMap.has(hoverPool)) {
+        const item = poolMap.get(hoverPool);
+        const hits = [...litShots].map((i) => `#${shots[i].n}`).join(', ') || '0 shots (omitted)';
+        readout.innerHTML = `
+          <div class="ye-pm-ro-grid">
+            <div class="ye-pm-ro-item">
+              <span class="ye-proof-idx">${YE.esc(hoverPool)}</span>
+              <span class="ye-proof-status ${statusTone(item.status)}">${YE.esc(item.status)}</span>
+              <strong>${YE.esc(item.prompt)}</strong>
+              <span class="ye-pm-ro-note">Referenced by: ${YE.esc(hits)} — ${YE.esc(item.note)}</span>
             </div>
-            <p class="ye-proof-prompt">${YE.esc(item.prompt)}</p>
-            <p class="ye-proof-note">${YE.esc(item.note)}</p>
-            <div class="ye-proof-foot">${jumpHTML}</div>
           </div>
-        </article>
-      `;
-    }).join('');
+        `;
+        return;
+      }
 
-    const bindCommon = () => {
-      el.querySelectorAll('[data-pool-tab]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeIdx = Number(btn.dataset.poolTab);
-          slotIdx = activeIdx === 1 ? 3 : 1; // Jump straight to richest cross-pool slot (#4 on Var C, #2 on Var B)
-          render();
+      if (activeShotIdx !== null && shots[activeShotIdx]) {
+        const sh = shots[activeShotIdx];
+        const locRef = (sh.locPool || []).map((id) => poolMap.get(id)).filter(Boolean);
+        const wRef = (sh.wardPool || []).map((id) => ({ ...poolMap.get(id), cross: false })).filter((x) => x.id);
+        const cRef = (sh.wardCross || []).map((id) => ({ ...poolMap.get(id), cross: true })).filter((x) => x.id);
+
+        readout.innerHTML = `
+          <div class="ye-pm-ro-head">
+            <strong>#${sh.n} · ${YE.esc(sh.role)}</strong>
+            <span class="ye-pm-ro-loc">↑ ${YE.esc(sh.locNote)}</span>
+            <button type="button" class="ye-proof-jump" data-proof-jump="${YE.esc(v.runId)}" data-proof-time="${YE.esc(sh.time)}">↑ ${YE.esc(mediaLabel)} · ${YE.fmtTime(sh.time)}s</button>
+          </div>
+          <div class="ye-pm-ro-pair">
+            <div><span class="ye-pm-ro-lbl">Location pool:</span> ${locRef.length ? locRef.map((x) => `<span class="ye-proof-idx">${YE.esc(x.id)}</span> ${YE.esc(x.prompt)}`).join(' · ') : '<em>Not drawn from pool</em>'}</div>
+            <div><span class="ye-pm-ro-lbl">Wardrobe pool:</span> ${wRef.length ? wRef.map((x) => `<span class="ye-proof-idx">${YE.esc(x.id)}</span> ${YE.esc(x.prompt)}`).join(' · ') : '<em>None visible</em>'}${cRef.length ? ` <span class="ye-proof-status is-warn">Borrowed ${cRef.map((x) => x.id).join(', ')}</span>` : ''} — ${YE.esc(sh.wardNote)}</div>
+          </div>
+        `;
+        readout.querySelectorAll('[data-proof-jump]').forEach((btn) => {
+          btn.addEventListener('click', () => jumpToMedia(btn.dataset.proofJump, btn.dataset.proofTime));
         });
-      });
-      el.querySelectorAll('[data-pool-mode]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          viewMode = btn.dataset.poolMode;
-          render();
-        });
-      });
-      el.querySelectorAll('[data-branch-slot]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          slotIdx = Number(btn.dataset.branchSlot);
-          render();
-        });
-      });
-      el.querySelectorAll('[data-proof-zoom]').forEach((btn) => {
-        btn.addEventListener('click', () => YE.openLightbox(btn.dataset.proofZoom, btn.dataset.proofAlt));
-      });
-      el.querySelectorAll('[data-proof-jump]').forEach((btn) => {
-        btn.addEventListener('click', () => jumpToMedia(btn.dataset.proofJump, btn.dataset.proofTime));
-      });
+        return;
+      }
+
+      readout.innerHTML = `<div class="ye-pm-ro-hint">Hover or click any shot column (#1–#8) to trace its location above and wardrobe below — or hover any pool chip (<strong>L1–L5</strong>, <strong>W1–W4</strong>) to spotlight every frame that pulled or borrowed from it.</div>`;
     };
 
     const render = () => {
       if (ro) { ro.disconnect(); ro = null; }
       const v = pools.variants[activeIdx];
-      const mediaLabel = cfg.mediaLabel || 'Media 3';
-      const slots = Array.isArray(v.slots) ? v.slots : [];
-      const hasBranch = slots.length > 0;
-      const effectiveMode = hasBranch ? viewMode : 'all';
+      const shots = v.shotMatrix || [];
 
       const orderStrip = (v.orderComparison || []).map((row) => `
         <div class="ye-order-pill ${statusTone(row.tone || row.state)}">
@@ -227,90 +245,51 @@
         </div>
       `).join('');
 
-      let bodyHTML = '';
-      if (effectiveMode === 'branch') {
-        const s = slots[slotIdx] || slots[0];
-        const groupedLocs = (s.locNodes || []).filter((n) => n.grouped);
-        const looseLocs = (s.locNodes || []).filter((n) => !n.grouped);
+      const locChipsHTML = (v.locations || []).map((item) => {
+        const tone = statusTone(item.status);
+        const isOmit = /omitted/i.test(item.status || '');
+        return `<button type="button" class="ye-pm-chip is-loc ${tone}${isOmit ? ' is-omitted' : ''}" data-pm-chip="${YE.esc(item.id)}" title="${YE.esc(item.prompt)}">
+          <span class="ye-pm-chip-top"><strong>${YE.esc(item.id)}</strong><i class="ye-pm-dot ${tone}"></i></span>
+          <span class="ye-pm-chip-lbl">${YE.esc(item.short || item.id)}</span>
+          ${isOmit ? '<span class="ye-pm-omit-tag">0 frames</span>' : ''}
+        </button>`;
+      }).join('');
 
-        const locRowHTML = `
-          ${groupedLocs.length ? `
-            <div class="ye-branch-group">
-              ${s.locGroupLabel ? `<span class="ye-branch-group-lbl">${YE.esc(s.locGroupLabel)}</span>` : ''}
-              <div class="ye-branch-group-items">
-                ${groupedLocs.map((n) => renderNodeCard(n, 'loc', v.runId, mediaLabel)).join('')}
-              </div>
-            </div>
-          ` : ''}
-          ${looseLocs.map((n) => renderNodeCard(n, 'loc', v.runId, mediaLabel)).join('')}
-        `;
+      const wardChipsHTML = (v.wardrobe || []).map((item) => {
+        const tone = statusTone(item.status);
+        return `<button type="button" class="ye-pm-chip is-ward ${tone}" data-pm-chip="${YE.esc(item.id)}" title="${YE.esc(item.prompt)}">
+          <span class="ye-pm-chip-top"><strong>${YE.esc(item.id)}</strong><i class="ye-pm-dot ${tone}"></i></span>
+          <span class="ye-pm-chip-lbl">${YE.esc(item.short || item.id)}</span>
+        </button>`;
+      }).join('');
 
-        const wardRowHTML = (s.wardNodes || []).length
-          ? s.wardNodes.map((n) => renderNodeCard(n, 'ward', v.runId, mediaLabel)).join('')
-          : `<div class="ye-branch-empty-ward"><span>[WARDROBE POOL]</span> · ${YE.esc(s.emptyWardNote || 'No cast visible in this slot.')}</div>`;
+      const locFramesHTML = shots.map((sh, i) => `
+        <button type="button" class="ye-pm-frame is-loc" data-pm-col="${i}" data-pm-loc-col="${i}" data-proof-zoom="${YE.esc(sh.locImg)}" data-proof-alt="#${sh.n} ${YE.esc(sh.locNote)}" title="#${sh.n} ${YE.esc(sh.role)} — click to enlarge or lock">
+          <img src="${YE.esc(sh.locImg)}" alt="#${sh.n} ${YE.esc(sh.locNote)}" loading="lazy">
+          <span class="ye-pm-tag is-loc">${YE.esc(sh.locTag)}</span>
+        </button>
+      `).join('');
 
-        bodyHTML = `
-          <div class="ye-branch-stage" data-branch-stage>
-            <svg class="ye-branch-svg" data-branch-svg aria-hidden="true"></svg>
+      const axisHTML = shots.map((sh, i) => {
+        const hasCross = (sh.wardCross || []).length > 0;
+        return `<button type="button" class="ye-pm-slot${hasCross ? ' has-cross' : ''}" data-pm-col="${i}" aria-label="Shot #${sh.n} ${YE.esc(sh.role)}">
+          <strong>#${sh.n}</strong>
+          <span>${YE.esc(sh.role)}</span>
+        </button>`;
+      }).join('');
 
-            <div class="ye-branch-tier is-top">
-              <div class="ye-branch-tier-tag">↑ [LOCATION POOL]</div>
-              <div class="ye-branch-nodes">${locRowHTML}</div>
-            </div>
-
-            <div class="ye-branch-axis" role="tablist" aria-label="Written Execution shot-role slots">
-              ${slots.map((sl, i) => {
-                const isAct = i === slotIdx;
-                const hasCross = (sl.wardNodes || []).some((n) => n.cross);
-                const hasMiss = (sl.locNodes || []).some((n) => n.missing);
-                return `<button type="button" role="tab" class="ye-branch-slot${isAct ? ' is-active' : ''}${hasCross ? ' has-cross' : ''}${hasMiss ? ' has-miss' : ''}" aria-selected="${isAct}" data-branch-slot="${i}">
-                  <span class="ye-branch-slot-num">#${sl.n}</span>
-                  <span class="ye-branch-slot-role">${YE.esc(sl.short || sl.role)}</span>
-                  <span class="ye-branch-slot-chips">
-                    <i class="is-loc">${YE.esc(sl.locChip || '—')}</i>
-                    ${sl.wardChip && sl.wardChip !== '—' ? `<i class="is-ward">${YE.esc(sl.wardChip)}</i>` : ''}
-                  </span>
-                </button>`;
-              }).join('')}
-            </div>
-
-            <div class="ye-branch-tier is-bot">
-              <div class="ye-branch-nodes">${wardRowHTML}</div>
-              <div class="ye-branch-tier-tag">↓ [WARDROBE POOL]</div>
-            </div>
-          </div>
-          <div class="ye-branch-legend">
-            <span><i class="ye-bl-line is-loc"></i>Location grabbed</span>
-            <span><i class="ye-bl-line is-ward"></i>Wardrobe grabbed</span>
-            <span><i class="ye-bl-line is-cross"></i>Cross-pool borrow</span>
-            <span><i class="ye-bl-line is-miss"></i>Omitted pool entry</span>
-          </div>
-        `;
-      } else {
-        const summaryStats = (v.summary || []).map((st) => `
-          <div class="ye-proof-stat ${statusTone(st.tone || st.value)}">
-            <span class="ye-proof-stat-lbl">${YE.esc(st.label)}</span>
-            <strong class="ye-proof-stat-val">${YE.esc(st.value)}</strong>
-          </div>
-        `).join('');
-        bodyHTML = `
-          ${summaryStats ? `<div class="ye-proof-stats">${summaryStats}</div>` : ''}
-          <div class="ye-proof-section">
-            <div class="ye-proof-sec-head">
-              <span class="ye-proof-sec-tag">[LOCATION POOL]</span>
-              <span class="ye-proof-sec-meta">${YE.esc(v.locationMeta || '')}</span>
-            </div>
-            <div class="ye-proof-grid is-loc">${renderPoolCards(v.locations || [], 'loc', v.runId, mediaLabel)}</div>
-          </div>
-          <div class="ye-proof-section">
-            <div class="ye-proof-sec-head">
-              <span class="ye-proof-sec-tag">[WARDROBE POOL]</span>
-              <span class="ye-proof-sec-meta">${YE.esc(v.wardrobeMeta || '')}</span>
-            </div>
-            <div class="ye-proof-grid is-ward">${renderPoolCards(v.wardrobe || [], 'ward', v.runId, mediaLabel)}</div>
-          </div>
-        `;
-      }
+      const wardFramesHTML = shots.map((sh, i) => {
+        const hasCross = (sh.wardCross || []).length > 0;
+        if (!sh.wardImg) {
+          return `<button type="button" class="ye-pm-frame is-ward is-empty" data-pm-col="${i}" data-pm-ward-col="${i}" aria-label="#${sh.n} no cast">
+            <span>${YE.esc(sh.wardTag)}</span>
+          </button>`;
+        }
+        return `<button type="button" class="ye-pm-frame is-ward${hasCross ? ' is-cross' : ''}${sh.wardKind === 'hand' ? ' is-hand' : ''}" data-pm-col="${i}" data-pm-ward-col="${i}" data-proof-zoom="${YE.esc(sh.wardImg)}" data-proof-alt="#${sh.n} ${YE.esc(sh.wardNote)}" title="#${sh.n} ${YE.esc(sh.wardTag)} — ${YE.esc(sh.wardNote)}">
+          <img src="${YE.esc(sh.wardImg)}" alt="#${sh.n} ${YE.esc(sh.wardNote)}" loading="lazy">
+          <span class="ye-pm-tag ${hasCross ? 'is-cross' : 'is-ward'}">${YE.esc(sh.wardTag)}</span>
+        </button>`;
+      }).join('');
 
       el.innerHTML = `
         <div class="ye-audit-head">
@@ -318,38 +297,109 @@
             <span class="ye-audit-kicker">Visual pool proof</span>
             <span class="ye-audit-title">${YE.esc(v.title)}</span>
           </div>
-          <div class="ye-audit-controls">
-            ${hasBranch ? `
-              <div class="ye-mode-toggle" role="group" aria-label="Pool proof view mode">
-                <button type="button" class="ye-mode-btn${effectiveMode === 'branch' ? ' is-active' : ''}" data-pool-mode="branch">Branch view</button>
-                <button type="button" class="ye-mode-btn${effectiveMode === 'all' ? ' is-active' : ''}" data-pool-mode="all">All items</button>
-              </div>
-            ` : ''}
-            <div class="ye-pair-switch" role="tablist" aria-label="Pool proof variant">
-              ${pools.variants.map((vr, i) => `
-                <button type="button" role="tab" class="ye-pair-tab${i === activeIdx ? ' is-active' : ''}" aria-selected="${i === activeIdx}" data-pool-tab="${i}">${YE.esc(vr.tabLabel)}</button>
-              `).join('')}
-            </div>
+          <div class="ye-pair-switch" role="tablist" aria-label="Pool proof variant">
+            ${pools.variants.map((vr, i) => `
+              <button type="button" role="tab" class="ye-pair-tab${i === activeIdx ? ' is-active' : ''}" aria-selected="${i === activeIdx}" data-pool-tab="${i}">${YE.esc(vr.tabLabel)}</button>
+            `).join('')}
           </div>
         </div>
         ${orderStrip ? `<div class="ye-order-strip">${orderStrip}</div>` : ''}
-        ${bodyHTML}
-        ${v.rolesNote ? `<div class="ye-proof-roles-bar"><strong>[EXECUTION] roles:</strong> ${YE.esc(v.rolesNote)}</div>` : ''}
+
+        <div class="ye-pm-scroll">
+          <div class="ye-pm-stage" data-pm-stage>
+            <svg class="ye-pm-svg" data-pm-svg aria-hidden="true"></svg>
+
+            <div class="ye-pm-pool-tier is-loc">
+              <span class="ye-pm-tier-lbl">[LOCATION POOL]</span>
+              <div class="ye-pm-chip-row is-loc">${locChipsHTML}</div>
+            </div>
+
+            <div class="ye-pm-wire-gap" aria-hidden="true"></div>
+
+            <div class="ye-pm-grid-8">${locFramesHTML}</div>
+
+            <div class="ye-pm-axis-8">${axisHTML}</div>
+
+            <div class="ye-pm-grid-8">${wardFramesHTML}</div>
+
+            <div class="ye-pm-wire-gap" aria-hidden="true"></div>
+
+            <div class="ye-pm-pool-tier is-ward">
+              <div class="ye-pm-chip-row is-ward">${wardChipsHTML}</div>
+              <span class="ye-pm-tier-lbl">[WARDROBE POOL]</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ye-branch-legend">
+          <span><i class="ye-bl-line is-loc"></i>Location pull</span>
+          <span><i class="ye-bl-line is-ward"></i>Wardrobe pull</span>
+          <span><i class="ye-bl-line is-cross"></i>Cross-pool borrow</span>
+          <span><i class="ye-bl-line is-miss"></i>Omitted pool item</span>
+        </div>
+
+        <div class="ye-pm-readout" data-pm-readout></div>
       `;
 
-      bindCommon();
-
-      if (effectiveMode === 'branch') {
-        requestAnimationFrame(drawBranchConnectors);
-        if (typeof ResizeObserver !== 'undefined') {
-          ro = new ResizeObserver(() => requestAnimationFrame(drawBranchConnectors));
-          const stage = el.querySelector('[data-branch-stage]');
-          if (stage) ro.observe(stage);
-        }
-        el.querySelectorAll('.ye-branch-thumb img').forEach((img) => {
-          if (!img.complete) img.addEventListener('load', drawBranchConnectors, { once: true });
+      el.querySelectorAll('[data-pool-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeIdx = Number(btn.dataset.poolTab);
+          lockedShot = null;
+          hoverShot = null;
+          hoverPool = null;
+          render();
         });
+      });
+
+      el.querySelectorAll('[data-pm-col]').forEach((node) => {
+        const ci = Number(node.dataset.pmCol);
+        node.addEventListener('mouseenter', () => {
+          hoverPool = null;
+          hoverShot = ci;
+          applyHighlight();
+        });
+        node.addEventListener('mouseleave', () => {
+          hoverShot = null;
+          applyHighlight();
+        });
+        node.addEventListener('click', () => {
+          if (node.dataset.proofZoom && lockedShot === ci) {
+            YE.openLightbox(node.dataset.proofZoom, node.dataset.proofAlt);
+            return;
+          }
+          lockedShot = lockedShot === ci ? null : ci;
+          hoverPool = null;
+          applyHighlight();
+        });
+      });
+
+      el.querySelectorAll('[data-pm-chip]').forEach((chip) => {
+        const pid = chip.dataset.pmChip;
+        chip.addEventListener('mouseenter', () => {
+          hoverShot = null;
+          hoverPool = pid;
+          applyHighlight();
+        });
+        chip.addEventListener('mouseleave', () => {
+          hoverPool = null;
+          applyHighlight();
+        });
+        chip.addEventListener('click', () => {
+          hoverPool = hoverPool === pid ? null : pid;
+          lockedShot = null;
+          applyHighlight();
+        });
+      });
+
+      requestAnimationFrame(() => applyHighlight());
+      if (typeof ResizeObserver !== 'undefined') {
+        ro = new ResizeObserver(() => requestAnimationFrame(drawMatrixWires));
+        const stage = el.querySelector('[data-pm-stage]');
+        if (stage) ro.observe(stage);
       }
+      el.querySelectorAll('.ye-pm-frame img').forEach((img) => {
+        if (!img.complete) img.addEventListener('load', drawMatrixWires, { once: true });
+      });
     };
 
     render();
@@ -528,9 +578,34 @@
            </div>`
         : '';
 
+      const orderBoxHTML = Array.isArray(v.actualSequence) && v.actualSequence.length
+        ? `<div class="ye-emo-order-box">
+             <div class="ye-emo-order-head">
+               <span class="ye-proof-sec-tag">[EMOTION] ORDER CHECK</span>
+               <span class="ye-proof-status ${statusTone(v.orderStatus || 'Order shifted')}">${YE.esc(v.orderStatus || 'Order shifted')}</span>
+               <span class="ye-emo-order-sum">${YE.esc(v.orderSummary || '')}</span>
+             </div>
+             <div class="ye-emo-order-rows">
+               <div class="ye-emo-order-row">
+                 <span class="ye-emo-order-lbl">Written:</span>
+                 <div class="ye-emo-seq">
+                   ${(v.steps || []).map((st, idx) => `<span class="ye-emo-seq-chip"><b>${idx + 1}</b> ${YE.esc(st.target)}</span>`).join('<span class="ye-emo-arrow">→</span>')}
+                 </div>
+               </div>
+               <div class="ye-emo-order-row">
+                 <span class="ye-emo-order-lbl">On screen:</span>
+                 <div class="ye-emo-seq">
+                   ${v.actualSequence.map((ac) => `<button type="button" class="ye-emo-seq-chip is-actual${ac.moved ? ' is-moved' : ''}" data-emo-jump="${YE.esc(v.runId)}" data-emo-time="${YE.esc(ac.time)}" title="Jump to ${YE.esc(ac.shot)} (${YE.esc(ac.target)})"><b>${ac.planNum}</b> ${YE.esc(ac.shot)}</button>`).join('<span class="ye-emo-arrow">→</span>')}
+                 </div>
+               </div>
+             </div>
+           </div>`
+        : '';
+
       const chainHTML = (v.steps || []).map((st, idx) => {
         const tone = statusTone(st.status);
         const vCls = visClass(st.vis);
+        const ordTone = st.orderTag && /in slot/i.test(st.orderTag) ? 'is-good' : 'is-warn';
         return `
           <article class="ye-emo-card ${tone}">
             <button type="button" class="ye-emo-thumb" data-emo-zoom="${YE.esc(st.img)}" data-emo-alt="${YE.esc(st.alt || st.target)}" title="Click to enlarge frame">
@@ -539,6 +614,10 @@
               <span class="ye-emo-vis-dot ${vCls}">${YE.esc(st.visTag || visLabel(st.vis))}</span>
             </button>
             <div class="ye-emo-body">
+              <div class="ye-emo-plan-row">
+                <span class="ye-emo-plan-lbl">Planned #${idx + 1}</span>
+                ${st.orderTag ? `<span class="ye-emo-ord-tag ${ordTone}">${YE.esc(st.orderTag)}</span>` : ''}
+              </div>
               <div class="ye-emo-target">${YE.esc(st.target)}</div>
               <div class="ye-emo-status-row">
                 <span class="ye-proof-status ${tone}">${YE.esc(st.status)}</span>
@@ -580,8 +659,9 @@
           ${detailHTML}
         </div>
 
+        ${orderBoxHTML}
         <div class="ye-emo-chain-head">
-          <span class="ye-proof-sec-tag">[EMOTION]</span>
+          <span class="ye-proof-sec-tag">[EMOTION] · 1 → 5 AS WRITTEN</span>
           <span class="ye-proof-sec-meta">${YE.esc(v.chainMeta || '')}</span>
         </div>
         <div class="ye-emo-chain">${chainHTML}</div>

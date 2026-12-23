@@ -86,7 +86,7 @@ $R_3$ shared-ruler timeline comparing $R_{3a}$ (Var B, Alpine Lake) and $R_{3b}$
 :::
 :::
 
-Plotting shot durations directly (@fig-r3-morph) exposes a strong **planning prior**. Qualitative words like *"asymmetrical"* feel open-ended to us, yet across two unrelated worlds and moods, both runs traced almost the exact same curve — staying within **$0.12\,\text{s}$** across #2–#7 and hitting an identical **$0.96\,\text{s}$** on #5. Breaking that default pacing shape requires stating *what* happens and *when* explicitly.
+Comparing shot durations directly side by side (@fig-r3-morph) exposes a strong **planning prior**. Qualitative words like *"asymmetrical"* feel open-ended to us, yet across two unrelated worlds and moods, Var B and Var C stood at nearly identical bar heights across #2–#7 — hitting an exact tie (**$0.96\,\text{s}$**) on #5. Breaking that default pacing shape requires stating *what* happens and *when* explicitly.
 
 ::: {.study-outset}
 ::: {#fig-r3-morph}
@@ -94,10 +94,10 @@ Plotting shot durations directly (@fig-r3-morph) exposes a strong **planning pri
 <div class="ye-morph-wrap"
      data-ye-morph="R3"
      role="region"
-     aria-label="Shot-duration comparison across R1 flat baseline, R2a reference, R3a Var B, and R3b Var C"></div>
+     aria-label="Paired shot-duration bar chart comparing Var B and Var C across shots 1 through 8"></div>
 ```
 
-Shot-duration curves across $R_1$ (flat $1\,\text{s}$), $R_{2a}$ ($L_1$ ref), $R_{3a}$ (Var B), and $R_{3b}$ (Var C) — showing a shared **planning prior** across unrelated prompts.
+Side-by-side shot durations for $R_{3a}$ (Var B) and $R_{3b}$ (Var C) — exposing a shared **planning prior** across unrelated prompts.
 :::
 
 <script type="application/json" data-ye-morph-data="R3">
@@ -107,7 +107,7 @@ Shot-duration curves across $R_1$ (flat $1\,\text{s}$), $R_{2a}$ ($L_1$ ref), $R
 
 ##### Pool indirection proof
 
-@fig-r3-pools anchors the eight written `[EXECUTION]` slots across the center bar and branches up to grabbed `[LOCATION POOL]` frames (grouping reused angles) and down to grabbed `[WARDROBE POOL]` frames. All $8$ generic roles fired in listed order — yet pool order did **not** stay strictly top-to-bottom: only $R_{3a}$'s wardrobe did, while $R_{3a}$ locations and **both** $R_{3b}$ pools shuffled, $R_{3b}$ dropped its lush canopy tunnel, and wardrobe leaked laterally between entries. **Takeaway:** if every item must appear cleanly without cross-pool blending, don't pull from detached pools — bind each shot's location and outfit directly.
+@fig-r3-pools lays out all eight rendered shots above (location) and below (wardrobe) the written `[EXECUTION]` bar, wired straight to `[LOCATION POOL]` above and `[WARDROBE POOL]` below. All $8$ generic roles fired in listed order — yet pool order did **not** stay strictly top-to-bottom: only $R_{3a}$'s wardrobe did, while $R_{3a}$ locations and **both** $R_{3b}$ pools shuffled, $R_{3b}$ dropped its lush canopy tunnel, and wardrobe leaked laterally between entries. **Takeaway:** if every item must appear cleanly without cross-pool blending, don't pull from detached pools — bind each shot's location and outfit directly.
 
 ::: {.study-outset}
 ::: {#fig-r3-pools}
@@ -115,10 +115,10 @@ Shot-duration curves across $R_1$ (flat $1\,\text{s}$), $R_{2a}$ ($L_1$ ref), $R
 <div class="ye-pool-proof"
      data-ye-pool-proof="R3"
      role="region"
-     aria-label="Script-to-screen branching pool proof pairing written Execution slots with rendered location and wardrobe frames"></div>
+     aria-label="Eight-column visual pool proof linking Location Pool above and Wardrobe Pool below across all eight Execution slots"></div>
 ```
 
-Script-to-screen branching proof — click any written `[EXECUTION]` slot (#1–#8) to trace which location(s) above and wardrobe entry below were grabbed, reused, borrowed, or omitted.
+All-frame pool-indirection matrix — hover any shot column (#1–#8) or pool chip to trace every location pull, wardrobe pull, cross-pool borrow, and omitted entry.
 :::
 
 <script type="application/json" data-ye-audit-data="R3">
@@ -168,7 +168,7 @@ Emotion is **not** tied solely to shots where **Rosa** faces the lens — each s
 - **Body & tactile inserts ($18\text{–}19\%$):** carry *physical* feeling without a face — outstretched pier arms and fingertips triggering a cyan fern glow.
 - **Empty scenery ($45\text{–}46\%$):** carries *ambient* feeling through scale, light, and score — which is why both runs outsourced Step 5 (*peaceful bliss* / *serene glowing happiness*) to empty water and bokeh rather than holding a calm closing face.
 
-@fig-r3-emotion maps every no-face window across $10\,\text{s}$ directly above each clip's five emotion-beat captures.
+@fig-r3-emotion maps every no-face window across $10\,\text{s}$ directly above a **written-vs-actual `[EMOTION]` order check** and each clip's five beat captures.
 
 ::: {.study-outset}
 ::: {#fig-r3-emotion}

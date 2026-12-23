@@ -1,65 +1,16 @@
 {
+  "mode": "paired-bars",
   "duration": 10.04,
-  "chartTitle": "Shot-duration curves across distinct prompts (dashed = R1 flat & R2a L1 ref)",
-  "playAria": "Step through pacing rows comparing R1 baseline, R2a L1 reference, R3a Var B, and R3b Var C",
-  "svgAria": "Line graph comparing flat 1-second R1 baseline, R2a L1 curve, and nearly overlapping R3a Var B and R3b Var C shot-duration curves",
-  "summaryHTML": "<strong>Planning prior:</strong> across two unrelated prompts, Var B and Var C stayed within <strong>0.12s</strong> across Shots #2–#7 (<strong>0.00s</strong> gap at #5) — dipping fastest at #3 and lifting into #8.",
-  "compareRunIds": ["R3a", "R3b"],
-  "compareLabels": ["Var B", "Var C"],
-  "compareNote": "Shots #2–#7 stay within 0.12s · #5 is exact 0.96s in both",
-  "states": [
-    {
-      "label": "R1 grid",
-      "straight": true,
-      "dashed": true,
-      "rowColor": "var(--as-muted, #6f6c64)",
-      "bars": [
-        { "start": 0, "end": 1, "label": "#1", "sub": "1s", "color": "var(--as-muted)" },
-        { "start": 1, "end": 2, "label": "#2", "sub": "1s", "color": "var(--as-muted)" },
-        { "start": 2, "end": 3, "label": "#3", "sub": "1s", "color": "var(--as-muted)" },
-        { "start": 3, "end": 4, "label": "#4", "sub": "1s", "color": "var(--as-muted)" },
-        { "start": 4, "end": 5, "label": "#5", "sub": "1s", "color": "var(--as-muted)" },
-        { "start": 5, "end": 6, "label": "#6", "sub": "1s", "color": "var(--as-muted)" },
-        { "start": 6, "end": 7, "label": "#7", "sub": "1s", "color": "var(--as-muted)" },
-        { "start": 7, "end": 8, "label": "#8", "sub": "1s", "color": "var(--as-muted)" },
-        { "start": 8, "end": 9, "label": "#9", "sub": "1s", "color": "var(--as-muted)" },
-        { "start": 9, "end": 10, "label": "#10", "sub": "1s", "color": "var(--as-muted)" }
-      ],
-      "note": "<strong>R1 baseline (L0):</strong> bare shot count defaults to an even 1s metronome with no opening or closing hold.",
-      "stat": "10 shots · 1s flat"
-    },
-    {
-      "label": "R2a ref",
-      "runId": "R2a",
-      "dashed": true,
-      "rowColor": "var(--ye-p4, #b9892f)",
-      "note": "<strong>R2a reference (L1):</strong> deeper U-curve bookends (2.42s / 2.62s) because the prompt asked for an extended opening hold and long stillness.",
-      "stat": "8 shots · 0.71–2.62s",
-      "jumpTarget": "#med-r2-card",
-      "jumpPairId": "R2a",
-      "jumpLabel": "↑ Media 2 (Seed A)"
-    },
-    {
-      "label": "Var B",
-      "runId": "R3a",
-      "dashed": false,
-      "rowColor": "var(--ye-p1, #2b7a78)",
-      "note": "<strong>R3a · Alpine Lake:</strong> milder 1.42s open, fastest cut at #3 (0.79s), brief lift at #4, exact 0.96s at #5, and 2.04s lake exhale.",
-      "stat": "8 shots · 0.79–2.04s",
-      "jumpTarget": "#med-r3-card",
-      "jumpPairId": "R3a",
-      "jumpLabel": "↑ Media 3 (Var B)"
-    },
-    {
-      "label": "Var C",
-      "runId": "R3b",
-      "dashed": false,
-      "rowColor": "var(--as-accent, #9e3a20)",
-      "note": "<strong>R3b · Botanical Dome:</strong> nearly traces Var B cut-for-cut (0.83s at #3, 0.96s at #5, 1.38s at #7, 1.62s close) despite opposite mood & world.",
-      "stat": "8 shots · 0.83–1.63s",
-      "jumpTarget": "#med-r3-card",
-      "jumpPairId": "R3b",
-      "jumpLabel": "↑ Media 3 (Var C)"
-    }
-  ]
+  "labelA": "Var B · Alpine Lake",
+  "labelB": "Var C · Botanical Dome",
+  "shortA": "Var B",
+  "shortB": "Var C",
+  "runIdA": "R3a",
+  "runIdB": "R3b",
+  "colorA": "var(--ye-p1, #2b7a78)",
+  "colorB": "var(--as-accent, #9e3a20)",
+  "title": "Shot durations side by side — Var B vs. Var C",
+  "subtitle": "Hover or click any shot (#1–#8) to compare exact length and cut position across both unrelated prompts",
+  "summaryHTML": "<strong>Shared planning prior:</strong> across two opposite worlds, shoulder-to-shoulder bars stay nearly level from #2 through #7 — <strong>#5 hits the exact same 0.96s</strong>, with only #8 diverging noticeably (2.04s vs. 1.62s).",
+  "mediaLabel": "Media 3"
 }
