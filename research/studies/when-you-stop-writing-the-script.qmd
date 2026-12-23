@@ -654,7 +654,7 @@ Because the same prompt was accidentally generated twice with `ROBERT` on the ex
     "places": [
       { "name": "Ferry deck", "start": 0, "end": 3.25, "color": "var(--ye-p1)", "shotIndices": [0, 1], "note": "Opening hold wide (#1) into profile close-up (#2)." },
       { "name": "Pier / rail", "start": 3.25, "end": 4.67, "color": "var(--ye-p2)", "shotIndices": [2, 3], "note": "Two consecutive tactile inserts: boots in puddle + hand on rail." },
-      { "name": "Cabin window", "start": 4.67, "end": 5.46, "color": "var(--ye-p3)", "shotIndices": [4], "note": "Lateral track past warm cabin reflections (pillar wipe at 5s)." },
+      { "name": "Cabin", "start": 4.67, "end": 5.46, "color": "var(--ye-p3)", "shotIndices": [4], "note": "Lateral track past warm cabin reflections (pillar wipe at 5s)." },
       { "name": "Rocky shore", "start": 5.46, "end": 7.42, "color": "var(--ye-p4)", "shotIndices": [5, 6], "note": "Walking medium wide into 3-layer collar-bleed close-up." },
       { "name": "Foggy sea", "start": 7.42, "end": 10.04, "color": "var(--ye-p5)", "shotIndices": [7], "note": "Empty horizon closing hold with faint seabirds." }
     ],

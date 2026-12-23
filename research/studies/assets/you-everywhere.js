@@ -2100,13 +2100,11 @@
       // Ruler ticks
       const tickStep = total <= 12 ? 1 : 2;
       const ticks = [];
-      for (let t = 0; t <= total; t += tickStep) {
-        const pct = (t / total) * 100;
-        const cls = t === 0 ? ' is-edge-start' : (t === total ? ' is-edge-end' : '');
-        ticks.push(`<span class="ye-grid-tick${cls}" style="left:${pct}%">${t}s</span>`);
-      }
-      if (Math.abs(total % tickStep) > 0.05) {
-        ticks.push(`<span class="ye-grid-tick is-edge-end" style="left:100%">${fmtDur(total)}</span>`);
+      for (let t = 0; t <= total + 0.001; t += tickStep) {
+        const isEnd = Math.abs(t - total) < 0.08 || (t + tickStep > total + 0.001);
+        const pct = isEnd ? 100 : (t / total) * 100;
+        const cls = t === 0 ? ' is-edge-start' : (isEnd ? ' is-edge-end' : '');
+        ticks.push(`<span class="ye-grid-tick${cls}" style="left:${pct.toFixed(3)}%">${t}s</span>`);
       }
 
       const locsHTML = sim.locs.map((loc) => {
@@ -2472,7 +2470,8 @@
       const roles = Array.isArray(tl.roles) ? tl.roles : [];
       const locsHTML = places.map((loc, idx) => {
         const dur = Math.max(0.05, loc.end - loc.start);
-        return `<div class="ye-loc-block is-clickable" style="--ye-c:${loc.color};flex:${dur} 1 0" data-dg-place="${seedKey}:${idx}" title="Inspect ${esc(seedLabel)} · ${esc(loc.name)}">`
+        const isNarrow = dur < 0.9;
+        return `<div class="ye-loc-block is-clickable${isNarrow ? ' is-narrow' : ''}" style="--ye-c:${loc.color};flex:${dur} 1 0" data-dg-place="${seedKey}:${idx}" title="Inspect ${esc(seedLabel)} · ${esc(loc.name)} (${fmtDur(dur)})">`
           + `<span class="ye-loc-name">${esc(loc.name)}</span>`
           + `<span class="ye-loc-dur">${fmtDur(dur)}</span>`
           + `</div>`;
@@ -2483,7 +2482,7 @@
         const role = roles[idx] || '';
         const isHold = /hold/i.test(role);
         const isEmpty = /empty/i.test(role);
-        const isCompact = dur < 0.9;
+        const isCompact = dur < 1.05;
         const cls = ['ye-shot-cell', 'is-clickable', isHold ? 'is-hold' : '', isEmpty ? 'is-empty' : '', isCompact ? 'is-compact' : ''].filter(Boolean).join(' ');
         const color = segColor(s.pair || idx + 1);
         return `<div class="${cls}" style="--ye-c:${color};flex:${dur} 1 0" data-dg-shot="${seedKey}:${idx}" title="${esc(seedLabel)} #${s.n} ${esc(s.size)} (${fmtRange(s)})">`
@@ -2515,10 +2514,11 @@
 
     const tickStep = total <= 12 ? 1 : 2;
     const ticks = [];
-    for (let t = 0; t <= total; t += tickStep) {
-      const pct = (t / total) * 100;
-      const cls = t === 0 ? ' is-edge-start' : (t === total ? ' is-edge-end' : '');
-      ticks.push(`<span class="ye-grid-tick${cls}" style="left:${pct}%">${t}s</span>`);
+    for (let t = 0; t <= total + 0.001; t += tickStep) {
+      const isEnd = Math.abs(t - total) < 0.08 || (t + tickStep > total + 0.001);
+      const pct = isEnd ? 100 : (t / total) * 100;
+      const cls = t === 0 ? ' is-edge-start' : (isEnd ? ' is-edge-end' : '');
+      ticks.push(`<span class="ye-grid-tick${cls}" style="left:${pct.toFixed(3)}%">${t}s</span>`);
     }
 
     scrollEl.innerHTML = `

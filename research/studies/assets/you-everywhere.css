@@ -1611,8 +1611,56 @@ main h5 {
 
 .ye-grid-scroll {
   overflow-x: auto;
+  overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
-  padding-bottom: 0.2rem;
+  padding-bottom: 0.25rem;
+}
+
+/* Quiet editorial scrollbars matching styles/base.css (token-driven, no OS arrow buttons) */
+@supports not selector(::-webkit-scrollbar) {
+  .ye-grid-scroll,
+  .ye-modal-body,
+  .ye-rail-list {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--as-ink, #1f1f1c) 18%, transparent) transparent;
+  }
+}
+
+.ye-grid-scroll::-webkit-scrollbar,
+.ye-modal-body::-webkit-scrollbar,
+.ye-rail-list::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.ye-grid-scroll::-webkit-scrollbar-track,
+.ye-modal-body::-webkit-scrollbar-track,
+.ye-rail-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ye-grid-scroll::-webkit-scrollbar-thumb,
+.ye-modal-body::-webkit-scrollbar-thumb,
+.ye-rail-list::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--as-ink, #1f1f1c) 18%, transparent);
+  border-radius: 999px;
+}
+
+.ye-grid-scroll::-webkit-scrollbar-thumb:hover,
+.ye-modal-body::-webkit-scrollbar-thumb:hover,
+.ye-rail-list::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--as-ink, #1f1f1c) 32%, transparent);
+}
+
+.ye-grid-scroll::-webkit-scrollbar-button,
+.ye-modal-body::-webkit-scrollbar-button,
+.ye-rail-list::-webkit-scrollbar-button,
+.ye-grid-scroll::-webkit-scrollbar-corner,
+.ye-modal-body::-webkit-scrollbar-corner,
+.ye-rail-list::-webkit-scrollbar-corner {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 .ye-grid-canvas {
@@ -1814,12 +1862,22 @@ main h5 {
   text-overflow: ellipsis;
 }
 
+.ye-loc-block.is-narrow {
+  padding: 0.46rem 0.34rem;
+  justify-content: center;
+}
+
+.ye-loc-block.is-narrow .ye-loc-dur {
+  display: none;
+}
+
 /* Pair grouping brackets below Track 2 */
 .ye-pair-bracket {
   grid-column: span 2;
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 0.28em;
   height: 16px;
   border-top: 1px solid color-mix(in srgb, var(--ye-c, #2b7a78) 42%, transparent);
   margin-top: 1px;
