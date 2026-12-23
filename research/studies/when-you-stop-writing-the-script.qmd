@@ -23,7 +23,7 @@ include-in-header:
   <div><span class="study-meta-label">Platform</span><span class="study-meta-val">eachlabs.ai <em>(free credits)</em></span></div>
   <div><span class="study-meta-label">Video generator</span><span class="study-meta-val">HappyWan <em>(<code>TBD</code>)</em></span></div>
   <div><span class="study-meta-label">Evaluation</span><span class="study-meta-val">Gemini Helium + human review</span></div>
-  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Pre-run draft · Rev 0.16</span></div>
+  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Pre-run draft · Rev 0.17</span></div>
 </div>
 <p class="study-disclosure"><strong>Disclosure &amp; funding:</strong> All video generations in this study are run through <strong>eachlabs.ai</strong> using free credits provided courtesy of eachlabs.ai, on <strong>HappyWan</strong> (<code>n = 1</code> per run, without rerolls or cherry-picking). I am not paid to conduct or publish this study. Every observation, opinion, and conclusion here is strictly my own and does not reflect the views of eachlabs.ai or any other company. This draft was co-written with <strong>Gemini Helium</strong>, which also assists with structured evaluation alongside my own human review. This is a non-normative observational study and does not alter the <strong>Auteur Script <code>v0.4.0</code></strong> specification.</p>
 ```
@@ -33,7 +33,7 @@ include-in-header:
 
 [Auteur Script]{term="auteur_script"} (`v0.4.0`) assumes a human director writes, reads, and revises every scene decision in plain text as the persistent source of truth. This observational study examines what happens when that responsibility is deliberately delegated: given a single reference portrait and a short creative brief (or none at all), how far can generative models plan a coherent, visually varied $10\,\text{s}$ discontinuous montage on a single pass ($n = 1$)?
 
-Rather than treating the task as a software demo or a multi-seed benchmark, the study organizes **20 logged single-pass runs** on **HappyWan** into a **five-level prompt abstraction ladder ($L_0$–$L_4$)**, grouped into six focused three-run triads and two capstone checks. Early triads hold a single world constant to isolate structure, indirection, aspect geometry, monochrome bias, and $10\,\text{s}$ pacing; later triads introduce a locked text-only compiler, test audio separation, stretch across genres, probe blank-brief prior gravity, and check literalism and seed variance against pre-registered hypotheses ($H_1$–$H_6$). Every run preserves a complete, inspectable triplet: the input brief and settings, the verbatim intermediate prompt passed to the video generator, and the unedited first-pass clip.
+Rather than treating the task as a software demo or a multi-seed benchmark, the study organizes **20 logged single-pass runs** on **HappyWan** (default `16:9` horizontal format) into a **five-level prompt abstraction ladder ($L_0$–$L_4$)**, grouped into six focused three-run triads and two capstone checks. To avoid visual staleness and familiarity bias, every independent run uses a distinct location and visual style (keeping mood comparable where helpful) alongside randomized reference portraits; only two exact-prompt twin pairs hold both wording and portrait constant to isolate aspect ratio (`16:9` vs. `9:16`) and seed variance. Together, the triads examine structure, indirection, monochrome bias, $10\,\text{s}$ pacing, a locked text-only compiler, audio separation, genre stretch, blank-brief prior gravity, and wardrobe literalism against pre-registered hypotheses ($H_1$–$H_6$). Every run preserves a complete, inspectable triplet: the input brief and settings, the verbatim intermediate prompt passed to the video generator, and the unedited first-pass clip.
 
 **[PENDING — Results:]** *After generating and inspecting all 20 logged runs, insert 2–3 concise sentences summarizing which hypotheses held, where drift or repetition emerged across the three handoffs, and what the blank-brief pair revealed.*
 
@@ -154,21 +154,21 @@ In all $L_4$ runs, the text-only compiler operates inside a **single plain-text 
 
 ### 20-run triad design {#sec-triads}
 
-Rather than scattering runs across unrelated ideas, the study divides **20 single-pass ($n = 1$), $10\,\text{s}$ runs** into **six diagnostic triads (18 runs)** plus **two capstone checks (2 runs)**. Every triad is designed to answer **one bounded question** before moving on.
+Rather than scattering runs across unrelated ideas, the study divides **20 single-pass ($n = 1$), $10\,\text{s}$ runs** into **six diagnostic triads (18 runs)** plus **two capstone checks (2 runs)**. All runs default to a **horizontal `16:9` frame** — except `R6`, the sole vertical `9:16` test. Every triad is designed to answer **one bounded question** before moving on.
 
-Crucially, **Triads A, B, and C (`R1`–`R9`) hold a single shared Travel world constant** so prompt structure, visual robustness, and $10\,\text{s}$ pacing physics are isolated before compilation, audio, or genre shifts are ever introduced. *(Run prompts are not written yet; @tbl-triad-a through @tbl-capstone specify each experimental contract and expected insight.)*
+To avoid repetition fatigue and surface richer wording insights even when a run fails, **every independent run uses a distinct location and visual style** (while mood may stay comparable). That deliberately trades strict pixel-to-pixel isolation for stronger **prompt-adherence and planning-variety review**: both evaluator and reader must read each prompt line by line rather than skimming a repeated world. Only **two exact-prompt twin pairs** hold wording and reference portrait completely fixed — `R4`↔`R6` (`16:9` vs. `9:16`) and `R10`↔`R20` (same compiled prompt, new seed). *(Run prompts are not written yet; @tbl-triad-a through @tbl-capstone specify each experimental contract and expected insight.)*
 
 #### Triad A — Floor vs. structure (`R1`–`R3`)
 
-How much visual variety comes purely from adding prompt structure before eliminating indirection? @tbl-triad-a compares $L_0$, $L_1$, and $L_2$ across the shared Travel world.
+How much planning variety comes purely from adding prompt structure before eliminating indirection? @tbl-triad-a escalates through $L_0$, $L_1$, and $L_2$ across three distinct locations and styles (`16:9`, comparable mood).
 
 ::: {.study-outset}
 
 | Run | Level | Variable isolated | What we do | Insight expected |
 |---|---|---|---|---|
-| **`R1`** | $L_0$ | Unstructured baseline | Plain brief asking for 10 varied shots across the shared Travel world. | Establishes the generator's raw default planning floor. |
-| **`R2`** | $L_1$ | Global pillars | Same Travel world wrapped in `[INTENT]`/`[CHARACTERS]`/`[AESTHETIC]` + paragraph `[EXECUTION]`. | Tests whether global style and arc rules break repetitive framing. |
-| **`R3`** | $L_2$ | Abstract shot slots + pool | Same Travel world with `[EMOTION]`, unnumbered generic shot roles, and a separate landmark pool. | Isolates the exact cost of **pool indirection** (dropped cues, leaked outfits). |
+| **`R1`** | $L_0$ | Unstructured baseline | Plain brief asking for 10 varied shots in a distinct location and style (`16:9`). | Establishes the generator's raw default planning floor. |
+| **`R2`** | $L_1$ | Global pillars | Distinct location and style (`16:9`) wrapped in `[INTENT]`/`[CHARACTERS]`/`[AESTHETIC]` + paragraph `[EXECUTION]`. | Tests whether global style and arc rules break repetitive framing. |
+| **`R3`** | $L_2$ | Abstract shot slots + pool | Distinct location and style (`16:9`) with `[EMOTION]`, unnumbered generic shot roles, and a separate landmark pool. | Isolates the exact cost of **pool indirection** (dropped cues, leaked outfits). |
 
 : Triad A (`R1`–`R3`): baseline floor versus prompt structure before removing indirection. {#tbl-triad-a tbl-colwidths="[7,7,22,33,31]"}
 
@@ -176,15 +176,15 @@ How much visual variety comes purely from adding prompt structure before elimina
 
 #### Triad B — Explicit binding and visual robustness (`R4`–`R6`)
 
-Does zero-indirection $L_3$ hold up under monochrome styling and vertical geometry? @tbl-triad-b isolates both shifts against the wide-frame `R4` control.
+Does zero-indirection $L_3$ hold up under monochrome styling and vertical geometry? @tbl-triad-b anchors an explicit `16:9` run (`R4`), tests a distinct black-and-white world (`R5`), and pairs `R4` with its locked `9:16` twin (`R6`).
 
 ::: {.study-outset}
 
 | Run | Level | Variable isolated | What we do | Insight expected |
 |---|---|---|---|---|
-| **`R4`** | $L_3$ | Explicit contract (control) | Same Travel world, `8` shots, `Hold On` (`2× 2s`), named camera-visible outfits baked per bullet, wide frame. | Anchors the clean zero-indirection ceiling used as baseline for later triads. |
-| **`R5`** | $L_3$ | Monochrome bias | Same `R4` shot architecture generated in a strict black-and-white palette. | Tests whether explicit naming defeats monochrome drift toward dark, uniform clothing. |
-| **`R6`** | $L_3$ | Aspect geometry (`9:16`) | Exact `R4` prompt text generated vertically — **zero wording edits**. | Pure aspect-ratio isolation: catches crop, scale, or foreground-occlusion failures. |
+| **`R4`** | $L_3$ | Explicit contract (anchor) | Distinct location and style (`16:9`), `8` shots, `Hold On` (`2× 2s`), named camera-visible outfits baked per bullet. | Anchors explicit zero-indirection adherence and serves as the `16:9` twin for `R6`. |
+| **`R5`** | $L_3$ | Monochrome bias | Distinct location in a strict black-and-white $L_3$ style (`16:9`), explicit outfit naming per bullet. | Tests whether explicit naming defeats monochrome drift toward dark, uniform clothing. |
+| **`R6`** | $L_3$ | Aspect geometry (`9:16` twin) | **Exact `R4` prompt text and same portrait** generated vertically (`9:16`) — **zero wording edits**. | Pure aspect-ratio isolation: catches crop, scale, or foreground-occlusion failures. |
 
 : Triad B (`R4`–`R6`): explicit zero-indirection binding under monochrome styling and vertical geometry. {#tbl-triad-b tbl-colwidths="[7,7,22,33,31]"}
 
@@ -192,15 +192,15 @@ Does zero-indirection $L_3$ hold up under monochrome styling and vertical geomet
 
 #### Triad C — Ten-second pacing and time-budget physics (`R7`–`R9`)
 
-Where does shot density shift from breathing rhythm into mechanical pacing or dropped cuts? @tbl-triad-c sweeps three $L_3$ hold-and-cut budgets inside $10\,\text{s}$.
+Where does shot density shift from breathing rhythm into mechanical pacing or dropped cuts? @tbl-triad-c sweeps three $L_3$ hold-and-cut budgets inside $10\,\text{s}$ across three distinct `16:9` locations and styles.
 
 ::: {.study-outset}
 
 | Run | Level | Variable isolated | What we do | Insight expected |
 |---|---|---|---|---|
-| **`R7`** | $L_3$ | Spacious budget | `6` shots + `Hold On` (`2× 2s` = `4s` held; `~1.5s` avg per remaining cut). | Checks whether fewer cuts produce natural pacing and full landing. |
-| **`R8`** | $L_3$ | Uniform budget (no holds) | `10` shots + `Hold Off` (`~1.0s` avg per cut across `10s`). | Tests whether removing holds triggers a rigid, uniform metronome rhythm. |
-| **`R9`** | $L_3$ | Starved budget | `12` shots + `Hold On` (`2× 2s` = `4s` held; `~0.6s` avg per remaining cut). | Maps the practical cut-drop / merge ceiling inside $10\,\text{s}$. |
+| **`R7`** | $L_3$ | Spacious budget | Distinct location and style (`16:9`), `6` shots + `Hold On` (`2× 2s` = `4s` held; `~1.5s` avg per remaining cut). | Checks whether fewer cuts produce natural pacing and full landing. |
+| **`R8`** | $L_3$ | Uniform budget (no holds) | Distinct location and style (`16:9`), `10` shots + `Hold Off` (`~1.0s` avg per cut across `10s`). | Tests whether removing holds triggers a rigid, uniform metronome rhythm. |
+| **`R9`** | $L_3$ | Starved budget | Distinct location and style (`16:9`), `12` shots + `Hold On` (`2× 2s` = `4s` held; `~0.6s` avg per remaining cut). | Maps the practical cut-drop / merge ceiling inside $10\,\text{s}$. |
 
 : Triad C (`R7`–`R9`): ten-second pacing and time-budget curve across shot densities. {#tbl-triad-c tbl-colwidths="[7,7,22,33,31]"}
 
@@ -208,31 +208,31 @@ Where does shot density shift from breathing rhythm into mechanical pacing or dr
 
 #### Triad D — Compiler parity and voiceover separation (`R10`–`R12`)
 
-Can a single-prompt compiler match hand-written $L_3$, and how cleanly does off-screen voiceover separate from video? @tbl-triad-d compares compiled $L_4$ against `R4` and adds two voiceover modes.
+How closely does a single-prompt compiler match hand-written $L_3$ adherence, and how cleanly does off-screen voiceover separate from video? @tbl-triad-d tests three distinct `16:9` briefs covering `V.O. Off`, `Auto V.O.`, and `Custom V.O.`.
 
 ::: {.study-outset}
 
 | Run | Level | Variable isolated | What we do | Insight expected |
 |---|---|---|---|---|
-| **`R10`** | $L_4$ | Compiler vs. human (`V.O. Off`) | Locked Step 1 compiler given the same Travel intent as `R4` (`8` shots, `Hold On`, `V.O. Off`). | Direct apples-to-apples check of compiled $L_4$ against hand-written $L_3$ (`R4`). |
-| **`R11`** | $L_4$ | `Auto V.O.` | Same setup as `R10` with `Voiceover = Auto` (off-screen guard active). | Checks whether compiler-invented narration leaks sighs or drifts in placement. |
-| **`R12`** | $L_4$ | `Custom V.O.` | Same setup as `R10` with an exact user-written line (off-screen guard active). | Checks verbatim line fidelity and lip-sync suppression on camera. |
+| **`R10`** | $L_4$ | Compiler vs. human (`V.O. Off`) | Locked compiler given a distinct `16:9` brief (`8` shots, `Hold On`, `V.O. Off`). | Checks compiled $L_4$ adherence and planning variety alongside $L_3$ (`R4`, `R7`) and anchors `R20`. |
+| **`R11`** | $L_4$ | `Auto V.O.` | Distinct `16:9` brief with `Voiceover = Auto` (off-screen guard active). | Checks whether compiler-invented narration leaks sighs or drifts in placement. |
+| **`R12`** | $L_4$ | `Custom V.O.` | Distinct `16:9` brief with an exact user-written line (off-screen guard active). | Checks verbatim line fidelity and lip-sync suppression on camera. |
 
-: Triad D (`R10`–`R12`): single-prompt compiler parity against human $L_3$ and off-screen voiceover separation. {#tbl-triad-d tbl-colwidths="[7,7,22,33,31]"}
+: Triad D (`R10`–`R12`): single-prompt compiler adherence and off-screen voiceover separation. {#tbl-triad-d tbl-colwidths="[7,7,22,33,31]"}
 
 :::
 
 #### Triad E — One locked compiler across creative registers (`R13`–`R15`)
 
-Without editing the compiler instruction, how far does one prompt architecture stretch across distinct genres? @tbl-triad-e tests three contrasting creative registers.
+Without editing the compiler instruction, how far does one prompt architecture stretch across distinct genres? @tbl-triad-e tests three contrasting `16:9` creative registers.
 
 ::: {.study-outset}
 
 | Run | Level | Variable isolated | What we do | Insight expected |
 |---|---|---|---|---|
-| **`R13`** | $L_4$ | Original fantasy | Brief describing a cohesive, non-existing world with zero IP, author, or brand references. | Tests world-building consistency without relying on familiar real-world landmarks. |
-| **`R14`** | $L_4$ | Drama / screen test | Brief emphasizing stillness, subtle close-up acting shifts, `Hold On`, and `V.O. Off`. | Tests whether a montage compiler can slow down to hold face and performance. |
-| **`R15`** | $L_4$ | Cinematic teaser | Brief built from concrete objects, physics, and stakes — **zero genre buzzwords**. | Tests trailer-scale energy derived strictly from physical cues rather than labels. |
+| **`R13`** | $L_4$ | Original fantasy | Brief describing a cohesive, non-existing world (`16:9`) with zero IP, author, or brand references. | Tests world-building consistency without relying on familiar real-world landmarks. |
+| **`R14`** | $L_4$ | Drama / screen test | Brief emphasizing stillness, subtle close-up acting shifts (`16:9`), `Hold On`, and `V.O. Off`. | Tests whether a montage compiler can slow down to hold face and performance. |
+| **`R15`** | $L_4$ | Cinematic teaser | Brief built from concrete objects, physics, and stakes (`16:9`) — **zero genre buzzwords**. | Tests trailer-scale energy derived strictly from physical cues rather than labels. |
 
 : Triad E (`R13`–`R15`): generalization of one locked compiler across fantasy, drama, and teaser briefs. {#tbl-triad-e tbl-colwidths="[7,7,22,33,31]"}
 
@@ -240,15 +240,15 @@ Without editing the compiler instruction, how far does one prompt architecture s
 
 #### Triad F — Brief format and compiler prior gravity (`R16`–`R18`)
 
-What does the compiler default to when given nothing, and how strongly does brief writing style shift the plan? @tbl-triad-f pairs two identical blank briefs with a keyword-soup rewrite.
+What does the compiler default to when given nothing, and how strongly does brief writing style shift the plan? @tbl-triad-f pairs two identical blank briefs (`16:9`) with a distinct keyword-soup brief.
 
 ::: {.study-outset}
 
 | Run | Level | Variable isolated | What we do | Insight expected |
 |---|---|---|---|---|
-| **`R16`** | $L_4$ | Blank brief (#1) | Completely empty creative brief (`V.O. Off`). | First raw snapshot of default world, palette, framing, and emotional arc. |
-| **`R17`** | $L_4$ | Blank brief (#2) | Exact same empty brief run a second time. | Separates genuine randomness from **repeating prior gravity** across blank runs. |
-| **`R18`** | $L_4$ | Keyword-soup brief | Same core world as `R13` or `R14`, rewritten as terse `field \| tokens` instead of prose. | Tests whether compressed structured tokens shift shot richness or fidelity versus prose. |
+| **`R16`** | $L_4$ | Blank brief (#1) | Completely empty creative brief (`16:9`, `V.O. Off`). | First raw snapshot of default world, palette, framing, and emotional arc. |
+| **`R17`** | $L_4$ | Blank brief (#2) | Exact same empty brief run a second time (`16:9`, `V.O. Off`). | Separates genuine randomness from **repeating prior gravity** across blank runs. |
+| **`R18`** | $L_4$ | Keyword-soup brief | Distinct `16:9` location and style written strictly as terse `field \| tokens` instead of prose. | Tests whether compressed structured tokens yield crisper or flatter shot plans than prose briefs. |
 
 : Triad F (`R16`–`R18`): compiler prior gravity under blank briefs and prose versus keyword-soup input. {#tbl-triad-f tbl-colwidths="[7,7,22,33,31]"}
 
@@ -256,24 +256,25 @@ What does the compiler default to when given nothing, and how strongly does brie
 
 #### Capstone pair — Edge-case literalism and variance check (`R19`–`R20`)
 
-Do targeted defensive rules hold under stress, and how stable is one compiled prompt on a fresh seed? @tbl-capstone closes the matrix with a rear-view literalism test and a seed-variance check.
+Do targeted defensive rules hold under stress, and how stable is one compiled prompt on a fresh seed? @tbl-capstone closes the matrix with a distinct rear-view literalism test (`R19`) and the locked seed-variance twin of `R10` (`R20`).
 
 ::: {.study-outset}
 
 | Run | Level | Variable isolated | What we do | Insight expected |
 |---|---|---|---|---|
-| **`R19`** | $L_4$ | Rear-view / accessory stress | Brief deliberately inviting rear-tracking shots, accessories, and active postures. | Stress-tests **camera-visible wardrobe phrasing** against hallucinated front-only details. |
-| **`R20`** | $L_4$ | Seed variance check | Exact `R10` compiled prompt (`<R10>_prompt.txt`) re-run untouched on a new seed. | Gives one concrete visual check of how much variation stems from seed luck versus structure. |
+| **`R19`** | $L_4$ | Rear-view / accessory stress | Distinct `16:9` brief deliberately inviting rear-tracking shots, accessories, and active postures. | Stress-tests **camera-visible wardrobe phrasing** against hallucinated front-only details. |
+| **`R20`** | $L_4$ | Seed variance (`R10` twin) | **Exact `R10` compiled prompt (`<R10>_prompt.txt`) and same portrait** re-run untouched (`16:9`) on a new seed. | Gives one concrete visual check of how much variation stems from seed luck versus structure. |
 
 : Capstone pair (`R19`–`R20`): rear-view wardrobe literalism stress test and seed-variance check. {#tbl-capstone tbl-colwidths="[7,7,22,33,31]"}
 
 :::
 
-Three operating rules bind the 20 runs together:
+Four operating rules bind the 20 runs together:
 
-1. **One triad, one primary question:** Variables outside the triad's isolated column stay fixed wherever feasible.
-2. **One locked compiler prompt (`R10`–`R19`):** The Step 1 compiler instruction is frozen before `R10` runs (archived in [Appendix A](#sec-appendix-a) once locked).
-3. **Every slot stays traceable:** No failed run is silently replaced or skipped; unexpected failures are treated as primary findings.
+1. **Horizontal `16:9` default:** Every run uses `16:9` landscape framing except `R6` (`9:16` vertical twin of `R4`).
+2. **Distinct worlds, comparable intent:** Every independent run uses a different location and visual style (mood may stay similar); only `R4`↔`R6` and `R10`↔`R20` repeat identical prompt text.
+3. **One locked compiler prompt (`R10`–`R19`):** The Step 1 compiler instruction is frozen before `R10` runs (archived in [Appendix A](#sec-appendix-a) once locked).
+4. **Every slot stays traceable:** No failed run is silently replaced or skipped; unexpected failures are treated as primary findings.
 
 With the run matrix defined, the next section sets a light, consistent policy for the reference portraits fed into those runs.
 
@@ -281,10 +282,10 @@ With the run matrix defined, the next section sets a light, consistent policy fo
 
 Cast identity is intentionally **not** an experimental variable in this study. Runs may use any clean, unwatermarked studio portrait with a neutral backdrop and clearly identifiable everyday clothing — allowing both facial likeness and unintended **reference-wardrobe bleed** to be spotted immediately on screen.
 
-Two constraints keep comparisons honest:
+Two rules balance variety against clean pair checks:
 
-1. **Hold the portrait constant inside direct pairs:** `R1`–`R4`, `R5`–`R6`, `R10`, and `R20` must share the exact same reference portrait so differences reflect prompt design rather than facial features or source clothing.
-2. **Variety elsewhere is welcome:** Later exploratory runs (`R11`–`R19`) may keep the same portrait or swap across clean studio portraits to watch how similar ideas behave across different faces without conflating cast with structure. Exact portrait IDs will be recorded per run inside [Observations](#sec-observations).
+1. **Randomize across independent runs (duplicates allowed):** Repeating the same face across 18 distinct scenes invites viewer familiarity bias and risks mistaking quirks of one portrait's features or clothing for general prompt behavior. Assigning portraits randomly across `R1`–`R3`, `R5`, `R7`–`R9`, and `R11`–`R19` (with repeats permitted) keeps observations focused on prompt adherence and shot planning.
+2. **Lock the portrait strictly inside exact-prompt twin pairs:** `R4` and `R6` must share one exact portrait (`16:9` vs. `9:16`), and `R10` and `R20` must share one exact portrait (seed-variance check) so visual differences cannot be blamed on a swapped face or outfit. The two pairs do not need to share the same portrait with each other. Exact portrait IDs will be recorded per run inside [Observations](#sec-observations).
 
 Once each run produces its verbatim prompt and $10\,\text{s}$ clip, the same two-pass review workflow evaluates both text and footage.
 
@@ -325,7 +326,8 @@ Even a 20-run triad design carries clear boundaries that govern what the eventua
 |---|---|---|
 | **Single-pass sampling ($n = 1$)** | Individual clips cannot establish statistical pass rates. | Findings describe first-pass failure pathways and qualitative shifts; `R20` adds one explicit seed-variance check. |
 | **Sub-second cut sampling** | `~1 fps` strips can miss `0.5–0.6s` cuts in high-density runs (`R8`–`R9`). | Direct video playback supplements strips; uncertain rapid cuts are tagged `Ambiguous`. |
-| **Cross-genre confounding (Triad E)** | `R13`–`R15` vary register, brief phrasing, and potentially aspect ratio together. | Read as qualitative generalization tests, not strict A/B comparisons. |
+| **Cross-world & portrait variation** | Except for `R4`↔`R6` and `R10`↔`R20`, runs vary location, visual style, and reference portrait simultaneously. | Deliberately trades pixel-to-pixel isolation for prompt-adherence review, planning variety, and reduced familiarity bias; each run is judged against its own written input. |
+| **Cross-genre confounding (Triad E)** | `R13`–`R15` vary creative register, world, and brief phrasing together (all in `16:9`). | Read as qualitative generalization tests, not strict A/B comparisons. |
 | **AI-assisted + single-human review** | Both an AI evaluator and one human author carry systematic blind spots and confirmation bias. | Verbatim briefs, intermediate prompts, and unedited clips stay inspectable for independent verification. |
 | **Model shelf life** | Results capture one compiler model and one video generator version on one generation date. | Exact model identifiers, modes, and dates are logged in run metadata. |
 | **Single-prompt compiler node** | Running with no separate system instruction increases competition between rules. | Treated explicitly as a design condition and inspected directly during Pass 1. |
@@ -344,12 +346,12 @@ Grounded in prior observation of single-pass montage behavior, @tbl-hypotheses r
 
 | ID | Hypothesis (educated prediction) | Primary test runs | Evidence that would **falsify** it |
 |---|---|---|---|
-| $H_1$ | **Structure helps, indirection still breaks.** Moving from $L_0 \to L_1 \to L_2$ improves framing intention modestly, **but** fails to stop dropped landmarks, repetitive framing, or reference-wardrobe bleed until pool indirection is removed ($L_3$). | `R1`–`R4` | `R2` or `R3` achieves clean landmark landing, distinct outfits, and varied framing comparable to `R4` with zero leaks. |
-| $H_2$ | **Explicit binding resists monochrome & aspect drift — except occlusion.** $L_3$ keeps high shot and wardrobe adherence in both B&W (`R5`) and vertical `9:16` (`R6`), **except** where wide foreground-crossing moves obstruct the narrow vertical frame. | `R4`–`R6` | `R5` collapses back to uniform dark reference clothes despite explicit naming, or `R6` drops multiple shots purely from vertical aspect. |
-| $H_3$ | **Ten-second pacing obeys a hard hold-budget curve.** `6` shots + `Hold On` breathes cleanly (`R7`); `10` shots + `Hold Off` trends toward a uniform `~1.0s` metronome cadence (`R8`); `12` shots + `Hold On` drops or merges cuts due to `~0.6s` non-hold starvation (`R9`). | `R7`–`R9` | `R8` shows varied, non-uniform cut durations without holds, **or** `R9` lands all `12` distinct shots cleanly alongside both full `2s` holds. |
-| $H_4$ | **Compiler parity carries wording and audio drift.** A single-prompt $L_4$ compiler approaches hand-written $L_3$ adherence (`R10` vs. `R4`), **yet** introduces subtle phrasing risks (e.g., unintended posture/tone words or stock jargon) and shows greater placement drift or lip-sync risk under `Auto`/`Custom` V.O. than `V.O. Off`. | `R10`–`R12` *(vs. `R4`)* | `R10` matches or exceeds `R4` cleanly with zero rule slips, and both `R11` and `R12` place off-screen V.O. accurately with zero sigh/lip-sync artifacts. |
-| $H_5$ | **Prior gravity persists beneath one flexible compiler.** The locked compiler generalizes across Fantasy, Drama, and Teaser (`R13`–`R15`), **but** two identical blank runs (`R16` vs. `R17`) converge on overlapping regions, moods, or shot-order skeletons — revealing compiler [latent priors]{term="latent_priors"} — and `R18` (keyword soup) produces noticeably crisper or flatter separation than prose. | `R13`–`R18` | `R16` and `R17` invent genuinely unrelated regions, palettes, emotional arcs, and shot-order openings with no overlapping motifs. |
-| $H_6$ | **Visibility rules curb literalism; seeds shift micro-detail.** Camera-visible-only wardrobe phrasing avoids hallucinated front-only accessories on rear-tracking shots (`R19`), while re-running `<R10>_prompt.txt` on a new seed (`R20`) preserves macro structure and adherence while shifting local visual details and cut micro-timing. | `R19`, `R20` *(vs. `R10`)* | `R19` still paints front-only items onto rear-facing shots despite clean Pass 1 wording, or `R20` diverges structurally (dropping shots/holds or leaking reference wardrobe). |
+| $H_1$ | **Structure helps, indirection still breaks.** Moving from $L_0 \to L_1 \to L_2$ improves framing intention modestly across fresh worlds, **but** fails to stop dropped landmarks, repetitive framing, or reference-wardrobe bleed until pool indirection is removed ($L_3$). | `R1`–`R4` | `R2` or `R3` achieves clean prompt adherence, distinct outfits, and varied framing comparable to `R4` with zero leaks. |
+| $H_2$ | **Explicit binding resists monochrome & aspect drift — except occlusion.** $L_3$ keeps high shot and wardrobe adherence in both a distinct B&W world (`R5`) and the vertical `9:16` twin (`R6`), **except** where wide foreground-crossing moves obstruct the narrow vertical frame. | `R4`–`R6` | `R5` collapses back to uniform dark reference clothes despite explicit naming, or `R6` drops multiple shots purely from vertical aspect. |
+| $H_3$ | **Ten-second pacing obeys a hard hold-budget curve.** Across distinct $L_3$ worlds, `6` shots + `Hold On` breathes cleanly (`R7`); `10` shots + `Hold Off` trends toward a uniform `~1.0s` metronome cadence (`R8`); `12` shots + `Hold On` drops or merges cuts due to `~0.6s` non-hold starvation (`R9`). | `R7`–`R9` | `R8` shows varied, non-uniform cut durations without holds, **or** `R9` lands all `12` distinct shots cleanly alongside both full `2s` holds. |
+| $H_4$ | **Compiler parity carries wording and audio drift.** A single-prompt $L_4$ compiler approaches hand-written $L_3$ adherence (`R10` vs. `R4`/`R7`), **yet** introduces subtle phrasing risks (e.g., unintended posture/tone words or stock jargon) and shows greater placement drift or lip-sync risk under `Auto`/`Custom` V.O. (`R11`–`R12`) than `V.O. Off`. | `R10`–`R12` *(vs. `R4`, `R7`)* | `R10` matches or exceeds $L_3$ adherence cleanly with zero rule slips, and both `R11` and `R12` place off-screen V.O. accurately with zero sigh/lip-sync artifacts. |
+| $H_5$ | **Prior gravity persists beneath one flexible compiler.** The locked compiler generalizes across Fantasy, Drama, and Teaser (`R13`–`R15`), **but** two identical blank runs (`R16` vs. `R17`) converge on overlapping regions, moods, or shot-order skeletons — revealing compiler [latent priors]{term="latent_priors"} — and terse `field \| tokens` input (`R18`) shifts shot richness noticeably compared with prose briefs. | `R13`–`R18` | `R16` and `R17` invent genuinely unrelated regions, palettes, emotional arcs, and shot-order openings with no overlapping motifs. |
+| $H_6$ | **Visibility rules curb literalism; seeds shift micro-detail.** Camera-visible-only wardrobe phrasing avoids hallucinated front-only accessories on rear-tracking shots (`R19`), while re-running `<R10>_prompt.txt` with the same portrait on a new seed (`R20`) preserves macro structure and adherence while shifting local visual details and cut micro-timing. | `R19`, `R20` *(vs. `R10`)* | `R19` still paints front-only items onto rear-facing shots despite clean Pass 1 wording, or `R20` diverges structurally (dropping shots/holds or leaking reference wardrobe). |
 
 : Pre-run falsifiable hypotheses mapped to experimental runs. {#tbl-hypotheses tbl-colwidths="[7,41,17,35]"}
 
@@ -425,6 +427,7 @@ For full traceability, the locked compiler instruction and standalone run files 
 
 | Date | Revision | Summary |
 |---|---|---|
+| **2026-12-23** | **Rev 0.17** | Replaced the shared Travel world with distinct locations and visual styles per independent run (default `16:9` horizontal frame; mood may stay comparable), kept exact-prompt and portrait locks strictly on the `R4`↔`R6` (`16:9` vs. `9:16`) and `R10`↔`R20` (seed variance) twin pairs, randomized portraits across all other runs, and aligned the Abstract, Limits, and Hypotheses ($H_1$–$H_6$). |
 | **2026-12-23** | **Rev 0.16** | Expanded Figure 1 (pipeline Mermaid diagram) from `.study-outset` to `.study-wide`. |
 | **2026-12-23** | **Rev 0.15** | Expanded Table 1 to `.study-wide`, generalized the `Input record` and diagram settings label before introducing controls, standardized *generator* terminology in place of *renderer*, and added linear lead-in transitions at the end of every chapter. |
 | **2026-12-23** | **Rev 0.14** | Disabled automatic section numbering (`number-sections: false`), moved the temporary drafting outline out of the sections and TOC into a collapsed `<details>` checklist, and switched `@sec-*` references to standard section links. |
