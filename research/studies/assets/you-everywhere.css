@@ -2287,6 +2287,39 @@ main h5 {
   display: none;
 }
 
+.ye-sim-bar[hidden],
+.ye-sim-controls[hidden] {
+  display: none !important;
+}
+
+.ye-grid-header-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ye-sim-toggle-btn {
+  appearance: none;
+  border: none;
+  border-bottom: 1px solid var(--as-border-strong, rgba(31, 31, 28, 0.28));
+  background: transparent;
+  color: var(--as-muted, #5e5b54);
+  font-family: var(--as-font-mono, monospace);
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.06rem 0;
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+.ye-sim-toggle-btn:hover,
+.ye-sim-toggle-btn.is-active {
+  color: var(--as-accent, #9e3a20);
+  border-bottom-color: var(--as-accent, #9e3a20);
+}
+
 /* Dynamic flex track container for simulator */
 .ye-grid-stage {
   position: relative;

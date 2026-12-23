@@ -25,7 +25,7 @@ include-in-header:
   <div><span class="study-meta-label">Platform</span><span class="study-meta-val">eachlabs.ai <em>(free credits)</em></span></div>
   <div><span class="study-meta-label">Video generator</span><span class="study-meta-val">HappyWan <em>(<code>TBD</code>)</em></span></div>
   <div><span class="study-meta-label">Evaluation</span><span class="study-meta-val">Gemini Helium + human review</span></div>
-  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Draft in progress · Rev 0.26</span></div>
+  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Draft in progress · Rev 0.27</span></div>
 </div>
 <p class="study-disclosure"><strong>Disclosure &amp; funding:</strong> All video generations in this study are run through <strong>eachlabs.ai</strong> using free credits provided courtesy of eachlabs.ai, on <strong>HappyWan</strong> (<span class="math inline">\(n = 1\)</span> per run, without rerolls or cherry-picking). I am not paid to conduct or publish this study. Every observation, opinion, and conclusion here is strictly my own and does not reflect the views of eachlabs.ai or any other company. This draft was co-written with <strong>Gemini Helium</strong>, which also assists with structured evaluation alongside my own human review. This is a non-normative observational study and does not alter the <strong>Auteur Script <code>v0.4.0</code></strong> specification.</p>
 ```
@@ -505,17 +505,27 @@ Without a single timestamp or shot duration written in the prompt, asking for $1
 - **Cut & score** marks every integer-second boundary where the acoustic track swells slightly; the hollow dot at $3\,\text{s}$ flags the same-palette cut between `#3` and `#4`.
 - **Illustrative *(not generated)*** shows what uneven editorial pacing looks like across the same $10\,\text{s}$ — longer holds balanced against a brief insert — strictly as visual contrast.
 
-People often try to force pacing with literal stopwatch timestamps, even though human directors never write scenes that way. The generator already schedules rhythm internally; when given equal-weight nouns and a bare shot count, even arithmetic division is simply its cleanest default. What drops out completely is editorial variety: zero breathing holds, zero object inserts, zero empty scenery B-roll.
-
-The chart below is also interactive so you can test the two pacing pressures ahead of Triad C (`R7`–`R9`). Stay in **Uniform divide** and drag **Duration**, **Places**, **Shots**, or toggle **Hold: $2 \times 2\,\text{s}$** to see how quickly cuts turn *tight* ($< 0.90\,\text{s}$) or *starved* ($< 0.70\,\text{s}$ — click **R9 (12+H)** to preview the drop risk). Switch to **Duration cutoff** (or click **Cut 6s**) to lock `R1`'s cuts at $1.00\,\text{s}$ and drag the cutoff line backward, showing which tail shots and locations disappear if a clip is clipped short without re-planning. While viewing actual `R1`, clicking any shot block jumps the player in @fig-r1-card straight to that cut.
+People often try to force pacing with literal stopwatch timestamps, even though human directors never write scenes that way. The generator already schedules rhythm internally; when given equal-weight nouns and a bare shot count, even arithmetic division is simply its cleanest default. What drops out completely is editorial variety: zero breathing holds, zero object inserts, zero empty scenery B-roll. Clicking any shot block in @fig-r1-grid jumps the player in @fig-r1-card straight to that cut *(duration-cutoff and hold-budget simulation controls are held back until Triad C, `R7`–`R9`)*.
 
 ::: {.study-outset}
 ::: {#fig-r1-grid}
 ```{=html}
-<div class="ye-grid-diagram" data-ye-grid="R1" role="region" aria-label="Interactive two-track arithmetic grid simulator initialized to R1"></div>
+<!-- Grid simulator flags (reuse later in Triad C):
+     data-ye-grid-sim="false" | "toggle" | "true"
+     data-ye-grid-modes="divide,cutoff"
+     data-ye-grid-presets="r1,cut6,r7,r9"
+     data-ye-grid-controls="duration,locations,shots,hold"
+     data-ye-grid-seek="true" data-ye-grid-contrast="true" -->
+<div class="ye-grid-diagram"
+     data-ye-grid="R1"
+     data-ye-grid-sim="false"
+     data-ye-grid-seek="true"
+     data-ye-grid-contrast="true"
+     role="region"
+     aria-label="R1 two-track arithmetic grid across 10 seconds"></div>
 ```
 
-Interactive two-track arithmetic grid initialized to actual `R1` ($5 \times 2.00\,\text{s}$ locations and $10 \times 1.00\,\text{s}$ alternating **Wide → Tight** shots inside $10\,\text{s}$ with zero written timestamps). Switch between **Uniform divide** (re-computes even slots and hold-budget pressure) and **Duration cutoff** (keeps $1.00\,\text{s}$ shots fixed to visualize tail truncation). The dashed bottom row illustrates uneven pacing strictly for contrast *(not generated)*.
+Actual two-track arithmetic grid produced by `R1` from an unscheduled brief ($5 \times 2.00\,\text{s}$ locations and $10 \times 1.00\,\text{s}$ alternating **Wide → Tight** shots inside $10\,\text{s}$ with zero written timestamps). Click any shot block to jump the player in @fig-r1-card to that cut. The dashed bottom row illustrates uneven editorial pacing strictly for visual contrast *(not generated)*.
 :::
 :::
 
@@ -700,6 +710,7 @@ On `R1`, both PySceneDetect (`detect-content` and `detect-adaptive`) and raw `ff
 
 | Date | Revision | Summary |
 |---|---|---|
+| **2026-12-23** | **Rev 0.27** | Added declarative `data-ye-grid-*` feature flags (`sim`, `modes`, `presets`, `controls`, `seek`, `contrast`) to the two-track arithmetic grid so simulator controls stay turned off on `R1` (keeping `R1` calm and spoiler-free with click-to-seek only) and can be switched on cleanly later for Triad C (`R7`–`R9`). |
 | **2026-12-23** | **Rev 0.26** | Fixed `styles/layout.css` prose width cap for nested depth-4/5 sections (`#####`/`######`, fixing `R1` prose stretching to `1000px`), wrapped the `R1` Run Card in a numbered cross-referenceable figure (`#fig-r1-card`), upgraded `#fig-r1-grid` into a zero-dependency **interactive two-track arithmetic grid simulator** (**Uniform divide** + **Duration cutoff** modes, `R1`/`Cut 6s`/`R7`/`R9` presets, hold toggle, click-to-seek `R1` player), tightened `Ref · FIONA` label wrap, and added guided reading walkthroughs for every complex figure in `R1`. |
 | **2026-12-23** | **Rev 0.25** | Standardized numeric quantities, durations, aspect ratios, frame rates, and counts across prose, captions, tables, and metadata to LaTeX math notation ($10\,\text{s}$, $16\text{:}9$, $2\,\text{fps}$, $n = 1$), keeping code spans strictly for identifiers, tags, filenames, versions, and commands. |
 | **2026-12-23** | **Rev 0.24** | Expanded `R1` into scannable narrative beats backed by four numbered visual plates (`@fig-r1-likeness`, `@fig-r1-grid`, `@fig-r1-intent`, `@fig-r1-stairs`): an embedded pure-HTML/CSS two-track **hidden arithmetic grid** ($5 \times 2.00\,\text{s}$ locations + $10 \times 1.00\,\text{s}$ shots + cut/score ticks + illustrative unscheduled contrast), side-by-side portrait/frame and glasshouse/overlook evidence splits, and a 3-panel `#3 → #4` frame progression strip using native Quarto lightbox zooming. |

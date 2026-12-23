@@ -1089,17 +1089,47 @@
     return { total: D, shots, locs, holdCount, nonHoldDur };
   }
 
+  function parseListAttr(val) {
+    return (val || '').split(',').map((s) => s.trim()).filter(Boolean);
+  }
+
   function mountArithmeticGrid(el) {
     const runId = el.dataset.yeGrid;
     const baseData = runId ? runs[runId] : null;
+
+    // Declarative HTML feature flags (so early runs like R1 stay calm & spoiler-free,
+    // while Triad C / later figures can enable modes, sliders, holds, and presets cleanly).
+    const simModeAttr = el.dataset.yeGridSim || 'false'; // 'false' | 'toggle' | 'true'
+    const enabledModes = parseListAttr(el.dataset.yeGridModes);
+    const enabledPresets = parseListAttr(el.dataset.yeGridPresets);
+    const enabledControls = parseListAttr(el.dataset.yeGridControls);
+    const allowSeek = el.dataset.yeGridSeek !== 'false';
+    const showContrast = el.dataset.yeGridContrast !== 'false';
+    const effectiveModes = enabledModes.length ? enabledModes : (simModeAttr !== 'false' ? ['divide', 'cutoff'] : []);
+    const effectivePresets = enabledPresets.length ? enabledPresets : (simModeAttr !== 'false' ? ['r1', 'cut6', 'r7', 'r9'] : []);
+    const effectiveControls = enabledControls.length ? enabledControls : (simModeAttr !== 'false' ? ['duration', 'locations', 'shots', 'hold'] : []);
+    const hasAnySimUI = simModeAttr !== 'false' && (effectiveModes.length > 0 || effectivePresets.length > 0 || effectiveControls.length > 0);
+    let simOpen = simModeAttr === 'true';
+
     const PRESETS = {
       r1: { mode: 'divide', duration: 10, locations: 5, shots: 10, hold: false, cutoff: 10 },
       cut6: { mode: 'cutoff', duration: 10, locations: 5, shots: 10, hold: false, cutoff: 6 },
       r7: { mode: 'divide', duration: 10, locations: 3, shots: 6, hold: true, cutoff: 10 },
+      r8: { mode: 'divide', duration: 10, locations: 5, shots: 10, hold: false, cutoff: 10 },
       r9: { mode: 'divide', duration: 10, locations: 5, shots: 12, hold: true, cutoff: 10 },
     };
+    const PRESET_LABELS = { r1: 'R1', cut6: 'Cut 6s', r7: 'R7 (6+H)', r8: 'R8', r9: 'R9 (12+H)' };
+    const MODE_LABELS = { divide: 'Uniform divide', cutoff: 'Duration cutoff' };
 
-    const state = { ...PRESETS.r1 };
+    const init = {
+      mode: el.dataset.yeGridMode || 'divide',
+      duration: Number(el.dataset.yeGridDuration || 10),
+      locations: Number(el.dataset.yeGridLocations || 5),
+      shots: Number(el.dataset.yeGridShots || 10),
+      hold: el.dataset.yeGridHold === 'true',
+      cutoff: Number(el.dataset.yeGridCutoff || 10),
+    };
+    const state = { ...init };
 
     const isDefaultR1 = () => state.mode === 'divide' && state.duration === 10 && state.locations === 5 && state.shots === 10 && !state.hold;
 
@@ -1111,22 +1141,18 @@
       return '';
     };
 
+    const showBar = hasAnySimUI && (effectiveModes.length > 1 || effectivePresets.length > 0);
+    const modesHTML = effectiveModes.length > 1
+      ? `<div class="ye-sim-modes" role="tablist" aria-label="Grid mode">${effectiveModes.map((m) => `<button type="button" class="ye-sim-mode-btn" data-sim-mode="${m}">${esc(MODE_LABELS[m] || m)}</button>`).join('')}</div>`
+      : '';
+    const presetsHTML = effectivePresets.length > 0
+      ? `<div class="ye-sim-presets"><span class="ye-sim-preset-label">Presets</span>${effectivePresets.filter((k) => PRESETS[k]).map((k) => `<button type="button" class="ye-sim-preset" data-sim-preset="${k}">${esc(PRESET_LABELS[k] || k)}</button>`).join('')}</div>`
+      : '';
+
     el.innerHTML = `
       <div class="ye-grid-formulas" data-g-formulas></div>
-      <div class="ye-sim-bar">
-        <div class="ye-sim-modes" role="tablist" aria-label="Grid mode">
-          <button type="button" class="ye-sim-mode-btn" data-sim-mode="divide">Uniform divide</button>
-          <button type="button" class="ye-sim-mode-btn" data-sim-mode="cutoff">Duration cutoff</button>
-        </div>
-        <div class="ye-sim-presets">
-          <span class="ye-sim-preset-label">Presets</span>
-          <button type="button" class="ye-sim-preset" data-sim-preset="r1">R1</button>
-          <button type="button" class="ye-sim-preset" data-sim-preset="cut6">Cut 6s</button>
-          <button type="button" class="ye-sim-preset" data-sim-preset="r7">R7 (6+H)</button>
-          <button type="button" class="ye-sim-preset" data-sim-preset="r9">R9 (12+H)</button>
-        </div>
-      </div>
-      <div class="ye-sim-controls" data-g-controls></div>
+      ${showBar ? `<div class="ye-sim-bar" data-g-bar${!simOpen ? ' hidden' : ''}>${modesHTML}${presetsHTML}</div>` : ''}
+      ${hasAnySimUI ? `<div class="ye-sim-controls" data-g-controls${!simOpen ? ' hidden' : ''}></div>` : ''}
       <div class="ye-grid-scroll" data-g-scroll></div>
       <div class="ye-grid-foot">
         <div class="ye-grid-legend">
@@ -1139,20 +1165,39 @@
     `;
 
     const formulasEl = el.querySelector('[data-g-formulas]');
+    const barEl = el.querySelector('[data-g-bar]');
     const controlsEl = el.querySelector('[data-g-controls]');
     const scrollEl = el.querySelector('[data-g-scroll]');
     const footEl = el.querySelector('[data-g-foot]');
 
     // Rebuild control strip only when mode/preset/reset changes (keeps slider drag silky-smooth)
     function renderControls() {
-      const html = state.mode === 'cutoff'
-        ? `<label class="ye-sim-ctrl is-cutoff">Cutoff <input type="range" min="1" max="10" step="0.5" value="${state.cutoff}" data-sim="cutoff"><strong data-sim-val="cutoff">${state.cutoff.toFixed(1)}s</strong></label>`
-          + `<span style="font-size:0.65rem">Holds R1 shots fixed at 1.00s to show what drops when clipped short.</span>`
-        : `<label class="ye-sim-ctrl">Duration <input type="range" min="4" max="20" step="1" value="${state.duration}" data-sim="duration"><strong data-sim-val="duration">${state.duration}s</strong></label>`
-          + `<label class="ye-sim-ctrl">Places <input type="range" min="1" max="6" step="1" value="${state.locations}" data-sim="locations"><strong data-sim-val="locations">${state.locations}</strong></label>`
-          + `<label class="ye-sim-ctrl">Shots <input type="range" min="2" max="14" step="1" value="${state.shots}" data-sim="shots"><strong data-sim-val="shots">${state.shots}</strong></label>`
-          + `<button type="button" class="ye-sim-hold-toggle${state.hold ? ' is-active' : ''}" data-sim-hold="1">${state.hold ? 'Hold: 2× 2s ON' : 'Hold: Off'}</button>`;
+      if (!controlsEl) return;
+      let html = '';
+      if (state.mode === 'cutoff') {
+        html = `<label class="ye-sim-ctrl is-cutoff">Cutoff <input type="range" min="1" max="10" step="0.5" value="${state.cutoff}" data-sim="cutoff"><strong data-sim-val="cutoff">${state.cutoff.toFixed(1)}s</strong></label>`
+          + `<span style="font-size:0.65rem">Holds R1 shots fixed at 1.00s to show what drops when clipped short.</span>`;
+      } else {
+        if (effectiveControls.includes('duration')) {
+          html += `<label class="ye-sim-ctrl">Duration <input type="range" min="4" max="20" step="1" value="${state.duration}" data-sim="duration"><strong data-sim-val="duration">${state.duration}s</strong></label>`;
+        }
+        if (effectiveControls.includes('locations')) {
+          html += `<label class="ye-sim-ctrl">Places <input type="range" min="1" max="6" step="1" value="${state.locations}" data-sim="locations"><strong data-sim-val="locations">${state.locations}</strong></label>`;
+        }
+        if (effectiveControls.includes('shots')) {
+          html += `<label class="ye-sim-ctrl">Shots <input type="range" min="2" max="14" step="1" value="${state.shots}" data-sim="shots"><strong data-sim-val="shots">${state.shots}</strong></label>`;
+        }
+        if (effectiveControls.includes('hold')) {
+          html += `<button type="button" class="ye-sim-hold-toggle${state.hold ? ' is-active' : ''}" data-sim-hold="1">${state.hold ? 'Hold: 2× 2s ON' : 'Hold: Off'}</button>`;
+        }
+      }
 
+      if (!html) {
+        controlsEl.hidden = true;
+        controlsEl.innerHTML = '';
+        return;
+      }
+      controlsEl.hidden = !simOpen;
       controlsEl.innerHTML = `${html}<button type="button" class="ye-sim-reset" data-sim-reset>Reset to R1</button>`;
 
       controlsEl.querySelectorAll('input[data-sim]').forEach((inp) => {
@@ -1180,7 +1225,7 @@
       const resetBtn = controlsEl.querySelector('[data-sim-reset]');
       if (resetBtn) {
         resetBtn.addEventListener('click', () => {
-          Object.assign(state, PRESETS.r1);
+          Object.assign(state, init);
           renderControls();
           updateView();
         });
@@ -1199,8 +1244,10 @@
       el.querySelectorAll('[data-sim-preset]').forEach((btn) => {
         btn.classList.toggle('is-active', btn.dataset.simPreset === preset);
       });
-      const resetBtn = controlsEl.querySelector('[data-sim-reset]');
-      if (resetBtn) resetBtn.hidden = isR1;
+      if (controlsEl) {
+        const resetBtn = controlsEl.querySelector('[data-sim-reset]');
+        if (resetBtn) resetBtn.hidden = isR1;
+      }
 
       // Formula header
       let formulaHTML = '';
@@ -1221,7 +1268,7 @@
         formulaHTML = `<span><strong>Track 1:</strong> ${total}s ÷ ${state.locations} places = <strong>${placeAvg.toFixed(2)}s</strong> avg</span>`
           + `<span><strong>Track 2:</strong> ${sim.shots.length - sim.holdCount} × <strong>${sim.nonHoldDur.toFixed(2)}s</strong>${holdStr}</span>`;
         if (isR1) {
-          statusHTML = `<span class="ye-grid-formula-status">0 timestamps written in prompt (actual R1)</span>`;
+          statusHTML = `<span class="ye-grid-formula-status">0 timestamps written in prompt</span>`;
         } else if (sim.nonHoldDur < 0.7) {
           statusHTML = `<span class="ye-grid-formula-status">Starved (&lt; 0.70s/cut) — drop/merge risk</span>`;
         } else if (sim.nonHoldDur < 0.9) {
@@ -1232,7 +1279,20 @@
           statusHTML = `<span class="ye-grid-formula-status is-ok">Uniform metronome (no holds)</span>`;
         }
       }
-      formulasEl.innerHTML = `<div class="ye-grid-formula-group">${formulaHTML}</div>${statusHTML}`;
+      const toggleBtnHTML = simModeAttr === 'toggle' && hasAnySimUI
+        ? `<button type="button" class="ye-sim-toggle-btn${simOpen ? ' is-active' : ''}" data-sim-toggle>${simOpen ? 'Hide controls' : 'Simulate'}</button>`
+        : '';
+      formulasEl.innerHTML = `<div class="ye-grid-formula-group">${formulaHTML}</div><div class="ye-grid-header-right">${statusHTML}${toggleBtnHTML}</div>`;
+      const toggleBtn = formulasEl.querySelector('[data-sim-toggle]');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          simOpen = !simOpen;
+          if (barEl) barEl.hidden = !simOpen;
+          if (controlsEl && controlsEl.innerHTML) controlsEl.hidden = !simOpen;
+          toggleBtn.classList.toggle('is-active', simOpen);
+          toggleBtn.textContent = simOpen ? 'Hide controls' : 'Simulate';
+        });
+      }
 
       // Ruler ticks
       const tickStep = total <= 12 ? 1 : 2;
@@ -1272,11 +1332,12 @@
           sh.budget === 'starved' && !isDropped ? 'is-starved' : '',
           isDropped ? 'is-dropped' : '',
           isPartial ? 'is-partial' : '',
-          sh.seekIdx != null && !isDropped && playerApis.has(runId) ? 'is-clickable' : '',
+          sh.seekIdx != null && allowSeek && !isDropped && playerApis.has(runId) ? 'is-clickable' : '',
         ].filter(Boolean).join(' ');
         const durTag = isR1 ? '' : ` · ${sh.dur.toFixed(1)}s`;
-        const titleAttr = sh.seekIdx != null && !isDropped ? ` title="Jump R1 player to #${sh.n} (${sh.start.toFixed(1)}s)"` : '';
-        const dataSeek = sh.seekIdx != null && !isDropped ? ` data-grid-seek="${sh.seekIdx}"` : '';
+        const canSeek = allowSeek && sh.seekIdx != null && !isDropped;
+        const titleAttr = canSeek ? ` title="Jump R1 player to #${sh.n} (${sh.start.toFixed(1)}s)"` : '';
+        const dataSeek = canSeek ? ` data-grid-seek="${sh.seekIdx}"` : '';
         return `<div class="${cls}" style="--ye-c:${sh.color};flex:${sh.dur} 1 0"${dataSeek}${titleAttr}>`
           + `<div class="ye-shot-cell-top"><span>#${sh.n}${durTag}</span>${!isDropped ? flagDot(sh.flag) : ''}</div>`
           + `<div class="ye-shot-cell-size">${esc(sh.size)}</div>`
@@ -1328,7 +1389,7 @@
             <div class="ye-grid-label"><span class="ye-grid-label-main">Cut &amp; score</span><span class="ye-grid-label-sub">${isR1 ? 'Music swell after cut' : 'Cut boundaries'}</span></div>
             <div class="ye-audio-line" aria-hidden="true">${cutTicks.join('')}</div>
           </div>
-          <div class="ye-grid-contrast-wrap">
+          ${showContrast ? `<div class="ye-grid-contrast-wrap">
             <div class="ye-grid-row">
               <div class="ye-grid-label"><span class="ye-grid-label-main">Illustrative</span><span class="ye-grid-label-sub">Not generated</span></div>
               <div class="ye-grid-contrast">
@@ -1341,7 +1402,7 @@
                 <span class="ye-contrast-seg" style="flex:1.5">1.5s</span>
               </div>
             </div>
-          </div>
+          </div>` : ''}
         </div>
       `;
 

@@ -1,0 +1,167 @@
+# *You, Everywhere* Study Components & Deviations Reference
+
+This internal maintainer document is the single source of truth for the bespoke components, configuration flags, layout conventions, and Quarto gotchas used in `research/studies/when-you-stop-writing-the-script.qmd` (`assets/you-everywhere.css` + `assets/you-everywhere.js`).
+
+> **Scope note:** This is an internal maintainer guide (alongside `docs/layout-and-design.md` and `docs/auteur-card-guide.md`), outside `_quarto.yml`'s public site build. The study itself is currently a **draft in progress** (`Rev 0.27`) — not yet wired into `_quarto.yml`, `research/overview.qmd`, or `CHANGELOG.md` — and does not alter **Auteur Script `v0.4.0`** or **Website `v1.1.0`**.
+
+---
+
+## 1. How This Page Differs from Standard Studies & `.auteur-card`
+
+| Dimension | `grocery-run-seedance-eval.qmd` (`eval.css`) | Script Pages (`.auteur-card`) | `when-you-stop-writing-the-script.qmd` (`you-everywhere.css`) |
+|---|---|---|---|
+| **Data storage** | External JSON (`research/studies/data/*.json`) + build-time SVG charts (`tools/eval-charts.mjs`) | YAML frontmatter `footage:` + standalone `.txt` scripts | **Single-file inline JSON** (`<script type="application/json" data-ye-data="R1">`) directly inside the `.qmd` |
+| **Visual chrome** | Okabe–Ito charts, KPI cards, rubric badges | Minimal media player + syntax-highlighted script card | **Borderless editorial monograph plates** (hairline top/bottom rules, inline SVG icons, zero card borders) |
+| **Evaluation style** | Numeric rubric pass/partial/fail scores | N/A | **Qualitative tags only** (`Realized`, `Drifted / Leaked`, `Omitted`, `Improvised (Helpful)`, `Ambiguous`) + human review |
+| **Runtime JS** | `assets/eval-interactive.js` | `_extensions/auteur/controls.html` | `assets/you-everywhere.js` (zero external deps, theme-aware via `--as-*` CSS tokens) |
+| **Timeline / pacing** | Static generated contact sheets | Video playback only | **2 fps filmstrip playback scrubber** + **interactive two-track arithmetic grid** (feature-flagged per run) |
+
+Do **not** mix `eval.css` / `eval-interactive.js` into this study, and do **not** load `you-everywhere.{css,js}` globally in `_quarto.yml`. Opt in strictly via the study's YAML `include-in-header`:
+
+```yaml
+include-in-header:
+  - text: '<meta property="og:type" content="article">'
+  - text: '<link rel="stylesheet" href="assets/study.css">'
+  - text: '<link rel="stylesheet" href="assets/you-everywhere.css">'
+  - text: '<script src="assets/you-everywhere.js" defer></script>'
+```
+
+---
+
+## 2. Component Inventory
+
+### A. Editorial Run Card & `Inspect` Modal (`.ye-run-card`)
+
+Mounted via `<div class="ye-run-card" data-ye-run="R1"></div>` paired with an adjacent JSON payload `<script type="application/json" data-ye-data="R1">…</script>`.
+
+To give a Run Card a numbered Quarto caption and cross-reference (`@fig-r1-card`), wrap **only** the mount `<div>` inside `::: {#fig-r1-card}` (leaving the `<script type="application/json">` outside `::: {#fig-r1-card}` inside `.study-outset.ye-run-figure`):
+
+```markdown
+::: {.study-outset .ye-run-figure}
+::: {#fig-r1-card}
+
+<div class="ye-run-card" data-ye-run="R1"></div>
+
+Interactive run plate caption text referencing `R1`.
+:::
+
+<script type="application/json" data-ye-data="R1">{ ... }</script>
+:::
+```
+
+#### Inline JSON Schema (`data-ye-data="<id>"`)
+
+| Key | Type | Notes |
+|---|---|---|
+| `id`, `level`, `levelLabel`, `title`, `variant` | `string` | Header identifiers (no `n = 1` in inline header or modal subtitle; `n = 1` lives strictly in `Meta`). |
+| `aspect`, `duration`, `res`, `date`, `generatorMeta` | `string` / `number` | Technical specs live inside the `Inspect` → `Meta` tab (avoid duplicating `Mbps`, `SSIM`, `PSNR`, or `dB` in body prose). |
+| `portrait` | `{ name, src, note }` | Watermarked display portrait (`vector-film-dashboard` copy); `note` clarifies clean unwatermarked file was sent to the generator. |
+| `video`, `scrubber`, `strip` | `string` | Hosted `.mp4` URL, borderless `20×1` scrubber sprite, and labeled `5×4` `2 fps` contact strip. |
+| `cutMethod`, `rhythm`, `audio` | `string` | Detection provenance (e.g., `PySceneDetect 0.7.1` + `2 fps` manual check) and human-verified audio summary. |
+| `shots[]` | `{ n, pair, start, end, loc, size, motion, outfit, note, flag }` | `pair` indexes `--ye-p1..p6`; `flag` is `'warn' \| 'good' \| 'note' \| null`. |
+| `audit[]` | `{ tag, cue, text }` | Qualitative Pass 2 cue-tag list rendered inside `Inspect` → `Audit` with automatic tag counts. |
+| `prompts[]` | `{ key, label, selected, text }` | **Archive only the selected verbatim prompt** per run (candidate variants stay in drafting notes, not published). |
+
+#### Locked UI Contracts (`Rev 0.23`–`Rev 0.27`)
+
+- **Inline plate:** `Player` (`760px`) | `Rail` (`1000px`) underline switch, centered frosted Play overlay (`.ye-center-play`), corner `Ref` portrait (auto-collapses after `3s` of playback, restores on pause), single-active-video guard, separate **`Clip`** loop (default ON) & **`Shot`** loop, `1× / 0.5× / 0.25×` speed, borderless `2 fps` drag/click scrubber, 5-column CSS Grid right rail (`3px | 1.65rem | 3.7rem | minmax(0, 1fr) | 8px`), live active-shot detail readout, bottom-anchored `Flagged issues` jump links + **`Audit`** quick button, and collapsed-by-default `Prompt used` strip.
+- **`Inspect` modal (`min(1180px, 95vw)` × `min(680px, 88dvh)`):** Left column mirrors synced video + transport + scrubber + bottom-anchored issues + keyboard hints; right column holds 5 tabs: **`Shots`**, **`Audit`** (with tag-count summary), **`Prompt`**, **`Contact strip`** (with `Enlarge` + `Input reference` zoom), and **`Meta`** (single-column ruled `<dl>` specimen sheet).
+- **Planned future extensions (defer until reached):**
+  1. **Before `R6` (`9:16` vertical twin):** add `.ye-video-wrap.is-vertical` pillarbox framing when `data.aspect === '9:16'`.
+  2. **Before `R10` (`L4` compiled runs `R10`–`R20`):** add optional `brief`, `controls`, and `pass1` JSON fields so `L4` cards display `Brief → Pass 1 audit → Compiled prompt → Clip` cleanly.
+
+---
+
+### B. Interactive Two-Track Arithmetic Grid (`.ye-grid-diagram`)
+
+Mounted via `<div class="ye-grid-diagram" data-ye-grid="R1" …></div>` inside `::: {.study-outset}` → `::: {#fig-*}`. Pulls shot labels, pairs, and flags directly from `runs[id]` (the same inline JSON payload used by the Run Card) — zero duplicate HTML tables.
+
+#### Declarative Feature Flags (`data-ye-grid-*`)
+
+| Attribute | Values | Default | Behavior |
+|---|---|---|---|
+| `data-ye-grid` | Run ID (e.g., `"R1"`) | *(required)* | Links grid labels, flags, and optional click-to-seek to `runs[id]`. |
+| `data-ye-grid-sim` | `"false"` \| `"toggle"` \| `"true"` | `"false"` | `"false"` hides all simulator chrome (calm editorial plate); `"toggle"` adds a quiet `Simulate` / `Hide controls` link in the formula bar; `"true"` opens simulator controls on load. |
+| `data-ye-grid-modes` | Comma list: `"divide"`, `"cutoff"` | All when sim enabled; none when `"false"` | Mode tabs: **Uniform divide** (re-computes even slots + hold budgets) and **Duration cutoff** (locks `R1`'s `1.00s` shots and drapes a hatched cutoff curtain). |
+| `data-ye-grid-presets` | Comma list: `"r1"`, `"cut6"`, `"r7"`, `"r8"`, `"r9"` | `r1,cut6,r7,r9` when sim enabled | One-click preset links. |
+| `data-ye-grid-controls` | Comma list: `"duration"`, `"locations"`, `"shots"`, `"hold"` | All 4 when sim enabled | Sliders (`4–20s`, `1–6` places, `2–14` shots) and `Hold: 2× 2s` toggle. DOM nodes stay mounted during `input` events so dragging never drops focus. |
+| `data-ye-grid-mode` | `"divide"` \| `"cutoff"` | `"divide"` | Initial active mode. |
+| `data-ye-grid-duration`, `-locations`, `-shots`, `-cutoff` | Number | `10`, `5`, `10`, `10` | Initial simulator parameters. |
+| `data-ye-grid-hold` | `"true"` \| `"false"` | `"false"` | Initial `2× 2s` hold state (`tight < 0.90s`, `starved < 0.70s` budget indicators). |
+| `data-ye-grid-seek` | `"true"` \| `"false"` | `"true"` | Clicking any shot block in actual `R1` mode seeks the matching Run Card player (`playerApis.get(runId)`). |
+| `data-ye-grid-contrast` | `"true"` \| `"false"` | `"true"` | Shows/hides the dashed *Illustrative *(not generated)** uneven-rhythm comparison row. |
+
+**Calm `R1` usage (current, spoiler-free):**
+
+```html
+<div class="ye-grid-diagram"
+     data-ye-grid="R1"
+     data-ye-grid-sim="false"
+     data-ye-grid-seek="true"
+     data-ye-grid-contrast="true"
+     role="region"
+     aria-label="R1 two-track arithmetic grid across 10 seconds"></div>
+```
+
+**Full Triad C (`R7`–`R9`) simulator example (reuse same code, just flip flags):**
+
+```html
+<div class="ye-grid-diagram"
+     data-ye-grid="R1"
+     data-ye-grid-sim="true"
+     data-ye-grid-modes="divide,cutoff"
+     data-ye-grid-presets="r1,cut6,r7,r9"
+     data-ye-grid-controls="duration,locations,shots,hold"
+     data-ye-grid-seek="true"
+     data-ye-grid-contrast="true"
+     role="region"
+     aria-label="Interactive pacing budget and cutoff simulator"></div>
+```
+
+---
+
+### C. Evidence Plates & Side-by-Side Layouts
+
+All placed inside `::: {.study-outset}` (`1000px`) — **never** built-in Quarto `.column-*` classes (see `docs/layout-and-design.md` Override Contract #5).
+
+| Class | Pattern | Usage |
+|---|---|---|
+| `.ye-run-figure` | Quarto `#fig-*` wrapper around `.ye-run-card` | Gives Run Cards auto-numbered captions capped at `--as-body-w` (`760px`). |
+| `.ye-evidence-split` (`.is-media-left` / `.is-media-right`) | Responsive 2-column CSS Grid (stacks `<= 820px`) | Pairs narrative prose directly beside a `#fig-*` plate. |
+| `.ye-pair-equal-h` | Flex ratio `0.75 : 1.779` (`.ye-pair-slot-portrait` + `.ye-pair-slot-frame`) + `.ye-pair-labels` | Aligns a `3:4` studio portrait and a `16:9` clip frame to identical height. |
+| `.ye-pair-stack` + `.ye-stack-item` + `.ye-stack-tag` | Vertical 2-frame stack with translucent corner tags | Contrasts consecutive locations (e.g., `#5` glasshouse vs. `#7` overlook). |
+| `.ye-strip-figure` | Styles Quarto `::: {#fig-* layout-ncol=3}` subfigures | Crisp 3-panel progression strips with left-aligned subcaptions and `group="r1-evidence"` lightbox navigation. |
+
+---
+
+## 3. Study-Specific Authoring & Typography Rules
+
+- **LaTeX by default for numbers (`Rev 0.25`):** Durations (`$10\,\text{s}$`, `$2.13\,\text{s}$`), aspect ratios (`$16\text{:}9$`, `$9\text{:}16$`), frame rates (`$2\,\text{fps}$`, `$\sim 1\,\text{fps}$`), sample sizes (`$n = 1$`), formulas (`$10\,\text{s} \div 5$`), and numeric counts in prose/tables/captions use LaTeX math. Reserve backticks strictly for identifiers (`R1`, `#3`, `FIONA`), tags (`[INTENT]`), filenames (`<run-id>.mp4`), versions (`v0.4.0`, `0.7.1`), commands, and literal timecodes (`` `00:00` ``).
+- **Platform-agnostic body:** `HappyWan`, `eachlabs.ai`, and `Gemini Helium` appear strictly in Metadata, Disclosure, Abstract, Introduction, and Revision history.
+- **No `notes/` or unpublished internal paths:** Never link or cite `notes/` or `FRAMEWORK_INTENT.md` in the `.qmd`.
+- **Observation prose vs. `Meta`:** Keep technical file metrics (`Mbps`, `SSIM`, `PSNR`, `dB`) out of narrative observations — store them strictly inside `Inspect` → `Meta`.
+- **Guided figure walkthroughs:** For complex plates (Run Card, arithmetic grid, multi-frame comparisons), briefly walk readers through *how to read* the visual and *what to look for* rather than leaving a bare `@fig-*` reference.
+- **Multimodal audit hygiene:** Never pass `["transcript"]` when auditing instrumental/non-dialogue clips (automated ASR hallucinates text on quiet music). Pass `["frames", "audio"]` only and verify audio with human listening.
+- **Display vs. generator portraits:** Generator receives clean unwatermarked portraits; published web cards/plates display watermarked copies from `vector-film-dashboard`.
+
+---
+
+## 4. Quarto & CSS Gotchas Found on This Page
+
+Keep these in mind when extending `you-everywhere.{css,js}` or reusing these plates in future studies:
+
+1. **Nested `#####`/`######` prose width (`styles/layout.css`):** Quarto nests a `<section>` for every heading level. Originally `styles/layout.css` only centered prose up to depth 3 (`####`), causing `#####` beats inside `#### R1` to stretch across `1000px`. Extended to depths 4 and 5 in `styles/layout.css` (`Rev 0.26`).
+2. **Raw `{=html}` blocks bypass Pandoc `$...$` math:** Inside `.study-meta-grid` and `.study-disclosure`, write `<span class="math inline">\(10\,\text{s}\)</span>` and `<span class="math inline">\(n = 1\)</span>` rather than `$...$`.
+3. **Global `main pre` rule (`styles/base.css`):** `main pre:not(.sourceCode):not([class*="auteur-"])` overrides low-specificity `<pre>` styles. `Prompt used` requires `main .ye-card .ye-used-prompt pre.ye-prompt-pre` to stay borderless and flush.
+4. **`.ye-tabs` scrollbar bug on Windows:** `margin-bottom: -1px` inside `overflow-x: auto` triggers a 1px vertical scrollbar. Keep `box-shadow: inset 0 -1px 0 var(--as-border)` + `overflow-y: hidden; scrollbar-width: none;`.
+5. **Pandoc `<p>` wrapping inside fenced div image plates:** Markdown images inside `.ye-pair-slot`, `.ye-pair-labels`, and `.ye-stack-item` get wrapped in `<p>` tags by Pandoc; keep explicit `> p { margin: 0; height: 100%; line-height: 0; }` resets and transparent `code` rules inside `.ye-stack-tag` and `.ye-pair-labels`.
+6. **Inline status dot collapse:** `.ye-flag-dot` requires `display: inline-block;` so empty spans don't collapse to `0×0`.
+7. **Bootstrap `<aside>` grid override:** Never use bare `<aside>` inside custom CSS grids (use `<div role="region">`). See `docs/layout-and-design.md` Override Contract #6.
+8. **Quarto lightbox `title=` & MathJax:** Quarto copies raw subfigure caption text into the anchor `title="..."` attribute (so `$2.13\,\text{s}$` appears literally as `2.13\,\text{s}` in the popup header), and adding `description="..."` displays a second line below it. Decide per study whether to accept that popup quirk or use plain `2.13 s` inside subfigure captions.
+9. **Windows `quarto preview` rename race (`os error 2`):** Running `quarto render <file>` while `quarto preview` watches the same `.qmd` can collide on `_site/` file rename. Check `_site/` mtime / output before re-running, and sync static CSS/JS edits via `Copy-Item` into `_site/`.
+
+---
+
+## 5. Companion Asset Generation Commands
+
+Full reproducible commands (including `scenedetect`, `ffmpeg` `2 fps` labeled strip, and `20×1` scrubber sprite) live inline inside the study's Appendix (`#sec-appendix-repro`). Store generated `PySceneDetect` CSVs beside the watched source clip (always pass `-o $clipDir`), and pass `fontfile='C\:/Windows/Fonts/consola.ttf'` to `ffmpeg drawtext` on Windows to avoid Fontconfig errors.

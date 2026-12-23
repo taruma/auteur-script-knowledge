@@ -19,6 +19,7 @@ This document is the single source of truth for the **Auteur Script Knowledge Ba
 | **Rail Runtime Behavior** | `styles/sidebar-toggle.html` | `--as-header-h` `ResizeObserver`, `localStorage` collapse state (`as-sidebar-collapsed`, `as-toc-collapsed`), edge collapse/reopen tabs, and contextual `VIEW` controls. |
 | **Shared Study Primitives** | `research/studies/assets/study.css` | Opt-in paper chrome for new studies/essays (`.study-meta-grid`, `.study-disclosure`, `.study-abstract`). Zero charts, KPIs, or JS. |
 | **Legacy Evaluation Study** | `research/studies/assets/eval.css`, `eval-interactive.js` | Scoped strictly to `grocery-run-seedance-eval.qmd` (Okabe–Ito SVG charts, KPI cards, tooltips, moment inspector, lightbox). Keep isolated. |
+| ***You, Everywhere* Study Components** | `research/studies/assets/you-everywhere.css`, `you-everywhere.js` | Scoped strictly to `when-you-stop-writing-the-script.qmd` (borderless Run Card + `Inspect` modal, feature-flagged interactive arithmetic grid, evidence plates). See `docs/you-everywhere-components.md`. |
 
 Do **not** add a `grid:` block back to `_quarto.yml` expecting it to control desktop widths, and do **not** duplicate pixel `max-width` values inside study or component CSS — always reference the CSS custom properties from `styles/layout.css`.
 
@@ -65,6 +66,7 @@ All dimension tokens live in `:root` inside `styles/layout.css`:
 
 - `body.docked #quarto-content.page-columns` uses a 3-track grid:
   `var(--as-left-w) | minmax(0, 1fr) | var(--as-right-w)`.
+- Prose elements (`--as-body-w` / `760px`) are centered cleanly through **5 nested `<section>` levels** (`##` through `######`) so deep run beats (`#####`) never expand to `1000px`.
 - Both hairline vertical dividers and the left-rail tint are painted directly onto `#quarto-content.page-columns` as CSS `background-image` gradients for compositor-speed rendering with zero scroll lag.
 - `navbar.pinned: true` keeps the top bar permanently fixed (never Headroom auto-hide).
 - `styles/sidebar-toggle.html` measures header height with `ResizeObserver` (`--as-header-h`), manages independent collapse state in `localStorage` (`as-sidebar-collapsed`, `as-toc-collapsed`), mounts full-height flush outer-edge close tabs and labeled book-spine reopen rails inside `#quarto-content`, and renders contextual right-rail `VIEW` controls (`as-text-size`, plus bulk `Videos`, `Scripts`, `Format`, `Callouts`, and `as-hide-terms` `Terms` toggles only when matching elements exist on the page).
@@ -107,7 +109,7 @@ Studies under `research/studies/` use a 3-layer split so essays and evaluations 
 
 1. **Global site shell** (`styles/layout.css`, `styles/base.css`): Provides typography, tables, and `.study-outset` / `.study-wide` containers automatically.
 2. **Shared study chrome** (`research/studies/assets/study.css`, opt-in via YAML `include-in-header`): Provides only `.study-meta-grid` (`.study-meta-label`, `.study-meta-val`), `.study-disclosure`, and `.study-abstract` (`.study-abstract-label`).
-3. **Per-study bespoke assets** (opt-in per `.qmd`): Add `assets/<study>.css` (and JS only when needed) strictly for visuals unique to that study. Leave `assets/eval.css` and `assets/eval-interactive.js` isolated for `grocery-run-seedance-eval.qmd`.
+3. **Per-study bespoke assets** (opt-in per `.qmd`): Add `assets/<study>.css` (and JS only when needed) strictly for visuals unique to that study. Leave `assets/eval.css` and `assets/eval-interactive.js` isolated for `grocery-run-seedance-eval.qmd`. For the *You, Everywhere* Run Card, `Inspect` modal, declarative arithmetic grid flags, and evidence plate conventions, see `docs/you-everywhere-components.md`.
 
 See `research/studies/README.md` for copy-paste YAML snippets and chart generation steps.
 
@@ -115,7 +117,7 @@ See `research/studies/README.md` for copy-paste YAML snippets and chart generati
 
 ## 7. Quarto & Browser Override Contract
 
-These five rules in `styles/layout.css` (plus the table alignment reset in `styles/base.css`) deliberately neutralize stock Quarto and browser behavior. Do not remove them without testing desktop + compact + collapsed + dark mode:
+These six rules in `styles/layout.css` (plus the table alignment reset in `styles/base.css`) deliberately neutralize stock Quarto and browser behavior. Do not remove them without testing desktop + compact + collapsed + dark mode:
 
 1. **Sticky sidebar height reset (`#quarto-sidebar`):** Quarto sets `min-height: 100%`, a solid rail background, and `padding-bottom: 5em`, which stretches sticky sidebars behind the navbar when the footer enters view. Neutralized in `styles/layout.css`.
 2. **Outer `.page-columns > *` track override (`.as-edge-*`):** Quarto forces `.page-columns > *` onto `grid-column: body-content-start / body-content-end`. Overridden to `screen-start / screen-end` on `.as-edge-close` / `.as-edge-reopen` so absolute offsets resolve against the full viewport width.
