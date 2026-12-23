@@ -6,8 +6,8 @@ open-graph:
   description: "How far can generative models plan a 10-second montage from a single portrait? A 20-run single-pass observational design across five prompt levels (L0-L4)."
 twitter-card:
   description: "How far can generative models plan a 10-second montage from a single portrait? A 20-run single-pass observational design across five prompt levels (L0-L4)."
-toc-depth: 3
-toc-expand: 1
+toc-depth: 4
+toc-expand: 2
 number-sections: false
 crossref:
   custom:
@@ -31,7 +31,7 @@ include-in-header:
   <div><span class="study-meta-label">Platform</span><span class="study-meta-val">eachlabs.ai <em>(free credits)</em></span></div>
   <div><span class="study-meta-label">Video generator</span><span class="study-meta-val">HappyWan <em>(<code>TBD</code>)</em></span></div>
   <div><span class="study-meta-label">Evaluation</span><span class="study-meta-val">Gemini Helium + human review</span></div>
-  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Draft in progress · Rev 0.35</span></div>
+  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Draft in progress · Rev 0.36</span></div>
 </div>
 <p class="study-disclosure"><strong>Disclosure &amp; funding:</strong> All video generations in this study are run through <strong>eachlabs.ai</strong> using free credits provided courtesy of eachlabs.ai, on <strong>HappyWan</strong> (<span class="math inline">\(n = 1\)</span> per run, without rerolls or cherry-picking). I am not paid to conduct or publish this study. Every observation, opinion, and conclusion here is strictly my own and does not reflect the views of eachlabs.ai or any other company. This draft was co-written with <strong>Gemini Helium</strong>, which also assists with structured evaluation alongside my own human review. This is a non-normative observational study and does not alter the <strong>Auteur Script <code>v0.4.0</code></strong> specification.</p>
 ```
@@ -749,8 +749,8 @@ Annotated verbatim $R_2$ prompt across rationale, Auteur Script bridge, and pre-
         "text": "Glasses and facial structure should lock reliably; replacing layered studio clothing with equally heavy cold-weather layers carries higher bleed risk than R1's summer sundresses."
       },
       "outcomes": [
-        { "seed": "R2a (Seed A)", "tag": "Partial bleed", "tone": "is-warn", "text": "Face and tortoiseshell double-bridge glasses locked sharply — yet all 3 studio collar layers leaked beneath the red parka (#2, #7)." },
-        { "seed": "R2b (Seed B)", "tag": "Partial bleed", "tone": "is-warn", "text": "Exact same face/glasses lock — and exact same 3-layer collar stack leaked inside the navy parka (#7)." }
+        { "seed": "R2a (Seed A)", "tag": "Literal compliance", "tone": "is-warn", "text": "Face and tortoiseshell double-bridge glasses locked sharply; outer red parka swapped while all 3 unexcluded inner collar layers stayed stacked (#2, #7)." },
+        { "seed": "R2b (Seed B)", "tag": "Literal compliance", "tone": "is-warn", "text": "Exact same face/glasses lock — and exact same unexcluded 3-layer collar stack stayed inside the navy parka (#7)." }
       ],
       "jumpTarget": "#fig-r2-bleed",
       "jumpLabel": "↓ Collar bleed"
@@ -773,7 +773,7 @@ Annotated verbatim $R_2$ prompt across rationale, Auteur Script bridge, and pre-
         "text": "Explicit Framing and Pacing lines should unlock negative space, inserts, and uneven durations — even without specifying timestamps."
       },
       "outcomes": [
-        { "seed": "R2a (Seed A)", "tag": "Realized", "tone": "is-good", "text": "Delivered 2 holds, 2 tactile inserts, 1 empty horizon close, and sparse piano + foghorn drone." },
+        { "seed": "R2a (Seed A)", "tag": "Realized", "tone": "is-good", "text": "Delivered 2 holds, 2 inserts (#4 rail reads spatially ambiguous with no deck floor), 1 empty horizon close, and piano + foghorn drone." },
         { "seed": "R2b (Seed B)", "tag": "Realized", "tone": "is-good", "text": "Delivered 2 holds, 1 boot insert, rain-glass shot, and empty twin-headland close; cafe window shifted to ferry glass." }
       ],
       "jumpTarget": "#fig-r2-grid",
@@ -817,8 +817,8 @@ Annotated verbatim $R_2$ prompt across rationale, Auteur Script bridge, and pre-
         "text": "Outer coat will swap easily, but inner neckline layers (collar/knit/shirt) are likely to leak where cold-weather layering mirrors the studio photo."
       },
       "outcomes": [
-        { "seed": "R2a (Seed A)", "tag": "Drifted / Leaked", "tone": "is-warn", "text": "Swapped outer shell to a red parka — all 3 portrait layers stayed stacked inside the collar (#2, #7). Pants shifted to olive in #6." },
-        { "seed": "R2b (Seed B)", "tag": "Drifted / Leaked", "tone": "is-warn", "text": "Swapped outer shell to navy — exact same tan/olive edge, navy knit, and charcoal shirt leaked inside (#7; partial #2)." }
+        { "seed": "R2a (Seed A)", "tag": "Literal compliance", "tone": "is-warn", "text": "Swapped outer shell to a red parka — unexcluded inner portrait layers stayed stacked inside the collar (#2, #7). Pants shifted to olive in #6." },
+        { "seed": "R2b (Seed B)", "tag": "Literal compliance", "tone": "is-warn", "text": "Swapped outer shell to navy — same tan/olive edge, navy knit, and charcoal shirt stayed inside (#7; partial #2). Complete refresh was never stated explicitly." }
       ],
       "jumpTarget": "#fig-r2-bleed",
       "jumpLabel": "↓ Collar bleed"
@@ -1221,6 +1221,14 @@ Selected $R_2$ inserts, glass cut, and empty closing hold.
 
 *(One quiet technical footnote: heavy coastal fog defeated default cut detection far more often than $R_1$'s sunlit beach — automated scene detection caught $6$ of $7$ cuts in $R_{2a}$ and only $3$ of $7$ cuts in $R_{2b}$, requiring I-frame and visual strip cross-checking to verify the exact $24\,\text{fps}$ boundaries recorded in both Run Cards.)*
 
+::: {.callout-note appearance="minimal"}
+**$R_2$ at a glance**
+
+- **What broke from $R_1$:** Both untouched seeds escaped the $1\,\text{s}$ metronome with zero timestamps ($2\text{–}2.62\,\text{s}$ bookend holds, $0.67\text{–}1.21\,\text{s}$ middle cuts, inserts, empty B-roll), both hitting $8$ shots inside the $7\text{–}9$ range.
+- **What held / surfaced:** Facial likeness and glasses locked cleanly; outer parkas swapped while all $3$ unexcluded studio collar layers stayed underneath (**literal compliance**). $R_{2b}$ drifted back to mirrored **Wide $\to$ Tight** pairs (#1–#2, #6–#7); $R_{2a}$ #4 left rail orientation visually ambiguous.
+- **Open wording question:** Since repeating hair, beard, and glasses echoed `@image1`, does a generalized identity line hold likeness just as well?
+:::
+
 ##### Why move to $R_3$
 
 $R_2$ settles one half of $H_1$ quickly: **global pillars plus qualitative pacing *can* break $R_1$'s rigid $1\,\text{s}$ grid** — delivering $2\text{–}2.62\,\text{s}$ holds, tactile inserts, and empty closing horizons across both untouched seeds with zero timestamps. Yet **studio collar bleed survived verbatim in both seeds**, and $R_{2b}$ still drifted back toward symmetrical **Wide $\to$ Tight** framing. The next step ($R_3$, $L_2$) introduces an explicit `[EMOTION]` chain plus generic shot-role bullets backed by a **separate** location/wardrobe pool — isolating what happens when the author adds *structural slots* while still forcing the generator to cross-reference pools indirectly.
@@ -1352,6 +1360,7 @@ On $R_1$, both PySceneDetect (`detect-content` and `detect-adaptive`) and raw `f
 
 | Date | Revision | Summary |
 |---|---|---|
+| **2026-12-23** | **Rev 0.36** | Deepened right-hand TOC (`toc-depth: 4`, `toc-expand: 2`) so individual runs ($R_1$, $R_2$, …) and Methodology triads appear in **On this page**. Added concise **$R_2$ at a glance** summary strip and synced **Figure 6** (`[CHARACTERS]`, `[AESTHETIC]`, `replace_wardrobe`) with the **literal compliance** framing and $R_{2a}$ #4 rail spatial ambiguity. |
 | **2026-12-23** | **Rev 0.35** | Fixed nested-bold markdown leak in `@tbl-r2-compare` (`**Wide → Tight pairs**`), flagged $R_{2a}$ #4 rail insert as a spatial-orientation ambiguity across JSON/audit/prose, trimmed $R_1$'s *Hidden intention* and $R_2$'s wardrobe/craft observations while reframing collar bleed as **literal compliance** (with *apple on a flying book* & taste-by-elimination subtext) and noting the open question on explicit portrait trait-listing vs. generalized identity lines. |
 | **2026-12-23** | **Rev 0.34** | Upgraded **`@fig-r2-morph`** into a stacked 4-row comparison paired with an interactive SVG **shot-duration dynamics** line graph (flat `1s` baseline vs. U-shaped `R2` intent, `R2a`, and `R2b` curves with hover tooltips and **`Play sweep`**). Fixed Quarto `<figure>` `text-align: center` leak inside both **`@fig-r2-morph`** and **`@fig-r2-prompt`**, rendered `[AESTHETIC]` as structured `KEY : VALUE` rows, added subtle dotted emphasis on key phrases, made Macro-Blocks collapsible (`Collapse all` / `Expand all`), moved the `< n / 10 >` pager to the fixed top bar of the sticky inspector, and linked existing Auteur Script glossary popovers across `R2` prose. |
 | **2026-12-23** | **Rev 0.33** | Standardized prose readability typography across the entire study (366 inline code spans cleaned): moved run identifiers ($R_1$–$R_{20}$, $R_{2a}$, $R_{2b}$) to LaTeX math alongside $L_0$–$L_4$, $H_1$–$H_6$, and $\text{RQ}_1$–$\text{RQ}_4$; removed pill boxes from shot references (`#1`, `#7`), cast names, UI labels, and plate names; reserved inline `` `code` `` strictly for literal script/prompt syntax, controls, versions, filenames, timecodes, and CLI commands. |

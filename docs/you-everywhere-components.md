@@ -2,7 +2,7 @@
 
 This internal maintainer document is the single source of truth for the bespoke components, configuration flags, layout conventions, and Quarto gotchas used in `research/studies/when-you-stop-writing-the-script.qmd` (`assets/you-everywhere.css` + `assets/you-everywhere.js`).
 
-> **Scope note:** This is an internal maintainer guide (alongside `docs/layout-and-design.md` and `docs/auteur-card-guide.md`), outside `_quarto.yml`'s public site build. The study itself is currently a **draft in progress** (`Rev 0.35`) — not yet wired into `_quarto.yml`, `research/overview.qmd`, or `CHANGELOG.md` — and does not alter **Auteur Script `v0.4.0`** or **Website `v1.1.0`**.
+> **Scope note:** This is an internal maintainer guide (alongside `docs/layout-and-design.md` and `docs/auteur-card-guide.md`), outside `_quarto.yml`'s public site build. The study itself is currently a **draft in progress** (`Rev 0.36`) — not yet wired into `_quarto.yml`, `research/overview.qmd`, or `CHANGELOG.md` — and does not alter **Auteur Script `v0.4.0`** or **Website `v1.1.0`**.
 
 ---
 
