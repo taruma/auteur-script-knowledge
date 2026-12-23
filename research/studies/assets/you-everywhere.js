@@ -3071,4 +3071,519 @@
   }
 
   document.querySelectorAll('[data-ye-grid-pair]').forEach(mountPairedGrid);
+
+  /* =========================================================================
+   * Animated "Grid → Curve" Pacing Morph ([data-ye-morph])
+   * Reads adjacent <script type="application/json" data-ye-morph-data="...">
+   * and pulls actual durations straight from runs[id] so numbers stay synced.
+   * ========================================================================= */
+  function mountPacingMorph(el) {
+    const key = el.dataset.yeMorph;
+    const cfgEl = document.querySelector(`script[type="application/json"][data-ye-morph-data="${key}"]`);
+    if (!cfgEl) return;
+    let cfg;
+    try {
+      cfg = JSON.parse(cfgEl.textContent || '{}');
+    } catch (err) {
+      console.error('Failed to parse pacing morph JSON:', key, err);
+      return;
+    }
+
+    const total = Number(cfg.duration) || 10;
+    const states = Array.isArray(cfg.states) ? cfg.states : [];
+    if (!states.length) return;
+
+    // Resolve state bars (either inline conceptual bars or pulled from runs[runId])
+    const resolveBars = (st) => {
+      if (st.runId && runs[st.runId]) {
+        const d = runs[st.runId];
+        const roles = d.timeline?.roles || [];
+        return d.shots.map((s, i) => {
+          const role = roles[i] || '';
+          const dur = Math.max(0.2, s.end - s.start);
+          const isHold = /hold/i.test(role) || dur >= 1.9;
+          const isEmpty = /empty/i.test(role);
+          return {
+            start: s.start,
+            end: Math.min(total, s.end),
+            label: `#${s.n}`,
+            sub: `${s.size} · ${fmtDur(dur)}`,
+            color: segColor(s.pair || 1),
+            height: isHold ? 100 : isEmpty ? 94 : Math.max(38, Math.min(78, 34 + dur * 30)),
+            isHold,
+            isEmpty,
+            tight: dur < 1.0,
+          };
+        });
+      }
+      return (st.bars || []).map((b) => ({
+        start: b.start,
+        end: b.end,
+        label: b.label || '',
+        sub: b.sub || '',
+        color: b.color || 'var(--as-ink)',
+        height: Number(b.height) || 54,
+        isHold: Boolean(b.isHold),
+        isEmpty: Boolean(b.isEmpty),
+        tight: (b.end - b.start) < 0.92,
+      }));
+    };
+
+    const MAX_BARS = Math.max(10, ...states.map((st) => resolveBars(st).length));
+    let activeIdx = 0;
+    let morphTimer = null;
+    let hasMorphed = false;
+
+    const rulerTicks = [];
+    for (let t = 0; t <= total; t += 1) {
+      const cls = t === 0 ? ' is-start' : t === total ? ' is-end' : '';
+      rulerTicks.push(`<span class="ye-morph-tick${cls}" style="left:${(t / total) * 100}%">${t}s</span>`);
+    }
+
+    el.innerHTML = `
+      <div class="ye-morph-head">
+        <div class="ye-morph-tabs" role="tablist" aria-label="Pacing state">
+          ${states.map((st, i) => `<button type="button" class="ye-morph-tab" role="tab" data-m-tab="${i}">${esc(st.label)}</button>`).join('')}
+        </div>
+        <div class="ye-morph-actions">
+          <button type="button" class="ye-morph-play" data-m-play aria-label="Animate transition from even grid to qualitative arch">
+            ${ICON.play}<span data-m-play-lbl>Play morph</span>
+          </button>
+        </div>
+      </div>
+      <div class="ye-morph-stage">
+        <div class="ye-morph-ruler" aria-hidden="true">${rulerTicks.join('')}</div>
+        <div class="ye-morph-track" data-m-track>
+          ${Array.from({ length: MAX_BARS }, (_, i) => `
+            <div class="ye-morph-bar is-hidden" data-m-bar="${i}">
+              <span class="ye-morph-bar-lbl"></span>
+              <span class="ye-morph-bar-sub"></span>
+            </div>
+          `).join('')}
+        </div>
+        <div class="ye-morph-guide" data-m-guide></div>
+      </div>
+      <div class="ye-morph-foot">
+        <span class="ye-morph-note" data-m-note></span>
+        <div style="display:inline-flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+          <span class="ye-morph-stat" data-m-stat></span>
+          <button type="button" class="ye-morph-jump" data-m-jump hidden></button>
+        </div>
+      </div>
+    `;
+
+    const barEls = Array.from(el.querySelectorAll('[data-m-bar]'));
+    const tabEls = Array.from(el.querySelectorAll('[data-m-tab]'));
+    const guideEl = el.querySelector('[data-m-guide]');
+    const noteEl = el.querySelector('[data-m-note]');
+    const statEl = el.querySelector('[data-m-stat]');
+    const jumpEl = el.querySelector('[data-m-jump]');
+    const playBtn = el.querySelector('[data-m-play]');
+    const playLbl = el.querySelector('[data-m-play-lbl]');
+
+    const applyState = (idx) => {
+      activeIdx = Math.max(0, Math.min(states.length - 1, idx));
+      const st = states[activeIdx];
+      const bars = resolveBars(st);
+
+      tabEls.forEach((tb, i) => {
+        const on = i === activeIdx;
+        tb.classList.toggle('is-active', on);
+        tb.setAttribute('aria-selected', String(on));
+      });
+
+      const gapPct = 0.35;
+      barEls.forEach((bEl, i) => {
+        const b = bars[i];
+        if (!b) {
+          bEl.classList.add('is-hidden');
+          bEl.style.left = '98%';
+          bEl.style.width = '1%';
+          bEl.style.height = '18%';
+          return;
+        }
+        const leftPct = (b.start / total) * 100;
+        const rawW = ((b.end - b.start) / total) * 100;
+        const widthPct = Math.max(1.2, rawW - gapPct);
+        bEl.classList.remove('is-hidden');
+        bEl.classList.toggle('is-hold', Boolean(b.isHold));
+        bEl.classList.toggle('is-empty', Boolean(b.isEmpty));
+        bEl.classList.toggle('is-tight', Boolean(b.tight));
+        bEl.style.setProperty('--ye-bar-c', b.color);
+        bEl.style.left = `${leftPct.toFixed(3)}%`;
+        bEl.style.width = `${widthPct.toFixed(3)}%`;
+        bEl.style.height = `${Math.max(22, Math.min(100, b.height)).toFixed(1)}%`;
+        bEl.querySelector('.ye-morph-bar-lbl').textContent = b.label;
+        bEl.querySelector('.ye-morph-bar-sub').textContent = b.sub;
+        bEl.title = `${b.label}${b.sub ? ` · ${b.sub}` : ''}`;
+      });
+
+      if (guideEl) {
+        guideEl.innerHTML = (st.zones || [])
+          .map((z) => `<div class="ye-morph-zone" style="flex:${z.span} 1 0">${z.html}</div>`)
+          .join('');
+      }
+      if (noteEl) noteEl.innerHTML = st.note || '';
+      if (statEl) statEl.textContent = st.stat || '';
+      if (jumpEl) {
+        if (st.jumpTarget && st.jumpLabel) {
+          jumpEl.hidden = false;
+          jumpEl.textContent = st.jumpLabel;
+          jumpEl.dataset.target = st.jumpTarget;
+          jumpEl.dataset.pairTab = st.jumpPairTab || '';
+          jumpEl.dataset.pairId = st.jumpPairId || '';
+        } else {
+          jumpEl.hidden = true;
+        }
+      }
+    };
+
+    const stopAuto = () => {
+      if (morphTimer) {
+        clearTimeout(morphTimer);
+        morphTimer = null;
+      }
+      playBtn?.classList.remove('is-running');
+      if (playLbl) playLbl.textContent = hasMorphed ? 'Replay morph' : 'Play morph';
+    };
+
+    tabEls.forEach((tb) => {
+      tb.addEventListener('click', () => {
+        stopAuto();
+        applyState(Number(tb.dataset.mTab));
+      });
+    });
+
+    playBtn?.addEventListener('click', () => {
+      stopAuto();
+      playBtn.classList.add('is-running');
+      if (playLbl) playLbl.textContent = 'Morphing…';
+      applyState(0);
+      morphTimer = setTimeout(() => {
+        applyState(1);
+        hasMorphed = true;
+        morphTimer = setTimeout(stopAuto, 820);
+      }, 360);
+    });
+
+    jumpEl?.addEventListener('click', () => {
+      const target = document.querySelector(jumpEl.dataset.target || '');
+      if (jumpEl.dataset.pairId) {
+        pairApis.get(jumpEl.dataset.pairId)?.showAndSeek(jumpEl.dataset.pairId, 0);
+        return;
+      }
+      target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    applyState(0);
+  }
+
+  document.querySelectorAll('[data-ye-morph]').forEach(mountPacingMorph);
+
+  /* =========================================================================
+   * Interactive Prompt Dissector ([data-ye-dissector])
+   * Pulls the exact verbatim prompt from runs[sourceRunId] (zero duplication),
+   * highlights pillars + key cues, and switches across 3 lenses:
+   *   Why written | Auteur bridge | Guess -> Result (spoiler-safe default)
+   * ========================================================================= */
+  function mountPromptDissector(el) {
+    const key = el.dataset.yeDissector;
+    const cfgEl = document.querySelector(`script[type="application/json"][data-ye-dissector-data="${key}"]`);
+    if (!cfgEl) return;
+    let cfg;
+    try {
+      cfg = JSON.parse(cfgEl.textContent || '{}');
+    } catch (err) {
+      console.error('Failed to parse prompt dissector JSON:', key, err);
+      return;
+    }
+
+    const srcRun = runs[cfg.sourceRunId];
+    const rawPrompt = srcRun?.prompts?.[0]?.text || '';
+    if (!rawPrompt) return;
+
+    const blocks = Array.isArray(cfg.blocks) ? cfg.blocks : [];
+    const cues = Array.isArray(cfg.cues) ? cfg.cues : [];
+
+    // Parse verbatim prompt into [TAG] sections preserving exact wording
+    const parsedBlocks = [];
+    const tagRe = /^\[([A-Z]+)\]\s*\n?/gm;
+    const matches = Array.from(rawPrompt.matchAll(tagRe));
+    matches.forEach((m, i) => {
+      const tag = `[${m[1]}]`;
+      const start = m.index + m[0].length;
+      const end = i + 1 < matches.length ? matches[i + 1].index : rawPrompt.length;
+      const body = rawPrompt.slice(start, end).trimEnd();
+      const meta = blocks.find((b) => b.tag === tag) || { id: tag.toLowerCase(), tag, title: tag };
+      parsedBlocks.push({ ...meta, body });
+    });
+
+    // Build flat ordered navigation list (blocks + their inline cues in order)
+    const items = [];
+    const itemMap = new Map();
+    parsedBlocks.forEach((b) => {
+      const entry = { kind: 'block', id: b.id, blockId: b.id, data: b };
+      items.push(entry);
+      itemMap.set(b.id, entry);
+      cues.filter((c) => c.blockId === b.id).forEach((c) => {
+        const cEntry = { kind: 'cue', id: c.id, blockId: b.id, data: c };
+        items.push(cEntry);
+        itemMap.set(c.id, cEntry);
+      });
+    });
+
+    let activeLens = 'why'; // 'why' | 'auteur' | 'guess'
+    let revealed = false; // spoiler-safe default for Guess -> Result
+    let activeId = cfg.defaultItem || items[0]?.id || '';
+
+    const bridgeChipClass = (status) => {
+      const s = String(status || '').toLowerCase();
+      if (s.includes('kept')) return 'is-kept';
+      if (s.includes('split') || s.includes('new')) return 'is-new';
+      if (s.includes('expand')) return 'is-expanded';
+      return 'is-flattened';
+    };
+
+    const renderHighlightedText = (block) => {
+      const bCues = cues.filter((c) => c.blockId === block.id && c.match && block.body.includes(c.match));
+      if (!bCues.length) return esc(block.body);
+      const ranges = bCues
+        .map((c) => ({ cue: c, start: block.body.indexOf(c.match), end: block.body.indexOf(c.match) + c.match.length }))
+        .sort((a, b) => a.start - b.start);
+
+      let out = '';
+      let cursor = 0;
+      ranges.forEach((r) => {
+        if (r.start < cursor) return;
+        out += esc(block.body.slice(cursor, r.start));
+        out += `<button type="button" class="ye-dis-cue" data-dis-cue="${esc(r.cue.id)}" title="${esc(r.cue.shortLabel || r.cue.title)}">${esc(r.cue.match)}</button>`;
+        cursor = r.end;
+      });
+      out += esc(block.body.slice(cursor));
+      return out;
+    };
+
+    el.innerHTML = `
+      <div class="ye-dis-head">
+        <div class="ye-dis-title-group">
+          <span class="ye-badge-id">${esc(cfg.idLabel || key)}</span>
+          <span class="ye-badge-lvl">${esc(cfg.levelLabel || '')}</span>
+          <span class="ye-dis-title">${esc(cfg.title || 'Verbatim Prompt Anatomy')}</span>
+          <span class="ye-dis-hint">Click any pillar or underlined cue</span>
+        </div>
+        <div class="ye-dis-lenses" role="tablist" aria-label="Inspector lens">
+          <button type="button" class="ye-dis-lens-btn" role="tab" data-dis-lens="why">Why written</button>
+          <button type="button" class="ye-dis-lens-btn" role="tab" data-dis-lens="auteur">Auteur bridge</button>
+          <button type="button" class="ye-dis-lens-btn" role="tab" data-dis-lens="guess">Guess → Result</button>
+        </div>
+      </div>
+      <div class="ye-dis-body">
+        <div class="ye-dis-prompt-col">
+          ${parsedBlocks.map((b) => `
+            <div class="ye-dis-block" data-dis-block-wrap="${esc(b.id)}">
+              <button type="button" class="ye-dis-block-head" data-dis-block="${esc(b.id)}">
+                <span class="ye-dis-block-tag">${esc(b.tag)}</span>
+                <span class="ye-dis-bridge-chip ${bridgeChipClass(b.bridge?.status)}" data-dis-chip hidden>${esc(b.bridge?.status || '')}</span>
+              </button>
+              <div class="ye-dis-block-text">${renderHighlightedText(b)}</div>
+            </div>
+          `).join('')}
+          <div class="ye-dis-prompt-foot">
+            <span>Exact verbatim text sent to the generator (${parsedBlocks.length} pillars · ${cues.length} annotated cues).</span>
+            <button type="button" class="ye-btn" data-dis-copy>${ICON.copy}<span>Copy prompt</span></button>
+          </div>
+        </div>
+        <div class="ye-dis-inspector" data-dis-inspector></div>
+      </div>
+    `;
+
+    const inspEl = el.querySelector('[data-dis-inspector]');
+    const lensBtns = Array.from(el.querySelectorAll('[data-dis-lens]'));
+    const copyBtn = el.querySelector('[data-dis-copy]');
+
+    const renderRangeDial = (dial) => {
+      if (!dial) return '';
+      const vals = dial.values || [7, 8, 9];
+      const caps = dial.caps || ['Floor', 'Middle', 'Ceiling'];
+      const hits = dial.hits || {};
+      return `
+        <div class="ye-dis-range-dial">
+          <span class="ye-dis-guess-label">${esc(revealed ? (dial.revealedLabel || 'Where both seeds landed') : (dial.guessLabel || 'Open range — floor, middle, or ceiling?'))}</span>
+          <div class="ye-dis-range-track">
+            ${vals.map((v, i) => {
+              const hitList = revealed ? (hits[String(v)] || []) : [];
+              const isHit = hitList.length > 0;
+              return `
+                <div class="ye-dis-range-slot${isHit ? ' is-hit' : ''}">
+                  <span class="ye-dis-range-num">${esc(v)}</span>
+                  <span class="ye-dis-range-cap">${esc(caps[i] || '')}</span>
+                  <div class="ye-dis-range-dots">${hitList.map((h) => `<span class="ye-dis-range-pill">${esc(h)}</span>`).join('')}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    };
+
+    const renderInspector = () => {
+      const entry = itemMap.get(activeId) || items[0];
+      if (!entry || !inspEl) return;
+      const d = entry.data;
+      const parentBlock = parsedBlocks.find((b) => b.id === entry.blockId);
+      const posIdx = items.findIndex((it) => it.id === entry.id);
+
+      // Update active states in prompt column & lens tabs
+      lensBtns.forEach((btn) => {
+        const on = btn.dataset.disLens === activeLens;
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-selected', String(on));
+      });
+      el.querySelectorAll('[data-dis-chip]').forEach((chip) => {
+        chip.hidden = activeLens !== 'auteur';
+      });
+      el.querySelectorAll('[data-dis-block-wrap]').forEach((w) => {
+        const bid = w.dataset.disBlockWrap;
+        w.classList.toggle('is-block-active', entry.kind === 'block' && entry.id === bid);
+        w.classList.toggle('has-cue-active', entry.kind === 'cue' && entry.blockId === bid);
+      });
+      el.querySelectorAll('[data-dis-cue]').forEach((btn) => {
+        btn.classList.toggle('is-active', entry.kind === 'cue' && entry.id === btn.dataset.disCue);
+      });
+
+      const kickerText = entry.kind === 'block'
+        ? `${d.tag} pillar`
+        : `${parentBlock?.tag || ''} · Key cue`;
+
+      let lensBodyHTML = '';
+      if (activeLens === 'why') {
+        lensBodyHTML = `
+          <div class="ye-dis-insp-title">${esc(d.title || d.tag)}</div>
+          <p class="ye-dis-insp-copy">${d.why || ''}</p>
+          ${d.vsR1 ? `<p class="ye-dis-insp-sub"><strong>Compared to R1:</strong> ${d.vsR1}</p>` : ''}
+        `;
+      } else if (activeLens === 'auteur') {
+        const br = d.bridge || parentBlock?.bridge || {};
+        lensBodyHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-top:0.1rem;">
+            <div class="ye-dis-insp-title" style="margin:0;">${esc(d.title || d.tag)}</div>
+            ${br.status ? `<span class="ye-dis-bridge-chip ${bridgeChipClass(br.status)}">${esc(br.status)}</span>` : ''}
+          </div>
+          <div class="ye-dis-bridge-box">
+            <div class="ye-dis-bridge-row"><span class="ye-dis-bridge-lbl">Auteur v0.4.0</span><span>${br.auteur || ''}</span></div>
+            <div class="ye-dis-bridge-row"><span class="ye-dis-bridge-lbl">R2 (L₁)</span><span>${br.r2 || ''}</span></div>
+          </div>
+          ${br.note ? `<p class="ye-dis-insp-copy">${br.note}</p>` : ''}
+          ${br.docHref ? `<p class="ye-dis-insp-sub"><a href="${esc(br.docHref)}">Read ${esc(br.docLabel || 'canonical reference')} →</a></p>` : ''}
+          ${cfg.stillAbsent ? `<div class="ye-dis-absent"><strong>Still absent at L₁:</strong> ${cfg.stillAbsent}</div>` : ''}
+        `;
+      } else {
+        const g = d.guess || {};
+        const outcomes = Array.isArray(d.outcomes) ? d.outcomes : [];
+        lensBodyHTML = `
+          <div class="ye-dis-insp-title">${esc(d.title || d.tag)}</div>
+          <div class="ye-dis-reveal-bar" role="group" aria-label="Prediction visibility">
+            <button type="button" class="ye-dis-reveal-btn${!revealed ? ' is-active' : ''}" data-dis-rev="0">Pre-run guess</button>
+            <button type="button" class="ye-dis-reveal-btn${revealed ? ' is-active' : ''}" data-dis-rev="1">Reveal R2a / R2b</button>
+          </div>
+          ${d.rangeDial ? renderRangeDial(d.rangeDial) : ''}
+          ${!revealed
+            ? `<div class="ye-dis-guess-box"><span class="ye-dis-guess-label">Educated guess before generation</span>${g.text || 'Predict what changes relative to R1 before watching the clips.'}</div>`
+            : `<div class="ye-dis-outcomes">${outcomes.map((o) => `
+                <div class="ye-dis-outcome-row ${esc(o.tone || '')}">
+                  <div class="ye-dis-outcome-head"><span>${esc(o.seed)}</span><span class="ye-dis-outcome-tag">${esc(o.tag || '')}</span></div>
+                  <div>${o.text || ''}</div>
+                </div>
+              `).join('')}</div>`
+          }
+        `;
+      }
+
+      const cuePillsHTML = cues.length
+        ? `<div class="ye-dis-cues-bar">${cues.map((c) => `<button type="button" class="ye-dis-cue-pill${entry.id === c.id ? ' is-active' : ''}" data-dis-pill="${esc(c.id)}">${esc(c.shortLabel || c.title)}</button>`).join('')}</div>`
+        : '';
+
+      const jumpHTML = (revealed || activeLens !== 'guess') && d.jumpTarget
+        ? `<button type="button" class="ye-grid-jump" data-dis-jump>${esc(d.jumpLabel || 'Jump to evidence')}</button>`
+        : '<span></span>';
+
+      inspEl.innerHTML = `
+        <div class="ye-dis-insp-fade">
+          <div class="ye-dis-kicker-row">
+            <span class="ye-dis-kicker">${esc(kickerText)}</span>
+          </div>
+          ${lensBodyHTML}
+        </div>
+        ${cuePillsHTML}
+        <div class="ye-dis-insp-foot">
+          ${jumpHTML}
+          <div class="ye-dis-pager">
+            <button type="button" class="ye-dis-pager-btn" data-dis-prev aria-label="Previous note">←</button>
+            <span>${posIdx + 1} / ${items.length}</span>
+            <button type="button" class="ye-dis-pager-btn" data-dis-next aria-label="Next note">→</button>
+          </div>
+        </div>
+      `;
+
+      inspEl.querySelectorAll('[data-dis-rev]').forEach((rb) => {
+        rb.addEventListener('click', () => {
+          revealed = rb.dataset.disRev === '1';
+          renderInspector();
+        });
+      });
+      inspEl.querySelectorAll('[data-dis-pill]').forEach((pb) => {
+        pb.addEventListener('click', () => {
+          activeId = pb.dataset.disPill;
+          renderInspector();
+        });
+      });
+      inspEl.querySelector('[data-dis-prev]')?.addEventListener('click', () => {
+        const nextIdx = (posIdx - 1 + items.length) % items.length;
+        activeId = items[nextIdx].id;
+        renderInspector();
+      });
+      inspEl.querySelector('[data-dis-next]')?.addEventListener('click', () => {
+        const nextIdx = (posIdx + 1) % items.length;
+        activeId = items[nextIdx].id;
+        renderInspector();
+      });
+      inspEl.querySelector('[data-dis-jump]')?.addEventListener('click', () => {
+        const target = document.querySelector(d.jumpTarget);
+        target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    };
+
+    lensBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeLens = btn.dataset.disLens;
+        renderInspector();
+      });
+    });
+
+    el.querySelectorAll('[data-dis-block]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeId = btn.dataset.disBlock;
+        renderInspector();
+      });
+    });
+
+    el.querySelectorAll('[data-dis-cue]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        activeId = btn.dataset.disCue;
+        renderInspector();
+      });
+    });
+
+    copyBtn?.addEventListener('click', () => {
+      navigator.clipboard?.writeText(rawPrompt).then(() => {
+        copyBtn.innerHTML = `${ICON.check}<span>Copied</span>`;
+        setTimeout(() => { copyBtn.innerHTML = `${ICON.copy}<span>Copy prompt</span>`; }, 1500);
+      }).catch(() => {});
+    });
+
+    renderInspector();
+  }
+
+  document.querySelectorAll('[data-ye-dissector]').forEach(mountPromptDissector);
 })();

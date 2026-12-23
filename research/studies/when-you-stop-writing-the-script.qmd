@@ -31,7 +31,7 @@ include-in-header:
   <div><span class="study-meta-label">Platform</span><span class="study-meta-val">eachlabs.ai <em>(free credits)</em></span></div>
   <div><span class="study-meta-label">Video generator</span><span class="study-meta-val">HappyWan <em>(<code>TBD</code>)</em></span></div>
   <div><span class="study-meta-label">Evaluation</span><span class="study-meta-val">Gemini Helium + human review</span></div>
-  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Draft in progress · Rev 0.28</span></div>
+  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Draft in progress · Rev 0.32</span></div>
 </div>
 <p class="study-disclosure"><strong>Disclosure &amp; funding:</strong> All video generations in this study are run through <strong>eachlabs.ai</strong> using free credits provided courtesy of eachlabs.ai, on <strong>HappyWan</strong> (<span class="math inline">\(n = 1\)</span> per run, without rerolls or cherry-picking). I am not paid to conduct or publish this study. Every observation, opinion, and conclusion here is strictly my own and does not reflect the views of eachlabs.ai or any other company. This draft was co-written with <strong>Gemini Helium</strong>, which also assists with structured evaluation alongside my own human review. This is a non-normative observational study and does not alter the <strong>Auteur Script <code>v0.4.0</code></strong> specification.</p>
 ```
@@ -574,7 +574,349 @@ That leaves a crisp reason to step up to `R2` — *not* because `R1` failed, but
 
 #### `R2` — Norwegian Fjord Ferry & Fog ($L_1$, global pillars) {#sec-r2}
 
-Moving up from `R1`'s single paragraph, `R2` wraps a completely different world — a foggy morning crossing along a Norwegian fjord — in the four $L_1$ global pillars (`[INTENT]`, `[CHARACTERS]`, nine-field `[AESTHETIC]`, and a single-paragraph `[EXECUTION]` micro-arc). Still absent are shot-list bullets, `[EMOTION]` chains, separate pools, timestamps, and aspect-ratio numbers. The prompt explicitly names an *asymmetrical* tempo — an extended opening hold, a brisk middle cluster, and an unhurried final exhale — across $7\text{–}9$ shots and $4$ setting archetypes.
+`R1` showed what a single paragraph can already hold — likeness, wardrobe swap, and musical mood — yet its timing fell flat into ten identical $1\,\text{s}$ cuts and five repeating **Wide $\to$ Tight** pairs. Rather than jumping straight to stopwatch timestamps or a written shot list, `R2` tests a gentler shift on a completely different world (a foggy morning ferry crossing along a Norwegian fjord): **can naming *where* to hold and *where* to accelerate bend that flat metronome?**
+
+To picture that shift before inspecting the prompt itself, press **Play morph** inside @fig-r2-morph. It starts on `R1`'s rigid $10 \times 1\,\text{s}$ grid and reshapes it into `R2`'s qualitative intent — an extended opening hold, a brisk middle cluster, and an unhurried final exhale — written entirely in words with **zero timestamps**. Once you are ready to compare the guess against footage, the **`Actual A`** and **`Actual B`** tabs snap those bars directly onto both generated seeds.
+
+::: {.study-outset}
+::: {#fig-r2-morph}
+```{=html}
+<div class="ye-morph"
+     data-ye-morph="R2"
+     role="region"
+     aria-label="Animated pacing shift from R1 uniform 1-second grid to R2 qualitative arch and actual R2a/R2b cut widths"></div>
+```
+
+`R1` uniform grid morphed into `R2` qualitative pacing intent.
+:::
+
+<script type="application/json" data-ye-morph-data="R2">
+{
+  "duration": 10,
+  "states": [
+    {
+      "label": "R1 grid",
+      "bars": [
+        { "start": 0, "end": 1, "label": "#1", "sub": "1s", "color": "var(--as-muted)", "height": 48 },
+        { "start": 1, "end": 2, "label": "#2", "sub": "1s", "color": "var(--as-muted)", "height": 48 },
+        { "start": 2, "end": 3, "label": "#3", "sub": "1s", "color": "var(--as-muted)", "height": 48 },
+        { "start": 3, "end": 4, "label": "#4", "sub": "1s", "color": "var(--as-muted)", "height": 48 },
+        { "start": 4, "end": 5, "label": "#5", "sub": "1s", "color": "var(--as-muted)", "height": 48 },
+        { "start": 5, "end": 6, "label": "#6", "sub": "1s", "color": "var(--as-muted)", "height": 48 },
+        { "start": 6, "end": 7, "label": "#7", "sub": "1s", "color": "var(--as-muted)", "height": 48 },
+        { "start": 7, "end": 8, "label": "#8", "sub": "1s", "color": "var(--as-muted)", "height": 48 },
+        { "start": 8, "end": 9, "label": "#9", "sub": "1s", "color": "var(--as-muted)", "height": 48 },
+        { "start": 9, "end": 10, "label": "#10", "sub": "1s", "color": "var(--as-muted)", "height": 48 }
+      ],
+      "zones": [
+        { "span": 10, "html": "<strong>Even 1s metronome</strong> · 10 equal cuts · 0 holds" }
+      ],
+      "note": "<strong>R1 baseline:</strong> bare shot count (10) across 10s defaults to uniform 1s slices.",
+      "stat": "0 timestamps · 10 shots"
+    },
+    {
+      "label": "R2 intent",
+      "bars": [
+        { "start": 0, "end": 2.4, "label": "Hold", "sub": "anchor", "color": "var(--ye-p1)", "height": 98, "isHold": true },
+        { "start": 2.4, "end": 3.25, "label": "·", "sub": "fast", "color": "var(--ye-p2)", "height": 44 },
+        { "start": 3.25, "end": 4.05, "label": "·", "sub": "fast", "color": "var(--ye-p2)", "height": 34 },
+        { "start": 4.05, "end": 4.85, "label": "·", "sub": "fast", "color": "var(--ye-p3)", "height": 38 },
+        { "start": 4.85, "end": 5.75, "label": "·", "sub": "fast", "color": "var(--ye-p3)", "height": 46 },
+        { "start": 5.75, "end": 6.6, "label": "·", "sub": "fast", "color": "var(--ye-p4)", "height": 40 },
+        { "start": 6.6, "end": 7.5, "label": "·", "sub": "fast", "color": "var(--ye-p4)", "height": 48 },
+        { "start": 7.5, "end": 10.0, "label": "Exhale", "sub": "stillness", "color": "var(--ye-p5)", "height": 96, "isHold": true, "isEmpty": true }
+      ],
+      "zones": [
+        { "span": 2.4, "html": "<strong>Extended hold</strong>" },
+        { "span": 5.1, "html": "Brief kinetic middle (no timestamps)" },
+        { "span": 2.5, "html": "<strong>Unhurried stillness</strong>" }
+      ],
+      "note": "<strong>R2 intent:</strong> pacing described as a qualitative curve — never seconds or timecodes.",
+      "stat": "0 timestamps · 7–9 asked"
+    },
+    {
+      "label": "Actual A",
+      "runId": "R2a",
+      "zones": [
+        { "span": 2.42, "html": "<strong>2.42s hold</strong>" },
+        { "span": 5.0, "html": "6 quick cuts (0.71–1.04s)" },
+        { "span": 2.62, "html": "<strong>2.62s empty</strong>" }
+      ],
+      "note": "<strong>R2a (Seed A):</strong> breaks R1's 1s grid cleanly with two tactile inserts and a 2.62s empty hold.",
+      "stat": "8 shots · 0.71–2.62s",
+      "jumpTarget": "#med-r2-card",
+      "jumpPairId": "R2a",
+      "jumpLabel": "↑ Media 2 (Seed A)"
+    },
+    {
+      "label": "Actual B",
+      "runId": "R2b",
+      "zones": [
+        { "span": 2.21, "html": "<strong>2.21s hold</strong>" },
+        { "span": 5.83, "html": "Symmetric middle (0.67–1.21s)" },
+        { "span": 2.0, "html": "<strong>2s empty</strong>" }
+      ],
+      "note": "<strong>R2b (Seed B):</strong> also breaks the metronome, yet mirrors two Wide → Tight pairs (#1–#2, #6–#7).",
+      "stat": "8 shots · 0.67–2.21s",
+      "jumpTarget": "#med-r2-card",
+      "jumpPairId": "R2b",
+      "jumpLabel": "↑ Media 2 (Seed B)"
+    }
+  ]
+}
+</script>
+:::
+
+##### Translating Auteur Script to an $L_1$ prompt
+
+Moving from plain prose into structured pillars also connects directly back to **Auteur Script `v0.4.0`** — though `R2` deliberately adapts that grammar for rapid delegation rather than writing a full scene script. Familiar headings return (`[INTENT]`, `[AESTHETIC]`, `[EXECUTION]`), yet their jobs shift: a new `[CHARACTERS]` pillar splits out cast identity and wardrobe replacement, `[AESTHETIC]` expands into nine fields (adding `Shot Count`, qualitative `Pacing`, and `Optional V.O.`), and `[EXECUTION]` flattens into one prose micro-arc instead of `->`-chained Macro-State lines. Still absent are shot-list bullets, `[EMOTION]` chains, separate pools, timestamps, and aspect-ratio numbers.
+
+Before reading the footage, use @fig-r2-prompt to walk through the **exact verbatim `R2` prompt**:
+
+- **`Why written`** explains why each pillar and underlined cue is worded the way it is (including what changed relative to `R1`).
+- **`Auteur bridge`** maps every block back to its canonical Auteur Script `v0.4.0` role — tagging what stayed intact, split out, expanded, or flattened.
+- **`Guess → Result`** starts **spoiler-safe** on our educated pre-run predictions, including the open **`7–9` shot-count range** (*floor $7$, middle $8$, or ceiling $9$?*). Switch to **`Reveal R2a / R2b`** once you are ready to compare each guess against both clips.
+
+::: {.study-outset}
+::: {#fig-r2-prompt}
+```{=html}
+<div class="ye-dissector"
+     data-ye-dissector="R2"
+     role="region"
+     aria-label="Interactive annotated breakdown of the verbatim R2 prompt"></div>
+```
+
+Annotated verbatim `R2` prompt across rationale, Auteur Script bridge, and pre-run guesses.
+:::
+
+<script type="application/json" data-ye-dissector-data="R2">
+{
+  "sourceRunId": "R2a",
+  "idLabel": "R2",
+  "levelLabel": "L1 · Pillar Brief",
+  "title": "Verbatim Prompt Anatomy",
+  "defaultItem": "shot_count",
+  "stillAbsent": "Macro-State lines, -> Sub-State chains, shot-list bullets, explicit [EMOTION] tags, separate landmark/outfit pools, and timestamps.",
+  "blocks": [
+    {
+      "id": "intent",
+      "tag": "[INTENT]",
+      "title": "Global purpose & clean-frame guard",
+      "why": "Sets the filmic premise in two calm sentences — stark minimalist crossing, foggy Norwegian fjord, consistent framing — and pushes hygiene rules (no text, subtitles, or watermarks) up front before any imagery is named.",
+      "vsR1": "R1 buried tone, locations, outfits, and negative guards inside one flowing paragraph; here the goal stands alone as a short header.",
+      "bridge": {
+        "status": "Kept",
+        "auteur": "Prose creative brief holding tone, setting, stakes, and reference bindings.",
+        "r2": "Kept as prose for tone and frame hygiene, while cast rules move into [CHARACTERS].",
+        "note": "Closest 1-to-1 match with canonical Auteur Script v0.4.0.",
+        "docHref": "../../language/macro-blocks/intent.html",
+        "docLabel": "Intent"
+      },
+      "guess": {
+        "text": "Framing stays moody and clean (zero text or logos), though a single short header still relies on the generator to invent specific fjord geography."
+      },
+      "outcomes": [
+        { "seed": "R2a (Seed A)", "tag": "Realized", "tone": "is-good", "text": "Consistent austere fjord atmosphere across all 8 cuts; zero text, subtitles, or watermarks." },
+        { "seed": "R2b (Seed B)", "tag": "Realized", "tone": "is-good", "text": "Matching stark coastal tone and twin-headland horizon with zero overlays." }
+      ],
+      "jumpTarget": "#med-r2-card",
+      "jumpLabel": "↑ Media 2"
+    },
+    {
+      "id": "characters",
+      "tag": "[CHARACTERS]",
+      "title": "Dedicated cast lock & wardrobe swap",
+      "why": "Separates @image1 identity rules from setting and mood so glasses, curly salt-and-pepper hair, beard, and build receive explicit protection — while asking for maritime foul-weather layers instead of studio clothes.",
+      "vsR1": "R1 tucked 'keeping her face and hair consistent' inside a single sentence. Pulling it into its own pillar tests whether heavier cold-weather layers swap cleanly.",
+      "bridge": {
+        "status": "Split out",
+        "auteur": "No standalone [CHARACTERS] block; @image bindings live in [INTENT] and wardrobe lives in [AESTHETIC].",
+        "r2": "Added as a dedicated pillar to shield portrait likeness and glasses during delegation.",
+        "note": "A prompt-engineering adaptation borrowed for image-to-video handoffs — not a canonical Macro-Block.",
+        "docHref": "../../language/macro-blocks/intent.html",
+        "docLabel": "Intent"
+      },
+      "guess": {
+        "text": "Glasses and facial structure should lock reliably; replacing layered studio clothing with equally heavy cold-weather layers carries higher bleed risk than R1's summer sundresses."
+      },
+      "outcomes": [
+        { "seed": "R2a (Seed A)", "tag": "Partial bleed", "tone": "is-warn", "text": "Face and tortoiseshell double-bridge glasses locked sharply — yet all 3 studio collar layers leaked beneath the red parka (#2, #7)." },
+        { "seed": "R2b (Seed B)", "tag": "Partial bleed", "tone": "is-warn", "text": "Exact same face/glasses lock — and exact same 3-layer collar stack leaked inside the navy parka (#7)." }
+      ],
+      "jumpTarget": "#fig-r2-bleed",
+      "jumpLabel": "↓ Collar bleed"
+    },
+    {
+      "id": "aesthetic",
+      "tag": "[AESTHETIC]",
+      "title": "Nine-field lookbook + tempo contract",
+      "why": "Turns prose adjectives into labeled parameters covering World, Mood, Color & Light, Optics & Texture, Framing, Shot Count, Pacing, Audio, and Optional V.O. — giving every department one clean line to read.",
+      "vsR1": "Adds explicit Shot Count (7–9 range), qualitative Pacing (arch shape), and Framing geometry (negative space + empty seascapes) that R1 left unstated.",
+      "bridge": {
+        "status": "Expanded",
+        "auteur": "Sensory lookbook using Label: value rows (Location, Wardrobe, Palette, Lighting, Audio, Medium).",
+        "r2": "Keeps Label: value structure, then adds production controls: Shot Count, Pacing, and Optional V.O.",
+        "note": "Bridges lookbook description and editorial pacing before shot-level writing begins.",
+        "docHref": "../../language/macro-blocks/aesthetic.html",
+        "docLabel": "Aesthetic"
+      },
+      "guess": {
+        "text": "Explicit Framing and Pacing lines should unlock negative space, inserts, and uneven durations — even without specifying timestamps."
+      },
+      "outcomes": [
+        { "seed": "R2a (Seed A)", "tag": "Realized", "tone": "is-good", "text": "Delivered 2 holds, 2 tactile inserts, 1 empty horizon close, and sparse piano + foghorn drone." },
+        { "seed": "R2b (Seed B)", "tag": "Realized", "tone": "is-good", "text": "Delivered 2 holds, 1 boot insert, rain-glass shot, and empty twin-headland close; cafe window shifted to ferry glass." }
+      ],
+      "jumpTarget": "#fig-r2-grid",
+      "jumpLabel": "↓ Timeline"
+    },
+    {
+      "id": "execution",
+      "tag": "[EXECUTION]",
+      "title": "Prose micro-arc (Hook → Escalate → resolve)",
+      "why": "Tests how much sequence cohesion you get from a three-act prose arc rather than listing individual shots — explicitly urging the generator not to repeat R1's wide-to-tight formula at every place.",
+      "vsR1": "Replaces R1's bare ordered list of 5 places with a dramatic tempo curve (Hook → Escalate → lingering exhale) plus an explicit anti-repetition cue.",
+      "bridge": {
+        "status": "Flattened",
+        "auteur": "Ordered timeline where every line is one Macro-State containing ->-chained Sub-States.",
+        "r2": "Flattened into one paragraph with zero Macro-State lines, zero -> chains, and zero shot slots.",
+        "note": "Keeps the [EXECUTION] container name while leaving every cut decision to the video generator.",
+        "docHref": "../../language/macro-blocks/execution.html",
+        "docLabel": "Execution"
+      },
+      "guess": {
+        "text": "The three-act curve should shape the opening and closing holds cleanly; prose anti-repetition rules may hold inconsistently across seeds."
+      },
+      "outcomes": [
+        { "seed": "R2a (Seed A)", "tag": "Realized", "tone": "is-good", "text": "Clear opening hold → tactile middle → lingering empty sea exhale; only one Wide → Tight pair (#1→#2)." },
+        { "seed": "R2b (Seed B)", "tag": "Partial", "tone": "is-note", "text": "Clean arch bookends, yet reverted to two mirrored Wide → Tight right-profile pairs (#1–#2 and #6–#7)." }
+      ],
+      "jumpTarget": "#fig-r2-grid",
+      "jumpLabel": "↓ Timeline"
+    }
+  ],
+  "cues": [
+    {
+      "id": "replace_wardrobe",
+      "blockId": "characters",
+      "shortLabel": "Foul-weather swap",
+      "title": "Broad category wardrobe replacement",
+      "match": "Replace his studio clothing naturally with maritime foul-weather layers suited to cold sea fog.",
+      "why": "Tests whether a general clothing category (without naming inner shirt, collar, or trousers) can overwrite a complex multi-layer studio portrait just as effortlessly as R1 swapped one cardigan for sundresses.",
+      "vsR1": "Same broad phrasing strategy as R1 — now stressed by cold-weather layering that visually resembles the reference jacket.",
+      "guess": {
+        "text": "Outer coat will swap easily, but inner neckline layers (collar/knit/shirt) are likely to leak where cold-weather layering mirrors the studio photo."
+      },
+      "outcomes": [
+        { "seed": "R2a (Seed A)", "tag": "Drifted / Leaked", "tone": "is-warn", "text": "Swapped outer shell to a red parka — all 3 portrait layers stayed stacked inside the collar (#2, #7). Pants shifted to olive in #6." },
+        { "seed": "R2b (Seed B)", "tag": "Drifted / Leaked", "tone": "is-warn", "text": "Swapped outer shell to navy — exact same tan/olive edge, navy knit, and charcoal shirt leaked inside (#7; partial #2)." }
+      ],
+      "jumpTarget": "#fig-r2-bleed",
+      "jumpLabel": "↓ Collar bleed"
+    },
+    {
+      "id": "signal_red",
+      "blockId": "aesthetic",
+      "shortLabel": "Signal red",
+      "title": "Unbound color accent cue",
+      "match": "restrained flashes of muted signal red",
+      "why": "Leaves the red accent intentionally unassigned to any object or garment so we can observe where the generator chooses to place an abstract palette cue.",
+      "vsR1": "R1's 'emerald and salt-washed color' stayed tied to plants and sea; here red has no named home in the fjord.",
+      "guess": {
+        "text": "An unassigned accent color could either anchor onto the hero prop/wardrobe or shrink into incidental harbor background details."
+      },
+      "outcomes": [
+        { "seed": "R2a (Seed A)", "tag": "Wardrobe hero", "tone": "is-good", "text": "Painted the entire waterproof rain parka signal red — anchoring Robert starkly against thick white fog." },
+        { "seed": "R2b (Seed B)", "tag": "Omitted / tiny", "tone": "is-note", "text": "Kept parka dark navy; signal red shrank to a tiny defocused indicator dot behind cabin glass (#4–#5)." }
+      ],
+      "jumpTarget": "#fig-r2-craft",
+      "jumpLabel": "↓ Craft plate"
+    },
+    {
+      "id": "shot_count",
+      "blockId": "aesthetic",
+      "shortLabel": "7–9 shots",
+      "title": "Open shot-count range (floor, middle, or ceiling?)",
+      "match": "Shot Count: 7-9 shots",
+      "why": "Rather than pinning an exact integer like R1's 10, this gives the generator a small band (7, 8, or 9). Watching which number wins reveals whether an open range defaults to the safest floor, the balanced midpoint, or the densest ceiling.",
+      "vsR1": "R1 locked Shot Count implicitly at 10 (even 10s ÷ 10 = 1s). A 7–9 range invites slightly longer cuts and tests range bias.",
+      "rangeDial": {
+        "values": [7, 8, 9],
+        "caps": ["Floor", "Middle", "Ceiling"],
+        "guessLabel": "Open range — which count does the generator pick?",
+        "revealedLabel": "Both untouched seeds hit dead-center (8)",
+        "hits": {
+          "8": ["R2a", "R2b"]
+        }
+      },
+      "guess": {
+        "text": "Either the conservative floor (7) to protect holds, or the balanced middle (8) as a default compromise. Note: two seeds only start a pattern — not yet a rule."
+      },
+      "outcomes": [
+        { "seed": "R2a (Seed A)", "tag": "Midpoint (8)", "tone": "is-good", "text": "Landed cleanly on 8 shots (7 hard cuts) — right between 7 and 9." },
+        { "seed": "R2b (Seed B)", "tag": "Midpoint (8)", "tone": "is-good", "text": "Independently landed on 8 shots as well — leaving 2s+ bookend holds around a brisk middle." }
+      ],
+      "jumpTarget": "#fig-r2-grid",
+      "jumpLabel": "↓ Timeline"
+    },
+    {
+      "id": "pacing",
+      "blockId": "aesthetic",
+      "shortLabel": "Arch pacing",
+      "title": "Qualitative tempo curve (zero timestamps)",
+      "match": "Deliberately asymmetrical tempo — begin with an extended breath-like hold, break into a brief kinetic middle sequence as wind and wake pick up, then return to unhurried stillness without slicing into uniform cuts",
+      "why": "Directly attacks R1's flat 1s metronome using human editorial language — hold, kinetic middle, stillness — without typing a single second mark or cut timecode.",
+      "vsR1": "R1 never mentioned tempo at all; adding a verbal curve isolates whether qualitative pacing alone unlocks unequal durations.",
+      "guess": {
+        "text": "Should break the strict 1s grid, pulling longer holds toward the opening and closing edges with shorter cuts clustered in between."
+      },
+      "outcomes": [
+        { "seed": "R2a (Seed A)", "tag": "Realized", "tone": "is-good", "text": "2.42s opening hold → six brisk cuts (0.71–1.04s) → 2.62s empty sea close." },
+        { "seed": "R2b (Seed B)", "tag": "Realized", "tone": "is-good", "text": "2.21s opening hold → rapid middle dipping to 0.67s → 2s empty twin-headland close." }
+      ],
+      "jumpTarget": "#fig-r2-grid",
+      "jumpLabel": "↓ Timeline"
+    },
+    {
+      "id": "no_vo",
+      "blockId": "aesthetic",
+      "shortLabel": "V.O.: None",
+      "title": "Explicit silence / no-voiceover guard",
+      "match": "Optional V.O.: None",
+      "why": "Separates ambient score and coastal foley from narration explicitly ahead of later voiceover tests, keeping the baseline mix strictly instrumental and atmospheric.",
+      "vsR1": "Formalizes R1's 'no dialogue or voiceover' prose phrase as a dedicated toggleable field.",
+      "guess": {
+        "text": "Zero spoken words or narration; ambient coastal foley and sparse piano should carry every cut cleanly."
+      },
+      "outcomes": [
+        { "seed": "R2a (Seed A)", "tag": "Realized", "tone": "is-good", "text": "Human-verified: subtle piano, surf, gulls, boot splash, and low foghorn drone at #8. Zero dialogue." },
+        { "seed": "R2b (Seed B)", "tag": "Realized", "tone": "is-good", "text": "Human-verified: subtle ambient music bed and quiet coastal foley. Zero dialogue." }
+      ],
+      "jumpTarget": "#med-r2-card",
+      "jumpLabel": "↑ Media 2"
+    },
+    {
+      "id": "avoid_wt",
+      "blockId": "execution",
+      "shortLabel": "Anti-Wide→Tight",
+      "title": "Negative anti-repetition instruction",
+      "match": "avoid repeating the exact same wide-to-tight formula at every location",
+      "why": "Explicitly names R1's habit and asks the generator not to pair every setting as Wide → Tight — testing whether naming a default pattern in prose is enough to break it.",
+      "vsR1": "New in R2, added specifically because R1 repeated Wide → Tight five times in a row.",
+      "guess": {
+        "text": "Likely weakens the habit rather than eliminating it cleanly: negative instructions in prose can still wobble from seed to seed."
+      },
+      "outcomes": [
+        { "seed": "R2a (Seed A)", "tag": "Mostly broken", "tone": "is-good", "text": "Only #1→#2 forms a Wide → Tight pair; the middle alternates inserts, cabin glass, and shore walk." },
+        { "seed": "R2b (Seed B)", "tag": "Partial return", "tone": "is-note", "text": "Bookended the brisk middle with two mirrored WS → CU right-profile pairs (#1–#2, #6–#7)." }
+      ],
+      "jumpTarget": "#fig-r2-grid",
+      "jumpLabel": "↓ Timeline"
+    }
+  ]
+}
+</script>
+:::
 
 Because the same prompt was accidentally generated twice with `ROBERT` on the exact same settings, **both** unedited first-pass outputs are housed inside one compact comparison plate (@med-r2-card) rather than discarding either — defaulting to a **Compare** view (`2-up sync` and aligned `2 fps strips`) with **Seed A** and **Seed B** tabs opening each full shot rail. Treating both seeds together turns an unintentional duplicate into an early look at $L_1$ seed variance long before the formal `R10`↔`R20` check.
 
@@ -770,7 +1112,7 @@ Because the same prompt was accidentally generated twice with `ROBERT` on the ex
 
 ##### Breaking the arithmetic grid without timestamps
 
-Compare @fig-r2-grid directly against @fig-r1-grid. Stacking `Seed A` above `Seed B` on one **shared $0\text{–}10\,\text{s}$ time ruler** shows the difference at a glance: **without writing a single timestamp, duration, or shot-list bullet**, both seeds moved off `R1`'s even $1\,\text{s}$ metronome and landed cleanly on **$8$ shots** inside the requested $7\text{–}9$ range. Both also carved out real breathing room at the edges: a $2.21\text{–}2.42\,\text{s}$ opening hold, a brisk middle cluster dipping to $0.67\text{–}0.79\,\text{s}$, and a $2\text{–}2.62\,\text{s}$ empty-horizon close.
+Compare @fig-r2-grid directly against @fig-r1-grid. Stacking `Seed A` above `Seed B` on one **shared $0\text{–}10\,\text{s}$ time ruler** shows the difference at a glance: **without writing a single timestamp, duration, or shot-list bullet**, both seeds moved off `R1`'s even $1\,\text{s}$ metronome and landed dead-center on **$8$ shots** inside the requested $7\text{–}9$ range (two seeds is too small to call midpoint bias a rule yet, though worth watching on future open ranges). Both also carved out real breathing room at the edges: a $2.21\text{–}2.42\,\text{s}$ opening hold, a brisk middle cluster dipping to $0.67\text{–}0.79\,\text{s}$, and a $2\text{–}2.62\,\text{s}$ empty-horizon close.
 
 Click any `Place`, `Shot`, or `Audio` layer inside @fig-r2-grid to inspect that moment — switching **`Compare | Seed A | Seed B`** stays synced two ways with @med-r2-card. In **`Compare`**, compact color-coded `Place` strips sit right above slim cut-timing bars (with dots marking narrow zones), and **`Video`** opens a synced `2-up` side-by-side preview; switching to **`Seed A`** or **`Seed B`** expands that seed's full two-track timeline on its own. Notice how `Seed A` breaks the repeating **Wide $\to$ Tight** pattern almost entirely (only `#1→#2`), while `Seed B` still bookends its rapid middle with two nearly mirrored right-profile **Wide $\to$ Tight** pairs (`#1–#2` and `#6–#7`).
 
@@ -998,6 +1340,7 @@ On `R1`, both PySceneDetect (`detect-content` and `detect-adaptive`) and raw `ff
 
 | Date | Revision | Summary |
 |---|---|---|
+| **2026-12-23** | **Rev 0.32** | Added pre-generation setup and Auteur Script `v0.4.0` → $L_1$ bridge ahead of **`Media 2`**: an animated **`R1` grid → `R2` qualitative pacing morph** (`@fig-r2-morph`, toggling straight to `Actual A` / `Actual B` widths) and an interactive **Prompt Dissector** (`@fig-r2-prompt`, pulling verbatim text directly from `R2a` JSON across **`Why written` | `Auteur bridge` | `Guess → Result`** with spoiler-safe pre-run predictions and a built-in `7–8–9` shot-count range dial). Synced metadata status line to `Rev 0.32`. |
 | **2026-12-23** | **Rev 0.31** | Synced **`Media 2`** and **`Figure 5`** two-way on **`Compare | Seed A | Seed B`**: selecting `Seed A` or `Seed B` isolates that seed's full two-track timeline; `Compare` switches to compact color-coded `Place` micro-strips above slim proportional cut-timing bars (dots on narrow zones) with an optional default-closed `2-up` synced mini video preview. Cleaned `R2b` `mediaLabel` to `Media 2`. |
 | **2026-12-23** | **Rev 0.30** | Consolidated `R2a` and `R2b` into one reusable **`Media 2`** dual-seed plate (`Compare`: `2-up sync` + `2 fps strips` | `Seed A` | `Seed B`, reserving `Media 3` for `R3`) and merged both timelines into one shared-ruler **`Figure 5`** (`#fig-r2-grid`). Fixed Quarto inline-`code` specificity leak causing blank boxes inside `.ye-stack-tag` overlays (`Figure 4`, `Figure 6`, `Figure 7`) and tightened `Ref · ROBERT` label wrap. |
 | **2026-12-23** | **Rev 0.29** | Logged completed **`R2`** (`Variant C`, Norwegian Fjord Ferry & Fog, `ROBERT`) as an untouched dual-seed pair — **`R2a`** (`Media 2`) and **`R2b`** (`Media 3`) — after accidental double generation; added exact `24 fps`-verified cut timings (noting fog-induced automated-detection misses), data-driven proportional two-track timelines (`@fig-r2a-grid`, `@fig-r2b-grid`), side-by-side seed comparison (`@tbl-r2-compare`), 3-layer studio collar-bleed plate (`@fig-r2-bleed`), and insert/glass/closing-hold plate (`@fig-r2-craft`). Extended `you-everywhere.{js,css}` with optional `data.timeline` support while keeping `R1` unchanged. |
