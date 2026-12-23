@@ -31,7 +31,7 @@ include-in-header:
   <div><span class="study-meta-label">Platform</span><span class="study-meta-val">eachlabs.ai <em>(free credits)</em></span></div>
   <div><span class="study-meta-label">Video generator</span><span class="study-meta-val">HappyWan <em>(<code>TBD</code>)</em></span></div>
   <div><span class="study-meta-label">Evaluation</span><span class="study-meta-val">Gemini Helium + human review</span></div>
-  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Draft in progress · Rev 0.34</span></div>
+  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Draft in progress · Rev 0.35</span></div>
 </div>
 <p class="study-disclosure"><strong>Disclosure &amp; funding:</strong> All video generations in this study are run through <strong>eachlabs.ai</strong> using free credits provided courtesy of eachlabs.ai, on <strong>HappyWan</strong> (<span class="math inline">\(n = 1\)</span> per run, without rerolls or cherry-picking). I am not paid to conduct or publish this study. Every observation, opinion, and conclusion here is strictly my own and does not reflect the views of eachlabs.ai or any other company. This draft was co-written with <strong>Gemini Helium</strong>, which also assists with structured evaluation alongside my own human review. This is a non-normative observational study and does not alter the <strong>Auteur Script <code>v0.4.0</code></strong> specification.</p>
 ```
@@ -541,11 +541,9 @@ $R_1$ two-track timeline ($10\,\text{s}$, unscheduled brief).
 ::: {.ye-evidence-copy}
 ##### Hidden intention: "could be anywhere"
 
-The second gap feels subtler. Watching $R_1$, my first reaction was that it looks like *"this could be anywhere"* rather than unmistakably coastal Brazil. To be honest, I don't know coastal Brazil firsthand either — that overlook might even be accurate for somewhere along its coast — yet from the screen alone I can't see anything distinctly recognizable or unique about it.
+Watching $R_1$, my first reaction was that it could be almost anywhere rather than unmistakably coastal Brazil — even though I have never been there myself. The generator faithfully drew every concrete noun I wrote: *boardwalk, painted steps, glasshouse, overlook, cliffs.* Inside the enclosed glasshouse (#5), those words read directly; out on the open overlook (#7), one country label fell back to concrete, plain steel, and dry ridges (@fig-r1-intent).
 
-It also isn't fair to blame the generator for that. It faithfully generated every concrete noun I actually wrote: *boardwalk, painted steps, glasshouse, overlook, cliffs.* @fig-r1-intent stacks two consecutive locations to show how differently the same brief lands: inside the enclosed glasshouse (#5), the dense palms and cool emerald glass match the line directly, while out on the open overlook (#7), one country label gives way to a concrete deck, plain steel railing, and dry scrubby ridges — and camera motion nearly freezes despite the handheld style asked for.
-
-That mismatch didn't reveal a generator bug; it surfaced unspoken taste. **Often you don't know what you actually want until an output shows you what you don't want.**
+Tracing that back to the prompt shows how rarely a mismatch is a model bug. **Often you only discover what you wanted after an output shows you what you didn't.**
 :::
 
 ::: {.ye-evidence-media}
@@ -982,7 +980,7 @@ $R_2$ dual-seed run plate — Norwegian Fjord Ferry & Fog ($L_1$, ROBERT, $10\,\
     { "n": 1, "start": 0.00, "end": 2.42, "pair": 1, "size": "WS", "loc": "Ferry deck", "motion": "Locked stillness", "outfit": "Red hooded rain parka, dark pants", "note": "Opening hold — crisp negative space in thick fog", "flag": "good" },
     { "n": 2, "start": 2.42, "end": 3.25, "pair": 1, "size": "CU", "loc": "Ferry deck edge", "motion": "Minimal hold", "outfit": "Red parka over 3 studio collar layers", "note": "Strong likeness & glasses; tan/navy/charcoal bleed visible inside collar", "flag": "warn" },
     { "n": 3, "start": 3.25, "end": 3.96, "pair": 2, "size": "Insert", "loc": "Wet concrete pier", "motion": "Slight track right", "outfit": "Black rubber boots, dark pants", "note": "Tactile boot-splash insert; tiny illegible embossed boot patch", "flag": "note" },
-    { "n": 4, "start": 3.96, "end": 4.67, "pair": 2, "size": "Insert", "loc": "Wet steel railing", "motion": "Lateral track right", "outfit": "Red parka cuff", "note": "Clean tactile hand-on-rail detail with rain beads" },
+    { "n": 4, "start": 3.96, "end": 4.67, "pair": 2, "size": "Insert", "loc": "Wet steel railing", "motion": "Lateral track right", "outfit": "Red parka cuff", "note": "Rain-beaded rail insert; open water fills background with no clear deck line (reads ambiguously as outside the rail)", "flag": "note" },
     { "n": 5, "start": 4.67, "end": 5.46, "pair": 3, "size": "MS", "loc": "Ferry cabin window", "motion": "Track right", "outfit": "Red parka, dark inner edge", "note": "Layered glass depth; brief pillar wipe at 5s (not a cut)" },
     { "n": 6, "start": 5.46, "end": 6.50, "pair": 4, "size": "MW", "loc": "Dark rocky shore", "motion": "Track right", "outfit": "Red parka, olive-green pants", "note": "Minor trouser shift (olive vs. dark in #1/#3)", "flag": "note" },
     { "n": 7, "start": 6.50, "end": 7.42, "pair": 4, "size": "CU", "loc": "Rocky shoreline", "motion": "Locked stillness", "outfit": "Red parka over 3 studio collar layers", "note": "Clearest 3-layer collar bleed: tan lapel + navy knit + charcoal shirt", "flag": "warn" },
@@ -999,6 +997,7 @@ $R_2$ dual-seed run plate — Norwegian Fjord Ferry & Fog ($L_1$, ROBERT, $10\,\
     { "tag": "Drifted / Leaked", "cue": "Setting substitution", "text": "Cafe window with condensation becomes a ferry cabin exterior window shot (#5); pier and shore read clearly." },
     { "tag": "Improvised (Helpful)", "cue": "Warm window reflections", "text": "Pendant lamps glowing behind #5's cabin glass add warm-vs-cool contrast inside the overcast palette." },
     { "tag": "Improvised (Helpful)", "cue": "Signal-red parka accent", "text": "Translates 'restrained flashes of muted signal red' directly onto Subject's waterproof shell, anchoring silhouette across fog." },
+    { "tag": "Ambiguous", "cue": "Rail spatial orientation (#4)", "text": "Foaming water fills nearly the entire frame behind the wet rail with no clear deck floor — visually ambiguous whether Subject stands inside the deck or outside the rail." },
     { "tag": "Ambiguous", "cue": "Subtle breath / exhale (#7)", "text": "Slightly parted lips coincide with a faint non-verbal exhale sound in the foley mix; human review confirms no dialogue or VO." }
   ],
   "timeline": {
@@ -1153,7 +1152,7 @@ Having two untouched seeds from one verbatim $L_1$ prompt exposes the split betw
 |---|---|---|
 | **Shot count** *(ask: $7\text{–}9$)* | $8$ shots | $8$ shots |
 | **Pacing shape** | Arch: $2.42\,\text{s}$ → $0.71\text{–}1.04\,\text{s}$ → $2.62\,\text{s}$ | Symmetric arch: $2.21\,\text{s}$ → $0.67\text{–}0.83\,\text{s}$ → $2\,\text{s}$ |
-| ****Wide $\to$ Tight** pairs** | Only #1 $\to$ #2 | Two mirrored pairs (#1–#2, #6–#7) |
+| **Wide $\to$ Tight pairs** | Only #1 $\to$ #2 | Two mirrored pairs (#1–#2, #6–#7) |
 | **Inserts & empty B-roll** | Boot insert, hand insert, empty sea | Boot insert, rain-glass wipe, empty twin headlands |
 | **Signal-red accent** | Whole outer rain parka | Tiny defocused dot behind cabin glass |
 | **Studio collar bleed** | All $3$ portrait layers inside red parka (#2, #7) | All $3$ portrait layers inside navy parka (#7; partial #2) |
@@ -1163,7 +1162,9 @@ Having two untouched seeds from one verbatim $L_1$ prompt exposes the split betw
 
 :::
 
-Look first at likeness and wardrobe in @fig-r2-bleed. In $R_1$, a warm tropical beach replaced FIONA's oatmeal cardigan effortlessly. In $R_2$, cold coastal layers match the visual weight of ROBERT's studio portrait far more closely — and **both seeds kept the exact studio collar stack tucked straight beneath the new waterproof shell**. In $R_{2a}$ #7, you can read all three reference layers in inside-out portrait order under the red parka (charcoal shirt, dark navy knit, tan lapel); in $R_{2b}$ #7, the exact same stack peeks through beneath the dark navy shell. One broad line — *"replace his studio clothing naturally with maritime foul-weather layers"* — swapped the outer coat while carrying the neckline straight through as unremoved [physical baggage]{term="physical_baggage"} from the reference photo.
+At first glance, @fig-r2-bleed looks like a costume miss: both seeds swapped ROBERT's outer coat while keeping all three studio collar layers (charcoal shirt, dark navy knit, tan lapel) stacked neatly underneath, unlike $R_1$'s clean cardigan swap. Tracing it back to the prompt says otherwise. *"Replace his studio clothing naturally with maritime foul-weather layers"* never excluded the reference shirt or knit underneath — swapping just the outer shell **literally complies**, the same way *"an apple on top of a book"* still obeys the prompt even if the book is flying.
+
+We often expect models to read unspoken defaults, so tracing output back to the exact wording teaches more than judging pixels alone. Asking for a full wardrobe refresh — not just an outer coat — surfaced as hidden intent only through elimination, the quiet process people often call *taste*. *(The same trace raises an open wording question for later tests: since repeating hair, beard, and glasses in text echoed `@image1`, does a generalized identity line hold likeness just as well?)*
 
 ::: {.study-outset}
 ::: {#fig-r2-bleed}
@@ -1188,7 +1189,7 @@ Reference portrait beside $R_{2a}$ #7 and $R_{2b}$ #7 collar bleed.
 :::
 :::
 
-The middle shots show how qualitative pacing actually feels on screen when the generator invents its own cutaways (@fig-r2-craft). $R_{2a}$ spends two brief inserts on wet boots (#3) and a hand sliding along a rain-beaded rail (#4) before ending on open fog (#8), while $R_{2b}$ cuts behind rain-spotted cabin glass (#5) and echoes its opening twin-headland horizon on an empty final shot (#8). Both sets of choices satisfy the *mood* and *tempo* pillars cleanly — confirming that once you describe pacing **as a curve** rather than a bare integer, the generator does not need stopwatch numbers to breathe.
+The middle shots show how qualitative pacing reads on screen (@fig-r2-craft): $R_{2a}$ adds wet boots (#3) and a hand on a rain-beaded rail (#4) before ending on open fog (#8), while $R_{2b}$ cuts behind rain-spotted glass (#5) and echoes its twin-headland horizon (#8). One tight insert drifts spatially — in $R_{2a}$ #4, foaming water fills nearly the whole frame with no deck floor anchored, reading ambiguously as if ROBERT stands *outside* the rail over open water.
 
 ::: {.study-outset}
 ::: {#fig-r2-craft}
@@ -1351,6 +1352,7 @@ On $R_1$, both PySceneDetect (`detect-content` and `detect-adaptive`) and raw `f
 
 | Date | Revision | Summary |
 |---|---|---|
+| **2026-12-23** | **Rev 0.35** | Fixed nested-bold markdown leak in `@tbl-r2-compare` (`**Wide → Tight pairs**`), flagged $R_{2a}$ #4 rail insert as a spatial-orientation ambiguity across JSON/audit/prose, trimmed $R_1$'s *Hidden intention* and $R_2$'s wardrobe/craft observations while reframing collar bleed as **literal compliance** (with *apple on a flying book* & taste-by-elimination subtext) and noting the open question on explicit portrait trait-listing vs. generalized identity lines. |
 | **2026-12-23** | **Rev 0.34** | Upgraded **`@fig-r2-morph`** into a stacked 4-row comparison paired with an interactive SVG **shot-duration dynamics** line graph (flat `1s` baseline vs. U-shaped `R2` intent, `R2a`, and `R2b` curves with hover tooltips and **`Play sweep`**). Fixed Quarto `<figure>` `text-align: center` leak inside both **`@fig-r2-morph`** and **`@fig-r2-prompt`**, rendered `[AESTHETIC]` as structured `KEY : VALUE` rows, added subtle dotted emphasis on key phrases, made Macro-Blocks collapsible (`Collapse all` / `Expand all`), moved the `< n / 10 >` pager to the fixed top bar of the sticky inspector, and linked existing Auteur Script glossary popovers across `R2` prose. |
 | **2026-12-23** | **Rev 0.33** | Standardized prose readability typography across the entire study (366 inline code spans cleaned): moved run identifiers ($R_1$–$R_{20}$, $R_{2a}$, $R_{2b}$) to LaTeX math alongside $L_0$–$L_4$, $H_1$–$H_6$, and $\text{RQ}_1$–$\text{RQ}_4$; removed pill boxes from shot references (`#1`, `#7`), cast names, UI labels, and plate names; reserved inline `` `code` `` strictly for literal script/prompt syntax, controls, versions, filenames, timecodes, and CLI commands. |
 | **2026-12-23** | **Rev 0.32** | Added pre-generation setup and Auteur Script `v0.4.0` → $L_1$ bridge ahead of **`Media 2`**: an animated **`R1` grid → `R2` qualitative pacing morph** (`@fig-r2-morph`, toggling straight to `Actual A` / `Actual B` widths) and an interactive **Prompt Dissector** (`@fig-r2-prompt`, pulling verbatim text directly from `R2a` JSON across **`Why written` | `Auteur bridge` | `Guess → Result`** with spoiler-safe pre-run predictions and a built-in `7–8–9` shot-count range dial). Synced metadata status line to `Rev 0.32`. |
