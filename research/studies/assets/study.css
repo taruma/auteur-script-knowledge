@@ -5,6 +5,12 @@
  *
  * Uses global palette/typography tokens from styles/theme-*.scss and layout widths from
  * styles/layout.css (--as-body-w, --as-media-w, --as-wide-w).
+ *
+ * Width containers (defined in styles/layout.css SSOT — do NOT duplicate max-width px here):
+ *   - Default prose & compact tables: --as-body-w (760px)
+ *   - ::: {.study-outset}:            --as-media-w (1000px) — multi-column tables & diagrams
+ *   - ::: {.eval-wide}:               --as-wide-w (1360px)  — extra-wide plates/strips (legacy)
+ * Do NOT use built-in Quarto .column-* classes (see Override Contract #5 in styles/layout.css).
  */
 
 /* Metadata grid (4 columns desktop, 2 columns mobile) */

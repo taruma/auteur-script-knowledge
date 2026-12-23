@@ -16,6 +16,19 @@
  * 4. Native <button> vertically centers children even with display: block — all visible
  *    .as-edge-* buttons use display: flex; flex-direction: column; justify-content: flex-start
  *    so sticky inner labels/tabs start at scrollY = 0 instead of mid-document.
+ * 5. Built-in Quarto .column-* classes (.column-body-outset, .column-page, .column-page-right,
+ *    etc.) trigger Quarto's layout filter to stamp nested .page-columns.page-full CSS grids
+ *    onto <main> and <section> elements, apply asymmetric grid-column tracks (e.g.,
+ *    body-start-outset / body-end-outset with z-index: 998), inject light-mode #faf9f6 table
+ *    backgrounds, and trigger quarto.js sidebar/TOC auto-collapse. Never use .column-* inside
+ *    body.docked pages — use .study-outset (--as-media-w) or .eval-wide (--as-wide-w) instead.
+ *
+ * Quarto Upgrade Checklist (run after any Quarto version bump):
+ * - Inspect rendered <main> and <section> tags for unexpected .page-columns / .page-full classes.
+ * - Check Bootstrap CSS for changed selectors on #quarto-content, #quarto-sidebar,
+ *   #quarto-margin-sidebar, .quarto-figure-center, and #quarto-back-to-top.
+ * - Verify both sidebars stay open, collapse tabs sit flush under the navbar, and wide
+ *   tables/diagrams center symmetrically in light & dark themes.
  */
 
 /* 1. Layout Dimension Tokens */
@@ -135,19 +148,20 @@
     display: none !important;
   }
 
-  /* Center prose cleanly inside the middle pane while letting .column-body-outset,
-   * .eval-wide, and landscape media expand without collapsing either sidebar. */
-  body.docked main.content > :where(:not(.eval-wide):not(.column-body-outset):not(section)),
-  body.docked main.content > section > :where(:not(.eval-wide):not(.column-body-outset):not(section)),
-  body.docked main.content > section > section > :where(:not(.eval-wide):not(.column-body-outset):not(section)),
-  body.docked main.content > section > section > section > :where(:not(.eval-wide):not(.column-body-outset):not(section)) {
+  /* Center prose cleanly inside the middle pane while letting .study-outset,
+   * .eval-wide, and landscape media expand without triggering Quarto's nested
+   * .page-columns grids (see Override Contract #5 above). */
+  body.docked main.content > :where(:not(.eval-wide):not(.study-outset):not(section)),
+  body.docked main.content > section > :where(:not(.eval-wide):not(.study-outset):not(section)),
+  body.docked main.content > section > section > :where(:not(.eval-wide):not(.study-outset):not(section)),
+  body.docked main.content > section > section > section > :where(:not(.eval-wide):not(.study-outset):not(section)) {
     max-width: var(--as-body-w);
     margin-left: auto;
     margin-right: auto;
   }
 
-  /* Quarto built-in outset container mapped to the medium tier (--as-media-w) */
-  body.docked .column-body-outset {
+  /* Decoupled medium-wide container for studies (--as-media-w / 1000px) */
+  body.docked .study-outset {
     width: 100%;
     max-width: var(--as-media-w);
     margin-left: auto;
@@ -161,16 +175,16 @@
     margin-right: auto;
   }
 
-  body.docked .column-body-outset .cell-output-display,
-  body.docked .column-body-outset .mermaid,
+  body.docked .study-outset .cell-output-display,
+  body.docked .study-outset .mermaid,
   body.docked .eval-wide .cell-output-display,
   body.docked .eval-wide .mermaid {
     width: 100%;
   }
 
   /* Keep figure & table captions inside wider blocks at body reading measure */
-  body.docked .column-body-outset figcaption,
-  body.docked .column-body-outset .quarto-float-caption,
+  body.docked .study-outset figcaption,
+  body.docked .study-outset .quarto-float-caption,
   body.docked .eval-wide figcaption,
   body.docked .eval-wide .quarto-float-caption {
     max-width: var(--as-body-w);

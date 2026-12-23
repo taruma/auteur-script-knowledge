@@ -29,7 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 #### Added
 
 - Added a lightweight shared study stylesheet (`research/studies/assets/study.css`) with theme-aligned metadata grid, disclosure note, and serif abstract primitives so new studies stay decoupled from `Grocery Run Evaluation` chart and interactive assets.
-- Enabled Quarto's `.column-body-outset` container (`--as-media-w` / `1000px`) inside the desktop 3-column shell without collapsing either sidebar, keeping captions at body reading measure (`760px`).
+- Added a custom `.study-outset` container (`--as-media-w` / `1000px`) inside the desktop 3-column shell — avoiding Quarto's built-in `.column-*` nested-grid collisions and sidebar auto-collapse — while keeping captions at body reading measure (`760px`).
 - The [Grocery Run Evaluation](research/studies/grocery-run-seedance-eval.qmd) now uses an optimized `1200×630` social cover and matching preview description for Open Graph and Twitter/X cards. Readers can expand the cover below the abstract.
 
 ---

@@ -30,11 +30,30 @@ include-in-header:
 ```
 
 - **Shared paper chrome:** `.study-meta-grid` (`.study-meta-label`, `.study-meta-val`), `.study-disclosure`, and `.study-abstract` (`.study-abstract-label`).
-- **Width tiers (site-safe, keeping sidebars open):**
+- **Width tiers (site-safe, keeping sidebars open — defined in `styles/layout.css`):**
   - Default prose & compact tables: `760px` (`--as-body-w`).
-  - `::: {.column-body-outset}`: `1000px` (`--as-media-w`) for multi-column tables and Mermaid diagrams.
-  - `::: {.eval-wide}`: `1360px` (`--as-wide-w`, reserved for extra-wide plates/strips; do not use `.column-page`).
+  - `::: {.study-outset}`: `1000px` (`--as-media-w`) for multi-column tables and Mermaid diagrams.
+  - `::: {.eval-wide}`: `1360px` (`--as-wide-w`, reserved for extra-wide plates/strips; legacy Grocery Run class).
 - **Per-study extensions (opt-in):** Add `assets/<study>.css` (and JS only when needed) strictly for visuals unique to that study. Leave `assets/eval.css` and `assets/eval-interactive.js` isolated for `grocery-run-seedance-eval.qmd`.
+
+## Why not Quarto's built-in `.column-*` classes?
+
+This site replaces Quarto's default `#quarto-content.page-columns` layout with a custom 3-column grid (`styles/layout.css`) to support fixed collapsible rails, full-height edge tabs, and symmetric `760 / 1000 / 1360px` centering. Any built-in Quarto `.column-*` class (including `.column-body-outset`, `.column-page`, and `.column-page-right`) triggers Quarto to inject **nested `.page-columns.page-full` CSS grids** onto `<main>` and `<section>`, applying:
+
+- Asymmetric `grid-column` tracks (pushing elements off-center against the left rail).
+- `z-index: 998` stacking overrides and hardcoded light-mode `#faf9f6` table backgrounds.
+- `quarto.js` sidebar/TOC auto-collapse on `.column-page` / `.column-page-right`.
+
+Using custom classes (`.study-outset`, `.eval-wide`) prevents Quarto's grid processor from touching sections at all.
+
+## Troubleshooting & Quarto upgrade checklist
+
+After upgrading Quarto (or when a table/diagram looks off-center or breaks dark mode):
+
+1. Inspect rendered `<main>` and `<section>` elements — confirm they do **not** carry `page-columns` or `page-full`. If they do, check for stray `.column-*` divs in the `.qmd`.
+2. Verify all tables inside `.quarto-float-tbl` stay left-aligned (unless explicitly aligned with `:---:` / `---:` in Markdown) and inherit transparent theme backgrounds (not hardcoded `#faf9f6`).
+3. Confirm both rails stay open on desktop (`>= 992px`), edge collapse/reopen tabs sit flush below the pinned navbar, and captions inside `.study-outset` / `.eval-wide` stay capped at `760px`.
+4. See **Override Contract #1–#5** at the top of `styles/layout.css` for the exact CSS assumptions coupled to Quarto's generated HTML/Bootstrap structure.
 
 ## Generating charts for an evaluation study
 
