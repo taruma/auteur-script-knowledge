@@ -576,14 +576,22 @@ That leaves a crisp reason to step up to `R2` — *not* because `R1` failed, but
 
 Moving up from `R1`'s single paragraph, `R2` wraps a completely different world — a foggy morning crossing along a Norwegian fjord — in the four $L_1$ global pillars (`[INTENT]`, `[CHARACTERS]`, nine-field `[AESTHETIC]`, and a single-paragraph `[EXECUTION]` micro-arc). Still absent are shot-list bullets, `[EMOTION]` chains, separate pools, timestamps, and aspect-ratio numbers. The prompt explicitly names an *asymmetrical* tempo — an extended opening hold, a brisk middle cluster, and an unhurried final exhale — across $7\text{–}9$ shots and $4$ setting archetypes.
 
-Because the same prompt was accidentally generated twice with `ROBERT` on the exact same settings, **both** unedited first-pass outputs are archived here rather than discarding either: @med-r2a-card (`R2a`) and @med-r2b-card (`R2b`). Treating both seeds together turns an unintentional duplicate into an early look at $L_1$ seed variance long before the formal `R10`↔`R20` check.
+Because the same prompt was accidentally generated twice with `ROBERT` on the exact same settings, **both** unedited first-pass outputs are housed inside one compact comparison plate (@med-r2-card) rather than discarding either — defaulting to a **Compare** view (`2-up sync` and aligned `2 fps strips`) with **Seed A** and **Seed B** tabs opening each full shot rail. Treating both seeds together turns an unintentional duplicate into an early look at $L_1$ seed variance long before the formal `R10`↔`R20` check.
 
 ::: {.study-outset .ye-run-figure}
-::: {#med-r2a-card}
+::: {#med-r2-card}
 
-<div class="ye-run-card" data-ye-run="R2a"></div>
+<div class="ye-run-pair"
+     data-ye-pair="R2a,R2b"
+     data-ye-pair-id="R2"
+     data-ye-pair-title="Norwegian Fjord Ferry &amp; Fog"
+     data-ye-label-a="Seed A"
+     data-ye-label-b="Seed B"
+     data-ye-note-a="Red parka · arch pacing · 3-layer bleed"
+     data-ye-note-b="Navy parka · mirrored pairs · 3-layer bleed"
+     data-ye-default-tab="compare"></div>
 
-`R2a` run plate — Norwegian Fjord Ferry & Fog ($L_1$, `ROBERT`, $10\,\text{s}$, seed A).
+`R2` dual-seed run plate — Norwegian Fjord Ferry & Fog ($L_1$, `ROBERT`, $10\,\text{s}$, seeds A & B).
 :::
 
 <script type="application/json" data-ye-data="R2a">
@@ -677,15 +685,6 @@ Because the same prompt was accidentally generated twice with `ROBERT` on the ex
   }
 }
 </script>
-:::
-
-::: {.study-outset .ye-run-figure}
-::: {#med-r2b-card}
-
-<div class="ye-run-card" data-ye-run="R2b"></div>
-
-`R2b` run plate — Norwegian Fjord Ferry & Fog ($L_1$, `ROBERT`, $10\,\text{s}$, seed B).
-:::
 
 <script type="application/json" data-ye-data="R2b">
 {
@@ -771,39 +770,23 @@ Because the same prompt was accidentally generated twice with `ROBERT` on the ex
 
 ##### Breaking the arithmetic grid without timestamps
 
-Compare @fig-r2a-grid and @fig-r2b-grid directly against @fig-r1-grid. **Without writing a single timestamp, duration, or shot-list bullet**, both seeds moved off `R1`'s even $1\,\text{s}$ metronome and landed cleanly on **$8$ shots** inside the requested $7\text{–}9$ range. Both also carved out real breathing room at the edges: a $2.21\text{–}2.42\,\text{s}$ opening hold, a brisk middle cluster dipping to $0.67\text{–}0.79\,\text{s}$, and a $2\text{–}2.62\,\text{s}$ empty-horizon close.
+Compare @fig-r2-grid directly against @fig-r1-grid. Stacking `Seed A` above `Seed B` on one **shared $0\text{–}10\,\text{s}$ time ruler** shows the difference at a glance: **without writing a single timestamp, duration, or shot-list bullet**, both seeds moved off `R1`'s even $1\,\text{s}$ metronome and landed cleanly on **$8$ shots** inside the requested $7\text{–}9$ range. Both also carved out real breathing room at the edges: a $2.21\text{–}2.42\,\text{s}$ opening hold, a brisk middle cluster dipping to $0.67\text{–}0.79\,\text{s}$, and a $2\text{–}2.62\,\text{s}$ empty-horizon close.
 
-Click any `Place`, `Shot`, `Audio` layer, or `Play` inside @fig-r2a-grid and @fig-r2b-grid to compare how each seed allocates those $10\,\text{s}$ across the two tracks — notice that `R2a` breaks the repeating **Wide $\to$ Tight** pattern almost entirely (only `#1→#2`), while `R2b` still bookends its rapid middle with two nearly mirrored right-profile **Wide $\to$ Tight** pairs (`#1–#2` and `#6–#7`).
-
-::: {.study-outset}
-::: {#fig-r2a-grid}
-```{=html}
-<div class="ye-grid-diagram"
-     data-ye-grid="R2a"
-     data-ye-grid-sim="false"
-     data-ye-grid-seek="true"
-     data-ye-grid-contrast="false"
-     role="region"
-     aria-label="R2a interactive two-track Visual and Audio timeline across 10 seconds"></div>
-```
-
-`R2a` two-track timeline ($10\,\text{s}$, seed A).
-:::
-:::
+Click any `Place`, `Shot`, or `Audio` layer inside @fig-r2-grid to inspect that moment — **`↑ Media 2`** jumps straight to the matching seed tab above, and **`Play`** opens a compact single-stream preview for whichever seed is active (since only one video plays audio cleanly at a time). Notice how `Seed A` breaks the repeating **Wide $\to$ Tight** pattern almost entirely (only `#1→#2`), while `Seed B` still bookends its rapid middle with two nearly mirrored right-profile **Wide $\to$ Tight** pairs (`#1–#2` and `#6–#7`).
 
 ::: {.study-outset}
-::: {#fig-r2b-grid}
+::: {#fig-r2-grid}
 ```{=html}
 <div class="ye-grid-diagram"
-     data-ye-grid="R2b"
-     data-ye-grid-sim="false"
-     data-ye-grid-seek="true"
-     data-ye-grid-contrast="false"
+     data-ye-grid-pair="R2a,R2b"
+     data-ye-label-a="Seed A"
+     data-ye-label-b="Seed B"
+     data-ye-media-label="Media 2"
      role="region"
-     aria-label="R2b interactive two-track Visual and Audio timeline across 10 seconds"></div>
+     aria-label="R2 merged shared-ruler two-seed timeline across 10 seconds"></div>
 ```
 
-`R2b` two-track timeline ($10\,\text{s}$, seed B).
+`R2` shared-ruler timeline comparing seeds A and B ($10\,\text{s}$).
 :::
 :::
 
@@ -834,7 +817,7 @@ Look first at likeness and wardrobe in @fig-r2-bleed. In `R1`, a warm tropical b
 ::: {.ye-evidence-trio}
 ::: {.ye-stack-item}
 ![](assets/you-everywhere/input-robert.jpg){.lightbox group="r2-bleed" fig-alt="Watermarked studio reference portrait of Robert wearing tortoiseshell double-bridge glasses, tan coat, dark navy knit layer, and charcoal-grey shirt."}
-[`Ref` · `ROBERT` (display copy)]{.ye-stack-tag}
+[`Ref` · `ROBERT`]{.ye-stack-tag}
 :::
 
 ::: {.ye-stack-item}
@@ -1015,6 +998,7 @@ On `R1`, both PySceneDetect (`detect-content` and `detect-adaptive`) and raw `ff
 
 | Date | Revision | Summary |
 |---|---|---|
+| **2026-12-23** | **Rev 0.30** | Consolidated `R2a` and `R2b` into one reusable **`Media 2`** dual-seed plate (`Compare`: `2-up sync` + `2 fps strips` | `Seed A` | `Seed B`, reserving `Media 3` for `R3`) and merged both timelines into one shared-ruler **`Figure 5`** (`#fig-r2-grid`). Fixed Quarto inline-`code` specificity leak causing blank boxes inside `.ye-stack-tag` overlays (`Figure 4`, `Figure 6`, `Figure 7`) and tightened `Ref · ROBERT` label wrap. |
 | **2026-12-23** | **Rev 0.29** | Logged completed **`R2`** (`Variant C`, Norwegian Fjord Ferry & Fog, `ROBERT`) as an untouched dual-seed pair — **`R2a`** (`Media 2`) and **`R2b`** (`Media 3`) — after accidental double generation; added exact `24 fps`-verified cut timings (noting fog-induced automated-detection misses), data-driven proportional two-track timelines (`@fig-r2a-grid`, `@fig-r2b-grid`), side-by-side seed comparison (`@tbl-r2-compare`), 3-layer studio collar-bleed plate (`@fig-r2-bleed`), and insert/glass/closing-hold plate (`@fig-r2-craft`). Extended `you-everywhere.{js,css}` with optional `data.timeline` support while keeping `R1` unchanged. |
 | **2026-12-23** | **Rev 0.28** | Added custom **`Media`** cross-reference category (`#med-r1-card` → `Media 1`), shortened all `R1` captions, simplified the arithmetic grid to 2 tracks (**Visual**: `Place` + `Shots`; **Audio**: `Music` + `Foley / SFX`) without the dashed `Illustrative` row, added `R1`-scoped interactivity (synced `Play`/`Pause`, live playhead, `All`/`Wide`/`Tight` filters, clickable layers + `↑ Media 1` detail bar), reframed `#3` entry framing neutrally and removed the over-critical *Framing and axis slips* section (`#fig-r1-stairs`), clarified the coastal-Brazil reflection and *what you don't want* takeaway, removed trailing zeros on whole seconds (`1 s`, `2 s`, `3 s`), and bolded **`Wide → Tight`**. |
 | **2026-12-23** | **Rev 0.27** | Added declarative `data-ye-grid-*` feature flags (`sim`, `modes`, `presets`, `controls`, `seek`, `contrast`) to the two-track arithmetic grid so simulator controls stay turned off on `R1` (keeping `R1` calm and spoiler-free with click-to-seek only) and can be switched on cleanly later for Triad C (`R7`–`R9`). |

@@ -156,7 +156,21 @@ All placed inside `::: {.study-outset}` (`1000px`) — **never** built-in Quarto
 | `.ye-evidence-split` (`.is-media-left` / `.is-media-right`) | Responsive 2-column CSS Grid (stacks `<= 820px`) | Pairs narrative prose directly beside a `#fig-*` plate. |
 | `.ye-pair-equal-h` | Flex ratio `0.75 : 1.779` (`.ye-pair-slot-portrait` + `.ye-pair-slot-frame`) + `.ye-pair-labels` | Aligns a `3:4` studio portrait and a `16:9` clip frame to identical height. |
 | `.ye-pair-stack` + `.ye-stack-item` + `.ye-stack-tag` | Vertical 2-frame stack with translucent corner tags | Contrasts consecutive locations (e.g., `#5` glasshouse vs. `#7` overlook). |
+| `.ye-evidence-trio` | Equal-height flex trio (`0.747 : 1.779 : 1.779`) | Portrait reference beside two `16:9` frames (e.g., `R2` collar-bleed plate). |
+| `.ye-pair-grid` | Responsive `2×2` grid of `16:9` frames | Compact insert/closing-hold gallery (collapses to 1 col on mobile). |
 | `.ye-strip-figure` | Styles Quarto `::: {#fig-* layout-ncol=3}` subfigures | Crisp 3-panel progression strips with left-aligned subcaptions and `group="r1-evidence"` lightbox navigation. |
+
+---
+
+### D. Reusable Dual-Run Pair Card & Merged Timeline (`Rev 0.30`)
+
+Designed for **`R2` (`R2a`/`R2b`)** and reusable for twin pairs (`R4`↔`R6`, `R10`↔`R20`) so paired runs keep **one** `Media` number (`Media 2`, reserving `Media 3` for `R3`) and **one** shared time ruler:
+
+- **Pair Run Plate:** `<div class="ye-run-pair" data-ye-pair="R2a,R2b" data-ye-pair-id="R2" data-ye-pair-title="..." data-ye-label-a="Seed A" data-ye-label-b="Seed B" data-ye-default-tab="compare"></div>`
+  - **Tabs:** `Compare` (`2-up sync` side-by-side clips with shared scrubber and single-active-audio switch **`A | B | Mute`**, plus aligned `2 fps strips` stacked view) | `Seed A` (full Run Card) | `Seed B` (full Run Card).
+  - Deduplicates the shared verbatim `Prompt used` strip at the bottom (`hidePrompt: true` on child Run Cards).
+- **Merged Shared-Ruler Timeline:** `<div class="ye-grid-diagram" data-ye-grid-pair="R2a,R2b" data-ye-label-a="Seed A" data-ye-label-b="Seed B" data-ye-media-label="Media 2"></div>`
+  - Stacks both seeds on one `0s–10s` ruler with one vertical playhead rail, one clickable readout bar, a single-stream mini video monitor for the active seed, and `↑ Media 2` links that switch the pair card to the matching seed tab and seek.
 
 ---
 
@@ -185,6 +199,7 @@ Keep these in mind when extending `you-everywhere.{css,js}` or reusing these pla
 7. **Bootstrap `<aside>` grid override:** Never use bare `<aside>` inside custom CSS grids (use `<div role="region">`). See `docs/layout-and-design.md` Override Contract #6.
 8. **Quarto lightbox `title=` & MathJax:** Quarto copies raw subfigure caption text into the anchor `title="..."` attribute (so `$2.13\,\text{s}$` appears literally as `2.13\,\text{s}` in the popup header), and adding `description="..."` displays a second line below it. Decide per study whether to accept that popup quirk or use plain `2.13 s` inside subfigure captions.
 9. **Windows `quarto preview` rename race (`os error 2`):** Running `quarto render <file>` while `quarto preview` watches the same `.qmd` can collide on `_site/` file rename. Check `_site/` mtime / output before re-running, and sync static CSS/JS edits via `Copy-Item` into `_site/`.
+10. **Cosmo `p code:not(.sourceCode)` specificity leak inside `.ye-stack-tag`:** Quarto/Cosmo sets `background-color: #f1eee7` with specificity `(0,2,2)`, beating a bare `.ye-stack-tag code` rule `(0,1,1)` and turning corner tags into blank light boxes (light text on light background). Override explicitly with `.ye-stack-tag code:not(.sourceCode)` + `background-color: transparent !important; color: inherit !important;`.
 
 ---
 

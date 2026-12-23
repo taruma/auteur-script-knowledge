@@ -90,9 +90,9 @@
     const set = gridTimeListeners.get(runId);
     if (set) set.forEach((fn) => fn(t, shotIdx, isPlaying));
   };
-  const pauseOthers = (current) => {
+  const pauseOthers = (current, alsoKeep) => {
     allVideos.forEach((v) => {
-      if (v !== current && !v.paused) v.pause();
+      if (v !== current && v !== alsoKeep && !v.paused) v.pause();
     });
   };
 
@@ -847,15 +847,17 @@
 
   // Mount every inline editorial plate
   const playerApis = new Map();
-  document.querySelectorAll('.ye-run-card[data-ye-run]').forEach((mount) => {
-    const id = mount.dataset.yeRun;
+  const pairApis = new Map(); // runId -> { showSeed(id), el }
+
+  function mountSingleRunCard(mount, id, opts = {}) {
     const data = runs[id];
-    if (!data) return;
+    if (!data) return null;
 
     const startMinimal = data.defaultView === 'minimal';
+    const hidePrompt = Boolean(opts.hidePrompt);
     const cardPrompts = resolvePrompts(data);
     const usedPrompt = cardPrompts.find((p) => p.selected) || cardPrompts[0] || null;
-    const usedPromptHTML = usedPrompt
+    const usedPromptHTML = (!hidePrompt && usedPrompt)
       ? `<details class="ye-used-prompt">
            <summary>
              <span class="ye-used-prompt-label">
@@ -995,7 +997,338 @@
         setTimeout(() => { cardCopyBtn.innerHTML = `${ICON.copy}<span>Copy</span>`; }, 1400);
       });
     }
+    return playerApi;
+  }
+
+  document.querySelectorAll('.ye-run-card[data-ye-run]').forEach((mount) => {
+    mountSingleRunCard(mount, mount.dataset.yeRun);
   });
+
+  // ==== Reusable Dual-Run Pair Card (A | B | Compare) ====
+  function mountRunPair(mount) {
+    const ids = (mount.dataset.yePair || '').split(',').map((s) => s.trim()).filter(Boolean);
+    if (ids.length < 2) return;
+    const idA = ids[0];
+    const idB = ids[1];
+    const dataA = runs[idA];
+    const dataB = runs[idB];
+    if (!dataA || !dataB) return;
+
+    const labelA = mount.dataset.yeLabelA || 'Seed A';
+    const labelB = mount.dataset.yeLabelB || 'Seed B';
+    const pairTitle = mount.dataset.yePairTitle || dataA.title.replace(/\s*\([^)]*\)\s*$/, '');
+    const pairBadge = mount.dataset.yePairId || dataA.id.replace(/[ab]$/i, '');
+    const noteA = mount.dataset.yeNoteA || `${dataA.shots.length} cuts · ${dataA.rhythm.split('·')[0].trim()}`;
+    const noteB = mount.dataset.yeNoteB || `${dataB.shots.length} cuts · ${dataB.rhythm.split('·')[0].trim()}`;
+    const defaultTab = mount.dataset.yeDefaultTab || 'compare'; // 'a' | 'b' | 'compare'
+    const sharedPrompts = resolvePrompts(dataA);
+    const sharedPrompt = sharedPrompts.find((p) => p.selected) || sharedPrompts[0] || null;
+    const totalDur = Math.max(dataA.duration, dataB.duration);
+
+    let activeTab = defaultTab;
+    let cmpMode = '2up'; // '2up' | 'strips'
+    let audioFocus = 'a'; // 'a' | 'b' | 'mute'
+    let cmpRaf = null;
+    let cmpPlaying = false;
+
+    const usedPromptHTML = sharedPrompt
+      ? `<details class="ye-used-prompt">
+           <summary>
+             <span class="ye-used-prompt-label">
+               <span class="ye-used-prompt-caret" aria-hidden="true">${ICON.chevron}</span>
+               <span><strong>Prompt used</strong> · ${esc(dataA.variant || `Variant ${sharedPrompt.key}`)} — ${esc(sharedPrompt.label)} <em>(shared verbatim by ${esc(idA)} &amp; ${esc(idB)})</em></span>
+             </span>
+             <span class="ye-used-prompt-state"></span>
+           </summary>
+           <div class="ye-used-prompt-body">
+             <pre class="ye-prompt-pre">${esc(sharedPrompt.text)}</pre>
+             <div class="ye-used-prompt-foot">
+               <span>Exact verbatim prompt passed to both untouched first-pass generations.</span>
+               <button type="button" class="ye-btn" data-pair-copy>${ICON.copy}<span>Copy</span></button>
+             </div>
+           </div>
+         </details>`
+      : '';
+
+    mount.innerHTML = `
+      <div class="ye-pair-card" data-pair-root>
+        <div class="ye-pair-head">
+          <div class="ye-pair-head-left">
+            <span class="ye-badge-id">${esc(pairBadge)}</span>
+            <span class="ye-badge-lvl">${esc(dataA.level)}</span>
+            <span class="ye-head-title">${esc(pairTitle)}</span>
+            <span class="ye-head-sub">${esc(dataA.variant)} · ${esc(dataA.portrait?.name || '')} · ${esc(dataA.aspect)} · ${dataA.duration.toFixed(2)}s · 2 seeds</span>
+          </div>
+          <div class="ye-pair-head-right">
+            <div class="ye-pair-switch" role="tablist" aria-label="View seed or comparison">
+              <button type="button" role="tab" class="ye-pair-tab" data-pair-tab="compare">Compare</button>
+              <button type="button" role="tab" class="ye-pair-tab" data-pair-tab="a">${esc(labelA)}</button>
+              <button type="button" role="tab" class="ye-pair-tab" data-pair-tab="b">${esc(labelB)}</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ye-pair-pane" data-pair-pane="compare">
+          <div class="ye-cmp-toolbar">
+            <div class="ye-cmp-modes" role="group" aria-label="Comparison style">
+              <span>Style</span>
+              <button type="button" class="ye-cmp-mode-btn is-active" data-cmp-mode="2up">2-up sync</button>
+              <button type="button" class="ye-cmp-mode-btn" data-cmp-mode="strips">2 fps strips</button>
+            </div>
+            <div class="ye-cmp-audio" data-cmp-audio-wrap role="group" aria-label="Active audio source">
+              <span>Audio</span>
+              <button type="button" class="ye-cmp-audio-btn is-active" data-cmp-audio="a">${esc(labelA)}</button>
+              <button type="button" class="ye-cmp-audio-btn" data-cmp-audio="b">${esc(labelB)}</button>
+              <button type="button" class="ye-cmp-audio-btn" data-cmp-audio="mute">Mute</button>
+            </div>
+          </div>
+
+          <div data-cmp-view="2up">
+            <div class="ye-cmp-videos">
+              <div class="ye-cmp-slot">
+                <div class="ye-cmp-frame" data-cmp-frame="a" title="Click to play/pause both clips">
+                  <video loop playsinline preload="metadata" src="${esc(dataA.video)}" aria-label="${esc(idA)} comparison video"></video>
+                  <span class="ye-cmp-badge">${esc(labelA)} · ${esc(idA)}</span>
+                  <span class="ye-cmp-shot-badge" data-cmp-shot="a">#1 · 00.00s</span>
+                  <span class="ye-cmp-audio-dot" data-cmp-adot="a">Audio</span>
+                </div>
+                <div class="ye-cmp-meta">
+                  <span><strong>${esc(dataA.shots.length)} cuts</strong> · ${esc(noteA)}</span>
+                  <button type="button" class="ye-cmp-meta-link" data-jump-seed="a">Full rail →</button>
+                </div>
+              </div>
+              <div class="ye-cmp-slot">
+                <div class="ye-cmp-frame" data-cmp-frame="b" title="Click to play/pause both clips">
+                  <video loop playsinline preload="metadata" src="${esc(dataB.video)}" aria-label="${esc(idB)} comparison video"></video>
+                  <span class="ye-cmp-badge">${esc(labelB)} · ${esc(idB)}</span>
+                  <span class="ye-cmp-shot-badge" data-cmp-shot="b">#1 · 00.00s</span>
+                  <span class="ye-cmp-audio-dot" data-cmp-adot="b" hidden>Audio</span>
+                </div>
+                <div class="ye-cmp-meta">
+                  <span><strong>${esc(dataB.shots.length)} cuts</strong> · ${esc(noteB)}</span>
+                  <button type="button" class="ye-cmp-meta-link" data-jump-seed="b">Full rail →</button>
+                </div>
+              </div>
+            </div>
+            <div class="ye-cmp-transport">
+              <button type="button" class="ye-cmp-play" data-cmp-play>${ICON.play}<span>Play both</span></button>
+              <div class="ye-cmp-range-wrap">
+                <input type="range" class="ye-cmp-range" data-cmp-range min="0" max="${totalDur.toFixed(2)}" step="0.02" value="0" aria-label="Shared playback scrubber">
+                <span class="ye-cmp-time" data-cmp-time>00.00 / ${totalDur.toFixed(2)}s</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ye-cmp-strips" data-cmp-view="strips" hidden>
+            <div class="ye-cmp-strip-block">
+              <div class="ye-cmp-strip-head">
+                <span><strong>${esc(labelA)} · ${esc(idA)}</strong> — ${esc(noteA)}</span>
+                <button type="button" class="ye-cmp-meta-link" data-jump-seed="a">Full rail →</button>
+              </div>
+              <img src="${esc(dataA.strip)}" alt="${esc(idA)} 2 fps contact strip" class="ye-cmp-strip-img" data-strip-zoom="a">
+            </div>
+            <div class="ye-cmp-strip-block">
+              <div class="ye-cmp-strip-head">
+                <span><strong>${esc(labelB)} · ${esc(idB)}</strong> — ${esc(noteB)}</span>
+                <button type="button" class="ye-cmp-meta-link" data-jump-seed="b">Full rail →</button>
+              </div>
+              <img src="${esc(dataB.strip)}" alt="${esc(idB)} 2 fps contact strip" class="ye-cmp-strip-img" data-strip-zoom="b">
+            </div>
+          </div>
+        </div>
+
+        <div class="ye-pair-pane" data-pair-pane="a" hidden><div class="ye-run-card" data-pair-host="a"></div></div>
+        <div class="ye-pair-pane" data-pair-pane="b" hidden><div class="ye-run-card" data-pair-host="b"></div></div>
+
+        ${usedPromptHTML}
+      </div>
+    `;
+
+    const hostA = mount.querySelector('[data-pair-host="a"]');
+    const hostB = mount.querySelector('[data-pair-host="b"]');
+    const apiA = mountSingleRunCard(hostA, idA, { hidePrompt: true });
+    const apiB = mountSingleRunCard(hostB, idB, { hidePrompt: true });
+
+    const vidA = mount.querySelector('[data-cmp-frame="a"] video');
+    const vidB = mount.querySelector('[data-cmp-frame="b"] video');
+    allVideos.add(vidA);
+    allVideos.add(vidB);
+
+    const cmpRange = mount.querySelector('[data-cmp-range]');
+    const cmpTime = mount.querySelector('[data-cmp-time]');
+    const cmpPlay = mount.querySelector('[data-cmp-play]');
+    const shotBadgeA = mount.querySelector('[data-cmp-shot="a"]');
+    const shotBadgeB = mount.querySelector('[data-cmp-shot="b"]');
+    const adotA = mount.querySelector('[data-cmp-adot="a"]');
+    const adotB = mount.querySelector('[data-cmp-adot="b"]');
+
+    const syncAudioUI = () => {
+      vidA.muted = audioFocus !== 'a';
+      vidB.muted = audioFocus !== 'b';
+      if (adotA) adotA.hidden = audioFocus !== 'a';
+      if (adotB) adotB.hidden = audioFocus !== 'b';
+      mount.querySelectorAll('[data-cmp-audio]').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.cmpAudio === audioFocus);
+      });
+    };
+
+    const stopCmpTick = () => {
+      if (cmpRaf != null) {
+        cancelAnimationFrame(cmpRaf);
+        cmpRaf = null;
+      }
+    };
+
+    const updateCmpReadout = (t) => {
+      const clamped = Math.max(0, Math.min(totalDur, t));
+      if (cmpRange) cmpRange.value = clamped.toFixed(2);
+      if (cmpTime) cmpTime.textContent = `${fmtTime(clamped)} / ${totalDur.toFixed(2)}s`;
+      const idxA = findShotIdx(dataA, clamped);
+      const idxB = findShotIdx(dataB, clamped);
+      if (shotBadgeA) shotBadgeA.textContent = `#${dataA.shots[idxA].n} ${dataA.shots[idxA].size} · ${fmtTime(clamped)}s`;
+      if (shotBadgeB) shotBadgeB.textContent = `#${dataB.shots[idxB].n} ${dataB.shots[idxB].size} · ${fmtTime(clamped)}s`;
+      notifyGridListeners(`${idA},${idB}`, clamped, idxA, cmpPlaying);
+    };
+
+    const startCmpTick = () => {
+      if (cmpRaf != null) return;
+      const tick = () => {
+        if (!cmpPlaying) { cmpRaf = null; return; }
+        const t = vidA.currentTime || 0;
+        if (Math.abs((vidB.currentTime || 0) - t) > 0.16 && vidB.readyState >= 2) {
+          vidB.currentTime = Math.min(dataB.duration, t);
+        }
+        updateCmpReadout(t);
+        cmpRaf = requestAnimationFrame(tick);
+      };
+      cmpRaf = requestAnimationFrame(tick);
+    };
+
+    const setCmpPlaying = (play) => {
+      if (play) {
+        pauseOthers(vidA, vidB);
+        syncAudioUI();
+        cmpPlaying = true;
+        Promise.all([vidA.play().catch(() => {}), vidB.play().catch(() => {})]);
+        if (cmpPlay) {
+          cmpPlay.classList.add('is-active');
+          cmpPlay.innerHTML = `${ICON.pause}<span>Pause both</span>`;
+        }
+        startCmpTick();
+      } else {
+        cmpPlaying = false;
+        stopCmpTick();
+        vidA.pause();
+        vidB.pause();
+        if (cmpPlay) {
+          cmpPlay.classList.remove('is-active');
+          cmpPlay.innerHTML = `${ICON.play}<span>Play both</span>`;
+        }
+        updateCmpReadout(vidA.currentTime || 0);
+      }
+    };
+
+    const pausePairIfExternal = () => {
+      if (cmpPlaying && vidA.paused && vidB.paused) setCmpPlaying(false);
+      else if (cmpPlaying && (vidA.paused || vidB.paused)) {
+        // One video was paused by pauseOthers() from another player
+        setCmpPlaying(false);
+      }
+    };
+    vidA.addEventListener('pause', pausePairIfExternal);
+    vidB.addEventListener('pause', pausePairIfExternal);
+
+    const seekBoth = (t) => {
+      const target = Math.max(0, Math.min(totalDur, t));
+      if (vidA.readyState >= 1) vidA.currentTime = Math.min(dataA.duration, target);
+      if (vidB.readyState >= 1) vidB.currentTime = Math.min(dataB.duration, target);
+      updateCmpReadout(target);
+    };
+
+    const setActiveTab = (tab) => {
+      if (tab !== 'compare' && cmpPlaying) setCmpPlaying(false);
+      if (tab !== 'a' && apiA && !apiA.video.paused) apiA.video.pause();
+      if (tab !== 'b' && apiB && !apiB.video.paused) apiB.video.pause();
+      activeTab = tab;
+      mount.querySelectorAll('[data-pair-tab]').forEach((btn) => {
+        const isOn = btn.dataset.pairTab === tab;
+        btn.classList.toggle('is-active', isOn);
+        btn.setAttribute('aria-selected', String(isOn));
+      });
+      mount.querySelectorAll('[data-pair-pane]').forEach((pane) => {
+        pane.hidden = pane.dataset.pairPane !== tab;
+      });
+    };
+
+    mount.querySelectorAll('[data-pair-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => setActiveTab(btn.dataset.pairTab));
+    });
+    mount.querySelectorAll('[data-jump-seed]').forEach((btn) => {
+      btn.addEventListener('click', () => setActiveTab(btn.dataset.jumpSeed));
+    });
+    mount.querySelectorAll('[data-cmp-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        cmpMode = btn.dataset.cmpMode;
+        if (cmpMode === 'strips' && cmpPlaying) setCmpPlaying(false);
+        mount.querySelectorAll('[data-cmp-mode]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        mount.querySelectorAll('[data-cmp-view]').forEach((v) => { v.hidden = v.dataset.cmpView !== cmpMode; });
+        const aw = mount.querySelector('[data-cmp-audio-wrap]');
+        if (aw) aw.hidden = cmpMode === 'strips';
+      });
+    });
+    mount.querySelectorAll('[data-cmp-audio]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        audioFocus = btn.dataset.cmpAudio;
+        syncAudioUI();
+      });
+    });
+    mount.querySelectorAll('[data-cmp-frame]').forEach((frame) => {
+      frame.addEventListener('click', () => setCmpPlaying(!cmpPlaying));
+    });
+    cmpPlay?.addEventListener('click', () => setCmpPlaying(!cmpPlaying));
+    cmpRange?.addEventListener('input', () => seekBoth(Number(cmpRange.value)));
+    mount.querySelectorAll('[data-strip-zoom]').forEach((img) => {
+      img.addEventListener('click', () => {
+        const d = img.dataset.stripZoom === 'a' ? dataA : dataB;
+        openLightbox(d.strip, `${d.id} 2 fps contact strip`);
+      });
+    });
+
+    const pairCopyBtn = mount.querySelector('[data-pair-copy]');
+    if (pairCopyBtn && sharedPrompt) {
+      pairCopyBtn.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(sharedPrompt.text); } catch {}
+        pairCopyBtn.innerHTML = `${ICON.check}<span>Copied</span>`;
+        setTimeout(() => { pairCopyBtn.innerHTML = `${ICON.copy}<span>Copy</span>`; }, 1400);
+      });
+    }
+
+    const controller = {
+      el: mount,
+      showAndSeek: (targetId, t) => {
+        const tab = targetId === idB ? 'b' : (targetId === idA ? 'a' : 'compare');
+        setActiveTab(tab);
+        if (tab === 'a') apiA?.seekToTime(t);
+        else if (tab === 'b') apiB?.seekToTime(t);
+        else seekBoth(t);
+        mount.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      },
+      seekCompare: (t) => {
+        if (activeTab === 'compare') seekBoth(t);
+        else if (activeTab === 'a') apiA?.seekToTime(t);
+        else apiB?.seekToTime(t);
+      },
+    };
+    pairApis.set(idA, controller);
+    pairApis.set(idB, controller);
+    pairApis.set(`${idA},${idB}`, controller);
+
+    syncAudioUI();
+    setActiveTab(defaultTab);
+    updateCmpReadout(0);
+  }
+
+  document.querySelectorAll('.ye-run-pair[data-ye-pair]').forEach(mountRunPair);
 
   // ==== Interactive Two-Track Arithmetic Grid Simulator ====
   const GRID_PLACES = ['Boardwalk', 'Painted steps', 'Glasshouse', 'Overlook', 'Sunset cliffs', 'Place 6'];
@@ -2083,4 +2416,380 @@
   }
 
   document.querySelectorAll('[data-ye-grid]').forEach(mountArithmeticGrid);
+
+  // ==== Merged Shared-Ruler Dual Timeline (data-ye-grid-pair="R2a,R2b") ====
+  function mountPairedGrid(el) {
+    const ids = (el.dataset.yeGridPair || '').split(',').map((s) => s.trim()).filter(Boolean);
+    if (ids.length < 2) return;
+    const idA = ids[0];
+    const idB = ids[1];
+    const dataA = runs[idA];
+    const dataB = runs[idB];
+    if (!dataA || !dataB) return;
+
+    const tlA = dataA.timeline || {};
+    const tlB = dataB.timeline || {};
+    const labelA = el.dataset.yeLabelA || 'Seed A';
+    const labelB = el.dataset.yeLabelB || 'Seed B';
+    const mediaLbl = el.dataset.yeMediaLabel || tlA.mediaLabel || 'Media 2';
+    const total = Math.max(dataA.duration, dataB.duration);
+
+    let activeSeed = 'a';
+    let activeShotIdx = 0;
+    let activeTime = 0;
+    let activeFocus = { kind: 'shot', seed: 'a', idx: 0 };
+    let isPlaying = false;
+    let previewOpen = false;
+    let miniVideo = null;
+    let miniRaf = null;
+    let miniMuted = false;
+
+    const fmtRange = (s) => `${fmtDur(s.start).replace(/s$/, '')}–${fmtDur(s.end)}`;
+    const activeData = () => (activeSeed === 'b' ? dataB : dataA);
+
+    el.innerHTML = `
+      <div class="ye-grid-formulas" data-dg-head></div>
+      <div class="ye-grid-monitor" data-dg-monitor hidden></div>
+      <div class="ye-grid-scroll" data-dg-scroll></div>
+      <div class="ye-grid-detail" data-dg-detail></div>
+      <div class="ye-grid-foot">
+        <div class="ye-grid-legend">
+          <span class="ye-grid-legend-item"><span class="ye-flag-dot ye-flag-warn"></span>Collar bleed</span>
+          <span class="ye-grid-legend-item"><span class="ye-flag-dot ye-flag-note"></span>Continuity / detail note</span>
+          <span class="ye-grid-legend-item"><span class="ye-flag-dot ye-flag-good"></span>Strong hold</span>
+        </div>
+        <span class="ye-grid-omitted">0 timestamps in prompt · <strong>8 shots</strong> each (ask: 7–9) · both break <code>R1</code>’s 1s grid</span>
+      </div>
+    `;
+
+    const headEl = el.querySelector('[data-dg-head]');
+    const monitorEl = el.querySelector('[data-dg-monitor]');
+    const scrollEl = el.querySelector('[data-dg-scroll]');
+    const detailEl = el.querySelector('[data-dg-detail]');
+
+    const renderGroupHTML = (seedKey, seedLabel, data, tl) => {
+      const places = Array.isArray(tl.places) ? tl.places : [];
+      const roles = Array.isArray(tl.roles) ? tl.roles : [];
+      const locsHTML = places.map((loc, idx) => {
+        const dur = Math.max(0.05, loc.end - loc.start);
+        return `<div class="ye-loc-block is-clickable" style="--ye-c:${loc.color};flex:${dur} 1 0" data-dg-place="${seedKey}:${idx}" title="Inspect ${esc(seedLabel)} · ${esc(loc.name)}">`
+          + `<span class="ye-loc-name">${esc(loc.name)}</span>`
+          + `<span class="ye-loc-dur">${fmtDur(dur)}</span>`
+          + `</div>`;
+      }).join('');
+
+      const shotsHTML = data.shots.map((s, idx) => {
+        const dur = Math.max(0.05, s.end - s.start);
+        const role = roles[idx] || '';
+        const isHold = /hold/i.test(role);
+        const isEmpty = /empty/i.test(role);
+        const isCompact = dur < 0.9;
+        const cls = ['ye-shot-cell', 'is-clickable', isHold ? 'is-hold' : '', isEmpty ? 'is-empty' : '', isCompact ? 'is-compact' : ''].filter(Boolean).join(' ');
+        const color = segColor(s.pair || idx + 1);
+        return `<div class="${cls}" style="--ye-c:${color};flex:${dur} 1 0" data-dg-shot="${seedKey}:${idx}" title="${esc(seedLabel)} #${s.n} ${esc(s.size)} (${fmtRange(s)})">`
+          + `<div class="ye-shot-cell-top"><span>#${s.n}${!isCompact ? ` · ${fmtDur(dur)}` : ''}</span>${flagDot(s.flag)}</div>`
+          + `<div class="ye-shot-cell-size">${esc(s.size)}</div>`
+          + `<div class="ye-shot-cell-role">${esc(role || fmtDur(dur))}</div>`
+          + `</div>`;
+      }).join('');
+
+      const bracketsHTML = (Array.isArray(tl.brackets) ? tl.brackets : []).map((b) => {
+        const dur = Math.max(0.05, b.end - b.start);
+        return `<div class="ye-pair-bracket" style="--ye-c:${b.color};flex:${dur} 1 0">${b.label}</div>`;
+      }).join('');
+
+      return `
+        <div class="ye-track-group is-visual">
+          <div class="ye-grid-row">
+            <div class="ye-grid-label ye-layer-label"><span class="ye-dual-seed-tag">${esc(seedLabel)}</span><span class="ye-layer-name">Place</span><span class="ye-grid-label-sub">${esc(data.id)}</span></div>
+            <div class="ye-grid-flex">${locsHTML}</div>
+          </div>
+          <div class="ye-grid-row">
+            <div class="ye-grid-label ye-layer-label"><span class="ye-layer-name">Shots</span><span class="ye-grid-label-sub">${data.shots.length} cuts</span></div>
+            <div class="ye-grid-flex">${shotsHTML}</div>
+          </div>
+          ${bracketsHTML ? `<div class="ye-grid-row"><div class="ye-grid-label"></div><div class="ye-grid-flex">${bracketsHTML}</div></div>` : ''}
+        </div>
+      `;
+    };
+
+    const tickStep = total <= 12 ? 1 : 2;
+    const ticks = [];
+    for (let t = 0; t <= total; t += tickStep) {
+      const pct = (t / total) * 100;
+      const cls = t === 0 ? ' is-edge-start' : (t === total ? ' is-edge-end' : '');
+      ticks.push(`<span class="ye-grid-tick${cls}" style="left:${pct}%">${t}s</span>`);
+    }
+
+    scrollEl.innerHTML = `
+      <div class="ye-grid-canvas">
+        <div class="ye-grid-row">
+          <div class="ye-grid-label"><span class="ye-grid-label-main">Shared time</span></div>
+          <div class="ye-grid-ruler" aria-hidden="true">${ticks.join('')}</div>
+        </div>
+        <div class="ye-grid-tracks-shell">
+          <div class="ye-grid-playhead-rail" aria-hidden="true"><div class="ye-grid-playhead" data-dg-playhead style="left:0%"></div></div>
+          ${renderGroupHTML('a', labelA, dataA, tlA)}
+          <div class="ye-dual-sep"></div>
+          ${renderGroupHTML('b', labelB, dataB, tlB)}
+          <div class="ye-track-group is-audio">
+            <div class="ye-grid-row">
+              <div class="ye-grid-label ye-layer-label"><span class="ye-track-tag">Audio</span><span class="ye-layer-name">Shared mix</span><span class="ye-grid-label-sub">Human-verified</span></div>
+              <div class="ye-audio-music is-clickable" data-dg-audio="1" title="Inspect shared audio summary">
+                <span class="ye-audio-bar-label">Subtle music + coastal foley (foghorn drone in ${esc(labelA)} #8) · zero dialogue</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const updateHead = () => {
+      headEl.innerHTML = `
+        <div class="ye-grid-formula-group">
+          <button type="button" class="ye-grid-play-btn${isPlaying ? ' is-active' : ''}" data-dg-play>${isPlaying ? ICON.pause : ICON.play}<span>${isPlaying ? 'Pause' : 'Play'} ${esc(activeSeed === 'b' ? labelB : labelA)}</span></button>
+          <button type="button" class="ye-grid-video-btn${previewOpen ? ' is-active' : ''}" data-dg-vtoggle aria-pressed="${previewOpen}">Video</button>
+          <span><strong>${esc(labelA)}:</strong> 2.42s → 0.71–1.04s → 2.62s</span>
+          <span><strong>${esc(labelB)}:</strong> 2.21s → 0.67–0.83s → 2s</span>
+        </div>
+      `;
+      headEl.querySelector('[data-dg-play]')?.addEventListener('click', () => {
+        if (miniVideo && !miniVideo.paused && !miniVideo.ended) {
+          miniVideo.pause();
+          return;
+        }
+        setPreviewOpen(true);
+        const mv = ensureMiniVideo();
+        if (mv) {
+          if (mv.ended || mv.currentTime >= activeData().duration - 0.05) mv.currentTime = 0;
+          mv.play().catch(() => {});
+        }
+      });
+      headEl.querySelector('[data-dg-vtoggle]')?.addEventListener('click', () => setPreviewOpen(!previewOpen));
+    };
+
+    const stopMiniTick = () => {
+      if (miniRaf != null) { cancelAnimationFrame(miniRaf); miniRaf = null; }
+    };
+
+    const startMiniTick = () => {
+      if (miniRaf != null || !miniVideo) return;
+      const tick = () => {
+        if (!miniVideo || miniVideo.paused || miniVideo.ended) { miniRaf = null; return; }
+        const t = miniVideo.currentTime || 0;
+        const idx = findShotIdx(activeData(), t);
+        syncPlayhead(t, idx, true);
+        miniRaf = requestAnimationFrame(tick);
+      };
+      miniRaf = requestAnimationFrame(tick);
+    };
+
+    const updateMonitorMeta = () => {
+      if (!monitorEl || monitorEl.hidden) return;
+      const d = activeData();
+      const s = d.shots[Math.min(activeShotIdx, d.shots.length - 1)];
+      const badge = monitorEl.querySelector('[data-gm-badge]');
+      if (badge && s) badge.textContent = `${activeSeed === 'b' ? labelB : labelA} · #${s.n} ${s.size} · ${fmtTime(activeTime)}s`;
+      const meta = monitorEl.querySelector('[data-gm-meta]');
+      if (meta && s) {
+        meta.innerHTML = `<div class="ye-gm-title">${flagDot(s.flag)}<strong>${esc(d.id)} #${s.n} ${esc(s.size)}</strong> · ${esc(s.loc)} <span class="ye-grid-detail-time">${fmtRange(s)}</span></div>`
+          + `<div class="ye-gm-sub">${esc(s.motion)} · ${esc(s.outfit)}</div>`
+          + `<div class="ye-gm-note">${esc(s.note)}</div>`;
+      }
+      const centerBtn = monitorEl.querySelector('[data-gm-center]');
+      if (centerBtn) centerBtn.classList.toggle('is-hidden', Boolean(miniVideo && !miniVideo.paused && !miniVideo.ended));
+    };
+
+    const ensureMiniVideo = () => {
+      if (!monitorEl) return null;
+      const d = activeData();
+      if (miniVideo && miniVideo.dataset.seed === activeSeed) return miniVideo;
+      if (miniVideo) {
+        miniVideo.pause();
+        allVideos.delete(miniVideo);
+        miniVideo = null;
+      }
+      monitorEl.innerHTML = `
+        <div class="ye-gm-stage">
+          <video loop playsinline preload="metadata" data-seed="${activeSeed}" src="${esc(d.video)}" aria-label="${esc(d.id)} mini preview"></video>
+          <span class="ye-gm-badge" data-gm-badge></span>
+          <button type="button" class="ye-gm-center" data-gm-center aria-label="Play preview">${ICON.play}</button>
+        </div>
+        <div class="ye-gm-info">
+          <div class="ye-gm-meta" data-gm-meta></div>
+          <div class="ye-gm-actions">
+            <button type="button" class="ye-btn" data-gm-mute>${miniMuted ? ICON.volOff : ICON.volOn}<span>${miniMuted ? 'Muted' : 'Audio'}</span></button>
+            <button type="button" class="ye-btn" data-gm-jump>↑ ${esc(mediaLbl)}</button>
+            <button type="button" class="ye-btn" data-gm-close>${ICON.close}<span>Hide</span></button>
+          </div>
+        </div>
+      `;
+      miniVideo = monitorEl.querySelector('video');
+      miniVideo.muted = miniMuted;
+      allVideos.add(miniVideo);
+      const toggle = () => {
+        if (miniVideo.paused || miniVideo.ended) {
+          if (miniVideo.ended) miniVideo.currentTime = 0;
+          miniVideo.play().catch(() => {});
+        } else miniVideo.pause();
+      };
+      miniVideo.addEventListener('click', toggle);
+      monitorEl.querySelector('[data-gm-center]')?.addEventListener('click', toggle);
+      miniVideo.addEventListener('play', () => {
+        pauseOthers(miniVideo);
+        isPlaying = true;
+        updateHead();
+        updateMonitorMeta();
+        startMiniTick();
+      });
+      const onStop = () => {
+        stopMiniTick();
+        isPlaying = false;
+        updateHead();
+        updateMonitorMeta();
+      };
+      miniVideo.addEventListener('pause', onStop);
+      miniVideo.addEventListener('ended', onStop);
+      monitorEl.querySelector('[data-gm-mute]')?.addEventListener('click', (e) => {
+        miniMuted = !miniMuted;
+        miniVideo.muted = miniMuted;
+        e.currentTarget.innerHTML = `${miniMuted ? ICON.volOff : ICON.volOn}<span>${miniMuted ? 'Muted' : 'Audio'}</span>`;
+      });
+      monitorEl.querySelector('[data-gm-jump]')?.addEventListener('click', () => {
+        pairApis.get(d.id)?.showAndSeek(d.id, activeTime);
+      });
+      monitorEl.querySelector('[data-gm-close]')?.addEventListener('click', () => setPreviewOpen(false));
+      return miniVideo;
+    };
+
+    const setPreviewOpen = (open) => {
+      previewOpen = open;
+      if (monitorEl) monitorEl.hidden = !open;
+      if (open) {
+        const mv = ensureMiniVideo();
+        if (mv && mv.readyState >= 1) mv.currentTime = Math.min(activeData().duration, activeTime);
+        else if (mv) mv.addEventListener('loadedmetadata', () => { if (mv) mv.currentTime = Math.min(activeData().duration, activeTime); }, { once: true });
+        updateMonitorMeta();
+      } else if (miniVideo && !miniVideo.paused) {
+        miniVideo.pause();
+      }
+      updateHead();
+    };
+
+    const updateSelection = () => {
+      scrollEl.querySelectorAll('[data-dg-shot]').forEach((cell) => {
+        const [sk, idx] = cell.dataset.dgShot.split(':');
+        cell.classList.toggle('is-selected', activeFocus.kind === 'shot' && sk === activeFocus.seed && Number(idx) === activeFocus.idx);
+      });
+      scrollEl.querySelectorAll('[data-dg-place]').forEach((blk) => {
+        const [sk, idx] = blk.dataset.dgPlace.split(':');
+        blk.classList.toggle('is-selected', activeFocus.kind === 'place' && sk === activeFocus.seed && Number(idx) === activeFocus.idx);
+      });
+      scrollEl.querySelectorAll('[data-dg-audio]').forEach((a) => {
+        a.classList.toggle('is-selected', activeFocus.kind === 'audio');
+      });
+    };
+
+    const renderDetail = () => {
+      const jumpTarget = activeData().id;
+      const jumpBtn = `<button type="button" class="ye-grid-jump" data-dg-jump>↑ ${esc(mediaLbl)} (${esc(activeSeed === 'b' ? labelB : labelA)})</button>`;
+      if (activeFocus.kind === 'audio') {
+        detailEl.innerHTML = `<div class="ye-grid-detail-main"><strong>Shared audio · human-verified</strong><span class="ye-grid-detail-sep">·</span><span>Subtle music bed and quiet coastal foley across both seeds (${esc(labelA)} adds a low foghorn drone at #8); zero dialogue or voiceover.</span></div>${jumpBtn}`;
+      } else if (activeFocus.kind === 'place') {
+        const d = activeFocus.seed === 'b' ? dataB : dataA;
+        const loc = (d.timeline?.places || [])[activeFocus.idx];
+        if (!loc) return;
+        detailEl.innerHTML = `<div class="ye-grid-detail-main"><strong>${esc(d.id)} · ${esc(loc.name)}</strong><span class="ye-grid-detail-time">${fmtRange(loc)}</span><span class="ye-grid-detail-sep">·</span><span>${esc(loc.note || '')}</span></div>${jumpBtn}`;
+      } else {
+        const d = activeFocus.seed === 'b' ? dataB : dataA;
+        const s = d.shots[activeFocus.idx] || d.shots[0];
+        const role = (d.timeline?.roles || [])[activeFocus.idx] || '';
+        detailEl.innerHTML = `<div class="ye-grid-detail-main">${flagDot(s.flag)}<strong>${esc(d.id)} #${s.n} ${esc(s.size)}</strong>${role ? `<span class="ye-grid-detail-role">${esc(role)}</span>` : ''}<span class="ye-grid-detail-time">${fmtRange(s)}</span><span class="ye-grid-detail-sep">·</span><span>${esc(s.loc)} · ${esc(s.motion)} — ${esc(s.note)}</span></div>${jumpBtn}`;
+      }
+      detailEl.querySelector('[data-dg-jump]')?.addEventListener('click', () => {
+        pairApis.get(jumpTarget)?.showAndSeek(jumpTarget, activeTime);
+      });
+    };
+
+    const syncPlayhead = (t, shotIdx, playing) => {
+      activeTime = t;
+      isPlaying = playing;
+      const pct = total > 0 ? Math.max(0, Math.min(100, (t / total) * 100)) : 0;
+      const ph = scrollEl.querySelector('[data-dg-playhead]');
+      if (ph) {
+        ph.style.left = `${pct.toFixed(3)}%`;
+        ph.classList.toggle('is-visible', t > 0.01 || playing);
+      }
+      if (shotIdx !== activeShotIdx) {
+        activeShotIdx = shotIdx;
+        if (playing) activeFocus = { kind: 'shot', seed: activeSeed, idx: shotIdx };
+        updateSelection();
+        renderDetail();
+      }
+      updateMonitorMeta();
+    };
+
+    scrollEl.querySelectorAll('[data-dg-shot]').forEach((cell) => {
+      cell.addEventListener('click', () => {
+        const [sk, idxStr] = cell.dataset.dgShot.split(':');
+        const idx = Number(idxStr);
+        const seedChanged = sk !== activeSeed;
+        activeSeed = sk;
+        activeShotIdx = idx;
+        const s = activeData().shots[idx];
+        activeTime = s ? s.start + 0.01 : 0;
+        activeFocus = { kind: 'shot', seed: sk, idx };
+        if (previewOpen && seedChanged) {
+          const mv = ensureMiniVideo();
+          if (mv && mv.readyState >= 1) mv.currentTime = activeTime;
+        } else if (miniVideo && miniVideo.readyState >= 1) {
+          miniVideo.currentTime = activeTime;
+        }
+        syncPlayhead(activeTime, idx, isPlaying);
+        updateHead();
+        updateSelection();
+        renderDetail();
+      });
+    });
+
+    scrollEl.querySelectorAll('[data-dg-place]').forEach((blk) => {
+      blk.addEventListener('click', () => {
+        const [sk, idxStr] = blk.dataset.dgPlace.split(':');
+        const idx = Number(idxStr);
+        const seedChanged = sk !== activeSeed;
+        activeSeed = sk;
+        const d = activeData();
+        const loc = (d.timeline?.places || [])[idx];
+        activeShotIdx = loc?.shotIndices?.[0] ?? 0;
+        activeTime = loc ? loc.start + 0.01 : 0;
+        activeFocus = { kind: 'place', seed: sk, idx };
+        if (previewOpen && seedChanged) ensureMiniVideo();
+        syncPlayhead(activeTime, activeShotIdx, isPlaying);
+        updateHead();
+        updateSelection();
+        renderDetail();
+      });
+    });
+
+    scrollEl.querySelectorAll('[data-dg-audio]').forEach((a) => {
+      a.addEventListener('click', () => {
+        activeFocus = { kind: 'audio', seed: activeSeed, idx: 0 };
+        updateSelection();
+        renderDetail();
+      });
+    });
+
+    // Listen to Media 2 Compare sync playback
+    const key = `${idA},${idB}`;
+    if (!gridTimeListeners.has(key)) gridTimeListeners.set(key, new Set());
+    gridTimeListeners.get(key).add((t, idxA, playing) => {
+      syncPlayhead(t, activeSeed === 'b' ? findShotIdx(dataB, t) : idxA, playing);
+    });
+
+    updateHead();
+    updateSelection();
+    renderDetail();
+  }
+
+  document.querySelectorAll('[data-ye-grid-pair]').forEach(mountPairedGrid);
 })();
