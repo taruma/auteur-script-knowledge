@@ -2,7 +2,7 @@
 
 This internal maintainer document is the single source of truth for the bespoke components, configuration flags, layout conventions, and Quarto gotchas used in `research/studies/when-you-stop-writing-the-script.qmd` (`assets/you-everywhere.css` + `assets/you-everywhere.js`).
 
-> **Scope note:** This is an internal maintainer guide (alongside `docs/layout-and-design.md` and `docs/auteur-card-guide.md`), outside `_quarto.yml`'s public site build. The study itself is currently a **draft in progress** (`Rev 0.38`) — not yet wired into `_quarto.yml`, `research/overview.qmd`, or `CHANGELOG.md` — and does not alter **Auteur Script `v0.4.0`** or **Website `v1.1.0`**.
+> **Scope note:** This is an internal maintainer guide (alongside `docs/layout-and-design.md` and `docs/auteur-card-guide.md`), outside `_quarto.yml`'s public site build. The study itself is currently a **draft in progress** (`Rev 0.39`) — not yet wired into `_quarto.yml`, `research/overview.qmd`, or `CHANGELOG.md` — and does not alter **Auteur Script `v0.4.0`** or **Website `v1.1.0`**.
 
 ---
 
@@ -10,21 +10,46 @@ This internal maintainer document is the single source of truth for the bespoke 
 
 | Dimension | `grocery-run-seedance-eval.qmd` (`eval.css`) | Script Pages (`.auteur-card`) | `when-you-stop-writing-the-script.qmd` (`you-everywhere.css`) |
 |---|---|---|---|
-| **Data storage** | External JSON (`research/studies/data/*.json`) + build-time SVG charts (`tools/eval-charts.mjs`) | YAML frontmatter `footage:` + standalone `.txt` scripts | **Single-file inline JSON** (`<script type="application/json" data-ye-data="R1">`) directly inside the `.qmd` |
+| **Data storage** | External JSON (`research/studies/data/*.json`) + build-time SVG charts (`tools/eval-charts.mjs`) | YAML frontmatter `footage:` + standalone `.txt` scripts | **Decoupled pure JSON partials** (`research/studies/_you-everywhere/_data/*.json`) inlined at build time via Quarto `{{< include >}}` (zero `fetch()`, `file://`-safe) |
 | **Visual chrome** | Okabe–Ito charts, KPI cards, rubric badges | Minimal media player + syntax-highlighted script card | **Borderless editorial monograph plates** (hairline top/bottom rules, inline SVG icons, zero card borders) |
 | **Evaluation style** | Numeric rubric pass/partial/fail scores | N/A | **Qualitative tags only** (`Realized`, `Drifted / Leaked`, `Omitted`, `Improvised (Helpful)`, `Ambiguous`) + human review |
-| **Runtime JS** | `assets/eval-interactive.js` | `_extensions/auteur/controls.html` | `assets/you-everywhere.js` (zero external deps, theme-aware via `--as-*` CSS tokens) |
+| **Runtime JS** | `assets/eval-interactive.js` | `_extensions/auteur/controls.html` | **8 classic `defer` scripts under `assets/ye/`** sharing `window.YE` (zero bundler, zero deps, theme-aware via `--as-*` CSS tokens) |
 | **Timeline / pacing** | Static generated contact sheets | Video playback only | **2 fps filmstrip playback scrubber** + **interactive two-track arithmetic grid** (feature-flagged per run) |
 
-Do **not** mix `eval.css` / `eval-interactive.js` into this study, and do **not** load `you-everywhere.{css,js}` globally in `_quarto.yml`. Opt in strictly via the study's YAML `include-in-header`:
+Do **not** mix `eval.css` / `eval-interactive.js` into this study, and do **not** load `you-everywhere.css` or `assets/ye/*` globally in `_quarto.yml`. Opt in strictly via the study's YAML `include-in-header`:
 
 ```yaml
 include-in-header:
   - text: '<meta property="og:type" content="article">'
   - text: '<link rel="stylesheet" href="assets/study.css">'
   - text: '<link rel="stylesheet" href="assets/you-everywhere.css">'
-  - text: '<script src="assets/you-everywhere.js" defer></script>'
+  - text: '<script src="assets/ye/ye-core.js" defer></script>'
+  - text: '<script src="assets/ye/ye-run-card.js" defer></script>'
+  - text: '<script src="assets/ye/ye-run-pair.js" defer></script>'
+  - text: '<script src="assets/ye/ye-grid.js" defer></script>'
+  - text: '<script src="assets/ye/ye-grid-pair.js" defer></script>'
+  - text: '<script src="assets/ye/ye-morph.js" defer></script>'
+  - text: '<script src="assets/ye/ye-dissector.js" defer></script>'
+  - text: '<script src="assets/ye/ye-init.js" defer></script>'
 ```
+
+> **Quarto nested-include rule (`Rev 0.39`):** Per-run prose lives in `research/studies/_you-everywhere/_r1.qmd`, `_r2.qmd`, `_r3.qmd` (leading `_` prevents standalone HTML rendering). Inside those partials, **nested `{{< include >}}` paths resolve relative to the parent document (`research/studies/`)**, so JSON includes must be written `{{< include _you-everywhere/_data/<name>.json >}}` — never `_data/<name>.json`. Image paths similarly stay `assets/you-everywhere/...`.
+
+### Decoupled File Map (`Rev 0.39`)
+
+| File | Role |
+|---|---|
+| `research/studies/when-you-stop-writing-the-script.qmd` | Thin narrative spine (~560 lines) calling `{{< include _you-everywhere/_r#.qmd >}}` |
+| `research/studies/_you-everywhere/_r1.qmd`..`_r3.qmd` | Per-run prose, visual plates, tables, and `<script type="application/json">` include tags |
+| `research/studies/_you-everywhere/_data/*.json` | Pure, lintable JSON payloads (`r1`, `r2a`, `r2b`, `r2-morph`, `r2-dissector`, `r3a`, `r3b`, `r3a-dissector`, `r3b-dissector`) |
+| `assets/ye/ye-core.js` | Shared `window.YE` registry (`esc`, `ICON`, formatters, `runs`, `loadRuns`, `allVideos`, `pauseOthers`, `playerApis`, `pairApis`, listeners, lightbox + Escape close) |
+| `assets/ye/ye-run-card.js` | Single Run Card + Inspect modal (`mountSingleRunCard`, `closeModal`, `isModalOpen`) |
+| `assets/ye/ye-run-pair.js` | Dual-Run Pair Card (`mountRunPair`, `separatePrompts`, `pauseAll`, `isAnyPlaying`) |
+| `assets/ye/ye-grid.js` | Single 2-track timeline + Triad C simulator (`mountArithmeticGrid`) |
+| `assets/ye/ye-grid-pair.js` | Shared-ruler dual timeline (`mountPairedGrid`, live Play/Pause sync) |
+| `assets/ye/ye-morph.js` | Stacked pacing comparison + SVG duration graph (`mountPacingMorph`) |
+| `assets/ye/ye-dissector.js` | Interactive Prompt Dissector + paired switcher (`mountPromptDissector`, `mountDissectorPair`) |
+| `assets/ye/ye-init.js` | Deterministic boot entrypoint (`YE.loadRuns()` → mount all 7 selectors in order with nesting guards) |
 
 ---
 

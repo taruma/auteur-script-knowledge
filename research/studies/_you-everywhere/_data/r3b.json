@@ -1,0 +1,93 @@
+{
+  "id": "R3b",
+  "level": "L2",
+  "levelLabel": "Abstract Shot-Template + Pool",
+  "title": "Botanical Dome (Var C)",
+  "variant": "Variant C",
+  "aspect": "16:9",
+  "duration": 10.04,
+  "res": "854×480 · 24 fps · 1.14 Mbps review copy",
+  "date": "2026-12-23",
+  "generatorMeta": "TBD (original archive: 5.01 Mbps, SSIM 0.9752 / 16.05 dB vs. review copy; audio -31.7 dB mean / -13.6 dB max, 0 silences)",
+  "portrait": {
+    "name": "Rosa",
+    "src": "assets/you-everywhere/input-rosa.jpg",
+    "note": "Watermarked web display copy; clean unwatermarked file sent to generator."
+  },
+  "video": "https://media.taruma.my.id/tests/you-everywhere/R3_C_ROSA%20-%20compressed.mp4",
+  "scrubber": "assets/you-everywhere/r3c-scrubber.jpg",
+  "strip": "assets/you-everywhere/r3c-strip-2fps.jpg",
+  "cutMethod": "PySceneDetect 0.7.1 detect-content (7 cuts / 8 shots; exact 24 fps match with ffmpeg scene >= 0.12 [0.18–0.31; Cut 1 f39 scored 0.184, missed by 0.20] and MAD spikes 26.9–49.5; GOP I-frame at f111/4.63s excluded [MAD 2.6], true cut f115/4.79s has no I-frame; verified against 2 fps strip).",
+  "rhythm": "1.63s → 6 quick (0.83–1.38s) → 1.63s · 0% navy bleed",
+  "audio": "Ethereal harp, warm cello swells, water droplets & dome echo · Human-verified: zero dialogue, soft 'haah' sigh/gasp at ~4.x s (#4).",
+  "prompts": [
+    {
+      "key": "C",
+      "label": "Twilight Luminous Botanical Dome",
+      "selected": true,
+      "text": "[INTENT]\nCreate a 10-second enchanted cinematic montage following Subject wandering through a towering glass botanical conservatory at blue hour as bioluminescent ferns, amber lanterns, and floating pollen awaken — bathed in pure wonder and quiet happiness. Maintain consistent framing throughout, with no on-screen text, subtitles, or watermarks.\n\n[CHARACTERS]\n@image1 as Subject: Preserve exact face, hair, age, and natural build only. Do not reuse any shirt, neckline, collar, jacket, or clothing layer from the reference image — dress Subject in a completely different outfit from the wardrobe pool below for each visible appearance, with no repeated garments or inner layers. Keep Subject's face clearly readable in key close-ups rather than hiding every frame in silhouette.\n\n[EMOTION]\nhushed intrigue -> wide-eyed disbelief -> enchanted wonder -> warm delighted smile -> serene glowing happiness\n\n[AESTHETIC]\nMood: Magical, warm, luminous childlike awe\nColor & Light: Soft twilight indigo glass overhead, glowing warm amber paper lights, luminous emerald foliage, delicate cyan bioluminescent mist, and drifting golden pollen\nOptics & Texture: Clean anamorphic cinema film glow, velvety bokeh highlights, rich gentle shadows, smooth floating camera movement with poised quiet holds\nFraming: Towering curved iron glasswork, shimmering leaf reflections, unobstructed luminous close-ups, and glowing depth layers\nShot Count: 8 shots\nPacing: Deliberately asymmetrical — open with a quiet suspended breath inside the glowing dome, quicken gently through tactile wonders and drifting light, then linger in radiant calm wonder\nAudio: Soft mist spritzer hum, gentle water droplets on broad leaves, quiet glass-dome echo, and sparkling ethereal harp with warm cello swells; zero dialogue, sighs, gasps, or voiceover\nOptional V.O.: None\n\n[LOCATION POOL]\n- Curved iron spiral walkway curving high beneath glowing glass conservatory arches\n- Mirror-dark lily pond dusted with floating warm golden light orbs\n- Lush canopy tunnel lined with softly shimmering emerald and cyan ferns\n- Tall glass-paned alcove filled with drifting luminous pollen motes\n- Quiet mossy stone bridge arching above mist-lit night-blooming orchids\n\n[WARDROBE POOL]\n- Crisp cream satin bomber jacket over a warm peach silk camisole\n- Emerald-green textured corduroy overshirt with wide stone-white linen pants\n- Soft apricot ribbed mock-neck knit worn solo with tailored beige trousers\n- Dusty-rose airy trench coat flowing open over a white pleated blouse\n\n[EXECUTION]\nBuild 8 distinct shots across 10 seconds following the emotion chain, aesthetic, and asymmetrical pacing above. Pull unique settings from the location pool and completely fresh outfits from the wardrobe pool so no two appearances repeat the same look, and avoid repeating the exact same wide-to-tight formula at consecutive locations:\n- Establish: Luminous atmospheric frame unveiling the glowing glass dome and drifting golden motes before showing Subject up close.\n- Enter: Distant or rear wide view placing Subject small beneath towering lit arches and glowing foliage.\n- Tactile Insert: Tight close detail of a hand gently passing through drifting amber light, fingertips touching a dewy glowing leaf, or shoes crossing wet mossy stone.\n- Observe: Readable three-quarter close-up of Subject gazing up with sparkling wide-eyed wonder and a soft rising smile, face unobstructed.\n- Framed Glimpse: Subject viewed through translucent leaves, glowing mist, or iron railings with clean open sightlines.\n- Scale Shift: High sweeping or low soaring wide revealing the vast curved glass canopy and luminous interior reflections.\n- Joyful Turn: Mid-range delighted moment of Subject turning slowly in wonder as warm glowing motes drift across her face.\n- Close: Unhurried lingering shot releasing the sequence into floating golden light and peaceful magic."
+    }
+  ],
+  "shots": [
+    { "n": 1, "start": 0.00, "end": 1.63, "pair": 1, "size": "WS", "loc": "Dome hall", "motion": "Slow push-in", "outfit": "No subject (empty B-roll)", "note": "Blue-hour glass dome, lanterns & drifting mist", "flag": "good" },
+    { "n": 2, "start": 1.63, "end": 2.63, "pair": 1, "size": "WS", "loc": "Curved iron walkway", "motion": "Slow follow", "outfit": "Emerald corduroy overshirt + stone-white linen pants", "note": "Exact wardrobe match; blonde streak readable rear-3/4", "flag": "good" },
+    { "n": 3, "start": 2.63, "end": 3.46, "pair": 2, "size": "Insert", "loc": "Fern foliage", "motion": "Locked macro", "outfit": "Bare hand / wrist", "note": "Cyan bioluminescent ripple blooms directly from fingertip touch", "flag": "good" },
+    { "n": 4, "start": 3.46, "end": 4.79, "pair": 3, "size": "CU", "loc": "Glass-paned alcove", "motion": "Gentle drift", "outfit": "Cream collared jacket + peach ribbed knit", "note": "Cross-pool blend (borrows #3 knit); human-verified 'haah' (~4.x s)", "flag": "warn" },
+    { "n": 5, "start": 4.79, "end": 5.75, "pair": 4, "size": "MW", "loc": "Stone/iron bridge", "motion": "Lateral slide", "outfit": "Rose-pink open coat + white pleated blouse + cream pants", "note": "Clean leaf parallax; minimal moss, coat brighter than dusty-rose", "flag": "note" },
+    { "n": 6, "start": 5.75, "end": 7.04, "pair": 1, "size": "High WS", "loc": "Dome hall", "motion": "Crane glide", "outfit": "No subject (empty B-roll)", "note": "2nd empty hall wide; no visible interior water reflections", "flag": "note" },
+    { "n": 7, "start": 7.04, "end": 8.42, "pair": 5, "size": "MS", "loc": "Lily pond", "motion": "Micro push-in", "outfit": "Apricot ribbed crewneck + tailored beige trousers", "note": "180° spin keeps streak locked; mock-neck drifted lower; edge crop", "flag": "good" },
+    { "n": 8, "start": 8.42, "end": 10.04, "pair": 5, "size": "Bokeh CU", "loc": "Lily pond reflections", "motion": "Dreamy drift", "outfit": "No subject (empty B-roll)", "note": "3rd empty shot; warm amber & cyan bokeh release (1.63s)", "flag": "good" }
+  ],
+  "audit": [
+    { "tag": "Realized", "cue": "8/8 roles & order", "text": "All 8 generic shot-role bullets fired in exact order with symmetrical 1.63s bookends and a crisp 0.83s macro insert; zero consecutive Wide → Tight pairs." },
+    { "tag": "Realized", "cue": "Zero navy reference bleed", "text": "Explicit inner-layer exclusion eliminated Rosa's dark-navy crewneck t-shirt across every shot." },
+    { "tag": "Realized", "cue": "Generalized identity & streak", "text": "Exact face, age, and unprompted blonde/yellow front hair streak locked in all 4 Rosa shots (#2, #4, #5, #7) with zero flicker during #7's 180° spin." },
+    { "tag": "Realized", "cue": "4/5 location pool & core wardrobe", "text": "Curved iron walkway, glass alcove, bridge over orchids, and lily pond realized cleanly; #2 emerald overshirt + linen pants and #7 apricot knit + beige pants hit strongly." },
+    { "tag": "Realized", "cue": "Harp, cello & droplets", "text": "Ethereal harp, warm cello swells, water droplets, and dome echo flow smoothly with zero spoken dialogue." },
+    { "tag": "Drifted / Leaked", "cue": "Soft 'haah' sigh/gasp (~4.x s)", "text": "Human-verified breathy sigh/gasp in #4 as Rosa's lips part in awe — violating explicit 'zero ... sighs, gasps'." },
+    { "tag": "Drifted / Leaked", "cue": "Cross-pool wardrobe blend (#4)", "text": "Cream satin bomber drifted to matte cream collared jacket; peach silk camisole borrowed the ribbed peach/apricot knit texture from Wardrobe #3." },
+    { "tag": "Drifted / Leaked", "cue": "Minor color/material drifts", "text": "#7 mock-neck dropped to crewneck; #5 dusty-rose shifted brighter pastel pink; cream/beige pants recurred across #2/#5/#7; #5 bridge had minimal moss." },
+    { "tag": "Omitted", "cue": "Lush canopy tunnel", "text": "Location pool item #3 (emerald/cyan fern canopy tunnel) never appeared as a distinct walkthrough space." },
+    { "tag": "Omitted", "cue": "Interior dome reflections (#6)", "text": "High wide dome shot lacked clear reflective floor/glass interior reflections; mist spritzer hum blended into airy ambience." },
+    { "tag": "Improvised (Helpful)", "cue": "Bioluminescence on touch (#3)", "text": "Cyan glow blooms outward across wet leaflets directly from Rosa's fingertip contact." },
+    { "tag": "Ambiguous", "cue": "Pond waterline footing (#7)", "text": "Thigh-up crop directly over mirror-dark lily pond obscures whether Rosa stands on a dry bank or stone step." }
+  ],
+  "timeline": {
+    "mediaLabel": "Media 3",
+    "formulaHTML": "<span><strong>Shots:</strong> 8 (ask: 8)</span><span><strong>Shape:</strong> 1.63s → 0.83s min → 1.63s exhale</span>",
+    "places": [
+      { "name": "Dome hall", "start": 0.00, "end": 1.63, "color": "var(--ye-p1)", "shotIndices": [0], "note": "Empty twilight conservatory establishing hold (#1)." },
+      { "name": "Walkway", "start": 1.63, "end": 2.63, "color": "var(--ye-p1)", "shotIndices": [1], "note": "Elevated iron walkway; emerald overshirt + linen pants." },
+      { "name": "Fern", "start": 2.63, "end": 3.46, "color": "var(--ye-p2)", "shotIndices": [2], "note": "0.83s fingertip touch triggering cyan bioluminescence." },
+      { "name": "Alcove", "start": 3.46, "end": 4.79, "color": "var(--ye-p3)", "shotIndices": [3], "note": "Pollen-filled glass alcove CU; cross-pool knit + 'haah' (~4.x s)." },
+      { "name": "Bridge", "start": 4.79, "end": 5.75, "color": "var(--ye-p4)", "shotIndices": [4], "note": "Foreground fern glimpse onto stone/iron bridge & orchids." },
+      { "name": "Dome hall", "start": 5.75, "end": 7.04, "color": "var(--ye-p1)", "shotIndices": [5], "note": "2nd empty hall wide from high crane angle." },
+      { "name": "Lily pond", "start": 7.04, "end": 10.04, "color": "var(--ye-p5)", "shotIndices": [6, 7], "note": "180° spin (#7) releasing into abstract amber/cyan bokeh (#8)." }
+    ],
+    "brackets": [
+      { "label": "<strong>Open · 1.63s</strong>", "start": 0.00, "end": 1.63, "color": "var(--ye-p1)" },
+      { "label": "Macro", "start": 2.63, "end": 3.46, "color": "var(--ye-p2)" },
+      { "label": "No consecutive Wide→Tight", "start": 3.46, "end": 7.04, "color": "var(--ye-p4)" },
+      { "label": "<strong>Lily pond · 3s</strong>", "start": 7.04, "end": 10.04, "color": "var(--ye-p5)" }
+    ],
+    "roles": ["Empty", "Enter", "Insert", "CU", "Glimpse", "Empty", "Turn", "Empty"],
+    "audio": {
+      "musicSub": "Harp · cello",
+      "musicBar": "Ethereal harp + warm cello swells ('haah' ~4.x s)",
+      "musicNote": "Smooth score bridging every cut; breathy sigh/gasp heard ~4.x s in #4.",
+      "foleySub": "Droplets · echo",
+      "foleyBar": "Water droplets (#3) + quiet glass-dome echo",
+      "foleyNote": "Mist spritzer hum blended subtly into ambient dome floor; zero spoken dialogue."
+    },
+    "cutMarkers": [
+      { "time": 4.20, "tag": "'Haah' cue", "note": "Human-verified soft breathy sigh/gasp (~4.x s) as Rosa's lips part in awe." }
+    ],
+    "legend": [
+      { "cls": "ye-flag-warn", "label": "Blend / 'haah'" },
+      { "cls": "ye-flag-note", "label": "Drift / hall reuse" },
+      { "cls": "ye-flag-good", "label": "Clean hit / glow" }
+    ],
+    "foot": "4/5 locations · <strong>8/8 roles</strong> · 0% navy bleed · <strong>45% empty B-roll</strong> (3/8 shots)",
+    "showFilter": false
+  }
+}

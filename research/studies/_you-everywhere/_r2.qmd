@@ -1,0 +1,189 @@
+#### $R_2$ — Norwegian Fjord Ferry & Fog ($L_1$, global pillars) {#sec-r2}
+
+$R_1$ showed what a single paragraph can already hold — likeness, wardrobe swap, and musical mood — yet its timing fell flat into ten identical $1\,\text{s}$ cuts and five repeating **Wide $\to$ Tight** pairs. Rather than jumping straight to stopwatch timestamps or a written shot list, $R_2$ tests a gentler shift on a completely different world (a foggy morning ferry crossing along a Norwegian fjord): **can naming *where* to hold and *where* to accelerate bend that flat metronome?**
+
+To picture that shift before inspecting the prompt itself, read all four timelines stacked on one shared $0\text{–}10\,\text{s}$ ruler inside @fig-r2-morph, with a **shot-duration dynamics** line graph directly underneath. $R_1$ sits completely flat along the dashed $1\,\text{s}$ reference line, while $R_2$'s qualitative intent bends into a deep U-curve — an extended opening hold, a brisk middle cluster, and an unhurried final exhale — written entirely in words with **zero timestamps** ([boundaries, not handcuffs]{term="boundaries_not_handcuffs"}). Press **Play sweep** (or click any row or legend item) to isolate each curve from baseline to both generated seeds.
+
+::: {.study-outset}
+::: {#fig-r2-morph}
+```{=html}
+<div class="ye-morph"
+     data-ye-morph="R2"
+     role="region"
+     aria-label="Stacked pacing comparison and duration dynamics line graph across R1 grid, R2 intent, R2a, and R2b"></div>
+```
+
+Stacked pacing comparison and shot-duration dynamics ($R_1$ vs. $R_2$ intent, $R_{2a}$, $R_{2b}$).
+:::
+
+<script type="application/json" data-ye-morph-data="R2">
+{{< include _you-everywhere/_data/r2-morph.json >}}
+</script>
+:::
+
+##### Translating Auteur Script to an $L_1$ prompt
+
+Moving from plain prose into structured pillars also connects directly back to **Auteur Script `v0.4.0`** — though $R_2$ deliberately adapts [the 3 core pillars]{term="core_pillars"} for rapid delegation rather than writing a full scene script. Familiar [Macro-Blocks]{term="macro_block"} return (`[INTENT]`, `[AESTHETIC]`, `[EXECUTION]`), yet their jobs shift: a new `[CHARACTERS]` pillar splits out `@image1` [reference binding]{term="reference_binding"} and wardrobe replacement, `[AESTHETIC]` expands into nine fields (adding `Shot Count`, qualitative `Pacing`, and `Optional V.O.`), and `[EXECUTION]` flattens into one prose micro-arc instead of [Macro-State]{term="macro_state"} lines using the `->` [chaining operator]{term="chaining_operator"}. Still absent are shot-list bullets, `[EMOTION]` chains, separate pools, timestamps, and aspect-ratio numbers.
+
+Before reading the footage, use @fig-r2-prompt to walk through the **exact verbatim $R_2$ prompt**:
+
+- **Why written** explains why each pillar and underlined cue is worded the way it is (including what changed relative to $R_1$).
+- **Auteur bridge** maps every block back to its canonical Auteur Script `v0.4.0` role — tagging what stayed intact, split out, expanded, or flattened.
+- **Guess → Result** starts **spoiler-safe** on our educated pre-run predictions, including the open **$7\text{–}9$ shot-count range** (*floor $7$, middle $8$, or ceiling $9$?*). Switch to **Reveal $R_{2a}$ / $R_{2b}$** once you are ready to compare each guess against both clips.
+
+::: {.study-outset}
+::: {#fig-r2-prompt}
+```{=html}
+<div class="ye-dissector"
+     data-ye-dissector="R2"
+     role="region"
+     aria-label="Interactive annotated breakdown of the verbatim R2 prompt"></div>
+```
+
+Annotated verbatim $R_2$ prompt across rationale, Auteur Script bridge, and pre-run guesses.
+:::
+
+<script type="application/json" data-ye-dissector-data="R2">
+{{< include _you-everywhere/_data/r2-dissector.json >}}
+</script>
+:::
+
+Because the same prompt was accidentally generated twice with **Robert** on the exact same settings, **both** unedited first-pass outputs are housed inside one compact comparison plate (@med-r2-card) rather than discarding either — defaulting to a **Compare** view (2-up sync and aligned $2\,\text{fps}$ strips) with **Seed A** and **Seed B** tabs opening each full shot rail. Treating both seeds together turns an unintentional duplicate into an early look at $L_1$ seed variance long before the formal $R_{10}$↔$R_{20}$ check.
+
+::: {.study-outset .ye-run-figure}
+::: {#med-r2-card}
+
+<div class="ye-run-pair"
+     data-ye-pair="R2a,R2b"
+     data-ye-pair-id="R2"
+     data-ye-pair-title="Norwegian Fjord Ferry &amp; Fog"
+     data-ye-label-a="Seed A"
+     data-ye-label-b="Seed B"
+     data-ye-note-a="Red parka · arch pacing · 3-layer bleed"
+     data-ye-note-b="Navy parka · mirrored pairs · 3-layer bleed"
+     data-ye-default-tab="compare"></div>
+
+$R_2$ dual-seed run plate — Norwegian Fjord Ferry & Fog ($L_1$, Robert, $10\,\text{s}$, seeds A & B).
+:::
+
+<script type="application/json" data-ye-data="R2a">
+{{< include _you-everywhere/_data/r2a.json >}}
+</script>
+
+<script type="application/json" data-ye-data="R2b">
+{{< include _you-everywhere/_data/r2b.json >}}
+</script>
+:::
+
+##### Breaking the arithmetic grid without timestamps
+
+Compare @fig-r2-grid directly against @fig-r1-grid. Stacking Seed A above Seed B on one **shared $0\text{–}10\,\text{s}$ time ruler** shows the difference at a glance: **without writing a single timestamp, duration, or shot-list bullet**, both seeds moved off $R_1$'s even $1\,\text{s}$ metronome and landed dead-center on **$8$ shots** inside the requested $7\text{–}9$ range (two seeds is too small to call midpoint bias a rule yet, though worth watching on future open ranges). Both also carved out real breathing room at the edges: a $2.21\text{–}2.42\,\text{s}$ opening hold, a brisk middle cluster dipping to $0.67\text{–}0.79\,\text{s}$, and a $2\text{–}2.62\,\text{s}$ empty-horizon close.
+
+Click any Place, Shot, or Audio layer inside @fig-r2-grid to inspect that moment — switching **Compare | Seed A | Seed B** stays synced two ways with @med-r2-card. In **Compare**, compact color-coded Place strips sit right above slim cut-timing bars (with dots marking narrow zones), and **Video** opens a synced 2-up side-by-side preview; switching to **Seed A** or **Seed B** expands that seed's full two-track timeline on its own. Notice how Seed A breaks the repeating **Wide $\to$ Tight** pattern almost entirely (only #1 $\to$ #2), while Seed B still bookends its rapid middle with two nearly mirrored right-profile **Wide $\to$ Tight** pairs (#1–#2 and #6–#7).
+
+::: {.study-outset}
+::: {#fig-r2-grid}
+```{=html}
+<div class="ye-grid-diagram"
+     data-ye-grid-pair="R2a,R2b"
+     data-ye-label-a="Seed A"
+     data-ye-label-b="Seed B"
+     data-ye-media-label="Media 2"
+     role="region"
+     aria-label="R2 merged shared-ruler two-seed timeline across 10 seconds"></div>
+```
+
+$R_2$ shared-ruler timeline comparing seeds A and B ($10\,\text{s}$).
+:::
+:::
+
+##### Same prompt, two seeds: what held and what leaked
+
+Having two untouched seeds from one verbatim $L_1$ prompt exposes the split between structural control and portrait prior gravity. @tbl-r2-compare aligns $R_{2a}$ and $R_{2b}$ side by side on the traits that matter most at $L_1$.
+
+::: {.study-outset}
+
+| Observation | $R_{2a}$ (seed A) | $R_{2b}$ (seed B) |
+|---|---|---|
+| **Shot count** *(ask: $7\text{–}9$)* | $8$ shots | $8$ shots |
+| **Pacing shape** | Arch: $2.42\,\text{s}$ → $0.71\text{–}1.04\,\text{s}$ → $2.62\,\text{s}$ | Symmetric arch: $2.21\,\text{s}$ → $0.67\text{–}0.83\,\text{s}$ → $2\,\text{s}$ |
+| **Wide $\to$ Tight pairs** | Only #1 $\to$ #2 | Two mirrored pairs (#1–#2, #6–#7) |
+| **Inserts & empty B-roll** | Boot insert, hand insert, empty sea | Boot insert, rain-glass wipe, empty twin headlands |
+| **Signal-red accent** | Whole outer rain parka | Tiny defocused dot behind cabin glass |
+| **Studio collar bleed** | All $3$ portrait layers inside red parka (#2, #7) | All $3$ portrait layers inside navy parka (#7; partial #2) |
+| **Audio** *(human-verified)* | Subtle piano/foghorn + coastal foley, no dialogue | Subtle music + coastal foley, no dialogue |
+
+: Side-by-side comparison of the two untouched $R_2$ seeds (Variant C, Robert). {#tbl-r2-compare tbl-colwidths="[24,38,38]"}
+
+:::
+
+At first glance, @fig-r2-bleed looks like a costume miss: both seeds swapped **Robert**'s outer coat while keeping all three studio collar layers (charcoal shirt, dark navy knit, tan lapel) stacked neatly underneath, unlike $R_1$'s clean cardigan swap. Tracing it back to the prompt says otherwise. *"Replace his studio clothing naturally with maritime foul-weather layers"* never excluded the reference shirt or knit underneath — swapping just the outer shell **literally complies**, the same way *"an apple on top of a book"* still obeys the prompt even if the book is flying.
+
+We often expect models to read unspoken defaults, so tracing output back to the exact wording teaches more than judging pixels alone. Asking for a full wardrobe refresh — not just an outer coat — surfaced as hidden intent only through elimination, the quiet process people often call *taste*. *(The same trace raises an open wording question for later tests: since repeating hair, beard, and glasses in text echoed `@image1`, does a generalized identity line hold likeness just as well?)*
+
+::: {.study-outset}
+::: {#fig-r2-bleed}
+::: {.ye-evidence-trio}
+::: {.ye-stack-item}
+![](assets/you-everywhere/input-robert.jpg){.lightbox group="r2-bleed" fig-alt="Watermarked studio reference portrait of Robert wearing tortoiseshell double-bridge glasses, tan coat, dark navy knit layer, and charcoal-grey shirt."}
+[Ref · Robert]{.ye-stack-tag}
+:::
+
+::: {.ye-stack-item}
+![](assets/you-everywhere/r2a-shot7-bleed.jpg){.lightbox group="r2-bleed" fig-alt="R2a Shot 7 profile close-up showing Robert's tan lapel, navy knit, and charcoal shirt peeking inside a red rain parka."}
+[$R_{2a}$ #7 · Red parka + 3-layer bleed]{.ye-stack-tag}
+:::
+
+::: {.ye-stack-item}
+![](assets/you-everywhere/r2b-shot7-bleed.jpg){.lightbox group="r2-bleed" fig-alt="R2b Shot 7 profile close-up showing Robert's olive-shifted tan edge, navy knit, and charcoal shirt peeking inside a dark navy parka."}
+[$R_{2b}$ #7 · Navy parka + 3-layer bleed]{.ye-stack-tag}
+:::
+:::
+
+Reference portrait beside $R_{2a}$ #7 and $R_{2b}$ #7 collar bleed.
+:::
+:::
+
+The middle shots show how qualitative pacing reads on screen (@fig-r2-craft): $R_{2a}$ adds wet boots (#3) and a hand on a rain-beaded rail (#4) before ending on open fog (#8), while $R_{2b}$ cuts behind rain-spotted glass (#5) and echoes its twin-headland horizon (#8). One tight insert drifts spatially — in $R_{2a}$ #4, foaming water fills nearly the whole frame with no deck floor anchored, reading ambiguously as if **Robert** stands *outside* the rail over open water.
+
+::: {.study-outset}
+::: {#fig-r2-craft}
+::: {.ye-pair-grid}
+::: {.ye-pair-slot}
+![](assets/you-everywhere/r2a-shot3-boots.jpg){.lightbox group="r2-craft" fig-alt="R2a Shot 3 close insert of black rubber boots stepping along a wet harbor quay."}
+[$R_{2a}$ #3 · Boots insert · $3.25\,\text{s}$]{.ye-stack-tag}
+:::
+
+::: {.ye-pair-slot}
+![](assets/you-everywhere/r2a-shot4-hand.jpg){.lightbox group="r2-craft" fig-alt="R2a Shot 4 close insert of a hand in a red rain sleeve sliding along a wet steel handrail."}
+[$R_{2a}$ #4 · Hand-on-rail insert · $3.96\,\text{s}$]{.ye-stack-tag}
+:::
+
+::: {.ye-pair-slot}
+![](assets/you-everywhere/r2b-shot5-glass.jpg){.lightbox group="r2-craft" fig-alt="R2b Shot 5 view of Robert walking behind a rain-spotted ferry cabin window beside a small red indicator dot."}
+[$R_{2b}$ #5 · Rain-glass cut · $4.83\,\text{s}$]{.ye-stack-tag}
+:::
+
+::: {.ye-pair-slot}
+![](assets/you-everywhere/r2b-shot8-sea.jpg){.lightbox group="r2-craft" fig-alt="R2b Shot 8 empty closing hold of foggy gray sea and faint twin headlands."}
+[$R_{2b}$ #8 · Empty headland hold · $8.04\,\text{s}$]{.ye-stack-tag}
+:::
+:::
+
+Selected $R_2$ inserts, glass cut, and empty closing hold.
+:::
+:::
+
+*(One quiet technical footnote: heavy coastal fog defeated default cut detection far more often than $R_1$'s sunlit beach — automated scene detection caught $6$ of $7$ cuts in $R_{2a}$ and only $3$ of $7$ cuts in $R_{2b}$, requiring I-frame and visual strip cross-checking to verify the exact $24\,\text{fps}$ boundaries recorded in both Run Cards.)*
+
+::: {.callout-note appearance="minimal"}
+**$R_2$ at a glance**
+
+- **What broke from $R_1$:** Both untouched seeds escaped the $1\,\text{s}$ metronome with zero timestamps ($2\text{–}2.62\,\text{s}$ bookend holds, $0.67\text{–}1.21\,\text{s}$ middle cuts, inserts, empty B-roll), both hitting $8$ shots inside the $7\text{–}9$ range.
+- **What held / surfaced:** Facial likeness and glasses locked cleanly; outer parkas swapped while all $3$ unexcluded studio collar layers stayed underneath (**literal compliance**). $R_{2b}$ drifted back to mirrored **Wide $\to$ Tight** pairs (#1–#2, #6–#7); $R_{2a}$ #4 left rail orientation visually ambiguous.
+- **Open wording question:** Since repeating hair, beard, and glasses echoed `@image1`, does a generalized identity line hold likeness just as well?
+:::
+
+##### Why move to $R_3$
+
+$R_2$ settles one half of $H_1$ quickly: **global pillars plus qualitative pacing *can* break $R_1$'s rigid $1\,\text{s}$ grid** — delivering $2\text{–}2.62\,\text{s}$ holds, tactile inserts, and empty closing horizons across both untouched seeds with zero timestamps. Yet **studio collar bleed survived verbatim in both seeds**, and $R_{2b}$ still drifted back toward symmetrical **Wide $\to$ Tight** framing. The next step ($R_3$, $L_2$) introduces an explicit `[EMOTION]` chain plus generic shot-role bullets backed by a **separate** location/wardrobe pool — isolating what happens when the author adds *structural slots* while still forcing the generator to cross-reference pools indirectly.

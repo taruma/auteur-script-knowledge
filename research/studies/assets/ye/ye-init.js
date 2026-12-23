@@ -1,0 +1,43 @@
+/* You, Everywhere runtime — 8/8: Deterministic mount entrypoint.
+ * Loads inline JSON payloads first, then mounts every widget in canonical order.
+ * Load strictly last after all other assets/ye/*.js deferred scripts.
+ */
+(() => {
+  const YE = window.YE;
+  if (!YE) {
+    console.error('You, Everywhere runtime failed to initialize: window.YE is missing.');
+    return;
+  }
+
+  YE.loadRuns?.();
+
+  document.querySelectorAll('.ye-run-card[data-ye-run]').forEach((mount) => {
+    if (mount.closest('.ye-run-pair')) return;
+    YE.mountSingleRunCard?.(mount, mount.dataset.yeRun);
+  });
+
+  document.querySelectorAll('.ye-run-pair[data-ye-pair]').forEach((mount) => {
+    YE.mountRunPair?.(mount);
+  });
+
+  document.querySelectorAll('[data-ye-grid]').forEach((mount) => {
+    YE.mountArithmeticGrid?.(mount);
+  });
+
+  document.querySelectorAll('[data-ye-grid-pair]').forEach((mount) => {
+    YE.mountPairedGrid?.(mount);
+  });
+
+  document.querySelectorAll('[data-ye-morph]').forEach((mount) => {
+    YE.mountPacingMorph?.(mount);
+  });
+
+  document.querySelectorAll('[data-ye-dissector]').forEach((mount) => {
+    if (mount.closest('[data-ye-dissector-pair]')) return;
+    YE.mountPromptDissector?.(mount);
+  });
+
+  document.querySelectorAll('[data-ye-dissector-pair]').forEach((mount) => {
+    YE.mountDissectorPair?.(mount);
+  });
+})();

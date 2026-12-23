@@ -1,0 +1,73 @@
+{
+  "duration": 10,
+  "states": [
+    {
+      "label": "R1 grid",
+      "bars": [
+        { "start": 0, "end": 1, "label": "#1", "sub": "1s", "color": "var(--as-muted)", "height": 48 },
+        { "start": 1, "end": 2, "label": "#2", "sub": "1s", "color": "var(--as-muted)", "height": 48 },
+        { "start": 2, "end": 3, "label": "#3", "sub": "1s", "color": "var(--as-muted)", "height": 48 },
+        { "start": 3, "end": 4, "label": "#4", "sub": "1s", "color": "var(--as-muted)", "height": 48 },
+        { "start": 4, "end": 5, "label": "#5", "sub": "1s", "color": "var(--as-muted)", "height": 48 },
+        { "start": 5, "end": 6, "label": "#6", "sub": "1s", "color": "var(--as-muted)", "height": 48 },
+        { "start": 6, "end": 7, "label": "#7", "sub": "1s", "color": "var(--as-muted)", "height": 48 },
+        { "start": 7, "end": 8, "label": "#8", "sub": "1s", "color": "var(--as-muted)", "height": 48 },
+        { "start": 8, "end": 9, "label": "#9", "sub": "1s", "color": "var(--as-muted)", "height": 48 },
+        { "start": 9, "end": 10, "label": "#10", "sub": "1s", "color": "var(--as-muted)", "height": 48 }
+      ],
+      "zones": [
+        { "span": 10, "html": "<strong>Even 1s metronome</strong> · 10 equal cuts · 0 holds" }
+      ],
+      "note": "<strong>R1 baseline:</strong> bare shot count (10) across 10s defaults to uniform 1s slices.",
+      "stat": "0 timestamps · 10 shots"
+    },
+    {
+      "label": "R2 intent",
+      "bars": [
+        { "start": 0, "end": 2.4, "label": "Hold", "sub": "anchor", "color": "var(--ye-p1)", "height": 98, "isHold": true },
+        { "start": 2.4, "end": 3.25, "label": "·", "sub": "fast", "color": "var(--ye-p2)", "height": 44 },
+        { "start": 3.25, "end": 4.05, "label": "·", "sub": "fast", "color": "var(--ye-p2)", "height": 34 },
+        { "start": 4.05, "end": 4.85, "label": "·", "sub": "fast", "color": "var(--ye-p3)", "height": 38 },
+        { "start": 4.85, "end": 5.75, "label": "·", "sub": "fast", "color": "var(--ye-p3)", "height": 46 },
+        { "start": 5.75, "end": 6.6, "label": "·", "sub": "fast", "color": "var(--ye-p4)", "height": 40 },
+        { "start": 6.6, "end": 7.5, "label": "·", "sub": "fast", "color": "var(--ye-p4)", "height": 48 },
+        { "start": 7.5, "end": 10.0, "label": "Exhale", "sub": "stillness", "color": "var(--ye-p5)", "height": 96, "isHold": true, "isEmpty": true }
+      ],
+      "zones": [
+        { "span": 2.4, "html": "<strong>Extended hold</strong>" },
+        { "span": 5.1, "html": "Brief kinetic middle (no timestamps)" },
+        { "span": 2.5, "html": "<strong>Unhurried stillness</strong>" }
+      ],
+      "note": "<strong>R2 intent:</strong> pacing described as a qualitative curve — never seconds or timecodes.",
+      "stat": "0 timestamps · 7–9 asked"
+    },
+    {
+      "label": "Actual A",
+      "runId": "R2a",
+      "zones": [
+        { "span": 2.42, "html": "<strong>2.42s hold</strong>" },
+        { "span": 5.0, "html": "6 quick cuts (0.71–1.04s)" },
+        { "span": 2.62, "html": "<strong>2.62s empty</strong>" }
+      ],
+      "note": "<strong>R2a (Seed A):</strong> breaks R1's 1s grid cleanly with two tactile inserts and a 2.62s empty hold.",
+      "stat": "8 shots · 0.71–2.62s",
+      "jumpTarget": "#med-r2-card",
+      "jumpPairId": "R2a",
+      "jumpLabel": "↑ Media 2 (Seed A)"
+    },
+    {
+      "label": "Actual B",
+      "runId": "R2b",
+      "zones": [
+        { "span": 2.21, "html": "<strong>2.21s hold</strong>" },
+        { "span": 5.83, "html": "Symmetric middle (0.67–1.21s)" },
+        { "span": 2.0, "html": "<strong>2s empty</strong>" }
+      ],
+      "note": "<strong>R2b (Seed B):</strong> also breaks the metronome, yet mirrors two Wide → Tight pairs (#1–#2, #6–#7).",
+      "stat": "8 shots · 0.67–2.21s",
+      "jumpTarget": "#med-r2-card",
+      "jumpPairId": "R2b",
+      "jumpLabel": "↑ Media 2 (Seed B)"
+    }
+  ]
+}
