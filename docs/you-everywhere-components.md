@@ -169,8 +169,10 @@ Designed for **`R2` (`R2a`/`R2b`)** and reusable for twin pairs (`R4`↔`R6`, `R
 - **Pair Run Plate:** `<div class="ye-run-pair" data-ye-pair="R2a,R2b" data-ye-pair-id="R2" data-ye-pair-title="..." data-ye-label-a="Seed A" data-ye-label-b="Seed B" data-ye-default-tab="compare"></div>`
   - **Tabs:** `Compare` (`2-up sync` side-by-side clips with shared scrubber and single-active-audio switch **`A | B | Mute`**, plus aligned `2 fps strips` stacked view) | `Seed A` (full Run Card) | `Seed B` (full Run Card).
   - Deduplicates the shared verbatim `Prompt used` strip at the bottom (`hidePrompt: true` on child Run Cards).
-- **Merged Shared-Ruler Timeline:** `<div class="ye-grid-diagram" data-ye-grid-pair="R2a,R2b" data-ye-label-a="Seed A" data-ye-label-b="Seed B" data-ye-media-label="Media 2"></div>`
-  - Stacks both seeds on one `0s–10s` ruler with one vertical playhead rail, one clickable readout bar, a single-stream mini video monitor for the active seed, and `↑ Media 2` links that switch the pair card to the matching seed tab and seek.
+- **Merged Shared-Ruler Timeline (2-way synced, `Rev 0.31`):** `<div class="ye-grid-diagram" data-ye-grid-pair="R2a,R2b" data-ye-label-a="Seed A" data-ye-label-b="Seed B" data-ye-media-label="Media 2"></div>`
+  - Shares **`Compare | Seed A | Seed B`** state 2-way with `Media 2` (`pairTabListeners`): switching either control updates both.
+  - **`Compare` mode:** compact color-coded `Place` micro-strips (dot visual indicator on `< 1.6s` segments, short text on wider segments) right above slim proportional `Shots` cut-timing bars, plus a default-closed compact **`2-up` mini video preview** (`Audio: A | B | Mute`).
+  - **`Seed A` / `Seed B` mode:** expands only the active seed's full 2-track timeline (`Place` + `Shots` + `Brackets` + `Music`/`Foley` + `cutMarkers`) with a single-stream mini preview and `↑ Media 2` jump link.
 
 ---
 

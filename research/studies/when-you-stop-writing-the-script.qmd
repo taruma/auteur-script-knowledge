@@ -732,7 +732,7 @@ Because the same prompt was accidentally generated twice with `ROBERT` on the ex
     { "tag": "Improvised (Helpful)", "cue": "Twin-headland bookend", "text": "Closing empty sea shot (#8) echoes the exact misty twin-headland silhouette of #1, giving the montage visual closure." }
   ],
   "timeline": {
-    "mediaLabel": "Media 3",
+    "mediaLabel": "Media 2",
     "formulaHTML": "<span><strong>Shots:</strong> 8 (ask: 7–9)</span><span><strong>Shape:</strong> 2.21s hold → 1.21s → 0.67–0.83s → 1.21s → 2s hold</span>",
     "places": [
       { "name": "Ferry bow", "start": 0, "end": 3.42, "color": "var(--ye-p1)", "shotIndices": [0, 1], "note": "Opening twin-headland hold (#1) into right-profile CU (#2)." },
@@ -772,7 +772,7 @@ Because the same prompt was accidentally generated twice with `ROBERT` on the ex
 
 Compare @fig-r2-grid directly against @fig-r1-grid. Stacking `Seed A` above `Seed B` on one **shared $0\text{–}10\,\text{s}$ time ruler** shows the difference at a glance: **without writing a single timestamp, duration, or shot-list bullet**, both seeds moved off `R1`'s even $1\,\text{s}$ metronome and landed cleanly on **$8$ shots** inside the requested $7\text{–}9$ range. Both also carved out real breathing room at the edges: a $2.21\text{–}2.42\,\text{s}$ opening hold, a brisk middle cluster dipping to $0.67\text{–}0.79\,\text{s}$, and a $2\text{–}2.62\,\text{s}$ empty-horizon close.
 
-Click any `Place`, `Shot`, or `Audio` layer inside @fig-r2-grid to inspect that moment — **`↑ Media 2`** jumps straight to the matching seed tab above, and **`Play`** opens a compact single-stream preview for whichever seed is active (since only one video plays audio cleanly at a time). Notice how `Seed A` breaks the repeating **Wide $\to$ Tight** pattern almost entirely (only `#1→#2`), while `Seed B` still bookends its rapid middle with two nearly mirrored right-profile **Wide $\to$ Tight** pairs (`#1–#2` and `#6–#7`).
+Click any `Place`, `Shot`, or `Audio` layer inside @fig-r2-grid to inspect that moment — switching **`Compare | Seed A | Seed B`** stays synced two ways with @med-r2-card. In **`Compare`**, compact color-coded `Place` strips sit right above slim cut-timing bars (with dots marking narrow zones), and **`Video`** opens a synced `2-up` side-by-side preview; switching to **`Seed A`** or **`Seed B`** expands that seed's full two-track timeline on its own. Notice how `Seed A` breaks the repeating **Wide $\to$ Tight** pattern almost entirely (only `#1→#2`), while `Seed B` still bookends its rapid middle with two nearly mirrored right-profile **Wide $\to$ Tight** pairs (`#1–#2` and `#6–#7`).
 
 ::: {.study-outset}
 ::: {#fig-r2-grid}
@@ -998,6 +998,7 @@ On `R1`, both PySceneDetect (`detect-content` and `detect-adaptive`) and raw `ff
 
 | Date | Revision | Summary |
 |---|---|---|
+| **2026-12-23** | **Rev 0.31** | Synced **`Media 2`** and **`Figure 5`** two-way on **`Compare | Seed A | Seed B`**: selecting `Seed A` or `Seed B` isolates that seed's full two-track timeline; `Compare` switches to compact color-coded `Place` micro-strips above slim proportional cut-timing bars (dots on narrow zones) with an optional default-closed `2-up` synced mini video preview. Cleaned `R2b` `mediaLabel` to `Media 2`. |
 | **2026-12-23** | **Rev 0.30** | Consolidated `R2a` and `R2b` into one reusable **`Media 2`** dual-seed plate (`Compare`: `2-up sync` + `2 fps strips` | `Seed A` | `Seed B`, reserving `Media 3` for `R3`) and merged both timelines into one shared-ruler **`Figure 5`** (`#fig-r2-grid`). Fixed Quarto inline-`code` specificity leak causing blank boxes inside `.ye-stack-tag` overlays (`Figure 4`, `Figure 6`, `Figure 7`) and tightened `Ref · ROBERT` label wrap. |
 | **2026-12-23** | **Rev 0.29** | Logged completed **`R2`** (`Variant C`, Norwegian Fjord Ferry & Fog, `ROBERT`) as an untouched dual-seed pair — **`R2a`** (`Media 2`) and **`R2b`** (`Media 3`) — after accidental double generation; added exact `24 fps`-verified cut timings (noting fog-induced automated-detection misses), data-driven proportional two-track timelines (`@fig-r2a-grid`, `@fig-r2b-grid`), side-by-side seed comparison (`@tbl-r2-compare`), 3-layer studio collar-bleed plate (`@fig-r2-bleed`), and insert/glass/closing-hold plate (`@fig-r2-craft`). Extended `you-everywhere.{js,css}` with optional `data.timeline` support while keeping `R1` unchanged. |
 | **2026-12-23** | **Rev 0.28** | Added custom **`Media`** cross-reference category (`#med-r1-card` → `Media 1`), shortened all `R1` captions, simplified the arithmetic grid to 2 tracks (**Visual**: `Place` + `Shots`; **Audio**: `Music` + `Foley / SFX`) without the dashed `Illustrative` row, added `R1`-scoped interactivity (synced `Play`/`Pause`, live playhead, `All`/`Wide`/`Tight` filters, clickable layers + `↑ Media 1` detail bar), reframed `#3` entry framing neutrally and removed the over-critical *Framing and axis slips* section (`#fig-r1-stairs`), clarified the coastal-Brazil reflection and *what you don't want* takeaway, removed trailing zeros on whole seconds (`1 s`, `2 s`, `3 s`), and bolded **`Wide → Tight`**. |

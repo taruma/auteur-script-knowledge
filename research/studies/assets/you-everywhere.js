@@ -86,6 +86,11 @@
   // Registry of all active <video> elements & player APIs so only one plays at a time
   const allVideos = new Set();
   const gridTimeListeners = new Map(); // runId -> Set<(time, shotIdx, isPlaying) => void>
+  const pairTabListeners = new Map(); // pairKey -> Set<(tab, source) => void>
+  const notifyPairTab = (pairKey, tab, source) => {
+    const set = pairTabListeners.get(pairKey);
+    if (set) set.forEach((fn) => fn(tab, source));
+  };
   const notifyGridListeners = (runId, t, shotIdx, isPlaying) => {
     const set = gridTimeListeners.get(runId);
     if (set) set.forEach((fn) => fn(t, shotIdx, isPlaying));
@@ -1090,7 +1095,7 @@
                   <video loop playsinline preload="metadata" src="${esc(dataA.video)}" aria-label="${esc(idA)} comparison video"></video>
                   <span class="ye-cmp-badge">${esc(labelA)} · ${esc(idA)}</span>
                   <span class="ye-cmp-shot-badge" data-cmp-shot="a">#1 · 00.00s</span>
-                  <span class="ye-cmp-audio-dot" data-cmp-adot="a">Audio</span>
+                  <button type="button" class="ye-cmp-audio-dot is-active" data-cmp-adot="a" aria-label="Switch audio source to Seed A">${ICON.volOn}<span>Audio</span></button>
                 </div>
                 <div class="ye-cmp-meta">
                   <span><strong>${esc(dataA.shots.length)} cuts</strong> · ${esc(noteA)}</span>
@@ -1102,7 +1107,7 @@
                   <video loop playsinline preload="metadata" src="${esc(dataB.video)}" aria-label="${esc(idB)} comparison video"></video>
                   <span class="ye-cmp-badge">${esc(labelB)} · ${esc(idB)}</span>
                   <span class="ye-cmp-shot-badge" data-cmp-shot="b">#1 · 00.00s</span>
-                  <span class="ye-cmp-audio-dot" data-cmp-adot="b" hidden>Audio</span>
+                  <button type="button" class="ye-cmp-audio-dot" data-cmp-adot="b" aria-label="Switch audio source to Seed B">${ICON.volOff}<span>Muted</span></button>
                 </div>
                 <div class="ye-cmp-meta">
                   <span><strong>${esc(dataB.shots.length)} cuts</strong> · ${esc(noteB)}</span>
@@ -1165,12 +1170,34 @@
     const syncAudioUI = () => {
       vidA.muted = audioFocus !== 'a';
       vidB.muted = audioFocus !== 'b';
-      if (adotA) adotA.hidden = audioFocus !== 'a';
-      if (adotB) adotB.hidden = audioFocus !== 'b';
+      const frameA = mount.querySelector('[data-cmp-frame="a"]');
+      const frameB = mount.querySelector('[data-cmp-frame="b"]');
+      frameA?.classList.toggle('is-audio-active', audioFocus === 'a');
+      frameB?.classList.toggle('is-audio-active', audioFocus === 'b');
+      if (adotA) {
+        const on = audioFocus === 'a';
+        adotA.classList.toggle('is-active', on);
+        adotA.innerHTML = `${on ? ICON.volOn : ICON.volOff}<span>${on ? 'Audio' : 'Muted'}</span>`;
+        adotA.title = on ? `Mute ${labelA}` : `Play audio from ${labelA}`;
+      }
+      if (adotB) {
+        const on = audioFocus === 'b';
+        adotB.classList.toggle('is-active', on);
+        adotB.innerHTML = `${on ? ICON.volOn : ICON.volOff}<span>${on ? 'Audio' : 'Muted'}</span>`;
+        adotB.title = on ? `Mute ${labelB}` : `Play audio from ${labelB}`;
+      }
       mount.querySelectorAll('[data-cmp-audio]').forEach((btn) => {
         btn.classList.toggle('is-active', btn.dataset.cmpAudio === audioFocus);
       });
     };
+    [adotA, adotB].forEach((dot) => {
+      dot?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const k = dot.dataset.cmpAdot;
+        audioFocus = audioFocus === k ? 'mute' : k;
+        syncAudioUI();
+      });
+    });
 
     const stopCmpTick = () => {
       if (cmpRaf != null) {
@@ -1245,7 +1272,7 @@
       updateCmpReadout(target);
     };
 
-    const setActiveTab = (tab) => {
+    const setActiveTab = (tab, fromSync = false) => {
       if (tab !== 'compare' && cmpPlaying) setCmpPlaying(false);
       if (tab !== 'a' && apiA && !apiA.video.paused) apiA.video.pause();
       if (tab !== 'b' && apiB && !apiB.video.paused) apiB.video.pause();
@@ -1258,7 +1285,14 @@
       mount.querySelectorAll('[data-pair-pane]').forEach((pane) => {
         pane.hidden = pane.dataset.pairPane !== tab;
       });
+      if (!fromSync) notifyPairTab(`${idA},${idB}`, tab, 'card');
     };
+
+    const pairKey = `${idA},${idB}`;
+    if (!pairTabListeners.has(pairKey)) pairTabListeners.set(pairKey, new Set());
+    pairTabListeners.get(pairKey).add((tab, source) => {
+      if (source !== 'card' && tab !== activeTab) setActiveTab(tab, true);
+    });
 
     mount.querySelectorAll('[data-pair-tab]').forEach((btn) => {
       btn.addEventListener('click', () => setActiveTab(btn.dataset.pairTab));
@@ -2415,12 +2449,13 @@
 
   document.querySelectorAll('[data-ye-grid]').forEach(mountArithmeticGrid);
 
-  // ==== Merged Shared-Ruler Dual Timeline (data-ye-grid-pair="R2a,R2b") ====
+  // ==== Synced Dual-Run Timeline (Compare compact bars + Seed A / Seed B full views) ====
   function mountPairedGrid(el) {
     const ids = (el.dataset.yeGridPair || '').split(',').map((s) => s.trim()).filter(Boolean);
     if (ids.length < 2) return;
     const idA = ids[0];
     const idB = ids[1];
+    const pairKey = `${idA},${idB}`;
     const dataA = runs[idA];
     const dataB = runs[idB];
     if (!dataA || !dataB) return;
@@ -2432,46 +2467,96 @@
     const mediaLbl = el.dataset.yeMediaLabel || tlA.mediaLabel || 'Media 2';
     const total = Math.max(dataA.duration, dataB.duration);
 
-    let activeSeed = 'a';
+    let activeView = el.dataset.yeDefaultTab || 'compare'; // 'compare' | 'a' | 'b'
     let activeShotIdx = 0;
     let activeTime = 0;
     let activeFocus = { kind: 'shot', seed: 'a', idx: 0 };
     let isPlaying = false;
     let previewOpen = false;
-    let miniVideo = null;
+    let miniAudio = 'a'; // 'a' | 'b' | 'mute'
+    let miniVidSingle = null;
+    let miniVidA = null;
+    let miniVidB = null;
     let miniRaf = null;
-    let miniMuted = false;
 
     const fmtRange = (s) => `${fmtDur(s.start).replace(/s$/, '')}–${fmtDur(s.end)}`;
-    const activeData = () => (activeSeed === 'b' ? dataB : dataA);
+    const dataFor = (sk) => (sk === 'b' ? dataB : dataA);
+    const tlFor = (sk) => (sk === 'b' ? tlB : tlA);
+    const labelFor = (sk) => (sk === 'b' ? labelB : labelA);
 
     el.innerHTML = `
       <div class="ye-grid-formulas" data-dg-head></div>
       <div class="ye-grid-monitor" data-dg-monitor hidden></div>
       <div class="ye-grid-scroll" data-dg-scroll></div>
       <div class="ye-grid-detail" data-dg-detail></div>
-      <div class="ye-grid-foot">
-        <div class="ye-grid-legend">
-          <span class="ye-grid-legend-item"><span class="ye-flag-dot ye-flag-warn"></span>Collar bleed</span>
-          <span class="ye-grid-legend-item"><span class="ye-flag-dot ye-flag-note"></span>Continuity / detail note</span>
-          <span class="ye-grid-legend-item"><span class="ye-flag-dot ye-flag-good"></span>Strong hold</span>
-        </div>
-        <span class="ye-grid-omitted">0 timestamps in prompt · <strong>8 shots</strong> each (ask: 7–9) · both break <code>R1</code>’s 1s grid</span>
-      </div>
+      <div class="ye-grid-foot" data-dg-foot></div>
     `;
 
     const headEl = el.querySelector('[data-dg-head]');
     const monitorEl = el.querySelector('[data-dg-monitor]');
     const scrollEl = el.querySelector('[data-dg-scroll]');
     const detailEl = el.querySelector('[data-dg-detail]');
+    const footEl = el.querySelector('[data-dg-foot]');
 
-    const renderGroupHTML = (seedKey, seedLabel, data, tl) => {
+    const renderRulerHTML = () => {
+      const tickStep = total <= 12 ? 1 : 2;
+      const ticks = [];
+      for (let t = 0; t <= total + 0.001; t += tickStep) {
+        const isEnd = Math.abs(t - total) < 0.08 || (t + tickStep > total + 0.001);
+        const pct = isEnd ? 100 : (t / total) * 100;
+        const cls = t === 0 ? ' is-edge-start' : (isEnd ? ' is-edge-end' : '');
+        ticks.push(`<span class="ye-grid-tick${cls}" style="left:${pct.toFixed(3)}%">${t}s</span>`);
+      }
+      return ticks.join('');
+    };
+
+    const renderCompactRowHTML = (sk, sLabel, data, tl) => {
+      const places = Array.isArray(tl.places) ? tl.places : [];
+      const roles = Array.isArray(tl.roles) ? tl.roles : [];
+      const placesHTML = places.map((loc, idx) => {
+        const dur = Math.max(0.05, loc.end - loc.start);
+        const showText = dur >= 1.6;
+        return `<div class="ye-cmp-place-seg" style="--ye-c:${loc.color};flex:${dur} 1 0" data-dg-place="${sk}:${idx}" title="${esc(sLabel)} · ${esc(loc.name)} (${fmtRange(loc)})">`
+          + (showText ? `<span>${esc(loc.name)}</span>` : `<span class="ye-cmp-place-dot" aria-hidden="true"></span>`)
+          + `</div>`;
+      }).join('');
+
+      const shotsHTML = data.shots.map((s, idx) => {
+        const dur = Math.max(0.05, s.end - s.start);
+        const role = roles[idx] || '';
+        const isHold = /hold/i.test(role);
+        const isEmpty = /empty/i.test(role);
+        const isCompact = dur < 0.9;
+        const cls = ['ye-cmp-shot-seg', isHold ? 'is-hold' : '', isEmpty ? 'is-empty' : '', isCompact ? 'is-compact' : ''].filter(Boolean).join(' ');
+        const color = segColor(s.pair || idx + 1);
+        const lbl = dur >= 1.4 ? `<strong>#${s.n}</strong> ${esc(s.size)} · ${fmtDur(dur)}`
+          : dur >= 0.9 ? `<strong>#${s.n}</strong> ${esc(s.size)}`
+          : `<strong>#${s.n}</strong>`;
+        return `<div class="${cls}" style="--ye-c:${color};flex:${dur} 1 0" data-dg-shot="${sk}:${idx}" title="${esc(sLabel)} #${s.n} ${esc(s.size)} (${fmtRange(s)}) — ${esc(s.loc)}">`
+          + `<span class="ye-cmp-shot-txt">${lbl}</span>${flagDot(s.flag)}`
+          + `</div>`;
+      }).join('');
+
+      return `
+        <div class="ye-track-group is-visual">
+          <div class="ye-grid-row">
+            <div class="ye-grid-label ye-layer-label"><span class="ye-dual-seed-tag">${esc(sLabel)}</span><span class="ye-grid-label-sub">${esc(data.id)} · ${data.shots.length} cuts</span></div>
+            <div style="display:flex;flex-direction:column;gap:3px;min-width:0">
+              <div class="ye-cmp-place-strip">${placesHTML}</div>
+              <div class="ye-cmp-shot-strip">${shotsHTML}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    };
+
+    const renderFullSeedHTML = (sk, sLabel, data, tl) => {
       const places = Array.isArray(tl.places) ? tl.places : [];
       const roles = Array.isArray(tl.roles) ? tl.roles : [];
       const locsHTML = places.map((loc, idx) => {
         const dur = Math.max(0.05, loc.end - loc.start);
         const isNarrow = dur < 0.9;
-        return `<div class="ye-loc-block is-clickable${isNarrow ? ' is-narrow' : ''}" style="--ye-c:${loc.color};flex:${dur} 1 0" data-dg-place="${seedKey}:${idx}" title="Inspect ${esc(seedLabel)} · ${esc(loc.name)} (${fmtDur(dur)})">`
+        return `<div class="ye-loc-block is-clickable${isNarrow ? ' is-narrow' : ''}" style="--ye-c:${loc.color};flex:${dur} 1 0" data-dg-place="${sk}:${idx}" title="${esc(sLabel)} · ${esc(loc.name)} (${fmtDur(dur)})">`
           + `<span class="ye-loc-name">${esc(loc.name)}</span>`
           + `<span class="ye-loc-dur">${fmtDur(dur)}</span>`
           + `</div>`;
@@ -2485,7 +2570,7 @@
         const isCompact = dur < 1.05;
         const cls = ['ye-shot-cell', 'is-clickable', isHold ? 'is-hold' : '', isEmpty ? 'is-empty' : '', isCompact ? 'is-compact' : ''].filter(Boolean).join(' ');
         const color = segColor(s.pair || idx + 1);
-        return `<div class="${cls}" style="--ye-c:${color};flex:${dur} 1 0" data-dg-shot="${seedKey}:${idx}" title="${esc(seedLabel)} #${s.n} ${esc(s.size)} (${fmtRange(s)})">`
+        return `<div class="${cls}" style="--ye-c:${color};flex:${dur} 1 0" data-dg-shot="${sk}:${idx}" title="${esc(sLabel)} #${s.n} ${esc(s.size)} (${fmtRange(s)})">`
           + `<div class="ye-shot-cell-top"><span>#${s.n}${!isCompact ? ` · ${fmtDur(dur)}` : ''}</span>${flagDot(s.flag)}</div>`
           + `<div class="ye-shot-cell-size">${esc(s.size)}</div>`
           + `<div class="ye-shot-cell-role">${esc(role || fmtDur(dur))}</div>`
@@ -2497,10 +2582,19 @@
         return `<div class="ye-pair-bracket" style="--ye-c:${b.color};flex:${dur} 1 0">${b.label}</div>`;
       }).join('');
 
+      const audio = tl.audio || {};
+      const markers = Array.isArray(tl.cutMarkers) ? tl.cutMarkers : [];
+      const markersHTML = markers.map((m, mi) => {
+        const pct = Math.max(0, Math.min(100, (m.time / total) * 100));
+        const edgeCls = pct > 72 ? ' is-edge-end' : (pct < 12 ? ' is-edge-start' : '');
+        return `<button type="button" class="ye-audio-cut is-soft" style="left:${pct.toFixed(3)}%" data-dg-cut="${sk}:${mi}" title="${esc(m.tag || '')}"></button>`
+          + (m.tag ? `<span class="ye-audio-tag${edgeCls}" style="left:${pct.toFixed(3)}%">${esc(m.tag)}</span>` : '');
+      }).join('');
+
       return `
         <div class="ye-track-group is-visual">
           <div class="ye-grid-row">
-            <div class="ye-grid-label ye-layer-label"><span class="ye-dual-seed-tag">${esc(seedLabel)}</span><span class="ye-layer-name">Place</span><span class="ye-grid-label-sub">${esc(data.id)}</span></div>
+            <div class="ye-grid-label ye-layer-label"><span class="ye-track-tag">Visual</span><span class="ye-layer-name">Place</span><span class="ye-grid-label-sub">${places.length} zones</span></div>
             <div class="ye-grid-flex">${locsHTML}</div>
           </div>
           <div class="ye-grid-row">
@@ -2509,171 +2603,278 @@
           </div>
           ${bracketsHTML ? `<div class="ye-grid-row"><div class="ye-grid-label"></div><div class="ye-grid-flex">${bracketsHTML}</div></div>` : ''}
         </div>
-      `;
-    };
-
-    const tickStep = total <= 12 ? 1 : 2;
-    const ticks = [];
-    for (let t = 0; t <= total + 0.001; t += tickStep) {
-      const isEnd = Math.abs(t - total) < 0.08 || (t + tickStep > total + 0.001);
-      const pct = isEnd ? 100 : (t / total) * 100;
-      const cls = t === 0 ? ' is-edge-start' : (isEnd ? ' is-edge-end' : '');
-      ticks.push(`<span class="ye-grid-tick${cls}" style="left:${pct.toFixed(3)}%">${t}s</span>`);
-    }
-
-    scrollEl.innerHTML = `
-      <div class="ye-grid-canvas">
-        <div class="ye-grid-row">
-          <div class="ye-grid-label"><span class="ye-grid-label-main">Shared time</span></div>
-          <div class="ye-grid-ruler" aria-hidden="true">${ticks.join('')}</div>
-        </div>
-        <div class="ye-grid-tracks-shell">
-          <div class="ye-grid-playhead-rail" aria-hidden="true"><div class="ye-grid-playhead" data-dg-playhead style="left:0%"></div></div>
-          ${renderGroupHTML('a', labelA, dataA, tlA)}
-          <div class="ye-dual-sep"></div>
-          ${renderGroupHTML('b', labelB, dataB, tlB)}
-          <div class="ye-track-group is-audio">
-            <div class="ye-grid-row">
-              <div class="ye-grid-label ye-layer-label"><span class="ye-track-tag">Audio</span><span class="ye-layer-name">Shared mix</span><span class="ye-grid-label-sub">Human-verified</span></div>
-              <div class="ye-audio-music is-clickable" data-dg-audio="1" title="Inspect shared audio summary">
-                <span class="ye-audio-bar-label">Subtle music + coastal foley (foghorn drone in ${esc(labelA)} #8) · zero dialogue</span>
-              </div>
+        <div class="ye-track-group is-audio">
+          <div class="ye-grid-row">
+            <div class="ye-grid-label ye-layer-label"><span class="ye-track-tag">Audio</span><span class="ye-layer-name">Music</span><span class="ye-grid-label-sub">${esc(audio.musicSub || 'Score')}</span></div>
+            <div class="ye-audio-music is-clickable" data-dg-audio="${sk}:music" title="Inspect music layer">
+              <span class="ye-audio-bar-label">${esc(audio.musicBar || data.audio || '')}</span>
+              ${markersHTML}
+            </div>
+          </div>
+          <div class="ye-grid-row">
+            <div class="ye-grid-label ye-layer-label"><span class="ye-layer-name">Foley / SFX</span><span class="ye-grid-label-sub">${esc(audio.foleySub || 'Ambience')}</span></div>
+            <div class="ye-audio-foley is-clickable" data-dg-audio="${sk}:foley" title="Inspect foley layer">
+              <span class="ye-audio-bar-label">${esc(audio.foleyBar || 'Coastal ambience')}</span>
             </div>
           </div>
         </div>
-      </div>
-    `;
-
-    const updateHead = () => {
-      headEl.innerHTML = `
-        <div class="ye-grid-formula-group">
-          <button type="button" class="ye-grid-play-btn${isPlaying ? ' is-active' : ''}" data-dg-play>${isPlaying ? ICON.pause : ICON.play}<span>${isPlaying ? 'Pause' : 'Play'} ${esc(activeSeed === 'b' ? labelB : labelA)}</span></button>
-          <button type="button" class="ye-grid-video-btn${previewOpen ? ' is-active' : ''}" data-dg-vtoggle aria-pressed="${previewOpen}">Video</button>
-          <span><strong>${esc(labelA)}:</strong> 2.42s → 0.71–1.04s → 2.62s</span>
-          <span><strong>${esc(labelB)}:</strong> 2.21s → 0.67–0.83s → 2s</span>
-        </div>
       `;
-      headEl.querySelector('[data-dg-play]')?.addEventListener('click', () => {
-        if (miniVideo && !miniVideo.paused && !miniVideo.ended) {
-          miniVideo.pause();
-          return;
-        }
-        setPreviewOpen(true);
-        const mv = ensureMiniVideo();
-        if (mv) {
-          if (mv.ended || mv.currentTime >= activeData().duration - 0.05) mv.currentTime = 0;
-          mv.play().catch(() => {});
-        }
-      });
-      headEl.querySelector('[data-dg-vtoggle]')?.addEventListener('click', () => setPreviewOpen(!previewOpen));
     };
 
     const stopMiniTick = () => {
       if (miniRaf != null) { cancelAnimationFrame(miniRaf); miniRaf = null; }
     };
 
+    const destroyMiniVideos = () => {
+      stopMiniTick();
+      [miniVidSingle, miniVidA, miniVidB].forEach((v) => {
+        if (v) { v.pause(); allVideos.delete(v); }
+      });
+      miniVidSingle = null;
+      miniVidA = null;
+      miniVidB = null;
+      isPlaying = false;
+    };
+
+    const syncAudioMini = () => {
+      if (miniVidSingle) miniVidSingle.muted = miniAudio === 'mute';
+      if (miniVidA) miniVidA.muted = miniAudio !== 'a';
+      if (miniVidB) miniVidB.muted = miniAudio !== 'b';
+      monitorEl.querySelectorAll('[data-gm-audio]').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.gmAudio === miniAudio);
+      });
+      ['a', 'b'].forEach((k) => {
+        const on = miniAudio === k;
+        const slot = monitorEl.querySelector(`[data-gm-slot="${k}"]`);
+        const chip = monitorEl.querySelector(`[data-gm-adot="${k}"]`);
+        slot?.classList.toggle('is-audio-active', on);
+        if (chip) {
+          chip.classList.toggle('is-active', on);
+          chip.innerHTML = `${on ? ICON.volOn : ICON.volOff}<span>${on ? 'Audio' : 'Muted'}</span>`;
+          chip.title = on ? `Mute ${labelFor(k)}` : `Play audio from ${labelFor(k)}`;
+        }
+      });
+    };
+
     const startMiniTick = () => {
-      if (miniRaf != null || !miniVideo) return;
+      if (miniRaf != null) return;
       const tick = () => {
-        if (!miniVideo || miniVideo.paused || miniVideo.ended) { miniRaf = null; return; }
-        const t = miniVideo.currentTime || 0;
-        const idx = findShotIdx(activeData(), t);
-        syncPlayhead(t, idx, true);
+        if (!isPlaying) { miniRaf = null; return; }
+        if (activeView === 'compare' && miniVidA) {
+          const t = miniVidA.currentTime || 0;
+          if (miniVidB && Math.abs((miniVidB.currentTime || 0) - t) > 0.16 && miniVidB.readyState >= 2) {
+            miniVidB.currentTime = Math.min(dataB.duration, t);
+          }
+          syncPlayhead(t, findShotIdx(dataA, t), true);
+        } else if (miniVidSingle) {
+          const d = dataFor(activeView);
+          const t = miniVidSingle.currentTime || 0;
+          syncPlayhead(t, findShotIdx(d, t), true);
+        }
         miniRaf = requestAnimationFrame(tick);
       };
       miniRaf = requestAnimationFrame(tick);
     };
 
-    const updateMonitorMeta = () => {
+    const updateMonitorBadges = () => {
       if (!monitorEl || monitorEl.hidden) return;
-      const d = activeData();
-      const s = d.shots[Math.min(activeShotIdx, d.shots.length - 1)];
-      const badge = monitorEl.querySelector('[data-gm-badge]');
-      if (badge && s) badge.textContent = `${activeSeed === 'b' ? labelB : labelA} · #${s.n} ${s.size} · ${fmtTime(activeTime)}s`;
-      const meta = monitorEl.querySelector('[data-gm-meta]');
-      if (meta && s) {
-        meta.innerHTML = `<div class="ye-gm-title">${flagDot(s.flag)}<strong>${esc(d.id)} #${s.n} ${esc(s.size)}</strong> · ${esc(s.loc)} <span class="ye-grid-detail-time">${fmtRange(s)}</span></div>`
-          + `<div class="ye-gm-sub">${esc(s.motion)} · ${esc(s.outfit)}</div>`
-          + `<div class="ye-gm-note">${esc(s.note)}</div>`;
+      if (activeView === 'compare') {
+        const sA = dataA.shots[findShotIdx(dataA, activeTime)];
+        const sB = dataB.shots[findShotIdx(dataB, activeTime)];
+        const bA = monitorEl.querySelector('[data-gm-badge-a]');
+        const bB = monitorEl.querySelector('[data-gm-badge-b]');
+        if (bA && sA) bA.textContent = `${labelA} · #${sA.n} ${sA.size} · ${fmtTime(activeTime)}s`;
+        if (bB && sB) bB.textContent = `${labelB} · #${sB.n} ${sB.size} · ${fmtTime(activeTime)}s`;
+      } else {
+        const d = dataFor(activeView);
+        const s = d.shots[Math.min(activeShotIdx, d.shots.length - 1)];
+        const b = monitorEl.querySelector('[data-gm-badge]');
+        if (b && s) b.textContent = `${labelFor(activeView)} · #${s.n} ${s.size} · ${fmtTime(activeTime)}s`;
+        const meta = monitorEl.querySelector('[data-gm-meta]');
+        if (meta && s) {
+          meta.innerHTML = `<div class="ye-gm-title">${flagDot(s.flag)}<strong>${esc(d.id)} #${s.n} ${esc(s.size)}</strong> · ${esc(s.loc)} <span class="ye-grid-detail-time">${fmtRange(s)}</span></div>`
+            + `<div class="ye-gm-sub">${esc(s.motion)} · ${esc(s.outfit)}</div>`
+            + `<div class="ye-gm-note">${esc(s.note)}</div>`;
+        }
+        const cb = monitorEl.querySelector('[data-gm-center]');
+        if (cb) cb.classList.toggle('is-hidden', isPlaying);
       }
-      const centerBtn = monitorEl.querySelector('[data-gm-center]');
-      if (centerBtn) centerBtn.classList.toggle('is-hidden', Boolean(miniVideo && !miniVideo.paused && !miniVideo.ended));
     };
 
-    const ensureMiniVideo = () => {
-      if (!monitorEl) return null;
-      const d = activeData();
-      if (miniVideo && miniVideo.dataset.seed === activeSeed) return miniVideo;
-      if (miniVideo) {
-        miniVideo.pause();
-        allVideos.delete(miniVideo);
-        miniVideo = null;
+    const toggleMiniPlayback = () => {
+      if (isPlaying) {
+        isPlaying = false;
+        stopMiniTick();
+        if (miniVidSingle) miniVidSingle.pause();
+        if (miniVidA) miniVidA.pause();
+        if (miniVidB) miniVidB.pause();
+        updateHead();
+        updateMonitorBadges();
+        return;
       }
-      monitorEl.innerHTML = `
-        <div class="ye-gm-stage">
-          <video loop playsinline preload="metadata" data-seed="${activeSeed}" src="${esc(d.video)}" aria-label="${esc(d.id)} mini preview"></video>
-          <span class="ye-gm-badge" data-gm-badge></span>
-          <button type="button" class="ye-gm-center" data-gm-center aria-label="Play preview">${ICON.play}</button>
-        </div>
-        <div class="ye-gm-info">
-          <div class="ye-gm-meta" data-gm-meta></div>
-          <div class="ye-gm-actions">
-            <button type="button" class="ye-btn" data-gm-mute>${miniMuted ? ICON.volOff : ICON.volOn}<span>${miniMuted ? 'Muted' : 'Audio'}</span></button>
-            <button type="button" class="ye-btn" data-gm-jump>↑ ${esc(mediaLbl)}</button>
-            <button type="button" class="ye-btn" data-gm-close>${ICON.close}<span>Hide</span></button>
+      if (!previewOpen) {
+        previewOpen = true;
+        monitorEl.hidden = false;
+        mountMonitorDOM();
+      }
+      if (activeView === 'compare' && miniVidA && miniVidB) {
+        pauseOthers(miniVidA, miniVidB);
+        syncAudioMini();
+        isPlaying = true;
+        miniVidA.play().catch(() => {});
+        miniVidB.play().catch(() => {});
+        updateHead();
+        startMiniTick();
+      } else if (miniVidSingle) {
+        pauseOthers(miniVidSingle);
+        syncAudioMini();
+        isPlaying = true;
+        miniVidSingle.play().catch(() => {});
+        updateHead();
+        startMiniTick();
+      }
+    };
+
+    const mountMonitorDOM = () => {
+      destroyMiniVideos();
+      if (!previewOpen) { monitorEl.hidden = true; monitorEl.classList.remove('is-dual'); monitorEl.innerHTML = ''; return; }
+      monitorEl.hidden = false;
+      monitorEl.classList.toggle('is-dual', activeView === 'compare');
+
+      if (activeView === 'compare') {
+        monitorEl.innerHTML = `
+          <div class="ye-gm-dual">
+            <div class="ye-gm-dual-slot" data-gm-slot="a" data-gm-dtog>
+              <video loop playsinline preload="metadata" src="${esc(dataA.video)}" aria-label="${esc(idA)} compact preview"></video>
+              <span class="ye-gm-badge" data-gm-badge-a></span>
+              <button type="button" class="ye-cmp-audio-dot" data-gm-adot="a" aria-label="Toggle audio for ${esc(labelA)}"></button>
+            </div>
+            <div class="ye-gm-dual-slot" data-gm-slot="b" data-gm-dtog>
+              <video loop playsinline preload="metadata" src="${esc(dataB.video)}" aria-label="${esc(idB)} compact preview"></video>
+              <span class="ye-gm-badge" data-gm-badge-b></span>
+              <button type="button" class="ye-cmp-audio-dot" data-gm-adot="b" aria-label="Toggle audio for ${esc(labelB)}"></button>
+            </div>
+            <div class="ye-gm-dual-bar">
+              <div class="ye-cmp-audio" role="group" aria-label="Preview audio source">
+                <span>Audio</span>
+                <button type="button" class="ye-cmp-audio-btn" data-gm-audio="a">${esc(labelA)}</button>
+                <button type="button" class="ye-cmp-audio-btn" data-gm-audio="b">${esc(labelB)}</button>
+                <button type="button" class="ye-cmp-audio-btn" data-gm-audio="mute">Mute</button>
+              </div>
+              <div class="ye-gm-actions">
+                <button type="button" class="ye-btn" data-gm-jump>↑ ${esc(mediaLbl)}</button>
+                <button type="button" class="ye-btn" data-gm-close>${ICON.close}<span>Hide</span></button>
+              </div>
+            </div>
           </div>
+        `;
+        const vids = monitorEl.querySelectorAll('video');
+        miniVidA = vids[0];
+        miniVidB = vids[1];
+        allVideos.add(miniVidA);
+        allVideos.add(miniVidB);
+        if (activeTime > 0) {
+          miniVidA.addEventListener('loadedmetadata', () => { if (miniVidA) miniVidA.currentTime = Math.min(dataA.duration, activeTime); }, { once: true });
+          miniVidB.addEventListener('loadedmetadata', () => { if (miniVidB) miniVidB.currentTime = Math.min(dataB.duration, activeTime); }, { once: true });
+        }
+        const onExtPause = () => { if (isPlaying && (miniVidA?.paused || miniVidB?.paused)) { isPlaying = false; stopMiniTick(); miniVidA?.pause(); miniVidB?.pause(); updateHead(); } };
+        miniVidA.addEventListener('pause', onExtPause);
+        miniVidB.addEventListener('pause', onExtPause);
+        monitorEl.querySelectorAll('[data-gm-dtog]').forEach((s) => s.addEventListener('click', toggleMiniPlayback));
+        monitorEl.querySelectorAll('[data-gm-adot]').forEach((chip) => {
+          chip.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const k = chip.dataset.gmAdot;
+            miniAudio = miniAudio === k ? 'mute' : k;
+            syncAudioMini();
+          });
+        });
+        monitorEl.querySelectorAll('[data-gm-audio]').forEach((b) => b.addEventListener('click', () => { miniAudio = b.dataset.gmAudio; syncAudioMini(); }));
+        monitorEl.querySelector('[data-gm-jump]')?.addEventListener('click', () => pairApis.get(idA)?.showAndSeek('compare', activeTime));
+        monitorEl.querySelector('[data-gm-close]')?.addEventListener('click', () => { previewOpen = false; mountMonitorDOM(); updateHead(); });
+        syncAudioMini();
+      } else {
+        const d = dataFor(activeView);
+        monitorEl.innerHTML = `
+          <div class="ye-gm-stage">
+            <video loop playsinline preload="metadata" src="${esc(d.video)}" aria-label="${esc(d.id)} mini preview"></video>
+            <span class="ye-gm-badge" data-gm-badge></span>
+            <button type="button" class="ye-gm-center" data-gm-center aria-label="Play preview">${ICON.play}</button>
+          </div>
+          <div class="ye-gm-info">
+            <div class="ye-gm-meta" data-gm-meta></div>
+            <div class="ye-gm-actions">
+              <button type="button" class="ye-btn" data-gm-mute>${miniAudio === 'mute' ? ICON.volOff : ICON.volOn}<span>${miniAudio === 'mute' ? 'Muted' : 'Audio'}</span></button>
+              <button type="button" class="ye-btn" data-gm-jump>↑ ${esc(mediaLbl)}</button>
+              <button type="button" class="ye-btn" data-gm-close>${ICON.close}<span>Hide</span></button>
+            </div>
+          </div>
+        `;
+        miniVidSingle = monitorEl.querySelector('video');
+        allVideos.add(miniVidSingle);
+        miniVidSingle.muted = miniAudio === 'mute';
+        if (activeTime > 0) {
+          miniVidSingle.addEventListener('loadedmetadata', () => { if (miniVidSingle) miniVidSingle.currentTime = Math.min(d.duration, activeTime); }, { once: true });
+        }
+        miniVidSingle.addEventListener('click', toggleMiniPlayback);
+        monitorEl.querySelector('[data-gm-center]')?.addEventListener('click', toggleMiniPlayback);
+        miniVidSingle.addEventListener('pause', () => { if (isPlaying) { isPlaying = false; stopMiniTick(); updateHead(); updateMonitorBadges(); } });
+        monitorEl.querySelector('[data-gm-mute]')?.addEventListener('click', (e) => {
+          miniAudio = miniAudio === 'mute' ? activeView : 'mute';
+          miniVidSingle.muted = miniAudio === 'mute';
+          e.currentTarget.innerHTML = `${miniAudio === 'mute' ? ICON.volOff : ICON.volOn}<span>${miniAudio === 'mute' ? 'Muted' : 'Audio'}</span>`;
+        });
+        monitorEl.querySelector('[data-gm-jump]')?.addEventListener('click', () => pairApis.get(d.id)?.showAndSeek(d.id, activeTime));
+        monitorEl.querySelector('[data-gm-close]')?.addEventListener('click', () => { previewOpen = false; mountMonitorDOM(); updateHead(); });
+      }
+      updateMonitorBadges();
+    };
+
+    const updateHead = () => {
+      const playLabel = activeView === 'compare'
+        ? (isPlaying ? 'Pause both' : 'Play both')
+        : (isPlaying ? 'Pause' : `Play ${labelFor(activeView)}`);
+      headEl.innerHTML = `
+        <div class="ye-grid-formula-group">
+          <button type="button" class="ye-grid-play-btn${isPlaying ? ' is-active' : ''}" data-dg-play>${isPlaying ? ICON.pause : ICON.play}<span>${esc(playLabel)}</span></button>
+          <button type="button" class="ye-grid-video-btn${previewOpen ? ' is-active' : ''}" data-dg-vtoggle aria-pressed="${previewOpen}">Video</button>
+          <span class="ye-grid-shape-note">${activeView === 'compare'
+            ? `<strong>${esc(labelA)}:</strong> 8 cuts · <strong>${esc(labelB)}:</strong> 8 cuts`
+            : `<strong>${esc(labelFor(activeView))}:</strong> ${esc((tlFor(activeView).formulaHTML || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim())}`}</span>
+        </div>
+        <div class="ye-pair-switch" role="tablist" aria-label="Timeline seed view">
+          <button type="button" role="tab" class="ye-pair-tab${activeView === 'compare' ? ' is-active' : ''}" aria-selected="${activeView === 'compare'}" data-dg-tab="compare">Compare</button>
+          <button type="button" role="tab" class="ye-pair-tab${activeView === 'a' ? ' is-active' : ''}" aria-selected="${activeView === 'a'}" data-dg-tab="a">${esc(labelA)}</button>
+          <button type="button" role="tab" class="ye-pair-tab${activeView === 'b' ? ' is-active' : ''}" aria-selected="${activeView === 'b'}" data-dg-tab="b">${esc(labelB)}</button>
         </div>
       `;
-      miniVideo = monitorEl.querySelector('video');
-      miniVideo.muted = miniMuted;
-      allVideos.add(miniVideo);
-      const toggle = () => {
-        if (miniVideo.paused || miniVideo.ended) {
-          if (miniVideo.ended) miniVideo.currentTime = 0;
-          miniVideo.play().catch(() => {});
-        } else miniVideo.pause();
-      };
-      miniVideo.addEventListener('click', toggle);
-      monitorEl.querySelector('[data-gm-center]')?.addEventListener('click', toggle);
-      miniVideo.addEventListener('play', () => {
-        pauseOthers(miniVideo);
-        isPlaying = true;
+      headEl.querySelector('[data-dg-play]')?.addEventListener('click', toggleMiniPlayback);
+      headEl.querySelector('[data-dg-vtoggle]')?.addEventListener('click', () => {
+        previewOpen = !previewOpen;
+        mountMonitorDOM();
         updateHead();
-        updateMonitorMeta();
-        startMiniTick();
       });
-      const onStop = () => {
-        stopMiniTick();
-        isPlaying = false;
-        updateHead();
-        updateMonitorMeta();
-      };
-      miniVideo.addEventListener('pause', onStop);
-      miniVideo.addEventListener('ended', onStop);
-      monitorEl.querySelector('[data-gm-mute]')?.addEventListener('click', (e) => {
-        miniMuted = !miniMuted;
-        miniVideo.muted = miniMuted;
-        e.currentTarget.innerHTML = `${miniMuted ? ICON.volOff : ICON.volOn}<span>${miniMuted ? 'Muted' : 'Audio'}</span>`;
+      headEl.querySelectorAll('[data-dg-tab]').forEach((b) => {
+        b.addEventListener('click', () => setView(b.dataset.dgTab, false));
       });
-      monitorEl.querySelector('[data-gm-jump]')?.addEventListener('click', () => {
-        pairApis.get(d.id)?.showAndSeek(d.id, activeTime);
-      });
-      monitorEl.querySelector('[data-gm-close]')?.addEventListener('click', () => setPreviewOpen(false));
-      return miniVideo;
     };
 
-    const setPreviewOpen = (open) => {
-      previewOpen = open;
-      if (monitorEl) monitorEl.hidden = !open;
-      if (open) {
-        const mv = ensureMiniVideo();
-        if (mv && mv.readyState >= 1) mv.currentTime = Math.min(activeData().duration, activeTime);
-        else if (mv) mv.addEventListener('loadedmetadata', () => { if (mv) mv.currentTime = Math.min(activeData().duration, activeTime); }, { once: true });
-        updateMonitorMeta();
-      } else if (miniVideo && !miniVideo.paused) {
-        miniVideo.pause();
+    const renderFooter = () => {
+      if (activeView === 'compare') {
+        footEl.innerHTML = `<div class="ye-grid-legend">`
+          + `<span class="ye-grid-legend-item"><span class="ye-flag-dot ye-flag-warn"></span>Collar bleed</span>`
+          + `<span class="ye-grid-legend-item"><span class="ye-flag-dot ye-flag-note"></span>Detail note</span>`
+          + `<span class="ye-grid-legend-item"><span class="ye-flag-dot ye-flag-good"></span>Strong hold</span>`
+          + `</div><span class="ye-grid-omitted">Thin top bar = <strong>Place</strong> · bottom bar = <strong>Shots</strong> · synced with ${esc(mediaLbl)}</span>`;
+      } else {
+        const tl = tlFor(activeView);
+        const leg = (Array.isArray(tl.legend) && tl.legend.length ? tl.legend : [
+          { cls: 'ye-flag-warn', label: 'Collar bleed' },
+          { cls: 'ye-flag-note', label: 'Detail note' },
+          { cls: 'ye-flag-good', label: 'Strong hold' },
+        ]).map((l) => `<span class="ye-grid-legend-item"><span class="ye-flag-dot ${esc(l.cls)}"></span>${esc(l.label)}</span>`).join('');
+        footEl.innerHTML = `<div class="ye-grid-legend">${leg}</div><span class="ye-grid-omitted">${tl.foot || ''}</span>`;
       }
-      updateHead();
     };
 
     const updateSelection = () => {
@@ -2686,28 +2887,42 @@
         blk.classList.toggle('is-selected', activeFocus.kind === 'place' && sk === activeFocus.seed && Number(idx) === activeFocus.idx);
       });
       scrollEl.querySelectorAll('[data-dg-audio]').forEach((a) => {
-        a.classList.toggle('is-selected', activeFocus.kind === 'audio');
+        a.classList.toggle('is-selected', activeFocus.kind === 'audio' && `${activeFocus.seed}:${activeFocus.part}` === a.dataset.dgAudio);
+      });
+      scrollEl.querySelectorAll('[data-dg-cut]').forEach((c) => {
+        c.classList.toggle('is-selected', activeFocus.kind === 'cut' && `${activeFocus.seed}:${activeFocus.idx}` === c.dataset.dgCut);
       });
     };
 
     const renderDetail = () => {
-      const jumpTarget = activeData().id;
-      const jumpBtn = `<button type="button" class="ye-grid-jump" data-dg-jump>↑ ${esc(mediaLbl)} (${esc(activeSeed === 'b' ? labelB : labelA)})</button>`;
+      const targetTab = activeView === 'compare' ? activeFocus.seed : activeView;
+      const targetId = targetTab === 'b' ? idB : idA;
+      const jumpBtn = `<button type="button" class="ye-grid-jump" data-dg-jump>↑ ${esc(mediaLbl)} (${esc(labelFor(targetTab))})</button>`;
+
       if (activeFocus.kind === 'audio') {
-        detailEl.innerHTML = `<div class="ye-grid-detail-main"><strong>Shared audio · human-verified</strong><span class="ye-grid-detail-sep">·</span><span>Subtle music bed and quiet coastal foley across both seeds (${esc(labelA)} adds a low foghorn drone at #8); zero dialogue or voiceover.</span></div>${jumpBtn}`;
+        if (activeView === 'compare') {
+          detailEl.innerHTML = `<div class="ye-grid-detail-main"><strong>Shared audio · human-verified</strong><span class="ye-grid-detail-sep">·</span><span>Subtle music bed and coastal foley across both seeds (${esc(labelA)} adds a low foghorn drone at #8); zero dialogue.</span></div>${jumpBtn}`;
+        } else {
+          const au = tlFor(activeFocus.seed).audio || {};
+          const txt = activeFocus.part === 'foley' ? au.foleyNote : au.musicNote;
+          detailEl.innerHTML = `<div class="ye-grid-detail-main"><strong>${esc(labelFor(activeFocus.seed))} · ${activeFocus.part === 'foley' ? 'Foley / SFX' : 'Music'}</strong><span class="ye-grid-detail-sep">·</span><span>${esc(txt || dataFor(activeFocus.seed).audio || '')}</span></div>${jumpBtn}`;
+        }
+      } else if (activeFocus.kind === 'cut') {
+        const m = (tlFor(activeFocus.seed).cutMarkers || [])[activeFocus.idx];
+        detailEl.innerHTML = `<div class="ye-grid-detail-main"><strong>${esc(m?.tag || 'Cue')}</strong><span class="ye-grid-detail-time">${m ? fmtDur(m.time) : ''}</span><span class="ye-grid-detail-sep">·</span><span>${esc(m?.note || '')}</span></div>${jumpBtn}`;
       } else if (activeFocus.kind === 'place') {
-        const d = activeFocus.seed === 'b' ? dataB : dataA;
-        const loc = (d.timeline?.places || [])[activeFocus.idx];
+        const d = dataFor(activeFocus.seed);
+        const loc = (tlFor(activeFocus.seed).places || [])[activeFocus.idx];
         if (!loc) return;
         detailEl.innerHTML = `<div class="ye-grid-detail-main"><strong>${esc(d.id)} · ${esc(loc.name)}</strong><span class="ye-grid-detail-time">${fmtRange(loc)}</span><span class="ye-grid-detail-sep">·</span><span>${esc(loc.note || '')}</span></div>${jumpBtn}`;
       } else {
-        const d = activeFocus.seed === 'b' ? dataB : dataA;
-        const s = d.shots[activeFocus.idx] || d.shots[0];
-        const role = (d.timeline?.roles || [])[activeFocus.idx] || '';
+        const d = dataFor(activeFocus.seed);
+        const s = d.shots[Math.min(activeFocus.idx, d.shots.length - 1)];
+        const role = (tlFor(activeFocus.seed).roles || [])[activeFocus.idx] || '';
         detailEl.innerHTML = `<div class="ye-grid-detail-main">${flagDot(s.flag)}<strong>${esc(d.id)} #${s.n} ${esc(s.size)}</strong>${role ? `<span class="ye-grid-detail-role">${esc(role)}</span>` : ''}<span class="ye-grid-detail-time">${fmtRange(s)}</span><span class="ye-grid-detail-sep">·</span><span>${esc(s.loc)} · ${esc(s.motion)} — ${esc(s.note)}</span></div>${jumpBtn}`;
       }
       detailEl.querySelector('[data-dg-jump]')?.addEventListener('click', () => {
-        pairApis.get(jumpTarget)?.showAndSeek(jumpTarget, activeTime);
+        pairApis.get(targetId)?.showAndSeek(targetId, activeTime);
       });
     };
 
@@ -2722,73 +2937,137 @@
       }
       if (shotIdx !== activeShotIdx) {
         activeShotIdx = shotIdx;
-        if (playing) activeFocus = { kind: 'shot', seed: activeSeed, idx: shotIdx };
+        if (playing) activeFocus = { kind: 'shot', seed: activeView === 'b' ? 'b' : 'a', idx: shotIdx };
         updateSelection();
         renderDetail();
       }
-      updateMonitorMeta();
+      updateMonitorBadges();
     };
 
-    scrollEl.querySelectorAll('[data-dg-shot]').forEach((cell) => {
-      cell.addEventListener('click', () => {
-        const [sk, idxStr] = cell.dataset.dgShot.split(':');
-        const idx = Number(idxStr);
-        const seedChanged = sk !== activeSeed;
-        activeSeed = sk;
-        activeShotIdx = idx;
-        const s = activeData().shots[idx];
-        activeTime = s ? s.start + 0.01 : 0;
-        activeFocus = { kind: 'shot', seed: sk, idx };
-        if (previewOpen && seedChanged) {
-          const mv = ensureMiniVideo();
-          if (mv && mv.readyState >= 1) mv.currentTime = activeTime;
-        } else if (miniVideo && miniVideo.readyState >= 1) {
-          miniVideo.currentTime = activeTime;
-        }
-        syncPlayhead(activeTime, idx, isPlaying);
-        updateHead();
-        updateSelection();
-        renderDetail();
-      });
-    });
+    const renderTracks = () => {
+      const inner = activeView === 'compare'
+        ? `${renderCompactRowHTML('a', labelA, dataA, tlA)}
+           <div class="ye-dual-sep"></div>
+           ${renderCompactRowHTML('b', labelB, dataB, tlB)}
+           <div class="ye-track-group is-audio">
+             <div class="ye-grid-row">
+               <div class="ye-grid-label ye-layer-label"><span class="ye-track-tag">Audio</span><span class="ye-grid-label-sub">Shared mix</span></div>
+               <div class="ye-audio-music is-clickable" data-dg-audio="a:shared" title="Inspect shared audio summary">
+                 <span class="ye-audio-bar-label">Subtle music + coastal foley (${esc(labelA)}: foghorn at #8) · zero dialogue</span>
+               </div>
+             </div>
+           </div>`
+        : renderFullSeedHTML(activeView, labelFor(activeView), dataFor(activeView), tlFor(activeView));
 
-    scrollEl.querySelectorAll('[data-dg-place]').forEach((blk) => {
-      blk.addEventListener('click', () => {
-        const [sk, idxStr] = blk.dataset.dgPlace.split(':');
-        const idx = Number(idxStr);
-        const seedChanged = sk !== activeSeed;
-        activeSeed = sk;
-        const d = activeData();
-        const loc = (d.timeline?.places || [])[idx];
-        activeShotIdx = loc?.shotIndices?.[0] ?? 0;
-        activeTime = loc ? loc.start + 0.01 : 0;
-        activeFocus = { kind: 'place', seed: sk, idx };
-        if (previewOpen && seedChanged) ensureMiniVideo();
-        syncPlayhead(activeTime, activeShotIdx, isPlaying);
-        updateHead();
-        updateSelection();
-        renderDetail();
-      });
-    });
+      const phPct = total > 0 ? Math.max(0, Math.min(100, (activeTime / total) * 100)) : 0;
+      scrollEl.innerHTML = `
+        <div class="ye-grid-canvas">
+          <div class="ye-grid-row">
+            <div class="ye-grid-label"><span class="ye-grid-label-main">${activeView === 'compare' ? 'Shared time' : 'Duration'}</span></div>
+            <div class="ye-grid-ruler" aria-hidden="true">${renderRulerHTML()}</div>
+          </div>
+          <div class="ye-grid-tracks-shell">
+            <div class="ye-grid-playhead-rail" aria-hidden="true"><div class="ye-grid-playhead${activeTime > 0.01 || isPlaying ? ' is-visible' : ''}" data-dg-playhead style="left:${phPct.toFixed(3)}%"></div></div>
+            ${inner}
+          </div>
+        </div>
+      `;
 
-    scrollEl.querySelectorAll('[data-dg-audio]').forEach((a) => {
-      a.addEventListener('click', () => {
-        activeFocus = { kind: 'audio', seed: activeSeed, idx: 0 };
-        updateSelection();
-        renderDetail();
+      scrollEl.querySelectorAll('[data-dg-shot]').forEach((cell) => {
+        cell.addEventListener('click', () => {
+          const [sk, idxStr] = cell.dataset.dgShot.split(':');
+          const idx = Number(idxStr);
+          const s = dataFor(sk).shots[idx];
+          activeShotIdx = idx;
+          activeTime = s ? s.start + 0.01 : 0;
+          activeFocus = { kind: 'shot', seed: sk, idx };
+          if (miniVidSingle && miniVidSingle.readyState >= 1) miniVidSingle.currentTime = Math.min(dataFor(activeView).duration, activeTime);
+          if (miniVidA && miniVidA.readyState >= 1) miniVidA.currentTime = Math.min(dataA.duration, activeTime);
+          if (miniVidB && miniVidB.readyState >= 1) miniVidB.currentTime = Math.min(dataB.duration, activeTime);
+          syncPlayhead(activeTime, idx, isPlaying);
+          updateSelection();
+          renderDetail();
+        });
       });
+
+      scrollEl.querySelectorAll('[data-dg-place]').forEach((blk) => {
+        blk.addEventListener('click', () => {
+          const [sk, idxStr] = blk.dataset.dgPlace.split(':');
+          const idx = Number(idxStr);
+          const loc = (tlFor(sk).places || [])[idx];
+          activeShotIdx = loc?.shotIndices?.[0] ?? 0;
+          activeTime = loc ? loc.start + 0.01 : 0;
+          activeFocus = { kind: 'place', seed: sk, idx };
+          syncPlayhead(activeTime, activeShotIdx, isPlaying);
+          updateSelection();
+          renderDetail();
+        });
+      });
+
+      scrollEl.querySelectorAll('[data-dg-audio]').forEach((a) => {
+        a.addEventListener('click', () => {
+          const [sk, part] = a.dataset.dgAudio.split(':');
+          activeFocus = { kind: 'audio', seed: sk, part, idx: 0 };
+          updateSelection();
+          renderDetail();
+        });
+      });
+
+      scrollEl.querySelectorAll('[data-dg-cut]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const [sk, idxStr] = btn.dataset.dgCut.split(':');
+          const idx = Number(idxStr);
+          const m = (tlFor(sk).cutMarkers || [])[idx];
+          activeTime = m ? m.time + 0.01 : 0;
+          activeFocus = { kind: 'cut', seed: sk, idx };
+          syncPlayhead(activeTime, findShotIdx(dataFor(sk), activeTime), isPlaying);
+          updateSelection();
+          renderDetail();
+        });
+      });
+
+      updateSelection();
+      renderDetail();
+    };
+
+    const setView = (next, fromSync = false) => {
+      if (next !== 'compare' && next !== 'a' && next !== 'b') return;
+      activeView = next;
+      const focusSeed = next === 'b' ? 'b' : 'a';
+      activeFocus = { kind: 'shot', seed: focusSeed, idx: Math.min(activeShotIdx, dataFor(focusSeed).shots.length - 1) };
+      if (previewOpen) mountMonitorDOM();
+      else destroyMiniVideos();
+      updateHead();
+      renderTracks();
+      renderFooter();
+      if (!fromSync) notifyPairTab(pairKey, next, 'grid');
+    };
+
+    // Listen to Media 2 tab changes (2-way sync!)
+    if (!pairTabListeners.has(pairKey)) pairTabListeners.set(pairKey, new Set());
+    pairTabListeners.get(pairKey).add((tab, source) => {
+      if (source !== 'grid' && tab !== activeView) setView(tab, true);
     });
 
     // Listen to Media 2 Compare sync playback
-    const key = `${idA},${idB}`;
-    if (!gridTimeListeners.has(key)) gridTimeListeners.set(key, new Set());
-    gridTimeListeners.get(key).add((t, idxA, playing) => {
-      syncPlayhead(t, activeSeed === 'b' ? findShotIdx(dataB, t) : idxA, playing);
+    if (!gridTimeListeners.has(pairKey)) gridTimeListeners.set(pairKey, new Set());
+    gridTimeListeners.get(pairKey).add((t, idxA, playing) => {
+      syncPlayhead(t, activeView === 'b' ? findShotIdx(dataB, t) : idxA, playing);
+    });
+
+    // Listen to individual Seed A / Seed B card playback when active
+    [idA, idB].forEach((sid, si) => {
+      const sk = si === 0 ? 'a' : 'b';
+      if (!gridTimeListeners.has(sid)) gridTimeListeners.set(sid, new Set());
+      gridTimeListeners.get(sid).add((t, shotIdx, playing) => {
+        if (activeView === sk) syncPlayhead(t, shotIdx, playing);
+      });
     });
 
     updateHead();
-    updateSelection();
-    renderDetail();
+    renderTracks();
+    renderFooter();
   }
 
   document.querySelectorAll('[data-ye-grid-pair]').forEach(mountPairedGrid);
