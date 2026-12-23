@@ -122,6 +122,7 @@ These five rules in `styles/layout.css` (plus the table alignment reset in `styl
 3. **Top padding reset (`#quarto-content > *`):** Quarto applies `padding-top: 14px` with ID specificity. Reset to `padding: 0` on `.as-edge-*` controls so tabs sit flush under the pinned navbar.
 4. **Native `<button>` vertical centering:** Browsers vertically center children inside `<button>` even with `display: block`. Visible `.as-edge-*` buttons use `display: flex; flex-direction: column; justify-content: flex-start` so sticky inner labels start at `scrollY = 0`.
 5. **No built-in `.column-*` classes inside `body.docked` pages:** Classes such as `.column-body-outset`, `.column-page`, and `.column-page-right` cause Quarto's layout filter to stamp nested `.page-columns.page-full` CSS grids onto `<main>` and `<section>` elements. Bootstrap's compiled CSS then applies asymmetric `grid-column` tracks (e.g., `body-start-outset / body-end-outset` with `z-index: 998`, pushing tables left), injects hardcoded light-mode `background: #faf9f6` onto tables, and triggers `quarto.js` sidebar/TOC auto-collapse. Always use `.study-outset` (`1000px`), `.study-wide` (`1360px`), or legacy `.eval-wide` (`1360px`).
+6. **Avoid bare `<aside>` inside custom CSS grids:** Quarto's compiled Bootstrap applies `aside:not(.footnotes):not(.sidebar) { grid-column: body-end / page-end !important; z-index: 998 }`, which hijacks any bare `<aside>` inside a component grid and forces an empty dead track between columns. Use `<div role="region" aria-label="...">` instead.
 
 ---
 

@@ -336,7 +336,7 @@
             <div class="ye-audio-strip"><strong>Audio:</strong> ${esc(data.audio)}</div>
           </div>
 
-          <aside class="ye-rail" aria-label="${esc(data.id)} shot list">
+          <div class="ye-rail" role="region" aria-label="${esc(data.id)} shot list">
             <div class="ye-rail-head">
               <span>Shots (click to seek)</span>
               <span>${data.shots.length} cuts</span>
@@ -360,7 +360,7 @@
               <button type="button" class="ye-btn" data-open="prompts">A / B / C</button>
               <button type="button" class="ye-btn" data-open="strip">2 fps</button>
             </div>
-          </aside>
+          </div>
         </div>
       </div>
     `;
