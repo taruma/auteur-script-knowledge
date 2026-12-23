@@ -2,12 +2,12 @@
  * Reads inline <script type="application/json" data-ye-data="R#"> blocks placed right
  * next to each <div class="ye-run-card" data-ye-run="R#"></div> container.
  * Features:
- *   - Inline HTML5 <video> with corner portrait overlay (auto-fades on play, toggleable)
- *   - Specialized 2 fps filmstrip playback scrubber (drag/click to scrub, live playhead, hover timecode)
- *   - Live-synced shot rail (click any shot to seek)
+ *   - Two embedded views: Minimal (760px player-only) <-> Rail (1000px player + live shot list)
+ *   - Custom cinema transport bar (Play/Pause, Prev/Next cut, 0.25x/0.5x/1x speed, Loop shot, Mute)
+ *   - Corner portrait overlay (auto-fades on play, toggleable, click to enlarge)
+ *   - Specialized 2 fps filmstrip playback scrubber (drag/click, rAF playhead, hover timecode)
  *   - Centered full-screen Studio Modal (playable video + scrubber left, tabbed workbench right)
- *   - Syncs currentTime smoothly between inline card and modal with zero double audio
- *   - Copy-prompt button, Esc close, click-to-zoom lightbox on portrait & 2 fps strip
+ *   - Syncs currentTime seamlessly between inline card and modal with zero double audio
  */
 (() => {
   const esc = (s) =>
@@ -34,10 +34,16 @@
   };
 
   const segColor = (pairIdx) => `var(--ye-p${((pairIdx - 1) % 6) + 1})`;
+  const SPEEDS = [1, 0.5, 0.25];
 
   const findShotIdx = (data, t) => {
     const idx = data.shots.findIndex((s) => t >= s.start && t < s.end);
     return idx >= 0 ? idx : data.shots.length - 1;
+  };
+
+  const fmtTime = (t) => {
+    const val = Math.max(0, Number.isFinite(t) ? t : 0);
+    return val.toFixed(2).padStart(5, '0');
   };
 
   // Load all inline JSON payloads keyed by run id
@@ -74,10 +80,10 @@
     if (e.target === lb || e.target.classList.contains('ye-lightbox-close')) closeLightbox();
   });
 
-  // Reusable HTML builder for video stage (with corner portrait overlay + HUD)
+  // Reusable video stage (no native browser controls; click frame toggles play/pause)
   const buildPlayerStageHTML = (data) => `
     <div class="ye-video-wrap" data-vwrap>
-      <video controls playsinline preload="metadata" ${data.poster ? `poster="${esc(data.poster)}"` : ''} src="${esc(data.video)}" aria-label="${esc(data.id)} ${esc(data.title)} video"></video>
+      <video playsinline preload="metadata" ${data.poster ? `poster="${esc(data.poster)}"` : ''} src="${esc(data.video)}" aria-label="${esc(data.id)} ${esc(data.title)} video"></video>
       ${
         data.portrait?.src
           ? `<div class="ye-pip" data-pip>
@@ -93,7 +99,24 @@
     </div>
   `;
 
-  // Reusable HTML builder for the specialized 2 fps filmstrip playback scrubber
+  // Custom cinema transport bar
+  const buildTransportHTML = (data) => `
+    <div class="ye-transport" data-transport>
+      <div class="ye-tr-group">
+        <button type="button" class="ye-tr-btn ye-tr-play" data-tr-play aria-label="Play" title="Play / Pause">▶</button>
+        <button type="button" class="ye-tr-btn" data-tr-prev aria-label="Previous shot" title="Previous cut">⏮</button>
+        <button type="button" class="ye-tr-btn" data-tr-next aria-label="Next shot" title="Next cut">⏭</button>
+        <span class="ye-tr-time"><strong data-tr-cur>00.00</strong> / ${fmtTime(data.duration)}s</span>
+      </div>
+      <div class="ye-tr-group">
+        <button type="button" class="ye-tr-btn" data-tr-loop title="Loop active shot">Loop shot</button>
+        <button type="button" class="ye-tr-btn ye-tr-speed" data-tr-speed title="Playback speed">1×</button>
+        <button type="button" class="ye-tr-btn" data-tr-mute aria-label="Mute" title="${esc(data.audio || 'Mute / Unmute')}">🔊</button>
+      </div>
+    </div>
+  `;
+
+  // Reusable 2 fps filmstrip playback scrubber
   const buildScrubberHTML = (data) => {
     if (data.scrubber) {
       return `
@@ -133,7 +156,7 @@
     `;
   };
 
-  // Wire video + PiP + 2 fps drag/click filmstrip scrubber + live rAF playhead
+  // Wire video + transport + PiP + 2 fps drag/click filmstrip scrubber + live rAF playhead
   const wirePlayerUnit = (root, data, onShotChange) => {
     const video = root.querySelector('video');
     const vwrap = root.querySelector('[data-vwrap]');
@@ -145,7 +168,17 @@
     const tip = root.querySelector('[data-scrub-tip]');
     const bands = Array.from(root.querySelectorAll('[data-seg]'));
 
+    const playBtn = root.querySelector('[data-tr-play]');
+    const prevBtn = root.querySelector('[data-tr-prev]');
+    const nextBtn = root.querySelector('[data-tr-next]');
+    const curEl = root.querySelector('[data-tr-cur]');
+    const loopBtn = root.querySelector('[data-tr-loop]');
+    const speedBtn = root.querySelector('[data-tr-speed]');
+    const muteBtn = root.querySelector('[data-tr-mute]');
+
     let activeIdx = 0;
+    let lockedShotIdx = null;
+    let speedIdx = 0;
     let pipHidden = false;
     let rafId = null;
     let scrubbing = false;
@@ -154,6 +187,7 @@
       const clamped = Math.max(0, Math.min(data.duration, t));
       const pct = data.duration > 0 ? (clamped / data.duration) * 100 : 0;
       if (playhead) playhead.style.left = `${pct.toFixed(3)}%`;
+      if (curEl) curEl.textContent = fmtTime(clamped);
       if (scrubber) scrubber.setAttribute('aria-valuenow', clamped.toFixed(2));
       const next = findShotIdx(data, clamped);
       if (next !== activeIdx || !hud.dataset.init) {
@@ -167,6 +201,12 @@
     };
 
     const tick = () => {
+      if (lockedShotIdx != null && !video.paused) {
+        const s = data.shots[lockedShotIdx];
+        if (s && video.currentTime >= s.end - 0.03) {
+          video.currentTime = Math.max(0, s.start);
+        }
+      }
       setPlayhead(video.currentTime);
       if (!video.paused && !video.ended) rafId = requestAnimationFrame(tick);
       else rafId = null;
@@ -182,17 +222,86 @@
       }
     };
 
+    const togglePlay = () => {
+      if (video.paused || video.ended) {
+        if (video.ended) video.currentTime = 0;
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    };
+
+    video.addEventListener('click', togglePlay);
+    playBtn?.addEventListener('click', togglePlay);
+
+    prevBtn?.addEventListener('click', () => {
+      const target = Math.max(0, activeIdx - 1);
+      if (lockedShotIdx != null) lockedShotIdx = target;
+      const s = data.shots[target];
+      if (s) {
+        video.currentTime = Math.max(0, s.start + 0.01);
+        setPlayhead(s.start + 0.01);
+      }
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      const target = Math.min(data.shots.length - 1, activeIdx + 1);
+      if (lockedShotIdx != null) lockedShotIdx = target;
+      const s = data.shots[target];
+      if (s) {
+        video.currentTime = Math.max(0, s.start + 0.01);
+        setPlayhead(s.start + 0.01);
+      }
+    });
+
+    loopBtn?.addEventListener('click', () => {
+      if (lockedShotIdx == null) {
+        lockedShotIdx = activeIdx;
+        loopBtn.classList.add('is-active');
+        loopBtn.textContent = `Loop #${data.shots[lockedShotIdx].n}`;
+      } else {
+        lockedShotIdx = null;
+        loopBtn.classList.remove('is-active');
+        loopBtn.textContent = 'Loop shot';
+      }
+    });
+
+    speedBtn?.addEventListener('click', () => {
+      speedIdx = (speedIdx + 1) % SPEEDS.length;
+      video.playbackRate = SPEEDS[speedIdx];
+      speedBtn.textContent = `${SPEEDS[speedIdx]}×`;
+      speedBtn.classList.toggle('is-active', SPEEDS[speedIdx] !== 1);
+    });
+
+    muteBtn?.addEventListener('click', () => {
+      video.muted = !video.muted;
+      muteBtn.textContent = video.muted ? '🔇' : '🔊';
+      muteBtn.setAttribute('aria-label', video.muted ? 'Unmute' : 'Mute');
+    });
+
     video.addEventListener('play', () => {
       vwrap.classList.add('is-playing');
+      if (playBtn) {
+        playBtn.textContent = '❚❚';
+        playBtn.setAttribute('aria-label', 'Pause');
+      }
       startTick();
     });
     video.addEventListener('pause', () => {
       vwrap.classList.remove('is-playing');
+      if (playBtn) {
+        playBtn.textContent = '▶';
+        playBtn.setAttribute('aria-label', 'Play');
+      }
       stopTick();
       setPlayhead(video.currentTime);
     });
     video.addEventListener('ended', () => {
       vwrap.classList.remove('is-playing');
+      if (playBtn) {
+        playBtn.textContent = '▶';
+        playBtn.setAttribute('aria-label', 'Play');
+      }
       stopTick();
       setPlayhead(video.currentTime);
     });
@@ -212,7 +321,7 @@
         const { ratio, time } = timeFromClientX(clientX);
         const s = data.shots[findShotIdx(data, time)];
         tip.textContent = `${time.toFixed(1)}s · #${s.n} ${s.size} ${s.loc}`;
-        tip.style.left = `${Math.max(10, Math.min(90, ratio * 100)).toFixed(2)}%`;
+        tip.style.left = `${Math.max(12, Math.min(88, ratio * 100)).toFixed(2)}%`;
         tip.hidden = false;
       };
 
@@ -221,6 +330,10 @@
         scrubbing = true;
         scrubber.setPointerCapture?.(e.pointerId);
         const { time } = timeFromClientX(e.clientX);
+        if (lockedShotIdx != null) {
+          lockedShotIdx = findShotIdx(data, time);
+          loopBtn.textContent = `Loop #${data.shots[lockedShotIdx].n}`;
+        }
         video.currentTime = time;
         setPlayhead(time);
         showTip(e.clientX);
@@ -249,6 +362,9 @@
         } else if (e.key === 'ArrowLeft') {
           e.preventDefault();
           video.currentTime = Math.max(0, video.currentTime - step);
+        } else if (e.key === ' ') {
+          e.preventDefault();
+          togglePlay();
         }
       });
     } else {
@@ -284,6 +400,10 @@
       seekToShot: (idx) => {
         const s = data.shots[idx];
         if (s) {
+          if (lockedShotIdx != null) {
+            lockedShotIdx = idx;
+            loopBtn.textContent = `Loop #${s.n}`;
+          }
           video.currentTime = Math.max(0, s.start + 0.01);
           setPlayhead(s.start + 0.01);
         }
@@ -527,9 +647,9 @@
     const leftEl = modalBackdrop.querySelector('[data-md-left]');
     leftEl.innerHTML = `
       ${buildPlayerStageHTML(data)}
+      ${buildTransportHTML(data)}
       ${buildScrubberHTML(data)}
       <div class="ye-modal-active-note" data-md-active-note></div>
-      <div class="ye-audio-strip"><strong>Audio:</strong> ${esc(data.audio)}</div>
     `;
 
     modalBackdrop.hidden = false;
@@ -542,14 +662,16 @@
     renderModalTabs();
   };
 
-  // Mount every inline V2 card
+  // Mount every inline V2 card (supports both Minimal 760px player-only & Rail 1000px views)
   document.querySelectorAll('.ye-run-card[data-ye-run]').forEach((mount) => {
     const id = mount.dataset.yeRun;
     const data = runs[id];
     if (!data) return;
 
+    const startMinimal = data.defaultView === 'minimal';
+
     mount.innerHTML = `
-      <div class="ye-card">
+      <div class="ye-card ${startMinimal ? 'is-minimal' : ''}" data-card>
         <div class="ye-card-head">
           <div class="ye-head-meta">
             <span class="ye-badge-id">${esc(data.id)}</span>
@@ -557,14 +679,26 @@
             <span class="ye-head-title">${esc(data.title)}</span>
             <span class="ye-head-sub">· ${esc(data.variant)} · ${esc(data.aspect)} · ${data.duration.toFixed(2)}s · n = 1</span>
           </div>
-          <button type="button" class="ye-btn ye-btn-accent" data-open="shots">Full studio view ⤢</button>
+          <div class="ye-head-actions">
+            <div class="ye-seg-toggle" role="group" aria-label="Embedded layout">
+              <button type="button" data-view="minimal" class="${startMinimal ? 'is-active' : ''}" title="Player only (fits 760px body column)">Player</button>
+              <button type="button" data-view="rail" class="${!startMinimal ? 'is-active' : ''}" title="Player + live shot rail">Rail</button>
+            </div>
+            <button type="button" class="ye-btn ye-btn-accent" data-open="shots">Full studio ⤢</button>
+          </div>
         </div>
 
         <div class="ye-stage-grid">
           <div class="ye-player-col" data-player-host>
             ${buildPlayerStageHTML(data)}
+            ${buildTransportHTML(data)}
             ${buildScrubberHTML(data)}
-            <div class="ye-audio-strip"><strong>Audio:</strong> ${esc(data.audio)}</div>
+            <div class="ye-minimal-links">
+              <button type="button" class="ye-btn" data-open="shots">Shots</button>
+              <button type="button" class="ye-btn" data-open="audit">Audit</button>
+              <button type="button" class="ye-btn" data-open="prompts">A / B / C</button>
+              <button type="button" class="ye-btn" data-open="strip">2 fps</button>
+            </div>
           </div>
 
           <div class="ye-rail" role="region" aria-label="${esc(data.id)} shot list">
@@ -595,6 +729,16 @@
         </div>
       </div>
     `;
+
+    const cardEl = mount.querySelector('[data-card]');
+    const viewBtns = Array.from(mount.querySelectorAll('[data-view]'));
+    viewBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const minimal = btn.dataset.view === 'minimal';
+        cardEl.classList.toggle('is-minimal', minimal);
+        viewBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      });
+    });
 
     const railItems = Array.from(mount.querySelectorAll('[data-rail-shot]'));
     const playerApi = wirePlayerUnit(mount.querySelector('[data-player-host]'), data, (idx) => {
