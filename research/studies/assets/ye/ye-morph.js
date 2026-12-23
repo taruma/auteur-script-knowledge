@@ -76,7 +76,7 @@
         idx,
         bars,
         rowColor: st.rowColor || ROW_COLORS[idx % ROW_COLORS.length],
-        dashed: idx === 1,
+        dashed: typeof st.dashed === 'boolean' ? st.dashed : idx === 1,
         shortSub: st.shortSub || (st.stat || ''),
       };
     });
@@ -128,19 +128,49 @@
         y: yOf(b.dur),
         tip: b.tip,
       }));
-      const pathD = s.idx === 0
+      const isStraight = typeof s.straight === 'boolean' ? s.straight : s.idx === 0;
+      const isDashed = typeof s.dashed === 'boolean' ? s.dashed : s.idx === 1;
+      const pathD = isStraight
         ? pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ')
         : smoothPath(pts);
-      const dash = s.dashed ? ' stroke-dasharray="5 4"' : '';
-      const sw = s.idx === 0 ? '1.6' : s.idx === 1 ? '2.1' : '2.2';
+      const dash = isDashed ? ' stroke-dasharray="5 4"' : '';
+      const sw = s.idx === 0 ? '1.6' : isDashed ? '1.9' : '2.3';
       const dots = pts.map((p) =>
-        `<circle class="ye-morph-dot" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${s.idx === 0 ? 2.6 : 3.4}" fill="${s.rowColor}" stroke="var(--as-bg, #f7f4ee)" stroke-width="1.2" data-m-tip="${YE.esc(p.tip)}" data-m-series="${s.idx}"/>`
+        `<circle class="ye-morph-dot" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${s.idx === 0 ? 2.5 : 3.4}" fill="${s.rowColor}" stroke="var(--as-bg, #f7f4ee)" stroke-width="1.2" data-m-tip="${YE.esc(p.tip)}" data-m-series="${s.idx}"/>`
       ).join('');
       return `<g class="ye-morph-series" data-m-svg-series="${s.idx}">
         <path d="${pathD}" fill="none" stroke="${s.rowColor}" stroke-width="${sw}" stroke-linecap="round"${dash}/>
         ${dots}
       </g>`;
     }).join('');
+
+    let deltaHTML = '';
+    if (Array.isArray(cfg.compareRunIds) && cfg.compareRunIds.length === 2) {
+      const rA = YE.runs[cfg.compareRunIds[0]];
+      const rB = YE.runs[cfg.compareRunIds[1]];
+      if (rA?.shots?.length && rB?.shots?.length && rA.shots.length === rB.shots.length) {
+        const lblA = cfg.compareLabels?.[0] || cfg.compareRunIds[0];
+        const lblB = cfg.compareLabels?.[1] || cfg.compareRunIds[1];
+        const cells = rA.shots.map((sa, idx) => {
+          const sb = rB.shots[idx];
+          const da = sa.end - sa.start;
+          const db = sb.end - sb.start;
+          const diff = Math.abs(da - db);
+          const nearMatch = diff <= 0.125;
+          return `<div class="ye-morph-delta-cell${nearMatch ? ' is-tight' : ''}" title="#${sa.n}: ${lblA} ${da.toFixed(2)}s vs ${lblB} ${db.toFixed(2)}s">
+            <span class="ye-morph-delta-shot">#${sa.n}</span>
+            <strong class="ye-morph-delta-val">Δ ${diff.toFixed(2)}s</strong>
+          </div>`;
+        }).join('');
+        deltaHTML = `<div class="ye-morph-delta-wrap">
+          <div class="ye-morph-delta-head">
+            <span>Per-shot gap: <strong>|${YE.esc(lblA)} − ${YE.esc(lblB)}|</strong></span>
+            <span class="ye-morph-delta-sub">${YE.esc(cfg.compareNote || 'Highlighted shots sit within 0.12s')}</span>
+          </div>
+          <div class="ye-morph-delta-strip">${cells}</div>
+        </div>`;
+      }
+    }
 
     el.innerHTML = `
       <div class="ye-morph-head">
@@ -150,7 +180,7 @@
             ${series.map((s) => `<button type="button" class="ye-morph-tab" role="tab" data-m-focus="${s.idx}">${YE.esc(s.label)}</button>`).join('')}
           </div>
         </div>
-        <button type="button" class="ye-morph-play" data-m-play aria-label="Step through pacing rows from R1 baseline to R2 seeds">
+        <button type="button" class="ye-morph-play" data-m-play aria-label="${YE.esc(cfg.playAria || 'Step through pacing rows from R1 baseline to R2 seeds')}">
           ${YE.ICON.play}<span data-m-play-lbl>Play sweep</span>
         </button>
       </div>
@@ -177,7 +207,7 @@
         `).join('')}
         <div class="ye-morph-chart-wrap">
           <div class="ye-morph-chart-head">
-            <span class="ye-morph-chart-title">Shot-duration dynamics (seconds per cut · dashed 1s line = R1 baseline)</span>
+            <span class="ye-morph-chart-title">${YE.esc(cfg.chartTitle || 'Shot-duration dynamics (seconds per cut · dashed 1s line = R1 baseline)')}</span>
             <div class="ye-morph-legend">
               ${series.map((s) => `
                 <button type="button" class="ye-morph-leg-btn" data-m-leg="${s.idx}" style="--ye-row-c:${s.rowColor};">
@@ -188,13 +218,14 @@
             </div>
           </div>
           <div class="ye-morph-svg-box">
-            <svg class="ye-morph-svg" viewBox="0 0 ${VW} ${VH}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Line graph comparing flat 1-second R1 shot duration against U-shaped R2 intent, R2a, and R2b duration curves">
+            <svg class="ye-morph-svg" viewBox="0 0 ${VW} ${VH}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${YE.esc(cfg.svgAria || 'Line graph comparing flat 1-second R1 shot duration against U-shaped R2 intent, R2a, and R2b duration curves')}">
               ${svgGridHTML}
               ${svgXLabels}
               ${svgSeriesHTML}
             </svg>
             <div class="ye-morph-tip" data-m-tip-box hidden></div>
           </div>
+          ${deltaHTML}
         </div>
       </div>
       <div class="ye-morph-foot">
@@ -237,7 +268,7 @@
       });
 
       if (next === null) {
-        if (noteEl) noteEl.innerHTML = '<strong>Comparison:</strong> R1 stays flat along 1s; both R2a and R2b dip into a crisp U-curve (0.67–1.21s middle, 2–2.62s edges) with zero timestamps written.';
+        if (noteEl) noteEl.innerHTML = cfg.summaryHTML || '<strong>Comparison:</strong> R1 stays flat along 1s; both R2a and R2b dip into a crisp U-curve (0.67–1.21s middle, 2–2.62s edges) with zero timestamps written.';
         if (statEl) statEl.textContent = 'Click any row or legend item to isolate';
         if (jumpEl) jumpEl.hidden = true;
       } else {

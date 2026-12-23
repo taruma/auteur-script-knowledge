@@ -45,6 +45,10 @@
     YE.mountPoolProof?.(mount);
   });
 
+  document.querySelectorAll('[data-ye-identity-check]').forEach((mount) => {
+    YE.mountIdentityCheck?.(mount);
+  });
+
   document.querySelectorAll('[data-ye-emotion-strip]').forEach((mount) => {
     YE.mountEmotionStrip?.(mount);
   });
