@@ -243,7 +243,7 @@ Replaces static Markdown comparison tables with theme-aware, data-driven visual 
 - **Platform-agnostic body:** `HappyWan`, `eachlabs.ai`, and `Gemini Helium` appear strictly in Metadata, Disclosure, Abstract, Introduction, and Revision history.
 - **No `notes/` or unpublished internal paths:** Never link or cite `notes/` or `FRAMEWORK_INTENT.md` in the `.qmd`.
 - **Observation prose vs. `Meta`:** Keep technical file metrics (`Mbps`, `SSIM`, `PSNR`, `dB`) out of narrative observations — store them strictly inside `Inspect` → `Meta`.
-- **Guided figure walkthroughs:** For complex plates (Run Card, arithmetic grid, multi-frame comparisons), briefly walk readers through *how to read* the visual and *what to look for* rather than leaving a bare `@fig-*` reference.
+- **Introduce controls once (no repeat tutorials):** Walk readers through *how to use* a component only on its **first appearance** (`R1` for single Run Card & timeline; `R2` for Pacing Morph, Prompt Anatomy, dual-seed pair card, and shared-ruler timeline). Subsequent runs ($R_3$+) skip UI click-by-click instructions and go straight to findings, relying on self-evident UI labels and cues. *(Brand-new components receive at most one crisp sentence explaining what they show.)*
 - **Multimodal audit hygiene:** Never pass `["transcript"]` when auditing instrumental/non-dialogue clips (automated ASR hallucinates text on quiet music). Pass `["frames", "audio"]` only and verify audio with human listening.
 - **Display vs. generator portraits:** Generator receives clean unwatermarked portraits; published web cards/plates display watermarked copies from `vector-film-dashboard`.
 

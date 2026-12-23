@@ -7,7 +7,7 @@ To isolate **pool indirection** without jumping straight to shot-by-shot binding
 
 Both add a decoupled `[EMOTION]` chain, separate `[LOCATION POOL]` ($5$ items) and `[WARDROBE POOL]` ($4$ items), and eight unnumbered generic shot-role bullets — while carrying two wording fixes from $R_2$: a **generalized `[CHARACTERS]` line** (never naming Rosa's hair streak) and **explicit inner-layer exclusion**. Every pool outfit avoids navy tees so any portrait bleed stands out immediately.
 
-Inspect both full $L_2$ structures before watching the footage in @fig-r3-prompt — switch **Var B | Var C** across the top, use the glowing **Browse** arrows (`←` / `→`) on the right inspector to step through every pillar and cue in **Focus mode** (only the active Macro-Block expands; toggle **Focus mode: Off** to open all seven at once), and switch **Why written | Auteur bridge | Guess → Result** (`Reveal` stays spoiler-safe until clicked).
+Both verbatim $L_2$ structures sit in @fig-r3-prompt — opening in **Focus mode** (toggleable) so only the active Macro-Block expands while stepping through notes.
 
 ::: {.study-outset}
 ::: {#fig-r3-prompt}
@@ -32,7 +32,7 @@ Annotated verbatim $R_3$ prompts — Focus mode by default, seven Macro-Blocks, 
 </script>
 :::
 
-@med-r3-card pairs both unedited first-pass clips inside one dual plate — switch **Compare | Var B | Var C** to watch them side by side or open either clip's shot rail, **Inspect** tabs, and separate verbatim prompt.
+@med-r3-card pairs both unedited first-pass clips with their separate verbatim prompts.
 
 ::: {.study-outset .ye-run-figure}
 ::: {#med-r3-card}
@@ -63,7 +63,7 @@ $R_3$ dual run plate — Variant B Alpine Lake ($R_{3a}$) and Variant C Botanica
 
 ##### Shared-ruler pacing
 
-@fig-r3-grid stacks both clips on one $0\text{–}10\,\text{s}$ ruler (synced two-way with @med-r3-card — opening **Video** on the timeline mirrors @med-r3-card's playback frame quietly while Media keeps the single audio track). Both landed exactly $8$ shots, pushed their fastest cut onto #3 (Tactile Insert), and avoided consecutive **Wide $\to$ Tight** loops — while spending nearly half the clip on empty frames (**$46\%$** in $R_{3a}$, **$45\%$** in $R_{3b}$).
+@fig-r3-grid stacks both clips on one $0\text{–}10\,\text{s}$ ruler. Both landed exactly $8$ shots, pushed their fastest cut onto #3 (Tactile Insert), and avoided consecutive **Wide $\to$ Tight** loops — while spending nearly half the clip on empty frames (**$46\%$** in $R_{3a}$, **$45\%$** in $R_{3b}$).
 
 ::: {.study-outset}
 ::: {#fig-r3-grid}
@@ -86,7 +86,7 @@ $R_3$ shared-ruler timeline comparing $R_{3a}$ (Var B, Alpine Lake) and $R_{3b}$
 
 ##### Pool indirection proof
 
-Rather than trusting summary tallies, @fig-r3-pools pairs every detached `[LOCATION POOL]` ($5$ items) and `[WARDROBE POOL]` ($4$ items) line directly with its captured frame. Switch **Var B | Var C**, click any frame to zoom, or jump directly to that timestamp inside @med-r3-card. Every role fired in exact listed order — yet wardrobe leaked **laterally** between pool entries, and Var C dropped its lush canopy tunnel altogether.
+Rather than trusting summary tallies, @fig-r3-pools pairs every detached `[LOCATION POOL]` ($5$ items) and `[WARDROBE POOL]` ($4$ items) line directly with its rendered frame. Every role fired in exact listed order — yet wardrobe leaked **laterally** between pool entries, and Var C dropped its lush canopy tunnel altogether.
 
 ::: {.study-outset}
 ::: {#fig-r3-pools}
@@ -157,7 +157,7 @@ Emotion is **not** locked solely to shots where **Rosa** faces the lens — each
 - **Body & tactile inserts ($18\text{–}19\%$):** carry *physical* emotion without a face — outstretched arms on the pier signal exhilaration before any smile appears, and fingertips triggering a cyan fern glow signal magic purely through action.
 - **Empty scenery ($45\text{–}46\%$):** carries *ambient* emotion through scale, light, color, and score. That explains the shortcut in both runs: Step 5 (*bright peaceful bliss* / *serene glowing happiness*) was outsourced to empty water and bokeh rather than held on a calm closing face.
 
-Click any segment along the $0\text{–}10\,\text{s}$ visibility bar in @fig-r3-emotion to inspect exact no-face windows, and switch **Var B | Var C** to browse all five emotion-beat captures.
+@fig-r3-emotion maps every no-face window across $10\,\text{s}$ directly above each clip's five emotion-beat captures.
 
 ::: {.study-outset}
 ::: {#fig-r3-emotion}
