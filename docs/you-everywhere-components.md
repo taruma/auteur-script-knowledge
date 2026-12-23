@@ -59,6 +59,7 @@ To give a Run Card a numbered Quarto **`Media`** caption and cross-reference (`@
 | `video`, `scrubber`, `strip` | `string` | Hosted `.mp4` URL, borderless `20×1` scrubber sprite, and labeled `5×4` `2 fps` contact strip. |
 | `cutMethod`, `rhythm`, `audio` | `string` | Detection provenance (e.g., `PySceneDetect 0.7.1` + `2 fps` manual check) and human-verified audio summary. |
 | `shots[]` | `{ n, pair, start, end, loc, size, motion, outfit, note, flag }` | `pair` indexes `--ye-p1..p6`; `flag` is `'warn' \| 'good' \| 'note' \| null`. |
+| `timeline` | `object` *(optional)* | Data-driven non-uniform two-track timeline override for `.ye-grid-diagram` (omitted on `R1` to preserve the default uniform 5×2s / 10×1s layout). See **Optional `timeline` Override Schema** below. |
 | `audit[]` | `{ tag, cue, text }` | Qualitative Pass 2 cue-tag list rendered inside `Inspect` → `Audit` with automatic tag counts. |
 | `prompts[]` | `{ key, label, selected, text }` | **Archive only the selected verbatim prompt** per run (candidate variants stay in drafting notes, not published). |
 
@@ -123,6 +124,25 @@ Even with `data-ye-grid-sim="false"`, `R1` remains interactively inspectable wit
      role="region"
      aria-label="Interactive pacing budget and cutoff simulator"></div>
 ```
+
+#### Optional `timeline` Override Schema (`data.timeline`)
+
+For non-uniform runs (such as `R2a` and `R2b`), add an optional `timeline` object to the run's inline `<script type="application/json" data-ye-data="R#">` payload. When omitted (as on `R1`), `.ye-grid-diagram` keeps its default uniform behavior. All fields inside `timeline` are optional and active whenever `data-ye-grid-sim="false"` (or while the simulator drawer is closed):
+
+| Key | Type | Default / Behavior |
+|---|---|---|
+| `mediaLabel` | `string` | `"Media 1"` — labels the `↑ <mediaLabel>` scroll-jump buttons and tooltips in both the readout bar and inline mini monitor. |
+| `formulaHTML` | `string` *(HTML)* | Summary formula strip shown beside `Play` / `Video`. Falls back to place & shot counts. |
+| `places[]` | `{ name, start, end, color?, shotIndices?, note? }` | Proportional `Place` blocks (`flex: dur 1 0`). Clicking selects every index in `shotIndices` and seeks to the first shot. Falls back to grouping `shots[]` by `pair`. |
+| `brackets[]` | `{ label, start, end, color? }` | Proportional grouping brackets beneath the `Shots` row (`label` supports inline HTML such as `<strong>`). |
+| `roles[]` | `string[]` | Per-shot role labels indexed to `shots[]`. Values matching `/hold/i` apply `.is-hold`; values matching `/empty/i` apply `.is-empty`. |
+| `audio` | `{ musicSub?, musicBar?, musicNote?, foleySub?, foleyBar?, foleyNote? }` | Configures the clickable `Music` and `Foley / SFX` tracks and their detail readout copy (`Foley / SFX` renders when any `foley*` field is present). |
+| `cutMarkers[]` | `{ time, tag?, note? }` | Clickable hollow cut/cue dots plotted on the `Music` track (replaces matching shot-boundary ticks within `0.08s`, or adds mid-shot cues at `time`). |
+| `legend[]` | `{ cls, label }` | Replaces the default dot legend items inside `[data-g-legend]` (e.g., `cls: "ye-flag-warn"`). |
+| `foot` | `string` *(HTML)* | Replaces the footer summary note inside `[data-g-foot]`. |
+| `showFilter` | `boolean` | `false` — hides the `Show All | Wide | Tight` filter strip on non-uniform timelines unless explicitly opted in. |
+
+Sub-second shots (`dur < 0.9s`) automatically receive `.is-compact` for tighter padding and ellipsis-safe clipping so narrow segments never overflow the track. Multiple Run Cards and grids (`R1`, `R2a`, `R2b`, …) share the page-wide single-active-video guard (`allVideos`) while scoping playhead listeners (`gridTimeListeners`) and mini-monitor controls strictly by `runId`.
 
 ---
 

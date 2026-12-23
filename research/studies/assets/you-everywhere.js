@@ -1099,6 +1099,122 @@
     return { total: D, shots, locs, holdCount, nonHoldDur };
   }
 
+  function buildCustomTimeline(tl, baseData) {
+    const baseShots = (baseData && Array.isArray(baseData.shots)) ? baseData.shots : [];
+    const pairColors = ['var(--ye-p1)', 'var(--ye-p2)', 'var(--ye-p3)', 'var(--ye-p4)', 'var(--ye-p5)', 'var(--ye-p6)'];
+    const total = Number(baseData?.duration)
+      || (baseShots.length ? Number(baseShots[baseShots.length - 1].end) : 10)
+      || 10;
+
+    let locs;
+    if (Array.isArray(tl.places) && tl.places.length) {
+      locs = tl.places.map((p, i) => {
+        const start = Number(p.start ?? 0);
+        const end = Number(p.end ?? total);
+        const shotIndices = Array.isArray(p.shotIndices)
+          ? p.shotIndices
+          : baseShots
+              .map((s, si) => {
+                const mid = (Number(s.start) + Number(s.end)) / 2;
+                return mid >= start && mid < end ? si : -1;
+              })
+              .filter((si) => si >= 0);
+        return {
+          idx: i,
+          name: p.name || `Place ${i + 1}`,
+          start,
+          end,
+          dur: Math.max(0.05, end - start),
+          color: p.color || pairColors[i % pairColors.length],
+          shotIndices,
+          note: p.note || '',
+        };
+      });
+    } else {
+      locs = [];
+      baseShots.forEach((s, i) => {
+        const key = s.pair != null ? s.pair : 1;
+        const prev = locs[locs.length - 1];
+        if (prev && prev._pair === key) {
+          prev.end = Number(s.end);
+          prev.dur = Math.max(0.05, prev.end - prev.start);
+          prev.shotIndices.push(i);
+        } else {
+          locs.push({
+            idx: locs.length,
+            _pair: key,
+            name: s.loc || `Place ${locs.length + 1}`,
+            start: Number(s.start),
+            end: Number(s.end),
+            dur: Math.max(0.05, Number(s.end) - Number(s.start)),
+            color: pairColors[(key - 1) % pairColors.length],
+            shotIndices: [i],
+            note: '',
+          });
+        }
+      });
+    }
+
+    const roles = Array.isArray(tl.roles) ? tl.roles : [];
+    const shots = baseShots.map((s, i) => {
+      const start = Number(s.start ?? 0);
+      const end = Number(s.end ?? start + 1);
+      const dur = Math.max(0.05, end - start);
+      const pIdxByArray = locs.findIndex((l) => l.shotIndices.includes(i));
+      const pIdxByTime = locs.findIndex((l) => {
+        const mid = (start + end) / 2;
+        return mid >= l.start && mid <= l.end;
+      });
+      const pairIdx = pIdxByArray >= 0
+        ? pIdxByArray
+        : (pIdxByTime >= 0 ? pIdxByTime : Math.max(0, (s.pair || 1) - 1));
+      const locObj = locs[pairIdx];
+      const color = locObj?.color || pairColors[((s.pair || i + 1) - 1) % pairColors.length];
+      const role = roles[i] != null ? String(roles[i]) : (s.role != null ? String(s.role) : '');
+      const isHold = Boolean(s.isHold || /hold/i.test(role));
+      const isEmpty = Boolean(s.isEmpty || /empty/i.test(role));
+      const isTight = Boolean(s.isTight);
+      return {
+        n: s.n != null ? s.n : i + 1,
+        start,
+        end,
+        dur,
+        pairIdx,
+        color,
+        size: s.size || GRID_SIZES[i] || 'MS',
+        role,
+        isTight,
+        isHold,
+        isEmpty,
+        flag: s.flag || null,
+        budget: isHold ? 'hold' : 'ok',
+        seekIdx: i,
+      };
+    });
+
+    const brackets = Array.isArray(tl.brackets)
+      ? tl.brackets.map((b, i) => {
+          const start = Number(b.start ?? 0);
+          const end = Number(b.end ?? total);
+          return {
+            label: b.label || '',
+            start,
+            end,
+            dur: Math.max(0.05, end - start),
+            color: b.color || pairColors[i % pairColors.length],
+          };
+        })
+      : locs.map((loc) => ({
+          label: `<strong>${esc(loc.name)}</strong>`,
+          start: loc.start,
+          end: loc.end,
+          dur: loc.dur,
+          color: loc.color,
+        }));
+
+    return { total, shots, locs, brackets, holdCount: shots.filter((s) => s.isHold).length, nonHoldDur: total / Math.max(1, shots.length) };
+  }
+
   function parseListAttr(val) {
     return (val || '').split(',').map((s) => s.trim()).filter(Boolean);
   }
@@ -1106,6 +1222,8 @@
   function mountArithmeticGrid(el) {
     const runId = el.dataset.yeGrid;
     const baseData = runId ? runs[runId] : null;
+    const tl = baseData?.timeline || null;
+    const mediaLbl = tl?.mediaLabel || 'Media 1';
 
     // Declarative HTML feature flags (so early runs like R1 stay calm & spoiler-free,
     // while Triad C / later figures can enable modes, sliders, holds, and presets cleanly).
@@ -1120,12 +1238,16 @@
     const effectiveControls = enabledControls.length ? enabledControls : (simModeAttr !== 'false' ? ['duration', 'locations', 'shots', 'hold'] : []);
     const hasAnySimUI = simModeAttr !== 'false' && (effectiveModes.length > 0 || effectivePresets.length > 0 || effectiveControls.length > 0);
     let simOpen = simModeAttr === 'true';
+    const isCustomMode = () => Boolean(tl && (simModeAttr === 'false' || !simOpen));
 
-    // R1-scoped interactive inspection state (always local to this clip)
+    // Clip-scoped interactive inspection state (always local to this clip)
     let roleFilter = 'all'; // 'all' | 'wide' | 'tight'
     let activeShotIdx = 0;
     let activeTime = 0;
     let activeFocus = { kind: 'shot', idx: 0 }; // 'shot' | 'place' | 'cut' | 'music' | 'foley'
+    let currentTotal = Number(baseData?.duration) || Number(el.dataset.yeGridDuration || 10);
+    let currentLocs = [];
+    let currentShots = [];
     let isPlaying = false;
     let renderedPlaying = null;
     let previewOpen = false;
@@ -1153,7 +1275,7 @@
     };
     const state = { ...init };
 
-    const isDefaultR1 = () => state.mode === 'divide' && state.duration === 10 && state.locations === 5 && state.shots === 10 && !state.hold;
+    const isDefaultR1 = () => !tl && state.mode === 'divide' && state.duration === 10 && state.locations === 5 && state.shots === 10 && !state.hold;
 
     const activePresetKey = () => {
       if (state.mode === 'cutoff' && state.cutoff === 6) return 'cut6';
@@ -1170,6 +1292,13 @@
     const presetsHTML = effectivePresets.length > 0
       ? `<div class="ye-sim-presets"><span class="ye-sim-preset-label">Presets</span>${effectivePresets.filter((k) => PRESETS[k]).map((k) => `<button type="button" class="ye-sim-preset" data-sim-preset="${k}">${esc(PRESET_LABELS[k] || k)}</button>`).join('')}</div>`
       : '';
+    const legendHTML = Array.isArray(tl?.legend)
+      ? tl.legend
+          .map((item) => `<span class="ye-grid-legend-item"><span class="ye-flag-dot ${esc(item.cls || 'ye-flag-note')}"></span>${esc(item.label || '')}</span>`)
+          .join('')
+      : `<span class="ye-grid-legend-item"><span class="ye-flag-dot ye-flag-warn"></span>Static / generic</span>`
+        + `<span class="ye-grid-legend-item"><span class="ye-flag-dot ye-flag-note"></span>Framing / axis note</span>`
+        + `<span class="ye-grid-legend-item"><span class="ye-flag-dot ye-flag-good"></span>Strong likeness</span>`;
 
     el.innerHTML = `
       <div class="ye-grid-formulas" data-g-formulas></div>
@@ -1179,11 +1308,7 @@
       <div class="ye-grid-scroll" data-g-scroll></div>
       <div class="ye-grid-detail" data-g-detail${allowSeek && baseData ? '' : ' hidden'}></div>
       <div class="ye-grid-foot">
-        <div class="ye-grid-legend" data-g-legend>
-          <span class="ye-grid-legend-item"><span class="ye-flag-dot ye-flag-warn"></span>Static / generic</span>
-          <span class="ye-grid-legend-item"><span class="ye-flag-dot ye-flag-note"></span>Framing / axis note</span>
-          <span class="ye-grid-legend-item"><span class="ye-flag-dot ye-flag-good"></span>Strong likeness</span>
-        </div>
+        <div class="ye-grid-legend" data-g-legend>${legendHTML}</div>
         <span class="ye-grid-omitted" data-g-foot></span>
       </div>
     `;
@@ -1194,6 +1319,7 @@
     const monitorEl = el.querySelector('[data-g-monitor]');
     const scrollEl = el.querySelector('[data-g-scroll]');
     const detailEl = el.querySelector('[data-g-detail]');
+    const legendEl = el.querySelector('[data-g-legend]');
     const footEl = el.querySelector('[data-g-foot]');
 
     const fmtRange = (s) => `${fmtDur(s.start).replace(/s$/, '')}–${fmtDur(s.end)}`;
@@ -1252,7 +1378,7 @@
           <div class="ye-gm-meta" data-gm-meta></div>
           <div class="ye-gm-actions">
             <button type="button" class="ye-btn" data-gm-mute title="Mute or unmute preview">${miniMuted ? ICON.volOff : ICON.volOn}<span>${miniMuted ? 'Muted' : 'Audio'}</span></button>
-            <button type="button" class="ye-btn" data-gm-jump title="Scroll to full plate in Media 1">↑ Media 1</button>
+            <button type="button" class="ye-btn" data-gm-jump title="Scroll to full plate in ${esc(mediaLbl)}">↑ ${esc(mediaLbl)}</button>
             <button type="button" class="ye-btn" data-gm-close title="Hide video frame">${ICON.close}<span>Hide</span></button>
           </div>
         </div>
@@ -1312,7 +1438,8 @@
 
     function seekMiniTo(t) {
       if (!miniVideo) return;
-      const target = Math.max(0, Math.min(baseData.duration, t));
+      const maxDur = Number(baseData?.duration) || currentTotal || 10;
+      const target = Math.max(0, Math.min(maxDur, t));
       if (miniVideo.readyState >= 1) miniVideo.currentTime = target;
       else miniVideo.addEventListener('loadedmetadata', () => { if (miniVideo) miniVideo.currentTime = target; }, { once: true });
     }
@@ -1347,30 +1474,56 @@
 
     function renderDetail() {
       if (!detailEl || !baseData || !allowSeek) return;
+      const customTl = isCustomMode();
+      const audioCfg = tl?.audio || {};
       const api = playerApis.get(runId);
       const jumpBtn = api
-        ? `<button type="button" class="ye-grid-jump" data-g-jump title="Scroll to ${esc(runId)} player in Media 1">↑ Media 1</button>`
+        ? `<button type="button" class="ye-grid-jump" data-g-jump title="Scroll to ${esc(runId)} player in ${esc(mediaLbl)}">↑ ${esc(mediaLbl)}</button>`
         : '';
 
       if (activeFocus.kind === 'music') {
-        detailEl.innerHTML = `<div class="ye-grid-detail-main"><strong>Audio · Music</strong><span class="ye-grid-detail-sep">·</span><span>Continuous upbeat acoustic instrumental; swells lightly after each 1s cut (hollow dot marks the 3s same-palette cut).</span></div>${jumpBtn}`;
+        const musicText = customTl
+          ? (audioCfg.musicNote || audioCfg.musicBar || 'Music layer.')
+          : 'Continuous upbeat acoustic instrumental; swells lightly after each 1s cut (hollow dot marks the 3s same-palette cut).';
+        detailEl.innerHTML = `<div class="ye-grid-detail-main"><strong>Audio · Music</strong><span class="ye-grid-detail-sep">·</span><span>${esc(musicText)}</span></div>${jumpBtn}`;
       } else if (activeFocus.kind === 'foley') {
-        detailEl.innerHTML = `<div class="ye-grid-detail-main"><strong>Audio · Foley / SFX</strong><span class="ye-grid-detail-sep">·</span><span>Unscripted subtle ambience and footsteps layered underneath the music across walking shots.</span></div>${jumpBtn}`;
+        const foleyText = customTl
+          ? (audioCfg.foleyNote || audioCfg.foleyBar || 'Foley / ambience layer.')
+          : 'Unscripted subtle ambience and footsteps layered underneath the music across walking shots.';
+        detailEl.innerHTML = `<div class="ye-grid-detail-main"><strong>Audio · Foley / SFX</strong><span class="ye-grid-detail-sep">·</span><span>${esc(foleyText)}</span></div>${jumpBtn}`;
       } else if (activeFocus.kind === 'cut') {
-        detailEl.innerHTML = `<div class="ye-grid-detail-main"><strong>3s cut · Painted steps</strong><span class="ye-grid-detail-sep">·</span><span>Same-palette hard cut between #3 and #4 — missed by automated cut detection, verified on the 2 fps strip.</span></div>${jumpBtn}`;
+        if (customTl && Array.isArray(tl.cutMarkers) && tl.cutMarkers[activeFocus.idx]) {
+          const m = tl.cutMarkers[activeFocus.idx];
+          const labelTxt = `${fmtDur(Number(m.time))} · ${m.tag || 'Cue'}`;
+          detailEl.innerHTML = `<div class="ye-grid-detail-main"><strong>${esc(labelTxt)}</strong>${m.note ? `<span class="ye-grid-detail-sep">·</span><span>${esc(m.note)}</span>` : ''}</div>${jumpBtn}`;
+        } else {
+          detailEl.innerHTML = `<div class="ye-grid-detail-main"><strong>3s cut · Painted steps</strong><span class="ye-grid-detail-sep">·</span><span>Same-palette hard cut between #3 and #4 — missed by automated cut detection, verified on the 2 fps strip.</span></div>${jumpBtn}`;
+        }
       } else if (activeFocus.kind === 'place') {
         const idx = activeFocus.idx;
-        const pShots = baseData.shots.slice(idx * 2, idx * 2 + 2);
-        const start = pShots[0]?.start ?? idx * 2;
-        const end = pShots[pShots.length - 1]?.end ?? start + 2;
-        const label = GRID_PLACES[idx] || `Place ${idx + 1}`;
-        detailEl.innerHTML = `<div class="ye-grid-detail-main"><strong>Place ${idx + 1} · ${esc(label)}</strong><span class="ye-grid-detail-time">${fmtDur(start).replace(/s$/, '')}–${fmtDur(end)}</span><span class="ye-grid-detail-sep">·</span><span>${pShots.map((s) => `#${s.n} ${esc(s.size)}`).join(' → ')} · ${esc(pShots[0]?.outfit || '')}</span></div>${jumpBtn}`;
+        if (customTl && currentLocs[idx]) {
+          const loc = currentLocs[idx];
+          const pShots = (loc.shotIndices || []).map((si) => baseData.shots[si]).filter(Boolean);
+          const shotsLabel = pShots.length ? pShots.map((s) => `#${s.n} ${esc(s.size)}`).join(' → ') : '';
+          const notePart = loc.note ? esc(loc.note) : (pShots[0]?.outfit ? esc(pShots[0].outfit) : '');
+          const tail = [shotsLabel, notePart].filter(Boolean).join(' · ');
+          detailEl.innerHTML = `<div class="ye-grid-detail-main"><strong>Place ${idx + 1} · ${esc(loc.name)}</strong><span class="ye-grid-detail-time">${fmtDur(loc.start).replace(/s$/, '')}–${fmtDur(loc.end)}</span>${tail ? `<span class="ye-grid-detail-sep">·</span><span>${tail}</span>` : ''}</div>${jumpBtn}`;
+        } else {
+          const pShots = baseData.shots.slice(idx * 2, idx * 2 + 2);
+          const start = pShots[0]?.start ?? idx * 2;
+          const end = pShots[pShots.length - 1]?.end ?? start + 2;
+          const label = GRID_PLACES[idx] || `Place ${idx + 1}`;
+          detailEl.innerHTML = `<div class="ye-grid-detail-main"><strong>Place ${idx + 1} · ${esc(label)}</strong><span class="ye-grid-detail-time">${fmtDur(start).replace(/s$/, '')}–${fmtDur(end)}</span><span class="ye-grid-detail-sep">·</span><span>${pShots.map((s) => `#${s.n} ${esc(s.size)}`).join(' → ')} · ${esc(pShots[0]?.outfit || '')}</span></div>${jumpBtn}`;
+        }
       } else {
         const s = baseData.shots[activeShotIdx];
         if (!s) return;
-        const roleTxt = activeShotIdx % 2 === 0 ? 'Wide' : (s.size.includes('rear') ? 'Follow' : 'Tight');
+        const roleTxt = customTl
+          ? (currentShots[activeShotIdx]?.role || '')
+          : (activeShotIdx % 2 === 0 ? 'Wide' : (s.size.includes('rear') ? 'Follow' : 'Tight'));
+        const roleBadge = roleTxt ? `<span class="ye-grid-detail-role">${esc(roleTxt)}</span>` : '';
         const dot = s.flag ? flagDot(s.flag) : '';
-        detailEl.innerHTML = `<div class="ye-grid-detail-main">${dot}<strong>#${s.n} ${esc(s.size)}</strong><span class="ye-grid-detail-role">${roleTxt}</span><span class="ye-grid-detail-time">${fmtRange(s)}</span><span class="ye-grid-detail-sep">·</span><span>${esc(s.loc)} · ${esc(s.motion)} — ${esc(s.note)}</span></div>${jumpBtn}`;
+        detailEl.innerHTML = `<div class="ye-grid-detail-main">${dot}<strong>#${s.n} ${esc(s.size)}</strong>${roleBadge}<span class="ye-grid-detail-time">${fmtRange(s)}</span><span class="ye-grid-detail-sep">·</span><span>${esc(s.loc)} · ${esc(s.motion)} — ${esc(s.note)}</span></div>${jumpBtn}`;
       }
 
       detailEl.querySelector('[data-g-jump]')?.addEventListener('click', () => {
@@ -1382,7 +1535,7 @@
     function syncPlayheadDOM(t, shotIdx, playing) {
       activeTime = t;
       isPlaying = playing;
-      const total = state.mode === 'cutoff' ? 10 : state.duration;
+      const total = currentTotal || (state.mode === 'cutoff' ? 10 : state.duration);
       const pct = total > 0 ? Math.max(0, Math.min(100, (t / total) * 100)) : 0;
       const ph = scrollEl.querySelector('[data-g-playhead]');
       if (ph) {
@@ -1400,26 +1553,42 @@
     }
 
     function updateSelectionClasses() {
+      const customTl = isCustomMode();
+      const showFilterNow = customTl ? Boolean(tl?.showFilter) : isDefaultR1();
       scrollEl.querySelectorAll('[data-grid-seek]').forEach((cell) => {
         const idx = Number(cell.dataset.gridSeek);
-        const isPairMatch = activeFocus.kind === 'place' && Math.floor(idx / 2) === activeFocus.idx;
+        const isPairMatch = activeFocus.kind === 'place' && (
+          customTl
+            ? Boolean(currentLocs[activeFocus.idx]?.shotIndices?.includes(idx))
+            : Math.floor(idx / 2) === activeFocus.idx
+        );
         const isActive = (activeFocus.kind === 'shot' && idx === activeShotIdx) || isPairMatch;
         cell.classList.toggle('is-selected', isActive);
-        const isWide = idx % 2 === 0;
-        const dimmed = (roleFilter === 'wide' && !isWide) || (roleFilter === 'tight' && isWide);
-        cell.classList.toggle('is-dimmed', dimmed);
+        if (showFilterNow) {
+          const isWide = customTl ? !currentShots[idx]?.isTight : idx % 2 === 0;
+          const dimmed = (roleFilter === 'wide' && !isWide) || (roleFilter === 'tight' && isWide);
+          cell.classList.toggle('is-dimmed', dimmed);
+        } else {
+          cell.classList.remove('is-dimmed');
+        }
       });
       scrollEl.querySelectorAll('[data-grid-place]').forEach((blk) => {
         const idx = Number(blk.dataset.gridPlace);
         const isActive = (activeFocus.kind === 'place' && idx === activeFocus.idx)
-          || (activeFocus.kind === 'shot' && Math.floor(activeShotIdx / 2) === idx);
+          || (activeFocus.kind === 'shot' && (
+            customTl
+              ? Boolean(currentLocs[idx]?.shotIndices?.includes(activeShotIdx))
+              : Math.floor(activeShotIdx / 2) === idx
+          ));
         blk.classList.toggle('is-selected', isActive);
       });
       scrollEl.querySelectorAll('[data-grid-audio]').forEach((blk) => {
         blk.classList.toggle('is-selected', activeFocus.kind === blk.dataset.gridAudio);
       });
       scrollEl.querySelectorAll('[data-grid-cut]').forEach((dot) => {
-        dot.classList.toggle('is-selected', activeFocus.kind === 'cut');
+        const isMatch = activeFocus.kind === 'cut'
+          && (!customTl || Number(dot.dataset.gridCut) === activeFocus.idx);
+        dot.classList.toggle('is-selected', isMatch);
       });
     }
 
@@ -1486,10 +1655,20 @@
     }
 
     function updateView() {
-      const sim = buildSimulatedShots(state, baseData);
-      const isR1 = isDefaultR1();
+      const customTl = isCustomMode();
+      const sim = customTl ? buildCustomTimeline(tl, baseData) : buildSimulatedShots(state, baseData);
+      const isR1 = !customTl && isDefaultR1();
       const preset = activePresetKey();
       const total = sim.total;
+      currentTotal = total;
+      currentLocs = sim.locs;
+      currentShots = sim.shots;
+
+      if (legendEl && customTl && Array.isArray(tl.legend)) {
+        legendEl.innerHTML = tl.legend
+          .map((item) => `<span class="ye-grid-legend-item"><span class="ye-flag-dot ${esc(item.cls || 'ye-flag-note')}"></span>${esc(item.label || '')}</span>`)
+          .join('');
+      }
 
       el.querySelectorAll('[data-sim-mode]').forEach((btn) => {
         btn.classList.toggle('is-active', btn.dataset.simMode === state.mode);
@@ -1502,9 +1681,14 @@
         if (resetBtn) resetBtn.hidden = isR1;
       }
 
-      // Formula header + R1-scoped interactive controls (Play/Pause + All/Wide/Tight filters)
+      // Formula header + clip-scoped interactive controls (Play/Pause + optional All/Wide/Tight filters)
       let formulaHTML = '';
-      if (state.mode === 'cutoff') {
+      if (customTl && tl.formulaHTML) {
+        formulaHTML = tl.formulaHTML;
+      } else if (customTl) {
+        formulaHTML = `<span><strong>Places:</strong> ${sim.locs.length}</span>`
+          + `<span><strong>Shots:</strong> ${sim.shots.length} across ${fmtDur(total)}</span>`;
+      } else if (state.mode === 'cutoff') {
         const completeShots = sim.shots.filter((s) => s.end <= state.cutoff + 0.001).length;
         const partialShots = sim.shots.filter((s) => s.start < state.cutoff - 0.001 && s.end > state.cutoff + 0.001).length;
         const droppedShots = sim.shots.length - completeShots - partialShots;
@@ -1517,12 +1701,13 @@
           + `<span><strong>Shots:</strong> ${fmtDur(total)} ÷ ${sim.shots.length} = <strong>${fmtDur(sim.nonHoldDur)}</strong>${holdStr}</span>`;
       }
 
-      const canPlaySync = allowSeek && isR1 && Boolean(baseData?.video);
+      const canPlaySync = allowSeek && (customTl || isR1) && Boolean(baseData?.video);
       const playCtrlHTML = canPlaySync
         ? `<button type="button" class="ye-grid-play-btn${isPlaying ? ' is-active' : ''}" data-g-play aria-label="${isPlaying ? 'Pause video' : 'Play video'}" title="Play or pause (opens mini video frame)">${isPlaying ? ICON.pause : ICON.play}<span>${isPlaying ? 'Pause' : 'Play'}</span></button>`
           + `<button type="button" class="ye-grid-video-btn${previewOpen ? ' is-active' : ''}" data-g-video-toggle aria-pressed="${previewOpen}" title="Show or hide compact video preview">Video</button>`
         : '';
-      const filterHTML = isR1
+      const showFilter = customTl ? Boolean(tl.showFilter) : isR1;
+      const filterHTML = showFilter
         ? `<div class="ye-grid-filter" role="group" aria-label="Highlight shot role">`
           + `<span>Show</span>`
           + `<button type="button" class="ye-grid-filter-btn${roleFilter === 'all' ? ' is-active' : ''}" data-g-filter="all">All</button>`
@@ -1541,7 +1726,7 @@
 
       formulasEl.querySelector('[data-g-play]')?.addEventListener('click', () => {
         const mainApi = playerApis.get(runId);
-        // Pause whichever player is currently running (mini preview or Media 1)
+        // Pause whichever player is currently running (mini preview or main plate)
         if (miniVideo && !miniVideo.paused && !miniVideo.ended) {
           miniVideo.pause();
           return;
@@ -1554,7 +1739,8 @@
         setPreviewOpen(true);
         const mv = ensureMiniVideo();
         if (!mv) return;
-        if (mv.ended || mv.currentTime >= baseData.duration - 0.05) mv.currentTime = 0;
+        const maxDur = Number(baseData?.duration) || total;
+        if (mv.ended || mv.currentTime >= maxDur - 0.05) mv.currentTime = 0;
         mv.play().catch(() => {});
       });
 
@@ -1586,14 +1772,14 @@
         const cls = t === 0 ? ' is-edge-start' : (t === total ? ' is-edge-end' : '');
         ticks.push(`<span class="ye-grid-tick${cls}" style="left:${pct}%">${t}s</span>`);
       }
-      if (total % tickStep !== 0) {
-        ticks.push(`<span class="ye-grid-tick is-edge-end" style="left:100%">${total}s</span>`);
+      if (Math.abs(total % tickStep) > 0.05) {
+        ticks.push(`<span class="ye-grid-tick is-edge-end" style="left:100%">${fmtDur(total)}</span>`);
       }
 
       const locsHTML = sim.locs.map((loc) => {
-        const isDropped = state.mode === 'cutoff' && loc.start >= state.cutoff - 0.001;
-        const isPartial = state.mode === 'cutoff' && !isDropped && loc.end > state.cutoff + 0.001;
-        const canClick = allowSeek && isR1 && !isDropped;
+        const isDropped = !customTl && state.mode === 'cutoff' && loc.start >= state.cutoff - 0.001;
+        const isPartial = !customTl && state.mode === 'cutoff' && !isDropped && loc.end > state.cutoff + 0.001;
+        const canClick = allowSeek && (customTl || isR1) && !isDropped;
         const cls = `ye-loc-block${isDropped ? ' is-dropped' : ''}${isPartial ? ' is-partial' : ''}${canClick ? ' is-clickable' : ''}`;
         return `<div class="${cls}" style="--ye-c:${loc.color};flex:${loc.dur} 1 0"${canClick ? ` data-grid-place="${loc.idx}" title="Inspect Place ${loc.idx + 1}: ${esc(loc.name)}"` : ''}>`
           + `<span class="ye-loc-name">${loc.idx + 1} · ${esc(loc.name)}</span>`
@@ -1602,26 +1788,33 @@
       }).join('');
 
       const shotsHTML = sim.shots.map((sh) => {
-        const isDropped = state.mode === 'cutoff' && sh.start >= state.cutoff - 0.001;
-        const isPartial = state.mode === 'cutoff' && !isDropped && sh.end > state.cutoff + 0.001;
+        const isDropped = !customTl && state.mode === 'cutoff' && sh.start >= state.cutoff - 0.001;
+        const isPartial = !customTl && state.mode === 'cutoff' && !isDropped && sh.end > state.cutoff + 0.001;
+        const isCompact = customTl && sh.dur < 0.9;
         const roleText = isDropped ? 'CUT'
           : isPartial ? 'CLIPPED'
-            : sh.budget === 'starved' ? 'STARVED'
-              : sh.budget === 'tight' ? 'TIGHT'
+            : (!customTl && sh.budget === 'starved') ? 'STARVED'
+              : (!customTl && sh.budget === 'tight') ? 'TIGHT'
                 : sh.role;
         const canSeek = allowSeek && sh.seekIdx != null && !isDropped;
         const cls = [
           'ye-shot-cell',
           sh.isTight ? 'is-tight' : '',
           sh.isHold ? 'is-hold' : '',
-          sh.budget === 'tight' && !isDropped ? 'is-tight-budget' : '',
-          sh.budget === 'starved' && !isDropped ? 'is-starved' : '',
+          sh.isEmpty ? 'is-empty' : '',
+          isCompact ? 'is-compact' : '',
+          (!customTl && sh.budget === 'tight' && !isDropped) ? 'is-tight-budget' : '',
+          (!customTl && sh.budget === 'starved' && !isDropped) ? 'is-starved' : '',
           isDropped ? 'is-dropped' : '',
           isPartial ? 'is-partial' : '',
           canSeek ? 'is-clickable' : '',
         ].filter(Boolean).join(' ');
-        const durTag = isR1 ? '' : ` · ${fmtDur(sh.dur)}`;
-        const titleAttr = canSeek ? ` title="Select &amp; seek #${sh.n} (${fmtDur(sh.start)})"` : '';
+        const durTag = isR1
+          ? ''
+          : customTl
+            ? ` <span class="ye-shot-cell-dur">${fmtDur(sh.dur)}</span>`
+            : ` · ${fmtDur(sh.dur)}`;
+        const titleAttr = canSeek ? ` title="Select &amp; seek #${sh.n} ${esc(sh.size)} (${fmtRange(sh)})"` : '';
         const dataSeek = canSeek ? ` data-grid-seek="${sh.seekIdx}"` : '';
         return `<div class="${cls}" style="--ye-c:${sh.color};flex:${sh.dur} 1 0"${dataSeek}${titleAttr}>`
           + `<div class="ye-shot-cell-top"><span>#${sh.n}${durTag}</span>${!isDropped ? flagDot(sh.flag) : ''}</div>`
@@ -1630,33 +1823,77 @@
           + `</div>`;
       }).join('');
 
-      const bracketsHTML = sim.locs.map((loc) => {
-        const label = isR1
-          ? `Pair ${loc.idx + 1} · <strong>Wide → ${loc.idx === 3 ? 'Follow' : 'Tight'}</strong>`
-          : `${fmtDur(loc.dur)} slot`;
-        return `<div class="ye-pair-bracket" style="--ye-c:${loc.color};flex:${loc.dur} 1 0">${label}</div>`;
-      }).join('');
+      const bracketsHTML = customTl
+        ? sim.brackets.map((b) => `<div class="ye-pair-bracket" style="--ye-c:${b.color};flex:${b.dur} 1 0" title="${esc(String(b.label).replace(/<[^>]+>/g, ''))}">${b.label}</div>`).join('')
+        : sim.locs.map((loc) => {
+            const label = isR1
+              ? `Pair ${loc.idx + 1} · <strong>Wide → ${loc.idx === 3 ? 'Follow' : 'Tight'}</strong>`
+              : `${fmtDur(loc.dur)} slot`;
+            return `<div class="ye-pair-bracket" style="--ye-c:${loc.color};flex:${loc.dur} 1 0">${label}</div>`;
+          }).join('');
 
       const cutTicks = [];
+      const customMarkers = customTl && Array.isArray(tl.cutMarkers) ? tl.cutMarkers : [];
+      const matchedMarkers = new Set();
       for (let i = 0; i < sim.shots.length - 1; i++) {
         const t = sim.shots[i].end;
-        if (state.mode === 'cutoff' && t > state.cutoff + 0.001) continue;
+        if (!customTl && state.mode === 'cutoff' && t > state.cutoff + 0.001) continue;
         const pct = (t / total) * 100;
-        const isSoft = isR1 && Math.abs(t - 3.0) < 0.05;
-        if (isSoft) {
-          cutTicks.push(`<button type="button" class="ye-audio-cut is-soft" style="left:${pct}%" data-grid-cut="3" title="Inspect 3s same-palette cut"></button>`);
-          cutTicks.push(`<span class="ye-audio-tag" style="left:${pct}%">3s same-palette</span>`);
+        if (customTl) {
+          const mIdx = customMarkers.findIndex((m) => Math.abs(Number(m.time) - t) < 0.08);
+          if (mIdx >= 0) {
+            matchedMarkers.add(mIdx);
+            const m = customMarkers[mIdx];
+            const mPct = (Number(m.time) / total) * 100;
+            const tagCls = mPct < 8 ? ' is-edge-start' : (mPct > 92 ? ' is-edge-end' : '');
+            cutTicks.push(`<button type="button" class="ye-audio-cut is-soft" style="left:${mPct}%" data-grid-cut="${mIdx}" title="Inspect ${esc(m.tag || `${fmtDur(Number(m.time))} cue`)}"></button>`);
+            if (m.tag) cutTicks.push(`<span class="ye-audio-tag${tagCls}" style="left:${mPct}%">${esc(m.tag)}</span>`);
+          } else {
+            cutTicks.push(`<span class="ye-audio-cut" style="left:${pct}%"></span>`);
+          }
         } else {
-          cutTicks.push(`<span class="ye-audio-cut" style="left:${pct}%"></span>`);
+          const isSoft = isR1 && Math.abs(t - 3.0) < 0.05;
+          if (isSoft) {
+            cutTicks.push(`<button type="button" class="ye-audio-cut is-soft" style="left:${pct}%" data-grid-cut="0" title="Inspect 3s same-palette cut"></button>`);
+            cutTicks.push(`<span class="ye-audio-tag" style="left:${pct}%">3s same-palette</span>`);
+          } else {
+            cutTicks.push(`<span class="ye-audio-cut" style="left:${pct}%"></span>`);
+          }
         }
       }
+      if (customTl) {
+        customMarkers.forEach((m, mIdx) => {
+          if (matchedMarkers.has(mIdx)) return;
+          const mt = Number(m.time);
+          if (!Number.isFinite(mt) || mt < 0 || mt > total) return;
+          const mPct = (mt / total) * 100;
+          const tagCls = mPct < 8 ? ' is-edge-start' : (mPct > 92 ? ' is-edge-end' : '');
+          cutTicks.push(`<button type="button" class="ye-audio-cut is-soft" style="left:${mPct}%" data-grid-cut="${mIdx}" title="Inspect ${esc(m.tag || `${fmtDur(mt)} cue`)}"></button>`);
+          if (m.tag) cutTicks.push(`<span class="ye-audio-tag${tagCls}" style="left:${mPct}%">${esc(m.tag)}</span>`);
+        });
+      }
+
+      const audioCfg = tl?.audio || {};
+      const musicSub = customTl ? (audioCfg.musicSub || 'Cut boundaries') : (isR1 ? 'Acoustic · swells' : 'Cut boundaries');
+      const musicBar = customTl ? (audioCfg.musicBar || 'Music layer') : 'Upbeat acoustic instrumental (no dialogue)';
+      const musicClickable = allowSeek && (customTl || isR1);
+      const showFoley = isR1 || (customTl && Boolean(audioCfg.foleyBar || audioCfg.foleySub || audioCfg.foleyNote));
+      const foleySub = customTl ? (audioCfg.foleySub || 'Ambience / SFX') : 'Unscripted';
+      const foleyBar = customTl ? (audioCfg.foleyBar || 'Ambience & foley') : 'Subtle ambience & footsteps across walking shots';
+      const foleyClickable = allowSeek && (customTl || isR1);
 
       const cutoffPct = Math.max(0, Math.min(100, (state.cutoff / total) * 100));
-      const cutoffOverlayHTML = (state.mode === 'cutoff' && state.cutoff < 10)
+      const cutoffOverlayHTML = (!customTl && state.mode === 'cutoff' && state.cutoff < 10)
         ? `<div class="ye-cutoff-overlay" style="width:${100 - cutoffPct}%"><span class="ye-cutoff-badge">Cut at ${fmtDur(state.cutoff)}</span></div>`
         : '';
 
       const playheadPct = total > 0 ? Math.max(0, Math.min(100, (activeTime / total) * 100)) : 0;
+      const placeSub = customTl
+        ? `${sim.locs.length} ${sim.locs.length === 1 ? 'place' : 'places'}`
+        : (state.mode === 'cutoff' ? '5 × 2s fixed' : `${state.locations} × ${fmtDur(total / state.locations)}`);
+      const shotsSub = customTl
+        ? `${sim.shots.length} cuts · var.`
+        : (state.mode === 'cutoff' ? '10 × 1s fixed' : `${sim.shots.length} × ${fmtDur(sim.nonHoldDur)}${sim.holdCount ? ' w/ holds' : ''}`);
 
       scrollEl.innerHTML = `
         <div class="ye-grid-canvas">
@@ -1670,11 +1907,11 @@
 
             <div class="ye-track-group is-visual">
               <div class="ye-grid-row">
-                <div class="ye-grid-label ye-layer-label"><span class="ye-track-tag">Visual</span><span class="ye-layer-name">Place</span><span class="ye-grid-label-sub">${state.mode === 'cutoff' ? '5 × 2s fixed' : `${state.locations} × ${fmtDur(total / state.locations)}`}</span></div>
+                <div class="ye-grid-label ye-layer-label"><span class="ye-track-tag">Visual</span><span class="ye-layer-name">Place</span><span class="ye-grid-label-sub">${placeSub}</span></div>
                 <div class="ye-grid-flex" style="position:relative">${locsHTML}${cutoffOverlayHTML}</div>
               </div>
               <div class="ye-grid-row">
-                <div class="ye-grid-label ye-layer-label"><span class="ye-layer-name">Shots</span><span class="ye-grid-label-sub">${state.mode === 'cutoff' ? '10 × 1s fixed' : `${sim.shots.length} × ${fmtDur(sim.nonHoldDur)}${sim.holdCount ? ' w/ holds' : ''}`}</span></div>
+                <div class="ye-grid-label ye-layer-label"><span class="ye-layer-name">Shots</span><span class="ye-grid-label-sub">${shotsSub}</span></div>
                 <div class="ye-grid-flex" style="position:relative">${shotsHTML}${cutoffOverlayHTML}</div>
               </div>
               <div class="ye-grid-row">
@@ -1685,16 +1922,16 @@
 
             <div class="ye-track-group is-audio">
               <div class="ye-grid-row">
-                <div class="ye-grid-label ye-layer-label"><span class="ye-track-tag">Audio</span><span class="ye-layer-name">Music</span><span class="ye-grid-label-sub">${isR1 ? 'Acoustic · swells' : 'Cut boundaries'}</span></div>
-                <div class="ye-audio-music${isR1 ? ' is-clickable' : ''}"${isR1 ? ' data-grid-audio="music" title="Inspect music layer"' : ''}>
-                  <span class="ye-audio-bar-label">Upbeat acoustic instrumental (no dialogue)</span>
+                <div class="ye-grid-label ye-layer-label"><span class="ye-track-tag">Audio</span><span class="ye-layer-name">Music</span><span class="ye-grid-label-sub">${esc(musicSub)}</span></div>
+                <div class="ye-audio-music${musicClickable ? ' is-clickable' : ''}"${musicClickable ? ' data-grid-audio="music" title="Inspect music layer"' : ''}>
+                  <span class="ye-audio-bar-label">${esc(musicBar)}</span>
                   ${cutTicks.join('')}
                 </div>
               </div>
-              ${isR1 ? `<div class="ye-grid-row">
-                <div class="ye-grid-label ye-layer-label"><span class="ye-layer-name">Foley / SFX</span><span class="ye-grid-label-sub">Unscripted</span></div>
-                <div class="ye-audio-foley is-clickable" data-grid-audio="foley" title="Inspect foley / ambience layer">
-                  <span class="ye-audio-bar-label">Subtle ambience &amp; footsteps across walking shots</span>
+              ${showFoley ? `<div class="ye-grid-row">
+                <div class="ye-grid-label ye-layer-label"><span class="ye-layer-name">Foley / SFX</span><span class="ye-grid-label-sub">${esc(foleySub)}</span></div>
+                <div class="ye-audio-foley${foleyClickable ? ' is-clickable' : ''}"${foleyClickable ? ' data-grid-audio="foley" title="Inspect foley / ambience layer"' : ''}>
+                  <span class="ye-audio-bar-label">${esc(foleyBar)}</span>
                 </div>
               </div>` : ''}
             </div>
@@ -1737,15 +1974,27 @@
       scrollEl.querySelectorAll('[data-grid-place]').forEach((blk) => {
         blk.addEventListener('click', () => {
           const pIdx = Number(blk.dataset.gridPlace);
-          const s = baseData?.shots[pIdx * 2];
-          const targetT = s ? s.start + 0.01 : pIdx * 2;
-          activeShotIdx = pIdx * 2;
+          let targetIdx;
+          let targetT;
+          if (customTl && currentLocs[pIdx]) {
+            const loc = currentLocs[pIdx];
+            targetIdx = (Array.isArray(loc.shotIndices) && loc.shotIndices.length)
+              ? loc.shotIndices[0]
+              : (baseData ? findShotIdx(baseData, loc.start + 0.01) : 0);
+            const s = baseData?.shots[targetIdx];
+            targetT = s ? s.start + 0.01 : loc.start + 0.01;
+          } else {
+            targetIdx = pIdx * 2;
+            const s = baseData?.shots[targetIdx];
+            targetT = s ? s.start + 0.01 : targetIdx;
+          }
+          activeShotIdx = targetIdx;
           activeTime = targetT;
           activeFocus = { kind: 'place', idx: pIdx };
           const api = playerApis.get(runId);
-          if (api) api.seekToShot(pIdx * 2);
+          if (api) api.seekToShot(targetIdx);
           seekMiniTo(targetT);
-          syncPlayheadDOM(targetT, pIdx * 2, isPlaying);
+          syncPlayheadDOM(targetT, targetIdx, isPlaying);
           updateSelectionClasses();
           renderDetail();
         });
@@ -1762,29 +2011,47 @@
       scrollEl.querySelectorAll('[data-grid-cut]').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
-          const t = Number(btn.dataset.gridCut);
-          activeShotIdx = 3;
-          activeTime = t + 0.01;
-          activeFocus = { kind: 'cut', idx: 3 };
-          const api = playerApis.get(runId);
-          if (api) api.seekToTime(t + 0.01);
-          seekMiniTo(t + 0.01);
-          syncPlayheadDOM(t + 0.01, 3, isPlaying);
-          updateSelectionClasses();
-          renderDetail();
+          const mIdx = Number(btn.dataset.gridCut);
+          if (customTl && Array.isArray(tl.cutMarkers) && tl.cutMarkers[mIdx]) {
+            const m = tl.cutMarkers[mIdx];
+            const mt = Number(m.time);
+            const sIdx = baseData ? findShotIdx(baseData, mt + 0.01) : 0;
+            activeShotIdx = sIdx;
+            activeTime = mt + 0.01;
+            activeFocus = { kind: 'cut', idx: mIdx };
+            const api = playerApis.get(runId);
+            if (api) api.seekToTime(mt + 0.01);
+            seekMiniTo(mt + 0.01);
+            syncPlayheadDOM(mt + 0.01, sIdx, isPlaying);
+            updateSelectionClasses();
+            renderDetail();
+          } else {
+            const t = 3.0;
+            activeShotIdx = 3;
+            activeTime = t + 0.01;
+            activeFocus = { kind: 'cut', idx: 0 };
+            const api = playerApis.get(runId);
+            if (api) api.seekToTime(t + 0.01);
+            seekMiniTo(t + 0.01);
+            syncPlayheadDOM(t + 0.01, 3, isPlaying);
+            updateSelectionClasses();
+            renderDetail();
+          }
         });
       });
 
       updateSelectionClasses();
       renderDetail();
 
-      footEl.innerHTML = state.mode === 'cutoff'
-        ? `Fixed 1s shots · cutoff simulates abrupt truncation`
-        : isR1
-          ? `0 timestamps in prompt · <strong>10/10</strong> shots on subject (0 holds, 0 inserts)`
-          : sim.holdCount
-            ? `Hold budget active: <strong>2 × 2s</strong> reserved, leaving <strong>${fmtDur(total - 4)}</strong> for <strong>${sim.shots.length - 2}</strong> cuts`
-            : `No holds reserved — generator divides <strong>${fmtDur(total)}</strong> evenly`;
+      footEl.innerHTML = customTl && tl.foot
+        ? tl.foot
+        : state.mode === 'cutoff'
+          ? `Fixed 1s shots · cutoff simulates abrupt truncation`
+          : isR1
+            ? `0 timestamps in prompt · <strong>10/10</strong> shots on subject (0 holds, 0 inserts)`
+            : sim.holdCount
+              ? `Hold budget active: <strong>2 × 2s</strong> reserved, leaving <strong>${fmtDur(total - 4)}</strong> for <strong>${sim.shots.length - 2}</strong> cuts`
+              : `No holds reserved — generator divides <strong>${fmtDur(total)}</strong> evenly`;
     }
 
     el.querySelectorAll('[data-sim-mode]').forEach((btn) => {

@@ -378,7 +378,7 @@ Before delegating any shot planning to a compiler, these first nine runs test wh
 | Run | Level | Triad role | Location / style | Portrait | Frame | Status |
 |---|---|---|---|---|---|---|
 | **`R1`** | $L_0$ | Unstructured baseline | Coastal Brazil · vivid handheld | `FIONA` | $16\text{:}9$ | Reviewed |
-| **`R2`** | $L_1$ | Global pillars | `TBD` | `TBD` | $16\text{:}9$ | Pending |
+| **`R2`** | $L_1$ | Global pillars | Norwegian fjord ferry · overcast *(2 seeds: `R2a`, `R2b`)* | `ROBERT` | $16\text{:}9$ | Reviewed |
 | **`R3`** | $L_2$ | Abstract shot slots + pool | `TBD` | `TBD` | $16\text{:}9$ | Pending |
 | **`R4`** | $L_3$ | Explicit contract (anchor) | `TBD` | `TBD` *(pair A)* | $16\text{:}9$ | Pending |
 | **`R5`** | $L_3$ | Monochrome bias | `TBD` | `TBD` | $16\text{:}9$ | Pending |
@@ -572,9 +572,321 @@ Glasshouse (`#5`) versus overlook (`#7`).
 
 That leaves a crisp reason to step up to `R2` — *not* because `R1` failed, but to isolate what changes next. `R1` already proved the generator can hold likeness, replace wardrobe, and build a musical montage from one plain paragraph. The next question is whether introducing global pillars (`[INTENT]`, `[CHARACTERS]`, `[AESTHETIC]`, and a paragraph `[EXECUTION]`) with **qualitative pacing intent** can break the $1\,\text{s}$ grid and repeating **Wide $\to$ Tight** pairing in @fig-r1-grid without resorting to timestamps or a shot list.
 
-#### `R2` — Global pillars ($L_1$) {#sec-r2}
+#### `R2` — Norwegian Fjord Ferry & Fog ($L_1$, global pillars) {#sec-r2}
 
-*Pending design & generation.*
+Moving up from `R1`'s single paragraph, `R2` wraps a completely different world — a foggy morning crossing along a Norwegian fjord — in the four $L_1$ global pillars (`[INTENT]`, `[CHARACTERS]`, nine-field `[AESTHETIC]`, and a single-paragraph `[EXECUTION]` micro-arc). Still absent are shot-list bullets, `[EMOTION]` chains, separate pools, timestamps, and aspect-ratio numbers. The prompt explicitly names an *asymmetrical* tempo — an extended opening hold, a brisk middle cluster, and an unhurried final exhale — across $7\text{–}9$ shots and $4$ setting archetypes.
+
+Because the same prompt was accidentally generated twice with `ROBERT` on the exact same settings, **both** unedited first-pass outputs are archived here rather than discarding either: @med-r2a-card (`R2a`) and @med-r2b-card (`R2b`). Treating both seeds together turns an unintentional duplicate into an early look at $L_1$ seed variance long before the formal `R10`↔`R20` check.
+
+::: {.study-outset .ye-run-figure}
+::: {#med-r2a-card}
+
+<div class="ye-run-card" data-ye-run="R2a"></div>
+
+`R2a` run plate — Norwegian Fjord Ferry & Fog ($L_1$, `ROBERT`, $10\,\text{s}$, seed A).
+:::
+
+<script type="application/json" data-ye-data="R2a">
+{
+  "id": "R2a",
+  "level": "L1",
+  "levelLabel": "Pillar Brief",
+  "title": "Norwegian Fjord Ferry (Seed A)",
+  "variant": "Variant C",
+  "aspect": "16:9",
+  "duration": 10.04,
+  "res": "854×480 · 24 fps · 0.73 Mbps review copy",
+  "date": "2026-12-23",
+  "generatorMeta": "TBD (original archive: 4.37 MB vs. 0.92 MB review copy)",
+  "portrait": {
+    "name": "ROBERT",
+    "src": "assets/you-everywhere/input-robert.jpg",
+    "note": "Watermarked web display copy; clean unwatermarked file sent to generator."
+  },
+  "video": "https://media.taruma.my.id/tests/you-everywhere/R2_C_ROBERT_A%20-%20compressed.mp4",
+  "scrubber": "assets/you-everywhere/r2a-scrubber.jpg",
+  "strip": "assets/you-everywhere/r2a-strip-2fps.jpg",
+  "cutMethod": "PySceneDetect 0.7.1 detect-content (6 cuts; missed 5.46s) cross-checked against ffprobe I-frames, ffmpeg scene filter (gt 0.2), and 2 fps strip visual check — 7 hard cuts / 8 shots exact to 24 fps frame boundaries.",
+  "rhythm": "8 shots (arch) · 2.42s hold → 6 quick (0.71–1.04s) → 2.62s empty sea hold",
+  "audio": "Subtle solo piano and coastal foley (surf, gulls, wet footsteps) transitioning into a low foghorn drone under the final hold; zero dialogue or voiceover.",
+  "prompts": [
+    {
+      "key": "C",
+      "label": "Norwegian Fjord Ferry & Fog",
+      "selected": true,
+      "text": "[INTENT]\nCreate a stark, minimalist cinematic montage following the subject on a foggy morning crossing along a Norwegian fjord. Maintain consistent framing throughout, with no on-screen text, subtitles, or watermarks.\n\n[CHARACTERS]\n@image1 as Subject: Preserve exact face, curly salt-and-pepper hair, trimmed beard, age, build, and tortoiseshell glasses across every shot. Replace his studio clothing naturally with maritime foul-weather layers suited to cold sea fog. Keep his face clearly readable in key close-ups rather than hiding every frame in silhouette.\n\n[AESTHETIC]\nWorld: Fog-wrapped steel ferry deck, wet concrete harbor pier, pale timber cafe window with condensation, windswept dark-stone shoreline\nMood: Calm, austere, quietly resolute\nColor & Light: Desaturated slate blue, cool overcast pearl light, deep wet basalt shadows, and restrained flashes of muted signal red\nOptics & Texture: Clean medium-format digital clarity, crisp natural contrast, soft sea-mist depth, restrained stabilized motion and calm locked frames\nFraming: Balanced austere geometry with vast negative space, side-profile close portraits, and calm empty seascape moments\nShot Count: 7-9 shots\nPacing: Deliberately asymmetrical tempo — begin with an extended breath-like hold, break into a brief kinetic middle sequence as wind and wake pick up, then return to unhurried stillness without slicing into uniform cuts\nAudio: Sparse solo felt piano joined by lapping harbor water, gulls, heavy wind, and a distant foghorn; no dialogue or voiceover\nOptional V.O.: None\n\n[EXECUTION]\nBuild one cohesive montage following the parameters above in a three-act micro-arc: open with a steady, misty Hook anchoring Subject inside the quiet fjord air; move into an Escalate phase where brisker angles, readable close-ups, and atmospheric details briefly quicken the pulse; and resolve on a lingering open horizon that exhales into fog. Let mist, sound, and camera stillness bridge each cut cleanly, avoid repeating the exact same wide-to-tight formula at every location, bind the entire piece with the piano and sea ambience, and keep all framing free of text or logos."
+    }
+  ],
+  "shots": [
+    { "n": 1, "start": 0.00, "end": 2.42, "pair": 1, "size": "WS", "loc": "Ferry deck", "motion": "Locked stillness", "outfit": "Red hooded rain parka, dark pants", "note": "Opening hold — crisp negative space in thick fog", "flag": "good" },
+    { "n": 2, "start": 2.42, "end": 3.25, "pair": 1, "size": "CU", "loc": "Ferry deck edge", "motion": "Minimal hold", "outfit": "Red parka over 3 studio collar layers", "note": "Strong likeness & glasses; tan/navy/charcoal bleed visible inside collar", "flag": "warn" },
+    { "n": 3, "start": 3.25, "end": 3.96, "pair": 2, "size": "Insert", "loc": "Wet concrete pier", "motion": "Slight track right", "outfit": "Black rubber boots, dark pants", "note": "Tactile boot-splash insert; tiny illegible embossed boot patch", "flag": "note" },
+    { "n": 4, "start": 3.96, "end": 4.67, "pair": 2, "size": "Insert", "loc": "Wet steel railing", "motion": "Lateral track right", "outfit": "Red parka cuff", "note": "Clean tactile hand-on-rail detail with rain beads" },
+    { "n": 5, "start": 4.67, "end": 5.46, "pair": 3, "size": "MS", "loc": "Ferry cabin window", "motion": "Track right", "outfit": "Red parka, dark inner edge", "note": "Layered glass depth; brief pillar wipe at 5s (not a cut)" },
+    { "n": 6, "start": 5.46, "end": 6.50, "pair": 4, "size": "MW", "loc": "Dark rocky shore", "motion": "Track right", "outfit": "Red parka, olive-green pants", "note": "Minor trouser shift (olive vs. dark in #1/#3)", "flag": "note" },
+    { "n": 7, "start": 6.50, "end": 7.42, "pair": 4, "size": "CU", "loc": "Rocky shoreline", "motion": "Locked stillness", "outfit": "Red parka over 3 studio collar layers", "note": "Clearest 3-layer collar bleed: tan lapel + navy knit + charcoal shirt", "flag": "warn" },
+    { "n": 8, "start": 7.42, "end": 10.04, "pair": 5, "size": "EWS", "loc": "Open foggy sea", "motion": "Locked stillness", "outfit": "No subject (empty B-roll)", "note": "Empty horizon hold with faint seabirds and distant foghorn", "flag": "good" }
+  ],
+  "audit": [
+    { "tag": "Realized", "cue": "Shot count & arch pacing", "text": "8 shots (within 7–9) arranged as a 2.42s opening hold, 6 brisk middle cuts (0.71–1.04s), and a 2.62s empty horizon hold — breaks R1's even 1s grid." },
+    { "tag": "Realized", "cue": "Broken Wide → Tight formula", "text": "Only #1→#2 forms a Wide → Tight pair; the middle alternates inserts, window tracking, shoreline walk, and profile CU before an empty B-roll close." },
+    { "tag": "Realized", "cue": "Likeness & glasses lock", "text": "Face structure, curly salt-and-pepper hair, grey chin patch, and tortoiseshell double-bridge square glasses stay faithful in close-ups (#2, #7)." },
+    { "tag": "Realized", "cue": "Inserts & empty B-roll", "text": "Delivers two tactile inserts (#3 boots, #4 hand on rail) plus a full 2.62s empty sea horizon closing hold (#8)." },
+    { "tag": "Realized", "cue": "Audio (human-verified)", "text": "Subtle solo piano and coastal foley (surf, gulls, boot splashes) with a low foghorn drone under #8; zero dialogue or voiceover." },
+    { "tag": "Drifted / Leaked", "cue": "3-layer studio collar bleed", "text": "Outer coat switches to a red rain parka, yet all three reference layers leak inside the collar in portrait order — tan lapel, navy knit, charcoal shirt (#2, #7)." },
+    { "tag": "Drifted / Leaked", "cue": "Trouser continuity", "text": "Pants shift from dark/charcoal (#1, #3) to olive-green on the shoreline (#6)." },
+    { "tag": "Drifted / Leaked", "cue": "Setting substitution", "text": "Cafe window with condensation becomes a ferry cabin exterior window shot (#5); pier and shore read clearly." },
+    { "tag": "Improvised (Helpful)", "cue": "Warm window reflections", "text": "Pendant lamps glowing behind #5's cabin glass add warm-vs-cool contrast inside the overcast palette." },
+    { "tag": "Improvised (Helpful)", "cue": "Signal-red parka accent", "text": "Translates 'restrained flashes of muted signal red' directly onto Subject's waterproof shell, anchoring silhouette across fog." },
+    { "tag": "Ambiguous", "cue": "Subtle breath / exhale (#7)", "text": "Slightly parted lips coincide with a faint non-verbal exhale sound in the foley mix; human review confirms no dialogue or VO." }
+  ],
+  "timeline": {
+    "mediaLabel": "Media 2",
+    "formulaHTML": "<span><strong>Shots:</strong> 8 (ask: 7–9)</span><span><strong>Shape:</strong> 2.42s hold → 6 quick (0.71–1.04s) → 2.62s hold</span>",
+    "places": [
+      { "name": "Ferry deck", "start": 0, "end": 3.25, "color": "var(--ye-p1)", "shotIndices": [0, 1], "note": "Opening hold wide (#1) into profile close-up (#2)." },
+      { "name": "Pier / rail", "start": 3.25, "end": 4.67, "color": "var(--ye-p2)", "shotIndices": [2, 3], "note": "Two consecutive tactile inserts: boots in puddle + hand on rail." },
+      { "name": "Cabin window", "start": 4.67, "end": 5.46, "color": "var(--ye-p3)", "shotIndices": [4], "note": "Lateral track past warm cabin reflections (pillar wipe at 5s)." },
+      { "name": "Rocky shore", "start": 5.46, "end": 7.42, "color": "var(--ye-p4)", "shotIndices": [5, 6], "note": "Walking medium wide into 3-layer collar-bleed close-up." },
+      { "name": "Foggy sea", "start": 7.42, "end": 10.04, "color": "var(--ye-p5)", "shotIndices": [7], "note": "Empty horizon closing hold with faint seabirds." }
+    ],
+    "brackets": [
+      { "label": "<strong>Hold · 2.42s</strong>", "start": 0, "end": 2.42, "color": "var(--ye-p1)" },
+      { "label": "Quick cluster (6 cuts)", "start": 2.42, "end": 7.42, "color": "var(--ye-p3)" },
+      { "label": "<strong>Empty hold · 2.62s</strong>", "start": 7.42, "end": 10.04, "color": "var(--ye-p5)" }
+    ],
+    "roles": ["Hold", "CU", "Insert", "Insert", "Track", "Track", "CU", "Empty"],
+    "audio": {
+      "musicSub": "Piano · drone",
+      "musicBar": "Subtle solo piano → low foghorn drone (no dialogue)",
+      "musicNote": "Minimalist piano opens quietly; a deep distant foghorn drone enters right on the final empty sea hold (#8).",
+      "foleySub": "Coastal SFX",
+      "foleyBar": "Surf, rain air, gulls, wet boot splash",
+      "foleyNote": "Natural coastal ambience and footsteps reinforce cuts with zero dialogue or voiceover."
+    },
+    "cutMarkers": [
+      { "time": 7.42, "tag": "Foghorn in", "note": "Low foghorn drone enters precisely under #8's empty horizon hold." }
+    ],
+    "legend": [
+      { "cls": "ye-flag-warn", "label": "Collar bleed" },
+      { "cls": "ye-flag-note", "label": "Continuity / detail note" },
+      { "cls": "ye-flag-good", "label": "Strong hold" }
+    ],
+    "foot": "0 timestamps in prompt · <strong>2 holds</strong> (5.04s total) · <strong>2 inserts</strong> · <strong>1 empty B-roll</strong>",
+    "showFilter": false
+  }
+}
+</script>
+:::
+
+::: {.study-outset .ye-run-figure}
+::: {#med-r2b-card}
+
+<div class="ye-run-card" data-ye-run="R2b"></div>
+
+`R2b` run plate — Norwegian Fjord Ferry & Fog ($L_1$, `ROBERT`, $10\,\text{s}$, seed B).
+:::
+
+<script type="application/json" data-ye-data="R2b">
+{
+  "id": "R2b",
+  "level": "L1",
+  "levelLabel": "Pillar Brief",
+  "title": "Norwegian Fjord Ferry (Seed B)",
+  "variant": "Variant C",
+  "aspect": "16:9",
+  "duration": 10.04,
+  "res": "854×480 · 24 fps · 0.75 Mbps review copy",
+  "date": "2026-12-23",
+  "generatorMeta": "TBD (original archive: 4.34 MB vs. 0.94 MB review copy)",
+  "portrait": {
+    "name": "ROBERT",
+    "src": "assets/you-everywhere/input-robert.jpg",
+    "note": "Watermarked web display copy; clean unwatermarked file sent to generator."
+  },
+  "video": "https://media.taruma.my.id/tests/you-everywhere/R2_C_ROBERT_B%20-%20compressed.mp4",
+  "scrubber": "assets/you-everywhere/r2b-scrubber.jpg",
+  "strip": "assets/you-everywhere/r2b-strip-2fps.jpg",
+  "cutMethod": "PySceneDetect 0.7.1 detect-content (3 cuts; missed 4 low-contrast/same-palette cuts) cross-checked against ffprobe I-frames, ffmpeg scene filter (gt 0.1), and before/after frame inspection — 7 hard cuts / 8 shots exact to 24 fps frame boundaries (note: 4.83s hard cut behind rain-spotted glass scored 0.157).",
+  "rhythm": "8 shots (symmetric arch) · 2.21s → 1.21s → 0.75/0.67/0.83s → 1.17/1.21s → 2s hold",
+  "audio": "Subtle ambient music bed and quiet coastal foley; zero dialogue or voiceover.",
+  "promptRef": "R2a",
+  "shots": [
+    { "n": 1, "start": 0.00, "end": 2.21, "pair": 1, "size": "WS", "loc": "Ferry bow deck", "motion": "Locked stillness", "outfit": "Dark navy hooded parka, dark pants", "note": "Opening hold toward twin misty headlands", "flag": "good" },
+    { "n": 2, "start": 2.21, "end": 3.42, "pair": 1, "size": "CU", "loc": "Ferry deck / wake", "motion": "Locked / boat drift", "outfit": "Navy parka, olive-shifted inner edge + knit collar", "note": "Strong likeness & glasses; faint inner collar bleed begins" },
+    { "n": 3, "start": 3.42, "end": 4.17, "pair": 2, "size": "Insert", "loc": "Rain-puddled pier", "motion": "Locked / slight pan", "outfit": "Dark pants, chunky leather boots", "note": "Tactile boot insert; R→L step flips direction before #4 (L→R)", "flag": "note" },
+    { "n": 4, "start": 4.17, "end": 4.83, "pair": 3, "size": "MS", "loc": "Harbor window ext.", "motion": "Track right", "outfit": "Dark navy parka, knit collar", "note": "Brief exterior transit bridge (L→R)" },
+    { "n": 5, "start": 4.83, "end": 5.67, "pair": 3, "size": "MS", "loc": "Rain-spotted glass", "motion": "Locked stillness", "outfit": "Parka silhouette behind droplets", "note": "Atmospheric glass wipe; subtle spatial depth jump at 4.83s cut", "flag": "note" },
+    { "n": 6, "start": 5.67, "end": 6.83, "pair": 4, "size": "WS", "loc": "Wet coastal rocks", "motion": "Locked stillness", "outfit": "Long navy parka whipping in wind", "note": "Clean full-body wind silhouette mirroring #1" },
+    { "n": 7, "start": 6.83, "end": 8.04, "pair": 4, "size": "CU", "loc": "Rocky shoreline", "motion": "Locked stillness", "outfit": "Navy parka over 3 studio collar layers", "note": "Clearest inner bleed: olive-tan edge + navy knit + charcoal shirt", "flag": "warn" },
+    { "n": 8, "start": 8.04, "end": 10.04, "pair": 5, "size": "EWS", "loc": "Foggy twin headlands", "motion": "Locked stillness", "outfit": "No subject (empty B-roll)", "note": "Empty seascape bookending #1's exact twin-headland horizon", "flag": "good" }
+  ],
+  "audit": [
+    { "tag": "Realized", "cue": "Shot count & arch pacing", "text": "8 shots (within 7–9) arranged as a symmetric arch: 2.21s hold → 1.21s → tight 0.67–0.83s cluster → 1.17/1.21s → 2s empty hold." },
+    { "tag": "Realized", "cue": "Likeness & glasses lock", "text": "Face structure, curly salt-and-pepper hair, beard, and tortoiseshell double-bridge square glasses hold accurately (#2, #7)." },
+    { "tag": "Realized", "cue": "Inserts & empty B-roll", "text": "Tactile boot insert (#3) and empty 2s twin-headland closing hold (#8) matching the opening horizon (#1)." },
+    { "tag": "Realized", "cue": "Audio (human-verified)", "text": "Subtle music bed and quiet coastal foley; zero dialogue or voiceover." },
+    { "tag": "Drifted / Leaked", "cue": "3-layer studio collar bleed", "text": "Dark navy parka replaces the tan coat shell, but tan/olive inner edge, navy knit collar, charcoal shirt, and vest layer leak underneath (#7; partially #2)." },
+    { "tag": "Drifted / Leaked", "cue": "Partial Wide → Tight return", "text": "Bookends the middle transit cluster with two near-identical WS → CU right-profile pairs (#1–#2 and #6–#7)." },
+    { "tag": "Drifted / Leaked", "cue": "Axis & glass depth jumps", "text": "Boot step walks R→L (#3) before #4 moves L→R; #4→#5 shifts from outside to behind rain-spotted glass." },
+    { "tag": "Omitted", "cue": "Muted signal-red accent", "text": "Outer parka stays dark navy; signal red shrinks to a tiny out-of-focus indicator dot behind cabin glass (#4–#5)." },
+    { "tag": "Improvised (Helpful)", "cue": "Twin-headland bookend", "text": "Closing empty sea shot (#8) echoes the exact misty twin-headland silhouette of #1, giving the montage visual closure." }
+  ],
+  "timeline": {
+    "mediaLabel": "Media 3",
+    "formulaHTML": "<span><strong>Shots:</strong> 8 (ask: 7–9)</span><span><strong>Shape:</strong> 2.21s hold → 1.21s → 0.67–0.83s → 1.21s → 2s hold</span>",
+    "places": [
+      { "name": "Ferry bow", "start": 0, "end": 3.42, "color": "var(--ye-p1)", "shotIndices": [0, 1], "note": "Opening twin-headland hold (#1) into right-profile CU (#2)." },
+      { "name": "Pier", "start": 3.42, "end": 4.17, "color": "var(--ye-p2)", "shotIndices": [2], "note": "Tactile boot-step insert on rain-puddled concrete." },
+      { "name": "Glass window", "start": 4.17, "end": 5.67, "color": "var(--ye-p3)", "shotIndices": [3, 4], "note": "Clear exterior track (#4) cutting behind rain-spotted glass (#5)." },
+      { "name": "Rocky shore", "start": 5.67, "end": 8.04, "color": "var(--ye-p4)", "shotIndices": [5, 6], "note": "Wind-whipped full-body WS (#6) into collar-bleed CU (#7)." },
+      { "name": "Twin headlands", "start": 8.04, "end": 10.04, "color": "var(--ye-p5)", "shotIndices": [7], "note": "Empty seascape bookending #1's misty horizon." }
+    ],
+    "brackets": [
+      { "label": "<strong>Wide → Tight</strong> (#1–#2)", "start": 0, "end": 3.42, "color": "var(--ye-p1)" },
+      { "label": "Fast middle (3 cuts)", "start": 3.42, "end": 5.67, "color": "var(--ye-p3)" },
+      { "label": "<strong>Wide → Tight</strong> (#6–#7)", "start": 5.67, "end": 8.04, "color": "var(--ye-p4)" },
+      { "label": "<strong>Hold · 2s</strong>", "start": 8.04, "end": 10.04, "color": "var(--ye-p5)" }
+    ],
+    "roles": ["Hold", "CU", "Insert", "Track", "Glass", "WS", "CU", "Empty"],
+    "audio": {
+      "musicSub": "Subtle bed",
+      "musicBar": "Subtle music bed across cuts (no dialogue)",
+      "musicNote": "Human-verified: subtle instrumental music bed with no dialogue or voiceover.",
+      "foleySub": "Coastal SFX",
+      "foleyBar": "Quiet harbor & coastal foley ambience",
+      "foleyNote": "Ambient maritime foley reinforces the misty crossing without spoken voice."
+    },
+    "legend": [
+      { "cls": "ye-flag-warn", "label": "Collar bleed" },
+      { "cls": "ye-flag-note", "label": "Axis / depth note" },
+      { "cls": "ye-flag-good", "label": "Strong hold" }
+    ],
+    "foot": "0 timestamps in prompt · <strong>2 holds</strong> (4.21s total) · <strong>1 insert</strong> · <strong>1 empty B-roll</strong>",
+    "showFilter": false
+  }
+}
+</script>
+:::
+
+##### Breaking the arithmetic grid without timestamps
+
+Compare @fig-r2a-grid and @fig-r2b-grid directly against @fig-r1-grid. **Without writing a single timestamp, duration, or shot-list bullet**, both seeds moved off `R1`'s even $1\,\text{s}$ metronome and landed cleanly on **$8$ shots** inside the requested $7\text{–}9$ range. Both also carved out real breathing room at the edges: a $2.21\text{–}2.42\,\text{s}$ opening hold, a brisk middle cluster dipping to $0.67\text{–}0.79\,\text{s}$, and a $2\text{–}2.62\,\text{s}$ empty-horizon close.
+
+Click any `Place`, `Shot`, `Audio` layer, or `Play` inside @fig-r2a-grid and @fig-r2b-grid to compare how each seed allocates those $10\,\text{s}$ across the two tracks — notice that `R2a` breaks the repeating **Wide $\to$ Tight** pattern almost entirely (only `#1→#2`), while `R2b` still bookends its rapid middle with two nearly mirrored right-profile **Wide $\to$ Tight** pairs (`#1–#2` and `#6–#7`).
+
+::: {.study-outset}
+::: {#fig-r2a-grid}
+```{=html}
+<div class="ye-grid-diagram"
+     data-ye-grid="R2a"
+     data-ye-grid-sim="false"
+     data-ye-grid-seek="true"
+     data-ye-grid-contrast="false"
+     role="region"
+     aria-label="R2a interactive two-track Visual and Audio timeline across 10 seconds"></div>
+```
+
+`R2a` two-track timeline ($10\,\text{s}$, seed A).
+:::
+:::
+
+::: {.study-outset}
+::: {#fig-r2b-grid}
+```{=html}
+<div class="ye-grid-diagram"
+     data-ye-grid="R2b"
+     data-ye-grid-sim="false"
+     data-ye-grid-seek="true"
+     data-ye-grid-contrast="false"
+     role="region"
+     aria-label="R2b interactive two-track Visual and Audio timeline across 10 seconds"></div>
+```
+
+`R2b` two-track timeline ($10\,\text{s}$, seed B).
+:::
+:::
+
+##### Same prompt, two seeds: what held and what leaked
+
+Having two untouched seeds from one verbatim $L_1$ prompt exposes the split between structural control and portrait prior gravity. @tbl-r2-compare aligns `R2a` and `R2b` side by side on the traits that matter most at $L_1$.
+
+::: {.study-outset}
+
+| Observation | `R2a` (seed A) | `R2b` (seed B) |
+|---|---|---|
+| **Shot count** *(ask: $7\text{–}9$)* | $8$ shots | $8$ shots |
+| **Pacing shape** | Arch: $2.42\,\text{s}$ → $0.71\text{–}1.04\,\text{s}$ → $2.62\,\text{s}$ | Symmetric arch: $2.21\,\text{s}$ → $0.67\text{–}0.83\,\text{s}$ → $2\,\text{s}$ |
+| **`Wide → Tight` pairs** | Only `#1→#2` | Two mirrored pairs (`#1–#2`, `#6–#7`) |
+| **Inserts & empty B-roll** | Boot insert, hand insert, empty sea | Boot insert, rain-glass wipe, empty twin headlands |
+| **Signal-red accent** | Whole outer rain parka | Tiny defocused dot behind cabin glass |
+| **Studio collar bleed** | All $3$ portrait layers inside red parka (`#2`, `#7`) | All $3$ portrait layers inside navy parka (`#7`; partial `#2`) |
+| **Audio** *(human-verified)* | Subtle piano/foghorn + coastal foley, no dialogue | Subtle music + coastal foley, no dialogue |
+
+: Side-by-side comparison of the two untouched `R2` seeds (`Variant C`, `ROBERT`). {#tbl-r2-compare tbl-colwidths="[24,38,38]"}
+
+:::
+
+Look first at likeness and wardrobe in @fig-r2-bleed. In `R1`, a warm tropical beach replaced `FIONA`'s oatmeal cardigan effortlessly. In `R2`, cold coastal layers match the visual weight of `ROBERT`'s studio portrait far more closely — and **both seeds kept the exact studio collar stack tucked straight beneath the new waterproof shell**. In `R2a #7`, you can read all three reference layers in inside-out portrait order under the red parka (charcoal shirt, dark navy knit, tan lapel); in `R2b #7`, the exact same stack peeks through beneath the dark navy shell. One broad line — *"replace his studio clothing naturally with maritime foul-weather layers"* — swapped the outer coat while leaving the neckline anchored to the reference photo.
+
+::: {.study-outset}
+::: {#fig-r2-bleed}
+::: {.ye-evidence-trio}
+::: {.ye-stack-item}
+![](assets/you-everywhere/input-robert.jpg){.lightbox group="r2-bleed" fig-alt="Watermarked studio reference portrait of Robert wearing tortoiseshell double-bridge glasses, tan coat, dark navy knit layer, and charcoal-grey shirt."}
+[`Ref` · `ROBERT` (display copy)]{.ye-stack-tag}
+:::
+
+::: {.ye-stack-item}
+![](assets/you-everywhere/r2a-shot7-bleed.jpg){.lightbox group="r2-bleed" fig-alt="R2a Shot 7 profile close-up showing Robert's tan lapel, navy knit, and charcoal shirt peeking inside a red rain parka."}
+[`R2a #7` · Red parka + 3-layer bleed]{.ye-stack-tag}
+:::
+
+::: {.ye-stack-item}
+![](assets/you-everywhere/r2b-shot7-bleed.jpg){.lightbox group="r2-bleed" fig-alt="R2b Shot 7 profile close-up showing Robert's olive-shifted tan edge, navy knit, and charcoal shirt peeking inside a dark navy parka."}
+[`R2b #7` · Navy parka + 3-layer bleed]{.ye-stack-tag}
+:::
+:::
+
+Reference portrait beside `R2a #7` and `R2b #7` collar bleed.
+:::
+:::
+
+The middle shots show how qualitative pacing actually feels on screen when the generator invents its own cutaways (@fig-r2-craft). `R2a` spends two brief inserts on wet boots (`#3`) and a hand sliding along a rain-beaded rail (`#4`) before ending on open fog (`#8`), while `R2b` cuts behind rain-spotted cabin glass (`#5`) and echoes its opening twin-headland horizon on an empty final shot (`#8`). Both sets of choices satisfy the *mood* and *tempo* pillars cleanly — confirming that once you describe pacing **as a curve** rather than a bare integer, the generator does not need stopwatch numbers to breathe.
+
+::: {.study-outset}
+::: {#fig-r2-craft}
+::: {.ye-pair-grid}
+::: {.ye-pair-slot}
+![](assets/you-everywhere/r2a-shot3-boots.jpg){.lightbox group="r2-craft" fig-alt="R2a Shot 3 close insert of black rubber boots stepping along a wet harbor quay."}
+[`R2a #3` · Boots insert · $3.25\,\text{s}$]{.ye-stack-tag}
+:::
+
+::: {.ye-pair-slot}
+![](assets/you-everywhere/r2a-shot4-hand.jpg){.lightbox group="r2-craft" fig-alt="R2a Shot 4 close insert of a hand in a red rain sleeve sliding along a wet steel handrail."}
+[`R2a #4` · Hand-on-rail insert · $3.96\,\text{s}$]{.ye-stack-tag}
+:::
+
+::: {.ye-pair-slot}
+![](assets/you-everywhere/r2b-shot5-glass.jpg){.lightbox group="r2-craft" fig-alt="R2b Shot 5 view of Robert walking behind a rain-spotted ferry cabin window beside a small red indicator dot."}
+[`R2b #5` · Rain-glass cut · $4.83\,\text{s}$]{.ye-stack-tag}
+:::
+
+::: {.ye-pair-slot}
+![](assets/you-everywhere/r2b-shot8-sea.jpg){.lightbox group="r2-craft" fig-alt="R2b Shot 8 empty closing hold of foggy gray sea and faint twin headlands."}
+[`R2b #8` · Empty headland hold · $8.04\,\text{s}$]{.ye-stack-tag}
+:::
+:::
+
+Selected `R2` inserts, glass cut, and empty closing hold.
+:::
+:::
+
+*(One quiet technical footnote: heavy coastal fog defeated default cut detection far more often than `R1`'s sunlit beach — automated scene detection caught $6$ of $7$ cuts in `R2a` and only $3$ of $7$ cuts in `R2b`, requiring I-frame and visual strip cross-checking to verify the exact $24\,\text{fps}$ boundaries recorded in both Run Cards.)*
+
+##### Why move to `R3`
+
+`R2` settles one half of $H_1$ quickly: **global pillars plus qualitative pacing *can* break `R1`'s rigid $1\,\text{s}$ grid** — delivering $2\text{–}2.62\,\text{s}$ holds, tactile inserts, and empty closing horizons across both untouched seeds with zero timestamps. Yet **studio collar bleed survived verbatim in both seeds**, and `R2b` still drifted back toward symmetrical **Wide $\to$ Tight** framing. The next step (`R3`, $L_2$) introduces an explicit `[EMOTION]` chain plus generic shot-role bullets backed by a **separate** location/wardrobe pool — isolating what happens when the author adds *structural slots* while still forcing the generator to cross-reference pools indirectly.
 
 #### `R3` — Abstract shot slots + pool ($L_2$) {#sec-r3}
 
@@ -703,6 +1015,7 @@ On `R1`, both PySceneDetect (`detect-content` and `detect-adaptive`) and raw `ff
 
 | Date | Revision | Summary |
 |---|---|---|
+| **2026-12-23** | **Rev 0.29** | Logged completed **`R2`** (`Variant C`, Norwegian Fjord Ferry & Fog, `ROBERT`) as an untouched dual-seed pair — **`R2a`** (`Media 2`) and **`R2b`** (`Media 3`) — after accidental double generation; added exact `24 fps`-verified cut timings (noting fog-induced automated-detection misses), data-driven proportional two-track timelines (`@fig-r2a-grid`, `@fig-r2b-grid`), side-by-side seed comparison (`@tbl-r2-compare`), 3-layer studio collar-bleed plate (`@fig-r2-bleed`), and insert/glass/closing-hold plate (`@fig-r2-craft`). Extended `you-everywhere.{js,css}` with optional `data.timeline` support while keeping `R1` unchanged. |
 | **2026-12-23** | **Rev 0.28** | Added custom **`Media`** cross-reference category (`#med-r1-card` → `Media 1`), shortened all `R1` captions, simplified the arithmetic grid to 2 tracks (**Visual**: `Place` + `Shots`; **Audio**: `Music` + `Foley / SFX`) without the dashed `Illustrative` row, added `R1`-scoped interactivity (synced `Play`/`Pause`, live playhead, `All`/`Wide`/`Tight` filters, clickable layers + `↑ Media 1` detail bar), reframed `#3` entry framing neutrally and removed the over-critical *Framing and axis slips* section (`#fig-r1-stairs`), clarified the coastal-Brazil reflection and *what you don't want* takeaway, removed trailing zeros on whole seconds (`1 s`, `2 s`, `3 s`), and bolded **`Wide → Tight`**. |
 | **2026-12-23** | **Rev 0.27** | Added declarative `data-ye-grid-*` feature flags (`sim`, `modes`, `presets`, `controls`, `seek`, `contrast`) to the two-track arithmetic grid so simulator controls stay turned off on `R1` (keeping `R1` calm and spoiler-free with click-to-seek only) and can be switched on cleanly later for Triad C (`R7`–`R9`). |
 | **2026-12-23** | **Rev 0.26** | Fixed `styles/layout.css` prose width cap for nested depth-4/5 sections (`#####`/`######`, fixing `R1` prose stretching to `1000px`), wrapped the `R1` Run Card in a numbered cross-referenceable figure (`#fig-r1-card`), upgraded `#fig-r1-grid` into a zero-dependency **interactive two-track arithmetic grid simulator** (**Uniform divide** + **Duration cutoff** modes, `R1`/`Cut 6s`/`R7`/`R9` presets, hold toggle, click-to-seek `R1` player), tightened `Ref · FIONA` label wrap, and added guided reading walkthroughs for every complex figure in `R1`. |
