@@ -23,7 +23,6 @@ project:
     - research/*.qmd
     - research/specs/*.qmd
     - research/studies/*.qmd
-    - research/studies/when-you-stop-writing-the-script.md
     - resources/*.qmd
     - glossary/*.qmd
     - CHANGELOG.md
