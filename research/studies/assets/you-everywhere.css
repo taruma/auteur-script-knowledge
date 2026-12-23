@@ -1,17 +1,23 @@
-/* V2 Run Card ("Player + Live Shot Rail" + Slide-Over Inspector Drawer)
+/* V2 Run Card ("Player + 2 fps Filmstrip Scrubber + Live Shot Rail" + Full-Screen Studio Modal)
  * Scoped strictly to research/studies/when-you-stop-writing-the-script.qmd.
  * Zero external dependencies. All colors inherit site --as-* tokens for full
  * Warm Paper (light) and Cinema Charcoal (dark) parity.
  * Width containers come from styles/layout.css (.study-outset / .study-wide).
+ * Note: Never use bare <aside> inside custom grids here (Bootstrap overrides aside grid-column).
  */
 
-/* Base fallback & card frame */
 .ye-card {
   border: 1px solid var(--as-border-strong, rgba(31, 31, 28, 0.14));
   border-radius: 12px;
   background: var(--as-bg, #faf9f6);
   overflow: hidden;
   margin: 1.1rem 0 1.4rem;
+  --ye-p1: #2b7a78;
+  --ye-p2: #c95b48;
+  --ye-p3: #4f8153;
+  --ye-p4: #b9892f;
+  --ye-p5: #5a79a8;
+  --ye-p6: #886399;
 }
 
 .ye-card-head {
@@ -62,7 +68,7 @@
   color: var(--as-muted, #5e5b54);
 }
 
-/* Primary buttons */
+/* Buttons */
 .ye-btn {
   appearance: none;
   font: inherit;
@@ -109,7 +115,6 @@
   }
 }
 
-/* Video frame + corner portrait overlay */
 .ye-player-col {
   display: flex;
   flex-direction: column;
@@ -118,6 +123,7 @@
   min-width: 0;
 }
 
+/* Video frame + corner portrait overlay */
 .ye-video-wrap {
   position: relative;
   width: 100%;
@@ -145,7 +151,7 @@
   display: flex;
   align-items: flex-start;
   gap: 0.35rem;
-  transition: opacity 200ms ease, transform 200ms ease;
+  transition: opacity 200ms ease;
 }
 
 .ye-video-wrap.is-playing .ye-pip {
@@ -176,7 +182,7 @@
 }
 
 .ye-pip-card:hover {
-  transform: scale(1.04);
+  transform: scale(1.05);
 }
 
 .ye-pip-card img {
@@ -189,8 +195,8 @@
 
 .ye-pip-label {
   display: block;
-  margin-top: 0.16rem;
-  font-size: 0.65rem;
+  margin-top: 0.15rem;
+  font-size: 0.62rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   color: #f4f1ea;
@@ -217,7 +223,7 @@
   background: rgba(20, 20, 18, 0.9);
 }
 
-/* Active shot top-right pill inside player */
+/* Top-right active shot HUD inside player */
 .ye-shot-hud {
   position: absolute;
   top: 0.55rem;
@@ -244,52 +250,150 @@
   opacity: 0.45;
 }
 
-/* Proportional cut timeline ruler */
-.ye-ruler {
-  display: flex;
-  gap: 3px;
-  height: 28px;
-  align-items: stretch;
-}
-
-.ye-ruler-seg {
-  appearance: none;
+/* ==== Specialized 2 fps Filmstrip Playback Scrubber ==== */
+.ye-scrubber-wrap {
   position: relative;
-  border: 1px solid var(--as-border-strong, rgba(31, 31, 28, 0.16));
-  border-radius: 4px;
-  padding: 0;
-  cursor: pointer;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--as-font-mono, monospace);
-  font-size: 0.72rem;
-  font-weight: 500;
-  color: var(--as-ink, #1f1f1c);
-  background: color-mix(in srgb, var(--ye-seg-color, #9e3a20) 24%, var(--as-surface, #f4f1ea));
-  opacity: 0.88;
-  transition: transform 110ms ease, opacity 110ms ease, box-shadow 110ms ease;
+  flex-direction: column;
+  gap: 0.28rem;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-.ye-ruler-seg:hover {
-  opacity: 1;
-  transform: translateY(-1px);
+.ye-scrubber {
+  position: relative;
+  width: 100%;
+  height: 46px;
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1px solid var(--as-border-strong, rgba(31, 31, 28, 0.2));
+  background: #141412;
+  cursor: ew-resize;
+  touch-action: none;
 }
 
-.ye-ruler-seg.is-active {
-  opacity: 1;
-  border-color: var(--as-accent, #9e3a20);
-  background: color-mix(in srgb, var(--ye-seg-color, #9e3a20) 54%, var(--as-bg, #faf9f6));
-  box-shadow: 0 0 0 1.5px var(--as-accent, #9e3a20);
+.ye-modal .ye-scrubber {
+  height: 52px;
 }
 
-.ye-ruler-seg .ye-seg-dot {
+.ye-scrubber-sprite {
   position: absolute;
-  top: 2px;
-  right: 2px;
-  width: 5px;
-  height: 5px;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  display: block;
+}
+
+/* Subtle shot-boundary overlays & location color ribbon along top edge */
+.ye-scrubber-bands {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  pointer-events: none;
+}
+
+.ye-scrubber-band {
+  position: relative;
+  height: 100%;
+  box-sizing: border-box;
+  border-right: 1px solid rgba(255, 255, 255, 0.52);
+  background: rgba(15, 15, 13, 0.16);
+  transition: background 110ms ease;
+}
+
+.ye-scrubber-band:last-child {
+  border-right: none;
+}
+
+.ye-scrubber-band::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--ye-seg-color, #9e3a20);
+  opacity: 0.92;
+}
+
+.ye-scrubber-band.is-active {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--as-accent, #9e3a20);
+}
+
+.ye-scrubber-num {
+  position: absolute;
+  bottom: 2px;
+  left: 4px;
+  font-family: var(--as-font-mono, monospace);
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #f4f1ea;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  line-height: 1;
+}
+
+.ye-scrubber-band .ye-seg-dot {
+  position: absolute;
+  top: 6px;
+  right: 3px;
+  width: 6px;
+  height: 6px;
   border-radius: 999px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.65);
+}
+
+/* Played progress dim tint (behind playhead stays crisp, subtle accent line tracks time) */
+.ye-scrubber-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0%;
+  width: 2px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55), 0 0 8px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  z-index: 5;
+  transform: translateX(-1px);
+}
+
+.ye-scrubber-playhead::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid var(--as-accent, #9e3a20);
+}
+
+/* Hover preview tooltip above scrubber */
+.ye-scrubber-tip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 6;
+  white-space: nowrap;
+  padding: 0.2rem 0.5rem;
+  border-radius: 5px;
+  border: 1px solid var(--as-border-strong, rgba(31, 31, 28, 0.2));
+  background: var(--as-ink, #1f1f1c);
+  color: var(--as-bg, #faf9f6);
+  font-family: var(--as-font-mono, monospace);
+  font-size: 0.69rem;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+}
+
+.ye-scrubber-tip[hidden] {
+  display: none;
 }
 
 .ye-ruler-meta {
@@ -312,6 +416,35 @@
 .ye-audio-strip strong {
   color: var(--as-ink, #1f1f1c);
   font-weight: 600;
+}
+
+/* Fallback flat ruler when no scrubber sprite is provided */
+.ye-ruler {
+  display: flex;
+  gap: 3px;
+  height: 28px;
+  align-items: stretch;
+}
+
+.ye-ruler-seg {
+  appearance: none;
+  position: relative;
+  border: 1px solid var(--as-border-strong, rgba(31, 31, 28, 0.16));
+  border-radius: 4px;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--as-font-mono, monospace);
+  font-size: 0.72rem;
+  color: var(--as-ink, #1f1f1c);
+  background: color-mix(in srgb, var(--ye-seg-color, #9e3a20) 24%, var(--as-surface, #f4f1ea));
+}
+
+.ye-ruler-seg.is-active {
+  border-color: var(--as-accent, #9e3a20);
+  box-shadow: 0 0 0 1.5px var(--as-accent, #9e3a20);
 }
 
 /* Right rail: live synced #1–#10 shot remote */
@@ -441,9 +574,35 @@
   font-size: 0.74rem;
 }
 
-/* Location pair swatch palette (harmonious Warm Paper & Charcoal contrast) */
-.ye-card,
-.ye-drawer {
+/* ==== Centered Full-Screen Studio Modal (video + scrubber + workbench) ==== */
+.ye-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1090;
+  background: rgba(12, 12, 10, 0.62);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.ye-modal-backdrop[hidden] {
+  display: none;
+}
+
+.ye-modal {
+  width: min(1280px, 96vw);
+  height: min(860px, 92dvh);
+  background: var(--as-bg, #faf9f6);
+  color: var(--as-ink, #1f1f1c);
+  border: 1px solid var(--as-border-strong, rgba(31, 31, 28, 0.2));
+  border-radius: 14px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.36);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   --ye-p1: #2b7a78;
   --ye-p2: #c95b48;
   --ye-p3: #4f8153;
@@ -452,59 +611,37 @@
   --ye-p6: #886399;
 }
 
-/* Slide-Over Inspector Drawer */
-.ye-drawer-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 1090;
-  background: rgba(15, 15, 13, 0.45);
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
-  display: flex;
-  justify-content: flex-end;
-}
-
-.ye-drawer-backdrop[hidden] {
-  display: none;
-}
-
-.ye-drawer {
-  width: min(760px, 100vw);
-  height: 100vh;
-  max-height: 100dvh;
-  background: var(--as-bg, #faf9f6);
-  color: var(--as-ink, #1f1f1c);
-  border-left: 1px solid var(--as-border-strong, rgba(31, 31, 28, 0.16));
-  box-shadow: -12px 0 36px rgba(0, 0, 0, 0.2);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-.ye-drawer-head {
+.ye-modal-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.85rem 1.1rem;
+  padding: 0.75rem 1.15rem;
   border-bottom: 1px solid var(--as-border, rgba(31, 31, 28, 0.12));
   background: var(--as-surface, rgba(31, 31, 28, 0.03));
   flex-shrink: 0;
 }
 
-.ye-drawer-title {
+.ye-modal-title-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+  min-width: 0;
+}
+
+.ye-modal-title {
   font-weight: 600;
   font-size: 0.96rem;
   line-height: 1.3;
 }
 
-.ye-drawer-sub {
+.ye-modal-sub {
   font-size: 0.76rem;
   color: var(--as-muted, #5e5b54);
-  margin-top: 0.1rem;
 }
 
-.ye-drawer-close {
+.ye-modal-close {
   appearance: none;
   width: 30px;
   height: 30px;
@@ -512,27 +649,104 @@
   border: 1px solid var(--as-border-strong, rgba(31, 31, 28, 0.18));
   background: var(--as-bg, #faf9f6);
   color: var(--as-ink, #1f1f1c);
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   line-height: 1;
   cursor: pointer;
   flex-shrink: 0;
 }
 
-.ye-drawer-close:hover {
+.ye-modal-close:hover {
   border-color: var(--as-accent, #9e3a20);
   color: var(--as-accent, #9e3a20);
 }
 
-.ye-drawer-scroll {
-  overflow-y: auto;
-  padding: 1rem 1.1rem 1.6rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
+.ye-modal-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 0;
   flex: 1;
+  min-height: 0;
+  overflow: hidden;
 }
 
-/* Tabs inside Drawer */
+.ye-modal-left {
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  border-right: 1px solid var(--as-border, rgba(31, 31, 28, 0.12));
+  background: var(--as-surface, rgba(31, 31, 28, 0.02));
+  overflow-y: auto;
+  min-width: 0;
+}
+
+.ye-modal-active-note {
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--as-border, rgba(31, 31, 28, 0.12));
+  background: var(--as-bg, #faf9f6);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.ye-modal-active-note strong {
+  color: var(--as-ink, #1f1f1c);
+}
+
+.ye-modal-active-meta {
+  color: var(--as-muted, #5e5b54);
+  font-size: 0.76rem;
+  margin-top: 0.18rem;
+}
+
+.ye-modal-right {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.ye-modal-right .ye-tabs {
+  padding: 0 1.1rem;
+  flex-shrink: 0;
+  background: var(--as-bg, #faf9f6);
+}
+
+.ye-modal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.9rem 1.1rem 1.4rem;
+}
+
+@media (max-width: 920px) {
+  .ye-modal {
+    width: 100vw;
+    height: 100dvh;
+    border-radius: 0;
+    border: none;
+  }
+  .ye-modal-backdrop {
+    padding: 0;
+  }
+  .ye-modal-grid {
+    grid-template-columns: minmax(0, 1fr);
+    overflow-y: auto;
+  }
+  .ye-modal-left {
+    border-right: none;
+    border-bottom: 1px solid var(--as-border, rgba(31, 31, 28, 0.12));
+    overflow-y: visible;
+  }
+  .ye-modal-right {
+    overflow: visible;
+  }
+  .ye-modal-body {
+    overflow-y: visible;
+  }
+}
+
+/* Tabs */
 .ye-tabs {
   display: flex;
   gap: 0.15rem;
@@ -549,7 +763,7 @@
   font: inherit;
   font-size: 0.8rem;
   font-weight: 500;
-  padding: 0.5rem 0.75rem;
+  padding: 0.58rem 0.72rem;
   white-space: nowrap;
   cursor: pointer;
   margin-bottom: -1px;
@@ -564,7 +778,7 @@
   border-bottom-color: var(--as-accent, #9e3a20);
 }
 
-/* Drawer Shot list */
+/* Modal Shot list */
 .ye-shot-list {
   display: flex;
   flex-direction: column;
@@ -581,12 +795,12 @@
   border-bottom: 1px solid var(--as-border, rgba(31, 31, 28, 0.08));
   background: transparent;
   color: var(--as-ink, #1f1f1c);
-  padding: 0.55rem 0.7rem;
+  padding: 0.52rem 0.7rem;
   display: grid;
-  grid-template-columns: 4px 58px 56px minmax(0, 1fr) auto;
-  gap: 0.5rem;
+  grid-template-columns: 4px 62px 54px minmax(0, 1fr) auto;
+  gap: 0.45rem;
   align-items: center;
-  font-size: 0.8rem;
+  font-size: 0.79rem;
   cursor: pointer;
 }
 
@@ -599,32 +813,32 @@
 }
 
 .ye-shot-row.is-active {
-  background: color-mix(in srgb, var(--as-accent, #9e3a20) 9%, var(--as-bg, #faf9f6));
+  background: color-mix(in srgb, var(--as-accent, #9e3a20) 10%, var(--as-bg, #faf9f6));
 }
 
 .ye-shot-row-detail {
   color: var(--as-muted, #5e5b54);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   margin-top: 0.1rem;
 }
 
-/* Drawer Audit rows */
+/* Audit rows */
 .ye-audit-list {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.42rem;
 }
 
 .ye-audit-row {
   display: grid;
-  grid-template-columns: 122px 150px minmax(0, 1fr);
-  gap: 0.55rem;
+  grid-template-columns: 118px 136px minmax(0, 1fr);
+  gap: 0.5rem;
   align-items: baseline;
-  padding: 0.5rem 0.7rem;
+  padding: 0.48rem 0.68rem;
   border: 1px solid var(--as-border, rgba(31, 31, 28, 0.1));
   border-radius: 7px;
-  font-size: 0.8rem;
-  line-height: 1.45;
+  font-size: 0.79rem;
+  line-height: 1.42;
 }
 
 @media (max-width: 600px) {
@@ -638,9 +852,9 @@
   display: inline-flex;
   align-items: center;
   width: fit-content;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 600;
-  padding: 0.1rem 0.48rem;
+  padding: 0.1rem 0.46rem;
   border-radius: 999px;
   border: 1px solid var(--as-border-strong, rgba(31, 31, 28, 0.2));
 }
@@ -656,7 +870,7 @@
 [data-bs-theme="dark"] .ye-pill-omitted { color: #f08080; border-color: #f08080; }
 [data-bs-theme="dark"] .ye-pill-improvised { color: #7bbcf0; border-color: #7bbcf0; }
 
-/* Drawer Prompts switcher */
+/* Prompts switcher */
 .ye-prompt-bar {
   display: flex;
   flex-wrap: wrap;

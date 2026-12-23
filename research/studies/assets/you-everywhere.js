@@ -2,10 +2,12 @@
  * Reads inline <script type="application/json" data-ye-data="R#"> blocks placed right
  * next to each <div class="ye-run-card" data-ye-run="R#"></div> container.
  * Features:
- *   - Inline HTML5 <video> with corner portrait overlay (auto-fades while playing, toggleable)
- *   - Clickable proportional cut-timeline ruler & live-synced shot rail
- *   - Slide-over inspector drawer (Shots / Audit / Prompts A-B-C / 2 fps Strip / Meta)
- *   - Copy-prompt button + Escape key close + click-to-zoom lightbox on contact strip
+ *   - Inline HTML5 <video> with corner portrait overlay (auto-fades on play, toggleable)
+ *   - Specialized 2 fps filmstrip playback scrubber (drag/click to scrub, live playhead, hover timecode)
+ *   - Live-synced shot rail (click any shot to seek)
+ *   - Centered full-screen Studio Modal (playable video + scrubber left, tabbed workbench right)
+ *   - Syncs currentTime smoothly between inline card and modal with zero double audio
+ *   - Copy-prompt button, Esc close, click-to-zoom lightbox on portrait & 2 fps strip
  */
 (() => {
   const esc = (s) =>
@@ -33,6 +35,11 @@
 
   const segColor = (pairIdx) => `var(--ye-p${((pairIdx - 1) % 6) + 1})`;
 
+  const findShotIdx = (data, t) => {
+    const idx = data.shots.findIndex((s) => t >= s.start && t < s.end);
+    return idx >= 0 ? idx : data.shots.length - 1;
+  };
+
   // Load all inline JSON payloads keyed by run id
   const runs = {};
   document.querySelectorAll('script[type="application/json"][data-ye-data]').forEach((el) => {
@@ -44,7 +51,7 @@
     }
   });
 
-  // Shared lightbox for portrait / strip zoom
+  // Shared lightbox
   const lb = document.createElement('div');
   lb.className = 'ye-lightbox';
   lb.setAttribute('role', 'dialog');
@@ -67,51 +74,277 @@
     if (e.target === lb || e.target.classList.contains('ye-lightbox-close')) closeLightbox();
   });
 
-  // Shared slide-over drawer
-  const backdrop = document.createElement('div');
-  backdrop.className = 'ye-drawer-backdrop';
-  backdrop.setAttribute('role', 'dialog');
-  backdrop.setAttribute('aria-modal', 'true');
-  backdrop.hidden = true;
-  backdrop.innerHTML = `
-    <div class="ye-drawer">
-      <div class="ye-drawer-head">
-        <div>
-          <div class="ye-drawer-title" data-dr-title></div>
-          <div class="ye-drawer-sub" data-dr-sub></div>
+  // Reusable HTML builder for video stage (with corner portrait overlay + HUD)
+  const buildPlayerStageHTML = (data) => `
+    <div class="ye-video-wrap" data-vwrap>
+      <video controls playsinline preload="metadata" ${data.poster ? `poster="${esc(data.poster)}"` : ''} src="${esc(data.video)}" aria-label="${esc(data.id)} ${esc(data.title)} video"></video>
+      ${
+        data.portrait?.src
+          ? `<div class="ye-pip" data-pip>
+               <button type="button" class="ye-pip-card" data-pip-zoom title="${esc(data.portrait.name)} — click to enlarge">
+                 <img src="${esc(data.portrait.src)}" alt="Reference portrait of ${esc(data.portrait.name)} (display copy)">
+                 <span class="ye-pip-label">${esc(data.portrait.name)}</span>
+               </button>
+               <button type="button" class="ye-pip-toggle" data-pip-toggle title="Hide or show portrait overlay">Ref</button>
+             </div>`
+          : ''
+      }
+      <div class="ye-shot-hud" data-hud>#1 · ${esc(data.shots[0]?.size || '')} · 0.0s</div>
+    </div>
+  `;
+
+  // Reusable HTML builder for the specialized 2 fps filmstrip playback scrubber
+  const buildScrubberHTML = (data) => {
+    if (data.scrubber) {
+      return `
+        <div class="ye-scrubber-wrap" data-scrub-wrap>
+          <div class="ye-scrubber-tip" data-scrub-tip hidden>0.0s</div>
+          <div class="ye-scrubber" data-scrubber role="slider" aria-label="Filmstrip timeline scrubber" aria-valuemin="0" aria-valuemax="${data.duration.toFixed(2)}" aria-valuenow="0" tabindex="0">
+            <img class="ye-scrubber-sprite" src="${esc(data.scrubber)}" alt="" draggable="false">
+            <div class="ye-scrubber-bands">
+              ${data.shots
+                .map((s, idx) => {
+                  const pct = ((s.end - s.start) / data.duration) * 100;
+                  const warnDot = s.flag === 'warn' ? '<span class="ye-seg-dot ye-flag-warn"></span>' : '';
+                  return `<div class="ye-scrubber-band ${idx === 0 ? 'is-active' : ''}" data-seg="${idx}" style="width:${pct.toFixed(3)}%;--ye-seg-color:${segColor(s.pair || idx + 1)}"><span class="ye-scrubber-num">${s.n}</span>${warnDot}</div>`;
+                })
+                .join('')}
+            </div>
+            <div class="ye-scrubber-playhead" data-playhead></div>
+          </div>
+          <div class="ye-ruler-meta">
+            <span>0.0s</span>
+            <span>${esc(data.rhythm)}</span>
+            <span>${data.duration.toFixed(1)}s</span>
+          </div>
         </div>
-        <button type="button" class="ye-drawer-close" data-dr-close aria-label="Close inspector">×</button>
+      `;
+    }
+    return `
+      <div class="ye-ruler" data-scrub-wrap>
+        ${data.shots
+          .map((s, idx) => {
+            const pct = ((s.end - s.start) / data.duration) * 100;
+            return `<button type="button" class="ye-ruler-seg ${idx === 0 ? 'is-active' : ''}" data-seg="${idx}" style="width:${pct.toFixed(3)}%;--ye-seg-color:${segColor(s.pair || idx + 1)}" title="#${s.n} ${esc(s.loc)} (${esc(s.size)})">${s.n}</button>`;
+          })
+          .join('')}
       </div>
-      <div class="ye-drawer-scroll">
-        <div class="ye-tabs" role="tablist" data-dr-tabs></div>
-        <div data-dr-body></div>
+      <div class="ye-ruler-meta"><span>0.0s</span><span>${esc(data.rhythm)}</span><span>${data.duration.toFixed(1)}s</span></div>
+    `;
+  };
+
+  // Wire video + PiP + 2 fps drag/click filmstrip scrubber + live rAF playhead
+  const wirePlayerUnit = (root, data, onShotChange) => {
+    const video = root.querySelector('video');
+    const vwrap = root.querySelector('[data-vwrap]');
+    const hud = root.querySelector('[data-hud]');
+    const pip = root.querySelector('[data-pip]');
+    const pipToggle = root.querySelector('[data-pip-toggle]');
+    const scrubber = root.querySelector('[data-scrubber]');
+    const playhead = root.querySelector('[data-playhead]');
+    const tip = root.querySelector('[data-scrub-tip]');
+    const bands = Array.from(root.querySelectorAll('[data-seg]'));
+
+    let activeIdx = 0;
+    let pipHidden = false;
+    let rafId = null;
+    let scrubbing = false;
+
+    const setPlayhead = (t) => {
+      const clamped = Math.max(0, Math.min(data.duration, t));
+      const pct = data.duration > 0 ? (clamped / data.duration) * 100 : 0;
+      if (playhead) playhead.style.left = `${pct.toFixed(3)}%`;
+      if (scrubber) scrubber.setAttribute('aria-valuenow', clamped.toFixed(2));
+      const next = findShotIdx(data, clamped);
+      if (next !== activeIdx || !hud.dataset.init) {
+        activeIdx = next;
+        hud.dataset.init = '1';
+        bands.forEach((b, i) => b.classList.toggle('is-active', i === next));
+        const s = data.shots[next];
+        if (s && hud) hud.textContent = `#${s.n} · ${s.size} · ${s.start.toFixed(1)}s`;
+        onShotChange?.(next, clamped);
+      }
+    };
+
+    const tick = () => {
+      setPlayhead(video.currentTime);
+      if (!video.paused && !video.ended) rafId = requestAnimationFrame(tick);
+      else rafId = null;
+    };
+
+    const startTick = () => {
+      if (rafId == null) rafId = requestAnimationFrame(tick);
+    };
+    const stopTick = () => {
+      if (rafId != null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    };
+
+    video.addEventListener('play', () => {
+      vwrap.classList.add('is-playing');
+      startTick();
+    });
+    video.addEventListener('pause', () => {
+      vwrap.classList.remove('is-playing');
+      stopTick();
+      setPlayhead(video.currentTime);
+    });
+    video.addEventListener('ended', () => {
+      vwrap.classList.remove('is-playing');
+      stopTick();
+      setPlayhead(video.currentTime);
+    });
+    video.addEventListener('timeupdate', () => {
+      if (!rafId) setPlayhead(video.currentTime);
+    });
+    video.addEventListener('seeked', () => setPlayhead(video.currentTime));
+
+    const timeFromClientX = (clientX) => {
+      const rect = scrubber.getBoundingClientRect();
+      const ratio = rect.width > 0 ? Math.max(0, Math.min(1, (clientX - rect.left) / rect.width)) : 0;
+      return { ratio, time: ratio * data.duration };
+    };
+
+    if (scrubber) {
+      const showTip = (clientX) => {
+        const { ratio, time } = timeFromClientX(clientX);
+        const s = data.shots[findShotIdx(data, time)];
+        tip.textContent = `${time.toFixed(1)}s · #${s.n} ${s.size} ${s.loc}`;
+        tip.style.left = `${Math.max(10, Math.min(90, ratio * 100)).toFixed(2)}%`;
+        tip.hidden = false;
+      };
+
+      scrubber.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        scrubbing = true;
+        scrubber.setPointerCapture?.(e.pointerId);
+        const { time } = timeFromClientX(e.clientX);
+        video.currentTime = time;
+        setPlayhead(time);
+        showTip(e.clientX);
+      });
+      scrubber.addEventListener('pointermove', (e) => {
+        showTip(e.clientX);
+        if (scrubbing) {
+          const { time } = timeFromClientX(e.clientX);
+          video.currentTime = time;
+          setPlayhead(time);
+        }
+      });
+      const endScrub = () => {
+        scrubbing = false;
+      };
+      scrubber.addEventListener('pointerup', endScrub);
+      scrubber.addEventListener('pointercancel', endScrub);
+      scrubber.addEventListener('pointerleave', () => {
+        if (!scrubbing) tip.hidden = true;
+      });
+      scrubber.addEventListener('keydown', (e) => {
+        const step = e.shiftKey ? 1.0 : 0.25;
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          video.currentTime = Math.min(data.duration, video.currentTime + step);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          video.currentTime = Math.max(0, video.currentTime - step);
+        }
+      });
+    } else {
+      bands.forEach((b) => {
+        b.addEventListener('click', () => {
+          const s = data.shots[Number(b.dataset.seg)];
+          if (s) video.currentTime = Math.max(0, s.start + 0.01);
+        });
+      });
+    }
+
+    pipToggle?.addEventListener('click', () => {
+      pipHidden = !pipHidden;
+      pip?.classList.toggle('is-hidden', pipHidden);
+      pipToggle.textContent = pipHidden ? 'Show Ref' : 'Ref';
+    });
+
+    root.querySelector('[data-pip-zoom]')?.addEventListener('click', () => {
+      openLightbox(data.portrait.src, `${data.portrait.name} reference portrait (web display copy)`);
+    });
+
+    setPlayhead(0);
+
+    return {
+      video,
+      getActiveShot: () => activeIdx,
+      seekToTime: (t) => {
+        const target = Math.max(0, Math.min(data.duration, t));
+        if (video.readyState >= 1) video.currentTime = target;
+        else video.addEventListener('loadedmetadata', () => { video.currentTime = target; }, { once: true });
+        setPlayhead(target);
+      },
+      seekToShot: (idx) => {
+        const s = data.shots[idx];
+        if (s) {
+          video.currentTime = Math.max(0, s.start + 0.01);
+          setPlayhead(s.start + 0.01);
+        }
+      },
+      destroy: stopTick,
+    };
+  };
+
+  // ==== Centered Full-Screen Studio Modal ====
+  const modalBackdrop = document.createElement('div');
+  modalBackdrop.className = 'ye-modal-backdrop';
+  modalBackdrop.setAttribute('role', 'dialog');
+  modalBackdrop.setAttribute('aria-modal', 'true');
+  modalBackdrop.hidden = true;
+  modalBackdrop.innerHTML = `
+    <div class="ye-modal">
+      <div class="ye-modal-head">
+        <div class="ye-modal-title-wrap" data-md-head></div>
+        <button type="button" class="ye-modal-close" data-md-close aria-label="Close studio view">×</button>
+      </div>
+      <div class="ye-modal-grid">
+        <div class="ye-modal-left" data-md-left></div>
+        <div class="ye-modal-right">
+          <div class="ye-tabs" role="tablist" data-md-tabs></div>
+          <div class="ye-modal-body" data-md-body></div>
+        </div>
       </div>
     </div>
   `;
-  document.body.appendChild(backdrop);
+  document.body.appendChild(modalBackdrop);
 
-  const drawerState = {
+  const modalState = {
     runId: null,
     tab: 'shots',
     promptKey: null,
-    activeCard: null,
     copied: false,
+    sourceCard: null,
+    playerApi: null,
   };
 
-  const closeDrawer = () => {
-    backdrop.hidden = true;
+  const closeModal = () => {
+    if (modalState.playerApi) {
+      const t = modalState.playerApi.video.currentTime || 0;
+      modalState.playerApi.video.pause();
+      modalState.playerApi.destroy();
+      modalState.sourceCard?.seekToTime(t);
+      modalState.playerApi = null;
+    }
+    modalBackdrop.hidden = true;
     document.body.style.overflow = '';
   };
 
-  backdrop.addEventListener('click', (e) => {
-    if (e.target === backdrop) closeDrawer();
+  modalBackdrop.addEventListener('click', (e) => {
+    if (e.target === modalBackdrop) closeModal();
   });
-  backdrop.querySelector('[data-dr-close]').addEventListener('click', closeDrawer);
+  modalBackdrop.querySelector('[data-md-close]').addEventListener('click', closeModal);
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (!lb.hidden) closeLightbox();
-      else if (!backdrop.hidden) closeDrawer();
+      else if (!modalBackdrop.hidden) closeModal();
     }
   });
 
@@ -123,17 +356,25 @@
     return [];
   };
 
-  const renderDrawer = () => {
-    const data = runs[drawerState.runId];
-    if (!data) return;
-
-    const prompts = resolvePrompts(data);
-    if (!drawerState.promptKey && prompts.length) {
-      drawerState.promptKey = (prompts.find((p) => p.selected) || prompts[0]).key;
+  const updateModalActiveNote = (data, idx) => {
+    const noteEl = modalBackdrop.querySelector('[data-md-active-note]');
+    const s = data.shots[idx];
+    if (noteEl && s) {
+      noteEl.innerHTML = `<div><strong>#${s.n} ${esc(s.size)} · ${esc(s.loc)}</strong> <span style="color:var(--as-muted);font-family:var(--as-font-mono);font-size:0.74rem;">${s.start.toFixed(2)}–${s.end.toFixed(2)}s</span></div>
+        <div class="ye-modal-active-meta">${esc(s.outfit)} · ${esc(s.motion)} — ${esc(s.note)}</div>`;
     }
+    modalBackdrop.querySelectorAll('[data-md-shot]').forEach((btn) => {
+      btn.classList.toggle('is-active', Number(btn.dataset.mdShot) === idx);
+    });
+  };
 
-    backdrop.querySelector('[data-dr-title]').textContent = `${data.id} Inspector · ${data.title}`;
-    backdrop.querySelector('[data-dr-sub]').textContent = `${data.level} ${data.levelLabel} · ${data.variant} · ${data.portrait?.name || ''} · ${data.aspect} · ${data.duration.toFixed(2)}s`;
+  const renderModalTabs = () => {
+    const data = runs[modalState.runId];
+    if (!data) return;
+    const prompts = resolvePrompts(data);
+    if (!modalState.promptKey && prompts.length) {
+      modalState.promptKey = (prompts.find((p) => p.selected) || prompts[0]).key;
+    }
 
     const tabs = [
       { k: 'shots', l: `Shots (${data.shots.length})` },
@@ -143,27 +384,27 @@
       { k: 'meta', l: 'Meta' },
     ];
 
-    const tabsEl = backdrop.querySelector('[data-dr-tabs]');
+    const tabsEl = modalBackdrop.querySelector('[data-md-tabs]');
     tabsEl.innerHTML = tabs
-      .map((t) => `<button type="button" role="tab" aria-selected="${drawerState.tab === t.k}" class="ye-tab ${drawerState.tab === t.k ? 'is-active' : ''}" data-tab="${t.k}">${esc(t.l)}</button>`)
+      .map((t) => `<button type="button" role="tab" aria-selected="${modalState.tab === t.k}" class="ye-tab ${modalState.tab === t.k ? 'is-active' : ''}" data-tab="${t.k}">${esc(t.l)}</button>`)
       .join('');
     tabsEl.querySelectorAll('[data-tab]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        drawerState.tab = btn.dataset.tab;
-        renderDrawer();
+        modalState.tab = btn.dataset.tab;
+        renderModalTabs();
       });
     });
 
-    const bodyEl = backdrop.querySelector('[data-dr-body]');
-    const currentIdx = drawerState.activeCard?.getActiveShot() ?? 0;
+    const bodyEl = modalBackdrop.querySelector('[data-md-body]');
+    const currentIdx = modalState.playerApi?.getActiveShot() ?? 0;
 
-    if (drawerState.tab === 'shots') {
+    if (modalState.tab === 'shots') {
       bodyEl.innerHTML = `
         <div class="ye-shot-list">
           ${data.shots
             .map(
               (s, idx) => `
-              <button type="button" class="ye-shot-row ${idx === currentIdx ? 'is-active' : ''}" data-dr-shot="${idx}">
+              <button type="button" class="ye-shot-row ${idx === currentIdx ? 'is-active' : ''}" data-md-shot="${idx}">
                 <span class="ye-rail-swatch" style="--ye-seg-color:${segColor(s.pair || idx + 1)}"></span>
                 <span class="ye-rail-time">${s.start.toFixed(2)}–${s.end.toFixed(2)}</span>
                 <span class="ye-rail-size">${esc(s.size)}</span>
@@ -176,14 +417,12 @@
             )
             .join('')}
         </div>`;
-      bodyEl.querySelectorAll('[data-dr-shot]').forEach((btn) => {
+      bodyEl.querySelectorAll('[data-md-shot]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const idx = Number(btn.dataset.drShot);
-          drawerState.activeCard?.seekToShot(idx, true);
-          renderDrawer();
+          modalState.playerApi?.seekToShot(Number(btn.dataset.mdShot));
         });
       });
-    } else if (drawerState.tab === 'audit') {
+    } else if (modalState.tab === 'audit') {
       bodyEl.innerHTML = `
         <div class="ye-audit-list">
           ${data.audit
@@ -197,8 +436,8 @@
             )
             .join('')}
         </div>`;
-    } else if (drawerState.tab === 'prompts') {
-      const activeP = prompts.find((p) => p.key === drawerState.promptKey) || prompts[0];
+    } else if (modalState.tab === 'prompts') {
+      const activeP = prompts.find((p) => p.key === modalState.promptKey) || prompts[0];
       if (!activeP) {
         bodyEl.innerHTML = '<p class="ye-prompt-foot">No prompt text archived for this run.</p>';
         return;
@@ -214,42 +453,42 @@
             <div class="ye-prompt-btns">
               ${prompts
                 .map(
-                  (p) => `<button type="button" class="ye-btn ye-prompt-btn ${p.key === activeP.key ? 'is-active' : ''}" data-dr-prompt="${esc(p.key)}">Variant ${esc(p.key)} · ${esc(p.label)}${p.selected ? ' ✓' : ''}</button>`
+                  (p) => `<button type="button" class="ye-btn ye-prompt-btn ${p.key === activeP.key ? 'is-active' : ''}" data-md-prompt="${esc(p.key)}">Variant ${esc(p.key)} · ${esc(p.label)}${p.selected ? ' ✓' : ''}</button>`
                 )
                 .join('')}
             </div>
-            <button type="button" class="ye-btn" data-dr-copy>${drawerState.copied ? 'Copied!' : 'Copy prompt'}</button>
+            <button type="button" class="ye-btn" data-md-copy>${modalState.copied ? 'Copied!' : 'Copy prompt'}</button>
           </div>
           <pre class="ye-prompt-pre">${esc(activeP.text)}</pre>
           <div class="ye-prompt-foot">${esc(refNote)}</div>
         </div>`;
-      bodyEl.querySelectorAll('[data-dr-prompt]').forEach((btn) => {
+      bodyEl.querySelectorAll('[data-md-prompt]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          drawerState.promptKey = btn.dataset.drPrompt;
-          drawerState.copied = false;
-          renderDrawer();
+          modalState.promptKey = btn.dataset.mdPrompt;
+          modalState.copied = false;
+          renderModalTabs();
         });
       });
-      bodyEl.querySelector('[data-dr-copy]')?.addEventListener('click', async () => {
+      bodyEl.querySelector('[data-md-copy]')?.addEventListener('click', async () => {
         try {
           await navigator.clipboard.writeText(activeP.text);
         } catch {}
-        drawerState.copied = true;
-        renderDrawer();
+        modalState.copied = true;
+        renderModalTabs();
         setTimeout(() => {
-          drawerState.copied = false;
-          if (!backdrop.hidden && drawerState.tab === 'prompts') renderDrawer();
+          modalState.copied = false;
+          if (!modalBackdrop.hidden && modalState.tab === 'prompts') renderModalTabs();
         }, 1400);
       });
-    } else if (drawerState.tab === 'strip') {
+    } else if (modalState.tab === 'strip') {
       bodyEl.innerHTML = data.strip
         ? `<div style="display:flex;flex-direction:column;gap:0.5rem;">
-             <img src="${esc(data.strip)}" alt="2 fps contact strip for ${esc(data.id)}" class="ye-strip-img" data-dr-zoom>
-             <div class="ye-prompt-foot">Click strip to enlarge. ${esc(data.cutMethod || 'Verified via PySceneDetect + 2 fps visual check.')}</div>
+             <img src="${esc(data.strip)}" alt="2 fps contact strip for ${esc(data.id)}" class="ye-strip-img" data-md-zoom>
+             <div class="ye-prompt-foot">Click strip to enlarge. ${esc(data.cutMethod || '')}</div>
            </div>`
         : '<p class="ye-prompt-foot">No contact strip attached yet.</p>';
-      bodyEl.querySelector('[data-dr-zoom]')?.addEventListener('click', () => openLightbox(data.strip, `${data.id} 2 fps contact strip`));
-    } else if (drawerState.tab === 'meta') {
+      bodyEl.querySelector('[data-md-zoom]')?.addEventListener('click', () => openLightbox(data.strip, `${data.id} 2 fps contact strip`));
+    } else if (modalState.tab === 'meta') {
       bodyEl.innerHTML = `
         <dl class="ye-meta-rows">
           <div><dt>Run / Level</dt><dd>${esc(data.id)} · ${esc(data.level)} (${esc(data.levelLabel)})</dd></div>
@@ -265,25 +504,49 @@
     }
   };
 
-  const openDrawer = (runId, tab, cardApi) => {
-    drawerState.runId = runId;
-    drawerState.tab = tab || 'shots';
-    drawerState.promptKey = null;
-    drawerState.copied = false;
-    drawerState.activeCard = cardApi;
-    backdrop.hidden = false;
+  const openModal = (runId, tab, sourceCard) => {
+    const data = runs[runId];
+    if (!data) return;
+
+    const startTime = sourceCard?.video.currentTime || 0;
+    sourceCard?.video.pause();
+
+    modalState.runId = runId;
+    modalState.tab = tab || 'shots';
+    modalState.promptKey = null;
+    modalState.copied = false;
+    modalState.sourceCard = sourceCard;
+
+    modalBackdrop.querySelector('[data-md-head]').innerHTML = `
+      <span class="ye-badge-id">${esc(data.id)}</span>
+      <span class="ye-badge-lvl">${esc(data.level)}</span>
+      <span class="ye-modal-title">${esc(data.title)} — ${esc(data.variant)}</span>
+      <span class="ye-modal-sub">${esc(data.portrait?.name || '')} · ${esc(data.aspect)} · ${data.duration.toFixed(2)}s · n = 1</span>
+    `;
+
+    const leftEl = modalBackdrop.querySelector('[data-md-left]');
+    leftEl.innerHTML = `
+      ${buildPlayerStageHTML(data)}
+      ${buildScrubberHTML(data)}
+      <div class="ye-modal-active-note" data-md-active-note></div>
+      <div class="ye-audio-strip"><strong>Audio:</strong> ${esc(data.audio)}</div>
+    `;
+
+    modalBackdrop.hidden = false;
     document.body.style.overflow = 'hidden';
-    renderDrawer();
+
+    modalState.playerApi?.destroy();
+    modalState.playerApi = wirePlayerUnit(leftEl, data, (idx) => updateModalActiveNote(data, idx));
+    modalState.playerApi.seekToTime(startTime);
+    updateModalActiveNote(data, findShotIdx(data, startTime));
+    renderModalTabs();
   };
 
-  // Mount every V2 card
+  // Mount every inline V2 card
   document.querySelectorAll('.ye-run-card[data-ye-run]').forEach((mount) => {
     const id = mount.dataset.yeRun;
     const data = runs[id];
     if (!data) return;
-
-    let activeIdx = 0;
-    let pipHidden = false;
 
     mount.innerHTML = `
       <div class="ye-card">
@@ -294,45 +557,13 @@
             <span class="ye-head-title">${esc(data.title)}</span>
             <span class="ye-head-sub">· ${esc(data.variant)} · ${esc(data.aspect)} · ${data.duration.toFixed(2)}s · n = 1</span>
           </div>
-          <button type="button" class="ye-btn ye-btn-accent" data-open="shots">Open inspector →</button>
+          <button type="button" class="ye-btn ye-btn-accent" data-open="shots">Full studio view ⤢</button>
         </div>
 
         <div class="ye-stage-grid">
-          <div class="ye-player-col">
-            <div class="ye-video-wrap" data-vwrap>
-              <video controls playsinline preload="metadata" ${data.poster ? `poster="${esc(data.poster)}"` : ''} src="${esc(data.video)}" aria-label="${esc(data.id)} ${esc(data.title)} video"></video>
-
-              ${
-                data.portrait?.src
-                  ? `<div class="ye-pip" data-pip>
-                       <button type="button" class="ye-pip-card" data-pip-zoom title="${esc(data.portrait.name)} — click to enlarge">
-                         <img src="${esc(data.portrait.src)}" alt="Reference portrait of ${esc(data.portrait.name)} (display copy)">
-                         <span class="ye-pip-label">${esc(data.portrait.name)}</span>
-                       </button>
-                       <button type="button" class="ye-pip-toggle" data-pip-toggle title="Hide or show portrait overlay">Ref</button>
-                     </div>`
-                  : ''
-              }
-
-              <div class="ye-shot-hud" data-hud>#1 · ${esc(data.shots[0]?.size || '')} · 0.0s</div>
-            </div>
-
-            <div class="ye-ruler" data-ruler>
-              ${data.shots
-                .map((s, idx) => {
-                  const pct = ((s.end - s.start) / data.duration) * 100;
-                  const warnDot = s.flag === 'warn' ? '<span class="ye-seg-dot ye-flag-warn"></span>' : '';
-                  return `<button type="button" class="ye-ruler-seg ${idx === 0 ? 'is-active' : ''}" data-seg="${idx}" style="width:${pct.toFixed(3)}%;--ye-seg-color:${segColor(s.pair || idx + 1)}" title="#${s.n} ${esc(s.loc)} (${esc(s.size)}) — ${esc(s.note)}">${s.n}${warnDot}</button>`;
-                })
-                .join('')}
-            </div>
-
-            <div class="ye-ruler-meta">
-              <span>0.0s</span>
-              <span>${esc(data.rhythm)}</span>
-              <span>${data.duration.toFixed(1)}s</span>
-            </div>
-
+          <div class="ye-player-col" data-player-host>
+            ${buildPlayerStageHTML(data)}
+            ${buildScrubberHTML(data)}
             <div class="ye-audio-strip"><strong>Audio:</strong> ${esc(data.audio)}</div>
           </div>
 
@@ -365,69 +596,17 @@
       </div>
     `;
 
-    const video = mount.querySelector('video');
-    const vwrap = mount.querySelector('[data-vwrap]');
-    const hud = mount.querySelector('[data-hud]');
-    const pip = mount.querySelector('[data-pip]');
-    const pipToggle = mount.querySelector('[data-pip-toggle]');
-    const segs = Array.from(mount.querySelectorAll('[data-seg]'));
     const railItems = Array.from(mount.querySelectorAll('[data-rail-shot]'));
-
-    const updateActiveUI = (idx) => {
-      activeIdx = idx;
-      const s = data.shots[idx];
-      segs.forEach((el, i) => el.classList.toggle('is-active', i === idx));
+    const playerApi = wirePlayerUnit(mount.querySelector('[data-player-host]'), data, (idx) => {
       railItems.forEach((el, i) => el.classList.toggle('is-active', i === idx));
-      if (s && hud) {
-        hud.textContent = `#${s.n} · ${s.size} · ${s.start.toFixed(1)}s`;
-      }
-      if (!backdrop.hidden && drawerState.runId === id && drawerState.tab === 'shots') {
-        backdrop.querySelectorAll('[data-dr-shot]').forEach((el) => {
-          el.classList.toggle('is-active', Number(el.dataset.drShot) === idx);
-        });
-      }
-    };
-
-    const seekToShot = (idx, autoFocus = false) => {
-      const s = data.shots[idx];
-      if (!s) return;
-      video.currentTime = Math.max(0, s.start + 0.01);
-      updateActiveUI(idx);
-      if (autoFocus && video.paused) {
-        // Keep paused unless user presses play; visual frame updates immediately
-      }
-    };
-
-    const cardApi = {
-      getActiveShot: () => activeIdx,
-      seekToShot,
-    };
-
-    video.addEventListener('play', () => vwrap.classList.add('is-playing'));
-    video.addEventListener('pause', () => vwrap.classList.remove('is-playing'));
-    video.addEventListener('ended', () => vwrap.classList.remove('is-playing'));
-    video.addEventListener('timeupdate', () => {
-      const t = video.currentTime;
-      const found = data.shots.findIndex((s) => t >= s.start && t < s.end);
-      const next = found >= 0 ? found : data.shots.length - 1;
-      if (next !== activeIdx) updateActiveUI(next);
     });
 
-    segs.forEach((el) => el.addEventListener('click', () => seekToShot(Number(el.dataset.seg))));
-    railItems.forEach((el) => el.addEventListener('click', () => seekToShot(Number(el.dataset.railShot))));
-
-    pipToggle?.addEventListener('click', () => {
-      pipHidden = !pipHidden;
-      pip?.classList.toggle('is-hidden', pipHidden);
-      pipToggle.textContent = pipHidden ? 'Show Ref' : 'Ref';
-    });
-
-    mount.querySelector('[data-pip-zoom]')?.addEventListener('click', () => {
-      openLightbox(data.portrait.src, `${data.portrait.name} reference portrait (web display copy)`);
+    railItems.forEach((el) => {
+      el.addEventListener('click', () => playerApi.seekToShot(Number(el.dataset.railShot)));
     });
 
     mount.querySelectorAll('[data-open]').forEach((btn) => {
-      btn.addEventListener('click', () => openDrawer(id, btn.dataset.open, cardApi));
+      btn.addEventListener('click', () => openModal(id, btn.dataset.open, playerApi));
     });
   });
 })();

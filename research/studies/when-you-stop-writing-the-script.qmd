@@ -25,7 +25,7 @@ include-in-header:
   <div><span class="study-meta-label">Platform</span><span class="study-meta-val">eachlabs.ai <em>(free credits)</em></span></div>
   <div><span class="study-meta-label">Video generator</span><span class="study-meta-val">HappyWan <em>(<code>TBD</code>)</em></span></div>
   <div><span class="study-meta-label">Evaluation</span><span class="study-meta-val">Gemini Helium + human review</span></div>
-  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Draft in progress · Rev 0.20</span></div>
+  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Draft in progress · Rev 0.21</span></div>
 </div>
 <p class="study-disclosure"><strong>Disclosure &amp; funding:</strong> All video generations in this study are run through <strong>eachlabs.ai</strong> using free credits provided courtesy of eachlabs.ai, on <strong>HappyWan</strong> (<code>n = 1</code> per run, without rerolls or cherry-picking). I am not paid to conduct or publish this study. Every observation, opinion, and conclusion here is strictly my own and does not reflect the views of eachlabs.ai or any other company. This draft was co-written with <strong>Gemini Helium</strong>, which also assists with structured evaluation alongside my own human review. This is a non-normative observational study and does not alter the <strong>Auteur Script <code>v0.4.0</code></strong> specification.</p>
 ```
@@ -415,6 +415,7 @@ Triad A asks how much planning variety comes from adding structure alone before 
     "note": "Watermarked web display copy; clean unwatermarked file sent to generator."
   },
   "video": "https://media.taruma.my.id/tests/you-everywhere/R1_B_FIONA%20-%20compressed.mp4",
+  "scrubber": "assets/you-everywhere/r1-scrubber.jpg",
   "strip": "assets/you-everywhere/r1-strip-2fps.jpg",
   "cutMethod": "PySceneDetect 0.7.1 detected 8 integer-second cuts (1, 2, 4, 5, 6, 7, 8, 9s); the 2 fps strip & manual check caught the same-palette #3→#4 cut at 3.000s.",
   "rhythm": "10 × 1.00s even · 5× WS→CU",
@@ -579,14 +580,20 @@ For technical reproducibility without duplicating prompts, frame-extraction comm
 Cut timestamps use a **hybrid workflow** combining automated frame-accurate detection with visual verification:
 
 ```powershell
-# 1. Automated cut list (PySceneDetect 0.7.1 — zero-noise hard cuts in ~1s)
-scenedetect -i "<clip.mp4>" detect-adaptive list-scenes -n -o "<scratch_dir>"
+# 1. Automated cut list (PySceneDetect 0.7.1 — save CSV beside the watched clip)
+$clipDir = "<folder_containing_clip>"
+scenedetect -i "$clipDir\<clip.mp4>" detect-adaptive list-scenes -o $clipDir
 
 # 2. 2 fps contact strip (catches same-palette hard cuts automated detectors can miss)
 $font = "C\:/Windows/Fonts/consola.ttf"
-ffmpeg -y -v error -i "<clip.mp4>" `
+ffmpeg -y -v error -i "$clipDir\<clip.mp4>" `
   -vf "fps=2,scale=340:-2,drawtext=fontfile='${font}':text='%{eif\:trunc(n/2)\:d}.%{eif\:mod(n\,2)*5\:d}s':x=6:y=6:fontsize=17:fontcolor=white:box=1:boxcolor=black@0.78:boxborderw=4,tile=5x4:padding=3:margin=3:color=black" `
   -frames:v 1 -q:v 3 "<strip-2fps.jpg>"
+
+# 3. Borderless 20x1 center-cropped sprite for the interactive filmstrip scrubber (15:1 matches ~695x46px)
+ffmpeg -y -v error -i "$clipDir\<clip.mp4>" `
+  -vf "fps=2,crop=ih*0.75:ih,scale=72:96,tile=20x1:padding=0:margin=0" `
+  -frames:v 1 -q:v 4 "<scrubber-20x1.jpg>"
 ```
 
 On `R1`, both PySceneDetect (`detect-content` and `detect-adaptive`) and raw `ffmpeg` (`gt(scene,0.25)`) returned exact integer-second cuts (`1, 2, 4, 5, 6, 7, 8, 9s`) while missing the same-palette painted-stairs cut at `3.000s`. Pairing PySceneDetect with the `2 fps` contact strip catches both cleanly without adding low-threshold motion noise.
@@ -597,6 +604,7 @@ On `R1`, both PySceneDetect (`detect-content` and `detect-adaptive`) and raw `ff
 
 | Date | Revision | Summary |
 |---|---|---|
+| **2026-12-23** | **Rev 0.21** | Upgraded the V2 Run Card with a borderless `2 fps` **filmstrip playback scrubber** (`r1-scrubber.jpg`, drag/click scrubbing, live playhead, shot color bands, and hover timecode tooltip), replaced the side-over drawer with a **centered full-screen Studio Modal** hosting a synced playable video alongside tabbed inspection, and saved the PySceneDetect `list-scenes` CSV beside the clip. |
 | **2026-12-23** | **Rev 0.20** | Built the reusable V2 **Run Card** (`assets/you-everywhere.css` + `assets/you-everywhere.js`: inline hosted HTML5 `<video>`, corner portrait overlay with auto-fade on play, clickable proportional cut ruler, live-synced shot rail, slide-over drawer, copy-prompt button, and lightbox). Converted `R1` to a single-file inline JSON payload paired with calm essay prose, recorded the `5.33 Mbps` vs. `1.30 Mbps` fidelity check (`SSIM 0.9802`), and documented the hybrid PySceneDetect `0.7.1` + `2 fps` contact-strip workflow in the Appendix. |
 | **2026-12-23** | **Rev 0.19** | Logged completed `R1` (`Variant B`, Coastal Brazil, `FIONA`) in **Manual trials** with watermarked web portrait, tight `2 fps` contact strip, all three proposed variants (`B` selected; `A` and `C` archived for readers), shot-by-shot table, Pass 2 cue-tag audit, AI evaluator note, and human observation on the silent `1.000s` arithmetic grid and hidden intention. Added the 3-variant rule and clean-input/watermarked-display distinction to **Methodology**. |
 | **2026-12-23** | **Rev 0.18** | Reorganized the post-Methodology flow into two sequential phases (**Manual trials** `R1`–`R9` → **Prompt anatomy** → **Compiled trials** `R10`–`R20` → **Discussion** → **Conclusions**), added the `Manual trials` live tracker table and collapsible Quarto callout prompt pattern, moved the locked compiler prompt inline inside **Prompt anatomy**, and simplified the Appendix to reproducibility notes. |
