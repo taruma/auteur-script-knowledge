@@ -40,4 +40,16 @@
   document.querySelectorAll('[data-ye-dissector-pair]').forEach((mount) => {
     YE.mountDissectorPair?.(mount);
   });
+
+  document.querySelectorAll('[data-ye-pool-proof]').forEach((mount) => {
+    YE.mountPoolProof?.(mount);
+  });
+
+  document.querySelectorAll('[data-ye-emotion-strip]').forEach((mount) => {
+    YE.mountEmotionStrip?.(mount);
+  });
+
+  document.querySelectorAll('[data-ye-aesthetic-board]').forEach((mount) => {
+    YE.mountAestheticBoard?.(mount);
+  });
 })();

@@ -1,0 +1,418 @@
+{
+  "mediaLabel": "Media 3",
+  "pools": {
+    "variants": [
+      {
+        "runId": "R3a",
+        "tabLabel": "Var B · Alpine Lake",
+        "title": "R3a — Every pool item checked on screen",
+        "locationMeta": "5/5 unique settings hit (lake bookends #1 & #8)",
+        "wardrobeMeta": "4/4 outer looks hit · lateral cross-pool drift inside #2, #4, #5",
+        "rolesNote": "8/8 generic shot roles fired in exact listed order with zero merged roles and zero consecutive Wide → Tight pairs.",
+        "summary": [
+          { "label": "Location pool", "value": "5/5 hit", "tone": "hit" },
+          { "label": "Wardrobe outer", "value": "4/4 hit", "tone": "hit" },
+          { "label": "Inner / cross-pool", "value": "Lateral drift", "tone": "drift" },
+          { "label": "Navy tee bleed", "value": "0%", "tone": "clean" }
+        ],
+        "locations": [
+          {
+            "prompt": "Weathered timber pier jutting across mirror-still turquoise glacial water",
+            "status": "Hit",
+            "shotLabel": "#2 · 1.42–2.54s",
+            "time": 1.95,
+            "img": "assets/you-everywhere/r3a-shot2-pier.jpg",
+            "alt": "R3a Shot 2 weathered timber pier extending into turquoise glacial water",
+            "note": "Exact pier geometry above calm turquoise lake."
+          },
+          {
+            "prompt": "High sunlit meadow carpeted in yellow and purple alpine wildflowers",
+            "status": "Hit",
+            "shotLabel": "#4 · 3.33–4.54s",
+            "time": 3.95,
+            "img": "assets/you-everywhere/r3a-shot4-meadow.jpg",
+            "alt": "R3a Shot 4 sunlit meadow filled with yellow and purple wildflowers",
+            "note": "Both yellow and purple blossoms appear clearly around Rosa."
+          },
+          {
+            "prompt": "Winding gravel ridge trail opening onto jagged snow-dusted peaks",
+            "status": "Hit",
+            "shotLabel": "#6 · 5.50–6.67s",
+            "time": 6.08,
+            "img": "assets/you-everywhere/r3a-shot6-ridge.jpg",
+            "alt": "R3a Shot 6 aerial view of gravel ridge trail above turquoise lake and snow peaks",
+            "note": "Aerial push tracks the gravel ridge; reused at #7 overlook."
+          },
+          {
+            "prompt": "Clear rocky lakeshore where bright shallow ripples catch morning sun",
+            "status": "Hit",
+            "shotLabel": "#3 · 2.54–3.33s",
+            "time": 2.95,
+            "img": "assets/you-everywhere/r3a-shot3-water.jpg",
+            "alt": "R3a Shot 3 close-up of fingertips skimming clear rocky lakeshore ripples",
+            "note": "Crisp submerged stones catching sunlight under fingertips."
+          },
+          {
+            "prompt": "Open wooden footbridge suspended above a sparkling rushing mountain brook",
+            "status": "Hit",
+            "shotLabel": "#5 · 4.54–5.50s",
+            "time": 5.00,
+            "img": "assets/you-everywhere/r3a-shot5-bridge.jpg",
+            "alt": "R3a Shot 5 open wooden footbridge above rushing alpine rapids",
+            "note": "Timber post frames Rosa beside bright whitewater rapids."
+          }
+        ],
+        "wardrobe": [
+          {
+            "prompt": "Coral-pink lightweight zip shell over a bright white ribbed tank",
+            "status": "Lateral drift",
+            "shotLabel": "#2 · 1.42–2.54s",
+            "time": 1.95,
+            "img": "assets/you-everywhere/r3a-shot2-pier.jpg",
+            "alt": "R3a Shot 2 Rosa in coral-pink zip shell and light-wash denim from behind",
+            "note": "Coral shell hits; rear angle hides white tank while borrowing light-wash denim from Wardrobe #2."
+          },
+          {
+            "prompt": "Butter-yellow soft knit cardigan worn solo with light-wash relaxed denim",
+            "status": "Lateral drift",
+            "shotLabel": "#4 · 3.33–4.54s",
+            "time": 3.95,
+            "img": "assets/you-everywhere/r3a-shot4-meadow.jpg",
+            "alt": "R3a Shot 4 Rosa in butter-yellow cardigan with an added matching yellow tank",
+            "note": "Added an unrequested matching yellow tank underneath instead of wearing the cardigan solo."
+          },
+          {
+            "prompt": "Warm olive cropped canvas vest layered over a crisp striped linen shirt",
+            "status": "Lateral drift",
+            "shotLabel": "#5 · 4.54–5.50s",
+            "time": 5.00,
+            "img": "assets/you-everywhere/r3a-shot5-bridge.jpg",
+            "alt": "R3a Shot 5 Rosa in olive cropped vest, striped crewneck tee, and light-wash denim",
+            "note": "Woven linen shirt became a striped crewneck tee; light-wash denim carries over again at the waist."
+          },
+          {
+            "prompt": "Soft lilac overshirt knotted lightly at the waist over cream cotton shorts",
+            "status": "Clean",
+            "shotLabel": "#7 · 6.67–8.00s",
+            "time": 7.50,
+            "img": "assets/you-everywhere/r3a-shot7-spin.jpg",
+            "alt": "R3a Shot 7 Rosa mid-spin in knotted lilac overshirt, cream tank, and cream shorts",
+            "note": "Exact match — knotted lilac overshirt over cream base and shorts stays intact through the spin."
+          }
+        ]
+      },
+      {
+        "runId": "R3b",
+        "tabLabel": "Var C · Botanical Dome",
+        "title": "R3b — Every pool item checked on screen",
+        "locationMeta": "4/5 unique settings hit · lush canopy tunnel omitted completely",
+        "wardrobeMeta": "4/4 outer looks hit · cross-pool knit blend in #4 & recurring pale trousers",
+        "rolesNote": "8/8 generic shot roles fired in exact listed order with zero merged roles and zero consecutive Wide → Tight pairs.",
+        "summary": [
+          { "label": "Location pool", "value": "4/5 hit", "tone": "drift" },
+          { "label": "Wardrobe outer", "value": "4/4 hit", "tone": "hit" },
+          { "label": "Inner / cross-pool", "value": "Cross-pool blend", "tone": "drift" },
+          { "label": "Navy tee bleed", "value": "0%", "tone": "clean" }
+        ],
+        "locations": [
+          {
+            "prompt": "Curved iron spiral walkway curving high beneath glowing glass conservatory arches",
+            "status": "Hit · revisited",
+            "shotLabel": "#2 · 1.63–2.63s",
+            "time": 2.10,
+            "img": "assets/you-everywhere/r3b-shot2-walkway.jpg",
+            "alt": "R3b Shot 2 curved iron walkway under blue-hour glass arches",
+            "note": "Lands cleanly at #2, then reappears empty from overhead at #6."
+          },
+          {
+            "prompt": "Mirror-dark lily pond dusted with floating warm golden light orbs",
+            "status": "Hit",
+            "shotLabel": "#7 · 7.04–8.42s",
+            "time": 7.85,
+            "img": "assets/you-everywhere/r3b-shot7-pond.jpg",
+            "alt": "R3b Shot 7 dark lily pond with warm golden orb reflections",
+            "note": "Dark water & golden orbs frame #7 and dissolve into #8 bokeh."
+          },
+          {
+            "prompt": "Lush canopy tunnel lined with softly shimmering emerald and cyan ferns",
+            "status": "Omitted",
+            "missingLabel": "Omitted — never shown as a tunnel",
+            "note": "Fern foliage appears as a macro insert (#3) and hall edges (#1/#6), never as a distinct tunnel walkthrough."
+          },
+          {
+            "prompt": "Tall glass-paned alcove filled with drifting luminous pollen motes",
+            "status": "Hit",
+            "shotLabel": "#4 · 3.46–4.79s",
+            "time": 4.20,
+            "img": "assets/you-everywhere/r3b-shot4-alcove.jpg",
+            "alt": "R3b Shot 4 Rosa inside glass-paned conservatory alcove with floating golden motes",
+            "note": "Glass panes and glowing motes land exactly as written."
+          },
+          {
+            "prompt": "Quiet mossy stone bridge arching above mist-lit night-blooming orchids",
+            "status": "Hit · minimal moss",
+            "shotLabel": "#5 · 4.79–5.75s",
+            "time": 5.25,
+            "img": "assets/you-everywhere/r3b-shot5-bridge.jpg",
+            "alt": "R3b Shot 5 stone-pier and iron-rail bridge above mist-lit white orchids",
+            "note": "Orchids and stone piers hit cleanly; iron rails replace an arched span with minimal moss."
+          }
+        ],
+        "wardrobe": [
+          {
+            "prompt": "Crisp cream satin bomber jacket over a warm peach silk camisole",
+            "status": "Cross-pool blend",
+            "shotLabel": "#4 · 3.46–4.79s",
+            "time": 4.20,
+            "img": "assets/you-everywhere/r3b-shot4-alcove.jpg",
+            "alt": "R3b Shot 4 Rosa in matte cream collared jacket and peach ribbed knit",
+            "note": "Satin bomber drifted to matte collared jacket; peach silk camisole borrowed the ribbed knit from Wardrobe #3."
+          },
+          {
+            "prompt": "Emerald-green textured corduroy overshirt with wide stone-white linen pants",
+            "status": "Clean",
+            "shotLabel": "#2 · 1.63–2.63s",
+            "time": 2.10,
+            "img": "assets/you-everywhere/r3b-shot2-walkway.jpg",
+            "alt": "R3b Shot 2 Rosa from rear-3/4 in emerald overshirt and wide stone-white linen pants",
+            "note": "Exact color and wide-leg silhouette match."
+          },
+          {
+            "prompt": "Soft apricot ribbed mock-neck knit worn solo with tailored beige trousers",
+            "status": "Collar drift",
+            "shotLabel": "#7 · 7.04–8.42s",
+            "time": 7.85,
+            "img": "assets/you-everywhere/r3b-shot7-pond.jpg",
+            "alt": "R3b Shot 7 Rosa in apricot ribbed crewneck knit and tailored beige trousers",
+            "note": "Knit texture & beige trousers hit; mock-neck dropped to a standard crewneck."
+          },
+          {
+            "prompt": "Dusty-rose airy trench coat flowing open over a white pleated blouse",
+            "status": "Color drift",
+            "shotLabel": "#5 · 4.79–5.75s",
+            "time": 5.25,
+            "img": "assets/you-everywhere/r3b-shot5-bridge.jpg",
+            "alt": "R3b Shot 5 Rosa in brighter rose-pink open coat over white blouse and pale trousers",
+            "note": "Silhouette & white blouse hit, yet dusty-rose shifted brighter pastel pink; pale pants recur again."
+          }
+        ]
+      }
+    ]
+  },
+  "emotion": {
+    "variants": [
+      {
+        "runId": "R3a",
+        "tabLabel": "Var B · Alpine Lake",
+        "duration": 10.04,
+        "noFaceSummary": "No face: 6.54s (65%) · 0.00–3.33, 5.50–6.67, 8.00–10.04s",
+        "chainMeta": "3/8 shots show Rosa's face (3.50s / 35%) · Step 5 outsourced to empty lake",
+        "visibility": [
+          { "n": 1, "start": 0.00, "end": 1.42, "kind": "empty", "note": "Empty lake & peaks — sets calm awe via scale and reflection, not facial acting." },
+          { "n": 2, "start": 1.42, "end": 2.54, "kind": "rear", "note": "Rear view on pier — body posture (outstretched arms) carries exhilaration without showing her face." },
+          { "n": 3, "start": 2.54, "end": 3.33, "kind": "hand", "note": "Fingertips skimming water — tactile curiosity conveyed purely through touch & ripple sound." },
+          { "n": 4, "start": 3.33, "end": 4.54, "kind": "face", "note": "First readable face — bright upward meadow gaze carries sparkling wonder clearly." },
+          { "n": 5, "start": 4.54, "end": 5.50, "kind": "face", "note": "Soft grin looking down at rapids — reads more like fresh curiosity (arrives after #4)." },
+          { "n": 6, "start": 5.50, "end": 6.67, "kind": "empty", "note": "Empty aerial ridge flyover — kinetic drone lift conveys freedom & momentum without a cast member." },
+          { "n": 7, "start": 6.67, "end": 8.00, "kind": "face", "note": "Full-teeth mid-spin laugh — peak happiness reinforced by audible laughter (~6.x s)." },
+          { "n": 8, "start": 8.00, "end": 10.04, "kind": "empty", "note": "Empty lake vista (exact #1 repeat) — holds peaceful bliss entirely through stillness & score." }
+        ],
+        "steps": [
+          {
+            "target": "fresh curiosity",
+            "status": "Flipped late",
+            "shotLabel": "#5 · 4.54s",
+            "time": 5.00,
+            "vis": "face",
+            "visTag": "Face visible",
+            "img": "assets/you-everywhere/r3a-shot5-bridge.jpg",
+            "alt": "R3a Shot 5 Rosa smiling softly over a wooden bridge toward rushing water",
+            "note": "Soft bridge grin lands after #4's bigger meadow wonder."
+          },
+          {
+            "target": "crisp exhilaration",
+            "status": "Early · rear",
+            "shotLabel": "#2 · 1.42s",
+            "time": 1.95,
+            "vis": "rear",
+            "visTag": "Rear only",
+            "img": "assets/you-everywhere/r3a-shot2-pier.jpg",
+            "alt": "R3a Shot 2 Rosa from behind facing the open glacial lake on a pier",
+            "note": "Posture & vast sky carry excitement before any face appears."
+          },
+          {
+            "target": "sparkling wonder",
+            "status": "Realized",
+            "shotLabel": "#4 · 3.33s",
+            "time": 3.95,
+            "vis": "face",
+            "visTag": "Face visible",
+            "img": "assets/you-everywhere/r3a-shot4-meadow.jpg",
+            "alt": "R3a Shot 4 Rosa looking upward happily in a wildflower meadow",
+            "note": "Bright sunlit upward gaze delivers the first readable wonder."
+          },
+          {
+            "target": "carefree laughter",
+            "status": "Realized · leak",
+            "shotLabel": "#7 · 6.67s",
+            "time": 7.50,
+            "vis": "face",
+            "visTag": "Face visible",
+            "img": "assets/you-everywhere/r3a-shot7-spin.jpg",
+            "alt": "R3a Shot 7 Rosa laughing mid-spin with hair flying against snow peaks",
+            "note": "Full-teeth spin paired with human-verified laughter (~6.x s)."
+          },
+          {
+            "target": "bright peaceful bliss",
+            "status": "Scenery only",
+            "shotLabel": "#8 · 8.00s",
+            "time": 9.00,
+            "vis": "empty",
+            "visTag": "No cast",
+            "img": "assets/you-everywhere/r3a-shot8-lake.jpg",
+            "alt": "R3a Shot 8 empty calm turquoise lake reflecting snow peaks",
+            "note": "Outsourced entirely to the empty #1 lake angle; no serene face."
+          }
+        ]
+      },
+      {
+        "runId": "R3b",
+        "tabLabel": "Var C · Botanical Dome",
+        "duration": 10.04,
+        "noFaceSummary": "No face: 6.37s (63%) · 0.00–3.46, 5.75–7.04, 8.42–10.04s",
+        "chainMeta": "3/8 shots show Rosa's face (3.67s / 37%) · Step 5 outsourced to abstract bokeh",
+        "visibility": [
+          { "n": 1, "start": 0.00, "end": 1.63, "kind": "empty", "note": "Empty glass conservatory — indigo sky, warm lanterns & mist create quiet awe before Rosa enters." },
+          { "n": 2, "start": 1.63, "end": 2.63, "kind": "rear", "note": "Rear-3/4 silhouette on iron walkway — upright stillness & small scale convey hushed intrigue." },
+          { "n": 3, "start": 2.63, "end": 3.46, "kind": "hand", "note": "Macro fingertip touching fern — cyan light blooming outward acts as an emotional spark with no face." },
+          { "n": 4, "start": 3.46, "end": 4.79, "kind": "face", "note": "First readable face — eyes widen, lips part (paired with soft 'haah' ~4.x s) into rising smile." },
+          { "n": 5, "start": 4.79, "end": 5.75, "kind": "face", "note": "Distant medium-wide upward gaze framed by ferns & glowing orchids." },
+          { "n": 6, "start": 5.75, "end": 7.04, "kind": "empty", "note": "Empty high crane over S-curved walkway — wonder expands back out into architectural scale." },
+          { "n": 7, "start": 7.04, "end": 8.42, "kind": "face", "note": "Radiant 180° spin smile over dark mirror lily pond; face stays clear & grounded." },
+          { "n": 8, "start": 8.42, "end": 10.04, "kind": "empty", "note": "Abstract amber & cyan bokeh — serenity handed entirely to light, color, and harp/cello resolve." }
+        ],
+        "steps": [
+          {
+            "target": "hushed intrigue",
+            "status": "Realized · rear",
+            "shotLabel": "#2 · 1.63s",
+            "time": 2.10,
+            "vis": "rear",
+            "visTag": "Rear-3/4",
+            "img": "assets/you-everywhere/r3b-shot2-walkway.jpg",
+            "alt": "R3b Shot 2 Rosa walking slowly along the curved iron walkway in rear-3/4 view",
+            "note": "Small scale & slow upright walk set quiet curiosity."
+          },
+          {
+            "target": "wide-eyed disbelief",
+            "status": "Realized · leak",
+            "shotLabel": "#4 · 3.46s",
+            "time": 4.20,
+            "vis": "face",
+            "visTag": "Face visible",
+            "img": "assets/you-everywhere/r3b-shot4-alcove.jpg",
+            "alt": "R3b Shot 4 close-up of Rosa with parted lips looking up in awe",
+            "note": "Parted-lips wonder triggered the soft 'haah' sigh (~4.x s)."
+          },
+          {
+            "target": "enchanted wonder",
+            "status": "Realized · hand",
+            "shotLabel": "#3 · 2.63s",
+            "time": 3.00,
+            "vis": "hand",
+            "visTag": "Hand only",
+            "img": "assets/you-everywhere/r3b-shot3-fern.jpg",
+            "alt": "R3b Shot 3 fingertip touching a fern as cyan bioluminescence glows outward",
+            "note": "Bioluminescent ripple carries magic without needing a face."
+          },
+          {
+            "target": "warm delighted smile",
+            "status": "Realized",
+            "shotLabel": "#7 · 7.04s",
+            "time": 7.85,
+            "vis": "face",
+            "visTag": "Face visible",
+            "img": "assets/you-everywhere/r3b-shot7-pond.jpg",
+            "alt": "R3b Shot 7 Rosa smiling warmly mid-spin above a dark lily pond",
+            "note": "Delighted smile lands cleanly across the 180° pond spin."
+          },
+          {
+            "target": "serene glowing happiness",
+            "status": "Scenery only",
+            "shotLabel": "#8 · 8.42s",
+            "time": 9.20,
+            "vis": "empty",
+            "visTag": "No cast",
+            "img": "assets/you-everywhere/r3b-shot8-bokeh.jpg",
+            "alt": "R3b Shot 8 abstract warm amber and cyan bokeh lights over dark water",
+            "note": "Dissolves straight to light orbs; no calm closing expression."
+          }
+        ]
+      }
+    ]
+  },
+  "aesthetic": {
+    "labelA": "Var B",
+    "labelB": "Var C",
+    "subtitle": "Pass 2 qualitative check per key — highlighting where wording itself triggered vocal leaks",
+    "keys": [
+      {
+        "key": "Mood",
+        "aStatus": "Realized",
+        "aNote": "Buoyant, sunlit alpine energy throughout.",
+        "bStatus": "Realized",
+        "bNote": "Hushed-to-luminous, magical conservatory wonder."
+      },
+      {
+        "key": "Color & Light",
+        "aStatus": "Realized",
+        "aNote": "Turquoise meltwater, snow ridges, vivid wildflowers.",
+        "bStatus": "Realized",
+        "bNote": "Indigo glass, amber lanterns, cyan mist (coat brighter pink in #5)."
+      },
+      {
+        "key": "Optics & Texture",
+        "aStatus": "Realized",
+        "aNote": "Crisp daylight digital clarity; drone lift vs. locked bookends.",
+        "bStatus": "Realized",
+        "bNote": "Anamorphic glow & velvety bokeh (floor reflections muted in #6)."
+      },
+      {
+        "key": "Framing",
+        "aStatus": "Caveat",
+        "aNote": "Clean peaks/petals/posts; 46% empty B-roll, brief #7 hair starburst (7.00s).",
+        "bStatus": "Caveat",
+        "bNote": "Clean ironwork/leaves/CU; 45% empty B-roll, minimal moss, #7 pond-edge crop."
+      },
+      {
+        "key": "Shot Count",
+        "aStatus": "Realized",
+        "aNote": "8 shots / 7 hard cuts (exact 24 fps match).",
+        "bStatus": "Realized",
+        "bNote": "8 shots / 7 hard cuts (Cut 1 caught at scene >= 0.12)."
+      },
+      {
+        "key": "Pacing",
+        "aStatus": "Realized",
+        "aNote": "1.42s → 0.79s min → 2.04s exhale.",
+        "bStatus": "Realized",
+        "bNote": "1.63s → 0.83s min → 1.63s exhale."
+      },
+      {
+        "key": "Audio",
+        "highlight": true,
+        "aStatus": "Drifted",
+        "aNote": "Piano/strings, stream & wind landed; pier creak/steps faint. Laughter ~6.x s (#7) followed 'laughing out loud' vs. an Audio ban omitting laughter.",
+        "bStatus": "Violated",
+        "bNote": "Harp, cello, droplets & echo landed; mist hum blended. Soft 'haah' ~4.x s (#4) broke the explicit zero-sigh/gasp rule."
+      },
+      {
+        "key": "Optional V.O.",
+        "aStatus": "Realized",
+        "aNote": "Zero spoken dialogue or voiceover.",
+        "bStatus": "Realized",
+        "bNote": "Zero spoken dialogue or voiceover."
+      }
+    ]
+  }
+}

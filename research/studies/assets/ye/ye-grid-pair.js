@@ -38,6 +38,30 @@
     let miniVidA = null;
     let miniVidB = null;
     let miniRaf = null;
+    let lastMiniSyncMs = 0;
+
+    const mirrorMiniTime = (vid, targetT, force = false) => {
+      if (!vid || vid.readyState < 1) return;
+      const dur = Number.isFinite(vid.duration) && vid.duration > 0 ? vid.duration : total;
+      const clamped = Math.max(0, Math.min(dur, targetT));
+      if (!force && vid.seeking) return;
+      if (!force && Math.abs((vid.currentTime || 0) - clamped) < 0.09) return;
+      try { vid.currentTime = clamped; } catch {}
+    };
+
+    const syncOpenMiniVideos = (t, force = false) => {
+      if (!previewOpen) return;
+      const now = performance.now();
+      if (!force && now - lastMiniSyncMs < 95) return;
+      lastMiniSyncMs = now;
+      if (activeView === 'compare') {
+        mirrorMiniTime(miniVidA, Math.min(dataA.duration, t), force);
+        mirrorMiniTime(miniVidB, Math.min(dataB.duration, t), force);
+      } else {
+        const d = dataFor(activeView);
+        mirrorMiniTime(miniVidSingle, Math.min(d.duration, t), force);
+      }
+    };
 
     const fmtRange = (s) => `${YE.fmtDur(s.start).replace(/s$/, '')}–${YE.fmtDur(s.end)}`;
     const dataFor = (sk) => (sk === 'b' ? dataB : dataA);
@@ -355,8 +379,12 @@
         YE.allVideos.add(miniVidA);
         YE.allVideos.add(miniVidB);
         if (activeTime > 0) {
-          miniVidA.addEventListener('loadedmetadata', () => { if (miniVidA) miniVidA.currentTime = Math.min(dataA.duration, activeTime); }, { once: true });
-          miniVidB.addEventListener('loadedmetadata', () => { if (miniVidB) miniVidB.currentTime = Math.min(dataB.duration, activeTime); }, { once: true });
+          const seekA = () => mirrorMiniTime(miniVidA, Math.min(dataA.duration, activeTime), true);
+          const seekB = () => mirrorMiniTime(miniVidB, Math.min(dataB.duration, activeTime), true);
+          if (miniVidA.readyState >= 1) seekA();
+          else miniVidA.addEventListener('loadedmetadata', seekA, { once: true });
+          if (miniVidB.readyState >= 1) seekB();
+          else miniVidB.addEventListener('loadedmetadata', seekB, { once: true });
         }
         const onExtPause = () => { if (isPlaying && (miniVidA?.paused || miniVidB?.paused)) { isPlaying = false; stopMiniTick(); miniVidA?.pause(); miniVidB?.pause(); updateHead(); } };
         miniVidA.addEventListener('pause', onExtPause);
@@ -395,7 +423,9 @@
         YE.allVideos.add(miniVidSingle);
         miniVidSingle.muted = miniAudio === 'mute';
         if (activeTime > 0) {
-          miniVidSingle.addEventListener('loadedmetadata', () => { if (miniVidSingle) miniVidSingle.currentTime = Math.min(d.duration, activeTime); }, { once: true });
+          const seekS = () => mirrorMiniTime(miniVidSingle, Math.min(d.duration, activeTime), true);
+          if (miniVidSingle.readyState >= 1) seekS();
+          else miniVidSingle.addEventListener('loadedmetadata', seekS, { once: true });
         }
         miniVidSingle.addEventListener('click', toggleMiniPlayback);
         monitorEl.querySelector('[data-gm-center]')?.addEventListener('click', toggleMiniPlayback);
@@ -508,7 +538,7 @@
       });
     };
 
-    const syncPlayhead = (t, shotIdx, playing) => {
+    const syncPlayhead = (t, shotIdx, playing, fromExternal = false) => {
       activeTime = t;
       isPlaying = playing;
       const pct = total > 0 ? Math.max(0, Math.min(100, (t / total) * 100)) : 0;
@@ -516,6 +546,13 @@
       if (ph) {
         ph.style.left = `${pct.toFixed(3)}%`;
         ph.classList.toggle('is-visible', t > 0.01 || playing);
+      }
+      if (fromExternal && previewOpen) {
+        // Keep timeline mini-video frame-synced (silently muted/paused) while Media owns playback & audio.
+        if (miniVidSingle && !miniVidSingle.paused) miniVidSingle.pause();
+        if (miniVidA && !miniVidA.paused) miniVidA.pause();
+        if (miniVidB && !miniVidB.paused) miniVidB.pause();
+        syncOpenMiniVideos(t, !playing);
       }
       updatePlayBtnUI(playing);
       if (shotIdx !== activeShotIdx) {
@@ -581,6 +618,7 @@
           activeShotIdx = loc?.shotIndices?.[0] ?? 0;
           activeTime = loc ? loc.start + 0.01 : 0;
           activeFocus = { kind: 'place', seed: sk, idx };
+          syncOpenMiniVideos(activeTime, true);
           syncPlayhead(activeTime, activeShotIdx, isPlaying);
           updateSelection();
           renderDetail();
@@ -604,6 +642,7 @@
           const m = (tlFor(sk).cutMarkers || [])[idx];
           activeTime = m ? m.time + 0.01 : 0;
           activeFocus = { kind: 'cut', seed: sk, idx };
+          syncOpenMiniVideos(activeTime, true);
           syncPlayhead(activeTime, YE.findShotIdx(dataFor(sk), activeTime), isPlaying);
           updateSelection();
           renderDetail();
@@ -636,7 +675,7 @@
     // Listen to Media 2 Compare sync playback
     if (!YE.gridTimeListeners.has(pairKey)) YE.gridTimeListeners.set(pairKey, new Set());
     YE.gridTimeListeners.get(pairKey).add((t, idxA, playing) => {
-      syncPlayhead(t, activeView === 'b' ? YE.findShotIdx(dataB, t) : idxA, playing);
+      syncPlayhead(t, activeView === 'b' ? YE.findShotIdx(dataB, t) : idxA, playing, true);
     });
 
     // Listen to individual Seed A / Seed B card playback when active
@@ -644,7 +683,7 @@
       const sk = si === 0 ? 'a' : 'b';
       if (!YE.gridTimeListeners.has(sid)) YE.gridTimeListeners.set(sid, new Set());
       YE.gridTimeListeners.get(sid).add((t, shotIdx, playing) => {
-        if (activeView === sk) syncPlayhead(t, shotIdx, playing);
+        if (activeView === sk) syncPlayhead(t, shotIdx, playing, true);
       });
     });
 

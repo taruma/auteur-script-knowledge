@@ -64,7 +64,19 @@
     let activeLens = 'why';
     let revealed = false;
     let activeId = cfg.defaultItem || items[0]?.id || '';
+    let focusMode = true;
+    let hasBrowsed = false;
     const collapsedSet = new Set();
+
+    const applyFocusCollapse = (targetBlockId) => {
+      if (!focusMode) return;
+      collapsedSet.clear();
+      parsedBlocks.forEach((b) => {
+        if (b.id !== targetBlockId) collapsedSet.add(b.id);
+      });
+    };
+    const initialEntry = itemMap.get(activeId) || items[0];
+    if (initialEntry) applyFocusCollapse(initialEntry.blockId);
 
     const bridgeChipClass = (status) => {
       const s = String(status || '').toLowerCase();
@@ -168,9 +180,10 @@
             `;
           }).join('')}
           <div class="ye-dis-prompt-foot">
-            <span>Exact verbatim prompt (${parsedBlocks.length} pillars · ${cues.length} cues). Dotted text marks key phrases.</span>
+            <span data-dis-foot-note>Focus mode: active pillar open · dotted text marks key phrases.</span>
             <div class="ye-dis-foot-actions">
-              <button type="button" class="ye-btn" data-dis-toggle-all>Collapse all</button>
+              <button type="button" class="ye-btn ye-dis-focus-btn is-active" data-dis-focus-toggle aria-pressed="true" title="When Focus mode is on, only the selected pillar stays expanded">Focus mode: On</button>
+              <button type="button" class="ye-btn" data-dis-toggle-all>Expand all</button>
               <button type="button" class="ye-btn" data-dis-copy>${YE.ICON.copy}<span>Copy prompt</span></button>
             </div>
           </div>
@@ -183,6 +196,8 @@
     const lensBtns = Array.from(el.querySelectorAll('[data-dis-lens]'));
     const copyBtn = el.querySelector('[data-dis-copy]');
     const toggleAllBtn = el.querySelector('[data-dis-toggle-all]');
+    const focusToggleBtn = el.querySelector('[data-dis-focus-toggle]');
+    const footNoteEl = el.querySelector('[data-dis-foot-note]');
 
     const syncCollapseDOM = () => {
       parsedBlocks.forEach((b) => {
@@ -192,8 +207,19 @@
         w?.classList.toggle('is-collapsed', isCol);
         btn?.setAttribute('aria-expanded', String(!isCol));
       });
+      el.classList.toggle('is-focus-mode', focusMode);
+      if (focusToggleBtn) {
+        focusToggleBtn.classList.toggle('is-active', focusMode);
+        focusToggleBtn.setAttribute('aria-pressed', String(focusMode));
+        focusToggleBtn.textContent = focusMode ? 'Focus mode: On' : 'Focus mode: Off';
+      }
+      if (footNoteEl) {
+        footNoteEl.textContent = focusMode
+          ? `Focus mode: active pillar open (${parsedBlocks.length} pillars · ${cues.length} cues).`
+          : `All pillars unlocked (${parsedBlocks.length} pillars · ${cues.length} cues). Dotted text marks key phrases.`;
+      }
       if (toggleAllBtn) {
-        toggleAllBtn.textContent = collapsedSet.size === parsedBlocks.length ? 'Expand all' : 'Collapse all';
+        toggleAllBtn.textContent = collapsedSet.size === 0 ? 'Collapse all' : 'Expand all';
       }
     };
 
@@ -222,10 +248,14 @@
       `;
     };
 
-    const renderInspector = () => {
+    const renderInspector = (fromNav = false) => {
       const entry = itemMap.get(activeId) || items[0];
       if (!entry || !inspEl) return;
-      if (collapsedSet.has(entry.blockId)) {
+      if (fromNav) hasBrowsed = true;
+      if (focusMode) {
+        applyFocusCollapse(entry.blockId);
+        syncCollapseDOM();
+      } else if (collapsedSet.has(entry.blockId)) {
         collapsedSet.delete(entry.blockId);
         syncCollapseDOM();
       }
@@ -307,11 +337,12 @@
         : '';
 
       inspEl.innerHTML = `
-        <div class="ye-dis-insp-top">
+        <div class="ye-dis-insp-top${!hasBrowsed ? ' is-browse-cue' : ''}">
           <span class="ye-dis-kicker">${YE.esc(kickerText)}</span>
-          <div class="ye-dis-pager">
+          <div class="ye-dis-pager${!hasBrowsed ? ' is-glow' : ''}" title="Use Previous / Next arrows to step through every pillar and cue">
+            <span class="ye-dis-pager-cue">Browse</span>
             <button type="button" class="ye-dis-pager-btn" data-dis-prev aria-label="Previous note">←</button>
-            <span>${posIdx + 1} / ${items.length}</span>
+            <span class="ye-dis-pager-count">${posIdx + 1} / ${items.length}</span>
             <button type="button" class="ye-dis-pager-btn" data-dis-next aria-label="Next note">→</button>
           </div>
         </div>
@@ -321,26 +352,27 @@
         ${jumpHTML}
         ${cuePillsHTML}
       `;
+      inspEl.classList.toggle('is-browse-ready', !hasBrowsed);
 
       inspEl.querySelectorAll('[data-dis-rev]').forEach((rb) => {
         rb.addEventListener('click', () => {
           revealed = rb.dataset.disRev === '1';
-          renderInspector();
+          renderInspector(true);
         });
       });
       inspEl.querySelectorAll('[data-dis-pill]').forEach((pb) => {
         pb.addEventListener('click', () => {
           activeId = pb.dataset.disPill;
-          renderInspector();
+          renderInspector(true);
         });
       });
       inspEl.querySelector('[data-dis-prev]')?.addEventListener('click', () => {
         activeId = items[(posIdx - 1 + items.length) % items.length].id;
-        renderInspector();
+        renderInspector(true);
       });
       inspEl.querySelector('[data-dis-next]')?.addEventListener('click', () => {
         activeId = items[(posIdx + 1) % items.length].id;
-        renderInspector();
+        renderInspector(true);
       });
       inspEl.querySelector('[data-dis-jump]')?.addEventListener('click', () => {
         document.querySelector(d.jumpTarget)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -350,29 +382,48 @@
     lensBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         activeLens = btn.dataset.disLens;
-        renderInspector();
+        renderInspector(true);
       });
     });
 
     el.querySelectorAll('[data-dis-block]').forEach((btn) => {
       btn.addEventListener('click', () => {
         activeId = btn.dataset.disBlock;
-        renderInspector();
+        renderInspector(true);
       });
     });
 
     el.querySelectorAll('[data-dis-toggle]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const bid = btn.dataset.disToggle;
-        if (collapsedSet.has(bid)) collapsedSet.delete(bid);
-        else collapsedSet.add(bid);
+        if (collapsedSet.has(bid)) {
+          collapsedSet.delete(bid);
+        } else {
+          collapsedSet.add(bid);
+        }
         syncCollapseDOM();
       });
     });
 
+    focusToggleBtn?.addEventListener('click', () => {
+      focusMode = !focusMode;
+      if (focusMode) {
+        const entry = itemMap.get(activeId) || items[0];
+        if (entry) applyFocusCollapse(entry.blockId);
+      } else {
+        collapsedSet.clear();
+      }
+      syncCollapseDOM();
+    });
+
     toggleAllBtn?.addEventListener('click', () => {
-      if (collapsedSet.size === parsedBlocks.length) collapsedSet.clear();
-      else parsedBlocks.forEach((b) => collapsedSet.add(b.id));
+      if (collapsedSet.size === 0) {
+        focusMode = false;
+        parsedBlocks.forEach((b) => collapsedSet.add(b.id));
+      } else {
+        focusMode = false;
+        collapsedSet.clear();
+      }
       syncCollapseDOM();
     });
 
@@ -380,7 +431,7 @@
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         activeId = btn.dataset.disCue;
-        renderInspector();
+        renderInspector(true);
       });
     });
 

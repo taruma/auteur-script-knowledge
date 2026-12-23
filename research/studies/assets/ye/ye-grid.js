@@ -257,6 +257,20 @@
     let miniVideo = null;
     let miniRaf = null;
     let miniMuted = false;
+    let lastMiniSyncMs = 0;
+
+    const mirrorMiniVideoTime = (targetT, force = false) => {
+      if (!miniVideo || !previewOpen || miniVideo.readyState < 1) return;
+      const maxDur = Number.isFinite(miniVideo.duration) && miniVideo.duration > 0
+        ? miniVideo.duration
+        : (Number(baseData?.duration) || currentTotal || 10);
+      const clamped = Math.max(0, Math.min(maxDur, targetT));
+      const now = performance.now();
+      if (!force && (miniVideo.seeking || now - lastMiniSyncMs < 95)) return;
+      if (!force && Math.abs((miniVideo.currentTime || 0) - clamped) < 0.09) return;
+      lastMiniSyncMs = now;
+      try { miniVideo.currentTime = clamped; } catch {}
+    };
 
     const PRESETS = {
       r1: { mode: 'divide', duration: 10, locations: 5, shots: 10, hold: false, cutoff: 10 },
@@ -535,7 +549,7 @@
       });
     }
 
-    function syncPlayheadDOM(t, shotIdx, playing) {
+    function syncPlayheadDOM(t, shotIdx, playing, fromExternal = false) {
       activeTime = t;
       isPlaying = playing;
       const total = currentTotal || (state.mode === 'cutoff' ? 10 : state.duration);
@@ -544,6 +558,10 @@
       if (ph) {
         ph.style.left = `${pct.toFixed(3)}%`;
         ph.classList.toggle('is-visible', t > 0.01 || playing);
+      }
+      if (fromExternal && previewOpen && miniVideo) {
+        if (!miniVideo.paused) miniVideo.pause();
+        mirrorMiniVideoTime(t, !playing);
       }
       updatePlayBtnUI(playing);
       if (shotIdx !== activeShotIdx) {
@@ -1076,7 +1094,9 @@
 
     if (runId && allowSeek) {
       if (!YE.gridTimeListeners.has(runId)) YE.gridTimeListeners.set(runId, new Set());
-      YE.gridTimeListeners.get(runId).add(syncPlayheadDOM);
+      YE.gridTimeListeners.get(runId).add((t, shotIdx, playing) => {
+        syncPlayheadDOM(t, shotIdx, playing, true);
+      });
     }
 
     renderControls();
