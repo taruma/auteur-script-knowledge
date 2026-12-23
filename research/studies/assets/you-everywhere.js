@@ -1026,8 +1026,10 @@
     const noteA = mount.dataset.yeNoteA || `${dataA.shots.length} cuts · ${dataA.rhythm.split('·')[0].trim()}`;
     const noteB = mount.dataset.yeNoteB || `${dataB.shots.length} cuts · ${dataB.rhythm.split('·')[0].trim()}`;
     const defaultTab = mount.dataset.yeDefaultTab || 'compare'; // 'a' | 'b' | 'compare'
+    const separatePrompts = mount.dataset.yeSeparatePrompts === 'true';
+    const subMeta = mount.dataset.yePairSub || `${dataA.variant} · ${dataA.portrait?.name || ''} · ${dataA.aspect} · ${dataA.duration.toFixed(2)}s · 2 seeds`;
     const sharedPrompts = resolvePrompts(dataA);
-    const sharedPrompt = sharedPrompts.find((p) => p.selected) || sharedPrompts[0] || null;
+    const sharedPrompt = separatePrompts ? null : (sharedPrompts.find((p) => p.selected) || sharedPrompts[0] || null);
     const totalDur = Math.max(dataA.duration, dataB.duration);
 
     let activeTab = defaultTab;
@@ -1062,7 +1064,7 @@
             <span class="ye-badge-id">${esc(pairBadge)}</span>
             <span class="ye-badge-lvl">${esc(dataA.level)}</span>
             <span class="ye-head-title">${esc(pairTitle)}</span>
-            <span class="ye-head-sub">${esc(dataA.variant)} · ${esc(dataA.portrait?.name || '')} · ${esc(dataA.aspect)} · ${dataA.duration.toFixed(2)}s · 2 seeds</span>
+            <span class="ye-head-sub">${esc(subMeta)}</span>
           </div>
           <div class="ye-pair-head-right">
             <div class="ye-pair-switch" role="tablist" aria-label="View seed or comparison">
@@ -1095,7 +1097,7 @@
                   <video loop playsinline preload="metadata" src="${esc(dataA.video)}" aria-label="${esc(idA)} comparison video"></video>
                   <span class="ye-cmp-badge">${esc(labelA)} · ${esc(idA)}</span>
                   <span class="ye-cmp-shot-badge" data-cmp-shot="a">#1 · 00.00s</span>
-                  <button type="button" class="ye-cmp-audio-dot is-active" data-cmp-adot="a" aria-label="Switch audio source to Seed A">${ICON.volOn}<span>Audio</span></button>
+                  <button type="button" class="ye-cmp-audio-dot is-active" data-cmp-adot="a" aria-label="Switch audio source to ${esc(labelA)}">${ICON.volOn}<span>Audio</span></button>
                 </div>
                 <div class="ye-cmp-meta">
                   <span><strong>${esc(dataA.shots.length)} cuts</strong> · ${esc(noteA)}</span>
@@ -1107,7 +1109,7 @@
                   <video loop playsinline preload="metadata" src="${esc(dataB.video)}" aria-label="${esc(idB)} comparison video"></video>
                   <span class="ye-cmp-badge">${esc(labelB)} · ${esc(idB)}</span>
                   <span class="ye-cmp-shot-badge" data-cmp-shot="b">#1 · 00.00s</span>
-                  <button type="button" class="ye-cmp-audio-dot" data-cmp-adot="b" aria-label="Switch audio source to Seed B">${ICON.volOff}<span>Muted</span></button>
+                  <button type="button" class="ye-cmp-audio-dot" data-cmp-adot="b" aria-label="Switch audio source to ${esc(labelB)}">${ICON.volOff}<span>Muted</span></button>
                 </div>
                 <div class="ye-cmp-meta">
                   <span><strong>${esc(dataB.shots.length)} cuts</strong> · ${esc(noteB)}</span>
@@ -1151,8 +1153,8 @@
 
     const hostA = mount.querySelector('[data-pair-host="a"]');
     const hostB = mount.querySelector('[data-pair-host="b"]');
-    const apiA = mountSingleRunCard(hostA, idA, { hidePrompt: true });
-    const apiB = mountSingleRunCard(hostB, idB, { hidePrompt: true });
+    const apiA = mountSingleRunCard(hostA, idA, { hidePrompt: !separatePrompts });
+    const apiB = mountSingleRunCard(hostB, idB, { hidePrompt: !separatePrompts });
 
     const vidA = mount.querySelector('[data-cmp-frame="a"] video');
     const vidB = mount.querySelector('[data-cmp-frame="b"] video');

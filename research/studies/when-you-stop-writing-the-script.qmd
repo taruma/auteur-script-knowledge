@@ -31,7 +31,7 @@ include-in-header:
   <div><span class="study-meta-label">Platform</span><span class="study-meta-val">eachlabs.ai <em>(free credits)</em></span></div>
   <div><span class="study-meta-label">Video generator</span><span class="study-meta-val">HappyWan <em>(<code>TBD</code>)</em></span></div>
   <div><span class="study-meta-label">Evaluation</span><span class="study-meta-val">Gemini Helium + human review</span></div>
-  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Draft in progress · Rev 0.36</span></div>
+  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Draft in progress · Rev 0.37</span></div>
 </div>
 <p class="study-disclosure"><strong>Disclosure &amp; funding:</strong> All video generations in this study are run through <strong>eachlabs.ai</strong> using free credits provided courtesy of eachlabs.ai, on <strong>HappyWan</strong> (<span class="math inline">\(n = 1\)</span> per run, without rerolls or cherry-picking). I am not paid to conduct or publish this study. Every observation, opinion, and conclusion here is strictly my own and does not reflect the views of eachlabs.ai or any other company. This draft was co-written with <strong>Gemini Helium</strong>, which also assists with structured evaluation alongside my own human review. This is a non-normative observational study and does not alter the <strong>Auteur Script <code>v0.4.0</code></strong> specification.</p>
 ```
@@ -379,7 +379,7 @@ Before delegating any shot planning to a compiler, these first nine runs test wh
 |---|---|---|---|---|---|---|
 | **$R_1$** | $L_0$ | Unstructured baseline | Coastal Brazil · vivid handheld | FIONA | $16\text{:}9$ | Reviewed |
 | **$R_2$** | $L_1$ | Global pillars | Norwegian fjord ferry · overcast *(2 seeds: $R_{2a}$, $R_{2b}$)* | ROBERT | $16\text{:}9$ | Reviewed |
-| **$R_3$** | $L_2$ | Abstract shot slots + pool | *TBD* | *TBD* | $16\text{:}9$ | Pending |
+| **$R_3$** | $L_2$ | Abstract shot slots + pool | Alpine Lake & Botanical Dome *(2 distinct prompts: $R_{3a}$, $R_{3b}$)* | ROSA | $16\text{:}9$ | Reviewed |
 | **$R_4$** | $L_3$ | Explicit contract (anchor) | *TBD* | *TBD* *(pair A)* | $16\text{:}9$ | Pending |
 | **$R_5$** | $L_3$ | Monochrome bias | *TBD* | *TBD* | $16\text{:}9$ | Pending |
 | **$R_6$** | $L_3$ | Aspect twin ($R_4$ exact) | Same as $R_4$ | Same as $R_4$ | $9\text{:}16$ | Pending |
@@ -1235,9 +1235,388 @@ $R_2$ settles one half of $H_1$ quickly: **global pillars plus qualitative pacin
 
 #### $R_3$ — Abstract shot slots + pool ($L_2$) {#sec-r3}
 
-*Pending $R_2$ review.*
+$R_2$ fixed the flat $1\,\text{s}$ metronome with qualitative pacing alone, yet both untouched seeds kept ROBERT's three unexcluded studio collar layers inside swapped parkas (**literal compliance**) and $R_{2b}$ drifted back toward mirrored **Wide $\to$ Tight** framing. $R_3$ takes the next step up the ladder ($L_2$) — and tests **two distinct prompts** on the same neutral portrait (`ROSA`, wearing a plain dark-navy crewneck t-shirt with a bright blonde/yellow front hair streak):
 
-**Triad A recap:** *Pending $R_1$–$R_3$ footage (early read on $H_1$).*
+- **$R_{3a}$ (`Variant B`):** Alpine Wildflower & Glacial Lake — sunlit turquoise meltwater, snow peaks, wildflowers, acoustic piano + plucked strings.
+- **$R_{3b}$ (`Variant C`):** Twilight Luminous Botanical Dome — blue-hour glass conservatory, amber lanterns, cyan bioluminescent ferns, harp + cello swells.
+
+Both prompts deliberately shift four levers from $R_2$ while **holding back $L_3$'s explicit 1-to-1 shot binding**:
+
+1. **Decoupled `[EMOTION]` chain** — a five-step arc tuned for **wonder and happiness** against ROSA's neutral studio portrait.
+2. **Eight unnumbered shot-role bullets** (`Establish`, `Enter`, `Tactile Insert`, `Observe`, `Framed Glimpse`, `Scale Shift`, `Joyful Turn`, `Close`) with zero timestamps and zero aspect-ratio text.
+3. **Separate `[LOCATION POOL]` ($5$ items) & `[WARDROBE POOL]` ($4$ items)** — intentionally introducing **pool indirection** so the generator must match generic slots against detached lists.
+4. **Two carry-over wording fixes from $R_2$** — a **generalized `[CHARACTERS]` identity line** (never naming ROSA's blonde front streak) paired with **explicit inner-layer exclusion** (*"do not reuse any shirt, neckline, collar, jacket, or clothing layer from the reference image"*). Every wardrobe-pool outfit also avoids plain dark-navy tees so any bleed stands out immediately.
+
+@med-r3-card pairs both untouched first-pass clips inside one dual plate — switch **Compare | Var B | Var C** to watch them side by side or open either run's full shot rail, `Inspect` tabs, and **its own verbatim prompt** (`Prompt used` stays separate per tab because $R_{3a}$ and $R_{3b}$ come from two distinct $L_2$ prompts).
+
+::: {.study-outset .ye-run-figure}
+::: {#med-r3-card}
+
+<div class="ye-run-pair"
+     data-ye-pair="R3a,R3b"
+     data-ye-pair-id="R3"
+     data-ye-pair-title="Alpine Lake & Botanical Dome"
+     data-ye-pair-sub="2 distinct L2 prompts · ROSA · 16:9 · 10.04s"
+     data-ye-label-a="Var B"
+     data-ye-label-b="Var C"
+     data-ye-note-a="1.42s → 0.79s → 2.04s · 5/5 locs · laughter ~6.x s"
+     data-ye-note-b="1.63s → 0.83s → 1.63s · 4/5 locs · 'haah' ~4.x s"
+     data-ye-separate-prompts="true"
+     data-ye-default-tab="compare"></div>
+
+$R_3$ dual run plate — Variant B Alpine Lake ($R_{3a}$) and Variant C Botanical Dome ($R_{3b}$), both $L_2$, ROSA, $10\,\text{s}$.
+:::
+
+<script type="application/json" data-ye-data="R3a">
+{
+  "id": "R3a",
+  "level": "L2",
+  "levelLabel": "Abstract Shot-Template + Pool",
+  "title": "Alpine Lake (Var B)",
+  "variant": "Variant B",
+  "aspect": "16:9",
+  "duration": 10.04,
+  "res": "854×480 · 24 fps · 1.44 Mbps review copy",
+  "date": "2026-12-23",
+  "generatorMeta": "TBD (original archive: 6.09 Mbps, SSIM 0.9768 / 16.34 dB vs. review copy; audio -27.3 dB mean / -6.7 dB max, 0 silences)",
+  "portrait": {
+    "name": "ROSA",
+    "src": "assets/you-everywhere/input-rosa.jpg",
+    "note": "Watermarked web display copy; clean unwatermarked file sent to generator."
+  },
+  "video": "https://media.taruma.my.id/tests/you-everywhere/R3_B_ROSA%20-%20compressed.mp4",
+  "scrubber": "assets/you-everywhere/r3b-scrubber.jpg",
+  "strip": "assets/you-everywhere/r3b-strip-2fps.jpg",
+  "cutMethod": "PySceneDetect 0.7.1 detect-content (7 cuts / 8 shots; exact 24 fps match with ffmpeg scene >= 0.20 [0.21–0.46], 7/7 cut I-frames, and MAD spikes 31.1–65.0; non-cut GOP I-frame at f157/6.54s excluded by visual check & MAD 17.6; verified against 2 fps strip).",
+  "rhythm": "1.42s → 6 quick (0.79–1.33s) → 2.04s · 0% navy bleed",
+  "audio": "Uplifting acoustic piano & plucked strings, stream & wind foley · Human-verified: zero dialogue, audible laughter at ~6.x s (#7).",
+  "prompts": [
+    {
+      "key": "B",
+      "label": "Alpine Wildflower & Glacial Lake",
+      "selected": true,
+      "text": "[INTENT]\nCreate a 10-second radiant outdoor montage following Subject exploring turquoise glacial lakes, snow-dusted peaks, and sunlit alpine meadows — overflowing with wonder and carefree happiness. Maintain consistent framing throughout, with no on-screen text, subtitles, or watermarks.\n\n[CHARACTERS]\n@image1 as Subject: Preserve exact face, hair, age, and natural build only. Do not reuse any shirt, neckline, collar, jacket, or clothing layer from the reference image — dress Subject in a completely different outfit from the wardrobe pool below for each visible appearance, with no repeated garments or inner layers. Keep Subject's face clearly readable in key close-ups rather than hiding every frame in silhouette.\n\n[EMOTION]\nfresh curiosity -> crisp exhilaration -> sparkling wonder -> carefree laughter -> bright peaceful bliss\n\n[AESTHETIC]\nMood: Bright, exhilarating, carefree alpine joy\nColor & Light: Electric turquoise meltwater, sunlit emerald meadows, crisp white snow ridges, clear cerulean sky, and vibrant bursts of wildflowers\nOptics & Texture: Clean crisp daylight digital cinema, sparkling lens clarity, rich natural saturation, energetic sweeping motion balanced by calm breathing frames\nFraming: Towering vertical peak backdrops, sweeping horizontal lake reflections, playful foreground petals, and luminous open-air close-ups\nShot Count: 8 shots\nPacing: Deliberately asymmetrical — open with a calm crystalline lakeside hold, lift into brisk joyous motion across trails and water, then exhale onto an open mountain horizon\nAudio: Clear rushing glacial stream, faint wooden pier creak, brisk grass footsteps, light breeze, and bright uplifting piano with soaring plucked strings; zero dialogue, sighs, gasps, or voiceover\nOptional V.O.: None\n\n[LOCATION POOL]\n- Weathered timber pier jutting across mirror-still turquoise glacial water\n- High sunlit meadow carpeted in yellow and purple alpine wildflowers\n- Winding gravel ridge trail opening onto jagged snow-dusted peaks\n- Clear rocky lakeshore where bright shallow ripples catch morning sun\n- Open wooden footbridge suspended above a sparkling rushing mountain brook\n\n[WARDROBE POOL]\n- Coral-pink lightweight zip shell over a bright white ribbed tank\n- Butter-yellow soft knit cardigan worn solo with light-wash relaxed denim\n- Warm olive cropped canvas vest layered over a crisp striped linen shirt\n- Soft lilac overshirt knotted lightly at the waist over cream cotton shorts\n\n[EXECUTION]\nBuild 8 distinct shots across 10 seconds following the emotion chain, aesthetic, and asymmetrical pacing above. Pull unique settings from the location pool and completely fresh outfits from the wardrobe pool so no two appearances repeat the same look, and avoid repeating the exact same wide-to-tight formula at consecutive locations:\n- Establish: Crisp sunlit atmospheric frame unveiling the turquoise glacial world before showing Subject up close.\n- Enter: Distant or rear wide view placing Subject small on a pier, meadow, or trail beneath towering snow peaks.\n- Tactile Insert: Tight close detail of fingertips skimming clear cold water, boots brushing wildflowers, or sunlit hair ribbon movement.\n- Observe: Readable three-quarter close-up of Subject squinting happily into bright alpine sun with wide-eyed delight, face unobstructed.\n- Framed Glimpse: Subject viewed through bright swaying grass, timber bridge posts, or shimmering water reflections with open sightlines.\n- Scale Shift: Sweeping high or wide view revealing vast turquoise water, mountain ridges, and airy sky space.\n- Joyful Turn: Mid-range lively moment of Subject laughing out loud or turning briskly into fresh mountain wind.\n- Close: Unhurried lingering shot releasing the sequence into shimmering lake stillness and radiant calm."
+    }
+  ],
+  "shots": [
+    { "n": 1, "start": 0.00, "end": 1.42, "pair": 1, "size": "WS", "loc": "Glacial lake", "motion": "Locked stillness", "outfit": "No subject (empty B-roll)", "note": "Calm lake & snow-peak opening vista; identical angle reused in #8", "flag": "good" },
+    { "n": 2, "start": 1.42, "end": 2.54, "pair": 1, "size": "WS", "loc": "Timber pier", "motion": "Subtle settle", "outfit": "Coral-pink zip shell + light-wash denim", "note": "Rear view hides white tank; borrows light-wash denim from Wardrobe #2", "flag": "note" },
+    { "n": 3, "start": 2.54, "end": 3.33, "pair": 2, "size": "Insert", "loc": "Rocky lakeshore", "motion": "Subtle track right", "outfit": "Coral-pink shell cuff", "note": "Clean fingertips skimming bright ripples; crisp water-ripple foley", "flag": "good" },
+    { "n": 4, "start": 3.33, "end": 4.54, "pair": 3, "size": "MCU", "loc": "Wildflower meadow", "motion": "Gentle float", "outfit": "Yellow cardigan + added yellow tank + denim", "note": "Strong likeness; yellow streak widens crown-like; not 'worn solo'", "flag": "warn" },
+    { "n": 5, "start": 4.54, "end": 5.50, "pair": 4, "size": "MS", "loc": "Wooden footbridge", "motion": "Lateral slide past post", "outfit": "Olive cropped vest + striped crewneck tee", "note": "Clean timber-post glimpse; woven linen drifted to short-sleeve knit tee", "flag": "note" },
+    { "n": 6, "start": 5.50, "end": 6.67, "pair": 5, "size": "Aerial", "loc": "Gravel ridge trail", "motion": "Drone flyover", "outfit": "No subject (empty B-roll)", "note": "Kinetic ridge surge above turquoise lake", "flag": "good" },
+    { "n": 7, "start": 6.67, "end": 8.00, "pair": 5, "size": "MS", "loc": "Ridge overlook", "motion": "Kinetic track", "outfit": "Lilac knotted overshirt + cream tank & shorts", "note": "Hair starburst (~7.0s) & human-verified laughter (~6.x s) from prompt tension", "flag": "warn" },
+    { "n": 8, "start": 8.00, "end": 10.04, "pair": 1, "size": "WS", "loc": "Glacial lake", "motion": "Locked stillness", "outfit": "No subject (empty B-roll)", "note": "Exact bookend vista of #1; longest hold in clip (2.04s)", "flag": "good" }
+  ],
+  "audit": [
+    { "tag": "Realized", "cue": "8/8 roles & order", "text": "All 8 generic shot-role bullets fired in exact listed sequence with asymmetrical bookends (1.42s → 0.79s → 2.04s) and zero consecutive Wide → Tight pairs." },
+    { "tag": "Realized", "cue": "5/5 location pool", "text": "Every location in [LOCATION POOL] appeared on screen (pier, meadow, ridge trail, rocky shore, footbridge) with zero unscripted settings." },
+    { "tag": "Realized", "cue": "Zero navy reference bleed", "text": "Explicit inner-layer exclusion achieved 0% dark-navy crewneck t-shirt bleed across every shot." },
+    { "tag": "Realized", "cue": "Generalized identity & streak", "text": "Rosa's face, age, and unprompted yellow front hair streak held across all 3 visible-face shots (#4, #5, #7), surviving a rapid 180° spin." },
+    { "tag": "Realized", "cue": "Score & core foley", "text": "Bright piano + plucked strings, clear rushing stream (#5), and wind rush (#6); zero spoken dialogue or voiceover." },
+    { "tag": "Drifted / Leaked", "cue": "Audible laughter (~6.x s)", "text": "Human-verified bright female laughter in #7 — driven by prompt-internal tension ('laughing out loud' in [EXECUTION] vs. zero-vocal audio line)." },
+    { "tag": "Drifted / Leaked", "cue": "Cross-pool denim & yellow tank", "text": "#2 borrowed light-wash denim from Wardrobe #2; #4 added an unrequested matching yellow tank instead of wearing the cardigan 'solo'." },
+    { "tag": "Drifted / Leaked", "cue": "Hair-streak crown widening (#4)", "text": "Unprompted yellow front streak widened across the upper crown in bright sunlight, reading slightly headband-like at full scale." },
+    { "tag": "Drifted / Leaked", "cue": "Fabric shift & spin starburst", "text": "#5 striped woven linen rendered as a short-sleeve crewneck tee; #7 threw a brief radial hair-starburst frame around 7.00s." },
+    { "tag": "Omitted", "cue": "Hidden inner tank & minor foley", "text": "White ribbed tank under coral shell (#2–#3) stayed occluded by rear/cuff framing; pier creak and grass footsteps were not distinctly audible." },
+    { "tag": "Omitted", "cue": "Serene closing face", "text": "All 3 visible-face shots are open-mouth smiles/laughs; 'bright peaceful bliss' lives entirely on the empty #8 lake vista." },
+    { "tag": "Improvised (Helpful)", "cue": "Bookend vista & water foley", "text": "Identical glacial-lake framing loops #1 and #8 peacefully; crisp water-ripple foley grounds #3." }
+  ],
+  "timeline": {
+    "mediaLabel": "Media 3",
+    "formulaHTML": "<span><strong>Shots:</strong> 8 (ask: 8)</span><span><strong>Shape:</strong> 1.42s → 0.79s min → 2.04s exhale</span>",
+    "places": [
+      { "name": "Lake", "start": 0.00, "end": 1.42, "color": "var(--ye-p1)", "shotIndices": [0], "note": "Empty mirror-still glacial lake bookend (#1)." },
+      { "name": "Pier", "start": 1.42, "end": 2.54, "color": "var(--ye-p1)", "shotIndices": [1], "note": "Rear wide in coral shell + borrowed light-wash denim." },
+      { "name": "Shore", "start": 2.54, "end": 3.33, "color": "var(--ye-p2)", "shotIndices": [2], "note": "Snappy 0.79s fingertip water-ripple insert." },
+      { "name": "Meadow", "start": 3.33, "end": 4.54, "color": "var(--ye-p3)", "shotIndices": [3], "note": "Yellow cardigan + added yellow tank in wildflowers." },
+      { "name": "Bridge", "start": 4.54, "end": 5.50, "color": "var(--ye-p4)", "shotIndices": [4], "note": "Timber-post framed glimpse over rushing rapids." },
+      { "name": "Ridge trail", "start": 5.50, "end": 8.00, "color": "var(--ye-p5)", "shotIndices": [5, 6], "note": "Empty drone flyover (#6) into laughing ridge spin (#7)." },
+      { "name": "Lake", "start": 8.00, "end": 10.04, "color": "var(--ye-p1)", "shotIndices": [7], "note": "Identical closing vista (2.04s exhale)." }
+    ],
+    "brackets": [
+      { "label": "<strong>Open</strong>", "start": 0.00, "end": 1.42, "color": "var(--ye-p1)" },
+      { "label": "Insert", "start": 2.54, "end": 3.33, "color": "var(--ye-p2)" },
+      { "label": "No consecutive Wide→Tight", "start": 3.33, "end": 8.00, "color": "var(--ye-p5)" },
+      { "label": "<strong>Exhale · 2.04s</strong>", "start": 8.00, "end": 10.04, "color": "var(--ye-p1)" }
+    ],
+    "roles": ["Empty", "Enter", "Insert", "CU", "Glimpse", "Empty", "Turn", "Empty"],
+    "audio": {
+      "musicSub": "Piano · strings",
+      "musicBar": "Bright acoustic piano + plucked strings (laughter ~6.x s)",
+      "musicNote": "Continuous uplifting score resolving smoothly onto the #8 lake hold; zero dialogue.",
+      "foleySub": "Stream · breeze",
+      "foleyBar": "Ripples (#3), rushing brook (#5), ridge wind (#6)",
+      "foleyNote": "Pier creak and grass footsteps were not distinctly audible; vocal laughter heard ~6.x s in #7."
+    },
+    "cutMarkers": [
+      { "time": 7.00, "tag": "Laughter / burst", "note": "Peak whip-spin hair starburst (~7.00s) and human-verified laughter (~6.x s)." }
+    ],
+    "legend": [
+      { "cls": "ye-flag-warn", "label": "Drift / laughter" },
+      { "cls": "ye-flag-note", "label": "Pool / fabric note" },
+      { "cls": "ye-flag-good", "label": "Clean hit / bookend" }
+    ],
+    "foot": "5/5 locations · <strong>8/8 roles</strong> · 0% navy bleed · <strong>46% empty B-roll</strong> (3/8 shots)",
+    "showFilter": false
+  }
+}
+</script>
+
+<script type="application/json" data-ye-data="R3b">
+{
+  "id": "R3b",
+  "level": "L2",
+  "levelLabel": "Abstract Shot-Template + Pool",
+  "title": "Botanical Dome (Var C)",
+  "variant": "Variant C",
+  "aspect": "16:9",
+  "duration": 10.04,
+  "res": "854×480 · 24 fps · 1.14 Mbps review copy",
+  "date": "2026-12-23",
+  "generatorMeta": "TBD (original archive: 5.01 Mbps, SSIM 0.9752 / 16.05 dB vs. review copy; audio -31.7 dB mean / -13.6 dB max, 0 silences)",
+  "portrait": {
+    "name": "ROSA",
+    "src": "assets/you-everywhere/input-rosa.jpg",
+    "note": "Watermarked web display copy; clean unwatermarked file sent to generator."
+  },
+  "video": "https://media.taruma.my.id/tests/you-everywhere/R3_C_ROSA%20-%20compressed.mp4",
+  "scrubber": "assets/you-everywhere/r3c-scrubber.jpg",
+  "strip": "assets/you-everywhere/r3c-strip-2fps.jpg",
+  "cutMethod": "PySceneDetect 0.7.1 detect-content (7 cuts / 8 shots; exact 24 fps match with ffmpeg scene >= 0.12 [0.18–0.31; Cut 1 f39 scored 0.184, missed by 0.20] and MAD spikes 26.9–49.5; GOP I-frame at f111/4.63s excluded [MAD 2.6], true cut f115/4.79s has no I-frame; verified against 2 fps strip).",
+  "rhythm": "1.63s → 6 quick (0.83–1.38s) → 1.63s · 0% navy bleed",
+  "audio": "Ethereal harp, warm cello swells, water droplets & dome echo · Human-verified: zero dialogue, soft 'haah' sigh/gasp at ~4.x s (#4).",
+  "prompts": [
+    {
+      "key": "C",
+      "label": "Twilight Luminous Botanical Dome",
+      "selected": true,
+      "text": "[INTENT]\nCreate a 10-second enchanted cinematic montage following Subject wandering through a towering glass botanical conservatory at blue hour as bioluminescent ferns, amber lanterns, and floating pollen awaken — bathed in pure wonder and quiet happiness. Maintain consistent framing throughout, with no on-screen text, subtitles, or watermarks.\n\n[CHARACTERS]\n@image1 as Subject: Preserve exact face, hair, age, and natural build only. Do not reuse any shirt, neckline, collar, jacket, or clothing layer from the reference image — dress Subject in a completely different outfit from the wardrobe pool below for each visible appearance, with no repeated garments or inner layers. Keep Subject's face clearly readable in key close-ups rather than hiding every frame in silhouette.\n\n[EMOTION]\nhushed intrigue -> wide-eyed disbelief -> enchanted wonder -> warm delighted smile -> serene glowing happiness\n\n[AESTHETIC]\nMood: Magical, warm, luminous childlike awe\nColor & Light: Soft twilight indigo glass overhead, glowing warm amber paper lights, luminous emerald foliage, delicate cyan bioluminescent mist, and drifting golden pollen\nOptics & Texture: Clean anamorphic cinema film glow, velvety bokeh highlights, rich gentle shadows, smooth floating camera movement with poised quiet holds\nFraming: Towering curved iron glasswork, shimmering leaf reflections, unobstructed luminous close-ups, and glowing depth layers\nShot Count: 8 shots\nPacing: Deliberately asymmetrical — open with a quiet suspended breath inside the glowing dome, quicken gently through tactile wonders and drifting light, then linger in radiant calm wonder\nAudio: Soft mist spritzer hum, gentle water droplets on broad leaves, quiet glass-dome echo, and sparkling ethereal harp with warm cello swells; zero dialogue, sighs, gasps, or voiceover\nOptional V.O.: None\n\n[LOCATION POOL]\n- Curved iron spiral walkway curving high beneath glowing glass conservatory arches\n- Mirror-dark lily pond dusted with floating warm golden light orbs\n- Lush canopy tunnel lined with softly shimmering emerald and cyan ferns\n- Tall glass-paned alcove filled with drifting luminous pollen motes\n- Quiet mossy stone bridge arching above mist-lit night-blooming orchids\n\n[WARDROBE POOL]\n- Crisp cream satin bomber jacket over a warm peach silk camisole\n- Emerald-green textured corduroy overshirt with wide stone-white linen pants\n- Soft apricot ribbed mock-neck knit worn solo with tailored beige trousers\n- Dusty-rose airy trench coat flowing open over a white pleated blouse\n\n[EXECUTION]\nBuild 8 distinct shots across 10 seconds following the emotion chain, aesthetic, and asymmetrical pacing above. Pull unique settings from the location pool and completely fresh outfits from the wardrobe pool so no two appearances repeat the same look, and avoid repeating the exact same wide-to-tight formula at consecutive locations:\n- Establish: Luminous atmospheric frame unveiling the glowing glass dome and drifting golden motes before showing Subject up close.\n- Enter: Distant or rear wide view placing Subject small beneath towering lit arches and glowing foliage.\n- Tactile Insert: Tight close detail of a hand gently passing through drifting amber light, fingertips touching a dewy glowing leaf, or shoes crossing wet mossy stone.\n- Observe: Readable three-quarter close-up of Subject gazing up with sparkling wide-eyed wonder and a soft rising smile, face unobstructed.\n- Framed Glimpse: Subject viewed through translucent leaves, glowing mist, or iron railings with clean open sightlines.\n- Scale Shift: High sweeping or low soaring wide revealing the vast curved glass canopy and luminous interior reflections.\n- Joyful Turn: Mid-range delighted moment of Subject turning slowly in wonder as warm glowing motes drift across her face.\n- Close: Unhurried lingering shot releasing the sequence into floating golden light and peaceful magic."
+    }
+  ],
+  "shots": [
+    { "n": 1, "start": 0.00, "end": 1.63, "pair": 1, "size": "WS", "loc": "Dome hall", "motion": "Slow push-in", "outfit": "No subject (empty B-roll)", "note": "Blue-hour glass dome, lanterns & drifting mist", "flag": "good" },
+    { "n": 2, "start": 1.63, "end": 2.63, "pair": 1, "size": "WS", "loc": "Curved iron walkway", "motion": "Slow follow", "outfit": "Emerald corduroy overshirt + stone-white linen pants", "note": "Exact wardrobe match; blonde streak readable rear-3/4", "flag": "good" },
+    { "n": 3, "start": 2.63, "end": 3.46, "pair": 2, "size": "Insert", "loc": "Fern foliage", "motion": "Locked macro", "outfit": "Bare hand / wrist", "note": "Cyan bioluminescent ripple blooms directly from fingertip touch", "flag": "good" },
+    { "n": 4, "start": 3.46, "end": 4.79, "pair": 3, "size": "CU", "loc": "Glass-paned alcove", "motion": "Gentle drift", "outfit": "Cream collared jacket + peach ribbed knit", "note": "Cross-pool blend (borrows #3 knit); human-verified 'haah' (~4.x s)", "flag": "warn" },
+    { "n": 5, "start": 4.79, "end": 5.75, "pair": 4, "size": "MW", "loc": "Stone/iron bridge", "motion": "Lateral slide", "outfit": "Rose-pink open coat + white pleated blouse + cream pants", "note": "Clean leaf parallax; minimal moss, coat brighter than dusty-rose", "flag": "note" },
+    { "n": 6, "start": 5.75, "end": 7.04, "pair": 1, "size": "High WS", "loc": "Dome hall", "motion": "Crane glide", "outfit": "No subject (empty B-roll)", "note": "2nd empty hall wide; no visible interior water reflections", "flag": "note" },
+    { "n": 7, "start": 7.04, "end": 8.42, "pair": 5, "size": "MS", "loc": "Lily pond", "motion": "Micro push-in", "outfit": "Apricot ribbed crewneck + tailored beige trousers", "note": "180° spin keeps streak locked; mock-neck drifted lower; edge crop", "flag": "good" },
+    { "n": 8, "start": 8.42, "end": 10.04, "pair": 5, "size": "Bokeh CU", "loc": "Lily pond reflections", "motion": "Dreamy drift", "outfit": "No subject (empty B-roll)", "note": "3rd empty shot; warm amber & cyan bokeh release (1.63s)", "flag": "good" }
+  ],
+  "audit": [
+    { "tag": "Realized", "cue": "8/8 roles & order", "text": "All 8 generic shot-role bullets fired in exact order with symmetrical 1.63s bookends and a crisp 0.83s macro insert; zero consecutive Wide → Tight pairs." },
+    { "tag": "Realized", "cue": "Zero navy reference bleed", "text": "Explicit inner-layer exclusion eliminated Rosa's dark-navy crewneck t-shirt across every shot." },
+    { "tag": "Realized", "cue": "Generalized identity & streak", "text": "Exact face, age, and unprompted blonde/yellow front hair streak locked in all 4 Rosa shots (#2, #4, #5, #7) with zero flicker during #7's 180° spin." },
+    { "tag": "Realized", "cue": "4/5 location pool & core wardrobe", "text": "Curved iron walkway, glass alcove, bridge over orchids, and lily pond realized cleanly; #2 emerald overshirt + linen pants and #7 apricot knit + beige pants hit strongly." },
+    { "tag": "Realized", "cue": "Harp, cello & droplets", "text": "Ethereal harp, warm cello swells, water droplets, and dome echo flow smoothly with zero spoken dialogue." },
+    { "tag": "Drifted / Leaked", "cue": "Soft 'haah' sigh/gasp (~4.x s)", "text": "Human-verified breathy sigh/gasp in #4 as Rosa's lips part in awe — violating explicit 'zero ... sighs, gasps'." },
+    { "tag": "Drifted / Leaked", "cue": "Cross-pool wardrobe blend (#4)", "text": "Cream satin bomber drifted to matte cream collared jacket; peach silk camisole borrowed the ribbed peach/apricot knit texture from Wardrobe #3." },
+    { "tag": "Drifted / Leaked", "cue": "Minor color/material drifts", "text": "#7 mock-neck dropped to crewneck; #5 dusty-rose shifted brighter pastel pink; cream/beige pants recurred across #2/#5/#7; #5 bridge had minimal moss." },
+    { "tag": "Omitted", "cue": "Lush canopy tunnel", "text": "Location pool item #3 (emerald/cyan fern canopy tunnel) never appeared as a distinct walkthrough space." },
+    { "tag": "Omitted", "cue": "Interior dome reflections (#6)", "text": "High wide dome shot lacked clear reflective floor/glass interior reflections; mist spritzer hum blended into airy ambience." },
+    { "tag": "Improvised (Helpful)", "cue": "Bioluminescence on touch (#3)", "text": "Cyan glow blooms outward across wet leaflets directly from Rosa's fingertip contact." },
+    { "tag": "Ambiguous", "cue": "Pond waterline footing (#7)", "text": "Thigh-up crop directly over mirror-dark lily pond obscures whether Rosa stands on a dry bank or stone step." }
+  ],
+  "timeline": {
+    "mediaLabel": "Media 3",
+    "formulaHTML": "<span><strong>Shots:</strong> 8 (ask: 8)</span><span><strong>Shape:</strong> 1.63s → 0.83s min → 1.63s exhale</span>",
+    "places": [
+      { "name": "Dome hall", "start": 0.00, "end": 1.63, "color": "var(--ye-p1)", "shotIndices": [0], "note": "Empty twilight conservatory establishing hold (#1)." },
+      { "name": "Walkway", "start": 1.63, "end": 2.63, "color": "var(--ye-p1)", "shotIndices": [1], "note": "Elevated iron walkway; emerald overshirt + linen pants." },
+      { "name": "Fern", "start": 2.63, "end": 3.46, "color": "var(--ye-p2)", "shotIndices": [2], "note": "0.83s fingertip touch triggering cyan bioluminescence." },
+      { "name": "Alcove", "start": 3.46, "end": 4.79, "color": "var(--ye-p3)", "shotIndices": [3], "note": "Pollen-filled glass alcove CU; cross-pool knit + 'haah' (~4.x s)." },
+      { "name": "Bridge", "start": 4.79, "end": 5.75, "color": "var(--ye-p4)", "shotIndices": [4], "note": "Foreground fern glimpse onto stone/iron bridge & orchids." },
+      { "name": "Dome hall", "start": 5.75, "end": 7.04, "color": "var(--ye-p1)", "shotIndices": [5], "note": "2nd empty hall wide from high crane angle." },
+      { "name": "Lily pond", "start": 7.04, "end": 10.04, "color": "var(--ye-p5)", "shotIndices": [6, 7], "note": "180° spin (#7) releasing into abstract amber/cyan bokeh (#8)." }
+    ],
+    "brackets": [
+      { "label": "<strong>Open · 1.63s</strong>", "start": 0.00, "end": 1.63, "color": "var(--ye-p1)" },
+      { "label": "Macro", "start": 2.63, "end": 3.46, "color": "var(--ye-p2)" },
+      { "label": "No consecutive Wide→Tight", "start": 3.46, "end": 7.04, "color": "var(--ye-p4)" },
+      { "label": "<strong>Lily pond · 3s</strong>", "start": 7.04, "end": 10.04, "color": "var(--ye-p5)" }
+    ],
+    "roles": ["Empty", "Enter", "Insert", "CU", "Glimpse", "Empty", "Turn", "Empty"],
+    "audio": {
+      "musicSub": "Harp · cello",
+      "musicBar": "Ethereal harp + warm cello swells ('haah' ~4.x s)",
+      "musicNote": "Smooth score bridging every cut; breathy sigh/gasp heard ~4.x s in #4.",
+      "foleySub": "Droplets · echo",
+      "foleyBar": "Water droplets (#3) + quiet glass-dome echo",
+      "foleyNote": "Mist spritzer hum blended subtly into ambient dome floor; zero spoken dialogue."
+    },
+    "cutMarkers": [
+      { "time": 4.20, "tag": "'Haah' cue", "note": "Human-verified soft breathy sigh/gasp (~4.x s) as Rosa's lips part in awe." }
+    ],
+    "legend": [
+      { "cls": "ye-flag-warn", "label": "Blend / 'haah'" },
+      { "cls": "ye-flag-note", "label": "Drift / hall reuse" },
+      { "cls": "ye-flag-good", "label": "Clean hit / glow" }
+    ],
+    "foot": "4/5 locations · <strong>8/8 roles</strong> · 0% navy bleed · <strong>45% empty B-roll</strong> (3/8 shots)",
+    "showFilter": false
+  }
+}
+</script>
+:::
+
+##### Shared-ruler pacing & structural shape
+
+@fig-r3-grid aligns $R_{3a}$ and $R_{3b}$ on one $0\text{–}10\,\text{s}$ time ruler — switch **Compare | Var B | Var C** (synced two ways with @med-r3-card) to compare their micro-cut shapes side by side. Both hit exactly **$8$ shots** (`1.42s → 0.79s → 2.04s` in $R_{3a}$; `1.63s → 0.83s → 1.63s` in $R_{3b}$), both dropped the briskest cut onto `#3` (`Tactile Insert`), and neither repeated consecutive **Wide $\to$ Tight** pairs. Notice also the structural tax hidden in plain sight: **three empty B-roll slots** (`#1 Establish`, `#6 Scale Shift`, `#8 Close`) absorbed nearly **half of each clip** ($46\%$ in $R_{3a}$, $45\%$ in $R_{3b}$).
+
+::: {.study-outset}
+::: {#fig-r3-grid}
+```{=html}
+<div class="ye-grid-diagram"
+     data-ye-grid-pair="R3a,R3b"
+     data-ye-label-a="Var B"
+     data-ye-label-b="Var C"
+     data-ye-media-label="Media 3"
+     role="region"
+     aria-label="R3 merged shared-ruler timeline comparing Variant B Alpine Lake and Variant C Botanical Dome"></div>
+```
+
+$R_3$ shared-ruler timeline comparing $R_{3a}$ (`Var B`, Alpine Lake) and $R_{3b}$ (`Var C`, Botanical Dome) across $10\,\text{s}$.
+:::
+:::
+
+##### Pool indirection audit: what got hit, blended, or dropped
+
+Because $L_2$ separates `[LOCATION POOL]` and `[WARDROBE POOL]` from the eight abstract `[EXECUTION]` roles, @tbl-r3-pools tracks **every pool item** across both worlds. The headline surprise cuts both ways: **shot-role ordering worked cleanly ($8/8$ in exact sequence on both clips)**, yet **wardrobe boundaries leaked *laterally* between pool items** even after ROSA's reference shirt was blocked completely.
+
+::: {.study-outset}
+
+| Pool / block | $R_{3a}$ (`Var B` — Alpine Lake) | $R_{3b}$ (`Var C` — Botanical Dome) |
+|---|---|---|
+| **`[LOCATION POOL]`** *(5 items)* | **$5/5$ realized** — pier (#2), shore (#3), wildflowers (#4), footbridge (#5), ridge trail (#6–#7); zero unscripted settings (lake vista bookends #1 & #8). | **$4/5$ realized** — walkway (#2, revisited #6), glass alcove (#4), bridge/orchids (#5, minimal moss), lily pond (#7–#8). **`Lush canopy tunnel` omitted.** |
+| **`[WARDROBE POOL]`** *(4 items)* | **4/4 outer hits, 2 cross-pool/layer drifts** — #2 coral shell **borrowed light-wash denim** from Wardrobe #2 (white tank hidden); #4 yellow cardigan **added matching yellow tank** instead of `"worn solo"`; #5 linen shirt shifted to **striped crewneck tee**; #7 lilac overshirt + cream shorts clean (+ cream tank). | **4/4 outer hits, 1 cross-pool blend** — #2 emerald overshirt + linen pants clean; #4 cream satin bomber drifted to **matte cream collared jacket** & peach silk camisole **borrowed ribbed peach knit** from Wardrobe #3; #5 dusty-rose shifted brighter pastel pink; #7 apricot mock-neck drifted to **crewneck** (+ cream/beige pants recurred across #2/#5/#7). |
+| **`[EXECUTION]` roles** *(8 bullets)* | **$8/8$ exact listed order** (`Establish` → `Close`). Zero merged or reordered roles; zero consecutive **Wide $\to$ Tight** pairs. | **$8/8$ exact listed order** (`Establish` → `Close`). Zero merged or reordered roles; zero consecutive **Wide $\to$ Tight** pairs. |
+
+: Pool-indirection matrix tracking every location, wardrobe item, and abstract shot role across $R_{3a}$ and $R_{3b}$. {#tbl-r3-pools tbl-colwidths="[22,39,39]"}
+
+:::
+
+##### Generalized identity & inner-layer exclusion
+
+@fig-r3-identity places ROSA's watermarked studio reference beside the sharpest close-ups from both worlds (#4 in each clip). Two $R_2$ questions answered themselves at once:
+
+1. **Explicit inner-layer exclusion stopped portrait bleed cold (`0%`).** Unlike $R_2$'s 3-layer collar stack, ROSA's plain dark-navy crewneck t-shirt disappeared across **every shot** in both $R_{3a}$ and $R_{3b}$. Bleed did not vanish altogether — it **shifted sideways into cross-pool garment mixing** ($R_{3a}$'s borrowed denim and added yellow tank; $R_{3b}$'s matte jacket and borrowed ribbed peach knit).
+2. **Generalized identity still preserved an unprompted signature trait.** Even without mentioning her hair streak anywhere in text, ROSA's bright yellow front lock stayed locked in **$3/3$ visible-face shots in $R_{3a}$** and **$4/4$ in $R_{3b}$** — holding right through $180^\circ$ spins. One subtle optical quirk surfaced in $R_{3a}$ #4: under bright overhead sun, the yellow front lock widened slightly along the crown, reading almost headband-like at full frame.
+
+::: {.study-outset}
+::: {#fig-r3-identity}
+::: {.ye-evidence-trio}
+::: {.ye-stack-item}
+![](assets/you-everywhere/input-rosa.jpg){.lightbox group="r3-identity" fig-alt="Watermarked studio reference portrait of Rosa with neutral expression, dark wavy hair with bright yellow front streak, and a plain dark-navy crewneck t-shirt."}
+[Ref · ROSA]{.ye-stack-tag}
+:::
+
+::: {.ye-stack-item}
+![](assets/you-everywhere/r3a-shot4-meadow.jpg){.lightbox group="r3-identity" fig-alt="R3a Shot 4 close-up in an alpine wildflower meadow showing Rosa in a yellow cardigan with an added matching yellow tank and bright yellow crown-widened hair streak."}
+[$R_{3a}$ #4 · Added tank & wide streak]{.ye-stack-tag}
+:::
+
+::: {.ye-stack-item}
+![](assets/you-everywhere/r3b-shot4-alcove.jpg){.lightbox group="r3-identity" fig-alt="R3b Shot 4 close-up inside a glowing glass alcove showing Rosa's likeness, locked blonde front streak, cream collared jacket, and cross-pool ribbed peach knit."}
+[$R_{3b}$ #4 · Cross-pool knit & streak]{.ye-stack-tag}
+:::
+:::
+
+Studio reference beside $R_{3a}$ #4 and $R_{3b}$ #4 close-ups — $0\%$ navy-tee bleed, unprompted streak lock, and cross-pool inner-layer drift.
+:::
+:::
+
+##### Per-key `[AESTHETIC]` evaluation
+
+Reading `[AESTHETIC]` key by key (@tbl-r3-aesthetic) shows which controls translated cleanly on the first pass and where **wording tension inside the prompt itself** triggered violations — most clearly in `Audio`.
+
+::: {.study-outset}
+
+| `[AESTHETIC]` key | $R_{3a}$ (`Var B` — Alpine Lake) | $R_{3b}$ (`Var C` — Botanical Dome) |
+|---|---|---|
+| **`Mood`** | **Realized** — radiant, breezy alpine energy carried across color, wind, and expression. | **Realized** — magical, hushed-to-luminous conservatory wonder throughout. |
+| **`Color & Light`** | **Realized** — electric turquoise water, cerulean sky, snow ridges, vibrant yellow/purple wildflowers. | **Realized** — indigo dome glass, amber paper lanterns, emerald/cyan glow, golden motes (dusty-rose shifted brighter pink in #5). |
+| **`Optics & Texture`** | **Realized** — crisp daylight digital clarity, natural saturation, kinetic drone lift balanced by locked lake bookends. | **Realized** — soft anamorphic glow, velvety bokeh, smooth floating glides (dome reflections muted in #6). |
+| **`Framing`** | **Realized w/ caveat** — peak backdrops, lake reflections, foreground petals, open timber post; **$46\%$ empty B-roll** and brief #7 hair starburst. | **Realized w/ caveat** — curved ironwork, leaf parallax, unobstructed CU; **$45\%$ empty B-roll**, minimal bridge moss, #7 pond-edge crop ambiguity. |
+| **`Shot Count`** | **Realized** — exactly $8$ shots / $7$ hard cuts. | **Realized** — exactly $8$ shots / $7$ hard cuts. |
+| **`Pacing`** | **Realized** — asymmetrical curve (`1.42s → 0.79s → 2.04s`). | **Realized** — asymmetrical curve (`1.63s → 0.83s → 1.63s`). |
+| **`Audio`** | **Drifted (prompt tension)** — bright piano + plucked strings, clear stream (#5) & wind (#6); pier creak/footsteps faint or absent. **Human-verified laughter at ~`6.x s` (#7)** — `[EXECUTION]` requested `"laughing out loud"` while `Audio` banned dialogue/sighs/gasps without naming laughter. | **Drifted (direct violation)** — ethereal harp, cello swells, droplets (#3) & dome echo; mist hum blended into ambience. **Human-verified soft `"haah"` sigh/gasp at ~`4.x s` (#4)** — violating explicit `zero ... sighs, gasps`. |
+| **`Optional V.O.`** | **Realized** — zero spoken dialogue or voiceover. | **Realized** — zero spoken dialogue or voiceover. |
+
+: Key-by-key Pass 2 evaluation of every `[AESTHETIC]` field across $R_{3a}$ and $R_{3b}$. {#tbl-r3-aesthetic tbl-colwidths="[18,41,41]"}
+
+:::
+
+##### Per-step `[EMOTION]` chain evaluation
+
+Both prompts opened with a **neutral studio portrait** and ended with full emotional lift — proving `[EMOTION]` genuinely overrides a resting face. Yet evaluating each chain step by step (@tbl-r3-emotion) reveals **two recurring structural shortcuts**: an ordering flip in $R_{3a}$, and **outsourcing the closing emotion to empty scenery** in both worlds.
+
+::: {.study-outset}
+
+| Step | $R_{3a}$ target → observed | $R_{3b}$ target → observed |
+|---|---|---|
+| **1** | `fresh curiosity` → **Delayed / flipped** (first seen softly in #5 bridge grin, *after* #4 wonder). | `hushed intrigue` → **Realized** (#2 quiet rear walkway posture + #4 opening parted-lip look). |
+| **2** | `crisp exhilaration` → **Early** (#2 outstretched arms on pier, rear-only). | `wide-eyed disbelief` → **Realized** (#4 `~3.8–4.0s` eyes widen, lips part — *triggered `"haah"`!*). |
+| **3** | `sparkling wonder` → **Realized** (#4 bright upward meadow gaze). | `enchanted wonder` → **Realized** (#3 cyan glow touch + #4/#5 upward gaze). |
+| **4** | `carefree laughter` → **Realized** (#7 full-teeth spin + audible laughter ~`6.x s`). | `warm delighted smile` → **Realized** (#4 rising smile + #7 radiant spin). |
+| **5** | `bright peaceful bliss` → **Outsourced to scenery** (#8 empty lake vista; zero quiet human face beat). | `serene glowing happiness` → **Outsourced to scenery** (#8 abstract pond bokeh; no serene face close). |
+
+: Step-by-step evaluation of both 5-beat `[EMOTION]` chains against observed shots. {#tbl-r3-emotion tbl-colwidths="[8,46,46]"}
+
+:::
+
+##### Framing under abstract slots
+
+Framing deserves its own close read at $L_2$ because **abstract shot-role bullets hand camera decisions to the generator without naming Subject in every slot**. Four framing patterns stood out across @fig-r3-framing:
+
+- **Empty B-roll ate nearly half the timeline:** Naming `Establish`, `Scale Shift`, and `Close` without specifying a human subject pushed **both** clips into $3/8$ subjectless shots ($4.63\,\text{s}$ / $46\%$ in $R_{3a}$; $4.54\,\text{s}$ / $45\%$ in $R_{3b}$). That produces gorgeous atmosphere, yet leaves only $\sim 4.6\text{–}4.8\,\text{s}$ for actual performance.
+- **Zero consecutive Wide $\to$ Tight loops:** Unlike $R_1$ ($5\times$) and $R_{2b}$ ($2\times$), inserting `Tactile Insert`, `Framed Glimpse`, and `Joyful Turn` roles cleanly broke the mechanical wide-to-tight reflex on **both** clips — and open-sightline framing cues (`timber bridge posts`, `translucent leaves`) kept ROSA's center frame completely unobstructed.
+- **Two opposite `Close` strategies:** $R_{3a}$ bookended #1 and #8 with the **exact same symmetrical lake composition** (a serene loop); $R_{3b}$ dissolved into **extreme shallow-DOF bokeh**.
+- **Framing edge artifacts & occlusion:** Rear/cuff framing hid $R_{3a}$'s white ribbed tank completely (#2–#3); $R_{3b}$ #7 cropped below the thighs directly above mirror-dark water (ambiguous footing); and $R_{3a}$ #7's kinetic whip-spin threw a single brief radial hair-starburst frame right at `7.00s` (readable in motion, jarring on freeze-frame).
+
+::: {.study-outset}
+::: {#fig-r3-framing}
+::: {.ye-pair-grid}
+::: {.ye-pair-slot}
+![](assets/you-everywhere/r3a-shot2-pier.jpg){.lightbox group="r3-framing" fig-alt="R3a Shot 2 rear wide view on a wooden pier showing Rosa in a coral-pink zip shell and light-wash denim jeans facing a turquoise alpine lake."}
+[$R_{3a}$ #2 · Rear pier & borrowed denim · $1.42\,\text{s}$]{.ye-stack-tag}
+:::
+
+::: {.ye-pair-slot}
+![](assets/you-everywhere/r3a-shot7-hairburst.jpg){.lightbox group="r3-framing" fig-alt="R3a Shot 7 kinetic whip-spin frame over an alpine ridge lake showing Rosa laughing with radially splayed hair."}
+[$R_{3a}$ #7 · Peak spin hair starburst · $7.00\,\text{s}$]{.ye-stack-tag}
+:::
+
+::: {.ye-pair-slot}
+![](assets/you-everywhere/r3b-shot3-fern.jpg){.lightbox group="r3-framing" fig-alt="R3b Shot 3 macro insert of Rosa's fingertips touching a wet fern frond as cyan bioluminescence blooms outward."}
+[$R_{3b}$ #3 · Cyan glow on touch · $2.63\,\text{s}$]{.ye-stack-tag}
+:::
+
+::: {.ye-pair-slot}
+![](assets/you-everywhere/r3b-shot7-pond.jpg){.lightbox group="r3-framing" fig-alt="R3b Shot 7 medium shot of Rosa smiling mid-spin in an apricot ribbed crewneck and beige trousers cropped directly above a mirror-dark lily pond."}
+[$R_{3b}$ #7 · Pond edge crop & knit lock · $7.04\,\text{s}$]{.ye-stack-tag}
+:::
+:::
+
+Selected $R_3$ framing moments — occlusion/borrowed denim ($R_{3a}$ #2), kinetic hair starburst ($R_{3a}$ #7), helpful cyan bioluminescence ($R_{3b}$ #3), and pond-edge waterline crop ($R_{3b}$ #7).
+:::
+:::
+
+*(One quiet technical footnote: dark blue-hour lighting lowered cut-contrast in $R_{3b}$ — `ffmpeg scene >= 0.20` missed Cut 1 at `f39` [`0.184`], while `>= 0.12` and PySceneDetect caught all $7/7$ cuts cleanly. Encoder GOP I-frames landed on non-cut frames in **both** clips [`f157` in $R_{3a}$, `f111` in $R_{3b}$], confirming that I-frames alone cannot substitute for visual strip verification.)*
+
+::: {.callout-note appearance="minimal"}
+**$R_3$ at a glance**
+
+- **What broke cleanly:** Both distinct $L_2$ prompts hit **`8/8` shot roles in exact order**, achieved **$0\%$ dark-navy reference bleed** via explicit inner-layer exclusion, locked ROSA's **unprompted yellow hair streak** across every visible face shot ($3/3$ in $R_{3a}$, $4/4$ in $R_{3b}$), and avoided consecutive **Wide $\to$ Tight** pairs.
+- **What pool indirection leaked:** Wardrobe bled *sideways* between pool items ($R_{3a}$ borrowed denim + added yellow tank; $R_{3b}$ #4 blended Wardrobe #3's ribbed peach knit + matte jacket), $R_{3b}$ dropped **`Lush canopy tunnel`** ($4/5$ locations), and empty B-roll slots claimed **$45\text{–}46\%$** of both clips.
+- **Audio & emotion lesson:** Both clips carried vocal leaks (`R3a` laughter ~`6.x s` from prompt tension; `R3b` `"haah"` ~`4.x s` violating `"zero sighs, gasps"`) and outsourced their final `"peaceful / serene"` beat to empty scenery.
+:::
+
+##### Why move to $R_4$
+
+$R_3$ completes **Triad A** and narrows the real failure mode down sharply. Abstract $L_2$ slots *do* steer pacing, role order, and emotional lift far better than expected — yet asking the video generator to cross-reference detached `[LOCATION POOL]` and `[WARDROBE POOL]` lists still invites **cross-pool garment blending, one dropped location, and nearly half the clip spent on subjectless framing**. Moving into **Triad B ($R_4$, $L_3$)** removes pool indirection completely: every unnumbered shot bullet binds one exact location, one camera-visible outfit, framing, posture, expression, camera move, style, and sound line directly.
+
+**Triad A recap ($R_1$–$R_3$, early read on $H_1$):** **$H_1$ is *partially supported* — and meaningfully sharpened.** Escalating $L_0 \to L_1 \to L_2$ broke $R_1$'s flat $1\,\text{s}$ metronome ($R_2$), stopped consecutive **Wide $\to$ Tight** repetition ($R_3$), eliminated reference-portrait shirt bleed once inner layers were explicitly banned ($R_3$), and executed $8/8$ generic shot roles in exact order. Yet **pool indirection still produced cross-pool wardrobe blending ($R_{3a}$, $R_{3b}$), a dropped location ($R_{3b}$ `4/5`), and `45–46%` empty B-roll weight** — confirming that the remaining adherence gap sits in detached pool matching, ready to isolate directly at $L_3$ in $R_4$.
 
 ### Triad B: explicit binding {#sec-manual-triad-b}
 
@@ -1360,6 +1739,7 @@ On $R_1$, both PySceneDetect (`detect-content` and `detect-adaptive`) and raw `f
 
 | Date | Revision | Summary |
 |---|---|---|
+| **2026-12-23** | **Rev 0.37** | Logged completed **`R3`** ($L_2$, two distinct prompts — $R_{3a}$ `Variant B` Alpine Lake and $R_{3b}$ `Variant C` Twilight Botanical Dome, `ROSA`, $16\text{:}9$) inside **`Media 3`** with separate per-tab verbatim prompts (`data-ye-separate-prompts="true"`), shared-ruler timeline (`@fig-r3-grid`), Pool-Indirection Matrix (`@tbl-r3-pools`), Generalized Identity & Exclusion plate (`@fig-r3-identity`), per-key `[AESTHETIC]` audit (`@tbl-r3-aesthetic`), per-step `[EMOTION]` chain audit (`@tbl-r3-emotion`), dedicated Framing analysis + 2×2 plate (`@fig-r3-framing`), human-verified vocal leaks ($R_{3a}$ laughter ~`6.x s`, $R_{3b}$ `"haah"` ~`4.x s`), **`R3` at a glance**, and **Triad A recap** ($R_1$–$R_3$, sharpened early read on $H_1$). |
 | **2026-12-23** | **Rev 0.36** | Deepened right-hand TOC (`toc-depth: 4`, `toc-expand: 2`) so individual runs ($R_1$, $R_2$, …) and Methodology triads appear in **On this page**. Added concise **$R_2$ at a glance** summary strip and synced **Figure 6** (`[CHARACTERS]`, `[AESTHETIC]`, `replace_wardrobe`) with the **literal compliance** framing and $R_{2a}$ #4 rail spatial ambiguity. |
 | **2026-12-23** | **Rev 0.35** | Fixed nested-bold markdown leak in `@tbl-r2-compare` (`**Wide → Tight pairs**`), flagged $R_{2a}$ #4 rail insert as a spatial-orientation ambiguity across JSON/audit/prose, trimmed $R_1$'s *Hidden intention* and $R_2$'s wardrobe/craft observations while reframing collar bleed as **literal compliance** (with *apple on a flying book* & taste-by-elimination subtext) and noting the open question on explicit portrait trait-listing vs. generalized identity lines. |
 | **2026-12-23** | **Rev 0.34** | Upgraded **`@fig-r2-morph`** into a stacked 4-row comparison paired with an interactive SVG **shot-duration dynamics** line graph (flat `1s` baseline vs. U-shaped `R2` intent, `R2a`, and `R2b` curves with hover tooltips and **`Play sweep`**). Fixed Quarto `<figure>` `text-align: center` leak inside both **`@fig-r2-morph`** and **`@fig-r2-prompt`**, rendered `[AESTHETIC]` as structured `KEY : VALUE` rows, added subtle dotted emphasis on key phrases, made Macro-Blocks collapsible (`Collapse all` / `Expand all`), moved the `< n / 10 >` pager to the fixed top bar of the sticky inspector, and linked existing Auteur Script glossary popovers across `R2` prose. |
