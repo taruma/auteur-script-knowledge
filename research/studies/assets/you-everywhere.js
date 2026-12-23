@@ -1,13 +1,15 @@
-/* V2 Run Card runtime for You, Everywhere (zero dependencies, single-file JSON driven).
+/* Editorial Monograph Run Plate runtime for You, Everywhere (zero dependencies).
  * Reads inline <script type="application/json" data-ye-data="R#"> blocks placed right
  * next to each <div class="ye-run-card" data-ye-run="R#"></div> container.
  * Features:
- *   - Two embedded views: Minimal (760px player-only) <-> Rail (1000px player + live shot list)
- *   - Custom cinema transport bar (Play/Pause, Prev/Next cut, 0.25x/0.5x/1x speed, Loop shot, Mute)
- *   - Corner portrait overlay (auto-fades on play, toggleable, click to enlarge)
- *   - Specialized 2 fps filmstrip playback scrubber (drag/click, rAF playhead, hover timecode)
- *   - Centered full-screen Studio Modal (playable video + scrubber left, tabbed workbench right)
- *   - Syncs currentTime seamlessly between inline card and modal with zero double audio
+ *   - Crisp inline SVG icons (zero emoji)
+ *   - Two embedded views: Player (760px body-width) <-> Rail (1000px outset + cue sheet)
+ *   - Custom flat transport bar (Play/Pause, Prev/Next cut, timecode, Loop clip [default], Loop shot, Speed, Mute)
+ *   - Single-active-video guard (starting any player pauses all others)
+ *   - Corner portrait overlay (auto-collapses after 3s of playback; restores on pause)
+ *   - Specialized 2 fps filmstrip playback scrubber (pointer/grabbing cursor, rAF playhead, hover timecode)
+ *   - Centered full-screen Studio Modal synced seamlessly to inline playback
+ *   - Collapsed-by-default verbatim Prompt used strip with Copy button
  */
 (() => {
   const esc = (s) =>
@@ -16,6 +18,22 @@
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
+
+  const ICON = {
+    play: '<svg class="ye-ico" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>',
+    pause: '<svg class="ye-ico" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>',
+    prev: '<svg class="ye-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>',
+    next: '<svg class="ye-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>',
+    repeat: '<svg class="ye-ico ye-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 2 21 6 17 10"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><polyline points="7 22 3 18 7 14"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>',
+    repeat1: '<svg class="ye-ico ye-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 2 21 6 17 10"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><polyline points="7 22 3 18 7 14"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/><path d="M11 10h1v4"/></svg>',
+    volOn: '<svg class="ye-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+    volOff: '<svg class="ye-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>',
+    expand: '<svg class="ye-ico ye-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>',
+    close: '<svg class="ye-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+    copy: '<svg class="ye-ico ye-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+    check: '<svg class="ye-ico ye-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
+    chevron: '<svg class="ye-ico ye-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>',
+  };
 
   const pillClass = (tag) => {
     const t = String(tag || '').toLowerCase();
@@ -27,9 +45,9 @@
   };
 
   const flagDot = (flag) => {
-    if (flag === 'warn') return '<span class="ye-flag-dot ye-flag-warn" title="Flagged issue"></span>';
+    if (flag === 'warn') return '<span class="ye-flag-dot ye-flag-warn" title="Issue flagged"></span>';
     if (flag === 'good') return '<span class="ye-flag-dot ye-flag-good" title="Strong frame"></span>';
-    if (flag === 'note') return '<span class="ye-flag-dot ye-flag-note" title="Note"></span>';
+    if (flag === 'note') return '<span class="ye-flag-dot ye-flag-note" title="Continuity note"></span>';
     return '';
   };
 
@@ -72,7 +90,7 @@
   lb.setAttribute('aria-modal', 'true');
   lb.setAttribute('aria-label', 'Enlarged image view');
   lb.hidden = true;
-  lb.innerHTML = '<button type="button" class="ye-lightbox-close" aria-label="Close enlarged view">×</button><img alt="">';
+  lb.innerHTML = `<button type="button" class="ye-lightbox-close" aria-label="Close enlarged view">${ICON.close}</button><img alt="">`;
   document.body.appendChild(lb);
   const lbImg = lb.querySelector('img');
   const openLightbox = (src, alt) => {
@@ -85,7 +103,7 @@
     lbImg.removeAttribute('src');
   };
   lb.addEventListener('click', (e) => {
-    if (e.target === lb || e.target.classList.contains('ye-lightbox-close')) closeLightbox();
+    if (e.target === lb || e.target.closest('.ye-lightbox-close')) closeLightbox();
   });
 
   // Reusable video stage (loop on by default; click frame toggles play/pause)
@@ -107,24 +125,25 @@
     </div>
   `;
 
-  // Custom cinema transport bar
+  // Flat hairline transport bar with inline SVG icons
   const buildTransportHTML = (data) => `
     <div class="ye-transport" data-transport>
       <div class="ye-tr-group">
-        <button type="button" class="ye-tr-btn ye-tr-play" data-tr-play aria-label="Play" title="Play / Pause">▶</button>
-        <button type="button" class="ye-tr-btn" data-tr-prev aria-label="Previous shot" title="Previous cut">⏮</button>
-        <button type="button" class="ye-tr-btn" data-tr-next aria-label="Next shot" title="Next cut">⏭</button>
+        <button type="button" class="ye-tr-btn ye-tr-play" data-tr-play aria-label="Play" title="Play / Pause">${ICON.play}</button>
+        <button type="button" class="ye-tr-btn" data-tr-prev aria-label="Previous shot" title="Previous cut">${ICON.prev}</button>
+        <button type="button" class="ye-tr-btn" data-tr-next aria-label="Next shot" title="Next cut">${ICON.next}</button>
         <span class="ye-tr-time"><strong data-tr-cur>00.00</strong> / ${fmtTime(data.duration)}s</span>
       </div>
       <div class="ye-tr-group">
-        <button type="button" class="ye-tr-btn is-active" data-tr-loop title="Loop mode: Clip (default) → Active Shot → Off">Loop: Clip</button>
+        <button type="button" class="ye-tr-btn is-active" data-tr-loop-clip aria-pressed="true" title="Loop full clip (on by default)">${ICON.repeat}<span>Clip</span></button>
+        <button type="button" class="ye-tr-btn" data-tr-loop-shot aria-pressed="false" title="Loop active shot only">${ICON.repeat1}<span data-tr-shot-label>Shot</span></button>
         <button type="button" class="ye-tr-btn ye-tr-speed" data-tr-speed title="Playback speed">1×</button>
-        <button type="button" class="ye-tr-btn" data-tr-mute aria-label="Mute" title="${esc(data.audio || 'Mute / Unmute')}">🔊</button>
+        <button type="button" class="ye-tr-btn" data-tr-mute aria-label="Mute" title="${esc(data.audio || 'Mute / Unmute')}">${ICON.volOn}</button>
       </div>
     </div>
   `;
 
-  // Reusable 2 fps filmstrip playback scrubber
+  // 2 fps filmstrip playback scrubber
   const buildScrubberHTML = (data) => {
     if (data.scrubber) {
       return `
@@ -164,7 +183,7 @@
     `;
   };
 
-  // Wire video + transport + PiP + 2 fps drag/click filmstrip scrubber + live rAF playhead
+  // Wire video + transport + PiP (3s auto-collapse) + 2 fps drag/click scrubber + live rAF playhead
   const wirePlayerUnit = (root, data, onShotChange) => {
     const video = root.querySelector('video');
     const vwrap = root.querySelector('[data-vwrap]');
@@ -180,15 +199,17 @@
     const prevBtn = root.querySelector('[data-tr-prev]');
     const nextBtn = root.querySelector('[data-tr-next]');
     const curEl = root.querySelector('[data-tr-cur]');
-    const loopBtn = root.querySelector('[data-tr-loop]');
+    const loopClipBtn = root.querySelector('[data-tr-loop-clip]');
+    const loopShotBtn = root.querySelector('[data-tr-loop-shot]');
+    const loopShotLabel = root.querySelector('[data-tr-shot-label]');
     const speedBtn = root.querySelector('[data-tr-speed]');
     const muteBtn = root.querySelector('[data-tr-mute]');
 
     let activeIdx = 0;
-    let loopMode = 'clip'; // 'clip' (default) | 'shot' | 'off'
+    let clipLoop = true;
     let lockedShotIdx = null;
     let speedIdx = 0;
-    let pipHidden = false; // manual toggle state
+    let pipHidden = false;
     let pipAutoCollapsed = false;
     let pipTimer = null;
     let rafId = null;
@@ -208,6 +229,20 @@
       const hidden = pipHidden || pipAutoCollapsed;
       pip?.classList.toggle('is-hidden', hidden);
       if (pipToggle) pipToggle.textContent = hidden ? 'Show Ref' : 'Ref';
+    };
+
+    const syncLoopUI = () => {
+      video.loop = clipLoop && lockedShotIdx == null;
+      if (loopClipBtn) {
+        loopClipBtn.classList.toggle('is-active', clipLoop);
+        loopClipBtn.setAttribute('aria-pressed', String(clipLoop));
+      }
+      if (loopShotBtn) {
+        const shotOn = lockedShotIdx != null;
+        loopShotBtn.classList.toggle('is-active', shotOn);
+        loopShotBtn.setAttribute('aria-pressed', String(shotOn));
+        if (loopShotLabel) loopShotLabel.textContent = shotOn ? `#${data.shots[lockedShotIdx].n}` : 'Shot';
+      }
     };
 
     const setPlayhead = (t) => {
@@ -263,7 +298,10 @@
 
     prevBtn?.addEventListener('click', () => {
       const target = Math.max(0, activeIdx - 1);
-      if (lockedShotIdx != null) lockedShotIdx = target;
+      if (lockedShotIdx != null) {
+        lockedShotIdx = target;
+        syncLoopUI();
+      }
       const s = data.shots[target];
       if (s) {
         video.currentTime = Math.max(0, s.start + 0.01);
@@ -273,7 +311,10 @@
 
     nextBtn?.addEventListener('click', () => {
       const target = Math.min(data.shots.length - 1, activeIdx + 1);
-      if (lockedShotIdx != null) lockedShotIdx = target;
+      if (lockedShotIdx != null) {
+        lockedShotIdx = target;
+        syncLoopUI();
+      }
       const s = data.shots[target];
       if (s) {
         video.currentTime = Math.max(0, s.start + 0.01);
@@ -281,26 +322,20 @@
       }
     });
 
-    loopBtn?.addEventListener('click', () => {
-      if (loopMode === 'clip') {
-        loopMode = 'shot';
+    loopClipBtn?.addEventListener('click', () => {
+      clipLoop = !clipLoop;
+      if (clipLoop) lockedShotIdx = null;
+      syncLoopUI();
+    });
+
+    loopShotBtn?.addEventListener('click', () => {
+      if (lockedShotIdx == null) {
         lockedShotIdx = activeIdx;
-        video.loop = false;
-        loopBtn.classList.add('is-active');
-        loopBtn.textContent = `Loop: #${data.shots[lockedShotIdx].n}`;
-      } else if (loopMode === 'shot') {
-        loopMode = 'off';
-        lockedShotIdx = null;
-        video.loop = false;
-        loopBtn.classList.remove('is-active');
-        loopBtn.textContent = 'Loop: Off';
+        clipLoop = false;
       } else {
-        loopMode = 'clip';
         lockedShotIdx = null;
-        video.loop = true;
-        loopBtn.classList.add('is-active');
-        loopBtn.textContent = 'Loop: Clip';
       }
+      syncLoopUI();
     });
 
     speedBtn?.addEventListener('click', () => {
@@ -312,15 +347,30 @@
 
     muteBtn?.addEventListener('click', () => {
       video.muted = !video.muted;
-      muteBtn.textContent = video.muted ? '🔇' : '🔊';
+      muteBtn.innerHTML = video.muted ? ICON.volOff : ICON.volOn;
       muteBtn.setAttribute('aria-label', video.muted ? 'Unmute' : 'Mute');
     });
+
+    const onPauseOrEnd = () => {
+      vwrap.classList.remove('is-playing');
+      if (playBtn) {
+        playBtn.innerHTML = ICON.play;
+        playBtn.setAttribute('aria-label', 'Play');
+      }
+      clearPipTimer();
+      if (pipAutoCollapsed) {
+        pipAutoCollapsed = false;
+        syncPipDOM();
+      }
+      stopTick();
+      setPlayhead(video.currentTime);
+    };
 
     video.addEventListener('play', () => {
       pauseOthers(video);
       vwrap.classList.add('is-playing');
       if (playBtn) {
-        playBtn.textContent = '❚❚';
+        playBtn.innerHTML = ICON.pause;
         playBtn.setAttribute('aria-label', 'Pause');
       }
       clearPipTimer();
@@ -332,34 +382,8 @@
       }
       startTick();
     });
-    video.addEventListener('pause', () => {
-      vwrap.classList.remove('is-playing');
-      if (playBtn) {
-        playBtn.textContent = '▶';
-        playBtn.setAttribute('aria-label', 'Play');
-      }
-      clearPipTimer();
-      if (pipAutoCollapsed) {
-        pipAutoCollapsed = false;
-        syncPipDOM();
-      }
-      stopTick();
-      setPlayhead(video.currentTime);
-    });
-    video.addEventListener('ended', () => {
-      vwrap.classList.remove('is-playing');
-      if (playBtn) {
-        playBtn.textContent = '▶';
-        playBtn.setAttribute('aria-label', 'Play');
-      }
-      clearPipTimer();
-      if (pipAutoCollapsed) {
-        pipAutoCollapsed = false;
-        syncPipDOM();
-      }
-      stopTick();
-      setPlayhead(video.currentTime);
-    });
+    video.addEventListener('pause', onPauseOrEnd);
+    video.addEventListener('ended', onPauseOrEnd);
     video.addEventListener('timeupdate', () => {
       if (!rafId) setPlayhead(video.currentTime);
     });
@@ -383,11 +407,12 @@
       scrubber.addEventListener('pointerdown', (e) => {
         e.preventDefault();
         scrubbing = true;
+        scrubber.classList.add('is-scrubbing');
         scrubber.setPointerCapture?.(e.pointerId);
         const { time } = timeFromClientX(e.clientX);
         if (lockedShotIdx != null) {
           lockedShotIdx = findShotIdx(data, time);
-          loopBtn.textContent = `Loop #${data.shots[lockedShotIdx].n}`;
+          syncLoopUI();
         }
         video.currentTime = time;
         setPlayhead(time);
@@ -403,6 +428,7 @@
       });
       const endScrub = () => {
         scrubbing = false;
+        scrubber.classList.remove('is-scrubbing');
       };
       scrubber.addEventListener('pointerup', endScrub);
       scrubber.addEventListener('pointercancel', endScrub);
@@ -459,7 +485,7 @@
         if (s) {
           if (lockedShotIdx != null) {
             lockedShotIdx = idx;
-            loopBtn.textContent = `Loop #${s.n}`;
+            syncLoopUI();
           }
           video.currentTime = Math.max(0, s.start + 0.01);
           setPlayhead(s.start + 0.01);
@@ -483,7 +509,7 @@
     <div class="ye-modal">
       <div class="ye-modal-head">
         <div class="ye-modal-title-wrap" data-md-head></div>
-        <button type="button" class="ye-modal-close" data-md-close aria-label="Close studio view">×</button>
+        <button type="button" class="ye-modal-close" data-md-close aria-label="Close studio view">${ICON.close}</button>
       </div>
       <div class="ye-modal-grid">
         <div class="ye-modal-left" data-md-left></div>
@@ -559,7 +585,7 @@
 
     const tabs = [
       { k: 'shots', l: `Shots (${data.shots.length})` },
-      { k: 'audit', l: 'Audit tags' },
+      { k: 'audit', l: 'Audit' },
       { k: 'prompts', l: prompts.length > 1 ? `Prompts (${prompts.map((p) => p.key).join('/')})` : 'Prompt' },
       { k: 'strip', l: '2 fps Strip' },
       { k: 'meta', l: 'Meta' },
@@ -625,20 +651,22 @@
       }
       const refNote = data.promptRef
         ? `Reuses exact prompt from ${data.promptRef} without wording edits.`
-        : activeP.selected
-          ? `Selected for ${data.id} generation (n = 1). Other variants remain open for independent reader replication.`
-          : 'Unselected alternative — preserved so readers can run their own variation.';
+        : `Exact verbatim prompt passed to the video generator for ${data.id} (n = 1).`;
       bodyEl.innerHTML = `
         <div style="display:flex;flex-direction:column;gap:0.6rem;">
           <div class="ye-prompt-bar">
-            <div class="ye-prompt-btns">
-              ${prompts
-                .map(
-                  (p) => `<button type="button" class="ye-btn ye-prompt-btn ${p.key === activeP.key ? 'is-active' : ''}" data-md-prompt="${esc(p.key)}">Variant ${esc(p.key)} · ${esc(p.label)}${p.selected ? ' ✓' : ''}</button>`
-                )
-                .join('')}
-            </div>
-            <button type="button" class="ye-btn" data-md-copy>${modalState.copied ? 'Copied!' : 'Copy prompt'}</button>
+            ${
+              prompts.length > 1
+                ? `<div class="ye-prompt-btns">
+                     ${prompts
+                       .map(
+                         (p) => `<button type="button" class="ye-btn ye-prompt-btn ${p.key === activeP.key ? 'is-active' : ''}" data-md-prompt="${esc(p.key)}">Variant ${esc(p.key)} · ${esc(p.label)}</button>`
+                       )
+                       .join('')}
+                   </div>`
+                : `<span class="ye-prompt-foot"><strong>${esc(data.variant || `Variant ${activeP.key}`)}</strong> · ${esc(activeP.label)}</span>`
+            }
+            <button type="button" class="ye-btn" data-md-copy>${modalState.copied ? `${ICON.check}<span>Copied</span>` : `${ICON.copy}<span>Copy</span>`}</button>
           </div>
           <pre class="ye-prompt-pre">${esc(activeP.text)}</pre>
           <div class="ye-prompt-foot">${esc(refNote)}</div>
@@ -701,8 +729,8 @@
     modalBackdrop.querySelector('[data-md-head]').innerHTML = `
       <span class="ye-badge-id">${esc(data.id)}</span>
       <span class="ye-badge-lvl">${esc(data.level)}</span>
-      <span class="ye-modal-title">${esc(data.title)} — ${esc(data.variant)}</span>
-      <span class="ye-modal-sub">${esc(data.portrait?.name || '')} · ${esc(data.aspect)} · ${data.duration.toFixed(2)}s · n = 1</span>
+      <span class="ye-modal-title">${esc(data.title)}</span>
+      <span class="ye-modal-sub">${esc(data.variant)} · ${esc(data.portrait?.name || '')} · ${esc(data.aspect)} · ${data.duration.toFixed(2)}s · n = 1</span>
     `;
 
     const leftEl = modalBackdrop.querySelector('[data-md-left]');
@@ -723,7 +751,7 @@
     renderModalTabs();
   };
 
-  // Mount every inline V2 card (supports both Minimal 760px player-only & Rail 1000px views)
+  // Mount every inline editorial plate
   document.querySelectorAll('.ye-run-card[data-ye-run]').forEach((mount) => {
     const id = mount.dataset.yeRun;
     const data = runs[id];
@@ -736,16 +764,16 @@
       ? `<details class="ye-used-prompt">
            <summary>
              <span class="ye-used-prompt-label">
-               <span class="ye-used-prompt-caret" aria-hidden="true">▸</span>
-               <span><strong>Prompt used</strong> · ${esc(data.promptRef ? `Exact copy of ${data.promptRef}` : `Variant ${usedPrompt.key} — ${usedPrompt.label}`)}</span>
+               <span class="ye-used-prompt-caret" aria-hidden="true">${ICON.chevron}</span>
+               <span><strong>Prompt used</strong> · ${esc(data.promptRef ? `Exact copy of ${data.promptRef}` : `${data.variant || `Variant ${usedPrompt.key}`} — ${usedPrompt.label}`)}</span>
              </span>
-             <span>${cardPrompts.length > 1 ? `+${cardPrompts.length - 1} reader alts in studio` : 'Click to expand'}</span>
+             <span>${cardPrompts.length > 1 ? `+${cardPrompts.length - 1} alts` : 'Expand'}</span>
            </summary>
            <div class="ye-used-prompt-body">
              <pre class="ye-prompt-pre">${esc(usedPrompt.text)}</pre>
              <div class="ye-used-prompt-foot">
                <span>${esc(data.promptRef ? `Reused verbatim from ${data.promptRef}.` : 'Verbatim prompt passed to the video generator.')}</span>
-               <button type="button" class="ye-btn" data-card-copy>Copy prompt</button>
+               <button type="button" class="ye-btn" data-card-copy>${ICON.copy}<span>Copy</span></button>
              </div>
            </div>
          </details>`
@@ -758,14 +786,14 @@
             <span class="ye-badge-id">${esc(data.id)}</span>
             <span class="ye-badge-lvl">${esc(data.level)}</span>
             <span class="ye-head-title">${esc(data.title)}</span>
-            <span class="ye-head-sub">· ${esc(data.variant)} · ${esc(data.aspect)} · ${data.duration.toFixed(2)}s · n = 1</span>
+            <span class="ye-head-sub">${esc(data.variant)} · ${esc(data.aspect)} · ${data.duration.toFixed(2)}s · n = 1</span>
           </div>
           <div class="ye-head-actions">
             <div class="ye-seg-toggle" role="group" aria-label="Embedded layout">
               <button type="button" data-view="minimal" class="${startMinimal ? 'is-active' : ''}" title="Player only (fits 760px body column)">Player</button>
               <button type="button" data-view="rail" class="${!startMinimal ? 'is-active' : ''}" title="Player + live shot rail">Rail</button>
             </div>
-            <button type="button" class="ye-btn ye-btn-accent" data-open="shots">Full studio ⤢</button>
+            <button type="button" class="ye-btn ye-btn-accent" data-open="shots">${ICON.expand}<span>Full studio</span></button>
           </div>
         </div>
 
@@ -777,14 +805,14 @@
             <div class="ye-minimal-links">
               <button type="button" class="ye-btn" data-open="shots">Shots</button>
               <button type="button" class="ye-btn" data-open="audit">Audit</button>
-              <button type="button" class="ye-btn" data-open="prompts">A / B / C</button>
+              <button type="button" class="ye-btn" data-open="prompts">Prompt</button>
               <button type="button" class="ye-btn" data-open="strip">2 fps</button>
             </div>
           </div>
 
           <div class="ye-rail" role="region" aria-label="${esc(data.id)} shot list">
             <div class="ye-rail-head">
-              <span>Shots (click to seek)</span>
+              <span>Shots</span>
               <span>${data.shots.length} cuts</span>
             </div>
             <div class="ye-rail-list" data-rail>
@@ -801,9 +829,14 @@
                 )
                 .join('')}
             </div>
+            <div class="ye-rail-legend" aria-label="Dot legend">
+              <span class="ye-rail-legend-item"><span class="ye-flag-dot ye-flag-warn"></span>issue</span>
+              <span class="ye-rail-legend-item"><span class="ye-flag-dot ye-flag-good"></span>strong</span>
+              <span class="ye-rail-legend-item"><span class="ye-flag-dot ye-flag-note"></span>note</span>
+            </div>
             <div class="ye-rail-quick">
               <button type="button" class="ye-btn" data-open="audit">Audit</button>
-              <button type="button" class="ye-btn" data-open="prompts">A / B / C</button>
+              <button type="button" class="ye-btn" data-open="prompts">Prompt</button>
               <button type="button" class="ye-btn" data-open="strip">2 fps</button>
             </div>
           </div>
@@ -841,8 +874,8 @@
         try {
           await navigator.clipboard.writeText(usedPrompt.text);
         } catch {}
-        cardCopyBtn.textContent = 'Copied!';
-        setTimeout(() => { cardCopyBtn.textContent = 'Copy prompt'; }, 1400);
+        cardCopyBtn.innerHTML = `${ICON.check}<span>Copied</span>`;
+        setTimeout(() => { cardCopyBtn.innerHTML = `${ICON.copy}<span>Copy</span>`; }, 1400);
       });
     }
   });

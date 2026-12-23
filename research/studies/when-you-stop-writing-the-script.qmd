@@ -276,7 +276,7 @@ Four operating rules bind the 20 runs together:
 
 1. **Horizontal `16:9` default:** Every run uses `16:9` landscape framing except `R6` (`9:16` vertical twin of `R4`).
 2. **Distinct worlds, comparable intent:** Every independent run uses a different location and visual style (mood may stay similar); only `R4`↔`R6` and `R10`↔`R20` repeat identical prompt text.
-3. **Sequential drafting, frozen contract:** While the table contracts and hypotheses stay fixed, each run's creative concept and prompt are written one iteration at a time — paused, generated, and reviewed before moving on, with completed runs never edited retroactively. Each slot drafts **three candidate variants (`A` / `B` / `C`)**; one is selected for generation and the remaining two stay archived inline so readers can run independent comparisons.
+3. **Sequential drafting, frozen contract:** While the table contracts and hypotheses stay fixed, each run's creative concept and prompt are written one iteration at a time — paused, generated, and reviewed before moving on, with completed runs never edited retroactively. Three candidate options are drafted during review; **only the selected verbatim prompt** is archived inside the published run card.
 4. **One locked compiler prompt (`R10`–`R19`):** Finalized before `R10` begins (and archived inline in [Prompt anatomy](#sec-anatomy)), then held untouched through `R19`.
 5. **Every slot stays traceable:** No failed run is silently replaced or skipped; unexpected failures are treated as primary findings.
 
@@ -391,7 +391,7 @@ Triad A asks how much planning variety comes from adding structure alone before 
 
 #### `R1` — Coastal Brazil ($L_0$, baseline) {#sec-r1}
 
-`R1` tests the plainest possible starting point: one natural-language paragraph asking for `10` distinct shots across `5` locations with varied angles and movement — zero structural blocks, zero shot slots, zero timestamps, and zero aspect-ratio text. Press play below, scrub any cut on the ruler or right-hand shot rail, or open the inspector drawer for Pass 2 audit tags, all three proposed variants (`B` selected; `A` and `C` open for readers), and the `2 fps` contact strip.
+`R1` tests the plainest possible starting point: one natural-language paragraph asking for `10` distinct shots across `5` locations with varied angles and movement — zero structural blocks, zero shot slots, zero timestamps, and zero aspect-ratio text. Press play below, scrub any cut on the `2 fps` filmstrip or right-hand shot rail, expand the verbatim prompt underneath, or open **Full studio** for Pass 2 audit tags and the full contact strip.
 
 ::: {.study-outset}
 
@@ -450,18 +450,6 @@ Triad A asks how much planning variety comes from adding structure alone before 
       "label": "Coastal Brazil",
       "selected": true,
       "text": "Create a breezy 10-second travel montage featuring the person in @image1 spending a day in coastal Brazil — wandering a sun-bleached beach boardwalk, climbing painted hillside steps, walking through a lush tropical botanical glasshouse, crossing an open elevated overlook, and watching the ocean from rocky cliffs at sunset. Show 10 distinct shots with varied camera angles, distances, and movement, changing her outfit naturally to suit the warm tropical heat while keeping her face and hair consistent. Shoot it in a vivid handheld cinema style with bright natural daylight, rich emerald and salt-washed color, subtle film grain, and a continuous upbeat instrumental acoustic score with no dialogue or voiceover. No on-screen text, subtitles, or watermarks."
-    },
-    {
-      "key": "A",
-      "label": "Morocco",
-      "selected": false,
-      "text": "Create a cinematic 10-second travel montage featuring the person in @image1 exploring Morocco — moving across sunlit Marrakech alleys, a spice market courtyard, a brass lantern arcade, a rooftop terrace at dusk, and the open Atlas desert ridge. Show 10 different shots with varied camera angles, distances, and movement, changing her outfit naturally to fit each place while keeping her face and hair consistent. Shoot it in a warm documentary cinema style with natural sunlight, rich terracotta and shadow contrast, gentle film grain, and a continuous instrumental ambient score with no dialogue or voiceover. No on-screen text, subtitles, or watermarks."
-    },
-    {
-      "key": "C",
-      "label": "Seoul",
-      "selected": false,
-      "text": "Create a sleek 10-second urban montage featuring the person in @image1 moving through Seoul at night — crossing a rain-slicked downtown intersection, waiting on a glass-walled elevated train platform, walking down a narrow lantern-lit food alley, pausing on a steel river footbridge, and standing on a high-rise rooftop over glowing city traffic. Show 10 different shots with varied camera angles, distances, and movement, changing her outfit naturally to fit each moment while keeping her face and hair consistent. Shoot it in a crisp modern low-light cinema style with wet pavement reflections, cool cyan and warm tungsten contrast, gentle halation, and a continuous pulsing instrumental electronic score with no dialogue or voiceover. No on-screen text, subtitles, or watermarks."
     }
   ]
 }
