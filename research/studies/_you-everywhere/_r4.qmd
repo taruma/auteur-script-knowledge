@@ -126,7 +126,7 @@ Runtime share of empty scenery, wide/rear/insert frames, and readable faces from
 
 ##### Lighting adherence mirrored frame by frame
 
-Both prompts explicitly asked for distinct lighting progressions, so @fig-r4-color serves strictly as **visual adherence proof** rather than an unexpected discovery. Pairing each clip's $2\,\text{fps}$ filmstrip directly against its $20$ sampled mean RGB swatches and luminance curve across a shared center ruler shows the translation cleanly at a glance: $R_{4a}$ stays dark ($16\text{–}27\%$) through the night pursuit before jumping sharply into dawn ($56\%$ at $8\text{–}10\,\text{s}$), while $R_{4b}$ steps from cool misty morning through neutral midday and warm terracotta afternoon to golden coastal dusk.
+Both prompts explicitly asked for distinct lighting progressions, so @fig-r4-color serves strictly as **visual adherence proof** rather than an unexpected discovery. Pairing each clip's $2\,\text{fps}$ filmstrip directly against its $20$ sampled mean RGB swatches and luminance curve across a shared center ruler shows the translation cleanly at a glance: $R_{4a}$ stays dark ($16\text{–}27\%$) through the night pursuit before climbing sharply into dawn ($43\text{–}56\%$ at $8\text{–}10\,\text{s}$, peaking at $56\%$), while $R_{4b}$ steps from cool misty morning through neutral midday and warm terracotta afternoon to golden coastal dusk.
 
 ::: {.study-outset}
 ::: {#fig-r4-color}
@@ -163,49 +163,9 @@ Four-wardrobe continuity arc matrix — click any wardrobe chip or shot card to 
 :::
 :::
 
-##### Boundaries, logic, and writing for the human reader
-
-The sharpest contrast inside $R_4$ wasn't timing or pairing — it was **wording polarity** (@fig-r4-polarity). Scoped honestly to $n = 1$ (observational signal, never causal proof), every explicit ban inside $R_{4a}$ coincided with a leak of the exact detail it named: banning *"hoodie, hood, drawstrings, or blue clothing"* preceded a dusty slate-blue hood patch in **#6** (`6.50–6.75s`) plus collar cord stoppers in **#3** (even though **Evan**'s photo shows no drawstrings), while banning *"zero sighs, gasps, grunts, laughter, or heavy breathing"* preceded a **human-verified audible relief sigh** in **#8** (`~8.5–9.2s`). By contrast, $R_{4b}$'s affirmative phrasing cleared slate-blue color bleed completely, kept lips closed with zero vocal leaks, and reduced the soundtrack to foley plus a faint SFX-like ambient drone.
-
-Still, it helps not to treat *"positive vs. negative"* as dogma. Start by picturing both ideas visually (@fig-r4-fences): **row 1** shows what shape of rule you draw inside an infinite possibility space $\Omega$, and **row 2** shows how wide you place those fences from start ($t = 0$) to finish ($t = D$).
-
-::: {.study-outset}
-::: {#fig-r4-fences}
-```{=html}
-<div class="ye-boundary-corridor"
-     data-ye-boundary-corridor="R4"
-     role="region"
-     aria-label="Stacked conceptual SVG diagrams comparing set boundaries inside Omega and S-to-T trajectory corridors on a time grid"></div>
-```
-
-Stacked conceptual geometry — **rule shape** inside $\Omega$ (`P₁ ∧ P₂`, `Ω \ B`, `(P₁ ∧ P₂) \ B`, click any symbol chip to highlight it) above **fence width** from start (`t = 0`) to finish (`t = D`) on a subtle variation grid.
-:::
-:::
-
-In set notation, those same three shapes compress into one quiet line:
-
-$$S_{\text{target}} = \bigl\{\, x \in \Omega \;\big|\; P_1(x) \land P_2(x) \land \dots \land P_k(x) \,\bigr\} \qquad \text{vs.} \qquad \Omega \setminus B$$
-
-Positive rules narrow $\Omega$ by **intersection** ($\land$, *"fences and boundaries, not handcuffs"*). Negative exclusions carve out a **complement** ($\Omega \setminus B$) — genuinely useful whenever your real intent *is* exclusionary (*"not what the reference portrait is wearing"*), even though naming $B$ inside $\Omega \setminus B$ keeps that concept sitting inside the prompt text. In practice, you can mix both deliberately.
-
-More importantly, that leaves a deeper authorial choice: **write strictly for a model's suspected quirks, or write clearly for yourself as a human reader.** Because model behavior shifts across versions and engines, anchoring the script to clear human-readable intent keeps your work adaptable to whatever model arrives next — the exact reason **Auteur Script stays platform- and model-agnostic**.
-
-::: {.study-outset}
-::: {#fig-r4-polarity}
-```{=html}
-<div class="ye-polarity-diff"
-     data-ye-polarity-diff="R4"
-     role="region"
-     aria-label="Side-by-side comparison of R4a negative prohibition wording and R4b positive rephrase wording with rendered proof"></div>
-```
-
-Exact prompt wording side by side with rendered footage and audio — negative prohibitions ($R_{4a}$) versus affirmative rephrasing ($R_{4b}$), scoped to $n = 1$.
-:::
-:::
-
 ##### Identity lock & residual hood inertia
 
-Checking **Evan**'s studio portrait directly beside every readable face (@fig-r4-identity) highlights one quiet caveat behind the polarity split. Likeness held remarkably well across both runs — wavy curtain hair, wispy mustache, chin scruff, and **Evan**'s signature cheek dimples peaking in $R_{4a}$ **#8** and $R_{4b}$ **#3** / **#8**. Yet even with $0\%$ blue bleed in $R_{4b}$, unrequested **non-blue hood shapes** still rested behind the collar of `W1` (**#1–#3**) and draped behind **#4**'s shoulder — suggesting **garment-silhouette inertia** carries over from the portrait even after color switches completely.
+Checking **Evan**'s studio portrait directly beside every readable face (@fig-r4-identity) highlights how likeness and portrait silhouette behaved across both runs. Facial identity held remarkably well — wavy curtain hair, wispy mustache, chin scruff, and **Evan**'s signature cheek dimples peaking in $R_{4a}$ **#8** and $R_{4b}$ **#3** / **#8**. Yet even with $0\%$ blue bleed in $R_{4b}$, unrequested **non-blue hood shapes** still rested behind the collar of `W1` (**#1–#3**) and draped behind **#4**'s shoulder — suggesting **garment-silhouette inertia** carries over from the portrait even after color switches completely.
 
 ::: {.study-outset}
 ::: {#fig-r4-identity}
@@ -286,6 +246,46 @@ Four micro-literalism misses across $R_{4a}$ and $R_{4b}$ with collapsible verba
 :::
 :::
 
+##### Boundaries, logic, and writing for the human reader
+
+With all footage evidence on the table, the sharpest contrast across $R_4$ comes down to **wording polarity** (@fig-r4-polarity). Scoped honestly to $n = 1$ (observational signal, never causal proof), every explicit ban inside $R_{4a}$ coincided with a leak of the exact detail it named: banning *"hoodie, hood, drawstrings, or blue clothing"* preceded a dusty slate-blue hood patch in **#6** (`6.50–6.75s`, $23/241$ frames $\approx 9.5\%$) plus collar cord stoppers in **#3** (even though **Evan**'s photo shows no drawstrings), while banning *"zero sighs, gasps, grunts, laughter, or heavy breathing"* preceded a **human-verified audible relief sigh** in **#8** (`~8.5–9.2s`). By contrast, $R_{4b}$'s affirmative phrasing cleared slate-blue color bleed completely, kept lips closed with zero vocal leaks, and reduced the soundtrack to foley plus a faint SFX-like ambient drone.
+
+::: {.study-outset}
+::: {#fig-r4-polarity}
+```{=html}
+<div class="ye-polarity-diff"
+     data-ye-polarity-diff="R4"
+     role="region"
+     aria-label="Side-by-side comparison of R4a negative prohibition wording and R4b positive rephrase wording with rendered proof"></div>
+```
+
+Exact prompt wording side by side with rendered footage and audio — negative prohibitions ($R_{4a}$) versus affirmative rephrasing ($R_{4b}$), scoped to $n = 1$.
+:::
+:::
+
+Still, it helps not to treat *"positive vs. negative"* as dogma. Start by picturing both ideas visually (@fig-r4-fences): **row 1** shows what shape of rule you draw inside an infinite possibility space $\Omega$, and **row 2** shows how wide you place those fences from start ($t = 0$) to finish ($t = D$).
+
+::: {.study-outset}
+::: {#fig-r4-fences}
+```{=html}
+<div class="ye-boundary-corridor"
+     data-ye-boundary-corridor="R4"
+     role="region"
+     aria-label="Stacked conceptual SVG diagrams comparing set boundaries inside Omega and S-to-T trajectory corridors on a time grid"></div>
+```
+
+Stacked conceptual geometry — **rule shape** inside $\Omega$ (`P₁ ∧ P₂`, `Ω \ B`, `(P₁ ∧ P₂) \ B`, hover directly over any symbol or chip) above **fence width** from start (`t = 0`) to finish (`t = D`) on a subtle variation grid.
+:::
+:::
+
+In set notation, those same three shapes compress into one quiet line:
+
+$$S_{\text{target}} = \bigl\{\, x \in \Omega \;\big|\; P_1(x) \land P_2(x) \land \dots \land P_k(x) \,\bigr\} \qquad \text{vs.} \qquad \Omega \setminus B$$
+
+Positive rules narrow $\Omega$ by **intersection** ($\land$, *"fences and boundaries, not handcuffs"*). Negative exclusions carve out a **complement** ($\Omega \setminus B$) — genuinely useful whenever your real intent *is* exclusionary (*"not what the reference portrait is wearing"*), even though naming $B$ inside $\Omega \setminus B$ keeps that concept sitting inside the prompt text. In practice, you can mix both deliberately.
+
+More importantly, that leaves a deeper authorial choice: **write strictly for a model's suspected quirks, or write clearly for yourself as a human reader.** Because model behavior shifts across versions and engines, anchoring the script to clear human-readable intent keeps your work adaptable to whatever model arrives next — the exact reason **Auteur Script stays platform- and model-agnostic**.
+
 ##### What the numbers actually mean
 
 Putting every measurement side by side yields four grounded observations — strictly first-pass behavior ($n = 1$), yet sharp enough to steer our next runs:
@@ -298,7 +298,7 @@ Putting every measurement side by side yields four grounded observations — str
 ::: {.callout-note appearance="minimal" collapse="true"}
 ## Technical cut-detection note
 
-Low-contrast rain-night footage defeated automated scene detection on $R_{4a}$: `PySceneDetect 0.7.1` caught only $5$ of $7$ hard cuts (missing `4.833s` and `6.792s`), and `ffmpeg scene >= 0.12` missed `6.792s` while adding two motion false positives (`0.042s`, `7.875s`). Only the I-frame index paired with frame-by-frame $24\,\text{fps}$ inspection isolated all $7$ true cuts cleanly (excluding non-cut GOP I-frames at `7.625s` and `9.625s`). Brighter lighting separation in $R_{4b}$ let every detector match $7/7$ hard cuts verbatim (with `6.250s` residual delta and `7.042s` GOP I-frame excluded visually).
+Low-contrast rain-night footage defeated automated scene detection on $R_{4a}$: `PySceneDetect 0.7.1` caught only $5$ of $7$ hard cuts (missing `4.833s` and `6.792s`), and `ffmpeg scene >= 0.12` missed `6.792s` while adding two motion false positives (`0.042s`, `7.875s`). Only the I-frame index paired with frame-by-frame $24\,\text{fps}$ inspection isolated all $7$ true cuts cleanly (excluding non-cut GOP I-frames at `7.625s` and `9.625s`). Brighter lighting separation in $R_{4b}$ let every detector match $7/7$ hard cuts verbatim (with `6.250s` residual delta and `7.042s` GOP I-frame excluded visually). *(Subtracting two-decimal rounded timestamps in $R_{4a}$ shifts **#4** by $0.01\,\text{s}$: exact `22/24` frames = $0.92\,\text{s}$.)*
 :::
 
 ::: {.callout-note appearance="minimal"}

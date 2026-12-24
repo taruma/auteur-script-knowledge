@@ -173,7 +173,7 @@
       {
         "runId": "R4a",
         "label": "R4a · Night → Dawn",
-        "summary": "Dark 16–27% (0–8s) → 56% dawn jump",
+        "summary": "Dark 16–27% (0–8s) → 43–56% dawn jump",
         "strip": "assets/you-everywhere/r4a-scrubber.jpg",
         "swatches": [
           { "t": 0.25, "hex": "#44445d", "lum": 27.4 }, { "t": 0.75, "hex": "#444357", "lum": 26.9 },
