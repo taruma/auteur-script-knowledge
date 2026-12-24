@@ -26,6 +26,7 @@
     const isVertA = dataA.aspect === '9:16';
     const isVertB = dataB.aspect === '9:16';
     const mixedAspect = isVertA !== isVertB;
+    const dualVertical = isVertA && isVertB;
     const subMeta = mount.dataset.yePairSub || `${dataA.variant} · ${dataA.portrait?.name || ''} · ${dataA.aspect} · ${dataA.duration.toFixed(2)}s · 2 seeds`;
     const sharedPrompts = YE.resolvePrompts(dataA);
     const sharedPrompt = separatePrompts ? null : (sharedPrompts.find((p) => p.selected) || sharedPrompts[0] || null);
@@ -90,7 +91,7 @@
           </div>
 
           <div data-cmp-view="2up">
-            <div class="ye-cmp-videos${mixedAspect ? ' is-mixed-aspect' : ''}">
+            <div class="ye-cmp-videos${mixedAspect ? ' is-mixed-aspect' : ''}${dualVertical ? ' is-dual-vertical' : ''}">
               <div class="ye-cmp-slot${isVertA ? ' is-vertical' : ' is-wide'}">
                 <div class="ye-cmp-frame${isVertA ? ' is-vertical' : ''}" data-cmp-frame="a" title="Click to play/pause both clips">
                   <video loop playsinline preload="metadata" src="${YE.esc(dataA.video)}" aria-label="${YE.esc(idA)} comparison video"></video>

@@ -1,0 +1,50 @@
+#### Triad B recap ($R_4$–$R_6$) {#sec-triad-b-recap}
+
+Pause checkpoint before stressing the $10\,\text{s}$ pacing budget. Holding explicit zero-indirection $L_3$ binding across three worlds — rain-night color, stark monochrome, and both aspect ratios — showed what direct shot-line authoring reliably locks and what stays fragile:
+
+::: {.study-outset}
+```{=html}
+<div class="ye-recap-grid" role="region" aria-label="Triad B progression recap from R4 to R6">
+  <article class="ye-recap-card is-l3a">
+    <div class="ye-recap-head">
+      <span class="ye-recap-id">R<sub>4</sub></span>
+      <span class="ye-recap-lvl">L<sub>3</sub> · Zero-indirection anchor</span>
+    </div>
+    <div class="ye-recap-sub">Night-to-Dawn &amp; Dawn-to-Dusk · Evan (2 prompts)</div>
+    <div class="ye-recap-row"><strong>What we tested</strong><span>Removed pools completely; bound every shot bullet to one location, outfit, lighting beat, and positive-vs-negative exclusion wording.</span></div>
+    <div class="ye-recap-row"><strong>What broke</strong><span>Minor garment micro-slips and one unprompted relief sigh (R<sub>4a</sub> #8); repeated full outfit text invited re-interpretation across cuts.</span></div>
+    <div class="ye-recap-row"><strong>Carried forward</strong><span>Exact shot order, clean likeness, and strong hold timing — proving explicit per-bullet contracts anchor continuity inside 10s.</span></div>
+  </article>
+
+  <article class="ye-recap-card is-l3b">
+    <div class="ye-recap-head">
+      <span class="ye-recap-id">R<sub>5</sub></span>
+      <span class="ye-recap-lvl">L<sub>3</sub> · Monochrome &amp; aliases</span>
+    </div>
+    <div class="ye-recap-sub">Desert lighthouse B&amp;W · Ruby (2 prompts)</div>
+    <div class="ye-recap-row"><strong>What we tested</strong><span>Short wardrobe aliases holding hidden details, unequal spacious holds (6 shots), and global B&amp;W with vs. without standalone <code>[EMOTION]</code>.</span></div>
+    <div class="ye-recap-row"><strong>What broke</strong><span>High-salience red hair bled slight chroma in R<sub>5b</sub> where <code>[CHARACTERS]</code> omitted local grayscale wording; minor prop details softened.</span></div>
+    <div class="ye-recap-row"><strong>Carried forward</strong><span>Alias lookup worked cleanly across cuts and holds landed smoothly — motivating portrait-agnostic universal exclusion in R<sub>6</sub>.</span></div>
+  </article>
+
+  <article class="ye-recap-card is-l3c">
+    <div class="ye-recap-head">
+      <span class="ye-recap-id">R<sub>6</sub></span>
+      <span class="ye-recap-lvl">L<sub>3</sub> · Aspect pair (+ seed 2)</span>
+    </div>
+    <div class="ye-recap-sub">Night train station · Robbie (16:9 / 9:16 + R<sub>6b2</sub>)</div>
+    <div class="ye-recap-row"><strong>What we tested</strong><span>One portrait-agnostic prompt shared verbatim across 16:9 and 9:16, dropping standalone <code>[EMOTION]</code> to inline cues with foreground wipe and right-hand traps.</span></div>
+    <div class="ye-recap-row"><strong>What broke</strong><span>R<sub>6b</sub> truncated #3 (1.46s → #8 1.92s) and routed #2 behind the subject; 3/3 flipped #7 to LEFT; both hold-compliant seeds exhaled on #3/#6.</span></div>
+    <div class="ye-recap-row"><strong>Carried forward</strong><span>0/24 shirt bleed across all 3 seeds; R<sub>6b2</sub> recovered #3 (2.46s) and #2 wipe — shifting blame from 9:16 geometry to brittle pacing cues and seed variance.</span></div>
+  </article>
+</div>
+```
+:::
+
+::: {.callout-note appearance="minimal"}
+**Early read on $H_2$ — *partially supported and sharpened***
+
+Zero-indirection $L_3$ reliably preserved shot order, actor likeness, rear-view cleanliness, and zero reference-shirt bleed across rain-night color ($R_4$), monochrome ($R_5$), and both frame ratios ($R_6$). Where $L_3$ still bent — **local chroma bleeding without local grayscale wording ($R_{5b}$), micro-details like snaps vs. zips or cross-cut gloves, consistent left-hand flips ($R_6$), and seed-sensitive pacing/exhales** — points to the remaining gap between explicit wording and reliable first-pass execution.
+:::
+
+**Next — Triad C ($R_7$–$R_9$, $L_3$):** keep explicit zero-indirection binding locked while stress-testing the $10\,\text{s}$ pacing budget — deciding how to repurpose $R_7$ (explicit play-out pacing or standalone `[EMOTION]` inside grayscale), then pushing uniform density ($R_8$, $10$ shots, no hold) and starved allocation ($R_9$, $12$ shots + holds).

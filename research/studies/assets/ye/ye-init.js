@@ -104,4 +104,8 @@
   document.querySelectorAll('[data-ye-occlusion-strip]').forEach((mount) => {
     YE.mountOcclusionStrip?.(mount);
   });
+
+  document.querySelectorAll('[data-ye-r6-seed-matrix]').forEach((mount) => {
+    YE.mountR6SeedMatrix?.(mount);
+  });
 })();

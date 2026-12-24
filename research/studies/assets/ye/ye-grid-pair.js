@@ -362,8 +362,9 @@
         const isVertA = dataA.aspect === '9:16';
         const isVertB = dataB.aspect === '9:16';
         const mixedAspect = isVertA !== isVertB;
+        const dualVertical = isVertA && isVertB;
         monitorEl.innerHTML = `
-          <div class="ye-gm-dual${mixedAspect ? ' is-mixed-aspect' : ''}">
+          <div class="ye-gm-dual${mixedAspect ? ' is-mixed-aspect' : ''}${dualVertical ? ' is-dual-vertical' : ''}">
             <div class="ye-gm-dual-slot${isVertA ? ' is-vertical' : ' is-wide'}" data-gm-slot="a" data-gm-dtog>
               <video loop playsinline preload="metadata" src="${YE.esc(dataA.video)}" aria-label="${YE.esc(idA)} compact preview"></video>
               <span class="ye-gm-badge" data-gm-badge-a></span>

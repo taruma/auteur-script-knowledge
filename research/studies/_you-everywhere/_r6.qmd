@@ -246,3 +246,79 @@ All seven hard cuts matched frame-for-frame on both clips ($241$ frames each, $8
 - **Depth bent in this pair:** Wide framing ran the steel column cleanly across the foreground and recovered intact, while vertical framing kept the subject unobstructed by routing the column behind him in the midground.
 - **Seed luck stayed loud:** Identical text split sharply on hold length versus closing linger, glove leakage across outfits, zipper fidelity, and unprompted sighs — while both macro inserts flipped right hand to left.
 :::
+
+##### Follow-up: second vertical seed ($R_{6b2}$) {#sec-r6-seed2}
+
+Right after logging $R_{6b}$'s truncated **#3** hold ($1.46\,\text{s}$), I wondered whether vertical framing had broken the hold — or whether the abstract `Pacing:` line (*"braking cleanly on one 2.5-second hold early in the sequence"*, without naming **#3**) simply left too much room for seed luck. Keeping $R_{6b}$ untouched as the primary $n = 1$ vertical run, I ran one diagnostic second vertical seed (`R6_B_ROBBIE_B`) on the exact same prompt and portrait. Before watching it, I noted three outcomes: recovering $\sim 2.5\,\text{s}$ on **#3** would point to **seed variance**, truncating again would strengthen **aspect/phrasing bias**, and holding a different shot would confirm a **failed cross-block join**.
+
+::: {.study-outset .ye-run-figure}
+::: {#med-r6b2-card}
+
+<div class="ye-run-pair"
+     data-ye-pair="R6b,R6b2"
+     data-ye-pair-id="R6"
+     data-ye-pair-title="Vertical Seeds — 9:16 Seed 1 vs. Seed 2 (Robbie)"
+     data-ye-pair-sub="Exact shared L3 prompt · 9:16 vertical · Robbie · 10.05s"
+     data-ye-label-a="Seed 1"
+     data-ye-label-b="Seed 2"
+     data-ye-note-a="1.46s #3 · 1.92s #8 · bg col #2 · 0 exhales"
+     data-ye-note-b="2.46s locked #3 · fg wipe #2 · full zip #8 · 2 exhales"
+     data-ye-default-tab="compare"></div>
+
+$R_{6b}$ vs. $R_{6b2}$ vertical seed pair — Night Train Station ($L_3$, Robbie, $9\text{:}16$, $10\,\text{s}$).
+:::
+
+<script type="application/json" data-ye-data="R6b2">
+{{< include _you-everywhere/_data/r6b2.json >}}
+</script>
+:::
+
+Playing both vertical seeds side by side in @med-r6b2-card shows how quickly the story flips without changing a single character of text. **Seed 2** routes the **#2** steel column straight across **Robbie** in the foreground (matching $R_{6a}$), locks the skybridge mullions on **#3** with animated amber headlight bloom, keeps **#4–#5** hands cleanly bare, and closes **#8** tightly with a full matte-silver front zip.
+
+::: {.study-outset}
+::: {#fig-r6b2-grid}
+```{=html}
+<div class="ye-grid-diagram"
+     data-ye-grid-pair="R6b,R6b2"
+     data-ye-label-a="Seed 1"
+     data-ye-label-b="Seed 2"
+     data-ye-media-label="Media 7"
+     data-ye-legend-warn="Hold / exhale / left hand"
+     data-ye-shared-audio="Human-verified: no music, no dialogue — Seed 1 stays pure foley (0 sighs); Seed 2 adds 2 closed-lip exhales (#3, #6)"
+     data-ye-shared-audio-note="Confirmed by ear and independently heard blind: R6b stayed pure diegetic rain and station foley, while R6b2 placed two soft closed-lip exhales at ~4.1–4.3s (#3) and ~7.0–7.2s (#6) — the exact same two shots as R6a."
+     role="region"
+     aria-label="Shared-ruler timeline comparing vertical seeds R6b and R6b2 across 10 seconds"></div>
+```
+
+$R_{6b}$ vs. $R_{6b2}$ shared-ruler timeline ($10\,\text{s}$).
+:::
+:::
+
+Lining both vertical clips up on one shared ruler (@fig-r6b2-grid) makes the pacing trade visible in one sweep. Every cut lands cleanly in order ($8/8$ shots each), yet **Seed 1** cuts **#3** short at $1.46\,\text{s}$ and gives the surplus quiet time to **#8** ($1.92\,\text{s}$), whereas **Seed 2** lands **#3** at **$2.46\,\text{s}$** ($59$ frames, one frame shy of the $2.50\,\text{s}$ ask) and snaps **#8** right back to **$1.00\,\text{s}$** — putting all seven unheld cuts right on the $\sim 1.08\,\text{s}$ average budget.
+
+Stepping back to compare all three identical-prompt generations at once ($R_{6a}$, $R_{6b}$, and $R_{6b2}$) separates what truly bent with seed luck from what locked down across every run.
+
+::: {.study-outset}
+::: {#fig-r6-seeds}
+```{=html}
+<div class="ye-r6-seed-matrix"
+     data-ye-r6-seed-matrix="R6"
+     role="region"
+     aria-label="Interactive 3-seed visual indicator scorecard comparing R6a, R6b, and R6b2"></div>
+```
+
+Three-seed visual scorecard under the exact verbatim $R_6$ prompt ($R_{6b2}$ appended in real time; $R_{6b}$ stays untouched as the primary $n = 1$ vertical run).
+:::
+:::
+
+@fig-r6-seeds settles our pre-registered check cleanly on the **first outcome** — without replacing $R_{6b}$:
+
+- **Vertical $9\text{:}16$ did not break the hold:** Re-running the identical prompt recovered **$2.46\,\text{s}$** on **#3** with dead-locked mullions, restored the **#2** foreground steel-column wipe, animated the **#3** headlight bloom, and closed **#8** at $1.00\,\text{s}$ with a full matte-silver zip.
+- **Pacing stays working-but-brittle:** Two of three seeds nailed the single early hold within $\pm 0.04\,\text{s}$, yet $R_{6b}$ still split the quiet budget toward **#8** — and even $R_{6b2}$ spent its first $\sim 0.6\,\text{s}$ ($2.38\text{–}3.00\,\text{s}$) taking a settling step before locking still. Spelling out *explicit play-out pacing* (naming **#3** directly, anchoring stillness on frame $1$, and trimming **#8**'s taper wording) remains a clean candidate to test for tighter consistency in Triad C.
+- **Three patterns held $3/3$ across all seeds:** Universal garment exclusion produced **$0/24$** sky-blue reference shirt bleeds; **#7** drew a dorsal **LEFT** hand in **all three runs** (left-to-right arm entry overrides the word *"right"*); and both hold-compliant seeds ($R_{6a}$ and $R_{6b2}$) slipped soft **closed-lip sighs/exhales** into the **exact same two shots** (**#3** $\sim 4.1\text{–}4.3\,\text{s}$ and **#6** $\sim 7.0\text{–}7.2\,\text{s}$, independently heard blind), while truncated $R_{6b}$ stayed silent — tying *"quiet wonder"* / *"quiet resolve"* phrasing plus calm hold room directly to unprompted breath audio.
+
+::: {.callout-note appearance="minimal" collapse="true"}
+## Technical cut-detection note ($R_{6b2}$)
+
+I-frames and `ffmpeg scene >= 0.12` agreed verbatim on all seven hard cuts ($241$ frames, $8$ shots, $480\times 854$, $24\,\text{fps}$): `1.208`, `2.375`, `4.833`, `5.958`, `6.958`, `8.125`, `9.042s` (excluding one `6.000s` post-cut doorway motion residual). Blind visual and audio evaluation ran strictly on the compressed clip with zero prior-run files and zero audio hints.
+:::

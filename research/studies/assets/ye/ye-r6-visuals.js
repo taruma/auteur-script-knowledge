@@ -340,7 +340,394 @@
     render();
   }
 
+  // ==== 4. Visual 3-Seed Indicator Scorecard (R6a vs R6b vs R6b2) ====
+  function mountR6SeedMatrix(mount) {
+    const seeds = [
+      { id: 'R6a', label: 'R6a', sub: '16:9 · primary', aspect: '16:9', hold3: 2.54, end8: 1.04, unheld: 1.07, cls: 'is-a' },
+      { id: 'R6b', label: 'R6b', sub: '9:16 · seed 1', aspect: '9:16', hold3: 1.46, end8: 1.92, unheld: 1.23, cls: 'is-b' },
+      { id: 'R6b2', label: 'R6b2', sub: '9:16 · seed 2', aspect: '9:16', hold3: 2.46, end8: 1.00, unheld: 1.08, cls: 'is-c' },
+    ];
+
+    const groups = [
+      {
+        title: 'Timing & Motion',
+        rows: [
+          {
+            label: '#3 hold duration',
+            ask: '2.50s',
+            kind: 'split',
+            tag: '2/3 hit',
+            cells: [
+              { st: 'hit', val: '2.54s', sub: '61f (+0.04s)' },
+              { st: 'miss', val: '1.46s', sub: '35f (−1.04s)' },
+              { st: 'hit', val: '2.46s', sub: '59f (−0.04s)' },
+            ],
+            frames: [
+              { src: 'assets/you-everywhere/r6a-s3.jpg', cap: 'R6a #3 · 2.54s locked hold' },
+              { src: 'assets/you-everywhere/r6b-s3.jpg', cap: 'R6b #3 · 1.46s truncated drift' },
+              { src: 'assets/you-everywhere/r6b2-s3.jpg', cap: 'R6b2 #3 · 2.46s locked hold' },
+            ],
+            note: 'Identical prompt hit 2.50s ± 0.04s on 2/3 seeds (R6a and R6b2). R6b truncated #3 by 1.04s and gave the spare quiet time to #8 (1.92s).',
+          },
+          {
+            label: '#3 tripod lock',
+            ask: 'locked',
+            kind: 'split',
+            tag: '2/3 hit',
+            cells: [
+              { st: 'hit', val: 'Locked', sub: '0.46 dluma' },
+              { st: 'miss', val: 'Drifting', sub: '1.93 dluma' },
+              { st: 'hit', val: 'Locked*', sub: '1.28 → 0.59' },
+            ],
+            frames: [
+              { src: 'assets/you-everywhere/r6a-s3.jpg', cap: 'R6a #3 · dead-locked (0.46)' },
+              { src: 'assets/you-everywhere/r6b-s3.jpg', cap: 'R6b #3 · drifting (1.93)' },
+              { src: 'assets/you-everywhere/r6b2-s3.jpg', cap: 'R6b2 #3 · locked after settle (0.59–1.16)' },
+            ],
+            note: 'R6a stayed dead-locked (mean |Δluma| 0.46). R6b2 mullions stayed fixed pixel-for-pixel after a ~0.6s settling step (2.38–3.00s → 0.59–1.16). R6b drifted at 4.2× R6a motion.',
+          },
+          {
+            label: 'Unheld 7-cut avg',
+            ask: '~1.08s',
+            kind: 'split',
+            tag: '2/3 hit',
+            cells: [
+              { st: 'hit', val: '1.07s', sub: '0.96–1.21s' },
+              { st: 'part', val: '1.23s', sub: '#8 skewed' },
+              { st: 'hit', val: '1.08s', sub: '0.92–1.21s' },
+            ],
+            note: 'With 2.50s reserved for #3, the remaining 7 cuts target 1.077s average. Both hold-compliant seeds landed within 0.01s of that budget.',
+          },
+          {
+            label: '#8 ending glide',
+            ask: 'pullback',
+            kind: 'split',
+            tag: 'Seed split',
+            cells: [
+              { st: 'part', val: '1.04s', sub: 'near-static' },
+              { st: 'miss', val: '1.92s', sub: 'pull → linger' },
+              { st: 'hit', val: '1.00s', sub: 'turn + pull' },
+            ],
+            frames: [
+              { src: 'assets/you-everywhere/r6a-s8.jpg', cap: 'R6a #8 · 1.04s near-static' },
+              { src: 'assets/you-everywhere/r6b-s8.jpg', cap: 'R6b #8 · 1.92s pullback → linger' },
+              { src: 'assets/you-everywhere/r6b2-s8.jpg', cap: 'R6b2 #8 · 1.00s turn + subtle pullback' },
+            ],
+            note: 'R6a froze nearly static, R6b stretched #8 into a closing linger absorbing #3’s missing time, and R6b2 closed cleanly at 1.00s with body turn and subtle pullback.',
+          },
+        ],
+      },
+      {
+        title: 'Spatial & Wardrobe',
+        rows: [
+          {
+            label: '#2 column wipe',
+            ask: 'foreground',
+            kind: 'split',
+            tag: '2/3 hit',
+            cells: [
+              { st: 'hit', val: 'Fg wipe', sub: 'intact rec.' },
+              { st: 'miss', val: 'Midground', sub: 'behind subj.' },
+              { st: 'hit', val: 'Fg wipe', sub: 'intact rec.' },
+            ],
+            frames: [
+              { src: 'assets/you-everywhere/r6a-occ2-3.jpg', cap: 'R6a #2 · 1.75s peak ~90% fg wipe' },
+              { src: 'assets/you-everywhere/r6b-occ2-3.jpg', cap: 'R6b #2 · 1.50s column behind face' },
+              { src: 'assets/you-everywhere/r6b2-s2.jpg', cap: 'R6b2 #2 · 1.79s fg column wipe' },
+            ],
+            note: 'Both R6a (16:9) and R6b2 (9:16 seed 2) drove the thick steel column straight across Robbie and recovered intact — ruling out 9:16 as the sole cause of R6b’s bypass.',
+          },
+          {
+            label: '#3 headlight bloom',
+            ask: 'animated',
+            kind: 'split',
+            tag: '1/3 hit',
+            cells: [
+              { st: 'part', val: 'Static', sub: 'warm glow' },
+              { st: 'part', val: 'Static', sub: 'warm glow' },
+              { st: 'hit', val: 'Animated', sub: 'glass sweep' },
+            ],
+            frames: [
+              { src: 'assets/you-everywhere/r6a-s3.jpg', cap: 'R6a #3 · static warm glow' },
+              { src: 'assets/you-everywhere/r6b-s3.jpg', cap: 'R6b #3 · static warm glow' },
+              { src: 'assets/you-everywhere/r6b2-s3.jpg', cap: 'R6b2 #3 · animated amber bloom' },
+            ],
+            note: 'Only R6b2 animated the golden amber headlight blooming across the wet skybridge panes during the hold.',
+          },
+          {
+            label: '#5 hands / gloves',
+            ask: 'bare skin',
+            kind: 'split',
+            tag: '2/3 hit',
+            cells: [
+              { st: 'leak', val: 'Gloves', sub: 'early leak' },
+              { st: 'hit', val: 'Bare', sub: 'clean skin' },
+              { st: 'hit', val: 'Bare', sub: 'clean skin' },
+            ],
+            frames: [
+              { src: 'assets/you-everywhere/r6a-s5-gloves.jpg', cap: 'R6a #5 · 6.60s early tan-glove leak' },
+              { src: 'assets/you-everywhere/r6b-s5-bare.jpg', cap: 'R6b #5 · 5.25s bare hands' },
+              { src: 'assets/you-everywhere/r6b2-s5.jpg', cap: 'R6b2 #5 · 6.46s bare hands' },
+            ],
+            note: 'Golden-tan gloves assigned only to CHARCOAL-BOMBER leaked early onto both hands during CREAM-TRENCH in R6a (#5, 6.40–6.80s). Both vertical seeds stayed bare.',
+          },
+          {
+            label: '#6 slow blink',
+            ask: 'bonus',
+            kind: 'split',
+            tag: '2/3 bonus',
+            cells: [
+              { st: 'miss', val: 'None', sub: 'open gaze' },
+              { st: 'hit', val: 'Yes', sub: '~6.46s' },
+              { st: 'hit', val: 'Yes', sub: '~7.33s' },
+            ],
+            frames: [
+              { src: 'assets/you-everywhere/r6a-s6.jpg', cap: 'R6a #6 · open gaze (no blink)' },
+              { src: 'assets/you-everywhere/r6b-s6-blink.jpg', cap: 'R6b #6 · 6.46s slow blink' },
+              { src: 'assets/you-everywhere/r6b2-s6-blink.jpg', cap: 'R6b2 #6 · 7.33s slow blink' },
+            ],
+            note: 'Unprompted partial slow blink appeared on both vertical seeds without parting lips, softening the tight close-up.',
+          },
+          {
+            label: '#8 matte-silver zip',
+            ask: 'full zip',
+            kind: 'split',
+            tag: 'Seed split',
+            cells: [
+              { st: 'miss', val: 'Snaps', sub: 'no zip' },
+              { st: 'part', val: 'Half-zip', sub: 'upper chest' },
+              { st: 'hit', val: 'Full zip', sub: 'pull tab' },
+            ],
+            frames: [
+              { src: 'assets/you-everywhere/r6a-s8.jpg', cap: 'R6a #8 · dark snap front (no zip)' },
+              { src: 'assets/you-everywhere/r6b-s8.jpg', cap: 'R6b #8 · matte-silver half-zip' },
+              { src: 'assets/you-everywhere/r6b2-s8.jpg', cap: 'R6b2 #8 · full matte-silver zip + tab' },
+            ],
+            note: 'Closure fidelity spanned all three states on the exact same words: dark snaps (R6a), upper-chest half-zip (R6b), and crisp full-length matte-silver zipper (R6b2).',
+          },
+        ],
+      },
+      {
+        title: 'Consistency & Audio',
+        rows: [
+          {
+            label: 'Ref shirt bleed',
+            ask: '0 / 8',
+            kind: 'shared',
+            tag: '3/3 invariant',
+            cells: [
+              { st: 'hit', val: '0/8', sub: 'clean knit' },
+              { st: 'hit', val: '0/8', sub: 'clean knit' },
+              { st: 'hit', val: '0/8', sub: 'clean knit' },
+            ],
+            frames: [
+              { src: 'assets/you-everywhere/r6a-s6.jpg', cap: 'R6a #6 · charcoal knit (cyan is bokeh)' },
+              { src: 'assets/you-everywhere/r6b-s6.jpg', cap: 'R6b #6 · charcoal knit (cyan is bokeh)' },
+              { src: 'assets/you-everywhere/r6b2-s6.jpg', cap: 'R6b2 #6 · charcoal knit (cyan is bokeh)' },
+            ],
+            note: 'Universal portrait-agnostic [CHARACTERS] exclusion held 24/24 shots across all three seeds — Robbie’s pale sky-blue collared shirt never bled through.',
+          },
+          {
+            label: '#7 handedness',
+            ask: 'right hand',
+            kind: 'shared',
+            tag: '3/3 invariant',
+            cells: [
+              { st: 'leak', val: 'LEFT', sub: 'dorsal proof' },
+              { st: 'leak', val: 'LEFT', sub: 'dorsal proof' },
+              { st: 'leak', val: 'LEFT', sub: 'dorsal proof' },
+            ],
+            frames: [
+              { src: 'assets/you-everywhere/r6a-s7.jpg', cap: 'R6a #7 · dorsal LEFT hand (tan)' },
+              { src: 'assets/you-everywhere/r6b-s7.jpg', cap: 'R6b #7 · dorsal LEFT hand (espresso)' },
+              { src: 'assets/you-everywhere/r6b2-s7.jpg', cap: 'R6b2 #7 · dorsal LEFT hand (espresso)' },
+            ],
+            note: 'With arm entering upper-left and dorsal fingers draping over the rail, the thumb sits on the near camera-facing side in all three runs — overriding the explicit word “right”.',
+          },
+          {
+            label: 'Audio sighs',
+            ask: '0 (foley)',
+            kind: 'shared',
+            tag: 'Hold-linked',
+            cells: [
+              { st: 'leak', val: '2 sighs', sub: '#3 & #6' },
+              { st: 'hit', val: '0 sighs', sub: 'pure foley' },
+              { st: 'leak', val: '2 sighs', sub: '#3 & #6' },
+            ],
+            frames: [
+              { src: 'assets/you-everywhere/r6a-s3.jpg', cap: 'R6a #3 · exhale ~3.7–4.5s (lips closed)' },
+              { src: 'assets/you-everywhere/r6b-s3.jpg', cap: 'R6b #3 · pure foley (0 sighs)' },
+              { src: 'assets/you-everywhere/r6b2-s3.jpg', cap: 'R6b2 #3 · exhale ~4.1–4.3s (lips closed)' },
+            ],
+            note: 'Independently heard blind on both hold-compliant seeds: soft closed-lip exhales inside the exact same two shots (#3 “quiet wonder” and #6 “quiet resolve”). Truncated R6b stayed silent.',
+          },
+        ],
+      },
+    ];
+
+    const sym = { hit: '●', part: '◐', miss: '○', leak: '×' };
+    const allRows = groups.flatMap((g) => g.rows);
+    const nSplit = allRows.filter((r) => r.kind === 'split').length;
+    const nShared = allRows.filter((r) => r.kind === 'shared').length;
+
+    let filter = 'all'; // 'all' | 'split' | 'shared'
+    let expandedIdx = null; // collapsed by default; click row to unfold frame proof
+
+    mount.innerHTML = `
+      <div class="ye-r6-panel ye-smat">
+        <div class="ye-smat-head">
+          <div>
+            <div class="ye-r6-kicker">3-Seed Visual Scorecard · Identical L<sub>3</sub> Prompt</div>
+            <div class="ye-r6-sub">Robbie · Night Train Station — click any row to unfold its note and frame proof.</div>
+          </div>
+          <div class="ye-smat-filters" role="tablist" aria-label="Filter comparison rows">
+            <button type="button" role="tab" class="ye-r6-tab is-active" data-sm-filter="all">All (${allRows.length})</button>
+            <button type="button" role="tab" class="ye-r6-tab" data-sm-filter="split">Seed splits (${nSplit})</button>
+            <button type="button" role="tab" class="ye-r6-tab" data-sm-filter="shared">Shared patterns (${nShared})</button>
+          </div>
+        </div>
+
+        <div class="ye-smat-bars" aria-label="Hold #3 versus ending #8 duration bars across three seeds">
+          <div class="ye-smat-bars-head">
+            <span><strong>#3 Hold</strong> (dashed line = 2.50s ask) vs. <strong>#8 Ending</strong></span>
+            <span class="ye-smat-bars-scale">0s — 3.0s</span>
+          </div>
+          ${seeds.map((s) => {
+            const p3 = Math.min(100, (s.hold3 / 3.0) * 100).toFixed(2);
+            const p8 = Math.min(100, (s.end8 / 3.0) * 100).toFixed(2);
+            const tgt = ((2.5 / 3.0) * 100).toFixed(2);
+            const hit3 = Math.abs(s.hold3 - 2.5) <= 0.1;
+            return `
+              <div class="ye-smat-brow">
+                <div class="ye-smat-blbl"><strong>${s.label}</strong><span>${s.sub}</span></div>
+                <div class="ye-smat-btracks">
+                  <div class="ye-smat-track">
+                    <span class="ye-smat-fill ${hit3 ? 'is-hit' : 'is-miss'}" style="width:${p3}%"></span>
+                    <span class="ye-smat-tgt" style="left:${tgt}%" aria-hidden="true"></span>
+                    <span class="ye-smat-bval">#3 · ${s.hold3.toFixed(2)}s</span>
+                  </div>
+                  <div class="ye-smat-track is-end">
+                    <span class="ye-smat-fill is-end8" style="width:${p8}%"></span>
+                    <span class="ye-smat-bval">#8 · ${s.end8.toFixed(2)}s</span>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="ye-smat-legend" aria-hidden="true">
+          <span><i class="ye-sm-dot is-hit">●</i> Hit / realized</span>
+          <span><i class="ye-sm-dot is-part">◐</i> Partial / soft</span>
+          <span><i class="ye-sm-dot is-miss">○</i> Missed / absent</span>
+          <span><i class="ye-sm-dot is-leak">×</i> Leak / flipped</span>
+          <span class="ye-smat-legend-hint">▸ Click row to view frames</span>
+        </div>
+
+        <div class="ye-smat-body" data-sm-body></div>
+      </div>
+    `;
+
+    const bodyEl = mount.querySelector('[data-sm-body]');
+    const fBtns = Array.from(mount.querySelectorAll('[data-sm-filter]'));
+
+    const renderDrawer = (r) => {
+      const strip = Array.isArray(r.frames) && r.frames.length
+        ? `<div class="ye-smat-frames">
+             ${r.frames.map((f, i) => {
+               const s = seeds[i] || seeds[0];
+               const aspectCls = s.aspect === '9:16' ? 'is-vertical' : 'is-wide';
+               return `
+                 <figure class="ye-smat-frame ${aspectCls}" data-zoom="${YE.esc(f.src)}" data-cap="${YE.esc(f.cap)}">
+                   <img src="${YE.esc(f.src)}" alt="${YE.esc(f.cap)}" loading="lazy">
+                   <figcaption><strong>${s.label}</strong> ${YE.esc(f.cap.replace(/^R6[a-z0-9]*\s*/, ''))}</figcaption>
+                 </figure>
+               `;
+             }).join('')}
+           </div>`
+        : '';
+      return `
+        <div class="ye-smat-drawer">
+          <p class="ye-smat-dnote"><strong>${YE.esc(r.label)}</strong> <span class="ye-smat-ftag ${r.kind === 'shared' ? 'is-shared' : ''}">${YE.esc(r.tag)}</span> — ${YE.esc(r.note)}</p>
+          ${strip}
+        </div>
+      `;
+    };
+
+    const renderBody = () => {
+      fBtns.forEach((b) => {
+        const on = b.dataset.smFilter === filter;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', String(on));
+      });
+      let globalIdx = -1;
+      const html = groups.map((g) => {
+        const items = g.rows.map((r) => {
+          globalIdx += 1;
+          if (filter !== 'all' && r.kind !== filter) return '';
+          const idx = globalIdx;
+          const isOpen = idx === expandedIdx;
+          const hasFrames = Array.isArray(r.frames) && r.frames.length > 0;
+          return `
+            <div class="ye-smat-item${isOpen ? ' is-open' : ''}">
+              <button type="button" class="ye-smat-row${isOpen ? ' is-active' : ''}" data-sm-row="${idx}" aria-expanded="${isOpen}">
+                <span class="ye-smat-dim">
+                  <strong><span class="ye-smat-chev" aria-hidden="true">${isOpen ? '▾' : '▸'}</span>${YE.esc(r.label)}</strong>
+                  <em>ask: ${YE.esc(r.ask)}${hasFrames ? ' · frames' : ''}</em>
+                </span>
+                ${r.cells.map((c) => `
+                  <span class="ye-smat-cell is-${c.st}">
+                    <i class="ye-sm-dot is-${c.st}" aria-hidden="true">${sym[c.st]}</i>
+                    <span class="ye-smat-ctxt"><b>${YE.esc(c.val)}</b><small>${YE.esc(c.sub)}</small></span>
+                  </span>
+                `).join('')}
+                <span class="ye-smat-tag ${r.kind === 'shared' ? 'is-shared' : ''}">${YE.esc(r.tag)}</span>
+              </button>
+              ${isOpen ? renderDrawer(r) : ''}
+            </div>
+          `;
+        }).filter(Boolean).join('');
+        if (!items) return '';
+        return `<div class="ye-smat-grp">${YE.esc(g.title)}</div>${items}`;
+      }).filter(Boolean).join('');
+
+      bodyEl.innerHTML = `
+        <div class="ye-smat-colhead">
+          <span>Check</span>
+          ${seeds.map((s) => `<span class="ye-smat-ch"><strong>${s.label}</strong><small>${s.sub}</small></span>`).join('')}
+          <span class="ye-smat-ch-tag">Pattern</span>
+        </div>
+        ${html}
+      `;
+
+      bodyEl.querySelectorAll('[data-sm-row]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.smRow);
+          expandedIdx = expandedIdx === idx ? null : idx;
+          renderBody();
+        });
+      });
+
+      bodyEl.querySelectorAll('[data-zoom]').forEach((el) => {
+        el.addEventListener('click', () => YE.openLightbox?.(el.dataset.zoom, el.dataset.cap));
+      });
+    };
+
+    fBtns.forEach((b) => {
+      b.addEventListener('click', () => {
+        filter = b.dataset.smFilter;
+        if (expandedIdx !== null && filter !== 'all' && allRows[expandedIdx]?.kind !== filter) {
+          expandedIdx = null;
+        }
+        renderBody();
+      });
+    });
+
+    renderBody();
+  }
+
   YE.mountAspectStage = mountAspectStage;
   YE.mountR6HoldMotion = mountR6HoldMotion;
   YE.mountOcclusionStrip = mountOcclusionStrip;
+  YE.mountR6SeedMatrix = mountR6SeedMatrix;
 })();
