@@ -76,4 +76,20 @@
   document.querySelectorAll('[data-ye-boundary-corridor]').forEach((mount) => {
     YE.mountBoundaryCorridor?.(mount);
   });
+
+  document.querySelectorAll('[data-ye-hold-energy]').forEach((mount) => {
+    YE.mountHoldEnergy?.(mount);
+  });
+
+  document.querySelectorAll('[data-ye-canary-proof]').forEach((mount) => {
+    YE.mountCanaryProof?.(mount);
+  });
+
+  document.querySelectorAll('[data-ye-emotion-arc]').forEach((mount) => {
+    YE.mountEmotionArc?.(mount);
+  });
+
+  document.querySelectorAll('[data-ye-chroma-leak]').forEach((mount) => {
+    YE.mountChromaLeak?.(mount);
+  });
 })();

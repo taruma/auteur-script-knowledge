@@ -1,0 +1,83 @@
+{
+  "sourceRunId": "R5b",
+  "idLabel": "R5b",
+  "levelLabel": "L3 · Group Scope + [EMOTION]",
+  "title": "Desert Lighthouse Prompt Anatomy (Option B)",
+  "compareLabel": "Compared to R5a",
+  "bridgeTargetLabel": "R5b (L₃ · Group)",
+  "stillAbsentLabel": "Still absent at R5b",
+  "revealLabel": "Reveal Opt B",
+  "defaultItem": "emotion",
+  "emphasis": [
+    "curious -> amused -> eager -> fascinated -> delighted stillness -> mischievous spark",
+    "Group — Crisp bright-white structured cotton trench coat",
+    "Group — Sharp jet-black tailored wool blazer",
+    "Group — Bold horizontal black-and-white striped woven cotton boatneck shirt",
+    "wide glossy black diagonal crossbody leather strap",
+    "twin flat white round lapel buttons on the front",
+    "narrow matte-black Y-back suspenders"
+  ],
+  "stillAbsent": "Per-shot Expression: words inside any shot bullet, inline alias tokens, numeric timestamps outside [HOLD FOR 1.5/3 SECONDS], aspect ratios, or vendor names.",
+  "blocks": [
+    {
+      "id": "intent",
+      "tag": "[INTENT]",
+      "title": "Identical stark B&W montage frame",
+      "why": "Word-for-word identical to R5a so monochrome intent stays held completely constant.",
+      "vsR1": "Zero wording delta from R5a.",
+      "bridge": { "status": "Identical", "auteur": "Prose creative brief holding tone and world.", "target": "Exact control copy of R5a [INTENT].", "note": "Any monochrome drift cannot be blamed on [INTENT] wording.", "docHref": "../../language/macro-blocks/intent.html", "docLabel": "Intent" },
+      "guess": { "text": "Should yield identical pure silver-gelatin grayscale across all 6 shots." },
+      "outcomes": [{ "seed": "R5b (Opt B)", "tag": "Hair leak!", "tone": "is-warn", "text": "Desert/sky/clothes stayed dead neutral — yet Ruby's fiery ginger hair leaked in #2 (3.16%) and #5 (2.47%)." }],
+      "jumpTarget": "#fig-r5-chroma",
+      "jumpLabel": "↓ Chroma mask"
+    },
+    {
+      "id": "characters",
+      "tag": "[CHARACTERS]",
+      "title": "Pointer aligned to grouped wardrobe sections",
+      "why": "Changes only one phrase from R5a ('grouped in each wardrobe section below') to match [EXECUTION]'s Group — headers.",
+      "vsR1": "1-phrase alignment edit only; identical portrait fidelity rules.",
+      "bridge": { "status": "Aligned", "auteur": "Identity anchors stay consistent across drafts.", "target": "Points to grouped headers instead of [AESTHETIC] aliases.", "note": "Still contains zero negative hoodie/hair bans.", "docHref": "../../language/macro-blocks/intent.html", "docLabel": "Intent" },
+      "guess": { "text": "Should replace Ruby's chunky mustard knit sweater completely." },
+      "outcomes": [{ "seed": "R5b (Opt B)", "tag": "0/6 knit bleed", "tone": "is-good", "text": "Zero sweater bleed — yet hair chroma escaped monochrome on smiling portrait holds." }],
+      "jumpTarget": "#fig-r5-canary",
+      "jumpLabel": "↓ Canary proof"
+    },
+    {
+      "id": "emotion",
+      "tag": "[EMOTION]",
+      "title": "Standalone 6-beat emotion chain (2nd changed variable!)",
+      "why": "Tests whether a global -> emotion chain alone steers Ruby's facial expression and posture across 6 shots with ZERO per-shot Expression: words inside [EXECUTION].",
+      "vsR1": "Major added variable absent from R5a — explicitly flagged as an n = 1 confound alongside Group — binding.",
+      "bridge": { "status": "Test pillar", "auteur": "Auteur Script normally carries affect inside [ACT] per line.", "target": "Isolates whether a detached top-level emotion rail broadcasts silently into shots.", "note": "May also co-activate warm portrait lighting/chroma priors.", "docHref": "../../language/macro-blocks/execution.html", "docLabel": "Execution" },
+      "guess": { "text": "Should shift expression subtly per shot without altering framing, lighting, or monochrome." },
+      "outcomes": [{ "seed": "R5b (Opt B)", "tag": "5/6 landed + leak", "tone": "is-warn", "text": "Steered clear affect shifts in #2, #3, #4, #5, #6 — while coinciding with hair chroma leak, soft #2 light, and #4 bloom." }],
+      "jumpTarget": "#fig-r5-emotion",
+      "jumpLabel": "↓ Emotion arc"
+    },
+    {
+      "id": "aesthetic",
+      "tag": "[AESTHETIC]",
+      "title": "Pure lookbook (Wardrobe moved into [EXECUTION])",
+      "why": "Word-for-word identical World, Color & Light, Optics, Scale, Pacing, and Audio lines — only the Wardrobe: dictionary line moves down into Group — scopes.",
+      "vsR1": "Removes token indirection by keeping outfit wording physically next to each 2-shot pair.",
+      "bridge": { "status": "No aliases", "auteur": "Pure sensory lookbook without token definitions.", "target": "Separates style rules from scoped outfit headers.", "note": "Identical monochrome wording to R5a.", "docHref": "../../language/macro-blocks/aesthetic.html", "docLabel": "Aesthetic" },
+      "guess": { "text": "Moving Wardrobe down should preserve pure B&W and lighting contrast identically." },
+      "outcomes": [{ "seed": "R5b (Opt B)", "tag": "Drifted #2/#4", "tone": "is-warn", "text": "#2 flattened to open-shade backlight and #4 swapped light bands for radial bloom." }],
+      "jumpTarget": "#fig-r5-defects",
+      "jumpLabel": "↓ Side-by-side"
+    },
+    {
+      "id": "execution",
+      "tag": "[EXECUTION]",
+      "title": "Inline Group — scopes + identical 6 shots",
+      "why": "Wraps each consecutive 2-shot pair under a literal Group — outfit header. All 6 shot bullets match R5a word-for-word (minus 'wearing ALIAS').",
+      "vsR1": "Replaces pointer tokens with spatial scoping directly above each pair.",
+      "bridge": { "status": "Scoped", "auteur": "Spatial grouping alternative to [AESTHETIC] token mapping.", "target": "Tests whether proximity locks pairs more tightly than alias lookup.", "note": "Pairs stayed cleanly locked; front-button wording still drifted.", "docHref": "../../language/macro-blocks/execution.html", "docLabel": "Execution" },
+      "guess": { "text": "Each 2-shot pair stays locked; front-only details stay off #3's back." },
+      "outcomes": [{ "seed": "R5b (Opt B)", "tag": "Pairs locked", "tone": "is-note", "text": "All 3 pairs locked & #6 delivered the dark tower corner — yet #3 twist exposed front buttons & #4 stacked 3 placket buttons." }],
+      "jumpTarget": "#fig-r5-canary",
+      "jumpLabel": "↓ Canary proof"
+    }
+  ]
+}

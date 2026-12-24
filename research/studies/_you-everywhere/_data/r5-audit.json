@@ -1,0 +1,908 @@
+{
+  "holdEnergy": {
+    "title": "Unequal holds (2:1) — duration vs. actual camera stillness",
+    "subtitle": "Top: exact shot lengths vs. 1.5s, 3.0s, and 1.38s residual budget. Bottom: intra-shot motion energy (cut spikes excluded) — showing why Hold #5 locked flat while Hold #2 kept drifting.",
+    "duration": 10.04,
+    "residualAvg": 1.375,
+    "shotsA": [
+      {
+        "n": 1,
+        "start": 0.0,
+        "end": 1.542,
+        "dur": 1.542,
+        "f": 37,
+        "target": 1.375,
+        "role": "unheld",
+        "motion": "Slow lateral drift across dunes",
+        "stillNote": "Steady gliding camera."
+      },
+      {
+        "n": 2,
+        "start": 1.542,
+        "end": 3.042,
+        "dur": 1.5,
+        "f": 36,
+        "target": 1.5,
+        "role": "hold",
+        "motion": "Mild forward push-in (-9 px)",
+        "stillNote": "Exact 1.50s length, yet head turn + push-in keep motion curve elevated."
+      },
+      {
+        "n": 3,
+        "start": 3.042,
+        "end": 4.542,
+        "dur": 1.5,
+        "f": 36,
+        "target": 1.375,
+        "role": "unheld",
+        "motion": "Upward spiral-stair climb track",
+        "stillNote": "Dark stairwell keeps raw luma diff moderate despite active climb."
+      },
+      {
+        "n": 4,
+        "start": 4.542,
+        "end": 6.0,
+        "dur": 1.458,
+        "f": 35,
+        "target": 1.375,
+        "role": "unheld",
+        "motion": "Subtle slow arc past Fresnel edge",
+        "stillNote": "Gentle glass parallax."
+      },
+      {
+        "n": 5,
+        "start": 6.0,
+        "end": 9.0,
+        "dur": 3.0,
+        "f": 72,
+        "target": 3.0,
+        "role": "hold",
+        "motion": "Dead-locked tripod hold",
+        "stillNote": "Exact 3.00s length AND dead-locked background (flattest floor among close/medium shots; only windblown hair moves; #1 EWS dunes stays lower overall at tiny scale)."
+      },
+      {
+        "n": 6,
+        "start": 9.0,
+        "end": 10.042,
+        "dur": 1.042,
+        "f": 25,
+        "target": 1.375,
+        "role": "unheld",
+        "motion": "Brisk lateral ridge glide + pole wipe",
+        "stillNote": "Highest intra-shot energy (pole wipe + fast side track)."
+      }
+    ],
+    "shotsB": [
+      {
+        "n": 1,
+        "start": 0.0,
+        "end": 1.75,
+        "dur": 1.75,
+        "f": 42,
+        "target": 1.375,
+        "role": "unheld",
+        "motion": "Slow lateral drift across dunes",
+        "stillNote": "Expands +0.38s over residual budget."
+      },
+      {
+        "n": 2,
+        "start": 1.75,
+        "end": 3.25,
+        "dur": 1.5,
+        "f": 36,
+        "target": 1.5,
+        "role": "hold",
+        "motion": "Mild parallax drift on archway",
+        "stillNote": "Exact 1.50s length, yet camera drift + 180° head turn keep energy lifted."
+      },
+      {
+        "n": 3,
+        "start": 3.25,
+        "end": 4.833,
+        "dur": 1.583,
+        "f": 38,
+        "target": 1.375,
+        "role": "unheld",
+        "motion": "Upward spiral-stair climb + twist",
+        "stillNote": "Deeper torso twist lifts energy slightly vs. R5a."
+      },
+      {
+        "n": 4,
+        "start": 4.833,
+        "end": 5.875,
+        "dur": 1.042,
+        "f": 25,
+        "target": 1.375,
+        "role": "unheld",
+        "motion": "Arc past center bullseye mullion",
+        "stillNote": "Compressed to 1.04s (-0.33s vs. budget) to offset #1 and #3."
+      },
+      {
+        "n": 5,
+        "start": 5.875,
+        "end": 8.833,
+        "dur": 2.958,
+        "f": 71,
+        "target": 3.0,
+        "role": "hold",
+        "motion": "Dead-locked tripod hold",
+        "stillNote": "2.96s (-1 frame) AND flattest motion floor — sky, horizon & rail show near-zero pixel shift."
+      },
+      {
+        "n": 6,
+        "start": 8.833,
+        "end": 10.042,
+        "dur": 1.208,
+        "f": 29,
+        "target": 1.375,
+        "role": "unheld",
+        "motion": "Brisk lateral ridge glide",
+        "stillNote": "High stride energy right past the dark tower corner."
+      }
+    ],
+    "curveA": [
+      {
+        "t": 0.08,
+        "v": 0.76
+      },
+      {
+        "t": 0.25,
+        "v": 0.63
+      },
+      {
+        "t": 0.42,
+        "v": 0.58
+      },
+      {
+        "t": 0.58,
+        "v": 0.57
+      },
+      {
+        "t": 0.75,
+        "v": 0.59
+      },
+      {
+        "t": 0.92,
+        "v": 0.66
+      },
+      {
+        "t": 1.08,
+        "v": 0.54
+      },
+      {
+        "t": 1.25,
+        "v": 0.54
+      },
+      {
+        "t": 1.42,
+        "v": 0.46
+      },
+      {
+        "t": 1.58,
+        "v": 9.27
+      },
+      {
+        "t": 1.75,
+        "v": 8.18
+      },
+      {
+        "t": 1.92,
+        "v": 6.07
+      },
+      {
+        "t": 2.08,
+        "v": 2.62
+      },
+      {
+        "t": 2.25,
+        "v": 1.77
+      },
+      {
+        "t": 2.42,
+        "v": 3.22
+      },
+      {
+        "t": 2.58,
+        "v": 3.36
+      },
+      {
+        "t": 2.75,
+        "v": 4.8
+      },
+      {
+        "t": 2.92,
+        "v": 7.01
+      },
+      {
+        "t": 3.08,
+        "v": 5.0
+      },
+      {
+        "t": 3.25,
+        "v": 4.95
+      },
+      {
+        "t": 3.42,
+        "v": 4.95
+      },
+      {
+        "t": 3.58,
+        "v": 6.19
+      },
+      {
+        "t": 3.75,
+        "v": 6.33
+      },
+      {
+        "t": 3.92,
+        "v": 7.79
+      },
+      {
+        "t": 4.08,
+        "v": 7.83
+      },
+      {
+        "t": 4.25,
+        "v": 7.33
+      },
+      {
+        "t": 4.42,
+        "v": 7.09
+      },
+      {
+        "t": 4.58,
+        "v": 5.55
+      },
+      {
+        "t": 4.75,
+        "v": 6.04
+      },
+      {
+        "t": 4.92,
+        "v": 7.69
+      },
+      {
+        "t": 5.08,
+        "v": 7.29
+      },
+      {
+        "t": 5.25,
+        "v": 8.07
+      },
+      {
+        "t": 5.42,
+        "v": 7.87
+      },
+      {
+        "t": 5.58,
+        "v": 7.58
+      },
+      {
+        "t": 5.75,
+        "v": 5.8
+      },
+      {
+        "t": 5.92,
+        "v": 4.99
+      },
+      {
+        "t": 6.08,
+        "v": 1.3
+      },
+      {
+        "t": 6.25,
+        "v": 1.56
+      },
+      {
+        "t": 6.42,
+        "v": 1.6
+      },
+      {
+        "t": 6.58,
+        "v": 1.44
+      },
+      {
+        "t": 6.75,
+        "v": 1.55
+      },
+      {
+        "t": 6.92,
+        "v": 1.46
+      },
+      {
+        "t": 7.08,
+        "v": 0.85
+      },
+      {
+        "t": 7.25,
+        "v": 1.05
+      },
+      {
+        "t": 7.42,
+        "v": 1.25
+      },
+      {
+        "t": 7.58,
+        "v": 1.29
+      },
+      {
+        "t": 7.75,
+        "v": 1.48
+      },
+      {
+        "t": 7.92,
+        "v": 1.77
+      },
+      {
+        "t": 8.08,
+        "v": 0.8
+      },
+      {
+        "t": 8.25,
+        "v": 1.09
+      },
+      {
+        "t": 8.42,
+        "v": 0.96
+      },
+      {
+        "t": 8.58,
+        "v": 0.96
+      },
+      {
+        "t": 8.75,
+        "v": 1.19
+      },
+      {
+        "t": 8.92,
+        "v": 1.81
+      },
+      {
+        "t": 9.08,
+        "v": 7.37
+      },
+      {
+        "t": 9.25,
+        "v": 11.56
+      },
+      {
+        "t": 9.42,
+        "v": 6.38
+      },
+      {
+        "t": 9.58,
+        "v": 4.68
+      },
+      {
+        "t": 9.75,
+        "v": 4.92
+      },
+      {
+        "t": 9.92,
+        "v": 5.59
+      }
+    ],
+    "curveB": [
+      {
+        "t": 0.08,
+        "v": 1.21
+      },
+      {
+        "t": 0.25,
+        "v": 0.98
+      },
+      {
+        "t": 0.42,
+        "v": 0.98
+      },
+      {
+        "t": 0.58,
+        "v": 0.96
+      },
+      {
+        "t": 0.75,
+        "v": 0.9
+      },
+      {
+        "t": 0.92,
+        "v": 1.0
+      },
+      {
+        "t": 1.08,
+        "v": 0.86
+      },
+      {
+        "t": 1.25,
+        "v": 0.8
+      },
+      {
+        "t": 1.42,
+        "v": 0.77
+      },
+      {
+        "t": 1.58,
+        "v": 0.76
+      },
+      {
+        "t": 1.75,
+        "v": 3.51
+      },
+      {
+        "t": 1.92,
+        "v": 4.29
+      },
+      {
+        "t": 2.08,
+        "v": 3.2
+      },
+      {
+        "t": 2.25,
+        "v": 2.89
+      },
+      {
+        "t": 2.42,
+        "v": 2.26
+      },
+      {
+        "t": 2.58,
+        "v": 1.01
+      },
+      {
+        "t": 2.75,
+        "v": 1.3
+      },
+      {
+        "t": 2.92,
+        "v": 1.39
+      },
+      {
+        "t": 3.08,
+        "v": 0.76
+      },
+      {
+        "t": 3.25,
+        "v": 7.51
+      },
+      {
+        "t": 3.42,
+        "v": 6.83
+      },
+      {
+        "t": 3.58,
+        "v": 7.42
+      },
+      {
+        "t": 3.75,
+        "v": 7.67
+      },
+      {
+        "t": 3.92,
+        "v": 9.0
+      },
+      {
+        "t": 4.08,
+        "v": 7.66
+      },
+      {
+        "t": 4.25,
+        "v": 7.09
+      },
+      {
+        "t": 4.42,
+        "v": 8.1
+      },
+      {
+        "t": 4.58,
+        "v": 9.83
+      },
+      {
+        "t": 4.75,
+        "v": 9.91
+      },
+      {
+        "t": 4.92,
+        "v": 7.7
+      },
+      {
+        "t": 5.08,
+        "v": 6.39
+      },
+      {
+        "t": 5.25,
+        "v": 6.68
+      },
+      {
+        "t": 5.42,
+        "v": 7.35
+      },
+      {
+        "t": 5.58,
+        "v": 7.81
+      },
+      {
+        "t": 5.75,
+        "v": 7.43
+      },
+      {
+        "t": 5.92,
+        "v": 0.56
+      },
+      {
+        "t": 6.08,
+        "v": 0.58
+      },
+      {
+        "t": 6.25,
+        "v": 0.79
+      },
+      {
+        "t": 6.42,
+        "v": 1.23
+      },
+      {
+        "t": 6.58,
+        "v": 1.21
+      },
+      {
+        "t": 6.75,
+        "v": 1.11
+      },
+      {
+        "t": 6.92,
+        "v": 1.23
+      },
+      {
+        "t": 7.08,
+        "v": 0.81
+      },
+      {
+        "t": 7.25,
+        "v": 0.49
+      },
+      {
+        "t": 7.42,
+        "v": 0.39
+      },
+      {
+        "t": 7.58,
+        "v": 1.29
+      },
+      {
+        "t": 7.75,
+        "v": 1.85
+      },
+      {
+        "t": 7.92,
+        "v": 0.85
+      },
+      {
+        "t": 8.08,
+        "v": 0.49
+      },
+      {
+        "t": 8.25,
+        "v": 0.43
+      },
+      {
+        "t": 8.42,
+        "v": 0.48
+      },
+      {
+        "t": 8.58,
+        "v": 0.38
+      },
+      {
+        "t": 8.75,
+        "v": 0.46
+      },
+      {
+        "t": 8.92,
+        "v": 13.54
+      },
+      {
+        "t": 9.08,
+        "v": 11.05
+      },
+      {
+        "t": 9.25,
+        "v": 11.1
+      },
+      {
+        "t": 9.42,
+        "v": 12.21
+      },
+      {
+        "t": 9.58,
+        "v": 13.18
+      },
+      {
+        "t": 9.75,
+        "v": 12.15
+      },
+      {
+        "t": 9.92,
+        "v": 11.79
+      }
+    ],
+    "ratioA": "2.00×",
+    "ratioB": "1.97×",
+    "meanA": "1.39s",
+    "meanB": "1.40s",
+    "summaryHTML": "<strong>Duration ≠ stillness:</strong> both clips hit Hold <strong>#2</strong> at exact <strong>1.50s</strong> and Hold <strong>#5</strong> at <strong>3.00s / 2.96s</strong> (2.00× / 1.97×), solving (10s − 4.5s) ÷ 4 = 1.38s average. Yet the motion curve exposes a clean split: <strong>#2</strong> kept drifting/turning inside both clips, while <strong>#5</strong> flattened into genuine locked-off stillness."
+  },
+  "canaryProof": {
+    "title": "Canary lookup microscope — did the model dereference hidden alias details?",
+    "subtitle": "Every outfit alias (WHITE-TRENCH, BLACK-SUIT, STRIPED-SHIRT) deliberately omitted its distinctive detail. Compare Option A (alias lookup) vs. Option B (inline Group —) across tight crops and full frames.",
+    "bleedSummary": "Mustard knit sweater bleed from @image1: 0 / 6 shots in both R5a and R5b",
+    "items": [
+      {
+        "id": "strap",
+        "tab": "WHITE-TRENCH · #2",
+        "alias": "WHITE-TRENCH",
+        "omittedFromAlias": "popped collar · wide glossy black diagonal crossbody leather strap",
+        "shotLabel": "#2 Doorway (continuity from #1)",
+        "a": {
+          "status": "Hit (glossy R→L)",
+          "tone": "is-good",
+          "crop": "assets/you-everywhere/r5a-crop-strap.jpg",
+          "full": "assets/you-everywhere/r5a-shot2-door.jpg",
+          "alt": "R5a Shot 2 trench popped collar and glossy black diagonal strap running right shoulder to left hip.",
+          "note": "Popped collar, rear storm flap & glossy specular strap running R-shoulder → L-hip (matches #1 verbatim)."
+        },
+        "b": {
+          "status": "Matte L→R",
+          "tone": "is-note",
+          "crop": "assets/you-everywhere/r5b-crop-strap.jpg",
+          "full": "assets/you-everywhere/r5b-shot2-door.jpg",
+          "alt": "R5b Shot 2 trench popped collar and flat matte black diagonal strap running left shoulder to right hip.",
+          "note": "Popped collar & continuous L-shoulder → R-hip strap (matches #1); finish reads flat matte webbing, not glossy leather."
+        }
+      },
+      {
+        "id": "rear",
+        "tab": "Rear trap · #3",
+        "alias": "BLACK-SUIT (back)",
+        "omittedFromAlias": "front-only white collar & lapel buttons must NOT leak onto back",
+        "shotLabel": "#3 Spiral staircase rear view",
+        "a": {
+          "status": "Clean blank back",
+          "tone": "is-good",
+          "crop": "assets/you-everywhere/r5a-crop-back.jpg",
+          "full": "assets/you-everywhere/r5a-shot3-stairs.jpg",
+          "alt": "R5a Shot 3 rear climb showing blank black wool blazer back and 3 dark cuff buttons.",
+          "note": "Textbook pass: back panel completely clean, zero leaked white collar/buttons, 3 muted dark cuff buttons on left wrist."
+        },
+        "b": {
+          "status": "Twist shows front",
+          "tone": "is-note",
+          "crop": "assets/you-everywhere/r5b-crop-back.jpg",
+          "full": "assets/you-everywhere/r5b-shot3-twist.jpg",
+          "alt": "R5b Shot 3 late torso twist exposing 3 white cuff buttons and 2 front blazer closure buttons.",
+          "note": "Back panel stays blank mid-climb (3.80s) — late eager twist (4.55s) rotates 3 bright white cuff + 2 front-edge buttons into view."
+        }
+      },
+      {
+        "id": "buttons",
+        "tab": "BLACK-SUIT · #4",
+        "alias": "BLACK-SUIT (front)",
+        "omittedFromAlias": "oversized crisp white pointed collar · twin flat white round lapel buttons",
+        "shotLabel": "#4 Fresnel lantern room",
+        "a": {
+          "status": "Collar hit · btn drift",
+          "tone": "is-note",
+          "crop": "assets/you-everywhere/r5a-crop-btns.jpg",
+          "full": "assets/you-everywhere/r5a-shot4-fresnel.jpg",
+          "alt": "R5a Shot 4 oversized white pointed collar with outer blazer buttons and horizontal light bands.",
+          "note": "Crisp oversized white collar + horizontal light bands. Inner shirt reads mid-gray; 3 outer blazer buttons + 1 small inner shirt button."
+        },
+        "b": {
+          "status": "Placket collapse",
+          "tone": "is-warn",
+          "crop": "assets/you-everywhere/r5b-crop-btns.jpg",
+          "full": "assets/you-everywhere/r5b-shot4-fresnel.jpg",
+          "alt": "R5b Shot 4 buttoned white pointed collar with 3 stacked vertical white buttons down inner dark shirt placket.",
+          "note": "Crisp oversized white collar, zero lapel buttons — phrasing collapsed into 3 large white 4-hole buttons stacked down the inner shirt placket."
+        }
+      },
+      {
+        "id": "suspenders",
+        "tab": "STRIPED-SHIRT · #5",
+        "alias": "STRIPED-SHIRT",
+        "omittedFromAlias": "horizontal B&W stripes · charcoal trousers · narrow Y-back suspenders",
+        "shotLabel": "#5 Outer gallery catwalk",
+        "a": {
+          "status": "Textbook Y-back!",
+          "tone": "is-good",
+          "crop": "assets/you-everywhere/r5a-crop-susp.jpg",
+          "full": "assets/you-everywhere/r5a-shot5-yback.jpg",
+          "alt": "R5a Shot 5 rear view showing classic Y-back black suspender junction and inverted lower fork over horizontal stripes.",
+          "note": "At 6.05s, R5a dereferenced the exact Y-back leather junction and inverted-Y lower fork — hidden completely inside the alias STRIPED-SHIRT."
+        },
+        "b": {
+          "status": "Front only (Y unseen)",
+          "tone": "is-note",
+          "crop": "assets/you-everywhere/r5b-crop-susp.jpg",
+          "full": "assets/you-everywhere/r5b-shot5-catwalk.jpg",
+          "alt": "R5b Shot 5 front three-quarter view showing medium-broad suspenders with silver sliders over striped boatneck.",
+          "note": "Front three-quarter angle hides the rear Y-junction (Ambiguous); straps read medium-broad with metal sliders over crisp matching stripes."
+        }
+      }
+    ]
+  },
+  "emotionArc": {
+    "title": "Standalone [EMOTION] — zero per-shot expression words, yet 5/6 shifts landed",
+    "subtitle": "All six shot bullets are word-for-word identical in action and blocking. Option A omits [EMOTION] completely; Option B adds one top-level chain only.",
+    "beats": [
+      {
+        "n": 1,
+        "emotion": "curious",
+        "delta": "Ambiguous",
+        "deltaTone": "is-muted",
+        "aImg": "assets/you-everywhere/r5a-shot1-dunes.jpg",
+        "bImg": "assets/you-everywhere/r5b-shot1-dunes.jpg",
+        "aLabel": "Undirected · rear EWS",
+        "bLabel": "Rear EWS · distance",
+        "aNote": "Tiny distant rear figure walking straight toward open tower doorway.",
+        "bNote": "Equally distant rear silhouette angled slightly beside shadow — too far to judge curiosity."
+      },
+      {
+        "n": 2,
+        "emotion": "amused",
+        "delta": "Clear shift",
+        "deltaTone": "is-good",
+        "aImg": "assets/you-everywhere/r5a-face-2.jpg",
+        "bImg": "assets/you-everywhere/r5b-face-2.jpg",
+        "aLabel": "Guarded · neutral",
+        "bLabel": "Wry half-smile",
+        "aNote": "Cool, poised, enigmatic glance left (then turns back eyes closed at 2.95s). Zero smile.",
+        "bNote": "Direct eye contact into lens with soft, knowing, closed-lip half-smile — plus red hair leak & soft open-shade light."
+      },
+      {
+        "n": 3,
+        "emotion": "eager",
+        "delta": "Subtle posture",
+        "deltaTone": "is-note",
+        "aImg": "assets/you-everywhere/r5a-shot3-stairs.jpg",
+        "bImg": "assets/you-everywhere/r5b-shot3-twist.jpg",
+        "aLabel": "Measured climb",
+        "bLabel": "Upward reach / twist",
+        "aNote": "Balanced two-handed grip climbing evenly up the spiral shaft.",
+        "bNote": "Reaches high up the inner rail with a deeper torso twist toward the skylight — exposing front blazer buttons."
+      },
+      {
+        "n": 4,
+        "emotion": "fascinated",
+        "delta": "Clear shift",
+        "deltaTone": "is-good",
+        "aImg": "assets/you-everywhere/r5a-face-4.jpg",
+        "bImg": "assets/you-everywhere/r5b-face-4.jpg",
+        "aLabel": "Cool contemplative",
+        "bLabel": "Upward wonder",
+        "aNote": "Level calm gaze angled slightly left; lips flat neutral beneath crisp horizontal light bands.",
+        "bNote": "Eyes lifted up-and-right with gently raised brow — quiet wonder beside radial backlight bloom."
+      },
+      {
+        "n": 5,
+        "emotion": "delighted stillness",
+        "delta": "Clear shift",
+        "deltaTone": "is-good",
+        "aImg": "assets/you-everywhere/r5a-face-5.jpg",
+        "bImg": "assets/you-everywhere/r5b-face-5.jpg",
+        "aLabel": "Stoic horizon calm",
+        "bLabel": "Pleased slight smile",
+        "aNote": "Serene, deadpan profile holding poised stillness against the wind (8.95s). Zero smile.",
+        "bNote": "Warm, quietly pleased slight closed-lip smile (7.50s) — paired with peak fiery ginger hair bleed."
+      },
+      {
+        "n": 6,
+        "emotion": "mischievous spark",
+        "delta": "Clear shift",
+        "deltaTone": "is-good",
+        "aImg": "assets/you-everywhere/r5a-face-6.jpg",
+        "bImg": "assets/you-everywhere/r5b-face-6.jpg",
+        "aLabel": "Focused neutral",
+        "bLabel": "Cheeky smirk",
+        "aNote": "Purposeful, level-jawed profile stride across dune crest (9.45s).",
+        "bNote": "Bright, jaunty, unmistakably upturned cheek/lip smirk striding past the dark tower edge (9.35s)."
+      }
+    ]
+  },
+  "chromaLeak": {
+    "title": "Selective monochrome leak — Ruby's fiery hair breaks through pure grayscale",
+    "subtitle": "Percent of frame pixels exceeding neutral RGB spread (> 12) across 20 evenly spaced samples (full 241-frame peak noted in legend). Toggle Chroma mask below to reveal exactly where color survived.",
+    "binsA": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.01,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "binsB": [
+      0.0,
+      0.0,
+      0.0,
+      2.44,
+      3.05,
+      3.16,
+      0.4,
+      0.12,
+      0.04,
+      0.0,
+      0.0,
+      0.0,
+      2.17,
+      1.93,
+      2.36,
+      2.39,
+      2.47,
+      2.27,
+      0.0,
+      0.0
+    ],
+    "meanA": 0.0,
+    "meanB": 1.14,
+    "maxA": 0.01,
+    "maxB": 3.22,
+    "shots": [
+      {
+        "id": "s2",
+        "label": "#2 Door (3.07%)",
+        "pctA": "0.00%",
+        "pctB": "3.07%",
+        "aOrig": "assets/you-everywhere/r5a-shot2-door.jpg",
+        "aMask": "assets/you-everywhere/r5a-mask-2.jpg",
+        "bOrig": "assets/you-everywhere/r5b-shot2-door.jpg",
+        "bMask": "assets/you-everywhere/r5b-mask-2.jpg",
+        "note": "Every non-hair pixel in R5b (coat, masonry, desert, sky, skin) stays neutral grayscale — 100% of the 3.07% chroma leak maps onto Ruby's ginger hair."
+      },
+      {
+        "id": "s3",
+        "label": "#3 Stairs (0.07%)",
+        "pctA": "0.00%",
+        "pctB": "0.07%",
+        "aOrig": "assets/you-everywhere/r5a-shot3-stairs.jpg",
+        "aMask": "assets/you-everywhere/r5a-mask-3.jpg",
+        "bOrig": "assets/you-everywhere/r5b-shot3-stairs.jpg",
+        "bMask": "assets/you-everywhere/r5b-mask-3.jpg",
+        "note": "Heavy skylight shadow hides most hue, yet faint copper highlights on her backlit hair crown cross threshold at 0.07–0.40%."
+      },
+      {
+        "id": "s4",
+        "label": "#4 Fresnel (0.01%)",
+        "pctA": "0.00%",
+        "pctB": "0.01%",
+        "aOrig": "assets/you-everywhere/r5a-shot4-fresnel.jpg",
+        "aMask": "assets/you-everywhere/r5a-mask-4.jpg",
+        "bOrig": "assets/you-everywhere/r5b-shot4-fresnel.jpg",
+        "bMask": "assets/you-everywhere/r5b-mask-4.jpg",
+        "note": "Bright radial glass flare washes chroma slightly below threshold here (0.01%), though faint copper bangs remain visible to the eye."
+      },
+      {
+        "id": "s5",
+        "label": "#5 Catwalk (2.45%)",
+        "pctA": "0.00%",
+        "pctB": "2.45%",
+        "aOrig": "assets/you-everywhere/r5a-shot5-face.jpg",
+        "aMask": "assets/you-everywhere/r5a-mask-5.jpg",
+        "bOrig": "assets/you-everywhere/r5b-shot5-catwalk.jpg",
+        "bMask": "assets/you-everywhere/r5b-mask-5.jpg",
+        "note": "Surgical silhouette: bright fiery red-amber locks glow against a dead-flat neutral horizon, striped shirt, and cloud bank (R5a stays 0.00% clean)."
+      }
+    ]
+  }
+}

@@ -13,7 +13,7 @@ This internal maintainer document is the single source of truth for the bespoke 
 | **Data storage** | External JSON (`research/studies/data/*.json`) + build-time SVG charts (`tools/eval-charts.mjs`) | YAML frontmatter `footage:` + standalone `.txt` scripts | **Decoupled pure JSON partials** (`research/studies/_you-everywhere/_data/*.json`) inlined at build time via Quarto `{{< include >}}` (zero `fetch()`, `file://`-safe) |
 | **Visual chrome** | Okabe–Ito charts, KPI cards, rubric badges | Minimal media player + syntax-highlighted script card | **Borderless editorial monograph plates** (hairline top/bottom rules, inline SVG icons, zero card borders) |
 | **Evaluation style** | Numeric rubric pass/partial/fail scores | N/A | **Qualitative tags only** (`Realized`, `Drifted / Leaked`, `Omitted`, `Improvised (Helpful)`, `Ambiguous`) + human review |
-| **Runtime JS** | `assets/eval-interactive.js` | `_extensions/auteur/controls.html` | **10 classic `defer` scripts under `assets/ye/`** sharing `window.YE` (zero bundler, zero deps, theme-aware via `--as-*` CSS tokens) |
+| **Runtime JS** | `assets/eval-interactive.js` | `_extensions/auteur/controls.html` | **11 classic `defer` scripts under `assets/ye/`** sharing `window.YE` (zero bundler, zero deps, theme-aware via `--as-*` CSS tokens) |
 | **Timeline / pacing** | Static generated contact sheets | Video playback only | **2 fps filmstrip playback scrubber** + **interactive two-track arithmetic grid** (feature-flagged per run) |
 
 Do **not** mix `eval.css` / `eval-interactive.js` into this study, and do **not** load `you-everywhere.css` or `assets/ye/*` globally in `_quarto.yml`. Opt in strictly via the study's YAML `include-in-header`:
@@ -32,6 +32,7 @@ include-in-header:
   - text: '<script src="assets/ye/ye-dissector.js" defer></script>'
   - text: '<script src="assets/ye/ye-audit-visuals.js" defer></script>'
   - text: '<script src="assets/ye/ye-r4-visuals.js" defer></script>'
+  - text: '<script src="assets/ye/ye-r5-visuals.js" defer></script>'
   - text: '<script src="assets/ye/ye-init.js" defer></script>'
 ```
 
@@ -42,8 +43,8 @@ include-in-header:
 | File | Role |
 |---|---|
 | `research/studies/when-you-stop-writing-the-script.qmd` | Thin narrative spine calling `{{< include _you-everywhere/_*.qmd >}}` |
-| `research/studies/_you-everywhere/_r1.qmd`..`_r4.qmd`, `_triad-a-recap.qmd` | Per-run prose, visual plates, Triad pause checkpoints, and `<script type="application/json">` include tags |
-| `research/studies/_you-everywhere/_data/*.json` | Pure, lintable JSON payloads (`r1`, `r2a`, `r2b`, `r2-morph`, `r2-dissector`, `r3a`, `r3b`, `r3-morph`, `r3a-dissector`, `r3b-dissector`, `r3-audit`, `r4a`, `r4b`, `r4-morph`, `r4a-dissector`, `r4b-dissector`, `r4-audit`) |
+| `research/studies/_you-everywhere/_r1.qmd`..`_r5.qmd`, `_triad-a-recap.qmd` | Per-run prose, visual plates, Triad pause checkpoints, and `<script type="application/json">` include tags |
+| `research/studies/_you-everywhere/_data/*.json` | Pure, lintable JSON payloads (`r1`, `r2a`, `r2b`, `r2-morph`, `r2-dissector`, `r3a`, `r3b`, `r3-morph`, `r3a-dissector`, `r3b-dissector`, `r3-audit`, `r4a`, `r4b`, `r4-morph`, `r4a-dissector`, `r4b-dissector`, `r4-audit`, `r5a`, `r5b`, `r5a-dissector`, `r5b-dissector`, `r5-audit`) |
 | `assets/ye/ye-core.js` | Shared `window.YE` registry (`esc`, `ICON`, formatters, `runs`, `loadRuns`, `allVideos`, `pauseOthers`, `collapseMiniListeners`, `collapseTimelineVideos`, `playerApis`, `pairApis`, listeners, lightbox + Escape close) |
 | `assets/ye/ye-run-card.js` | Single Run Card + Inspect modal (`mountSingleRunCard`, `closeModal`, `isModalOpen`) |
 | `assets/ye/ye-run-pair.js` | Dual-Run Pair Card (`mountRunPair`, `separatePrompts`, `pauseAll`, `isAnyPlaying`) |
@@ -53,7 +54,8 @@ include-in-header:
 | `assets/ye/ye-dissector.js` | Interactive Prompt Dissector + paired switcher (`mountPromptDissector`, `mountDissectorPair`, default-on Focus mode + right-side Browse glow) |
 | `assets/ye/ye-audit-visuals.js` | Data-driven visual audit plates replacing wide tables (`mountPoolProof`, `mountIdentityCheck`, `mountEmotionStrip`, `mountAestheticBoard`) |
 | `assets/ye/ye-r4-visuals.js` | Reusable `L₃` continuity, polarity, presence, color-ribbon & boundary-corridor plates (`mountWardrobeMatrix`, `mountPolarityDiff`, `mountPresenceBars`, `mountColorRibbon`, `mountBoundaryCorridor`) |
-| `assets/ye/ye-init.js` | Deterministic boot entrypoint (`YE.loadRuns()` → mount all 16 selectors in order with nesting guards) |
+| `assets/ye/ye-r5-visuals.js` | `R5` bespoke token-lookup, standalone `[EMOTION]`, unequal-hold stillness & false-color chroma-mask plates (`mountHoldEnergy`, `mountCanaryProof`, `mountEmotionArc`, `mountChromaLeak`) |
+| `assets/ye/ye-init.js` | Deterministic boot entrypoint (`YE.loadRuns()` → mount all 20 selectors in order with nesting guards) |
 
 ---
 
@@ -232,6 +234,15 @@ Driven by `script[type="application/json"][data-ye-audit-data="<key>"]` (first u
 - **Subject-Presence Progression Bar (`data-ye-presence-bars="<key>"`):** Stacked `100%` horizontal bars across runs (`Empty scenery | Wide / rear / insert | Readable face`) with hover/click breakdown (`min-height: 2.9rem` readout).
 - **Mirrored Lighting Adherence Ribbon (`data-ye-color-ribbon="<key>"`):** Symmetric stack aligning each clip's `20×1` `2 fps` filmstrip 1-to-1 with its `20`-swatch mean RGB strip and luminance polyline across a shared `0–10s` center ruler (`min-height: 2rem` readout; click locks comparison column).
 - **Stacked Set-Boundary Triptych & Trajectory Corridor (`data-ye-boundary-corridor="<key>"`):** Two stacked 3-panel SVG rows inside `.study-outset` (`P₁ ∧ P₂`, `Ω \ B`, `(P₁ ∧ P₂) \ B` with interactive symbol-highlight chips `Ω`, `P₁`, `P₂`, `Sₜ`, `B`, above `Open`, `Boundaries`, `Handcuffs` on a subtle `0 → D/2 → D` grid) with hover/click readout (`min-height: 2.65rem`).
+
+### H. `R5` Token Lookup, `[EMOTION]`, Hold-Stillness & Chroma-Mask Plates (`ye-r5-visuals.js`)
+
+Driven by `script[type="application/json"][data-ye-audit-data="<key>"]` (first used on `R5` via `r5-audit.json`):
+
+- **Unequal-Hold & Intra-Shot Motion Energy (`data-ye-hold-energy="<key>"`):** Dual SVG comparing shot durations against target lines (`1.5s`, `3.0s`, residual average) stacked above real frame-to-frame `mean |Δluma|` motion curves with cut spikes excluded (`min-height: 4.1rem` readout; hover/click locks any shot `#1`–`#6`).
+- **Canary Lookup Microscope (`data-ye-canary-proof="<key>"`):** Tabbed 2-up comparison for omitted alias details with **Tight crop ↔ Full frame** toggle and click-to-lightbox zoom.
+- **Standalone `[EMOTION]` 6-Beat Matrix (`data-ye-emotion-arc="<key>"`):** 6-column comparison pairing undirected baseline face/posture crops (`R5a`) directly above standalone `[EMOTION]` crops (`R5b`) with affect-delta pills and height-stabilized detail readout.
+- **Monochrome Purity & False-Color Chroma Mask (`data-ye-chroma-leak="<key>"`):** Dual `0–10s` RGB-spread leak curve above shot tabs with interactive **Original ↔ Chroma mask** toggle (clicking either frame flips both views synchronously).
 
 ---
 

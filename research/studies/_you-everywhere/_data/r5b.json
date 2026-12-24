@@ -1,0 +1,87 @@
+{
+  "id": "R5b",
+  "level": "L3",
+  "levelLabel": "Group Scope + [EMOTION]",
+  "title": "Desert Lighthouse B&W (Opt B)",
+  "variant": "Option B · Group — · [EMOTION]",
+  "aspect": "16:9",
+  "duration": 10.04,
+  "res": "854×480 · 24 fps · 0.81 Mbps review copy",
+  "date": "2026-12-24",
+  "generatorMeta": "TBD (original archive: 3.52 Mbps, 241 frames, 48 kHz stereo AAC; review copy 0.81 Mbps)",
+  "portrait": {
+    "name": "Ruby",
+    "src": "assets/you-everywhere/input-ruby.jpg",
+    "note": "Watermarked web display copy; clean unwatermarked file sent to generator."
+  },
+  "video": "https://media.taruma.my.id/tests/you-everywhere/R5_B_RUBY%20-%20compressed.mp4",
+  "scrubber": "assets/you-everywhere/r5b-scrubber.jpg",
+  "strip": "assets/you-everywhere/r5b-strip-2fps.jpg",
+  "cutMethod": "All 3 detectors agreed exact frame-for-frame (5 hard cuts / 6 shots across 241 frames): PySceneDetect 0.7.1, ffmpeg scene >= 0.12, and I-frames (GOP non-cut I-frames at 7.875s & 9.875s excluded).",
+  "rhythm": "1.04–1.75s cuts · 1.50s & 2.96s unequal holds · 100% subject",
+  "audio": "Pure diegetic desert lighthouse foley (wind, cloth, iron stairs, glass ring, altitude wind, sand stride) · Human-verified: no music, no dialogue, ambient/foley only (AI audio pass noted a wind-gust transient at ~6.8–7.5s resembling a faint exhale).",
+  "prompts": [
+    {
+      "key": "B",
+      "label": "Desert Lighthouse B&W (Group Scope + Standalone [EMOTION])",
+      "selected": true,
+      "text": "[INTENT]\nCreate a 10-second stark black-and-white visual montage following Subject across a sunlit, wind-scoured desert lighthouse. Keep consistent single framing throughout, with pure monochrome imagery, clear silhouettes, and clean unobstructed sightlines around Subject.\n\n[CHARACTERS]\n@image1 as Subject: Preserve exact face, choppy bob with micro-bangs, freckles, age, and build across every shot. Dress Subject strictly in the structured garments grouped in each wardrobe section below, keeping garments crisp and matte-to-glossy woven or tailored fabrics in every frame.\n\n[EMOTION]\ncurious -> amused -> eager -> fascinated -> delighted stillness -> mischievous spark\n\n[AESTHETIC]\nWorld: Sun-bleached desert dunes, chalky concrete lighthouse base, rusted iron spiral staircase, curved Fresnel glass lantern room, windswept upper gallery catwalk, sharp dune ridge\nColor & Light: High-contrast silver-gelatin-style black and white, crisp deep blacks, bright chalky sunlit sand highlights, sharp directional side light and hard geometric shadow patterns across pure grayscale tones\nOptics & Texture: Clean prime-lens geometry, fine organic monochrome grain, crisp edge contrast, subtle natural wind motion blur\nSubject Scale: Extreme swings from tiny distant full figure inside vast dunes to tight, crisp close-ups through glass and against open sky\nPacing: Six varied cuts across 10 seconds with brisk rhythm on unheld shots, braking cleanly on one 1.5-second hold and one longer 3-second hold\nAudio: Pure diegetic desert lighthouse foley only — dry sand hiss, gritty concrete footsteps, sharp metallic spiral-stair clangs, faint glass resonance, brisk wind snap on fabric; closed lips throughout with pure ambient silence underneath the foley\n\n[EXECUTION]\nExecute these six sequential cuts in exact order, keeping each group's exact outfit locked across both of its consecutive shots:\n\nGroup — Crisp bright-white structured cotton trench coat with popped collar and wide glossy black diagonal crossbody leather strap\n- Extreme wide shot across blazing sun-bleached desert dunes toward a towering whitewashed masonry lighthouse against a dark high-contrast sky; Subject appears tiny in the lower third walking steadily away from camera toward the open tower archway. Smooth slow lateral drift with crisp deep shadow trailing across the sand; dry wind hiss and soft crunching footsteps.\n- [HOLD FOR 1.5 SECONDS] Medium close-up at the chalky concrete lighthouse doorway in hard directional side light with open bright desert behind; Subject pauses and turns her head smoothly toward the frame while wind lifts her hair. Locked-off steady camera keeping her face completely unobstructed; brisk cloth snap and hollow doorway breeze.\n\nGroup — Sharp jet-black tailored wool blazer over smooth dark collared shirt with an oversized crisp white pointed shirt collar and twin flat white round lapel buttons on the front\n- Low rear-tracking medium shot ascending inside a cramped rusted iron spiral staircase, camera staying strictly behind Subject's back and shoulders as she climbs upward toward harsh slatted skylight overhead. Smooth upward tracking curve with open headroom between iron balusters; sharp ringing metal bootsteps.\n- Tight medium close-up filmed cleanly through curved glass rings of the lighthouse Fresnel prism, geometric white light bands slicing across Subject's face and shoulders while her eyes stay readable behind clear refraction. Subtle slow arc slide across the glass edge keeping clear sightlines; faint high glass ring and distant wind hum.\n\nGroup — Bold horizontal black-and-white striped woven cotton boatneck shirt tucked into high-waisted matte charcoal trousers with narrow matte-black Y-back suspenders\n- [HOLD FOR 3 SECONDS] Medium shot on the high windswept outer gallery catwalk with pale dunes stretching far below and crisp dark sky above; Subject stands beside the thin iron railing with hair whipping across her forehead, looking out across the horizon. Steady locked-off frame holding full calm stillness around her; steady rushing altitude wind and crisp cotton flutter.\n- Low-angle medium-wide shot along a razor-sharp sunlit dune ridge at high contrast; Subject steps briskly along the crest past the dark tower edge against bright cloud. Energetic side-tracking glide keeping clean negative space beside her silhouette; crisp sliding sand grit and bright wind gust."
+    }
+  ],
+  "shots": [
+    { "n": 1, "start": 0.00, "end": 1.75, "pair": 1, "size": "EWS", "loc": "Sunlit desert dunes", "motion": "Slow lateral drift", "outfit": "G1 · White trench, L→R strap + hip pouch", "note": "Raised stone plinth & triangular shadow; shaded arched recess matches #2's closed door", "flag": "good" },
+    { "n": 2, "start": 1.75, "end": 3.25, "pair": 1, "size": "MCU Hold", "loc": "Concrete doorway", "motion": "Mild parallax drift", "outfit": "G1 · Popped collar, matte L→R strap, GINGER HAIR LEAK", "note": "Exact 1.50s hold, wry half-smile ('amused'); closed plank door, flat open-shade light, red hair leak", "flag": "warn" },
+    { "n": 3, "start": 3.25, "end": 4.83, "pair": 2, "size": "Rear MS", "loc": "Iron spiral stair", "motion": "Rising climb track", "outfit": "G2 · Blank back, twist shows 3 white cuff + 2 front btns", "note": "Eager upward reach; faint copper hair tint; late twist exposes front-edge buttons (not on back)", "flag": "note" },
+    { "n": 4, "start": 4.83, "end": 5.88, "pair": 2, "size": "Tight MCU", "loc": "Fresnel lantern", "motion": "Slow arc slide", "outfit": "G2 · White collar, 3 vertical inner-placket buttons", "note": "Upward wonder gaze ('fascinated'); radial backlight bloom replaces light bands; mullion crowds cheek", "flag": "warn" },
+    { "n": 5, "start": 5.88, "end": 8.83, "pair": 3, "size": "MS Hold", "loc": "Outer catwalk", "motion": "Locked-off still", "outfit": "G3 · Front suspenders (rear Y unseen), PEAK HAIR LEAK", "note": "2.96s calm hold, pleased slight smile ('delighted stillness'); fiery ginger hair against neutral sky", "flag": "warn" },
+    { "n": 6, "start": 8.83, "end": 10.04, "pair": 3, "size": "Low MW", "loc": "Dune ridge", "motion": "Lateral track glide", "outfit": "G3 · Stripes & suspenders match #5", "note": "Cheeky smirk ('mischievous spark'); dark tower base & railing enter right (9.35–9.95s); cropped mid-thigh", "flag": "good" }
+  ],
+  "audit": [
+    { "tag": "Realized", "cue": "Standalone [EMOTION] arc (5/6)", "text": "Without any per-shot expression cues, [EMOTION] steered wry amusement (#2), eager climb posture (#3), upward fascination (#4), delighted stillness (#5), and a cheeky smirk (#6)." },
+    { "tag": "Realized", "cue": "Zero mustard knit bleed & locked pairs", "text": "Every 2-shot Group kept its outfit family intact (including L→R strap continuity #1→#2) with 0/6 mustard ribbed-knit sweater bleed." },
+    { "tag": "Realized", "cue": "Tower-edge arrival (#6) & 2:1 holds", "text": "Finale cleanly brought the dark lighthouse base corner into frame right (9.35–9.95s). Holds landed at 1.50s and 2.96s (1.97× ratio)." },
+    { "tag": "Drifted / Leaked", "cue": "Selective-color ginger hair leak", "text": "Ruby's fiery hair broke through monochrome across #2 (peak 3.16% of frame pixels), #3 (faint copper), and #5 (2.47%), while sky, dunes, masonry, and clothes stayed dead-neutral grayscale." },
+    { "tag": "Drifted / Leaked", "cue": "Closed door & open-shade light (#2)", "text": "Replaced the hard side-lit open doorway with a flat backlit open-shade shot against a closed dark wooden plank door." },
+    { "tag": "Drifted / Leaked", "cue": "Radial bloom & vertical placket buttons (#4)", "text": "Shooting straight through the center bullseye blew out a bright halo instead of geometric white light bands, and turned twin lapel buttons into 3 vertical inner shirt-placket buttons." },
+    { "tag": "Drifted / Leaked", "cue": "Late-twist front buttons (#3) & matte strap (#2)", "text": "Deep torso twist (4.55–4.75s) exposed 3 bright white cuff buttons and 2 front blazer-edge buttons (not painted on the back); diagonal strap rendered matte rather than glossy leather." },
+    { "tag": "Drifted / Leaked", "cue": "Mild parallax drift during Hold #2", "text": "Archway and tower corner shift slightly across the 1.50s hold, unlike #5's dead-locked 2.96s frame." },
+    { "tag": "Ambiguous", "cue": "Rear Y-back suspenders (#5–#6)", "text": "Front three-quarter (#5) and side profile (#6) keep the back hidden, so the Y-junction cannot be verified; straps also read medium-broad rather than narrow." },
+    { "tag": "Ambiguous", "cue": "Audio wind sweep vs. exhale (#5 ~6.8–7.5s)", "text": "Human ear check confirmed ambient/foley only (no music, no dialogue). Automated audio inspection heard a soft breathy transient inside #5 while lips stayed visibly closed — kept flagged transparently for headphone arbitration." }
+  ],
+  "timeline": {
+    "mediaLabel": "Media 5",
+    "formulaHTML": "<span><strong>Shots:</strong> 6 (ask: 6)</span><span><strong>Shape:</strong> 4× ~1.40s cuts + 1.50s / 2.96s holds · 3.16% peak hair leak</span>",
+    "places": [
+      { "name": "Dunes", "start": 0.00, "end": 1.75, "color": "var(--ye-p1)", "shotIndices": [0], "note": "G1 EWS · raised plinth, L→R matte strap + hip pouch." },
+      { "name": "Door", "start": 1.75, "end": 3.25, "color": "var(--ye-p1)", "shotIndices": [1], "note": "Hold 1.50s · amused half-smile, closed door, red hair leak (3.16%)." },
+      { "name": "Stairs", "start": 3.25, "end": 4.83, "color": "var(--ye-p2)", "shotIndices": [2], "note": "G2 rear climb · eager reach, twist shows white cuff + front edge btns." },
+      { "name": "Fresnel", "start": 4.83, "end": 5.88, "color": "var(--ye-p2)", "shotIndices": [3], "note": "Radial bloom, 3 vertical placket buttons, mullion near cheek." },
+      { "name": "Catwalk", "start": 5.88, "end": 8.83, "color": "var(--ye-p3)", "shotIndices": [4], "note": "Hold 2.96s · delighted stillness, peak fiery hair leak (2.47%)." },
+      { "name": "Ridge", "start": 8.83, "end": 10.04, "color": "var(--ye-p3)", "shotIndices": [5], "note": "Mischievous smirk · dark tower base corner arrives right (9.35s)." }
+    ],
+    "brackets": [
+      { "label": "Group 1 · Trench", "start": 0.00, "end": 3.25, "color": "var(--ye-p1)" },
+      { "label": "Group 2 · Suit", "start": 3.25, "end": 5.88, "color": "var(--ye-p2)" },
+      { "label": "Group 3 · Stripes", "start": 5.88, "end": 10.04, "color": "var(--ye-p3)" }
+    ],
+    "roles": ["G1", "Hold 1.5s", "G2", "G2", "Hold 3.0s", "G3"],
+    "audio": {
+      "musicSub": "None",
+      "musicBar": "Zero music or score across 10.04s",
+      "musicNote": "Human-verified: no music, no dialogue — pure ambient wind and diegetic foley.",
+      "foleySub": "Diegetic",
+      "foleyBar": "Wind, cloth rustle, ringing iron stairs, glass ring, altitude wind, brisk sand",
+      "foleyNote": "Lips stay visually closed in every shot. AI audio pass noted a soft exhale-like wind sweep around 6.8–7.5s (#5); human ear check judged ambient/foley only."
+    },
+    "cutMarkers": [
+      { "time": 2.50, "tag": "Hair leak", "note": "Peak selective-color ginger hair leak inside #2 (up to 3.16% of frame pixels)." },
+      { "time": 7.50, "tag": "Hair leak", "note": "Second strong fiery ginger hair leak on #5 catwalk (up to 2.47% of frame pixels)." }
+    ],
+    "legend": [
+      { "cls": "ye-flag-good", "label": "Clean pass / tower arrival" },
+      { "cls": "ye-flag-note", "label": "Minor twist / drift" },
+      { "cls": "ye-flag-warn", "label": "Hair leak / bloom / door" }
+    ],
+    "foot": "Exact frame-for-frame agreement across all 3 cut detectors. Hold #2 (1.50s) and Hold #5 (2.96s) hit a 1.97× ratio."
+  }
+}
