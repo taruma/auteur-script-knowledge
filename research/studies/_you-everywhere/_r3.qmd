@@ -183,7 +183,7 @@ Face-visibility windows across $10\,\text{s}$ paired with every step of both 5-b
 :::
 :::
 
-**Implicit order vs. model freedom.** Neither prompt strictly demanded sequential pool order — though the arrow chain inside `[EMOTION]` *implies* sequence. What the footage shows is the generator roughly leaning toward order, then reshuffling beats and pool entries whenever its own shot-planning freedom takes over. If exact sequence matters, an arrow chain or detached list is only a gentle hint; binding each cue directly onto its shot is what makes order explicit.
+**Implicit order vs. model freedom.** Neither prompt strictly demanded sequential pool order — though the arrow chain inside `[EMOTION]` *implies* sequence. What actually held rigid was **`[EXECUTION]`**: all eight shot-role bullets fired in exact order in both runs, while `[EMOTION]`, `[LOCATION POOL]`, and `[WARDROBE POOL]` shuffled to fit them. In $R_{3b}$, for example, *wide-eyed disbelief* can't sit on a fingertip macro (#3), so the cyan fern touch carried *enchanted wonder* early and pushed disbelief onto #4's close-up. Detached lists and arrow chains only hint at order — binding each cue directly onto its shot is what locks it.
 
 ##### Framing under abstract slots
 
