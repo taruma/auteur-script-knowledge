@@ -241,10 +241,6 @@ Non-color tradeoffs (**#4** optics & **#6** finale).
 2. **Positive `[EMOTION]` may soften contrast and wake up portrait color:** **Ruby**'s reference photo is warm, smiling, and framed by vivid copper-red hair. Asking $R_{5b}$ for `amused`, `fascinated`, `delighted stillness`, and `mischievous spark` coincided with both hair-chroma leak shots (**#2**, **#5**) and softer open-shade lighting against a **closed wooden plank door** in **#2**.
 3. **Everyday garment priors resist unusual wording — and Option A missed too:** *"Twin flat white round lapel buttons on the front"* fights how real tailored jackets look, explaining why neither run placed symmetrical buttons on the upper lapels. Meanwhile, $R_{5b}$'s deeper *"eager"* twist in **#3** merely exposed real front-edge buttons rather than painting onto her back — and $R_{5a}$ picked up its own blemishes in **#6** (a dark pole wiping across her face at `9.04s`, cleared by `9.20s`, plus omitting the tower edge that $R_{5b}$ nailed).
 
-##### $R_5$ findings
-
-Taken as a whole, $R_5$ draws a clean line between **structural obedience** and **global tone**. Concrete local cues — unequal holds, clean rear views, hidden alias geometry, and a single top-level emotion chain — landed far more reliably than broad style notes sitting at the top of the script. Where output drifted, the gap generally pointed back to missing or ambiguous wording *at the line level*: no local monochrome phrasing beside **Ruby**'s portrait, and prism phrasing that placed her inside the lamp. Broad rules set the default; specific local wording does the real steering.
-
 ::: {.callout-note appearance="minimal"}
 ## Method & audio note
 
