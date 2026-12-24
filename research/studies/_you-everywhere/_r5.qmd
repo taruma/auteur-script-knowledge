@@ -105,7 +105,7 @@ Hold duration vs. motion energy ($R_{5a}$ vs. $R_{5b}$).
 
 Extending $R_4$'s equal-hold rule ($2\,\text{s} / 2\,\text{s}$), @fig-r5-hold-energy pairs each shot's exact length against its **intra-shot motion energy** (frame-to-frame luminance change with hard-cut pairs excluded). Both prompts solved $(10\,\text{s} - 4.5\,\text{s holds}) \div 4 = 1.38\,\text{s}$ per unheld cut — averaging $1.39\,\text{s}$ in $R_{5a}$ and $1.40\,\text{s}$ in $R_{5b}$ — while hitting the **$2\text{:}1$ asymmetric hold ratio** almost to the single frame ($1.50\,\text{s} / 3.00\,\text{s}$ = **$2.00\times$** in $R_{5a}$; $1.50\,\text{s} / 2.96\,\text{s}$ = **$1.97\times$** in $R_{5b}$).
 
-One fair distinction matters on the lower curve: **`#2` never asked Ruby to stand frozen.** Our prompt explicitly asked her to *"pause and turn her head smoothly toward the frame while wind lifts her hair"* — only the **camera** was marked *"locked-off steady."* So the elevated curve on **#2** blends **requested subject motion** with **mild unasked-for camera drift** (a gentle forward push-in in $R_{5a}$, slight archway parallax in $R_{5b}$). On **#5** ($3.0\,\text{s}$ hold), by contrast, **sky, horizon, and iron railing locked dead-still** in both clips as wind moved her hair (lowest overall floor in $R_{5b}$, and flattest among close/medium shots in $R_{5a}$, just behind the tiny-scale wide dune shot **#1**).
+One fair distinction matters on the lower curve: **#2 never asked Ruby to stand frozen.** Our prompt explicitly asked her to *"pause and turn her head smoothly toward the frame while wind lifts her hair"* — only the **camera** was marked *"locked-off steady."* So the elevated curve on **#2** blends **requested subject motion** with **mild unasked-for camera drift** (a gentle forward push-in in $R_{5a}$, slight archway parallax in $R_{5b}$). On **#5** ($3.0\,\text{s}$ hold), by contrast, **sky, horizon, and iron railing locked dead-still** in both clips as wind moved her hair (lowest overall floor in $R_{5b}$, and flattest among close/medium shots in $R_{5a}$, just behind the tiny-scale wide dune shot **#1**).
 
 ##### Hidden alias lookup
 
@@ -124,10 +124,10 @@ Canary lookup microscope ($R_{5a}$ vs. $R_{5b}$).
 :::
 :::
 
-- **`WHITE-TRENCH` (`#1→#2`):** Both runs rendered the popped collar and continuous diagonal strap — **R→L glossy leather** in $R_{5a}$ and **L→R matte webbing** in $R_{5b}$ — holding the exact same shoulder side across the cut from extreme wide distance (**#1**) into close-up (**#2**).
-- **Rear-view trap (#3):** Neither run pasted the front-only white collar or round lapel buttons onto **Ruby**'s back. $R_{5a}$ stayed cleanly blank with three muted dark cuff buttons, while $R_{5b}$'s deeper late torso twist (`4.55s`) rotated **front-edge** blazer buttons and white cuff buttons legitimately into view.
+- **`WHITE-TRENCH` (#1→#2):** Both runs rendered the popped collar and continuous diagonal strap — **R→L glossy leather** in $R_{5a}$ and **L→R matte webbing** in $R_{5b}$ — holding the exact same shoulder side across the cut from extreme wide distance (**#1**) into close-up (**#2**).
+- **Rear-view trap (#3):** Neither run pasted the front-only white collar or round lapel buttons onto **Ruby**'s back. $R_{5a}$ stayed cleanly blank with three muted dark cuff buttons, while $R_{5b}$'s deeper late torso twist ($4.55\,\text{s}$) rotated **front-edge** blazer buttons and white cuff buttons legitimately into view.
 - **`BLACK-SUIT` front (#4):** Both rendered the oversized white pointed collar — and **both drifted on *"twin flat white round lapel buttons."*** $R_{5a}$ scattered three outer blazer buttons plus one inner shirt button over a mid-gray shirt, while $R_{5b}$ buttoned the collar up and collapsed three large white 4-hole buttons straight down the center dark shirt placket.
-- **`STRIPED-SHIRT` (#5):** The sharpest proof of true lookup sits in $R_{5a}$ at `6.05s`: **a textbook rear Y-back leather suspender junction and inverted-Y lower fork** — details never named inside `STRIPED-SHIRT` at all. In $R_{5b}$, facing three-quarters forward hid the rear junction (leaving Y-back construction *Ambiguous*).
+- **`STRIPED-SHIRT` (#5):** The sharpest proof of true lookup sits in $R_{5a}$ at $6.05\,\text{s}$: **a textbook rear Y-back leather suspender junction and inverted-Y lower fork** — details never named inside `STRIPED-SHIRT` at all. In $R_{5b}$, facing three-quarters forward hid the rear junction (leaving Y-back construction *Ambiguous*).
 
 Across all twelve shots combined ($6$ + $6$), **Ruby**'s chunky ribbed mustard sweater bled through **$0/12$ times**.
 
@@ -155,7 +155,7 @@ Six-beat `[EMOTION]` comparison (**Ruby**).
 
 ##### Selective hair color leak
 
-The starkest surprise of $R_5$ did not touch **Ruby**'s clothes at all. Flipping between **Original** and **Chroma mask** in @fig-r5-chroma shows that while $R_{5a}$ held **effectively pure silver-gelatin grayscale** ($0.00\%$ mean color pixels; $0.01\%$ single-bin trace across $241$ frames), **$R_{5b}$ let her fiery ginger hair break through an otherwise dead-neutral black-and-white world** — measuring **$3.07\%$** on the single **#2** mask frame ($3.16\%$ in the $20$-bin curve, **$3.22\%$** full-clip peak across all $241$ frames) and **$2.45\%$** on the **#5** mask frame ($2.47\%$ in the $20$-bin curve). Not a single stray warm pixel touches the desert sand, sky, concrete arch, white trench coat, or striped shirt: **100% of the leaked color maps cleanly onto her hair silhouette.**
+The starkest surprise of $R_5$ did not touch **Ruby**'s clothes at all. Flipping between **Original** and **Chroma mask** in @fig-r5-chroma shows that while $R_{5a}$ held **effectively pure silver-gelatin grayscale** ($0.00\%$ mean color pixels; $0.01\%$ single-bin trace across $241$ frames), **$R_{5b}$ let her fiery ginger hair break through an otherwise dead-neutral black-and-white world** — measuring **$3.07\%$** on the single **#2** mask frame ($3.16\%$ in the $20$-bin curve, **$3.22\%$** full-clip peak across all $241$ frames) and **$2.45\%$** on the **#5** mask frame ($2.47\%$ in the $20$-bin curve). Not a single stray warm pixel touches the desert sand, sky, concrete arch, white trench coat, or striped shirt: **$100\%$ of the leaked color maps cleanly onto her hair silhouette.**
 
 ::: {.study-outset}
 ::: {#fig-r5-chroma}
@@ -239,19 +239,19 @@ Non-color tradeoffs (**#4** optics & **#6** finale).
 
 1. **Spatial wording in #4 put Ruby *"inside the light"*:** Asking to film *"through curved glass rings of the lighthouse Fresnel prism"* literally places the camera **outside** the lens looking in — meaning **Ruby** stands inside the bright lamp housing itself. $R_{5b}$ obeyed that geometry literally, producing an awkward radial backlight bloom directly behind her head; $R_{5a}$ rescued readability by framing her cleanly *beside* the glass rings instead.
 2. **Positive `[EMOTION]` may soften contrast and wake up portrait color:** **Ruby**'s reference photo is warm, smiling, and framed by vivid copper-red hair. Asking $R_{5b}$ for `amused`, `fascinated`, `delighted stillness`, and `mischievous spark` coincided with both hair-chroma leak shots (**#2**, **#5**) and softer open-shade lighting against a **closed wooden plank door** in **#2**.
-3. **Everyday garment priors resist unusual wording — and Option A missed too:** *"Twin flat white round lapel buttons on the front"* fights how real tailored jackets look, explaining why neither run placed symmetrical buttons on the upper lapels. Meanwhile, $R_{5b}$'s deeper *"eager"* twist in **#3** merely exposed real front-edge buttons rather than painting onto her back — and $R_{5a}$ picked up its own blemishes in **#6** (a dark pole wiping across her face at `9.04s`, cleared by `9.20s`, plus omitting the tower edge that $R_{5b}$ nailed).
+3. **Everyday garment priors resist unusual wording — and Option A missed too:** *"Twin flat white round lapel buttons on the front"* fights how real tailored jackets look, explaining why neither run placed symmetrical buttons on the upper lapels. Meanwhile, $R_{5b}$'s deeper *"eager"* twist in **#3** merely exposed real front-edge buttons rather than painting onto her back — and $R_{5a}$ picked up its own blemishes in **#6** (a dark pole wiping across her face at $9.04\,\text{s}$, cleared by $9.20\,\text{s}$, plus omitting the tower edge that $R_{5b}$ nailed).
 
 ::: {.callout-note appearance="minimal"}
 ## Method & audio note
 
 - **Single pass ($n = 1$):** Not causal proof or general evidence — two variables moved at once between $R_{5a}$ and $R_{5b}$. Treat this as an inspection method and run controlled tests for your own conclusions.
-- **Audio arbitration:** By ear, both clips hold **no music, no dialogue, ambient and foley only**; automated audio review briefly flagged a soft wind gust inside $R_{5b}$ **#5** (`6.8–7.5s`) as exhale-like (lips closed) and remains logged as an AI-vs-human discrepancy.
+- **Audio arbitration:** By ear, both clips hold **no music, no dialogue, ambient and foley only**; automated audio review briefly flagged a soft wind gust inside $R_{5b}$ **#5** ($6.8\text{–}7.5\,\text{s}$) as exhale-like (lips closed) and remains logged as an AI-vs-human discrepancy.
 :::
 
 ::: {.callout-note appearance="minimal" collapse="true"}
 ## Technical cut-detection note
 
-Unlike $R_{4a}$'s dark rain footage, stark high-contrast monochrome let **every detector agree verbatim** across both clips (`241` frames each, `5` hard cuts / `6` shots): `PySceneDetect 0.7.1`, `ffmpeg scene >= 0.12`, and the I-frame index matched to the single frame on both $R_{5a}$ (`1.542`, `3.042`, `4.542`, `6.000`, `9.000s`) and $R_{5b}$ (`1.750`, `3.250`, `4.833`, `5.875`, `8.833s`), excluding non-cut GOP I-frames at `8.000s` ($R_{5a}$) and `7.875s` / `9.875s` ($R_{5b}$).
+Unlike $R_{4a}$'s dark rain footage, stark high-contrast monochrome let **every detector agree verbatim** across both clips ($241$ frames each, $5$ hard cuts / $6$ shots): `PySceneDetect 0.7.1`, `ffmpeg scene >= 0.12`, and the I-frame index matched to the single frame on both $R_{5a}$ (`1.542`, `3.042`, `4.542`, `6.000`, `9.000s`) and $R_{5b}$ (`1.750`, `3.250`, `4.833`, `5.875`, `8.833s`), excluding non-cut GOP I-frames at `8.000s` ($R_{5a}$) and `7.875s` / `9.875s` ($R_{5b}$).
 :::
 
 ::: {.callout-note appearance="minimal"}
