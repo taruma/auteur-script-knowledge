@@ -92,4 +92,16 @@
   document.querySelectorAll('[data-ye-chroma-leak]').forEach((mount) => {
     YE.mountChromaLeak?.(mount);
   });
+
+  document.querySelectorAll('[data-ye-aspect-stage]').forEach((mount) => {
+    YE.mountAspectStage?.(mount);
+  });
+
+  document.querySelectorAll('[data-ye-r6-hold-motion]').forEach((mount) => {
+    YE.mountR6HoldMotion?.(mount);
+  });
+
+  document.querySelectorAll('[data-ye-occlusion-strip]').forEach((mount) => {
+    YE.mountOcclusionStrip?.(mount);
+  });
 })();

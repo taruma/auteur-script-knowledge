@@ -1,0 +1,337 @@
+{
+  "id": "R6a",
+  "level": "L3",
+  "levelLabel": "Aspect Pair (16:9)",
+  "title": "Night Train Station (16:9)",
+  "variant": "Exact shared prompt · 16:9 horizontal",
+  "aspect": "16:9",
+  "duration": 10.04,
+  "res": "854×480 · 24 fps · 1.13 Mbps review copy",
+  "date": "2026-12-24",
+  "generatorMeta": "TBD (original archive: 4.44 Mbps, 241 frames, 48 kHz stereo AAC; review copy 1.13 Mbps)",
+  "portrait": {
+    "name": "Robbie",
+    "src": "assets/you-everywhere/input-robbie.jpg",
+    "note": "Watermarked web display copy; clean unwatermarked file sent to generator."
+  },
+  "video": "https://media.taruma.my.id/tests/you-everywhere/R6_A_ROBBIE%20-%20compressed.mp4",
+  "scrubber": "assets/you-everywhere/r6a-scrubber.jpg",
+  "strip": "assets/you-everywhere/r6a-strip-2fps.jpg",
+  "cutMethod": "PySceneDetect 0.7.1 + ffmpeg scene >= 0.12 agreed exact frame-for-frame on all 7 hard cuts / 8 shots (241 frames; excluding 8.083s motion duplicate).",
+  "rhythm": "0.96–1.21s cuts · 2.54s dead-locked hold #3 · 100% subject",
+  "audio": "Foley & ambient only (no music, no dialogue, no #4 chime) — HUMAN-CONFIRMED 2 audible sighs/exhales (~3.7–4.5s in #3 and ~7.0–7.8s in #6).",
+  "prompts": [
+    {
+      "key": "A",
+      "label": "Night Train Station & Skybridge (Shared L3, Portrait-Agnostic)",
+      "selected": true,
+      "text": "[INTENT]\nCreate a 10-second rain-washed night visual montage following Subject across an open commuter rail yard, concrete platform, and glass skybridge. Keep one clean, uninterrupted image per shot, crisp wet surface reflections, and grounded naturalistic pacing.\n\n[CHARACTERS]\n@image1 as Subject: Preserve Subject's exact facial identity, hair, age, and build across every shot. Render Subject strictly in the active garment defined in Wardrobe below, keeping rich matte, woven, canvas, and quilted textures integrated into the night station's cool-and-amber lighting in every frame. Exclude Subject's original reference clothing, collar, and accessories completely — replace every original garment with the assigned Wardrobe outfit on every cut.\n\n[AESTHETIC]\nWorld: Open wet commuter rail yard, long covered concrete train platform with thick steel support columns, soaring glass-and-steel skybridge atrium, narrow enclosed glass overpass corridor, open concrete overpass doorway, brushed-steel platform railing beside gleaming tracks\nColor & Light: Deep slate-night shadows, crisp wet asphalt reflections, cool teal-cyan station signage, warm amber tungsten platform lamps, golden express train headlight sweeps\nOptics & Texture: Clean prime-lens geometry, fine subtle film grain, crisp rain-bead specular highlights, gentle natural lens halation around wet lamps\nSubject Scale: Wide swings from tiny distant full figure inside sprawling rail infrastructure to tight close-ups of eyes and gloved hands\nPacing: Eight varied cuts across 10 seconds with steady brisk momentum on unheld cuts, braking cleanly on one 2.5-second hold early in the sequence\nAudio: Pure diegetic night station foley only — steady soft rain patter on glass and concrete, echoing damp footsteps, distant electric train rail rumble, subtle metallic door chime, brisk wet wind passing steel; closed lips throughout with natural station room tone underneath\nWardrobe: Deep oxblood-red matte hooded waterproof shell parka with a straight stitched shoulder storm-flap and an olive woven crossbody strap over a charcoal crewneck knit -> CRIMSON-PARKA; Warm oatmeal-cream short canvas field coat with dark tortoiseshell front buttons and a burnt-amber ribbed wool scarf tucked inside the collar -> CREAM-TRENCH; Heavy charcoal-black quilted wool flight jacket with diamond stitching, matte-silver front zip, and dark tan leather gloves -> CHARCOAL-BOMBER\n\n[SHOTLIST]\n- Extreme wide shot across a gleaming rain-slick commuter rail yard with parallel steel tracks and low illuminated platform canopies stretching edge to edge across the deep night frame; Subject in CRIMSON-PARKA appears small on the far wet platform walking toward a distant glass stair tower. Slow smooth drifting camera holding sprawling industrial scale; distant low rail hum and steady rain hiss.\n- Fast side-tracking medium shot sweeping along the covered concrete platform right past thick dark painted steel support columns crossing briefly through the close foreground; Subject wearing CRIMSON-PARKA strides briskly past glowing vending machines with shoulders square and a faint wry half-smile. Crisp energetic lateral tracking glide; rhythmic damp bootsteps and soft vending hum.\n- [HOLD FOR 2.5 SECONDS] Low-angle medium-wide shot inside a soaring floor-to-ceiling glass-and-steel skybridge atrium rising high overhead with rain streaks running down dark mullion panes; Subject wearing CRIMSON-PARKA pauses beneath the glowing departures board, tilting the chin slightly upward in quiet wonder as distant amber headlights bloom across the wet glass. Steady locked-off frame holding full calm architectural height; muffled rain tapping high glass.\n- Rear-tracking medium shot following directly behind the back and shoulders of Subject wearing CREAM-TRENCH down a narrow enclosed rain-washed glass overpass corridor lined with repeating steel ribs and warm amber handrails; Subject walks purposefully forward toward the lit far archway. Smooth forward dolly glide keeping clear headroom; hollow glass-corridor footsteps and distant metallic chime.\n- Medium-wide shot gliding across an open concrete overpass doorway framed between a thick dark structural pillar and the lower corner of a suspended station sign; Subject in CREAM-TRENCH steps briskly out into cool glistening drizzle, narrowing the eyes subtly against the wet wind. Smooth curving glide past the doorway edge; sharper wind gust and wet concrete scuff.\n- Tight close-up of Subject in CREAM-TRENCH against soft glowing bokeh of teal-cyan neon signage and warm amber platform lamps reflecting across wet glass; fine rain mist beads on cheekbones and forehead as gaze locks steadily past the lens with quiet resolve and a calm relaxed brow. Very slow subtle push-in keeping sharp eye focus; soft steady drizzle and quiet station hum.\n- Tight kinetic action insert showing Subject's right hand in a dark tan leather glove (from CHARCOAL-BOMBER) resting firmly on a rain-beaded brushed-steel platform railing as a glowing amber-and-teal commuter train blurs swiftly along the dark tracks beyond; crisp focus across leather grain and water droplets. Steady slight tracking slide; rushing steel-rail whoosh and bright wind wash.\n- Medium-wide shot along the long wet open platform edge with yellow tactile safety stripes running deep beside twin parallel rails beneath the steel canopy; Subject in CHARCOAL-BOMBER turns slightly toward the arriving warm train headlight sweep with relaxed shoulders and closed lips in calm grounded poise. Smooth slow pullback glide; slowing electric rail rumble tapering beneath gentle steady rain."
+    }
+  ],
+  "shots": [
+    {
+      "n": 1,
+      "start": 0.0,
+      "end": 1.21,
+      "pair": 1,
+      "size": "EWS",
+      "loc": "Wet rail yard",
+      "motion": "Slow yard drift",
+      "outfit": "CRIMSON-PARKA · tiny dot, 0 shirt bleed",
+      "note": "Sprawling edge-to-edge tracks and canopies under slate night; stair tower lit right-center.",
+      "flag": "good"
+    },
+    {
+      "n": 2,
+      "start": 1.21,
+      "end": 2.42,
+      "pair": 1,
+      "size": "MS Track",
+      "loc": "Platform columns",
+      "motion": "Lateral track L→R",
+      "outfit": "CRIMSON-PARKA · olive strap, flap omitted",
+      "note": "Close foreground steel column wipes across Robbie (~1.67–1.83s, peak 1.75s), clears cleanly.",
+      "flag": "good"
+    },
+    {
+      "n": 3,
+      "start": 2.42,
+      "end": 4.96,
+      "pair": 1,
+      "size": "MS Hold",
+      "loc": "Glass skybridge",
+      "motion": "Dead-locked tripod",
+      "outfit": "CRIMSON-PARKA · olive strap, static glow",
+      "note": "Exact 2.54s dead-locked hold (mean |Δluma| 0.46); human-verified sigh/exhale (~3.7–4.5s).",
+      "flag": "warn"
+    },
+    {
+      "n": 4,
+      "start": 4.96,
+      "end": 6.0,
+      "pair": 2,
+      "size": "Rear MS",
+      "loc": "Glass overpass",
+      "motion": "Forward dolly",
+      "outfit": "CREAM-TRENCH · clean back, cuffs dark/ambiguous",
+      "note": "Passed rear-view button trap cleanly; shadowed cuffs ambiguous; no door chime heard.",
+      "flag": "note"
+    },
+    {
+      "n": 5,
+      "start": 6.0,
+      "end": 7.0,
+      "pair": 2,
+      "size": "MW Door",
+      "loc": "Overpass doorway",
+      "motion": "Curving pillar glide",
+      "outfit": "CREAM-TRENCH · LEAKED tan gloves + untucked scarf",
+      "note": "Full pillar wipe clears by 6.40s; golden-tan gloves appear early on BOTH hands (6.40–6.80s).",
+      "flag": "warn"
+    },
+    {
+      "n": 6,
+      "start": 7.0,
+      "end": 8.04,
+      "pair": 2,
+      "size": "Tight CU",
+      "loc": "Neon/amber bokeh",
+      "motion": "Slow push-in",
+      "outfit": "CREAM-TRENCH · dark knit, untucked scarf, cyan tint",
+      "note": "0/8 shirt bleed (cyan is signage bokeh); crisp mist beads; 2nd sigh/exhale (~7.0–7.8s).",
+      "flag": "warn"
+    },
+    {
+      "n": 7,
+      "start": 8.04,
+      "end": 9.0,
+      "pair": 3,
+      "size": "Macro",
+      "loc": "Steel railing",
+      "motion": "Steady rail slide",
+      "outfit": "CHARCOAL-BOMBER · LEFT hand (asked right), tan glove",
+      "note": "Crisp rain droplets + passing silver/amber train blur; dorsal LEFT hand (near-side thumb).",
+      "flag": "warn"
+    },
+    {
+      "n": 8,
+      "start": 9.0,
+      "end": 10.04,
+      "pair": 3,
+      "size": "MW Edge",
+      "loc": "Open platform",
+      "motion": "Near-static frame",
+      "outfit": "CHARCOAL-BOMBER · diamond quilt, dark snaps (no zip)",
+      "note": "Missed pullback glide; snap/button front replaces silver zip; left gloved hand stays on rail.",
+      "flag": "note"
+    }
+  ],
+  "audit": [
+    {
+      "tag": "Realized",
+      "cue": "0/8 sky-blue reference shirt bleed",
+      "text": "Universal exclusion rule held cleanly across every cut — charcoal knit sits inside every neckline, and #6 cyan hue is strictly signage bokeh."
+    },
+    {
+      "tag": "Realized",
+      "cue": "Exact 2.54s dead-locked hold (#3)",
+      "text": "Hit 61 frames (2.54s vs. 2.5s target) with dead-locked tripod stillness (mean |Δluma| 0.46, min 0.11) while Robbie tilted upward."
+    },
+    {
+      "tag": "Realized",
+      "cue": "Foreground column wipe (#2) & rear trap (#4)",
+      "text": "Close foreground column wiped across Robbie at ~1.67–1.83s and cleared intact; #4 coat back stayed clean of front buttons or scarf."
+    },
+    {
+      "tag": "Drifted / Leaked",
+      "cue": "2 audible sighs/exhales (#3 & #6)",
+      "text": "Human-verified (and independently heard blind): soft breathy exhales at ~3.7–4.5s and ~7.0–7.8s despite closed lips and foley-only spec."
+    },
+    {
+      "tag": "Drifted / Leaked",
+      "cue": "Early tan-glove leak (#5)",
+      "text": "CHARCOAL-BOMBER golden-tan leather gloves leaked onto BOTH hands during CREAM-TRENCH (#5, 6.40–6.80s)."
+    },
+    {
+      "tag": "Drifted / Leaked",
+      "cue": "Wrong hand in #7 (LEFT, asked right)",
+      "text": "Dorsal macro places thumb on near camera-facing side of rail — unequivocally LEFT hand (carried onto rail in #8)."
+    },
+    {
+      "tag": "Drifted / Leaked",
+      "cue": "Untucked scarf (#5–#6) & snap closure (#8)",
+      "text": "Burnt-amber scarf hangs loose outside coat front; #8 renders dark snap/button front instead of matte-silver zip."
+    },
+    {
+      "tag": "Omitted",
+      "cue": "Storm-flap (#2–#3), chime (#4), pullback (#8)",
+      "text": "Shoulder storm-flap absent, metallic door chime inaudible, and #8 stayed nearly static instead of pulling back."
+    },
+    {
+      "tag": "Ambiguous",
+      "cue": "Shadowed cuffs in #4",
+      "text": "Hands peeking beneath CREAM-TRENCH cuffs appear dark brownish-maroon — indistinguishable from backlight shadow vs. glove onset."
+    }
+  ],
+  "timeline": {
+    "mediaLabel": "Media 6",
+    "formulaHTML": "<span><strong>Shots:</strong> 8 (ask: 8)</span><span><strong>Shape:</strong> 1× 2.54s locked hold (#3) + 7× ~1.07s cuts · 2 exhales</span>",
+    "places": [
+      {
+        "name": "Yard",
+        "start": 0.0,
+        "end": 1.21,
+        "color": "var(--ye-p1)",
+        "shotIndices": [
+          0
+        ],
+        "note": "Edge-to-edge wet rail yard EWS."
+      },
+      {
+        "name": "Platform",
+        "start": 1.21,
+        "end": 2.42,
+        "color": "var(--ye-p1)",
+        "shotIndices": [
+          1
+        ],
+        "note": "Foreground column wipe (~1.67–1.83s), clean recovery."
+      },
+      {
+        "name": "Atrium",
+        "start": 2.42,
+        "end": 4.96,
+        "color": "var(--ye-p1)",
+        "shotIndices": [
+          2
+        ],
+        "note": "Dead-locked 2.54s hold (0.46 dluma); exhale #1 (~3.7–4.5s)."
+      },
+      {
+        "name": "Overpass",
+        "start": 4.96,
+        "end": 6.0,
+        "color": "var(--ye-p2)",
+        "shotIndices": [
+          3
+        ],
+        "note": "Clean rear dolly; dark/ambiguous cuffs; no chime."
+      },
+      {
+        "name": "Doorway",
+        "start": 6.0,
+        "end": 7.0,
+        "color": "var(--ye-p2)",
+        "shotIndices": [
+          4
+        ],
+        "note": "Full pillar wipe; EARLY tan gloves on both hands (6.40–6.80s)."
+      },
+      {
+        "name": "CU",
+        "start": 7.0,
+        "end": 8.04,
+        "color": "var(--ye-p2)",
+        "shotIndices": [
+          5
+        ],
+        "note": "Cyan bokeh only (0 shirt bleed); exhale #2 (~7.0–7.8s)."
+      },
+      {
+        "name": "Rail",
+        "start": 8.04,
+        "end": 9.0,
+        "color": "var(--ye-p3)",
+        "shotIndices": [
+          6
+        ],
+        "note": "LEFT gloved hand (asked right) + passing train."
+      },
+      {
+        "name": "Edge",
+        "start": 9.0,
+        "end": 10.04,
+        "color": "var(--ye-p3)",
+        "shotIndices": [
+          7
+        ],
+        "note": "Near-static finale; dark snaps (no silver zip)."
+      }
+    ],
+    "brackets": [
+      {
+        "label": "CRIMSON-PARKA",
+        "start": 0.0,
+        "end": 4.96,
+        "color": "var(--ye-p1)"
+      },
+      {
+        "label": "CREAM-TRENCH",
+        "start": 4.96,
+        "end": 8.04,
+        "color": "var(--ye-p2)"
+      },
+      {
+        "label": "CHARCOAL-BOMBER",
+        "start": 8.04,
+        "end": 10.04,
+        "color": "var(--ye-p3)"
+      }
+    ],
+    "roles": [
+      "W1",
+      "W1",
+      "Hold 2.5s",
+      "W2",
+      "W2",
+      "W2",
+      "W3",
+      "W3"
+    ],
+    "audio": {
+      "musicSub": "None",
+      "musicBar": "Zero music or dialogue · 2 unrequested sighs/exhales",
+      "musicNote": "Human-verified: no music, no dialogue; two soft exhales at ~3.7–4.5s (#3) and ~7.0–7.8s (#6) despite closed lips.",
+      "foleySub": "Diegetic",
+      "foleyBar": "Rain hiss, damp footsteps, glass patter, corridor echo, train whoosh, slowing rail rumble",
+      "foleyNote": "Metallic door chime (#4) and isolated vending hum (#2) not distinctly audible above rain."
+    },
+    "cutMarkers": [
+      {
+        "time": 1.75,
+        "tag": "Column wipe",
+        "note": "Close foreground steel column occludes ~90% of Robbie at 1.75s, clears cleanly by 2.00s."
+      },
+      {
+        "time": 4.05,
+        "tag": "Exhale #1",
+        "note": "Soft audible sigh/exhale (~3.7–4.5s) over skybridge hold with lips closed."
+      },
+      {
+        "time": 6.6,
+        "tag": "Glove leak",
+        "note": "Golden-tan gloves from CHARCOAL-BOMBER appear early on both hands during CREAM-TRENCH."
+      },
+      {
+        "time": 7.4,
+        "tag": "Exhale #2",
+        "note": "Second audible sigh/exhale (~7.0–7.8s) over tight CU with lips closed."
+      }
+    ],
+    "legend": [
+      {
+        "cls": "ye-flag-good",
+        "label": "Clean pass / wipe clear"
+      },
+      {
+        "cls": "ye-flag-note",
+        "label": "Minor drift / ambiguous"
+      },
+      {
+        "cls": "ye-flag-warn",
+        "label": "Exhale / glove leak / left hand"
+      }
+    ],
+    "foot": "Exact 7/7 cut match (PySceneDetect 0.7.1 + ffmpeg scene >= 0.12). Dead-locked 2.54s hold (#3) hit target; 2 exhales leaked despite closed lips."
+  }
+}

@@ -23,6 +23,9 @@
     const noteB = mount.dataset.yeNoteB || `${dataB.shots.length} cuts · ${dataB.rhythm.split('·')[0].trim()}`;
     const defaultTab = mount.dataset.yeDefaultTab || 'compare'; // 'a' | 'b' | 'compare'
     const separatePrompts = mount.dataset.yeSeparatePrompts === 'true';
+    const isVertA = dataA.aspect === '9:16';
+    const isVertB = dataB.aspect === '9:16';
+    const mixedAspect = isVertA !== isVertB;
     const subMeta = mount.dataset.yePairSub || `${dataA.variant} · ${dataA.portrait?.name || ''} · ${dataA.aspect} · ${dataA.duration.toFixed(2)}s · 2 seeds`;
     const sharedPrompts = YE.resolvePrompts(dataA);
     const sharedPrompt = separatePrompts ? null : (sharedPrompts.find((p) => p.selected) || sharedPrompts[0] || null);
@@ -87,9 +90,9 @@
           </div>
 
           <div data-cmp-view="2up">
-            <div class="ye-cmp-videos">
-              <div class="ye-cmp-slot">
-                <div class="ye-cmp-frame" data-cmp-frame="a" title="Click to play/pause both clips">
+            <div class="ye-cmp-videos${mixedAspect ? ' is-mixed-aspect' : ''}">
+              <div class="ye-cmp-slot${isVertA ? ' is-vertical' : ' is-wide'}">
+                <div class="ye-cmp-frame${isVertA ? ' is-vertical' : ''}" data-cmp-frame="a" title="Click to play/pause both clips">
                   <video loop playsinline preload="metadata" src="${YE.esc(dataA.video)}" aria-label="${YE.esc(idA)} comparison video"></video>
                   <span class="ye-cmp-badge">${YE.esc(labelA)} · ${YE.esc(idA)}</span>
                   <span class="ye-cmp-shot-badge" data-cmp-shot="a">#1 · 00.00s</span>
@@ -100,8 +103,8 @@
                   <button type="button" class="ye-cmp-meta-link" data-jump-seed="a">Full rail →</button>
                 </div>
               </div>
-              <div class="ye-cmp-slot">
-                <div class="ye-cmp-frame" data-cmp-frame="b" title="Click to play/pause both clips">
+              <div class="ye-cmp-slot${isVertB ? ' is-vertical' : ' is-wide'}">
+                <div class="ye-cmp-frame${isVertB ? ' is-vertical' : ''}" data-cmp-frame="b" title="Click to play/pause both clips">
                   <video loop playsinline preload="metadata" src="${YE.esc(dataB.video)}" aria-label="${YE.esc(idB)} comparison video"></video>
                   <span class="ye-cmp-badge">${YE.esc(labelB)} · ${YE.esc(idB)}</span>
                   <span class="ye-cmp-shot-badge" data-cmp-shot="b">#1 · 00.00s</span>

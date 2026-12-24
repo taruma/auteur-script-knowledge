@@ -359,14 +359,17 @@
       monitorEl.classList.toggle('is-dual', activeView === 'compare');
 
       if (activeView === 'compare') {
+        const isVertA = dataA.aspect === '9:16';
+        const isVertB = dataB.aspect === '9:16';
+        const mixedAspect = isVertA !== isVertB;
         monitorEl.innerHTML = `
-          <div class="ye-gm-dual">
-            <div class="ye-gm-dual-slot" data-gm-slot="a" data-gm-dtog>
+          <div class="ye-gm-dual${mixedAspect ? ' is-mixed-aspect' : ''}">
+            <div class="ye-gm-dual-slot${isVertA ? ' is-vertical' : ' is-wide'}" data-gm-slot="a" data-gm-dtog>
               <video loop playsinline preload="metadata" src="${YE.esc(dataA.video)}" aria-label="${YE.esc(idA)} compact preview"></video>
               <span class="ye-gm-badge" data-gm-badge-a></span>
               <button type="button" class="ye-cmp-audio-dot" data-gm-adot="a" aria-label="Toggle audio for ${YE.esc(labelA)}"></button>
             </div>
-            <div class="ye-gm-dual-slot" data-gm-slot="b" data-gm-dtog>
+            <div class="ye-gm-dual-slot${isVertB ? ' is-vertical' : ' is-wide'}" data-gm-slot="b" data-gm-dtog>
               <video loop playsinline preload="metadata" src="${YE.esc(dataB.video)}" aria-label="${YE.esc(idB)} compact preview"></video>
               <span class="ye-gm-badge" data-gm-badge-b></span>
               <button type="button" class="ye-cmp-audio-dot" data-gm-adot="b" aria-label="Toggle audio for ${YE.esc(labelB)}"></button>
@@ -417,7 +420,7 @@
       } else {
         const d = dataFor(activeView);
         monitorEl.innerHTML = `
-          <div class="ye-gm-stage">
+          <div class="ye-gm-stage${d.aspect === '9:16' ? ' is-vertical' : ''}">
             <video loop playsinline preload="metadata" src="${YE.esc(d.video)}" aria-label="${YE.esc(d.id)} mini preview"></video>
             <span class="ye-gm-badge" data-gm-badge></span>
             <button type="button" class="ye-gm-center" data-gm-center aria-label="Play preview">${YE.ICON.play}</button>

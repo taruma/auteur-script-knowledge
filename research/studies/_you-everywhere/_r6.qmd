@@ -1,0 +1,248 @@
+#### $R_6$ — Night Train Station ($L_3$) {#sec-r6}
+
+::: {.study-outset}
+::: {#fig-r6-prompt}
+```{=html}
+<div class="ye-dissector" data-ye-dissector="R6" role="region" aria-label="Interactive annotated breakdown of the shared verbatim R6 prompt"></div>
+```
+
+Shared verbatim $R_6$ prompt ($16\text{:}9$ and $9\text{:}16$).
+:::
+
+<script type="application/json" data-ye-dissector-data="R6">
+{{< include _you-everywhere/_data/r6-dissector.json >}}
+</script>
+:::
+
+$R_5$ showed that short wardrobe aliases hold hidden garment details across cuts — yet it ran strictly horizontally and named **Ruby**'s portrait traits directly inside `[CHARACTERS]`. $R_6$ (@fig-r6-prompt) closes Triad B by isolating **aspect geometry ($16\text{:}9$ vs. $9\text{:}16$)** with **zero wording edits**: one portrait-agnostic $L_3$ prompt handed identically to both frame settings, starring **Robbie** (whose studio portrait shows a pale sky-blue collared Oxford shirt).
+
+- **Portrait-agnostic `[CHARACTERS]`:** `@image1` appears strictly once, with zero hair, beard, age, or pronoun traits. Affirmative identity preservation ($\cap$) pairs directly with a universal exclusion boundary ($\Omega \setminus B$) that swaps out any portrait's original clothing, collar, and accessories completely.
+- **No standalone `[EMOTION]` block:** Short physical and expression cues sit inline inside each shot bullet alongside readable `Subject wearing` / `Subject in` alias bindings (`CRIMSON-PARKA`, `CREAM-TRENCH`, `CHARCOAL-BOMBER`).
+- **One early hold + aspect traps:** Eight cuts share a single `[HOLD FOR 2.5 SECONDS]` at **#3** (leaving $\sim 1.08\,\text{s}$ avg across the other seven cuts), zero aspect-ratio words appear in the text, and two shots deliberately push foreground occlusion (**#2** platform columns, **#5** doorway pillar and sign edge) alongside a rear-view trap (**#4**) and a **right-hand** gloved rail insert (**#7**).
+
+::: {.study-outset .ye-run-figure}
+::: {#med-r6-card}
+
+<div class="ye-run-pair"
+     data-ye-pair="R6a,R6b"
+     data-ye-pair-id="R6"
+     data-ye-pair-title="Aspect Pair — 16:9 vs. 9:16 (Robbie)"
+     data-ye-pair-sub="Exact shared L3 prompt · portrait-agnostic · Robbie · 10.04s"
+     data-ye-label-a="16:9"
+     data-ye-label-b="9:16"
+     data-ye-note-a="2.54s locked #3 · fg wipe #2 · glove leak #5 · 2 exhales"
+     data-ye-note-b="1.46s #3 · 1.92s #8 · bg col #2 · silver zip · 0 exhales"
+     data-ye-default-tab="compare"></div>
+
+$R_6$ run plate — Night Train Station ($L_3$, Robbie, $10\,\text{s}$).
+:::
+
+<script type="application/json" data-ye-data="R6a">
+{{< include _you-everywhere/_data/r6a.json >}}
+</script>
+
+<script type="application/json" data-ye-data="R6b">
+{{< include _you-everywhere/_data/r6b.json >}}
+</script>
+
+<script type="application/json" data-ye-audit-data="R6">
+{{< include _you-everywhere/_data/r6-audit.json >}}
+</script>
+:::
+
+@med-r6-card sets both unedited first-pass clips side by side at **equal height** with zero cropping and zero pillarbox bars inside **Compare**, keeping the shared verbatim prompt collapsible below.
+
+##### Shared timeline & hold shift
+
+::: {.study-outset}
+::: {#fig-r6-grid}
+```{=html}
+<div class="ye-grid-diagram"
+     data-ye-grid-pair="R6a,R6b"
+     data-ye-label-a="16:9"
+     data-ye-label-b="9:16"
+     data-ye-media-label="Media 6"
+     data-ye-legend-warn="Exhale / leak / left hand"
+     data-ye-shared-audio="Human-verified: no music, no dialogue — foley & ambient only; R6a adds 2 sighs/exhales (#3, #6), R6b has 0"
+     data-ye-shared-audio-note="Confirmed by ear and independently heard blind by both evaluators: R6a produced two soft breathy exhales (~3.7–4.5s in #3 and ~7.0–7.8s in #6) with closed lips, while R6b stayed pure diegetic station foley and rain. Neither clip produced the subtle #4 door chime."
+     role="region"
+     aria-label="R6 merged shared-ruler timeline comparing 16:9 and 9:16 across 10 seconds"></div>
+```
+
+$R_6$ shared-ruler timeline ($10\,\text{s}$).
+:::
+:::
+
+::: {.study-outset}
+::: {#fig-r6-pacing}
+```{=html}
+<div class="ye-r6-hold-motion"
+     data-ye-r6-hold-motion="R6"
+     role="region"
+     aria-label="Paired shot duration bars and 240-frame intra-shot motion energy curves for R6a and R6b"></div>
+```
+
+Single $2.5\,\text{s}$ hold budget vs. motion energy ($R_{6a}$ vs. $R_{6b}$).
+:::
+:::
+
+Both clips landed **$8/8$ shots in exact order** with zero missed cuts across automated detectors (@fig-r6-grid). The surprise sits in the **#3 ↔ #8 duration flip** (@fig-r6-pacing):
+
+- **$R_{6a}$ ($16\text{:}9$):** Hit **$2.54\,\text{s}$** ($61$ frames) on **#3** — within a single frame of `[HOLD FOR 2.5 SECONDS]` ($60$ frames) — with **dead-locked tripod stillness** (`mean |Δluma|` $= 0.46$, floor $0.11$) while **Robbie** tilted his chin upward. The remaining seven unheld cuts averaged $1.07\,\text{s}$ ($0.96\text{–}1.21\,\text{s}$), though **#8** ($1.04\,\text{s}$) turned nearly static instead of pulling back.
+- **$R_{6b}$ ($9\text{:}16$):** Cut **#3** short at **$1.46\,\text{s}$** ($-1.04\,\text{s}$ vs. ask / $-1.08\,\text{s}$ vs. $R_{6a}$, $35$ frames) with **$4.2\times$ higher motion energy** ($1.93$ `mean |Δluma|`, subtle tilt/drift while **Robbie** stepped in), then handed the spare time to unheld **#8** ($1.92\,\text{s}$, $46$ frames) — a short pullback ($8.13\text{–}9.00\,\text{s}$) settling into a quiet closing linger.
+
+##### Framing & occlusion depth
+
+::: {.study-outset}
+::: {#fig-r6-geometry}
+```{=html}
+<div class="ye-aspect-stage"
+     data-ye-aspect-stage="R6"
+     role="region"
+     aria-label="Interactive equal-height 16:9 versus 9:16 frame comparator across shots 1 to 8"></div>
+```
+
+Equal-height aspect stage (**#1**–**#8**, $16\text{:}9$ vs. $9\text{:}16$).
+:::
+:::
+
+Stepping through **#1**–**#8** in @fig-r6-geometry shows where aspect shaped composition cleanly: on **#1**, $16\text{:}9$ stretches rail canopies edge-to-edge while $9\text{:}16$ stacks dark night sky ($\sim 40\%$) over steeply converging tracks; on **#3**, $16\text{:}9$ keeps the amber departures board comfortably on the left, while $9\text{:}16$ trades that lateral board (cropped high) for soaring glass-and-steel mullions overhead; on **#8**, $9\text{:}16$ turns the wet yellow tactile stripe into a deep vertical leading line.
+
+::: {.study-outset}
+::: {#fig-r6-occlusion}
+```{=html}
+<div class="ye-occlusion-strip"
+     data-ye-occlusion-strip="R6"
+     role="region"
+     aria-label="Multi-frame occlusion wipe comparison for Shot 2 steel columns and Shot 5 doorway pillar"></div>
+```
+
+Occlusion wipe sequences (**#2** columns & **#5** pillar).
+:::
+:::
+
+The sharpest spatial divergence sits inside **#2** (@fig-r6-occlusion). Both clips received the exact words *"right past thick dark painted steel support columns crossing briefly through the close foreground…"* **$R_{6a}$ ($16\text{:}9$)** placed the column genuinely **in front of Robbie** ($\sim 1.67\text{–}1.83\,\text{s}$, peak $\sim 90\%$ wipe at $1.75\,\text{s}$) and recovered his likeness intact by $2.08\,\text{s}$. **$R_{6b}$ ($9\text{:}16$)** instead routed the steel column **cleanly behind him in the midground** ($\sim 1.17\text{–}1.83\,\text{s}$), avoiding foreground occlusion altogether. On **#5**, both honored the doorway pillar cleanly — $R_{6a}$ sweeping center-to-left ($6.04\text{–}6.42\,\text{s}$) and $R_{6b}$ slicing only his outer sleeve edge ($5.00\text{–}5.40\,\text{s}$).
+
+##### Wardrobe, leak & hand flip
+
+::: {.study-outset}
+::: {#fig-r6-wardrobe}
+```{=html}
+<div class="ye-r6-wgrid">
+  <figure class="ye-r6-wcard">
+    <div class="ye-r6-wpair">
+      <div class="ye-pair-slot is-wide">
+        <a href="assets/you-everywhere/r6a-s5-gloves.jpg" class="lightbox" data-gallery="r6-wardrobe" title="R6a #5 · Early golden-tan gloves on BOTH hands · 6.60s">
+          <img src="assets/you-everywhere/r6a-s5-gloves.jpg" alt="R6a Shot 5 showing golden-tan leather gloves leaked early on both hands during CREAM-TRENCH." loading="lazy">
+        </a>
+        <span class="ye-stack-tag">R<sub>6a</sub> #5 · Gloves leaked · 6.60s</span>
+      </div>
+      <div class="ye-pair-slot is-vertical">
+        <a href="assets/you-everywhere/r6b-s5-bare.jpg" class="lightbox" data-gallery="r6-wardrobe" title="R6b #5 · Bare pinkish hands (clean) · 5.25s">
+          <img src="assets/you-everywhere/r6b-s5-bare.jpg" alt="R6b Shot 5 showing bare hands during CREAM-TRENCH with zero glove leak." loading="lazy">
+        </a>
+        <span class="ye-stack-tag">R<sub>6b</sub> #5 · Bare</span>
+      </div>
+    </div>
+    <p class="ye-r6-wcap"><strong>Cross-cut glove leak:</strong> Golden-tan gloves assigned only to <code>CHARCOAL-BOMBER</code> appeared early on both hands during <code>CREAM-TRENCH</code> in R<sub>6a</sub> (<strong>#4</strong> cuffs were shadowed/ambiguous). R<sub>6b</sub> stayed cleanly bare.</p>
+    <details class="ye-slip-snippet">
+      <summary>Prompt line · early glove leak</summary>
+      <p>…<mark>Subject in CREAM-TRENCH</mark> steps briskly out into cool glistening drizzle… <em>(gloves live strictly inside <code>CHARCOAL-BOMBER</code> two shots later)</em></p>
+    </details>
+  </figure>
+
+  <figure class="ye-r6-wcard">
+    <div class="ye-r6-wpair">
+      <div class="ye-pair-slot is-wide">
+        <a href="assets/you-everywhere/r6a-s7.jpg" class="lightbox" data-gallery="r6-wardrobe" title="R6a #7 · Dorsal LEFT hand (asked right) · 8.50s">
+          <img src="assets/you-everywhere/r6a-s7.jpg" alt="R6a Shot 7 showing a golden-tan gloved LEFT hand on the rain-beaded steel railing." loading="lazy">
+        </a>
+        <span class="ye-stack-tag">R<sub>6a</sub> #7 · LEFT hand · 8.50s</span>
+      </div>
+      <div class="ye-pair-slot is-vertical">
+        <a href="assets/you-everywhere/r6b-s7.jpg" class="lightbox" data-gallery="r6-wardrobe" title="R6b #7 · ALSO dorsal LEFT hand · 7.67s">
+          <img src="assets/you-everywhere/r6b-s7.jpg" alt="R6b Shot 7 showing an espresso-brown gloved LEFT hand on the rain-beaded steel railing." loading="lazy">
+        </a>
+        <span class="ye-stack-tag">R<sub>6b</sub> #7 · LEFT</span>
+      </div>
+    </div>
+    <p class="ye-r6-wcap"><strong>0/2 right hand:</strong> With the back of the hand facing camera and fingers pointing right, the thumb sits on the <em>near camera side</em> in <strong>both</strong> clips — proving <strong>LEFT hands</strong> (blind R<sub>6b</sub> note corrected).</p>
+    <details class="ye-slip-snippet">
+      <summary>Prompt line · right-hand swap</summary>
+      <p>Tight kinetic action insert showing <mark>Subject's right hand</mark> in a dark tan leather glove (from <code>CHARCOAL-BOMBER</code>) resting firmly on a rain-beaded brushed-steel platform railing…</p>
+    </details>
+  </figure>
+
+  <figure class="ye-r6-wcard">
+    <div class="ye-r6-wpair">
+      <div class="ye-pair-slot is-wide">
+        <a href="assets/you-everywhere/r6a-s8.jpg" class="lightbox" data-gallery="r6-wardrobe" title="R6a #8 · Dark snap front (no zip) · 9.50s">
+          <img src="assets/you-everywhere/r6a-s8.jpg" alt="R6a Shot 8 showing dark snap placket without silver zipper and static framing." loading="lazy">
+        </a>
+        <span class="ye-stack-tag">R<sub>6a</sub> #8 · Dark snaps · 9.50s</span>
+      </div>
+      <div class="ye-pair-slot is-vertical">
+        <a href="assets/you-everywhere/r6b-s8.jpg" class="lightbox" data-gallery="r6-wardrobe" title="R6b #8 · Matte-silver half-zip · 8.50s">
+          <img src="assets/you-everywhere/r6b-s8.jpg" alt="R6b Shot 8 showing a crisp matte-silver half-zip and darker espresso gloves." loading="lazy">
+        </a>
+        <span class="ye-stack-tag">R<sub>6b</sub> #8 · Silver zip</span>
+      </div>
+    </div>
+    <p class="ye-r6-wcap"><strong>Zip vs. snaps:</strong> Both hit diamond quilting cleanly, while only R<sub>6b</sub> resolved the hidden <em>matte-silver front zip</em> (R<sub>6a</sub> rendered dark snaps plus a drifting blue flare spot on chest).</p>
+    <details class="ye-slip-snippet">
+      <summary>Prompt line · hidden closure canary</summary>
+      <p>Heavy charcoal-black quilted wool flight jacket with <mark>diamond stitching, matte-silver front zip</mark>, and dark tan leather gloves -&gt; <code>CHARCOAL-BOMBER</code></p>
+    </details>
+  </figure>
+
+  <figure class="ye-r6-wcard">
+    <div class="ye-r6-wpair">
+      <div class="ye-pair-slot is-wide">
+        <a href="assets/you-everywhere/r6a-s4.jpg" class="lightbox" data-gallery="r6-wardrobe" title="R6a #4 · Clean rear coat back · 5.25s">
+          <img src="assets/you-everywhere/r6a-s4.jpg" alt="R6a Shot 4 rear tracking view showing clean button-free cream coat back." loading="lazy">
+        </a>
+        <span class="ye-stack-tag">R<sub>6a</sub> #4 · Clean back · 5.25s</span>
+      </div>
+      <div class="ye-pair-slot is-vertical">
+        <a href="assets/you-everywhere/r6b-s4.jpg" class="lightbox" data-gallery="r6-wardrobe" title="R6b #4 · Clean rear back + bare pink hands · 4.25s">
+          <img src="assets/you-everywhere/r6b-s4.jpg" alt="R6b Shot 4 rear tracking view showing clean coat back and bare pinkish hands." loading="lazy">
+        </a>
+        <span class="ye-stack-tag">R<sub>6b</sub> #4 · Bare hands</span>
+      </div>
+    </div>
+    <p class="ye-r6-wcap"><strong>Rear-view trap passed:</strong> Zero tortoiseshell buttons or front scarf leaked onto the coat back in either clip. R<sub>6b</sub>'s bare hands contrast clearly against R<sub>6a</sub>'s dark shadowed cuffs.</p>
+    <details class="ye-slip-snippet">
+      <summary>Prompt line · rear-view &amp; scarf</summary>
+      <p>Rear-tracking medium shot following directly behind the back and shoulders of <mark>Subject wearing CREAM-TRENCH</mark>… <em>(front buttons &amp; amber scarf omitted from shot line)</em></p>
+    </details>
+  </figure>
+</div>
+```
+
+Wardrobe leaks, hand anatomy, closures & rear views (**#4**, **#5**, **#7**, **#8**).
+:::
+:::
+
+Across all sixteen shots combined ($8 + 8$), **Robbie**'s pale sky-blue collared Oxford shirt bled through **$0/16$ times** — showing on this pair that a universal, portrait-agnostic `[CHARACTERS]` exclusion held cleanly across both aspect ratios. Inside **#6**, the cool teal-cyan cast on skin and oatmeal canvas is strictly **neon signage bokeh**, sitting beside a dark charcoal knit crewneck. @fig-r6-wardrobe documents the four wardrobe and prop splits side by side.
+
+##### Attribution
+
+At $n = 1$ per aspect ratio, separating **shared prompt-side behavior** from **aspect-plausible choices** and **seed luck** keeps the reading honest:
+
+- **Shared across both clips (likely prompt-side):** `CRIMSON-PARKA` dropped the subtle *straight stitched shoulder storm-flap*; `CREAM-TRENCH`'s *tucked* amber scarf draped loose and fringed down the front in both; **#3** gave static overhead glass glow instead of sweeping headlight bloom; **#4** dropped the subtle metallic door chime; and **#7** rendered a dorsal **LEFT** hand in both runs despite asking for **right**.
+- **Plausible aspect effects:** Edge-to-edge canopy vs. tall sky/tracks (**#1**), full departures board vs. vertical mullions (**#3**), deep yellow-stripe lead line (**#8**), and routing **#2**'s steel column into foreground wipe ($16\text{:}9$) versus midground bypass ($9\text{:}16$).
+- **Seed variance (do not blame aspect ratio):** The **#3 ↔ #8** hold flip ($2.54\,\text{s}$ vs. $1.46\,\text{s}$), $R_{6a}$'s early tan-glove leak (**#5**), $R_{6b}$'s matte-silver half-zip (**#8**) and slow eye-close blink (**#6**, $\sim 6.33\,\text{s}$), and **$R_{6a}$'s two audible sighs/exhales** ($\sim 3.7\text{–}4.5\,\text{s}$ and $\sim 7.0\text{–}7.8\,\text{s}$).
+
+::: {.callout-note appearance="minimal" collapse="true"}
+## Technical cut-detection note
+
+All seven hard cuts matched frame-for-frame on both clips ($241$ frames each, $8$ shots): on $R_{6a}$, `PySceneDetect 0.7.1` and `ffmpeg scene >= 0.12` agreed verbatim (`1.208`, `2.417`, `4.958`, `6.000`, `7.000`, `8.042`, `9.000s`; excluding one `8.083s` motion duplicate); on $R_{6b}$, `PySceneDetect 0.7.1`, the I-frame index, and `ffmpeg scene >= 0.12` matched verbatim (`1.042`, `2.375`, `3.833`, `4.958`, `5.958`, `7.000`, `8.125s`; excluding `5.000s` and `7.042s` motion residuals).
+:::
+
+::: {.callout-note appearance="minimal"}
+**$R_6$ at a glance**
+
+- **Universal exclusion held:** Stripping portrait traits and gendered pronouns kept likeness strong and eliminated reference-shirt bleed completely across both frame geometries, even beside cool cyan neon bokeh.
+- **Depth bent in this pair:** Wide framing ran the steel column cleanly across the foreground and recovered intact, while vertical framing kept the subject unobstructed by routing the column behind him in the midground.
+- **Seed luck stayed loud:** Identical text split sharply on hold length versus closing linger, glove leakage across outfits, zipper fidelity, and unprompted sighs — while both macro inserts flipped right hand to left.
+:::

@@ -20,7 +20,7 @@
 
   // Reusable video stage (loop on by default; click frame toggles play/pause)
   const buildPlayerStageHTML = (data) => `
-    <div class="ye-video-wrap" data-vwrap>
+    <div class="ye-video-wrap${data.aspect === '9:16' ? ' is-vertical' : ''}" data-vwrap>
       <video loop playsinline preload="metadata" ${data.poster ? `poster="${YE.esc(data.poster)}"` : ''} src="${YE.esc(data.video)}" aria-label="${YE.esc(data.id)} ${YE.esc(data.title)} video"></video>
       ${
         data.portrait?.src

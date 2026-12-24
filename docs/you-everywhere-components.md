@@ -13,7 +13,7 @@ This internal maintainer document is the single source of truth for the bespoke 
 | **Data storage** | External JSON (`research/studies/data/*.json`) + build-time SVG charts (`tools/eval-charts.mjs`) | YAML frontmatter `footage:` + standalone `.txt` scripts | **Decoupled pure JSON partials** (`research/studies/_you-everywhere/_data/*.json`) inlined at build time via Quarto `{{< include >}}` (zero `fetch()`, `file://`-safe) |
 | **Visual chrome** | Okabe–Ito charts, KPI cards, rubric badges | Minimal media player + syntax-highlighted script card | **Borderless editorial monograph plates** (hairline top/bottom rules, inline SVG icons, zero card borders) |
 | **Evaluation style** | Numeric rubric pass/partial/fail scores | N/A | **Qualitative tags only** (`Realized`, `Drifted / Leaked`, `Omitted`, `Improvised (Helpful)`, `Ambiguous`) + human review |
-| **Runtime JS** | `assets/eval-interactive.js` | `_extensions/auteur/controls.html` | **11 classic `defer` scripts under `assets/ye/`** sharing `window.YE` (zero bundler, zero deps, theme-aware via `--as-*` CSS tokens) |
+| **Runtime JS** | `assets/eval-interactive.js` | `_extensions/auteur/controls.html` | **12 classic `defer` scripts under `assets/ye/`** sharing `window.YE` (zero bundler, zero deps, theme-aware via `--as-*` CSS tokens) |
 | **Timeline / pacing** | Static generated contact sheets | Video playback only | **2 fps filmstrip playback scrubber** + **interactive two-track arithmetic grid** (feature-flagged per run) |
 
 Do **not** mix `eval.css` / `eval-interactive.js` into this study, and do **not** load `you-everywhere.css` or `assets/ye/*` globally in `_quarto.yml`. Opt in strictly via the study's YAML `include-in-header`:
@@ -33,10 +33,11 @@ include-in-header:
   - text: '<script src="assets/ye/ye-audit-visuals.js" defer></script>'
   - text: '<script src="assets/ye/ye-r4-visuals.js" defer></script>'
   - text: '<script src="assets/ye/ye-r5-visuals.js" defer></script>'
+  - text: '<script src="assets/ye/ye-r6-visuals.js" defer></script>'
   - text: '<script src="assets/ye/ye-init.js" defer></script>'
 ```
 
-> **Quarto nested-include rule:** Per-run prose lives in `research/studies/_you-everywhere/_r1.qmd`–`_r5.qmd` and `_triad-a-recap.qmd` (leading `_` prevents standalone HTML rendering). Inside those partials, **nested `{{< include >}}` paths resolve relative to the parent document (`research/studies/`)**, so JSON includes must be written `{{< include _you-everywhere/_data/<name>.json >}}` — never `_data/<name>.json`. Image paths similarly stay `assets/you-everywhere/...`.
+> **Quarto nested-include rule:** Per-run prose lives in `research/studies/_you-everywhere/_r1.qmd`–`_r6.qmd` and `_triad-a-recap.qmd` (leading `_` prevents standalone HTML rendering). Inside those partials, **nested `{{< include >}}` paths resolve relative to the parent document (`research/studies/`)**, so JSON includes must be written `{{< include _you-everywhere/_data/<name>.json >}}` — never `_data/<name>.json`. Image paths similarly stay `assets/you-everywhere/...`.
 
 ### Decoupled File Map
 
@@ -55,7 +56,8 @@ include-in-header:
 | `assets/ye/ye-audit-visuals.js` | Data-driven visual audit plates replacing wide tables (`mountPoolProof`, `mountIdentityCheck`, `mountEmotionStrip`, `mountAestheticBoard`) |
 | `assets/ye/ye-r4-visuals.js` | Reusable `L₃` continuity, polarity, presence, color-ribbon & boundary-corridor plates (`mountWardrobeMatrix`, `mountPolarityDiff`, `mountPresenceBars`, `mountColorRibbon`, `mountBoundaryCorridor`) |
 | `assets/ye/ye-r5-visuals.js` | `R5` bespoke token-lookup, standalone `[EMOTION]`, unequal-hold stillness & false-color chroma-mask plates (`mountHoldEnergy`, `mountCanaryProof`, `mountEmotionArc`, `mountChromaLeak`) |
-| `assets/ye/ye-init.js` | Deterministic boot entrypoint (`YE.loadRuns()` → mount all 20 selectors in order with nesting guards) |
+| `assets/ye/ye-r6-visuals.js` | `R6` bespoke mixed-aspect `16:9` vs. `9:16` plates (`mountAspectStage`, `mountR6HoldMotion`, `mountOcclusionStrip`) |
+| `assets/ye/ye-init.js` | Deterministic boot entrypoint (`YE.loadRuns()` → mount all 23 selectors in order with nesting guards) |
 
 ---
 
@@ -98,8 +100,8 @@ $R_1$ run plate — Coastal Brazil ($L_0$, Fiona, $10\,\text{s}$).
 
 - **Inline plate:** `Player` (`760px`) | `Rail` (`1000px`) underline switch, centered frosted Play overlay (`.ye-center-play`), corner `Ref` portrait (auto-collapses after `3s` of playback, restores on pause), single-active-video guard, separate **`Clip`** loop (default ON) & **`Shot`** loop, `1× / 0.5× / 0.25×` speed, borderless `2 fps` drag/click scrubber, 5-column CSS Grid right rail (`3px | 1.65rem | 3.7rem | minmax(0, 1fr) | 8px`), live active-shot detail readout, bottom-anchored `Flagged issues` jump links + **`Audit`** quick button, and collapsed-by-default `Prompt used` strip.
 - **`Inspect` modal (`min(1180px, 95vw)` × `min(680px, 88dvh)`):** Left column mirrors synced video + transport + scrubber + bottom-anchored issues + keyboard hints; right column holds 5 tabs: **`Shots`**, **`Audit`** (with tag-count summary), **`Prompt`**, **`Contact strip`** (with `Enlarge` + `Input reference` zoom), and **`Meta`** (single-column ruled `<dl>` specimen sheet).
-- **Planned future extensions (defer until reached):**
-  1. **Before `R6` (`16:9` / `9:16` aspect pair):** add `.ye-video-wrap.is-vertical` pillarbox framing when `data.aspect === '9:16'`.
+- **Completed / active extensions:**
+  1. **Mixed-aspect `16:9` / `9:16` support (shipped for `R6`):** `.ye-video-wrap.is-vertical` & `.ye-gm-stage.is-vertical` pillarbox vertical clips inside balanced single Run Card / mini-monitor stages, while `.ye-cmp-videos.is-mixed-aspect` & `.ye-gm-dual.is-mixed-aspect` align `16:9` beside `9:16` at exact equal height (`1.778 : 0.5625`, zero crop, zero pillarbox).
   2. **Before `R10` (`L4` compiled runs `R10`–`R20`):** add optional `brief`, `controls`, and `pass1` JSON fields so `L4` cards display `Brief → Pass 1 audit → Compiled prompt → Clip` cleanly.
 
 ---

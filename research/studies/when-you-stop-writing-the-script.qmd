@@ -29,6 +29,7 @@ include-in-header:
   - text: '<script src="assets/ye/ye-audit-visuals.js" defer></script>'
   - text: '<script src="assets/ye/ye-r4-visuals.js" defer></script>'
   - text: '<script src="assets/ye/ye-r5-visuals.js" defer></script>'
+  - text: '<script src="assets/ye/ye-r6-visuals.js" defer></script>'
   - text: '<script src="assets/ye/ye-init.js" defer></script>'
 ---
 
@@ -41,7 +42,7 @@ include-in-header:
   <div><span class="study-meta-label">Platform</span><span class="study-meta-val">eachlabs.ai <em>(free credits)</em></span></div>
   <div><span class="study-meta-label">Video generator</span><span class="study-meta-val">HappyWan <em>(<code>TBD</code>)</em></span></div>
   <div><span class="study-meta-label">Evaluation</span><span class="study-meta-val">Gemini Helium + human review</span></div>
-  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Draft in progress · Rev 0.55</span></div>
+  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Draft in progress · Rev 0.56</span></div>
 </div>
 <p class="study-disclosure"><strong>Disclosure &amp; funding:</strong> All video generations in this study are run through <strong>eachlabs.ai</strong> using free credits provided courtesy of eachlabs.ai, on <strong>HappyWan</strong> (<span class="math inline">\(n = 1\)</span> per run, without rerolls or cherry-picking). I am not paid to conduct or publish this study. Every observation, opinion, and conclusion here is strictly my own and does not reflect the views of eachlabs.ai or any other company. This draft was co-written with <strong>Gemini Helium</strong>, which also assists with structured evaluation alongside my own human review. This is a non-normative observational study and does not alter the <strong>Auteur Script <code>v0.4.0</code></strong> specification.</p>
 ```
@@ -67,7 +68,7 @@ The underlying thesis reframes the purpose of structured prompting: **Auteur Scr
 |---|---|---|
 | **Introduction** | Defines the authoring-vs-delegation problem, states $\text{RQ}_1$–$\text{RQ}_4$, explains $n = 1$, and sets scope boundaries. | **Drafted** (ready for review) |
 | **Methodology** | Establishes the $L_0$–$L_4$ prompt ladder, triplet logging, 20-run triad design, inspection protocol, limits, and pre-run hypotheses ($H_1$–$H_6$). | **Drafted** (ready for review) |
-| **Manual trials** | Live sequential log for $R_1$–$R_9$ (Triads A–C, $L_0$–$L_3$): design note, collapsible prompt, clip/strip, and real-time Pass 2 eval. | **In progress** ($R_1$–$R_5$ logged) |
+| **Manual trials** | Live sequential log for $R_1$–$R_9$ (Triads A–C, $L_0$–$L_3$): design note, collapsible prompt, clip/strip, and real-time Pass 2 eval. | **In progress** ($R_1$–$R_6$ logged; Triads A–B closed) |
 | **Prompt anatomy** | Dissects the locked Step 1 compiler prompt (hosted inline, collapsible) built ahead of $R_{10}$ across inheritance, guardrails, and headroom. | Outlined (lock before $R_{10}$) |
 | **Compiled trials** | Live sequential log for $R_{10}$–$R_{20}$ (Triads D–F + Capstone, $L_4$): brief, Pass 1 audit, compiled prompt, clip/strip, Pass 2 eval, and cross-run synthesis. | Outlined (awaiting $R_{10}$–$R_{20}$) |
 | **Discussion** | Separates brief-side, compiler-side, and generator-side failures; reframes the boundary between authored scripting and compiled generation. | Outlined (awaiting footage) |
@@ -392,7 +393,7 @@ Before delegating any shot planning to a compiler, these first nine runs test wh
 | **$R_3$** | $L_2$ | Abstract shot slots + pool | Alpine Lake & Botanical Dome *(2 distinct prompts: $R_{3a}$, $R_{3b}$)* | Rosa | $16\text{:}9$ | Reviewed |
 | **$R_4$** | $L_3$ | Explicit contract (anchor) | Night-to-Dawn & Dawn-to-Dusk *(2 distinct prompts: $R_{4a}$, $R_{4b}$)* | Evan | $16\text{:}9$ | Reviewed |
 | **$R_5$** | $L_3$ | Monochrome, aliases & `[EMOTION]` | Desert lighthouse B&W *(2 distinct prompts: $R_{5a}$, $R_{5b}$)* | Ruby | $16\text{:}9$ | Reviewed |
-| **$R_6$** | $L_3$ | Aspect pair ($16\text{:}9$ vs. $9\text{:}16$) | *TBD* | *TBD* | $16\text{:}9$ / $9\text{:}16$ | Pending |
+| **$R_6$** | $L_3$ | Aspect pair ($16\text{:}9$ vs. $9\text{:}16$) | Night train station *(exact prompt: $R_{6a}$, $R_{6b}$)* | Robbie | $16\text{:}9$ / $9\text{:}16$ | Reviewed |
 | **$R_7$** | $L_3$ | Repurposed slot *(spacious $6$ + holds folded into $R_5$)* | *TBD* | *TBD* | $16\text{:}9$ | Pending |
 | **$R_8$** | $L_3$ | Uniform budget ($10$, no hold) | *TBD* | *TBD* | $16\text{:}9$ | Pending |
 | **$R_9$** | $L_3$ | Starved budget ($12$ + hold) | *TBD* | *TBD* | $16\text{:}9$ | Pending |
@@ -421,15 +422,15 @@ Triad B removes indirection entirely ($L_3$) to test explicit zero-indirection a
 
 {{< include _you-everywhere/_r5.qmd >}}
 
-- **$R_6$ ($L_3$, aspect pair, $16\text{:}9$ vs. $9\text{:}16$)** — *Next up (planned exact-prompt, same-portrait paired generation).*
+{{< include _you-everywhere/_r6.qmd >}}
 
-**Triad B recap:** *Pending $R_6$ footage (early read on $H_2$).*
+**Triad B recap ($R_4$–$R_6$) — *early read on $H_2$*:** Explicit zero-indirection $L_3$ held shot order, actor likeness, and rear-view cleanliness across rain-night color ($R_4$), stark monochrome ($R_5$), and both aspect ratios ($R_6$), dropping reference-shirt bleed to $0\%$ once local/exclusionary wording locked it down. Monochrome challenged high-salience hair color when `[CHARACTERS]` lacked local grayscale wording ($R_{5b}$); vertical geometry protected subject sightlines by sliding columns behind the actor instead of occluding him ($R_{6b}$). The fragile layer across all three stays **wardrobe micro-details and seed-level pacing/audio leaks** (cross-cut gloves, snaps vs. zips, left-hand flips, truncated holds, and unprompted sighs).
 
 ### Triad C: pacing budget {#sec-manual-triad-c}
 
 Triad C holds explicit $L_3$ binding constant while pushing shot count and hold allocation across $10\,\text{s}$ ($R_8$ $10$ shots without holds, $R_9$ $12$ shots + holds) to test $H_3$. *(Because $R_5$ already absorbed a spacious $6$-shot + unequal-hold test, $R_7$ is flagged for repurposing once $R_6$ closes Triad B.)*
 
-- **$R_7$ ($L_3$, repurposed slot)** — *Pending $R_6$ review.*
+- **$R_7$ ($L_3$, repurposed slot)** — *Next up (Triad B complete).*
 - **$R_8$ ($L_3$, uniform budget, no holds)** — *Pending $R_7$ review.*
 - **$R_9$ ($L_3$, starved budget)** — *Pending $R_8$ review.*
 
@@ -536,6 +537,7 @@ On $R_1$, both PySceneDetect (`detect-content` and `detect-adaptive`) and raw `f
 
 | Date | Revision | Summary |
 |---|---|---|
+| **2026-12-24** | **Rev 0.56** | Added **$R_6$** (`_r6.qmd`, closing Triad B: exact shared portrait-agnostic $L_3$ prompt across $R_{6a}$ $16\text{:}9$ and $R_{6b}$ $9\text{:}16$, **Robbie**, night train station & skybridge) with `4` JSON payloads (`r6a`, `r6b`, `r6-dissector`, `r6-audit`), `41` extracted stills/occlusion sequences/scrubbers/strips, equal-height mixed-aspect player & mini-monitor CSS/JS (`ye-run-card.js`, `ye-run-pair.js`, `ye-grid-pair.js`, `you-everywhere.css`), and `3` bespoke interactive plates (`ye-r6-visuals.js`: aspect stage, single `$2.5\,\text{s}$` hold vs. $240$-frame motion curve, and `#2`/`#5` occlusion wipe strips). Blind dual-pass + cross-run pixel audit confirmed unanimous audio (2 exhales in $R_{6a}$, 0 in $R_{6b}$), corrected `#7` hand anatomy to dorsal `LEFT` in both clips, and documented the **Triad B recap** ($H_2$). |
 | **2026-12-24** | **Rev 0.55** | Added **$R_5$** (`_r5.qmd`, $R_{5a}$ alias lookup / no `[EMOTION]` & $R_{5b}$ `Group —` scope / standalone `[EMOTION]`, **Ruby**, B&W desert lighthouse) with `5` JSON payloads, `45` extracted media assets, and `4` interactive plates (`ye-r5-visuals.js`: hold vs. motion energy, canary lookup microscope, 6-beat `[EMOTION]` matrix, and chroma-leak mask). Aligned `.ye-em5-rowlabels` grid spacing, reordered figures ahead of prose, added collapsible `Prompt line` snippets on `@fig-r5-defects`, condensed findings and method/audio note, standardized prose typography, flagged $R_7$ for repurposing in Triad C, and synced stale $R_6$/Triad B status lines and `docs/you-everywhere-components.md`. |
 | **2026-12-24** | **Rev 0.54** | Full `$R_4$` audit & alignment pass: fixed `r4a.json` `rhythm` (`0.96–1.04s` → `0.92–1.04s` for exact `22/24` fr `#4`) and `43–56%` dawn luminance range (`_r4.qmd` & `r4-audit.json`), reordered `_r4.qmd` so all evidence (**Identity**, **Four slips**) precedes **Polarity**, `@fig-r4-fences`, and the `Ω` synthesis peak, and synced `R6` as a dedicated `$16:9$` vs. `$9:16$` pair across Methodology, Triad B, References, Limits, and `$H_2$`. |
 | **2026-12-24** | **Rev 0.53** | Enabled direct SVG hover/click symbol inspection on `@fig-r4-fences` (`Ω`, `P₁`, `P₂`, `Sₜ`, `B` regions and fence paths highlight live across both rows while keeping the top chips). |
