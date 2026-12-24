@@ -16,23 +16,11 @@
     }
   };
 
-  const jumpToMedia = (runId, time) => {
-    const pair = YE.pairApis.get(runId);
-    if (pair) {
-      pair.showAndSeek(runId, Math.max(0, Number(time) || 0));
-      return;
-    }
-    const single = YE.playerApis.get(runId);
-    if (single) {
-      single.seekToTime(Math.max(0, Number(time) || 0));
-      single.cardEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-  };
-
   /* -------------------------------------------------------------------------
    * 1. 4-Wardrobe Continuity Arc Matrix ([data-ye-wardrobe-matrix])
    * Displays two 8-shot strips (interleaved jump arcs vs. linear adjacent pairs)
    * with cropped thumbnails, seam markers, status chips, hover preview & click-lock.
+   * Click toggles lock/unlock only (never jumps scroll away from the figure).
    * ------------------------------------------------------------------------- */
   function mountWardrobeMatrix(el) {
     const key = el.dataset.yeWardrobeMatrix;
@@ -64,7 +52,7 @@
           ? `<span class="ye-wm-seam is-${YE.esc(seam.status)}" title="Transition seam #${si}→#${si + 1}: ${YE.esc(seam.label)}">${YE.esc(seam.label)}</span>`
           : '';
         return `
-          <div class="ye-wm-cell${isBleed ? ' is-bleed' : ''}" data-wm-ri="${ri}" data-wm-si="${si}" data-wm-w="${YE.esc(s.w)}" data-wm-rw="${YE.esc(wId)}" style="--wm-c:${YE.esc(wColor)}" tabindex="0" role="button" aria-label="${YE.esc(row.label)} Shot #${s.n}: ${YE.esc(s.note)}">
+          <div class="ye-wm-cell${isBleed ? ' is-bleed' : ''}" data-wm-ri="${ri}" data-wm-si="${si}" data-wm-w="${YE.esc(s.w)}" data-wm-rw="${YE.esc(wId)}" style="--wm-c:${YE.esc(wColor)}" tabindex="0" role="button" aria-pressed="false" aria-label="${YE.esc(row.label)} Shot #${s.n}: ${YE.esc(s.note)}">
             ${seamHTML}
             <div class="ye-wm-slot-top">
               <span class="ye-wm-num">#${s.n}</span>
@@ -164,10 +152,12 @@
         const w = cell.dataset.wmW;
         const rw = cell.dataset.wmRw;
         const hit = active && (active.rowIdx === null || active.rowIdx === ri) && (w === active.w || rw === active.w);
+        const isLockedCell = Boolean(locked && (locked.rowIdx === null || locked.rowIdx === ri) && (locked.w === w || locked.w === rw));
         const exactShot = hoveredShot && hoveredShot.rowIdx === ri && hoveredShot.shotIdx === si;
         cell.classList.toggle('is-active', Boolean(hit || exactShot));
         cell.classList.toggle('is-dim', Boolean(active && !hit));
-        cell.classList.toggle('is-locked', Boolean(locked && (locked.rowIdx === null || locked.rowIdx === ri) && (locked.w === w || locked.w === rw)));
+        cell.classList.toggle('is-locked', isLockedCell);
+        cell.setAttribute('aria-pressed', String(isLockedCell));
       });
       drawArcs();
 
@@ -179,12 +169,15 @@
           <div class="ye-wm-ro-top">
             <strong>${YE.esc(row.label)} · Shot #${s.n}</strong>
             <span class="ye-wm-ro-pill" style="--wm-c:${YE.esc(pal[s.renderedW || s.w]?.color || '#666')}">${YE.esc(s.renderedW ? `${s.w} → ${s.renderedW}` : s.w)}</span>
-            <button type="button" class="ye-proof-jump" data-wm-jump="${YE.esc(row.runId)}" data-wm-time="${s.time}">↑ ${YE.esc(row.runId)} · ${YE.fmtTime(s.time)}s</button>
+            ${locked ? '<span class="ye-lock-badge">Locked</span><button type="button" class="ye-unlock-btn" data-wm-unlock>Unlock</button>' : ''}
           </div>
           <p class="ye-wm-ro-note">${YE.esc(s.note)}</p>
         `;
-        readout.querySelector('[data-wm-jump]')?.addEventListener('click', (e) => {
-          jumpToMedia(e.currentTarget.dataset.wmJump, e.currentTarget.dataset.wmTime);
+        readout.querySelector('[data-wm-unlock]')?.addEventListener('click', () => {
+          locked = null;
+          hovered = null;
+          hoveredShot = null;
+          syncUI();
         });
         return;
       }
@@ -201,8 +194,7 @@
         readout.innerHTML = `
           <div class="ye-wm-ro-top">
             <strong>${YE.esc(pal[active.w]?.label || active.w)}</strong>
-            ${locked ? '<span class="ye-lock-badge">Locked</span>' : ''}
-            ${locked ? '<button type="button" class="ye-unlock-btn" data-wm-unlock>Unlock</button>' : ''}
+            ${locked ? '<span class="ye-lock-badge">Locked</span><button type="button" class="ye-unlock-btn" data-wm-unlock>Unlock</button>' : ''}
           </div>
           <div class="ye-wm-ro-arcs">${lines}</div>
         `;
@@ -215,7 +207,7 @@
         return;
       }
 
-      readout.innerHTML = `<p class="ye-wm-ro-hint">Hover any shot or wardrobe chip to trace its arc; <strong>click</strong> to lock comparison or jump straight into <strong>Media 4</strong>.</p>`;
+      readout.innerHTML = `<p class="ye-wm-ro-hint">Hover any shot or wardrobe chip to trace its arc; <strong>click</strong> to lock or click again to unfocus.</p>`;
     };
 
     el.querySelectorAll('.ye-wm-leg-btn').forEach((btn) => {
@@ -244,14 +236,20 @@
         if (!locked) hovered = null;
         syncUI();
       });
-      cell.addEventListener('click', () => {
-        const row = cfg.rows[ri];
-        const s = row.shots[si];
+      const toggleLock = () => {
         if (locked && locked.rowIdx === ri && locked.w === w) {
-          jumpToMedia(row.runId, s.time);
+          locked = null;
         } else {
           locked = { rowIdx: ri, w };
-          syncUI();
+        }
+        hoveredShot = null;
+        syncUI();
+      };
+      cell.addEventListener('click', toggleLock);
+      cell.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleLock();
         }
       });
     });
@@ -267,25 +265,25 @@
 
   /* -------------------------------------------------------------------------
    * 2. Negative-Exclusion vs. Positive-Rephrase Diff Board ([data-ye-polarity-diff])
+   * Clean static comparison with lightbox frame zoom (no scroll-away jumps).
    * ------------------------------------------------------------------------- */
   function mountPolarityDiff(el) {
     const key = el.dataset.yePolarityDiff;
     const cfg = loadData('data-ye-audit-data', key)?.polarityDiff;
     if (!cfg || !Array.isArray(cfg.rows) || !cfg.rows.length) return;
 
-    const sideHTML = (quote, result, tone, img, alt, tag, runId, time, audioText) => {
+    const sideHTML = (quote, result, tone, img, alt, tag, audioText) => {
       const mediaHTML = img
         ? `<div class="ye-pol-media">
-             <button type="button" class="ye-pol-thumb" data-pol-jump="${YE.esc(runId)}" data-pol-time="${time}" aria-label="Jump to ${YE.esc(tag)} in Media 4">
+             <button type="button" class="ye-pol-thumb" data-pol-zoom="${YE.esc(img)}" data-pol-alt="${YE.esc(alt || '')}" title="Enlarge frame">
                <img src="${YE.esc(img)}" alt="${YE.esc(alt || '')}" loading="lazy">
                <span class="ye-pol-tag is-${YE.esc(tone)}">${YE.esc(tag)}</span>
              </button>
            </div>`
-        : `<button type="button" class="ye-pol-audio is-${YE.esc(tone)}" data-pol-jump="${YE.esc(runId)}" data-pol-time="${time}">
+        : `<div class="ye-pol-audio is-${YE.esc(tone)}">
              <span class="ye-pol-audio-dot"></span>
              <span>${YE.esc(audioText || '')}</span>
-             <span class="ye-pol-audio-jump">↑ ${YE.esc(runId)} · ${YE.fmtTime(time)}s</span>
-           </button>`;
+           </div>`;
       return `
         <div class="ye-pol-side is-${YE.esc(tone)}">
           <blockquote class="ye-pol-quote">${YE.esc(quote)}</blockquote>
@@ -299,8 +297,8 @@
       <div class="ye-pol-row">
         <div class="ye-pol-topic">${YE.esc(r.topic)}</div>
         <div class="ye-pol-cols">
-          ${sideHTML(r.negQuote, r.negResult, r.negTone, r.negImg, r.negImgAlt, r.negTag, r.negRun, r.negTime, r.negAudio)}
-          ${sideHTML(r.posQuote, r.posResult, r.posTone, r.posImg, r.posImgAlt, r.posTag, r.posRun, r.posTime, r.posAudio)}
+          ${sideHTML(r.negQuote, r.negResult, r.negTone, r.negImg, r.negImgAlt, r.negTag, r.negAudio)}
+          ${sideHTML(r.posQuote, r.posResult, r.posTone, r.posImg, r.posImgAlt, r.posTag, r.posAudio)}
         </div>
       </div>
     `).join('');
@@ -320,9 +318,9 @@
       <div class="ye-pol-rows">${rowsHTML}</div>
     `;
 
-    el.querySelectorAll('[data-pol-jump]').forEach((btn) => {
+    el.querySelectorAll('[data-pol-zoom]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        jumpToMedia(btn.dataset.polJump, btn.dataset.polTime);
+        YE.openLightbox(btn.dataset.polZoom, btn.dataset.polAlt);
       });
     });
   }
@@ -401,77 +399,122 @@
   }
 
   /* -------------------------------------------------------------------------
-   * 4. Sampled Color & Brightness Ribbon ([data-ye-color-ribbon])
+   * 4. Mirrored Lighting-Arc Strip ([data-ye-color-ribbon])
+   * Unique symmetric stack:
+   *   R4a 20×1 Filmstrip -> R4a Swatches + Lum Curve -> Shared 0–10s Ruler
+   *   -> R4b Swatches + Lum Curve -> R4b 20×1 Filmstrip
+   * Hover inspects matching time column across both clips (no Media jumps).
    * ------------------------------------------------------------------------- */
   function mountColorRibbon(el) {
     const key = el.dataset.yeColorRibbon;
     const cfg = loadData('data-ye-audit-data', key)?.colorRibbon;
-    if (!cfg || !Array.isArray(cfg.rows) || !cfg.rows.length) return;
+    if (!cfg || !Array.isArray(cfg.rows) || cfg.rows.length < 2) return;
 
-    const rowsHTML = cfg.rows.map((row, ri) => {
-      const swatches = (row.swatches || []).map((sw, si) => `
-        <button type="button" class="ye-cr-swatch" data-cr-ri="${ri}" data-cr-si="${si}" style="background:${YE.esc(sw.hex)}" title="${YE.esc(row.runId)} · ${sw.t.toFixed(2)}s · ${YE.esc(sw.hex)} · ${sw.lum}% lum" aria-label="${YE.esc(row.runId)} at ${sw.t.toFixed(2)} seconds, color ${YE.esc(sw.hex)}, brightness ${sw.lum} percent"></button>
-      `).join('');
+    const rA = cfg.rows[0];
+    const rB = cfg.rows[1];
 
+    const buildSwatches = (row, ri) => (row.swatches || []).map((sw, si) => `
+      <div class="ye-cm-swatch" data-cm-ri="${ri}" data-cm-si="${si}" style="background:${YE.esc(sw.hex)}" title="${YE.esc(row.runId)} · ${sw.t.toFixed(2)}s · ${YE.esc(sw.hex)} · ${sw.lum}%"></div>
+    `).join('');
+
+    const buildCurve = (row, flipDown) => {
       const pts = (row.swatches || []).map((sw, si) => {
         const x = ((si + 0.5) / row.swatches.length) * 100;
-        const y = 100 - Math.max(0, Math.min(100, sw.lum));
+        const lum = Math.max(0, Math.min(100, sw.lum));
+        const y = flipDown ? lum : (100 - lum);
         return `${x.toFixed(2)},${y.toFixed(2)}`;
       }).join(' ');
+      return `<svg class="ye-cm-lum" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <polyline points="${pts}" fill="none" stroke="#fff" stroke-opacity="0.88" stroke-width="2.1" vector-effect="non-scaling-stroke"/>
+      </svg>`;
+    };
 
-      return `
-        <div class="ye-cr-row">
-          <div class="ye-cr-meta">
-            <strong>${YE.esc(row.label)}</strong>
-            <span>${YE.esc(row.summary)}</span>
-          </div>
-          <div class="ye-cr-strip-wrap">
-            <div class="ye-cr-strip">${swatches}</div>
-            <svg class="ye-cr-lum" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <polyline points="${pts}" fill="none" stroke="var(--as-ink, #1f1f1c)" stroke-opacity="0.72" stroke-width="2.1" vector-effect="non-scaling-stroke"/>
-            </svg>
-          </div>
-        </div>
-      `;
-    }).join('');
+    const buildStripCells = (row, ri) => (row.swatches || []).map((sw, si) => `
+      <button type="button" class="ye-cm-cell" data-cm-ri="${ri}" data-cm-si="${si}" aria-label="Time ${sw.t.toFixed(2)}s: ${YE.esc(rA.runId)} ${rA.swatches[si]?.lum ?? ''}% vs ${YE.esc(rB.runId)} ${rB.swatches[si]?.lum ?? ''}%"></button>
+    `).join('');
 
     el.innerHTML = `
       <div class="ye-pol-head">
         <div>
-          <span class="ye-audit-kicker">Lighting progression</span>
+          <span class="ye-audit-kicker">Lighting adherence · mirrored view</span>
           <span class="ye-audit-title">${YE.esc(cfg.title || '')}</span>
         </div>
       </div>
-      <div class="ye-cr-ruler" aria-hidden="true"><span>0s</span><span>2s</span><span>4s</span><span>6s</span><span>8s</span><span>10s</span></div>
-      <div class="ye-cr-rows">${rowsHTML}</div>
-      <div class="ye-cr-readout" data-cr-readout></div>
+      <p class="ye-wm-sub">${YE.esc(cfg.subtitle || '')}</p>
+
+      <div class="ye-cm-mirror" data-cm-mirror>
+        <div class="ye-cm-label-row is-top">
+          <strong>${YE.esc(rA.label)}</strong>
+          <span>${YE.esc(rA.summary)}</span>
+        </div>
+
+        <div class="ye-cm-band">
+          <div class="ye-cm-filmstrip" style="background-image:url('${YE.esc(rA.strip || '')}')" role="img" aria-label="${YE.esc(rA.runId)} 2 fps filmstrip across 10 seconds">
+            <div class="ye-cm-hitgrid">${buildStripCells(rA, 0)}</div>
+          </div>
+          <div class="ye-cm-ribbon">
+            <div class="ye-cm-swatches">${buildSwatches(rA, 0)}</div>
+            ${buildCurve(rA, false)}
+          </div>
+        </div>
+
+        <div class="ye-cm-ruler" aria-hidden="true">
+          <span>0s</span><span>1s</span><span>2s</span><span>3s</span><span>4s</span><span>5s</span><span>6s</span><span>7s</span><span>8s</span><span>9s</span><span>10s</span>
+        </div>
+
+        <div class="ye-cm-band">
+          <div class="ye-cm-ribbon">
+            <div class="ye-cm-swatches">${buildSwatches(rB, 1)}</div>
+            ${buildCurve(rB, true)}
+          </div>
+          <div class="ye-cm-filmstrip" style="background-image:url('${YE.esc(rB.strip || '')}')" role="img" aria-label="${YE.esc(rB.runId)} 2 fps filmstrip across 10 seconds">
+            <div class="ye-cm-hitgrid">${buildStripCells(rB, 1)}</div>
+          </div>
+        </div>
+
+        <div class="ye-cm-label-row is-bot">
+          <strong>${YE.esc(rB.label)}</strong>
+          <span>${YE.esc(rB.summary)}</span>
+        </div>
+      </div>
+
+      <div class="ye-cm-readout" data-cm-readout></div>
     `;
 
-    const readout = el.querySelector('[data-cr-readout]');
-    const show = (ri, si) => {
+    const readout = el.querySelector('[data-cm-readout]');
+    let lockedCol = null;
+
+    const showCol = (si) => {
+      el.querySelectorAll('[data-cm-si]').forEach((n) => {
+        const match = si !== null && Number(n.dataset.cmSi) === si;
+        n.classList.toggle('is-active', match);
+      });
       if (!readout) return;
-      if (ri === null) {
-        readout.innerHTML = `<span>Line overlay tracks frame luminance (0–100%). Hover or click any swatch to jump into <strong>Media 4</strong>.</span>`;
+      if (si === null) {
+        readout.innerHTML = `<span>Hover any frame or swatch to compare <strong>${YE.esc(rA.runId)}</strong> and <strong>${YE.esc(rB.runId)}</strong> side by side at that exact half-second. Click to lock/unlock.</span>`;
         return;
       }
-      const row = cfg.rows[ri];
-      const sw = row.swatches[si];
-      readout.innerHTML = `<i class="ye-cr-dot" style="background:${YE.esc(sw.hex)}"></i><strong>${YE.esc(row.runId)}</strong> · <strong>${sw.t.toFixed(2)}s</strong> · <code>${YE.esc(sw.hex)}</code> · brightness <strong>${sw.lum}%</strong> — click to jump to Media 4.`;
+      const sA = rA.swatches[si];
+      const sB = rB.swatches[si];
+      readout.innerHTML = `
+        <span class="ye-cm-ro-t"><strong>${sA.t.toFixed(2)}s</strong></span>
+        <span class="ye-cm-ro-pair"><i style="background:${YE.esc(sA.hex)}"></i><strong>${YE.esc(rA.runId)}</strong> <code>${YE.esc(sA.hex)}</code> · ${sA.lum}% lum</span>
+        <span class="ye-cm-ro-sep">vs.</span>
+        <span class="ye-cm-ro-pair"><i style="background:${YE.esc(sB.hex)}"></i><strong>${YE.esc(rB.runId)}</strong> <code>${YE.esc(sB.hex)}</code> · ${sB.lum}% lum</span>
+      `;
     };
 
-    el.querySelectorAll('.ye-cr-swatch').forEach((btn) => {
-      const ri = Number(btn.dataset.crRi);
-      const si = Number(btn.dataset.crSi);
-      btn.addEventListener('mouseenter', () => show(ri, si));
-      btn.addEventListener('mouseleave', () => show(null, null));
-      btn.addEventListener('click', () => {
-        const row = cfg.rows[ri];
-        const sw = row.swatches[si];
-        jumpToMedia(row.runId, Math.max(0, sw.t - 0.1));
+    el.querySelectorAll('[data-cm-si]').forEach((node) => {
+      const si = Number(node.dataset.cmSi);
+      node.addEventListener('mouseenter', () => { if (lockedCol === null) showCol(si); });
+      node.addEventListener('mouseleave', () => { if (lockedCol === null) showCol(null); });
+      node.addEventListener('click', () => {
+        lockedCol = lockedCol === si ? null : si;
+        showCol(lockedCol);
       });
     });
 
-    show(null, null);
+    showCol(null);
   }
 
   YE.mountWardrobeMatrix = mountWardrobeMatrix;

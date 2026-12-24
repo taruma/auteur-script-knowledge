@@ -1,4 +1,5 @@
 {
+  "mediaLabel": "Media 4",
   "identity": {
     "refSrc": "assets/you-everywhere/input-evan.jpg",
     "refAlt": "Watermarked studio reference portrait of Evan wearing a dusty slate-blue cotton pullover hoodie with a crossed neck seam and no visible drawstrings.",
@@ -36,7 +37,7 @@
   },
   "wardrobeMatrix": {
     "title": "4-Wardrobe Continuity Arc Matrix — Interleaved (R4a) vs. Linear (R4b)",
-    "subtitle": "Hover any shot card or wardrobe chip to trace cross-gap recall vs. adjacent-pair continuity; click to lock and jump to Media 4.",
+    "subtitle": "Hover any shot card or wardrobe chip to trace cross-gap recall vs. adjacent-pair continuity; click to lock or click again to unfocus.",
     "palette": {
       "W1": { "label": "W1 · Crimson windbreaker", "color": "#b83b36" },
       "W2": { "label": "W2 · Mustard field jacket", "color": "#c08d22" },
@@ -166,13 +167,14 @@
     ]
   },
   "colorRibbon": {
-    "title": "Sampled frame color & brightness ribbon (20 swatches · 0–10s)",
-    "subtitle": "Mean RGB color sampled every 0.5s from the review clips — contrasting R4a’s sudden dawn spike against R4b’s 4-stage daylight arc.",
+    "title": "Mirrored lighting adherence — filmstrips & mean luminance (0–10s)",
+    "subtitle": "Each 2 fps filmstrip aligns 1-to-1 with its 20 sampled mean RGB swatches and brightness curve across a shared center ruler.",
     "rows": [
       {
         "runId": "R4a",
         "label": "R4a · Night → Dawn",
         "summary": "Dark 16–27% (0–8s) → 56% dawn jump",
+        "strip": "assets/you-everywhere/r4a-scrubber.jpg",
         "swatches": [
           { "t": 0.25, "hex": "#44445d", "lum": 27.4 }, { "t": 0.75, "hex": "#444357", "lum": 26.9 },
           { "t": 1.25, "hex": "#262c31", "lum": 16.9 }, { "t": 1.75, "hex": "#2e3841", "lum": 21.4 },
@@ -190,6 +192,7 @@
         "runId": "R4b",
         "label": "R4b · Morning → Dusk",
         "summary": "Cool mist → bright noon → terracotta → amber dusk",
+        "strip": "assets/you-everywhere/r4b-scrubber.jpg",
         "swatches": [
           { "t": 0.25, "hex": "#77919f", "lum": 55.1 }, { "t": 0.75, "hex": "#76909e", "lum": 54.7 },
           { "t": 1.25, "hex": "#748e9c", "lum": 53.9 }, { "t": 1.75, "hex": "#2b3037", "lum": 18.6 },

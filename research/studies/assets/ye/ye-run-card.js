@@ -591,7 +591,7 @@
             }
             <button type="button" class="ye-btn" data-md-copy>${modalState.copied ? `${YE.ICON.check}<span>Copied</span>` : `${YE.ICON.copy}<span>Copy</span>`}</button>
           </div>
-          <pre class="ye-prompt-pre">${YE.esc(activeP.text)}</pre>
+          ${YE.renderFormattedPrompt(activeP.text)}
           <div class="ye-prompt-foot">${YE.esc(refNote)}</div>
         </div>`;
       bodyEl.querySelectorAll('[data-md-prompt]').forEach((btn) => {
@@ -736,7 +736,7 @@
              <span>${cardPrompts.length > 1 ? `+${cardPrompts.length - 1} alts` : '<span class="ye-used-prompt-state"></span>'}</span>
            </summary>
            <div class="ye-used-prompt-body">
-             <pre class="ye-prompt-pre">${YE.esc(usedPrompt.text)}</pre>
+             ${YE.renderFormattedPrompt(usedPrompt.text)}
              <div class="ye-used-prompt-foot">
                <span>${YE.esc(data.promptRef ? `Reused verbatim from ${data.promptRef}.` : 'Verbatim prompt passed to the video generator.')}</span>
                <button type="button" class="ye-btn" data-card-copy>${YE.ICON.copy}<span>Copy</span></button>

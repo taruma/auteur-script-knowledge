@@ -44,7 +44,7 @@
              <span class="ye-used-prompt-state"></span>
            </summary>
            <div class="ye-used-prompt-body">
-             <pre class="ye-prompt-pre">${YE.esc(sharedPrompt.text)}</pre>
+             ${YE.renderFormattedPrompt(sharedPrompt.text)}
              <div class="ye-used-prompt-foot">
                <span>Exact verbatim prompt passed to both untouched first-pass generations.</span>
                <button type="button" class="ye-btn" data-pair-copy>${YE.ICON.copy}<span>Copy</span></button>

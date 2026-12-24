@@ -110,6 +110,56 @@
     return `${rounded % 1 === 0 ? rounded.toFixed(0) : String(rounded)}s`;
   }
 
+  // Format plain-text [TAG] prompts into scannable HTML matching Prompt Anatomy
+  // (keeps raw text untouched for Copy buttons).
+  function renderFormattedPrompt(text) {
+    const src = String(text || '').replace(/\r\n/g, '\n').trim();
+    if (!src) return '';
+    const blocks = [];
+    const lines = src.split('\n');
+    let cur = null;
+    for (const raw of lines) {
+      const m = raw.match(/^\[([A-Z][A-Z0-9 _.-]*)\]\s*$/);
+      if (m) {
+        cur = { tag: `[${m[1]}]`, lines: [] };
+        blocks.push(cur);
+      } else if (cur) {
+        cur.lines.push(raw);
+      } else if (raw.trim()) {
+        cur = { tag: '', lines: [raw] };
+        blocks.push(cur);
+      }
+    }
+    const formatInline = (s) => esc(s)
+      .replace(/(\[HOLD FOR [^\]]+\])/g, '<span class="ye-pf-hold">$1</span>')
+      .replace(/(@image\d+)/g, '<code>$1</code>');
+
+    return `<div class="ye-pf-doc">${blocks.map((b) => {
+      const trimmed = b.lines.map((l) => l.trim()).filter(Boolean);
+      const isKv = trimmed.length >= 2 && trimmed.every((l) => /^[A-Za-z][A-Za-z0-9 ._-]{0,20}:\s/.test(l));
+      const hasBullets = trimmed.some((l) => /^-\s+/.test(l));
+      let bodyHTML = '';
+      if (isKv) {
+        bodyHTML = `<div class="ye-pf-kv">${trimmed.map((l) => {
+          const ci = l.indexOf(':');
+          return `<span class="ye-pf-k">${esc(l.slice(0, ci))}</span><span class="ye-pf-v">${formatInline(l.slice(ci + 1).trim())}</span>`;
+        }).join('')}</div>`;
+      } else if (hasBullets) {
+        bodyHTML = `<ul class="ye-pf-list">${trimmed.map((l) => {
+          const item = l.replace(/^-\s+/, '');
+          const mTitle = item.match(/^([^:]{2,42}):\s*(.+)$/);
+          if (mTitle) {
+            return `<li><strong class="ye-pf-shot-title">${esc(mTitle[1])}:</strong> ${formatInline(mTitle[2])}</li>`;
+          }
+          return `<li>${formatInline(item)}</li>`;
+        }).join('')}</ul>`;
+      } else {
+        bodyHTML = trimmed.map((l) => `<p class="ye-pf-p">${formatInline(l)}</p>`).join('');
+      }
+      return `<div class="ye-pf-block">${b.tag ? `<div class="ye-pf-tag">${esc(b.tag)}</div>` : ''}${bodyHTML}</div>`;
+    }).join('')}</div>`;
+  }
+
   // Shared player & pair API registries
   const playerApis = new Map();
   const pairApis = new Map(); // runId -> { showAndSeek, seekCompare, pauseAll, isAnyPlaying, el }
@@ -163,6 +213,7 @@
     findShotIdx,
     fmtTime,
     fmtDur,
+    renderFormattedPrompt,
     allVideos,
     gridTimeListeners,
     pairTabListeners,

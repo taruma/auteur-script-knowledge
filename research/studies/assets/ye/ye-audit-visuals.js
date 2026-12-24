@@ -442,16 +442,40 @@
     const idCfg = cfg?.identity;
     if (!idCfg || !Array.isArray(idCfg.variants) || !idCfg.variants.length) return;
 
+    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     let activeIdx = 0;
     let shotIdx = 0;
+    let isLocked = Boolean(prefersReduced);
+    let isHovering = false;
+    let cycleTimer = null;
+
+    const stopCycle = () => {
+      if (cycleTimer) {
+        clearInterval(cycleTimer);
+        cycleTimer = null;
+      }
+    };
+
+    const startCycle = () => {
+      stopCycle();
+      if (prefersReduced || isLocked || isHovering) return;
+      cycleTimer = setInterval(() => {
+        if (isLocked || isHovering || !el.isConnected) return;
+        const shots = idCfg.variants[activeIdx]?.shots || [];
+        if (shots.length <= 1) return;
+        shotIdx = (shotIdx + 1) % shots.length;
+        render();
+      }, 2000);
+    };
 
     const render = () => {
       const v = idCfg.variants[activeIdx];
       const shots = v.shots || [];
       const cur = shots[shotIdx] || shots[0];
-      const mediaLabel = cfg.mediaLabel || 'Media 3';
+      const mediaLabel = cfg.mediaLabel || idCfg.mediaLabel || 'Media 3';
       const idTone = statusTone(cur.idStatus);
       const emoTone = statusTone(cur.emoStatus);
+      const cycleText = isLocked ? 'Locked' : (isHovering ? 'Paused' : 'Auto · 2s');
 
       el.innerHTML = `
         <div class="ye-audit-head">
@@ -459,10 +483,15 @@
             <span class="ye-audit-kicker">Identity &amp; emotion check</span>
             <span class="ye-audit-title">Does the locked portrait also deliver the written [EMOTION]?</span>
           </div>
-          <div class="ye-pair-switch" role="tablist" aria-label="Identity check variant">
-            ${idCfg.variants.map((vr, i) => `
-              <button type="button" role="tab" class="ye-pair-tab${i === activeIdx ? ' is-active' : ''}" aria-selected="${i === activeIdx}" data-id-tab="${i}">${YE.esc(vr.tabLabel)}</button>
-            `).join('')}
+          <div class="ye-id-head-controls">
+            <button type="button" class="ye-id-cycle-btn${isLocked ? ' is-locked' : ''}" data-id-cycle-toggle title="${isLocked ? 'Resume 2-second shot rotation' : 'Lock current shot'}">
+              <span class="ye-id-cycle-dot" aria-hidden="true"></span>${cycleText}
+            </button>
+            <div class="ye-pair-switch" role="tablist" aria-label="Identity check variant">
+              ${idCfg.variants.map((vr, i) => `
+                <button type="button" role="tab" class="ye-pair-tab${i === activeIdx ? ' is-active' : ''}" aria-selected="${i === activeIdx}" data-id-tab="${i}">${YE.esc(vr.tabLabel)}</button>
+              `).join('')}
+            </div>
           </div>
         </div>
 
@@ -478,9 +507,9 @@
           </div>
 
           <div class="ye-id-compare">
-            <div class="ye-id-shot-tabs" role="tablist" aria-label="Select visible Rosa shot">
+            <div class="ye-id-shot-tabs" role="tablist" aria-label="Select visible shot">
               ${shots.map((sh, i) => `
-                <button type="button" role="tab" class="ye-id-shot-btn${i === shotIdx ? ' is-active' : ''}" aria-selected="${i === shotIdx}" data-id-shot="${i}">${YE.esc(sh.label)}</button>
+                <button type="button" role="tab" class="ye-id-shot-btn${i === shotIdx ? ' is-active' : ''}${i === shotIdx && isLocked ? ' is-locked' : ''}" aria-selected="${i === shotIdx}" data-id-shot="${i}">${YE.esc(sh.label)}</button>
               `).join('')}
             </div>
 
@@ -513,28 +542,60 @@
         </div>
       `;
 
+      el.querySelector('[data-id-cycle-toggle]')?.addEventListener('click', () => {
+        isLocked = !isLocked;
+        render();
+        startCycle();
+      });
       el.querySelectorAll('[data-id-tab]').forEach((btn) => {
         btn.addEventListener('click', () => {
           activeIdx = Number(btn.dataset.idTab);
-          shotIdx = activeIdx === 1 ? 1 : 0; // Start on #4 close-up on both tabs
+          shotIdx = idCfg.defaultShotIdxByTab?.[activeIdx] ?? (key === 'R3' && activeIdx === 1 ? 1 : 0);
           render();
+          startCycle();
         });
       });
       el.querySelectorAll('[data-id-shot]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          shotIdx = Number(btn.dataset.idShot);
+          const ni = Number(btn.dataset.idShot);
+          if (isLocked && shotIdx === ni) {
+            isLocked = false;
+          } else {
+            shotIdx = ni;
+            isLocked = true;
+          }
           render();
+          startCycle();
         });
       });
       el.querySelectorAll('[data-id-zoom]').forEach((btn) => {
-        btn.addEventListener('click', () => YE.openLightbox(btn.dataset.idZoom, btn.dataset.idAlt));
+        btn.addEventListener('click', () => {
+          isLocked = true;
+          stopCycle();
+          YE.openLightbox(btn.dataset.idZoom, btn.dataset.idAlt);
+          render();
+        });
       });
       el.querySelectorAll('[data-id-jump]').forEach((btn) => {
         btn.addEventListener('click', () => jumpToMedia(btn.dataset.idJump, btn.dataset.idTime));
       });
     };
 
+    el.addEventListener('mouseenter', () => {
+      isHovering = true;
+      stopCycle();
+      const b = el.querySelector('[data-id-cycle-toggle]');
+      if (b && !isLocked) b.lastChild.textContent = 'Paused';
+    });
+    el.addEventListener('mouseleave', () => {
+      isHovering = false;
+      const b = el.querySelector('[data-id-cycle-toggle]');
+      if (b && !isLocked) b.lastChild.textContent = 'Auto · 2s';
+      startCycle();
+    });
+
     render();
+    startCycle();
   }
 
   /* -------------------------------------------------------------------------

@@ -227,10 +227,10 @@ Replaces static Markdown comparison tables with theme-aware, data-driven visual 
 
 Driven by `script[type="application/json"][data-ye-audit-data="<key>"]` (first used on `R4` via `r4-audit.json`):
 
-- **4-Wardrobe Continuity Arc Matrix (`data-ye-wardrobe-matrix="<key>"`):** Stacked 8-shot horizontal strips comparing interleaved cross-gap jump arcs (`from` → `to`) against linear adjacent pairs and transition `seams[]`, with cropped thumbnails, split status chips, hover preview, click-lock, and `↑ Media` jumps (`min-height: 3.45rem` readout).
-- **Negative vs. Positive Polarity Diff Board (`data-ye-polarity-diff="<key>"`):** Compact paired quote-to-proof rows contrasting negative prohibition wording against affirmative rephrasing alongside frame/audio jump buttons.
+- **4-Wardrobe Continuity Arc Matrix (`data-ye-wardrobe-matrix="<key>"`):** Stacked 8-shot horizontal strips comparing interleaved cross-gap jump arcs (`from` → `to`) against linear adjacent pairs and transition `seams[]`, with cropped thumbnails, split status chips, hover preview, and click-to-lock/unlock (`min-height: 3.45rem` readout; no scroll-away Media jumps).
+- **Negative vs. Positive Polarity Diff Board (`data-ye-polarity-diff="<key>"`):** Compact paired quote-to-proof rows contrasting negative prohibition wording against affirmative rephrasing alongside lightbox-zoomable frame proofs.
 - **Subject-Presence Progression Bar (`data-ye-presence-bars="<key>"`):** Stacked `100%` horizontal bars across runs (`Empty scenery | Wide / rear / insert | Readable face`) with hover/click breakdown (`min-height: 2.9rem` readout).
-- **Sampled Color & Brightness Ribbon (`data-ye-color-ribbon="<key>"`):** `20`-swatch mean RGB strip (`0–10s`, sampled every `0.5s`) with a luminance polyline overlay and click-to-jump swatch readouts (`min-height: 1.85rem`).
+- **Mirrored Lighting Adherence Ribbon (`data-ye-color-ribbon="<key>"`):** Symmetric stack aligning each clip's `20×1` `2 fps` filmstrip 1-to-1 with its `20`-swatch mean RGB strip and luminance polyline across a shared `0–10s` center ruler (`min-height: 2rem` readout; click locks comparison column).
 
 ---
 
