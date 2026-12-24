@@ -8217,6 +8217,25 @@ button.ye-audio-cut.is-soft.is-selected {
 }
 .ye-bc-svg [data-bc-sym] {
   transition: opacity 0.16s ease, stroke-width 0.16s ease, filter 0.16s ease;
+  cursor: pointer;
+}
+.ye-bc-svg path[data-bc-sym],
+.ye-bc-svg line[data-bc-sym] {
+  pointer-events: stroke;
+}
+.ye-bc-svg .ye-bc-omega[data-bc-sym],
+.ye-bc-svg .ye-bc-omega-fill[data-bc-sym],
+.ye-bc-svg .ye-bc-corridor[data-bc-sym],
+.ye-bc-svg .ye-bc-corridor-tight[data-bc-sym],
+.ye-bc-svg .ye-bc-target[data-bc-sym],
+.ye-bc-svg .ye-bc-set-a[data-bc-sym],
+.ye-bc-svg .ye-bc-set-b[data-bc-sym],
+.ye-bc-svg .ye-bc-hole[data-bc-sym],
+.ye-bc-svg .ye-bc-hole-sm[data-bc-sym] {
+  pointer-events: all;
+}
+.ye-bc-svg .ye-bc-grid[data-bc-sym] {
+  pointer-events: bounding-box;
 }
 .ye-bc-svg .is-sym-dim {
   opacity: 0.2;

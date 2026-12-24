@@ -799,7 +799,7 @@
       });
       if (!readout) return;
       if (!id) {
-        readout.innerHTML = `<span>Hover or click any symbol (<code>Ω</code>, <code>P₁</code>, <code>P₂</code>, <code>Sₜ</code>, <code>B</code>) to trace how <strong>row 1</strong> maps straight onto <strong>row 2</strong> below, or click any panel to inspect it.</span>`;
+        readout.innerHTML = `<span>Hover directly over any region (<code>Ω</code>, <code>P₁</code>, <code>P₂</code>, <code>Sₜ</code>, <code>B</code>) inside either row — or use the chips above — to trace it live.</span>`;
         return;
       }
       const item = all.find((x) => x.id === id);
@@ -818,9 +818,33 @@
       });
     });
 
+    el.querySelectorAll('[data-bc-sym]').forEach((symEl) => {
+      const k = symEl.dataset.bcSym;
+      symEl.addEventListener('mouseenter', (e) => {
+        if (!lockedSym && !lockedId) {
+          e.stopPropagation();
+          showSym(k);
+        }
+      });
+      symEl.addEventListener('mouseleave', () => {
+        if (!lockedSym && !lockedId) {
+          showSym(null);
+        }
+      });
+      symEl.addEventListener('click', (e) => {
+        e.stopPropagation();
+        lockedId = null;
+        lockedSym = lockedSym === k ? null : k;
+        showSym(lockedSym);
+      });
+    });
+
     el.querySelectorAll('.ye-bc-card').forEach((btn) => {
       const id = btn.dataset.bcId;
-      btn.addEventListener('mouseenter', () => { if (!lockedId && !lockedSym) showPanel(id); });
+      btn.addEventListener('mouseenter', (e) => {
+        if (e.target.closest?.('[data-bc-sym]')) return;
+        if (!lockedId && !lockedSym) showPanel(id);
+      });
       btn.addEventListener('mouseleave', () => { if (!lockedId && !lockedSym) showPanel(null); });
       btn.addEventListener('click', () => {
         lockedSym = null;
