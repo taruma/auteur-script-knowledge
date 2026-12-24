@@ -230,7 +230,7 @@
     "audio": {
       "musicSub": "None",
       "musicBar": "Zero music · 1 authorized line ('Not yet.' in #5) · 0 sighs",
-      "musicNote": "Blind evaluator audio + 50ms envelope (human ear-check queued): exact 'Not yet.' inside #5 (7.80–8.15s, -19.8 dB peak); zero sighs/exhales across all 6 shots.",
+      "musicNote": "Human-confirmed: zero music, zero sighs/exhales; exact 'Not yet.' inside #5 (7.80–8.15s, -19.8 dB speech-band peak).",
       "foleySub": "Diegetic",
       "foleyBar": "Seagulls (#1), arch air, limestone & stair footsteps, sea breeze, choppy hull wash",
       "foleyNote": "Opening seagulls in #1 not explicitly requested; no distinct metallic rail ring in #5."

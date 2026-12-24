@@ -294,7 +294,7 @@
     "audio": {
       "musicSub": "SFX boom",
       "musicBar": "Zero melodic music · 1 line ('It moved.' in #3) · 6.30s metallic boom (#7)",
-      "musicNote": "Blind evaluator audio + band-ratio (human ear-check queued): exact 'It moved.' (3.00–3.30s, -22.0 dB sp); #7 opens with sub-bass metallic hit (-24.3 dB full / 7.6–12.1 dB sub-300 Hz). Zero sighs.",
+      "musicNote": "Human-confirmed: zero melodic music, zero sighs; exact 'It moved.' in #3 (3.00–3.30s, -22.0 dB sp) and deep non-vocal metallic dish boom SFX opening #7 (6.30s).",
       "foleySub": "Diegetic",
       "foleyBar": "Desert wind, corridor echoes, salt-crust steps, hollow steel walkway steps",
       "foleyNote": "#6 is the quietest shot in either clip (-41.1 dB mean)."

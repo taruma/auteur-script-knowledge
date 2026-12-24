@@ -58,7 +58,7 @@ include-in-header:
 | `assets/ye/ye-r4-visuals.js` | Reusable `L₃` continuity, polarity, presence, color-ribbon & boundary-corridor plates (`mountWardrobeMatrix`, `mountPolarityDiff`, `mountPresenceBars`, `mountColorRibbon`, `mountBoundaryCorridor`) |
 | `assets/ye/ye-r5-visuals.js` | `R5` bespoke token-lookup, standalone `[EMOTION]`, unequal-hold stillness & false-color chroma-mask plates (`mountHoldEnergy`, `mountCanaryProof`, `mountEmotionArc`, `mountChromaLeak`) |
 | `assets/ye/ye-r6-visuals.js` | `R6` bespoke mixed-aspect `16:9` vs. `9:16` plates (`mountAspectStage`, `mountR6HoldMotion`, `mountOcclusionStrip`, `mountR6SeedMatrix`, `mountR6SeedDurations`) |
-| `assets/ye/ye-r7-visuals.js` | `R7` bespoke hold-balance, audio-envelope, lip-sync & palette plates (`mountR7HoldBalance`, `mountR7AudioRuler`, `mountR7LipSync`, `mountR7Palette`) |
+| `assets/ye/ye-r7-visuals.js` | `R7` bespoke duration-profile, audio-envelope, lip-sync & thumbnail-palette plates (`mountR7DurationProfile`, `mountR7AudioRuler`, `mountR7LipSync`, `mountR7Palette`) |
 | `assets/ye/ye-init.js` | Deterministic boot entrypoint (`YE.loadRuns()` → mount all 29 selectors in order with nesting guards) |
 
 ---

@@ -1,8 +1,8 @@
-/* You, Everywhere runtime — R7 bespoke plates: 4-way hold balance vs. unheld avg,
+/* You, Everywhere runtime — R7 bespoke plates: all-shot duration uniformity profile,
  * dual full-band vs. speech-band (300–3400 Hz) audio envelope ruler, spoken-hold
- * lip-sync micro-strips, and sampled genre color palette barcodes.
+ * lip-sync micro-strips, and sampled genre color palette barcodes with thumbnails.
  * Requires: ye-core.js (window.YE).
- * Exports: YE.mountR7HoldBalance, YE.mountR7AudioRuler, YE.mountR7LipSync, YE.mountR7Palette.
+ * Exports: YE.mountR7DurationProfile, YE.mountR7AudioRuler, YE.mountR7LipSync, YE.mountR7Palette.
  */
 (() => {
   const YE = (window.YE = window.YE || {});
@@ -16,72 +16,109 @@
   // Map dB [-50 .. -15] onto [0 .. 1]
   const dbNorm = (db) => Math.max(0, Math.min(1, (db + 50) / 35));
 
-  const toneCls = (s) => (s === 'warn' ? 'is-warn' : s === 'note' ? 'is-note' : 'is-good');
+  const bindZoom = (root) => {
+    root.querySelectorAll('[data-zoom]').forEach((el) => {
+      const open = () => YE.openLightbox?.(el.dataset.zoom, el.dataset.cap);
+      el.addEventListener('click', open);
+      el.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter' || ev.key === ' ') {
+          ev.preventDefault();
+          open();
+        }
+      });
+    });
+  };
 
-  // ==== 1. 4-Way Hold Balance Card + Unheld Cut Averages ====
-  function mountR7HoldBalance(mount) {
-    const data = loadAudit(mount.dataset.yeR7HoldBalance || 'R7');
-    if (!data || !Array.isArray(data.holds) || !Array.isArray(data.unheld)) return;
+  // ==== 1. All-Shot Duration Profile & Uniformity Chart (R7a 6 shots vs. R7b 9 shots) ====
+  function mountR7DurationProfile(mount) {
+    const data = loadAudit(mount.dataset.yeR7Durations || 'R7');
+    if (!data || !data.durationProfiles) return;
 
-    const maxH = 2.4;
-    const askPct = (2.0 / maxH) * 100;
+    const buildChart = (key, prof) => {
+      if (!prof || !Array.isArray(prof.shots) || !prof.shots.length) return '';
+      const n = prof.shots.length;
+      const isA = key === 'r7a';
+      const W = isA ? 330 : 450;
+      const H = 178;
+      const pL = 28;
+      const pR = 12;
+      const pT = 24;
+      const pB = 34;
+      const pw = W - pL - pR;
+      const ph = H - pT - pB;
+      const maxD = 2.4;
+      const y = (d) => pT + (1 - Math.min(maxD, d) / maxD) * ph;
 
-    const holdRows = data.holds.map((h) => {
-      const pct = Math.min(100, (h.actual / maxH) * 100);
-      const isSpoken = /spoken/i.test(h.mode);
-      const delta = h.actual - h.ask;
-      const dTxt = Math.abs(delta) < 0.005 ? 'exact' : `${delta > 0 ? '+' : ''}${delta.toFixed(2)}s`;
+      const slotW = pw / n;
+      const barW = Math.min(34, slotW * 0.66);
+
+      const yHold = y(2.0);
+      const yAvg = y(prof.unheldTarget);
+
+      const yTicks = [0, 0.5, 1.0, 1.5, 2.0].map((v) => {
+        const yy = y(v).toFixed(1);
+        return `<line x1="${pL}" y1="${yy}" x2="${pL + pw}" y2="${yy}" class="ye-ar-grid" />` +
+               `<text x="${pL - 5}" y="${(Number(yy) + 3).toFixed(1)}" text-anchor="end" class="ye-ar-tick">${v.toFixed(1)}</text>`;
+      }).join('');
+
+      const bars = prof.shots.map((sh, idx) => {
+        const cx = pL + idx * slotW + slotW / 2;
+        const x0 = cx - barW / 2;
+        const y0 = y(sh.dur);
+        const h = Math.max(2, (pT + ph) - y0);
+        const cls = sh.kind === 'hold-spoken'
+          ? 'is-hold-spoken'
+          : sh.kind === 'hold-silent'
+            ? 'is-hold-silent'
+            : `is-unheld ${isA ? 'is-a' : 'is-b'}`;
+        return `
+          <g>
+            <title>#${sh.n} ${YE.esc(sh.label)} · ${sh.dur.toFixed(2)}s (${sh.frames}f)</title>
+            <rect x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="1.5" class="ye-dur-bar ${cls}" />
+            <text x="${cx.toFixed(1)}" y="${(y0 - 4).toFixed(1)}" text-anchor="middle" class="ye-dur-val">${sh.dur.toFixed(2)}</text>
+            <text x="${cx.toFixed(1)}" y="${(pT + ph + 12).toFixed(1)}" text-anchor="middle" class="ye-dur-sn">#${sh.n}</text>
+            <text x="${cx.toFixed(1)}" y="${(pT + ph + 23).toFixed(1)}" text-anchor="middle" class="ye-dur-sub">${sh.frames}f</text>
+          </g>
+        `;
+      }).join('');
+
       return `
-        <div class="ye-r7-hrow">
-          <div class="ye-r7-hmeta">
-            <span class="ye-r7-hrun">${YE.esc(h.run)} #${h.shot}</span>
-            <span class="ye-r7-hpill ${isSpoken ? 'is-spoken' : 'is-silent'}">${YE.esc(h.order)} · ${isSpoken ? `Spoken ${YE.esc(h.line || '')}` : 'Silent'}</span>
+        <div class="ye-r7-dur-col">
+          <div class="ye-r7-dur-head">
+            <strong>${YE.esc(prof.title)}</strong>
+            <span class="ye-r7-dur-badge">unheld spread ${YE.esc(prof.spread)}</span>
           </div>
-          <div class="ye-r7-htrack">
-            <span class="ye-r7-hask" style="left:${askPct.toFixed(2)}%"></span>
-            <span class="ye-r7-hbar ${toneCls(h.status)} ${isSpoken ? 'is-spoken' : ''}" style="width:${pct.toFixed(2)}%"></span>
-          </div>
-          <div class="ye-r7-hval">
-            <strong>${h.actual.toFixed(2)}s</strong>
-            <span>${h.frames}f · ${dTxt}</span>
-          </div>
-          <div class="ye-r7-hnote">${YE.esc(h.note)}</div>
+          <svg viewBox="0 0 ${W} ${H}" class="ye-r7-dur-svg" role="img" aria-label="${YE.esc(prof.title)} shot durations in seconds">
+            ${yTicks}
+            <line x1="${pL}" y1="${yHold.toFixed(1)}" x2="${pL + pw}" y2="${yHold.toFixed(1)}" class="ye-dur-ref-hold" />
+            <line x1="${pL}" y1="${yAvg.toFixed(1)}" x2="${pL + pw}" y2="${yAvg.toFixed(1)}" class="ye-dur-ref-avg ${isA ? 'is-a' : 'is-b'}" />
+            <text x="${pL + pw - 2}" y="${(yHold - 4).toFixed(1)}" text-anchor="end" class="ye-ar-tick">2.00s hold</text>
+            <text x="${pL + pw - 2}" y="${(yAvg - 3).toFixed(1)}" text-anchor="end" class="ye-ar-tick">${prof.unheldTarget.toFixed(2)}s even</text>
+            ${bars}
+            <line x1="${pL}" y1="${pT + ph}" x2="${pL + pw}" y2="${pT + ph}" class="ye-ar-axis" />
+          </svg>
         </div>
       `;
-    }).join('');
-
-    const maxU = 1.9;
-    const unheldRows = data.unheld.map((u) => {
-      const tPct = (u.target / maxU) * 100;
-      const aPct = Math.min(100, (u.actual / maxU) * 100);
-      return `
-        <div class="ye-r7-urow">
-          <div class="ye-r7-ulabel"><strong>${YE.esc(u.label)}</strong><span>${YE.esc(u.exitNote)}</span></div>
-          <div class="ye-r7-utrack">
-            <span class="ye-r7-utarget" style="left:${tPct.toFixed(2)}%" title="Target avg ${u.target.toFixed(2)}s"></span>
-            <span class="ye-r7-ubar ${u.run === 'R7b' ? 'is-b' : 'is-a'}" style="width:${aPct.toFixed(2)}%"></span>
-          </div>
-          <div class="ye-r7-uval"><strong>${u.actual.toFixed(3).replace(/0$/, '')}s</strong><span>target ${u.target.toFixed(2)}s · ${YE.esc(u.range)}</span></div>
-        </div>
-      `;
-    }).join('');
+    };
 
     mount.innerHTML = `
       <div class="ye-r7-panel">
         <div class="ye-r7-head">
           <div>
-            <div class="ye-r7-kicker">4-way hold balance · named shot numbers in Pacing</div>
-            <div class="ye-r7-sub">Silent vs. spoken holds counterbalanced across early/late slots and 6-shot vs. 9-shot densities. Dashed line = 2.00s ask (48 frames).</div>
+            <div class="ye-r7-kicker">All-shot duration profile · uniform grid inside both densities</div>
+            <div class="ye-r7-sub">Every single cut across R<sub>7a</sub> (6 shots) and R<sub>7b</sub> (9 shots). Unheld shots sit flat within ±1 frame of exact even division (1.50s / 0.86s), and all four 2.0s holds sit within ±1 frame regardless of speech or position.</div>
           </div>
           <div class="ye-r7-legend">
             <span><i class="is-silent"></i>Silent hold</span>
             <span><i class="is-spoken"></i>Spoken hold</span>
-            <span><i class="is-dash"></i>Target ask</span>
+            <span><i class="is-full"></i>Unheld cut</span>
+            <span><i class="is-dash"></i>Target line</span>
           </div>
         </div>
-        <div class="ye-r7-hlist">${holdRows}</div>
-        <div class="ye-r7-udiv">Unheld cut averages vs. arithmetic budget</div>
-        <div class="ye-r7-ulist">${unheldRows}</div>
+        <div class="ye-r7-dur-grid">
+          ${buildChart('r7a', data.durationProfiles.r7a)}
+          ${buildChart('r7b', data.durationProfiles.r7b)}
+        </div>
       </div>
     `;
   }
@@ -105,7 +142,6 @@
       const tx = (t) => pL + (Math.max(0, Math.min(dur, t)) / dur) * pw;
       const ty = (db) => pT + (1 - dbNorm(db)) * ph;
 
-      // Hold shading
       const holdRects = (a.holds || []).map((h) => {
         const x0 = tx(h.start);
         const w = Math.max(1, tx(h.end) - x0);
@@ -114,13 +150,11 @@
                `<text x="${(x0 + w / 2).toFixed(1)}" y="${pT - 6}" text-anchor="middle" class="ye-ar-hlabel ${h.kind === 'spoken' ? 'is-spoken' : ''}">${YE.esc(h.label)}</text>`;
       }).join('');
 
-      // Speech highlight box
       const sp = a.speechWindow;
       const spRect = sp
         ? `<rect x="${tx(sp.start).toFixed(1)}" y="${pT}" width="${Math.max(4, tx(sp.end) - tx(sp.start)).toFixed(1)}" height="${ph}" class="ye-ar-speech-band" />`
         : '';
 
-      // Anomaly highlight box (e.g., #7 metallic boom)
       const anomRects = (a.anomalies || []).map((an) => {
         const x0 = tx(an.start);
         const w = Math.max(5, tx(an.end) - x0);
@@ -128,13 +162,11 @@
                `<text x="${(x0 + w / 2).toFixed(1)}" y="${pT + 11}" text-anchor="middle" class="ye-ar-alabel">${YE.esc(an.label)}</text>`;
       }).join('');
 
-      // Cut lines
       const cutLines = (a.cuts || []).map((ct) => {
         const x = tx(ct).toFixed(1);
         return `<line x1="${x}" y1="${pT}" x2="${x}" y2="${pT + ph}" class="ye-ar-cut" />`;
       }).join('');
 
-      // Full-band path (filled area + stroke) and speech-band stroke
       const bins = a.bins || [];
       const fullPts = bins.map((b) => `${tx(b.t).toFixed(1)},${ty(b.db).toFixed(1)}`).join(' ');
       const fullArea = bins.length
@@ -142,14 +174,12 @@
         : '';
       const spPts = bins.map((b) => `${tx(b.t).toFixed(1)},${ty(b.sp_db).toFixed(1)}`).join(' ');
 
-      // Y ticks
       const yTicks = [-45, -35, -25, -18].map((db) => {
         const y = ty(db).toFixed(1);
         return `<line x1="${pL}" y1="${y}" x2="${pL + pw}" y2="${y}" class="ye-ar-grid" />` +
                `<text x="${pL - 5}" y="${(Number(y) + 3).toFixed(1)}" text-anchor="end" class="ye-ar-tick">${db}</text>`;
       }).join('');
 
-      // X ticks
       const xTicks = [0, 2, 4, 6, 8, 10].map((sec) => {
         const x = tx(sec).toFixed(1);
         return `<text x="${x}" y="${H - 5}" text-anchor="middle" class="ye-ar-tick">${sec}s</text>`;
@@ -198,7 +228,6 @@
       </div>
     `;
 
-    // Interactive hover readout
     mount.querySelectorAll('.ye-r7-ar-block').forEach((blk) => {
       const key = blk.dataset.arKey;
       const a = data.audio[key];
@@ -315,19 +344,10 @@
       </div>
     `;
 
-    mount.querySelectorAll('[data-zoom]').forEach((el) => {
-      const open = () => YE.openLightbox?.(el.dataset.zoom, el.dataset.cap);
-      el.addEventListener('click', open);
-      el.addEventListener('keydown', (ev) => {
-        if (ev.key === 'Enter' || ev.key === ' ') {
-          ev.preventDefault();
-          open();
-        }
-      });
-    });
+    bindZoom(mount);
   }
 
-  // ==== 4. Genre Color Palette Barcode (vs. Mark Reference Portrait Swatches) ====
+  // ==== 4. Genre Color Palette Barcode + Frame Thumbnails (vs. Mark Reference Swatches) ====
   function mountR7Palette(mount) {
     const data = loadAudit(mount.dataset.yeR7Palette || 'R7');
     if (!data || !data.palettes) return;
@@ -340,12 +360,15 @@
       </span>
     `).join('');
 
-    const buildRibbon = (title, sub, shots) => {
+    const buildRibbon = (runLbl, title, sub, shots) => {
       const cols = shots.map((sh) => {
         const blocks = sh.swatches.map((s) =>
           `<div class="ye-pal-seg" style="flex:${Math.max(8, s.pct)} 1 0;background:${YE.esc(s.hex)}" title="#${sh.shot} (${sh.t.toFixed(2)}s) · ${YE.esc(s.hex)} (${s.pct}%)"></div>`
         ).join('');
-        return `<div class="ye-pal-col"><div class="ye-pal-stack">${blocks}</div><span class="ye-pal-sn">#${sh.shot}</span></div>`;
+        const thumb = sh.thumb
+          ? `<img class="ye-pal-thumb" role="button" tabindex="0" src="${YE.esc(sh.thumb)}" alt="${YE.esc(runLbl)} Shot ${sh.shot} thumbnail" data-zoom="${YE.esc(sh.thumb)}" data-cap="${YE.esc(runLbl)} · #${sh.shot} (${sh.t.toFixed(2)}s)" loading="lazy">`
+          : '';
+        return `<div class="ye-pal-col">${thumb}<div class="ye-pal-stack">${blocks}</div><span class="ye-pal-sn">#${sh.shot}</span></div>`;
       }).join('');
       return `
         <div class="ye-pal-row">
@@ -359,21 +382,23 @@
       <div class="ye-r7-panel">
         <div class="ye-r7-head">
           <div>
-            <div class="ye-r7-kicker">Sampled genre color palettes · zero B&amp;W &amp; zero portrait bleed</div>
-            <div class="ye-r7-sub">Four quantized RGB swatches per mid-shot frame, contrasted directly against Mark's studio reference garments. Hover any block for hex.</div>
+            <div class="ye-r7-kicker">Sampled genre color palettes · thumbnails + RGB swatches</div>
+            <div class="ye-r7-sub">Mid-shot frames paired directly above four quantized RGB swatches, contrasted against Mark's excluded studio garments. Hover any block for hex.</div>
           </div>
         </div>
         <div class="ye-pal-mark">
           <span class="ye-pal-mlbl">Excluded portrait baseline:</span>
           ${markRow}
         </div>
-        ${buildRibbon('R7a · Mediterranean Espionage (6 shots)', 'Cobalt · chalk · warm honey limestone · crimson', p.r7a || [])}
-        ${buildRibbon('R7b · Clean Daylight Sci-Fi (9 shots)', 'White salt · concrete · slate-cyan · vermilion', p.r7b || [])}
+        ${buildRibbon('R7a', 'R7a · Mediterranean Espionage (6 shots)', 'Cobalt · chalk · warm honey limestone · crimson', p.r7a || [])}
+        ${buildRibbon('R7b', 'R7b · Clean Daylight Sci-Fi (9 shots)', 'White salt · concrete · slate-cyan · vermilion', p.r7b || [])}
       </div>
     `;
+
+    bindZoom(mount);
   }
 
-  YE.mountR7HoldBalance = mountR7HoldBalance;
+  YE.mountR7DurationProfile = mountR7DurationProfile;
   YE.mountR7AudioRuler = mountR7AudioRuler;
   YE.mountR7LipSync = mountR7LipSync;
   YE.mountR7Palette = mountR7Palette;

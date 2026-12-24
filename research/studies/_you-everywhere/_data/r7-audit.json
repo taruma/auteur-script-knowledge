@@ -1511,7 +1511,8 @@
           "sp_rms": 0.01608,
           "sp_db": -35.9
         }
-      ]
+      ],
+      "humanVerified": true
     },
     "r7b": {
       "label": "R7b · 9 shots (Daylight Sci-Fi)",
@@ -2967,7 +2968,8 @@
           "sp_rms": 0.01316,
           "sp_db": -37.6
         }
-      ]
+      ],
+      "humanVerified": true
     }
   },
   "lipSync": [
@@ -3090,7 +3092,8 @@
             "hex": "#c2cacd",
             "pct": 12
           }
-        ]
+        ],
+        "thumb": "assets/you-everywhere/r7a-t1.jpg"
       },
       {
         "shot": 2,
@@ -3112,7 +3115,8 @@
             "hex": "#bdb6ad",
             "pct": 16
           }
-        ]
+        ],
+        "thumb": "assets/you-everywhere/r7a-t2.jpg"
       },
       {
         "shot": 3,
@@ -3134,7 +3138,8 @@
             "hex": "#3a312c",
             "pct": 20
           }
-        ]
+        ],
+        "thumb": "assets/you-everywhere/r7a-t3.jpg"
       },
       {
         "shot": 4,
@@ -3156,7 +3161,8 @@
             "hex": "#c6beb8",
             "pct": 11
           }
-        ]
+        ],
+        "thumb": "assets/you-everywhere/r7a-t4.jpg"
       },
       {
         "shot": 5,
@@ -3178,7 +3184,8 @@
             "hex": "#8d5e55",
             "pct": 14
           }
-        ]
+        ],
+        "thumb": "assets/you-everywhere/r7a-t5.jpg"
       },
       {
         "shot": 6,
@@ -3200,7 +3207,8 @@
             "hex": "#cfc3bd",
             "pct": 9
           }
-        ]
+        ],
+        "thumb": "assets/you-everywhere/r7a-t6.jpg"
       }
     ],
     "r7b": [
@@ -3224,7 +3232,8 @@
             "hex": "#7b96ab",
             "pct": 20
           }
-        ]
+        ],
+        "thumb": "assets/you-everywhere/r7b-t1.jpg"
       },
       {
         "shot": 2,
@@ -3246,7 +3255,8 @@
             "hex": "#293539",
             "pct": 13
           }
-        ]
+        ],
+        "thumb": "assets/you-everywhere/r7b-t2.jpg"
       },
       {
         "shot": 3,
@@ -3268,7 +3278,8 @@
             "hex": "#495258",
             "pct": 16
           }
-        ]
+        ],
+        "thumb": "assets/you-everywhere/r7b-t3.jpg"
       },
       {
         "shot": 4,
@@ -3290,7 +3301,8 @@
             "hex": "#313236",
             "pct": 4
           }
-        ]
+        ],
+        "thumb": "assets/you-everywhere/r7b-t4.jpg"
       },
       {
         "shot": 5,
@@ -3312,7 +3324,8 @@
             "hex": "#3d4a54",
             "pct": 10
           }
-        ]
+        ],
+        "thumb": "assets/you-everywhere/r7b-t5.jpg"
       },
       {
         "shot": 6,
@@ -3334,7 +3347,8 @@
             "hex": "#babcb9",
             "pct": 14
           }
-        ]
+        ],
+        "thumb": "assets/you-everywhere/r7b-t6.jpg"
       },
       {
         "shot": 7,
@@ -3356,7 +3370,8 @@
             "hex": "#5180a2",
             "pct": 15
           }
-        ]
+        ],
+        "thumb": "assets/you-everywhere/r7b-t7.jpg"
       },
       {
         "shot": 8,
@@ -3378,7 +3393,8 @@
             "hex": "#652b21",
             "pct": 12
           }
-        ]
+        ],
+        "thumb": "assets/you-everywhere/r7b-t8.jpg"
       },
       {
         "shot": 9,
@@ -3400,8 +3416,132 @@
             "hex": "#4c2f2f",
             "pct": 11
           }
-        ]
+        ],
+        "thumb": "assets/you-everywhere/r7b-t9.jpg"
       }
     ]
+  },
+  "durationProfiles": {
+    "r7a": {
+      "title": "R7a · 6 shots (Coastal Espionage)",
+      "unheldTarget": 1.5,
+      "unheldAvg": 1.51,
+      "spread": "±0.04s (±1f)",
+      "shots": [
+        {
+          "n": 1,
+          "dur": 1.54,
+          "frames": 37,
+          "kind": "unheld",
+          "label": "Cliff"
+        },
+        {
+          "n": 2,
+          "dur": 2.0,
+          "frames": 48,
+          "kind": "hold-silent",
+          "label": "Arch"
+        },
+        {
+          "n": 3,
+          "dur": 1.54,
+          "frames": 37,
+          "kind": "unheld",
+          "label": "Market"
+        },
+        {
+          "n": 4,
+          "dur": 1.46,
+          "frames": 35,
+          "kind": "unheld",
+          "label": "Stairs"
+        },
+        {
+          "n": 5,
+          "dur": 2.0,
+          "frames": 48,
+          "kind": "hold-spoken",
+          "label": "Deck"
+        },
+        {
+          "n": 6,
+          "dur": 1.5,
+          "frames": 36,
+          "kind": "unheld",
+          "label": "Pier"
+        }
+      ]
+    },
+    "r7b": {
+      "title": "R7b · 9 shots (Daylight Sci-Fi)",
+      "unheldTarget": 0.857,
+      "unheldAvg": 0.875,
+      "spread": "±0.04s (±1f)",
+      "shots": [
+        {
+          "n": 1,
+          "dur": 0.88,
+          "frames": 21,
+          "kind": "unheld",
+          "label": "Flats"
+        },
+        {
+          "n": 2,
+          "dur": 0.88,
+          "frames": 21,
+          "kind": "unheld",
+          "label": "Breeze"
+        },
+        {
+          "n": 3,
+          "dur": 1.96,
+          "frames": 47,
+          "kind": "hold-spoken",
+          "label": "Deck"
+        },
+        {
+          "n": 4,
+          "dur": 0.88,
+          "frames": 21,
+          "kind": "unheld",
+          "label": "Baffle"
+        },
+        {
+          "n": 5,
+          "dur": 0.83,
+          "frames": 20,
+          "kind": "unheld",
+          "label": "Catwk"
+        },
+        {
+          "n": 6,
+          "dur": 0.88,
+          "frames": 21,
+          "kind": "unheld",
+          "label": "CU"
+        },
+        {
+          "n": 7,
+          "dur": 1.96,
+          "frames": 47,
+          "kind": "hold-silent",
+          "label": "Dish"
+        },
+        {
+          "n": 8,
+          "dur": 0.88,
+          "frames": 21,
+          "kind": "unheld",
+          "label": "Pylons"
+        },
+        {
+          "n": 9,
+          "dur": 0.92,
+          "frames": 22,
+          "kind": "unheld",
+          "label": "Exit"
+        }
+      ]
+    }
   }
 }

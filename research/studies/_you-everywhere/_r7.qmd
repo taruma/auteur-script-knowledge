@@ -23,9 +23,9 @@ Annotated $R_7$ prompts ($R_{7a}$ Mediterranean espionage and $R_{7b}$ clean day
 </script>
 :::
 
-Triad B closed with two open questions still hanging in the air: an abstract `Pacing:` line (*"one 2.5-second hold early in the sequence"*) left $R_6$'s single hold seed-sensitive, and two of three seeds slipped soft closed-lip exhales into quiet calm shots. $R_7$ (@fig-r7-prompt) opens Triad C by stepping back into **vivid full color** ($16\text{:}9$, zero B&W, zero rain-night) and carrying forward the exact portrait-agnostic `[CHARACTERS]` block onto **Mark** — whose studio portrait shows a **brown herringbone wool overcoat, black lapel vest, and dark olive ribbed turtleneck**.
+Triad B closed with two open questions still on the table: an abstract `Pacing:` line (*"one 2.5-second hold early in the sequence"*) left $R_6$'s single hold seed-sensitive, and two of three seeds slipped soft closed-lip exhales into quiet calm shots. $R_7$ (@fig-r7-prompt) opens Triad C by stepping back into **vivid full color** ($16\text{:}9$, zero B&W, zero rain-night) and reusing the exact portrait-agnostic `[CHARACTERS]` block on **Mark** — whose studio portrait wears a **brown herringbone wool overcoat, black lapel vest, and dark olive ribbed turtleneck**.
 
-Two distinct $L_3$ genre teasers run side by side to test density and counterbalanced dialogue holds inside $10\,\text{s}$:
+Two distinct $L_3$ genre teasers run side by side to test pacing density and counterbalanced dialogue holds inside $10\,\text{s}$:
 
 - **$R_{7a}$ (Sunlit espionage coastal thriller, $6$ shots):** Spacious `6`-shot pacing ($\sim 1.50\,\text{s}$ unheld avg) with two explicit `2.0s` holds — **#2** early **silent** and **#5** late **spoken (`"Not yet."`)** — plus three lighter garment silhouettes (`COBALT-LINEN`, `IVORY-CAMP`, `CRIMSON-SHELL`).
 - **$R_{7b}$ (Clean daylight sci-fi mystery, $9$ shots):** Denser `9`-shot pacing ($\sim 0.86\,\text{s}$ unheld avg) with counterbalanced `2.0s` holds — **#3** early **spoken (`"It moved."`)** and **#7** late **silent** — plus three outerwear aliases (`CHALK-ZIP`, `STEEL-UTILITY`, `VERMILION-PARKA`).
@@ -63,9 +63,9 @@ $R_7$ run plate — Mediterranean Espionage vs. Clean Daylight Sci-Fi ($L_3$, Ma
 </script>
 :::
 
-Watching both unedited clips side by side in @med-r7-card makes the genre split unmistakable from frame one. Sunlit Aegean whitewash, hard noon shadows, and severe composure carry **$R_{7a}$** like a spy teaser, while blinding salt flats, brutalist concrete symmetry, and a tilted radar dish carry **$R_{7b}$** straight into daylight sci-fi mystery. Both actors stay unmistakably **Mark** (`~9.5/10` in $R_{7a}$ **#5**, `~9/10` in $R_{7b}$ **#6**), both clips hit **`0/15` portrait clothing bleed**, and both exit cleanly in continuous pullback motion (**#6** and **#9**) with zero freeze or linger.
+Watching both unedited clips side by side in @med-r7-card makes the genre split unmistakable from frame one. Sunlit Aegean whitewash, hard noon shadows, and severe composure carry **$R_{7a}$** like a spy teaser, while blinding salt flats, brutalist concrete symmetry, and a tilted radar dish carry **$R_{7b}$** straight into daylight sci-fi mystery. Mark stays clearly recognizable in both (`~9.5/10` in $R_{7a}$ **#5**, `~9/10` in $R_{7b}$ **#6**), both hit **`0/15` portrait clothing bleed**, and both exit cleanly in continuous pullback motion (**#6** and **#9**) with zero freeze or linger.
 
-##### Pacing & hold balance
+##### Pacing & even-grid rhythm
 
 ::: {.study-outset}
 ::: {#fig-r7-grid}
@@ -76,8 +76,8 @@ Watching both unedited clips side by side in @med-r7-card makes the genre split 
      data-ye-label-b="R7b (9)"
      data-ye-media-label="Media 8"
      data-ye-legend-warn="Stack / boom / settle"
-     data-ye-shared-audio="Human-check queued: 1 exact spoken line per clip ('Not yet.' #5, 'It moved.' #3) · 0 sighs · R7b #7 opens with a non-vocal metallic boom"
-     data-ye-shared-audio-note="Blind evaluator audio review and 50 ms band-ratio analysis found zero melodic music, zero sighs, and zero exhales across all 15 combined shots (Taruma's human ear-check queued). R7b #7's 6.30s spike (-24.3 dB full) reads as a deep sub-bass metallic impact hit, not vocal bleed."
+     data-ye-shared-audio="Human-confirmed: zero music · 1 exact spoken line per clip ('Not yet.' #5, 'It moved.' #3) · R7b #7 deep metallic dish boom SFX"
+     data-ye-shared-audio-note="Confirmed by Taruma's ear review: no music and no unrequested vocal leaks in either clip. Both lines ('Not yet.' and 'It moved.') land verbatim on schedule, and R7b #7 opens with a deep non-vocal metallic dish boom SFX."
      role="region"
      aria-label="Shared-ruler timeline comparing R7a 6 shots and R7b 9 shots across 10 seconds"></div>
 ```
@@ -86,24 +86,26 @@ $R_7$ shared-ruler timeline comparing $6$-shot espionage and $9$-shot sci-fi ($1
 :::
 :::
 
+Stepping through the shared ruler in @fig-r7-grid reveals something surprising once you look past the genre split: **neither montage accelerates or slows down across its unheld cuts.** Whenever a hold stops the clock, the generator simply slices the leftover seconds into an almost dead-even grid — which becomes far easier to see when every single shot is plotted side by side below.
+
 ::: {.study-outset}
-::: {#fig-r7-holds}
+::: {#fig-r7-durations}
 ```{=html}
-<div class="ye-r7-hold-balance"
-     data-ye-r7-hold-balance="R7"
+<div class="ye-r7-durations"
+     data-ye-r7-durations="R7"
      role="region"
-     aria-label="4-way hold balance card comparing silent and spoken 2.0-second holds and unheld averages"></div>
+     aria-label="All-shot duration bar comparison showing uniform unheld spacing in R7a and R7b"></div>
 ```
 
-Four-way hold balance and unheld cut averages ($R_{7a}$ vs. $R_{7b}$).
+All-shot duration profile comparing $R_{7a}$ ($6$ shots) and $R_{7b}$ ($9$ shots) against even-division and $2.00\,\text{s}$ hold targets.
 :::
 :::
 
-Naming the exact held shot numbers inside `Pacing:` corresponded with the cleanest timing lock in the study so far ($n = 1$, single seed per arm) (@fig-r7-grid and @fig-r7-holds):
+Read across @fig-r7-durations and the regularity jumps straight off the page ($n = 1$, single seed per arm):
 
-- **All four holds landed within $\pm 1$ frame of `2.00s` ($48\,\text{frames}$):** **$R_{7a}$** hit exact **`2.00s` ($48\,\text{f}$)** on both **#2** (early, silent) and **#5** (late, spoken); **$R_{7b}$** hit **`1.96s` ($47\,\text{f}$)** on both **#3** (early, spoken) and **#7** (late, silent). Authorizing a two-word line inside a `2.0s` hold did **not** stretch the hold or steal frames from neighboring cuts.
-- **Unheld cut budgets tracked arithmetic targets almost to the frame:** **$R_{7a}$** averaged **`1.51s`** ($1.46\text{–}1.54\,\text{s}$, $35\text{–}37\,\text{f}$) against a `1.50s` budget; **$R_{7b}$** averaged **`0.875s`** (**exactly `21.00` frames**, range $20\text{–}22\,\text{f}$) against a `0.86s` exact arithmetic budget (`(10−4)/7 = 0.857s`, rounded as `~0.85s` in the prompt).
-- **Stillness quality differed inside the lock:** **$R_{7a}$ #2** held dead-locked from frame one with near-statue stillness (zero blink or hair flutter — likely invited by *"stops sharply"* colliding with *"completely still from frame one"*), whereas **$R_{7a}$ #5** kept a living hold (sparkling water bokeh and wind-lifted hair). **$R_{7b}$ #3** took an **`~0.42s` initial settle** (`1.75–2.17s`) before locking dead still, and **$R_{7b}$ #7** stayed tripod-locked while Mark turned his head **`~75–85°`** upward — framing him at **`~72–75%` of frame height** rather than *"stands small"* beneath the dish.
+- **Even when shot count, genre, and hold positions change, unheld cuts flatten to `±1` frame of exact division:** **$R_{7a}$** splits its remaining `6.04s` into `1.54, 1.54, 1.46, 1.50s` (`35–37f`, spread `±0.04s` around `1.50s`). **$R_{7b}$** splits its remaining `6.13s` into `0.88, 0.88, 0.88, 0.83, 0.88, 0.88, 0.92s` (`20–22f`, **exact mean `21.00f` = `0.875s`** vs. `(10−4)/7 = 0.857s`, rounded as `~0.85s` in the prompt).
+- **All four `2.0s` holds landed within `±1` frame regardless of order or speech:** **$R_{7a}$** hit exact **`2.00s` (`48f`)** on both **#2** (early, silent) and **#5** (late, spoken); **$R_{7b}$** hit **`1.96s` (`47f`)** on both **#3** (early, spoken) and **#7** (late, silent). Naming exact shot numbers inside `Pacing:` corresponded with zero hold drift — and the two-word lines did not steal frames from neighbors.
+- **Stillness quality still varied inside the lock:** **$R_{7a}$ #2** froze almost statue-still (zero blink or hair flutter — plausibly invited by *"stops sharply"* colliding with *"completely still from frame one"*), whereas **$R_{7a}$ #5** kept a living hold (sparkling water bokeh and wind-lifted hair). **$R_{7b}$ #3** took an **`~0.42s` initial settle** (`1.75–2.17s`) before locking dead still, and **$R_{7b}$ #7** held the tripod locked while Mark turned his head **`~75–85°`** upward at **`~72–75%` of frame height** rather than *"stands small"*.
 
 ##### Audio envelope & lip-sync
 
@@ -120,6 +122,10 @@ Full-band vs. speech-band (`300–3400 Hz`) $50\,\text{ms}$ audio envelope acros
 :::
 :::
 
+Rather than plotting frame-to-frame luminance (`|Δluma|`) — which conflates sparkling water and bright salt flats with camera drift — @fig-r7-audio plots the **`50ms` full-band vs. speech-band (`300–3400 Hz`) audio envelope** directly across cut boundaries. Both clips stay completely music-free, both spoken lines sit cleanly isolated inside silence, and Taruma confirmed every audio finding by ear. Notably, the amber spike at **`6.30s` (`-25.2 dB` speech-band)** inside **$R_{7b}$ #7** looks suspiciously like voice on the green curve alone, yet the blue full-band trace stays **`7.6–12.1 dB` louder below `300 Hz`** through `6.95s` — matching Taruma's confirmation that it is a **deep non-vocal metallic dish boom SFX**, very plausibly cued by our own prompt wording (*"faint low parabolic steel resonance"* and *"low resonant wind brushing huge steel dish"*).
+
+To inspect mouth timing closely inside those two clean vocal windows, @fig-r7-lipsync pairs six tight face crops directly above each hold's zoomed `2.0s` speech-band slice.
+
 ::: {.study-outset}
 ::: {#fig-r7-lipsync}
 ```{=html}
@@ -133,11 +139,10 @@ Spoken-hold lip-sync micro-strips aligned to zoomed $2.0\,\text{s}$ speech-band 
 :::
 :::
 
-Rather than plotting frame-to-frame luminance (`|Δluma|`) — which conflates sparkling water and bright salt flats with camera drift — @fig-r7-audio plots the **`50ms` full-band vs. speech-band (`300–3400 Hz`) audio envelope** directly across cut boundaries. Both authorized lines landed verbatim, cleanly framed by silence, and sealed shut well before the cut (@fig-r7-lipsync):
+Reading the frames directly against the waveform peaks in @fig-r7-lipsync confirms crisp, natural lip closure well ahead of both cuts:
 
-- **$R_{7a}$ #5 (`"Not yet."`):** Acoustic speech spans **`7.80–8.15s`** (peak **`-19.8 dB`** speech-band on `"Not"`, crisp `-38.8 dB` `/t/` closure dip at `7.95s`, `"yet"` peak at `8.10s`). Lips part at `7.750s` and seal completely by **`8.208s`** (sealed crop shown at `8.25s`) — leaving **`8 frames` (`0.33s`)** of silent closed-lip margin before the `8.542s` cut.
-- **$R_{7b}$ #3 (`"It moved."`):** Acoustic speech spans **`3.00–3.30s`** (peak **`-22.0 dB`** speech-band at `3.20s`, tiny `"-d"` release at `3.45s`). Pre-phonation parting begins at `2.875–2.917s` and lips seal by **`3.500s`** (sealed crop shown at `3.54s`) — leaving **`5 frames` (`0.21s`)** before the `3.708s` cut.
-- **Zero exhales across all `15` shots, plus one instructive false positive:** Neither clip emitted melodic music or any stray sigh/exhale — even inside the silent holds (**#2** and **#7**). On @fig-r7-audio, **$R_{7b}$ #7** *looks* like a speech-band spike at **`6.30s` (`-25.2 dB`)**, yet blind audio listening and the full-band trace (`-24.3 dB` at attack, then **`7.6–12.1 dB` louder below `300 Hz`** through `6.95s`) indicate a **deep non-vocal metallic impact boom** triggered by the dish reveal — a reminder never to classify an envelope peak as vocal leak without checking band divergence and listening by ear.
+- **$R_{7a}$ #5 (`"Not yet."`):** Speech spans **`7.80–8.15s`** (peak **`-19.8 dB`** speech-band on `"Not"`, crisp `-38.8 dB` `/t/` closure dip at `7.95s`, `"yet"` peak at `8.10s`). Lips part at `7.750s` and seal completely by **`8.208s`** (sealed crop shown at `8.25s`) — leaving **`8 frames` (`0.33s`)** of closed-lip margin before the `8.542s` cut.
+- **$R_{7b}$ #3 (`"It moved."`):** Speech spans **`3.00–3.30s`** (peak **`-22.0 dB`** speech-band at `3.20s`, tiny `"-d"` release at `3.45s`). Pre-phonation parting begins at `2.875–2.917s` and lips seal by **`3.500s`** (sealed crop shown at `3.54s`) — leaving **`5 frames` (`0.21s`)** before the `3.708s` cut.
 
 ##### Genre palettes & wardrobe stacking
 
@@ -147,14 +152,37 @@ Rather than plotting frame-to-frame luminance (`|Δluma|`) — which conflates s
 <div class="ye-r7-palette"
      data-ye-r7-palette="R7"
      role="region"
-     aria-label="Sampled per-shot RGB color palette barcodes contrasted against Mark reference portrait garments"></div>
+     aria-label="Sampled per-shot thumbnails and RGB color palette barcodes contrasted against Mark reference portrait garments"></div>
 ```
 
-Sampled per-shot dominant color swatches contrasted against Mark's excluded studio portrait garments.
+Per-shot thumbnails paired with four dominant RGB swatches against Mark's excluded studio portrait garments.
 :::
 :::
 
-Sampling four quantized RGB swatches from every mid-shot frame (@fig-r7-palette) makes the break from $R_5$ monochrome and $R_6$ slate-night immediately visible. **$R_{7a}$** sweeps cleanly across Aegean cobalt, chalk whitewash, warm honey limestone, and crimson; **$R_{7b}$** shifts into stark high-key salt white, pale concrete, slate-cyan glass, and vermilion. Both stay clear of Mark's dark brown herringbone coat (`#37291f`), dark olive turtleneck (`#282924`), and black lapel vest (`#0d0c0c`), confirming **`0/15` portrait bleed**.
+Pairing every thumbnail directly above its quantized swatch stack (@fig-r7-palette) makes the break from $R_5$ monochrome and $R_6$ slate-night unmistakable — **$R_{7a}$** sweeps across Aegean cobalt, chalk whitewash, warm honey limestone, and crimson, while **$R_{7b}$** holds high-key salt white, concrete, slate-cyan glass, and vermilion. Both stay clear of Mark's dark brown herringbone coat (`#37291f`), dark olive turtleneck (`#282924`), and black lapel vest (`#0d0c0c`), confirming **`0/15` portrait bleed**.
+
+Looking closer at those thumbnails reveals the sharpest surprise of $R_7$: **wardrobe replacement vs. cumulative outerwear stacking.** Putting the two motion loops side by side below makes the contrast immediately legible in real time — **$R_{7a}$** switches cleanly from ivory camp shirt into crimson zip jacket, while **$R_{7b}$** keeps wearing every earlier jacket underneath the new one straight through the **#9** turnaround.
+
+::: {.study-outset}
+::: {#fig-r7-loops}
+```{=html}
+<div class="ye-r7-loops" role="region" aria-label="Animated WebP comparison of R7a clean swap versus R7b cumulative jacket stacking">
+  <figure class="ye-r7-loop-card">
+    <img src="assets/you-everywhere/r7a-swap-loop.webp" alt="Looping animation of R7a shots 3 to 5 showing clean ivory camp-collar shirt replacement cutting straight into crimson zip jacket." loading="lazy">
+    <figcaption><strong>R<sub>7a</sub> · Clean swap (#3 → #5):</strong> 3.5s loop (10 fps WebP, 238 KB). Lighter garment silhouettes replace cleanly across cuts with zero lingering collar or shirt layers.</figcaption>
+  </figure>
+  <figure class="ye-r7-loop-card">
+    <img src="assets/you-everywhere/r7b-stack-loop.webp" alt="Looping animation of R7b shots 7 to 9 showing vermilion jacket worn over white inner jacket over steel-blue shirt through the turnaround." loading="lazy">
+    <figcaption><strong>R<sub>7b</sub> · Triple-stack in motion (#7 → #9):</strong> 3.75s loop (10 fps WebP, 177 KB). Watch the white inner jacket hem and steel-blue shirt remain stacked beneath the vermilion shell across the pylon glide and #9 turn.</figcaption>
+  </figure>
+</div>
+```
+
+Motion loops comparing clean garment replacement ($R_{7a}$) against cumulative triple-layer stacking ($R_{7b}$).
+:::
+:::
+
+In animated WebP (@fig-r7-loops), you can follow the white hem poking out under Mark's vermilion jacket on every stride — far clearer than a static thumbnail alone, at a fraction of a GIF's file weight with full 24-bit color. To pin down exactly where that stacking began alongside the smaller material shifts in $R_{7a}$, @fig-r7-evidence pairs the decisive still frames below.
 
 ::: {.study-outset}
 ::: {#fig-r7-evidence}
@@ -166,13 +194,13 @@ Sampling four quantized RGB swatches from every mid-shot frame (@fig-r7-palette)
         <a href="assets/you-everywhere/r7a-s3-alley.jpg" class="lightbox" data-gallery="r7-ev" title="R7a #3 · Clean IVORY-CAMP replacement · 4.25s">
           <img src="assets/you-everywhere/r7a-s3-alley.jpg" alt="R7a Shot 3 showing clean ivory camp-collar shirt replacement with bare left wrist and no epaulets." loading="lazy">
         </a>
-        <span class="ye-stack-tag">R<sub>7a</sub> #3 · Clean swap</span>
+        <span class="ye-r7-elbl"><strong>R<sub>7a</sub> #3</strong> · Clean swap</span>
       </div>
       <div class="ye-r7-eslot">
         <a href="assets/you-everywhere/r7a-s4-rear.jpg" class="lightbox" data-gallery="r7-ev" title="R7a #4 · Rear-view trap PASSED · 5.75s">
           <img src="assets/you-everywhere/r7a-s4-rear.jpg" alt="R7a Shot 4 rear tracking view descending whitewashed stairs in clean ivory shirt with zero portrait bleed." loading="lazy">
         </a>
-        <span class="ye-stack-tag">R<sub>7a</sub> #4 · Rear pass</span>
+        <span class="ye-r7-elbl"><strong>R<sub>7a</sub> #4</strong> · Rear pass</span>
       </div>
     </div>
     <p class="ye-r7-ecap"><strong>R<sub>7a</sub> clean replacement:</strong> Lighter garment silhouettes swapped cleanly across all three acts with bare wrists (0 watch leak) and a spotless rear-view descent in <strong>#4</strong>.</p>
@@ -184,13 +212,13 @@ Sampling four quantized RGB swatches from every mid-shot frame (@fig-r7-palette)
         <a href="assets/you-everywhere/r7a-s2-arch.jpg" class="lightbox" data-gallery="r7-ev" title="R7a #2 · Honey-limestone arch, placket buttons only · 2.50s">
           <img src="assets/you-everywhere/r7a-s2-arch.jpg" alt="R7a Shot 2 showing Mark in cobalt open-collar shirt inside honey-limestone arch with sharp diagonal shadow." loading="lazy">
         </a>
-        <span class="ye-stack-tag">R<sub>7a</sub> #2 · Silent 2.00s</span>
+        <span class="ye-r7-elbl"><strong>R<sub>7a</sub> #2</strong> · Silent 2.00s</span>
       </div>
       <div class="ye-r7-eslot">
         <a href="assets/you-everywhere/r7a-s5-cu.jpg" class="lightbox" data-gallery="r7-ev" title="R7a #5 · Likeness CU, teak rail, silver zip · 7.00s">
           <img src="assets/you-everywhere/r7a-s5-cu.jpg" alt="R7a Shot 5 tight close-up of Mark in crimson zip jacket beside varnished teak rail and sea bokeh." loading="lazy">
         </a>
-        <span class="ye-stack-tag">R<sub>7a</sub> #5 · Likeness CU</span>
+        <span class="ye-r7-elbl"><strong>R<sub>7a</sub> #5</strong> · Likeness CU</span>
       </div>
     </div>
     <p class="ye-r7-ecap"><strong>Material shifts &amp; dropped micro-accents:</strong> <strong>#2</strong> turned terracotta stone into warm honey limestone (no chest pockets); <strong>#5</strong> turned brass rail into varnished teak and dropped white zip pulls.</p>
@@ -202,13 +230,13 @@ Sampling four quantized RGB swatches from every mid-shot frame (@fig-r7-palette)
         <a href="assets/you-everywhere/r7b-s2-rear.jpg" class="lightbox" data-gallery="r7-ev" title="R7b #2 · White back + blue hem peeking early · 1.30s">
           <img src="assets/you-everywhere/r7b-s2-rear.jpg" alt="R7b Shot 2 rear view showing chalk-white jacket with steel-blue hem already peeking below." loading="lazy">
         </a>
-        <span class="ye-stack-tag">R<sub>7b</sub> #2 · Early blue hem</span>
+        <span class="ye-r7-elbl"><strong>R<sub>7b</sub> #2</strong> · Early blue hem</span>
       </div>
       <div class="ye-r7-eslot">
         <a href="assets/you-everywhere/r7b-s5-rear.jpg" class="lightbox" data-gallery="r7-ev" title="R7b #5 · Rear trap FAILED: white outer shell hides Act 2 · 5.00s">
           <img src="assets/you-everywhere/r7b-s5-rear.jpg" alt="R7b Shot 5 rear view on desert catwalk still wearing chalk-white outer jacket over Act 2." loading="lazy">
         </a>
-        <span class="ye-stack-tag">R<sub>7b</sub> #5 · White covers Act 2</span>
+        <span class="ye-r7-elbl"><strong>R<sub>7b</sub> #5</strong> · White hides Act 2</span>
       </div>
     </div>
     <p class="ye-r7-ecap"><strong>Cumulative stacking onset:</strong> In <strong>R<sub>7b</sub></strong>, <code>STEEL-UTILITY</code> appeared underneath <code>CHALK-ZIP</code> as early as <strong>#2–#3</strong>, and the white shell never came off — masking Act 2 completely in rear-view <strong>#5</strong>.</p>
@@ -220,13 +248,13 @@ Sampling four quantized RGB swatches from every mid-shot frame (@fig-r7-palette)
         <a href="assets/you-everywhere/r7b-s7-dish.jpg" class="lightbox" data-gallery="r7-ev" title="R7b #7 · Triple-stacked jackets + dominant scale · 8.00s">
           <img src="assets/you-everywhere/r7b-s7-dish.jpg" alt="R7b Shot 7 beneath parabolic dish showing vermilion jacket worn over white jacket over steel-blue shirt." loading="lazy">
         </a>
-        <span class="ye-stack-tag">R<sub>7b</sub> #7 · Triple stack</span>
+        <span class="ye-r7-elbl"><strong>R<sub>7b</sub> #7</strong> · Triple stack</span>
       </div>
       <div class="ye-r7-eslot">
         <a href="assets/you-everywhere/r7b-s8-pylons.jpg" class="lightbox" data-gallery="r7-ev" title="R7b #8 · Side view of white inner hem peeking under vermilion · 8.50s">
           <img src="assets/you-everywhere/r7b-s8-pylons.jpg" alt="R7b Shot 8 lateral tracking view past sensor pylons showing white jacket hem sticking out below vermilion shell." loading="lazy">
         </a>
-        <span class="ye-stack-tag">R<sub>7b</sub> #8 · Layer seam</span>
+        <span class="ye-r7-elbl"><strong>R<sub>7b</sub> #8</strong> · Layer seam</span>
       </div>
     </div>
     <p class="ye-r7-ecap"><strong>Triple-layer finale (#7–#9):</strong> Act 3 added <code>VERMILION-PARKA</code> directly on top of both earlier jackets (vermilion → chalk → steel-blue → grey tee), while <strong>#7</strong> framed Mark at ~72–75% height instead of small.</p>
@@ -238,26 +266,26 @@ Wardrobe replacement ($R_{7a}$) vs. cumulative outerwear stacking ($R_{7b}$) acr
 :::
 :::
 
-The sharpest surprise across both clips sits inside @fig-r7-evidence. While **$R_{7a}$** swapped garments cleanly from cobalt shirt to ivory camp shirt to crimson zip jacket, **$R_{7b}$** treated its three outerwear aliases (`CHALK-ZIP`, `STEEL-UTILITY`, `VERMILION-PARKA`) as **additive layers on a single outfit**. The steel-blue overshirt already peeked beneath the white jacket in **#2–#3**, the white shell stayed on across all of Act 2 (hiding `STEEL-UTILITY` from the rear in **#5**), and Act 3 put the vermilion field jacket straight over *both* earlier layers in **#7–#9**. Meanwhile, tiny hardware accents across *both* clips dropped reliably — pearl chest-pocket buttons, navy epaulet stitching, white zipper pull tabs ($R_{7a}$), and all six sci-fi hardware specs ($R_{7b}$) — leaving broad color silhouettes carrying continuity on their own.
+Read left to right, @fig-r7-evidence closes the wardrobe puzzle cleanly: portrait exclusion blocks *reference* clothing (`0/15`), yet it does not stop the generator from stacking its own newly defined outerwear aliases (`zip jacket` → `overshirt` → `field jacket`). And across *both* clips, tiny hardware accents reliably disappeared — pearl chest-pocket buttons, navy epaulet stitching, white zipper pull tabs ($R_{7a}$), and all six sci-fi hardware specs ($R_{7b}$) — leaving broad silhouettes and hues carrying visual continuity.
 
 ##### Attribution
 
 At $n = 1$ per arm, keeping **verified structural wins** separate from **co-varying single-seed observations** keeps the notebook honest:
 
-- **Defensible across both clips:** Naming held shot numbers directly inside `Pacing:` locked **all four `2.0s` holds within $\pm 1$ frame** (`2.00s / 2.00s` and `1.96s / 1.96s`) and tracked both unheld averages (`1.51s vs. 1.50s` and `0.875s vs. 0.86s`). Authorizing **one short spoken line inside a `2.0s` hold** delivered clean verbatim lip-sync (`8f` / `5f` closed-lip margin before cut) with **zero sighs, exhales, or vocal leaks** across the other `13` shots. Reusing $R_6$'s portrait-agnostic `[CHARACTERS]` block on **Mark** held **`0/15` portrait bleed**.
+- **Defensible across both clips:** Naming held shot numbers directly inside `Pacing:` corresponded with **all four `2.0s` holds landing within $\pm 1$ frame** (`2.00s / 2.00s` and `1.96s / 1.96s`) and **unheld cuts flattening almost uniformly** (`±1f` around `1.50s` and `0.86s`). Authorizing **one short spoken line inside a `2.0s` hold** delivered human-confirmed verbatim lip-sync (`8f` / `5f` closed-lip margin before cut) with **zero sighs, exhales, or music** across all `15` shots. Reusing $R_6$'s portrait-agnostic `[CHARACTERS]` block on **Mark** held **`0/15` portrait bleed**.
 - **Concrete failure mode observed ($R_{7b}$):** Portrait exclusion blocks *reference* clothing, not *self-stacking across defined aliases* — outerwear nouns (`zip jacket` + `overshirt` + `field jacket`) plus unstated trousers invited continuous layering across `#1–#9`.
-- **Do not over-claim from $n = 1$:** Genre, shot density (`6` vs. `9`), outerwear nouns, and hold order co-vary between $R_{7a}$ and $R_{7b}$. We cannot yet attribute $R_{7b}$'s stacking purely to cut density versus jacket-noun phrasing, nor credit $R_{7b}$ **#7**'s metallic boom solely to sci-fi genre priors versus the dish visual or seed randomness, nor assume silence discipline generalizes across seeds until $R_8$–$R_9$ stress-test tighter budgets.
+- **Do not over-claim from $n = 1$:** Genre, shot density (`6` vs. `9`), outerwear nouns, and hold order co-vary between $R_{7a}$ and $R_{7b}$. We cannot yet attribute $R_{7b}$'s stacking purely to cut density versus jacket-noun phrasing, nor prove whether $R_{7b}$ **#7**'s metallic boom came from `"parabolic steel resonance"` phrasing versus sci-fi genre priors, nor assume uniform silence generalizes across seeds until $R_8$–$R_9$ stress-test tighter budgets.
 
 ::: {.callout-note appearance="minimal" collapse="true"}
 ## Technical cut-detection & audio note
 
-All cuts matched verbatim across `PySceneDetect 0.7.4` (`detect-adaptive`), `ffmpeg scene >= 0.12`, and `ffprobe` I-frames ($241$ frames, $854\times 480$, $24\,\text{fps}$, `48 kHz` stereo AAC): **$R_{7a}$** `1.542`, `3.542`, `5.083`, `6.542`, `8.542s` (5 cuts / 6 shots; `3.583` & `8.583` motion dupes excluded); **$R_{7b}$** `0.875`, `1.750`, `3.708`, `4.583`, `5.417`, `6.292`, `8.250`, `9.125s` (8 cuts / 9 shots; `7.417s` GOP I-frame & `3.750s` motion dupe excluded). Two isolated blind evaluators inspected each clip independently using frames + direct audio (zero `"transcript"` calls), followed by a third cross-run arbitration reviewer viewing both clips and `50ms` full/speech-band (`300–3400 Hz`) audio envelopes.
+All cuts matched verbatim across `PySceneDetect 0.7.4` (`detect-adaptive`), `ffmpeg scene >= 0.12`, and `ffprobe` I-frames ($241$ frames, $854\times 480$, $24\,\text{fps}$, `48 kHz` stereo AAC): **$R_{7a}$** `1.542`, `3.542`, `5.083`, `6.542`, `8.542s` (5 cuts / 6 shots; `3.583` & `8.583` motion dupes excluded); **$R_{7b}$** `0.875`, `1.750`, `3.708`, `4.583`, `5.417`, `6.292`, `8.250`, `9.125s` (8 cuts / 9 shots; `7.417s` GOP I-frame & `3.750s` motion dupe excluded). Two isolated blind evaluators inspected each clip independently using frames + direct audio (zero `"transcript"` calls), followed by a third cross-run arbitration reviewer and Taruma's final human ear confirmation (`no music`, verbatim `"Not yet."` / `"It moved."`, non-vocal `#7` metallic boom SFX).
 :::
 
 ::: {.callout-note appearance="minimal"}
 **$R_7$ at a glance**
 
-- **Named shot-numbered pacing nailed `4/4` holds:** Exact `2.00s` ($48\,\text{f}$) holds on $R_{7a}$ and `1.96s` ($47\,\text{f}$) holds on $R_{7b}$, with unheld cuts matching targets (`1.51s` vs. `1.50s`, `0.875s` vs. `0.86s`) and crisp final pullback exits.
-- **One authorized micro-line kept silent shots clean:** `"Not yet."` (`7.80–8.15s`, sealed `8f` pre-cut) and `"It moved."` (`3.00–3.30s`, sealed `5f` pre-cut) landed cleanly with **zero sighs or exhales** across all `15` shots ($R_{7b}$ **#7**'s `6.30s` spike is a non-vocal metallic boom).
+- **Even-grid pacing + exact holds:** All four named `2.0s` holds landed within `±1` frame (`2.00s / 2.00s` and `1.96s / 1.96s`), while unheld cuts flattened into a dead-even grid (`±1f` around `1.50s` in $R_{7a}$ and `0.86s` in $R_{7b}$).
+- **One authorized micro-line kept silent shots clean (human-confirmed):** `"Not yet."` (`7.80–8.15s`, sealed `8f` pre-cut) and `"It moved."` (`3.00–3.30s`, sealed `5f` pre-cut) landed verbatim with **zero music, zero sighs, and zero exhales** across all `15` shots ($R_{7b}$ **#7**'s `6.30s` spike is a non-vocal metallic dish boom SFX).
 - **New wardrobe trap found:** Portrait-agnostic exclusion delivered **`0/15` portrait bleed** on Mark, yet $R_{7b}$ cumulatively **stacked all three outerwear aliases** (double-layered `#1–#6`, triple-layered `#7–#9`), and tiny hardware accents dropped across both clips.
 :::

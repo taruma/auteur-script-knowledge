@@ -113,8 +113,8 @@
     YE.mountR6SeedDurations?.(mount);
   });
 
-  document.querySelectorAll('[data-ye-r7-hold-balance]').forEach((mount) => {
-    YE.mountR7HoldBalance?.(mount);
+  document.querySelectorAll('[data-ye-r7-durations]').forEach((mount) => {
+    YE.mountR7DurationProfile?.(mount);
   });
 
   document.querySelectorAll('[data-ye-r7-audio-ruler]').forEach((mount) => {
