@@ -1,7 +1,7 @@
 {
   "holdEnergy": {
-    "title": "Unequal holds — length vs. stillness",
-    "subtitle": "Shot durations vs. 1.5s, 3.0s & 1.38s targets, paired with intra-shot motion energy.",
+    "title": "Unequal holds — length vs. camera lock",
+    "subtitle": "Shot durations vs. 1.5s, 3.0s & 1.38s targets, paired with intra-shot motion (mixes asked-for action + camera drift).",
     "duration": 10.04,
     "residualAvg": 1.375,
     "shotsA": [
@@ -25,7 +25,7 @@
         "target": 1.5,
         "role": "hold",
         "motion": "Mild forward push-in (-9 px)",
-        "stillNote": "Exact 1.50s length, yet head turn + push-in keep motion curve elevated."
+        "stillNote": "Exact 1.50s length; head turn & wind were requested, while a mild forward push-in drifted past 'locked-off steady camera'."
       },
       {
         "n": 3,
@@ -93,7 +93,7 @@
         "target": 1.5,
         "role": "hold",
         "motion": "Mild parallax drift on archway",
-        "stillNote": "Exact 1.50s length, yet camera drift + 180° head turn keep energy lifted."
+        "stillNote": "Exact 1.50s length; 180° turn was requested, while subtle archway parallax drifted past 'locked-off steady camera'."
       },
       {
         "n": 3,
@@ -628,7 +628,7 @@
     "ratioB": "1.97×",
     "meanA": "1.39s",
     "meanB": "1.40s",
-    "summaryHTML": "<strong>Duration ≠ stillness:</strong> both clips hit Hold <strong>#2</strong> at exact <strong>1.50s</strong> and Hold <strong>#5</strong> at <strong>3.00s / 2.96s</strong> (2.00× / 1.97×), solving (10s − 4.5s) ÷ 4 = 1.38s average. Yet the motion curve exposes a clean split: <strong>#2</strong> kept drifting/turning inside both clips, while <strong>#5</strong> flattened into genuine locked-off stillness."
+    "summaryHTML": "<strong>Duration ≠ camera lock:</strong> both clips hit Hold <strong>#2</strong> at exact <strong>1.50s</strong> and Hold <strong>#5</strong> at <strong>3.00s / 2.96s</strong> (2.00× / 1.97×), solving (10s − 4.5s) ÷ 4 = 1.38s average. Because #2 asked Ruby to turn her head, the motion curve blends requested action with mild unasked-for camera drift — whereas <strong>#5</strong> held sky, horizon, and railing dead-locked."
   },
   "canaryProof": {
     "title": "Canary lookup microscope",

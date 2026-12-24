@@ -2,7 +2,7 @@
 
 $R_4$ left two sharp open questions on the table. First, repeating outfit words across bullets only invites *similar* re-interpretations rather than guaranteed memory — which is why Auteur Script relies on [token mapping](../../craft/workflows/token-mapping.qmd). Second, stripping color away inside a strict **black-and-white** world removes hue separation completely, testing whether silhouettes, trims, and garments stay crisp on their own.
 
-$R_5$ puts both questions inside one stark desert lighthouse montage starring **Ruby** (who wears a chunky ribbed mustard-gold knit pullover sweater with fiery ginger hair in her studio portrait). To keep every cut focused on **Ruby**, we drop from eight shots to six, rotate **three non-knit outfits in two-shot linear pairs**, and introduce **unequal non-finale holds**: `#2` at $1.5\,\text{s}$ and `#5` at $3.0\,\text{s}$ ($2\text{:}1$). Three deliberate stress tests sit inside the exact same six bullets: **#1** extreme distant scale across dunes, **#3** a **rear-view literalism trap** (front-only oversized white collar and white round lapel buttons must not paint onto her back), and **#4** a close-up through curved **Fresnel glass rings**.
+$R_5$ puts both questions inside one stark desert lighthouse montage starring **Ruby** (who wears a chunky ribbed mustard-gold knit pullover sweater with fiery ginger hair in her studio portrait). To keep every cut focused on **Ruby**, we drop from eight shots to six, rotate **three non-knit outfits in two-shot linear pairs**, and introduce **unequal non-finale holds**: **#2** at $1.5\,\text{s}$ and **#5** at $3.0\,\text{s}$ ($2\text{:}1$). Three deliberate stress tests sit inside the exact same six bullets: **#1** extreme distant scale across dunes, **#3** a **rear-view literalism trap** (front-only oversized white collar and white round lapel buttons must not paint onto her back), and **#4** a close-up through curved **Fresnel glass rings**.
 
 Two distinct $L_3$ prompts run side by side — and it is worth flagging up front that **two variables move together**, so every reading below stays strictly observational ($n = 1$):
 
@@ -46,7 +46,7 @@ Annotated $R_5$ prompts ($R_{5a}$ and $R_{5b}$).
      data-ye-pair-sub="2 distinct L3 prompts · B&W desert lighthouse · Ruby · 16:9 · 10.04s"
      data-ye-label-a="Opt A"
      data-ye-label-b="Opt B"
-     data-ye-note-a="Aliases · 0.00% color leak · Y-back hit · pole wipe #6"
+     data-ye-note-a="Aliases · ~0.00% color leak · Y-back hit · pole wipe #6"
      data-ye-note-b="Group + [EMOTION] · 5/6 mood beats · ginger hair leak · bloom #4"
      data-ye-separate-prompts="true"
      data-ye-default-tab="compare"></div>
@@ -63,7 +63,7 @@ $R_5$ run plate — Desert Lighthouse ($L_3$, Ruby, $10\,\text{s}$).
 </script>
 :::
 
-##### Unequal holds & stillness
+##### Unequal holds & camera lock
 
 Stacked on one shared $0\text{–}10\,\text{s}$ ruler (@fig-r5-grid), both clips hit all $6/6$ shots in exact order with **zero** missed cuts across all three automated detectors.
 
@@ -86,10 +86,6 @@ $R_5$ shared-ruler timeline ($10\,\text{s}$).
 :::
 :::
 
-Extending $R_4$'s equal-hold rule ($2\,\text{s} / 2\,\text{s}$), @fig-r5-hold-energy pairs each shot's exact duration against its **intra-shot motion energy** (frame-to-frame luminance change with hard-cut pairs excluded). Both prompts solved $(10\,\text{s} - 4.5\,\text{s holds}) \div 4 = 1.38\,\text{s}$ per unheld cut — averaging $1.39\,\text{s}$ in $R_{5a}$ and $1.40\,\text{s}$ in $R_{5b}$ — while hitting the **$2\text{:}1$ asymmetric hold ratio** almost to the single frame ($1.50\,\text{s} / 3.00\,\text{s}$ = **$2.00\times$** in $R_{5a}$; $1.50\,\text{s} / 2.96\,\text{s}$ = **$1.97\times$** in $R_{5b}$).
-
-More revealing is the lower curve: **exact duration does not guarantee stillness.** On **#2** ($1.5\,\text{s}$ hold), both clips keep drifting subtly (a mild forward push-in in $R_{5a}$, soft parallax drift in $R_{5b}$) while **Ruby** completes her head turn. Only on **#5** ($3.0\,\text{s}$ hold) does the curve drop into a genuine locked-off hold — dead-locked sky, horizon, and iron railing in both clips as wind whips her hair (lowest overall floor in $R_{5b}$, and flattest among close/medium shots in $R_{5a}$, below only the distant wide dune shot **#1**).
-
 ::: {.study-outset}
 ::: {#fig-r5-hold-energy}
 ```{=html}
@@ -107,16 +103,13 @@ Hold duration vs. motion energy ($R_{5a}$ vs. $R_{5b}$).
 </script>
 :::
 
+Extending $R_4$'s equal-hold rule ($2\,\text{s} / 2\,\text{s}$), @fig-r5-hold-energy pairs each shot's exact length against its **intra-shot motion energy** (frame-to-frame luminance change with hard-cut pairs excluded). Both prompts solved $(10\,\text{s} - 4.5\,\text{s holds}) \div 4 = 1.38\,\text{s}$ per unheld cut — averaging $1.39\,\text{s}$ in $R_{5a}$ and $1.40\,\text{s}$ in $R_{5b}$ — while hitting the **$2\text{:}1$ asymmetric hold ratio** almost to the single frame ($1.50\,\text{s} / 3.00\,\text{s}$ = **$2.00\times$** in $R_{5a}$; $1.50\,\text{s} / 2.96\,\text{s}$ = **$1.97\times$** in $R_{5b}$).
+
+One fair distinction matters on the lower curve: **`#2` never asked Ruby to stand frozen.** Our prompt explicitly asked her to *"pause and turn her head smoothly toward the frame while wind lifts her hair"* — only the **camera** was marked *"locked-off steady."* So the elevated curve on **#2** blends **requested subject motion** with **mild unasked-for camera drift** (a gentle forward push-in in $R_{5a}$, slight archway parallax in $R_{5b}$). On **#5** ($3.0\,\text{s}$ hold), by contrast, **sky, horizon, and iron railing locked dead-still** in both clips as wind moved her hair (lowest overall floor in $R_{5b}$, and flattest among close/medium shots in $R_{5a}$, just behind the tiny-scale wide dune shot **#1**).
+
 ##### Hidden alias lookup
 
-With semantic aliases like `WHITE-TRENCH`, `BLACK-SUIT`, or `STRIPED-SHIRT`, seeing a generic white coat or striped top proves nothing — the model could just be guessing from the alias word itself. That is why every outfit hid **canary details omitted from its token name**. Click through @fig-r5-canary (and flip between **Tight crop** and **Full frame**) to inspect all four checks directly:
-
-- **`WHITE-TRENCH` (`#1→#2`):** Both runs rendered the popped collar and continuous diagonal strap — **R→L glossy leather** in $R_{5a}$ and **L→R matte webbing** in $R_{5b}$ — holding the exact same shoulder side across the cut from extreme wide distance (**#1**) into close-up (**#2**).
-- **Rear-view trap (#3):** Neither run pasted the front-only white collar or round lapel buttons onto **Ruby**'s back. $R_{5a}$ stayed cleanly blank with three muted dark cuff buttons, while $R_{5b}$'s deeper late torso twist (`4.55s`) rotated **front-edge** blazer buttons and white cuff buttons legitimately into view.
-- **`BLACK-SUIT` front (#4):** Both rendered the oversized white pointed collar — and **both drifted on *"twin flat white round lapel buttons."*** $R_{5a}$ scattered three outer blazer buttons plus one inner shirt button over a mid-gray shirt, while $R_{5b}$ buttoned the collar up and collapsed three large white 4-hole buttons straight down the center dark shirt placket.
-- **`STRIPED-SHIRT` (#5):** The sharpest proof of true lookup sits in $R_{5a}$ at `6.05s`: **a textbook rear Y-back leather suspender junction and inverted-Y lower fork** — details never named inside `STRIPED-SHIRT` at all. In $R_{5b}$, facing three-quarters forward hid the rear junction (leaving Y-back construction *Ambiguous*).
-
-And across all twelve shots combined ($6$ + $6$), **Ruby**'s chunky ribbed mustard sweater bled through **$0/12$ times**.
+With semantic aliases like `WHITE-TRENCH`, `BLACK-SUIT`, or `STRIPED-SHIRT`, seeing a generic white coat or striped top proves nothing — the model could just be guessing from the alias word itself. That is why every outfit hid **canary details omitted from its token name** (@fig-r5-canary).
 
 ::: {.study-outset}
 ::: {#fig-r5-canary}
@@ -131,12 +124,18 @@ Canary lookup microscope ($R_{5a}$ vs. $R_{5b}$).
 :::
 :::
 
+- **`WHITE-TRENCH` (`#1→#2`):** Both runs rendered the popped collar and continuous diagonal strap — **R→L glossy leather** in $R_{5a}$ and **L→R matte webbing** in $R_{5b}$ — holding the exact same shoulder side across the cut from extreme wide distance (**#1**) into close-up (**#2**).
+- **Rear-view trap (#3):** Neither run pasted the front-only white collar or round lapel buttons onto **Ruby**'s back. $R_{5a}$ stayed cleanly blank with three muted dark cuff buttons, while $R_{5b}$'s deeper late torso twist (`4.55s`) rotated **front-edge** blazer buttons and white cuff buttons legitimately into view.
+- **`BLACK-SUIT` front (#4):** Both rendered the oversized white pointed collar — and **both drifted on *"twin flat white round lapel buttons."*** $R_{5a}$ scattered three outer blazer buttons plus one inner shirt button over a mid-gray shirt, while $R_{5b}$ buttoned the collar up and collapsed three large white 4-hole buttons straight down the center dark shirt placket.
+- **`STRIPED-SHIRT` (#5):** The sharpest proof of true lookup sits in $R_{5a}$ at `6.05s`: **a textbook rear Y-back leather suspender junction and inverted-Y lower fork** — details never named inside `STRIPED-SHIRT` at all. In $R_{5b}$, facing three-quarters forward hid the rear junction (leaving Y-back construction *Ambiguous*).
+
+Across all twelve shots combined ($6$ + $6$), **Ruby**'s chunky ribbed mustard sweater bled through **$0/12$ times**.
+
+Still, **human readability favors aliases over grouping.** Even though the generator kept all three two-shot pairs intact under `Group —`, reading bulky `Group — Crisp bright-white structured cotton trench coat...` headers above shot pairs feels awkward on the page. Writing concise inline bindings — `Subject wearing WHITE-TRENCH` or `Subject in WHITE-TRENCH` — carries the exact same intent in far cleaner prose for the human director.
+
 ##### Standalone `[EMOTION]`
 
-Unlike $R_4$ — which embedded explicit `Expression:` cues inside every single shot bullet — **$R_{5b}$ placed one bare emotion chain at the top of the prompt** and stripped every affect word out of the six shots. Placed side by side with $R_{5a}$'s undirected baseline (@fig-r5-emotion), the difference reads almost immediately:
-
-- **Without `[EMOTION]` ($R_{5a}$):** Every readable face stays cool, calm, poised, and deadpan — even slightly guarded at the doorway (**#2**), closing her eyes as she turns back in (`2.95s`).
-- **With standalone `[EMOTION]` ($R_{5b}$):** **Four unmistakable facial shifts** (**#2** wry half-smile, **#4** wide-eyed upward wonder, **#5** serene pleased slight smile, **#6** cheeky upturned smirk) plus **one subtle posture shift** (**#3** reaching eagerly higher with a deeper twist) trace the top-level chain in exact left-to-right order (**#1** sits too far away to judge).
+Unlike $R_4$ — which embedded explicit `Expression:` cues inside every single shot bullet — **$R_{5b}$ placed one bare emotion chain at the top of the prompt** and stripped every affect word out of the six shots (@fig-r5-emotion).
 
 ::: {.study-outset}
 ::: {#fig-r5-emotion}
@@ -151,11 +150,12 @@ Six-beat `[EMOTION]` comparison (**Ruby**).
 :::
 :::
 
+- **Without `[EMOTION]` ($R_{5a}$):** Every readable face stays almost expressionless — calm, poised, restrained, and neutral (**#2** guarded with eyes closing on turn-away; **#4**, **#5**, and **#6** flat neutral). Even with a vivid desert lighthouse premise inside `[INTENT]`, **the model did not infer a lively emotional arc on its own.**
+- **With standalone `[EMOTION]` ($R_{5b}$):** **Four unmistakable facial shifts** (**#2** wry half-smile, **#4** wide-eyed upward wonder, **#5** serene pleased slight smile, **#6** cheeky upturned smirk) plus **one subtle posture shift** (**#3** reaching eagerly higher with a deeper twist) trace the top-level chain in exact left-to-right order (**#1** sits too far away to judge).
+
 ##### Selective hair color leak
 
-The starkest surprise of $R_5$ did not touch **Ruby**'s clothes at all. While $R_{5a}$ held **effectively pure silver-gelatin grayscale** ($0.00\%$ mean color pixels; $0.01\%$ single-bin trace across all $241$ frames), **$R_{5b}$ let her fiery ginger hair break through an otherwise dead-neutral black-and-white world** — measuring **$3.07\%$** on the single **#2** mask frame ($3.16\%$ in the $20$-bin curve, **$3.22\%$** full-clip peak across all $241$ frames) and **$2.45\%$** on the **#5** mask frame ($2.47\%$ in the $20$-bin curve).
-
-Flipping between **Original** and **Chroma mask** in @fig-r5-chroma makes that isolation unmistakable: not a single stray warm pixel touches the desert sand, sky, concrete arch, white trench coat, or striped shirt. **100% of the leaked color maps cleanly onto her hair silhouette.**
+The starkest surprise of $R_5$ did not touch **Ruby**'s clothes at all. Flipping between **Original** and **Chroma mask** in @fig-r5-chroma shows that while $R_{5a}$ held **effectively pure silver-gelatin grayscale** ($0.00\%$ mean color pixels; $0.01\%$ single-bin trace across $241$ frames), **$R_{5b}$ let her fiery ginger hair break through an otherwise dead-neutral black-and-white world** — measuring **$3.07\%$** on the single **#2** mask frame ($3.16\%$ in the $20$-bin curve, **$3.22\%$** full-clip peak across all $241$ frames) and **$2.45\%$** on the **#5** mask frame ($2.47\%$ in the $20$-bin curve). Not a single stray warm pixel touches the desert sand, sky, concrete arch, white trench coat, or striped shirt: **100% of the leaked color maps cleanly onto her hair silhouette.**
 
 ::: {.study-outset}
 ::: {#fig-r5-chroma}
@@ -170,13 +170,13 @@ Monochrome purity & chroma mask ($R_{5a}$ vs. $R_{5b}$).
 :::
 :::
 
+Read honestly alongside the prompt, **we cannot blame randomness alone — or the model alone.** We wrote *"stark black-and-white"* inside `[INTENT]` and *"pure grayscale tones"* inside `[AESTHETIC]`, **yet `[CHARACTERS]` never explicitly enforced monochrome on Ruby's own hair or skin** (*"Preserve exact face, choppy bob with micro-bangs, freckles..."* right next to a bright ginger portrait).
+
+What does that suggest about prompting and chroma? **Global style lines act as soft defaults, not hard locks over high-salience reference traits.** When a creative goal directly fights a portrait's strongest visual signal — vivid copper hair inside grayscale, or a signature hoodie color — the cleaner fix stays **positive and local**: add affirmative reinforcement right inside `[CHARACTERS]` (*"render Subject's hair, skin, and clothing entirely in neutral grayscale silver tones"*), narrowing the target region ($\land$) instead of writing a negative ban like *"no red hair."* Even then, at $n = 1$, seed luck can still tip the balance ($R_{5a}$ stayed neutral without that line).
+
 ##### Why $R_{5b}$ drifted
 
-It is tempting to look at $R_{5b}$'s leaks and simply say *"that seed rolled worse."* Sometimes that really is all it is at $n = 1$. Still, reading both prompts beside the pixels points to **concrete text-and-semantics tensions** worth keeping on our radar:
-
-1. **Positive `[EMOTION]` may co-activate the smiling reference portrait:** **Ruby**'s studio portrait is warm, smiling, and framed by vivid copper-red hair. Asking $R_{5b}$ for `amused`, `fascinated`, `delighted stillness`, and `mischievous spark` coincided with **both** the exact shots where her hair chroma leaked (**#2**, **#5**) **and** softer, flatter lighting choices — turning **#2**'s hard side light and deep black doorway into soft open-shade beside a **closed wooden plank door**, and turning **#4**'s crisp geometric light bands into warm **radial backlight bloom** (@fig-r5-defects).
-2. **Everyday garment priors push against odd literal phrasing:** *"Twin flat white round lapel buttons on the front"* sits awkwardly against real tailored jackets — buttons normally live down a shirt placket or lower front closure. That explains why **neither** run rendered symmetrical upper-lapel twins: $R_{5a}$ scattered them across outer blazer closure and inner shirt, while $R_{5b}$ buttoned the collar up and stacked three neat white buttons down the center placket.
-3. **Framing and posture shifts can look like leaks when they aren't:** In $R_{5b}$ **#3**, *"eager"* upward reach turned her torso further left, letting real front-edge buttons rotate into sight (not pasted onto her back). Meanwhile, $R_{5a}$ had its own non-color defects — reminding us **Option A wasn't flawless either** (@fig-r5-defects): right after cutting from the catwalk railing in **#5**, a dark vertical pole whipped directly across **Ruby**'s face and torso at `9.04s` (clearing by `9.20s`), and **#6** dropped the requested *"dark tower edge"* completely, whereas $R_{5b}$ **#6** delivered the concrete tower base and railing right on cue.
+Reading the exact shot lines directly beneath the frames (@fig-r5-defects) separates **prompt-side ambiguity** from possible `[EMOTION]` side effects and seed variance. Toggle **Prompt line** under any frame to check the exact phrasing without scrolling back up.
 
 ::: {.study-outset}
 ::: {#fig-r5-defects}
@@ -189,6 +189,10 @@ It is tempting to look at $R_{5b}$'s leaks and simply say *"that seed rolled wor
       </a>
       <span class="ye-stack-tag">R<sub>5a</sub> #4 · Crisp light bands · 5.25s</span>
     </div>
+    <details class="ye-slip-snippet">
+      <summary>Prompt line · spatial ambiguity</summary>
+      <p>Tight medium close-up <mark>filmed cleanly through curved glass rings of the lighthouse Fresnel prism</mark>, geometric white light bands slicing across Subject's face and shoulders…</p>
+    </details>
   </div>
   <div class="ye-slip-card">
     <div class="ye-pair-slot">
@@ -197,6 +201,10 @@ It is tempting to look at $R_{5b}$'s leaks and simply say *"that seed rolled wor
       </a>
       <span class="ye-stack-tag">R<sub>5b</sub> #4 · Radial bloom + mullion · 5.30s</span>
     </div>
+    <details class="ye-slip-snippet">
+      <summary>Prompt line · camera-inside-bulb trap</summary>
+      <p>Tight medium close-up <mark>filmed cleanly through curved glass rings of the lighthouse Fresnel prism</mark>, geometric white light bands slicing across Subject's face and shoulders… <mark>eyes stay readable behind clear refraction</mark>.</p>
+    </details>
   </div>
   <div class="ye-slip-card">
     <div class="ye-pair-slot">
@@ -205,6 +213,10 @@ It is tempting to look at $R_{5b}$'s leaks and simply say *"that seed rolled wor
       </a>
       <span class="ye-stack-tag">R<sub>5a</sub> #6 · Pole wipe + no tower · 9.04s</span>
     </div>
+    <details class="ye-slip-snippet">
+      <summary>Prompt line · tower omission &amp; wipe</summary>
+      <p>Subject steps briskly along the crest <mark>past the dark tower edge against bright cloud</mark>… Energetic side-tracking glide <mark>keeping clean negative space beside her silhouette</mark>.</p>
+    </details>
   </div>
   <div class="ye-slip-card">
     <div class="ye-pair-slot">
@@ -213,6 +225,10 @@ It is tempting to look at $R_{5b}$'s leaks and simply say *"that seed rolled wor
       </a>
       <span class="ye-stack-tag">R<sub>5b</sub> #6 · Tower corner arrived · 9.95s</span>
     </div>
+    <details class="ye-slip-snippet">
+      <summary>Prompt line · dark tower edge</summary>
+      <p>Subject steps briskly along the crest <mark>past the dark tower edge against bright cloud</mark>… Energetic side-tracking glide keeping clean negative space beside her silhouette.</p>
+    </details>
   </div>
 </div>
 ```
@@ -221,16 +237,24 @@ Non-color tradeoffs (**#4** optics & **#6** finale).
 :::
 :::
 
+1. **Spatial wording in #4 put Ruby *"inside the light"*:** Asking to film *"through curved glass rings of the lighthouse Fresnel prism"* literally places the camera **outside** the lens looking in — meaning **Ruby** stands inside the bright lamp housing itself. $R_{5b}$ obeyed that geometry literally, producing an awkward radial backlight bloom directly behind her head; $R_{5a}$ rescued readability by framing her cleanly *beside* the glass rings instead.
+2. **Positive `[EMOTION]` may soften contrast and wake up portrait color:** **Ruby**'s reference photo is warm, smiling, and framed by vivid copper-red hair. Asking $R_{5b}$ for `amused`, `fascinated`, `delighted stillness`, and `mischievous spark` coincided with both hair-chroma leak shots (**#2**, **#5**) and softer open-shade lighting against a **closed wooden plank door** in **#2**.
+3. **Everyday garment priors resist unusual wording — and Option A missed too:** *"Twin flat white round lapel buttons on the front"* fights how real tailored jackets look, explaining why neither run placed symmetrical buttons on the upper lapels. Meanwhile, $R_{5b}$'s deeper *"eager"* twist in **#3** merely exposed real front-edge buttons rather than painting onto her back — and $R_{5a}$ picked up its own blemishes in **#6** (a dark pole wiping across her face at `9.04s`, cleared by `9.20s`, plus omitting the tower edge that $R_{5b}$ nailed).
+
 ##### Beyond $R_4$
 
 Connecting $R_1$–$R_4$ forward into $R_5$ sharpens four practical observations ($n = 1$, strictly descriptive):
 
-1. **Named token lookup avoided both detached-pool shuffling ($R_3$) and bare repetition drift ($R_4$):** Defining outfits once with short aliases (`-> WHITE-TRENCH`, `-> BLACK-SUIT`, `-> STRIPED-SHIRT`) and referencing them per shot resolved hidden details cleanly — including a textbook rear Y-back suspender junction ($R_{5a}$ **#5**) — while still drifting on **#4**'s unusual lapel-button phrasing.
-2. **Standalone `[EMOTION]` works as a silent performance rail — possibly carrying side effects:** Without one per-shot expression word, a top-level chain drove clear emotional shifts in five of six beats (`R5b`). Testing `[EMOTION]` alone inside the exact same alias prompt later will cleanly isolate whether warm affect truly triggers portrait color leak and softer lighting, or whether $R_{5b}$ just rolled an unlucky seed.
-3. **Subject-attribute bleed decouples from wardrobe bleed:** Even with $0/12$ mustard sweater leakage, **Ruby**'s vivid red hair slipped through strict monochrome in $R_{5b}$ — showing a new failure axis separate from $R_4$'s garment color and hood-shape inertia.
-4. **Asymmetric holds scale smoothly, yet short holds still drift:** Unequal $1.5\,\text{s}$ and $3.0\,\text{s}$ holds hit near-exact $2\text{:}1$ spacing while splitting the remaining four cuts evenly — though camera lock-off held dead-still only on the longer $3.0\,\text{s}$ beat.
+1. **Named token lookup avoided both detached-pool shuffling ($R_3$) and bare repetition drift ($R_4$):** Defining outfits once with short aliases (`-> WHITE-TRENCH`, `-> BLACK-SUIT`, `-> STRIPED-SHIRT`) and writing compact inline bindings (`wearing ...` / `in ...`) kept the script far easier to read than bulky `Group —` headers while resolving hidden details cleanly — including a textbook rear Y-back suspender junction ($R_{5a}$ **#5**).
+2. **Standalone `[EMOTION]` works as a silent performance rail — possibly carrying side effects:** Without `[EMOTION]`, **Ruby** stayed nearly deadpan (`R5a`); with one top-level chain and zero per-shot expressions, five of six beats shifted visibly (`R5b`). Isolating `[EMOTION]` inside the exact same alias prompt later would cleanly test whether warm affect truly invites softer lighting and hair chroma leak.
+3. **Subject-attribute bleed decouples from wardrobe bleed — reinforce locally:** Even with $0/12$ mustard sweater leakage, vivid red hair escaped grayscale where `[CHARACTERS]` omitted positive monochrome phrasing. High-salience portrait traits benefit from **local affirmative enforcement**, not just global style notes at the top.
+4. **Unequal holds scale cleanly, though duration and lock-off remain separate:** Asymmetric $1.5\,\text{s}$ and $3.0\,\text{s}$ holds hit near-exact $2\text{:}1$ spacing, while reminding us to distinguish *asked-for subject motion* from *unasked-for camera drift* on shorter holds.
 
-*(Audio arbitration note: my by-ear check confirmed **no music, no dialogue, ambient and foley only** on both clips. Automated multimodal audio review briefly flagged a soft breathy wind-gust sweep inside $R_{5b}$ **#5** around `6.8–7.5s` as sounding exhale-like while **Ruby**'s lips stayed visually closed; it remains logged transparently as an AI-vs-human discrepancy rather than silently dropped.)*
+::: {.callout-note appearance="minimal"}
+## Audio arbitration note
+
+My by-ear check confirmed **no music, no dialogue, ambient and foley only** on both clips. Automated multimodal audio review briefly flagged a soft wind-gust sweep inside $R_{5b}$ **#5** around `6.8–7.5s` as sounding exhale-like while **Ruby**'s lips stayed visually closed; it remains logged transparently as an AI-vs-human discrepancy rather than silently dropped.
+:::
 
 ::: {.callout-note appearance="minimal" collapse="true"}
 ## Technical cut-detection note
@@ -241,11 +265,11 @@ Unlike $R_{4a}$'s dark rain footage, stark high-contrast monochrome let **every 
 ::: {.callout-note appearance="minimal"}
 **$R_5$ at a glance**
 
-- **Alias lookup held:** Short wardrobe tokens pulled hidden garment details across cuts without relying on repeated prose or sweater bleed, even keeping rear views clean.
-- **Emotion traveled silently:** Placing one standalone emotion chain above identical shot bullets shifted visible mood cleanly while coinciding with softer lighting and a selective hair-color leak.
-- **Unequal pacing worked:** Asymmetric holds scaled naturally without stopwatch timestamps, though the longer hold locked far stiller than the shorter pause.
+- **Alias lookup held:** Short wardrobe tokens pulled hidden garment details across cuts far more readably than bulky group headers, with zero sweater bleed and clean rear views.
+- **Emotion traveled silently:** Omitting the emotion chain left faces restrained and neutral, while adding one top-level chain shifted mood cleanly alongside softer light and a hair-color leak.
+- **Local rules matter:** Unequal holds scaled naturally once camera lock was separated from subject motion, while missing local grayscale wording left high-salience hair color exposed.
 :::
 
 ##### Moving to $R_6$
 
-Because $R_5$ already tested a **spacious six-shot budget with unequal holds**, Triad C does not need to repeat that exact slot verbatim later — when we reach [Triad C](#sec-manual-triad-c), $R_7$ can be repurposed to test a sharper remaining variable (such as isolating `[EMOTION]` inside pure monochrome or testing a locked-off vs. kinetic camera contract) while $R_8$ and $R_9$ push shot density toward the uniform metronome and starved ceiling. Next up, **$R_6$** closes Triad B with a dedicated **exact-prompt horizontal vs. vertical aspect pair ($16\text{:}9$ vs. $9\text{:}16$)** to isolate framing geometry cleanly.
+Because $R_5$ already tested a **spacious six-shot budget with unequal holds**, Triad C does not need to repeat that exact slot verbatim later — when we reach [Triad C](#sec-manual-triad-c), $R_7$ can be repurposed to test a sharper remaining variable (such as isolating `[EMOTION]` inside pure monochrome with local grayscale enforcement in `[CHARACTERS]`) while $R_8$ and $R_9$ push shot density toward the uniform metronome and starved ceiling. Next up, **$R_6$** closes Triad B with a dedicated **exact-prompt horizontal vs. vertical aspect pair ($16\text{:}9$ vs. $9\text{:}16$)** to isolate framing geometry cleanly.
