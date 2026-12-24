@@ -8160,14 +8160,84 @@ button.ye-audio-cut.is-soft.is-selected {
   font-style: italic;
   color: var(--as-muted, #6f6c64);
 }
-.ye-bc-split {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
-  gap: 0.85rem;
-  align-items: stretch;
+.ye-bc-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
 }
-.ye-bc-divider {
-  background: var(--as-border, rgba(31, 31, 28, 0.16));
+.ye-bc-group-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+}
+.ye-bc-sym-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.28rem;
+}
+.ye-bc-sym-hint {
+  font-family: var(--as-font-mono, monospace);
+  font-size: 0.58rem;
+  color: var(--as-muted, #6f6c64);
+  margin-right: 0.14rem;
+}
+.ye-bc-sym-btn {
+  appearance: none;
+  border: 1px solid var(--as-border, rgba(31, 31, 28, 0.2));
+  border-radius: 2px;
+  padding: 0.08rem 0.36rem;
+  background: transparent;
+  color: var(--as-ink, #1f1f1c);
+  font-family: Georgia, serif;
+  font-size: 0.76rem;
+  line-height: 1.25;
+  cursor: pointer;
+}
+.ye-bc-sym-btn.is-active {
+  border-color: var(--ye-p1, #2b7a78);
+  background: color-mix(in srgb, var(--ye-p1, #2b7a78) 14%, transparent);
+}
+.ye-bc-sym-btn.is-locked {
+  outline: 1.5px solid var(--as-ink, #1f1f1c);
+  outline-offset: -1.5px;
+}
+.ye-bc-ro-sym {
+  display: inline-block;
+  padding: 0.04rem 0.34rem;
+  margin-right: 0.32rem;
+  border-radius: 2px;
+  font-family: Georgia, serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  background: color-mix(in srgb, var(--ye-p1, #2b7a78) 16%, transparent);
+  color: var(--as-ink, #1f1f1c);
+}
+.ye-bc-svg [data-bc-sym] {
+  transition: opacity 0.16s ease, stroke-width 0.16s ease, filter 0.16s ease;
+}
+.ye-bc-svg .is-sym-dim {
+  opacity: 0.2;
+}
+.ye-bc-svg .is-sym-hi {
+  opacity: 1;
+  stroke-width: 2.2 !important;
+}
+.ye-bc-svg text.is-sym-hi {
+  stroke-width: 0 !important;
+  font-weight: 800;
+}
+.ye-bc-grid line {
+  stroke: color-mix(in srgb, var(--as-ink, #1f1f1c) 11%, transparent);
+  stroke-width: 0.8;
+  stroke-dasharray: 2 2.4;
+}
+.ye-bc-axis {
+  font-family: var(--as-font-mono, monospace);
+  font-size: 7.4px;
+  fill: var(--as-muted, #6f6c64);
 }
 .ye-bc-group {
   display: flex;

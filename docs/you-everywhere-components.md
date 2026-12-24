@@ -231,7 +231,7 @@ Driven by `script[type="application/json"][data-ye-audit-data="<key>"]` (first u
 - **Negative vs. Positive Polarity Diff Board (`data-ye-polarity-diff="<key>"`):** Compact paired quote-to-proof rows contrasting negative prohibition wording against affirmative rephrasing alongside lightbox-zoomable frame proofs.
 - **Subject-Presence Progression Bar (`data-ye-presence-bars="<key>"`):** Stacked `100%` horizontal bars across runs (`Empty scenery | Wide / rear / insert | Readable face`) with hover/click breakdown (`min-height: 2.9rem` readout).
 - **Mirrored Lighting Adherence Ribbon (`data-ye-color-ribbon="<key>"`):** Symmetric stack aligning each clip's `20×1` `2 fps` filmstrip 1-to-1 with its `20`-swatch mean RGB strip and luminance polyline across a shared `0–10s` center ruler (`min-height: 2rem` readout; click locks comparison column).
-- **Side-by-Side Set-Boundary Triptych & `S → T` Trajectory Corridor (`data-ye-boundary-corridor="<key>"`):** Six always-visible conceptual SVGs inside `.study-wide` (`P₁ ∧ P₂`, `Ω \ B`, `(P₁ ∧ P₂) \ B` beside `Open`, `Shaped`, `Pinched`) with hover/click highlighting and a height-stabilized 1-line readout (`min-height: 2.65rem`).
+- **Stacked Set-Boundary Triptych & Trajectory Corridor (`data-ye-boundary-corridor="<key>"`):** Two stacked 3-panel SVG rows inside `.study-outset` (`P₁ ∧ P₂`, `Ω \ B`, `(P₁ ∧ P₂) \ B` with interactive symbol-highlight chips `Ω`, `P₁`, `P₂`, `Sₜ`, `B`, above `Open`, `Boundaries`, `Handcuffs` on a subtle `0 → D/2 → D` grid) with hover/click readout (`min-height: 2.65rem`).
 
 ---
 
