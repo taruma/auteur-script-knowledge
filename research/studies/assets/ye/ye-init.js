@@ -112,4 +112,20 @@
   document.querySelectorAll('[data-ye-r6-seed-durations]').forEach((mount) => {
     YE.mountR6SeedDurations?.(mount);
   });
+
+  document.querySelectorAll('[data-ye-r7-hold-balance]').forEach((mount) => {
+    YE.mountR7HoldBalance?.(mount);
+  });
+
+  document.querySelectorAll('[data-ye-r7-audio-ruler]').forEach((mount) => {
+    YE.mountR7AudioRuler?.(mount);
+  });
+
+  document.querySelectorAll('[data-ye-r7-lipsync]').forEach((mount) => {
+    YE.mountR7LipSync?.(mount);
+  });
+
+  document.querySelectorAll('[data-ye-r7-palette]').forEach((mount) => {
+    YE.mountR7Palette?.(mount);
+  });
 })();
