@@ -50,7 +50,7 @@
       "bridge": { "status": "New pillar", "auteur": "No standalone [EMOTION] block; emotion evolves through [ACT] Sub-States inside [EXECUTION].", "target": "Global -> chain summarizing the intended emotional curve.", "note": "Borrowing Auteur's -> syntax at the global block level rather than per shot.", "docHref": "../../language/macro-blocks/execution.html", "docLabel": "Execution" },
       "guess": { "text": "Expressions should break cleanly out of Rosa's neutral portrait, though exact beat order may wobble without shot-level locks." },
       "outcomes": [{ "seed": "R3a (Var B)", "tag": "Partial / flipped", "tone": "is-note", "text": "Strong joyful lift, but Shot #2 showed exhilaration before Shot #5 curiosity, and #8 outsourced bliss to an empty lake." }],
-      "jumpTarget": "#tbl-r3-emotion",
+      "jumpTarget": "#fig-r3-emotion",
       "jumpLabel": "↓ Emotion audit"
     },
     {
@@ -62,7 +62,7 @@
       "bridge": { "status": "Expanded", "auteur": "Sensory Label: value lookbook.", "target": "Adds Shot Count, Pacing, and Optional V.O. production controls.", "note": "Clean department-by-department readability before detached pools begin.", "docHref": "../../language/macro-blocks/aesthetic.html", "docLabel": "Aesthetic" },
       "guess": { "text": "Exact 8-shot count and asymmetrical curve should hold; piano/strings work cleanly, while foley micro-cues may get masked." },
       "outcomes": [{ "seed": "R3a (Var B)", "tag": "Audio drift", "tone": "is-warn", "text": "8 exact shots and 1.42s → 0.79s → 2.04s curve landed; pier creak/footsteps faint, and audible laughter appeared ~6.x s." }],
-      "jumpTarget": "#tbl-r3-aesthetic",
+      "jumpTarget": "#fig-r3-aesthetic",
       "jumpLabel": "↓ Aesthetic audit"
     },
     {
@@ -74,7 +74,7 @@
       "bridge": { "status": "Indirection", "auteur": "Locations bind directly to scenes/shots rather than living in an unassigned pool.", "target": "5-item menu referenced indirectly by [EXECUTION].", "note": "Deliberately stresses cross-referencing before L₃ removes it.", "docHref": "../../language/macro-blocks/execution.html", "docLabel": "Execution" },
       "guess": { "text": "At least 4 of 5 settings should appear; detached matching risks repeating one vista or dropping a niche location." },
       "outcomes": [{ "seed": "R3a (Var B)", "tag": "5/5 hit", "tone": "is-good", "text": "All 5 pool locations appeared cleanly (pier, meadow, ridge, shore, bridge); empty lake vista bookended #1 and #8." }],
-      "jumpTarget": "#tbl-r3-pools",
+      "jumpTarget": "#fig-r3-pools",
       "jumpLabel": "↓ Pool matrix"
     },
     {
@@ -85,8 +85,8 @@
       "vsR1": "New at L₂ — replaces R2's vague clothing category with 4 concrete looks stored away from shot bullets.",
       "bridge": { "status": "Indirection", "auteur": "Wardrobe locks globally in [AESTHETIC] or explicitly per shot.", "target": "4-item pool without shot assignments — inviting cross-pool mixing.", "note": "Isolates lateral bleed between pool entries vs. portrait bleed.", "docHref": "../../language/macro-blocks/aesthetic.html", "docLabel": "Aesthetic" },
       "guess": { "text": "Outer layers should match strongly, but unassigned bottoms and inner layers risk bleeding between pool entries." },
-      "outcomes": [{ "seed": "R3a (Var B)", "tag": "Cross-pool drift", "tone": "is-warn", "text": "4/4 outer looks hit with 0% navy bleed — yet #2 borrowed #4's light-wash denim, and #4 added an unrequested yellow tank." }],
-      "jumpTarget": "#tbl-r3-pools",
+      "outcomes": [{ "seed": "R3a (Var B)", "tag": "Cross-pool drift", "tone": "is-warn", "text": "4/4 outer looks hit with 0% navy bleed — yet #2 borrowed W2's light-wash denim, and #4 added an unrequested yellow tank." }],
+      "jumpTarget": "#fig-r3-pools",
       "jumpLabel": "↓ Pool matrix"
     },
     {
@@ -126,7 +126,7 @@
       "vsR1": "Tighter than R2's 'no dialogue or voiceover', exposing cross-block contradiction.",
       "guess": { "text": "Any action line asking to laugh out loud may override an incomplete Audio ban." },
       "outcomes": [{ "seed": "R3a (Var B)", "tag": "Laughter leak", "tone": "is-warn", "text": "Human-verified bright laughter ~6.x s during Shot #7." }],
-      "jumpTarget": "#tbl-r3-aesthetic",
+      "jumpTarget": "#fig-r3-aesthetic",
       "jumpLabel": "↓ Aesthetic audit"
     },
     {

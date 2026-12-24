@@ -114,6 +114,14 @@ Glasshouse (#5) versus overlook (#7).
 :::
 :::
 
+::: {.callout-note appearance="minimal"}
+**$R_1$ at a glance**
+
+- **What held:** Facial likeness, bob haircut, and bangs stayed consistent across every location; every reference garment swapped cleanly; upbeat acoustic music and subtle walking ambience landed with zero dialogue.
+- **Default habit surfaced:** Without explicit structure or pacing cues, the generator fell onto a rigid arithmetic schedule — dividing time evenly across locations and cutting every place into matching **Wide $\to$ Tight** pairs with no holds, inserts, or empty scenery.
+- **Hidden intention:** Faithful nouns still read generic without concrete regional cues; sometimes what you actually wanted only becomes obvious after watching what arrived.
+:::
+
 ##### Why move to $R_2$
 
 That leaves a crisp reason to step up to $R_2$ — *not* because $R_1$ failed, but to isolate what changes next. $R_1$ already proved the generator can hold likeness, replace wardrobe, and build a musical montage from one plain paragraph. The next question is whether introducing global pillars (`[INTENT]`, `[CHARACTERS]`, `[AESTHETIC]`, and a paragraph `[EXECUTION]`) with **qualitative pacing intent** can break the $1\,\text{s}$ grid and repeating **Wide $\to$ Tight** pairing in @fig-r1-grid without resorting to timestamps or a shot list.

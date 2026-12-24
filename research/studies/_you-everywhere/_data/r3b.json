@@ -18,7 +18,7 @@
   "scrubber": "assets/you-everywhere/r3c-scrubber.jpg",
   "strip": "assets/you-everywhere/r3c-strip-2fps.jpg",
   "cutMethod": "PySceneDetect 0.7.1 detect-content (7 cuts / 8 shots; exact 24 fps match with ffmpeg scene >= 0.12 [0.18–0.31; Cut 1 f39 scored 0.184, missed by 0.20] and MAD spikes 26.9–49.5; GOP I-frame at f111/4.63s excluded [MAD 2.6], true cut f115/4.79s has no I-frame; verified against 2 fps strip).",
-  "rhythm": "1.63s → 6 quick (0.83–1.38s) → 1.63s · 0% navy bleed",
+  "rhythm": "1.63s → 6 quick (0.83–1.38s) → 1.62s · 0% navy bleed",
   "audio": "Ethereal harp, warm cello swells, water droplets & dome echo · Human-verified: zero dialogue, soft 'haah' sigh/gasp at ~4.x s (#4).",
   "prompts": [
     {
@@ -36,10 +36,10 @@
     { "n": 5, "start": 4.79, "end": 5.75, "pair": 4, "size": "MW", "loc": "Stone/iron bridge", "motion": "Lateral slide", "outfit": "Rose-pink open coat + white pleated blouse + cream pants", "note": "Clean leaf parallax; minimal moss, coat brighter than dusty-rose", "flag": "note" },
     { "n": 6, "start": 5.75, "end": 7.04, "pair": 1, "size": "High WS", "loc": "Dome hall", "motion": "Crane glide", "outfit": "No subject (empty B-roll)", "note": "2nd empty hall wide; no visible interior water reflections", "flag": "note" },
     { "n": 7, "start": 7.04, "end": 8.42, "pair": 5, "size": "MS", "loc": "Lily pond", "motion": "Micro push-in", "outfit": "Apricot ribbed crewneck + tailored beige trousers", "note": "180° spin keeps streak locked; mock-neck drifted lower; edge crop", "flag": "good" },
-    { "n": 8, "start": 8.42, "end": 10.04, "pair": 5, "size": "Bokeh CU", "loc": "Lily pond reflections", "motion": "Dreamy drift", "outfit": "No subject (empty B-roll)", "note": "3rd empty shot; warm amber & cyan bokeh release (1.63s)", "flag": "good" }
+    { "n": 8, "start": 8.42, "end": 10.04, "pair": 5, "size": "Bokeh CU", "loc": "Lily pond reflections", "motion": "Dreamy drift", "outfit": "No subject (empty B-roll)", "note": "3rd empty shot; warm amber & cyan bokeh release (1.62s)", "flag": "good" }
   ],
   "audit": [
-    { "tag": "Realized", "cue": "8/8 roles & order", "text": "All 8 generic shot-role bullets fired in exact order with symmetrical 1.63s bookends and a crisp 0.83s macro insert; zero consecutive Wide → Tight pairs." },
+    { "tag": "Realized", "cue": "8/8 roles & order", "text": "All 8 generic shot-role bullets fired in exact order with a 1.63s opening hold, 1.62s close, and a crisp 0.83s macro insert; zero consecutive Wide → Tight pairs." },
     { "tag": "Realized", "cue": "Zero navy reference bleed", "text": "Explicit inner-layer exclusion eliminated Rosa's dark-navy crewneck t-shirt across every shot." },
     { "tag": "Realized", "cue": "Generalized identity & streak", "text": "Exact face, age, and unprompted blonde/yellow front hair streak locked in all 4 Rosa shots (#2, #4, #5, #7) with zero flicker during #7's 180° spin." },
     { "tag": "Realized", "cue": "4/5 location pool & core wardrobe", "text": "Curved iron walkway, glass alcove, bridge over orchids, and lily pond realized cleanly; #2 emerald overshirt + linen pants and #7 apricot knit + beige pants hit strongly." },
@@ -54,7 +54,7 @@
   ],
   "timeline": {
     "mediaLabel": "Media 3",
-    "formulaHTML": "<span><strong>Shots:</strong> 8 (ask: 8)</span><span><strong>Shape:</strong> 1.63s → 0.83s min → 1.63s exhale</span>",
+    "formulaHTML": "<span><strong>Shots:</strong> 8 (ask: 8)</span><span><strong>Shape:</strong> 1.63s → 0.83s min → 1.62s exhale</span>",
     "places": [
       { "name": "Dome hall", "start": 0.00, "end": 1.63, "color": "var(--ye-p1)", "shotIndices": [0], "note": "Empty twilight conservatory establishing hold (#1)." },
       { "name": "Walkway", "start": 1.63, "end": 2.63, "color": "var(--ye-p1)", "shotIndices": [1], "note": "Elevated iron walkway; emerald overshirt + linen pants." },

@@ -37,7 +37,7 @@
       "vsR1": "Tests whether explicit exclusion holds equally well under dark warm-key lighting.",
       "bridge": { "status": "Split out", "auteur": "Bindings live in [INTENT]; wardrobe in [AESTHETIC].", "target": "Dedicated identity + negative-exclusion pillar.", "note": "Prompt-engineering adaptation for image-to-video handoffs.", "docHref": "../../language/macro-blocks/intent.html", "docLabel": "Intent" },
       "guess": { "text": "Zero navy tee bleed; low light could soften the yellow streak in wider frames." },
-      "outcomes": [{ "seed": "R3b (Var C)", "tag": "Clean win", "tone": "is-good", "text": "0% navy tee bleed; yellow front streak stayed locked across 4/4 Rosa shots including #7's 180° spin." }],
+      "outcomes": [{ "seed": "R3b (Var C)", "tag": "Clean win", "tone": "is-good", "text": "0% navy tee bleed; yellow front streak stayed locked across 4/4 non-macro Rosa shots (incl. #2 rear-3/4) and #7's 180° spin." }],
       "jumpTarget": "#fig-r3-identity",
       "jumpLabel": "↓ Identity plate"
     },
@@ -49,8 +49,8 @@
       "vsR1": "New at L₂, isolating whether subtle wonder transitions read on a neutral portrait.",
       "bridge": { "status": "New pillar", "auteur": "Emotion evolves through [ACT] Sub-States.", "target": "Global -> emotional chain.", "note": "Borrowing Auteur's -> syntax at the block level.", "docHref": "../../language/macro-blocks/execution.html", "docLabel": "Execution" },
       "guess": { "text": "Smooth gentle lift across close-ups, with risk of a breathy gasp leaking during 'disbelief'." },
-      "outcomes": [{ "seed": "R3b (Var C)", "tag": "Arc hit", "tone": "is-good", "text": "Beats 1–4 hit cleanly (#2 → #4 → #7); final serene beat outsourced to #8 bokeh." }],
-      "jumpTarget": "#tbl-r3-emotion",
+      "outcomes": [{ "seed": "R3b (Var C)", "tag": "Swapped", "tone": "is-note", "text": "All 4 active beats hit, yet Beats 2 & 3 swapped (#2 → #3 hand → #4 alcove → #7); final serene beat outsourced to #8 bokeh." }],
+      "jumpTarget": "#fig-r3-emotion",
       "jumpLabel": "↓ Emotion audit"
     },
     {
@@ -62,7 +62,7 @@
       "bridge": { "status": "Expanded", "auteur": "Sensory Label: value lookbook.", "target": "Adds Shot Count, Pacing, and Optional V.O.", "note": "Clean department separation ahead of pools.", "docHref": "../../language/macro-blocks/aesthetic.html", "docLabel": "Aesthetic" },
       "guess": { "text": "Harp, cello, and droplets should land cleanly; awe expressions still risk triggering an involuntary sigh." },
       "outcomes": [{ "seed": "R3b (Var C)", "tag": "Direct violation", "tone": "is-warn", "text": "Visuals & score landed cleanly, yet a soft 'haah' sigh/gasp leaked ~4.x s inside #4." }],
-      "jumpTarget": "#tbl-r3-aesthetic",
+      "jumpTarget": "#fig-r3-aesthetic",
       "jumpLabel": "↓ Aesthetic audit"
     },
     {
@@ -74,7 +74,7 @@
       "bridge": { "status": "Indirection", "auteur": "Locations bind directly to scenes/shots.", "target": "5-item detached menu.", "note": "Tests cross-referencing cost inside a single cohesive setting.", "docHref": "../../language/macro-blocks/execution.html", "docLabel": "Execution" },
       "guess": { "text": "High risk of merging two visually similar spaces (walkway vs. canopy tunnel) and omitting one item." },
       "outcomes": [{ "seed": "R3b (Var C)", "tag": "4/5 hit", "tone": "is-warn", "text": "Lush canopy tunnel omitted completely; #6 revisited the central dome hall from overhead." }],
-      "jumpTarget": "#tbl-r3-pools",
+      "jumpTarget": "#fig-r3-pools",
       "jumpLabel": "↓ Pool matrix"
     },
     {
@@ -85,7 +85,7 @@
       "vsR1": "Same L₂ structure as Var B, testing fine texture fidelity (satin/silk vs. ribbed knit).",
       "bridge": { "status": "Indirection", "auteur": "Wardrobe locks in [AESTHETIC] or per shot.", "target": "4-item pool without shot assignments.", "note": "Exposes cross-pool texture bleed.", "docHref": "../../language/macro-blocks/aesthetic.html", "docLabel": "Aesthetic" },
       "guess": { "text": "Similar warm hues across outfits (#1 peach silk vs. #3 apricot ribbed knit) are prime targets for cross-pool blending." },
-      "outcomes": [{ "seed": "R3b (Var C)", "tag": "Blended in #4", "tone": "is-warn", "text": "0% navy bleed, but #4 swapped peach silk camisole for #3's ribbed peach knit + matte collared jacket; cream pants recurred across #2/#5/#7." }],
+      "outcomes": [{ "seed": "R3b (Var C)", "tag": "Blended in #4", "tone": "is-warn", "text": "0% navy bleed, but #4 swapped peach silk camisole for W3's ribbed peach knit + matte collared jacket; cream pants recurred across #2/#5/#7." }],
       "jumpTarget": "#fig-r3-identity",
       "jumpLabel": "↓ Identity plate"
     },
@@ -113,7 +113,7 @@
       "vsR1": "Direct test of negative audio control against awe-driven facial acting.",
       "guess": { "text": "Wide-eyed wonder close-ups still frequently coax a subtle breath sound from audio synthesis." },
       "outcomes": [{ "seed": "R3b (Var C)", "tag": "'Haah' leak", "tone": "is-warn", "text": "Human-verified soft 'haah' sigh/gasp ~4.x s as Rosa's lips parted in #4." }],
-      "jumpTarget": "#tbl-r3-aesthetic",
+      "jumpTarget": "#fig-r3-aesthetic",
       "jumpLabel": "↓ Aesthetic audit"
     },
     {
@@ -126,7 +126,7 @@
       "vsR1": "Directly exposes dropped-item cost under detached pools.",
       "guess": { "text": "Easy candidate to collapse into the main conservatory hall or macro fern insert." },
       "outcomes": [{ "seed": "R3b (Var C)", "tag": "Omitted", "tone": "is-warn", "text": "No distinct canopy tunnel appeared; #6 reused the central atrium from above." }],
-      "jumpTarget": "#tbl-r3-pools",
+      "jumpTarget": "#fig-r3-pools",
       "jumpLabel": "↓ Pool matrix"
     },
     {
@@ -138,7 +138,7 @@
       "why": "Shares warm peach/apricot tones with Wardrobe #3 — prime test of cross-pool garment bleed.",
       "vsR1": "Isolates lateral leakage once portrait bleed hits zero.",
       "guess": { "text": "Likely to borrow ribbed knit texture from Wardrobe #3." },
-      "outcomes": [{ "seed": "R3b (Var C)", "tag": "Blended", "tone": "is-warn", "text": "Rendered as matte cream collared jacket over ribbed peach/apricot knit (#4)." }],
+      "outcomes": [{ "seed": "R3b (Var C)", "tag": "Blended", "tone": "is-warn", "text": "Rendered as matte cream collared jacket over ribbed peach/apricot knit from W3 (#4)." }],
       "jumpTarget": "#fig-r3-identity",
       "jumpLabel": "↓ Identity plate"
     },

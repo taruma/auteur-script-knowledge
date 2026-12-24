@@ -47,7 +47,7 @@ Why add `[EMOTION]` as its own Macro-Block? In $R_1$ and $R_2$, the generator fu
      data-ye-label-a="Var B"
      data-ye-label-b="Var C"
      data-ye-note-a="1.42s → 0.79s → 2.04s · 5/5 locs · laughter ~6.x s"
-     data-ye-note-b="1.63s → 0.83s → 1.63s · 4/5 locs · 'haah' ~4.x s"
+     data-ye-note-b="1.63s → 0.83s → 1.62s · 4/5 locs · 'haah' ~4.x s"
      data-ye-separate-prompts="true"
      data-ye-default-tab="compare"></div>
 
@@ -189,7 +189,7 @@ Face-visibility windows across $10\,\text{s}$ paired with every step of both 5-b
 
 Generic roles without a named subject in every slot shape framing directly (@fig-r3-framing):
 
-- **Subjectless weight:** Establish, Scale Shift, and Close consumed $3/8$ shots each (**$4.63\,\text{s}$ / $46\%$** in $R_{3a}$; **$4.54\,\text{s}$ / $45\%$** in $R_{3b}$), leaving less than $5\,\text{s}$ for performance.
+- **Subjectless weight:** Establish, Scale Shift, and Close consumed $3/8$ shots combined (one each per clip — **$4.63\,\text{s}$ / $46\%$** in $R_{3a}$; **$4.54\,\text{s}$ / $45\%$** in $R_{3b}$), leaving **$5.4\text{–}5.5\,\text{s}$** with **Rosa** in frame and under **$3.7\,\text{s}$** of readable face time.
 - **Open sightlines & broken loops:** Bridge posts ($R_{3a}$ #5) and foreground leaves ($R_{3b}$ #5) kept center framing unobstructed while ending consecutive **Wide $\to$ Tight** pairs.
 - **Opposite Close habits:** $R_{3a}$ reused its exact #1 lake angle as a symmetrical loop; $R_{3b}$ dissolved into abstract bokeh.
 - **Occlusion & edge artifacts:** Rear/cuff angles hid $R_{3a}$'s white tank (#2–#3); $R_{3b}$ #7 cropped just above dark water with unclear footing; $R_{3a}$ #7 threw one brief radial hair-starburst frame right at `7.00s`.
