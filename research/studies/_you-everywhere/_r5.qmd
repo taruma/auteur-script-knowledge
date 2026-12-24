@@ -241,25 +241,15 @@ Non-color tradeoffs (**#4** optics & **#6** finale).
 2. **Positive `[EMOTION]` may soften contrast and wake up portrait color:** **Ruby**'s reference photo is warm, smiling, and framed by vivid copper-red hair. Asking $R_{5b}$ for `amused`, `fascinated`, `delighted stillness`, and `mischievous spark` coincided with both hair-chroma leak shots (**#2**, **#5**) and softer open-shade lighting against a **closed wooden plank door** in **#2**.
 3. **Everyday garment priors resist unusual wording — and Option A missed too:** *"Twin flat white round lapel buttons on the front"* fights how real tailored jackets look, explaining why neither run placed symmetrical buttons on the upper lapels. Meanwhile, $R_{5b}$'s deeper *"eager"* twist in **#3** merely exposed real front-edge buttons rather than painting onto her back — and $R_{5a}$ picked up its own blemishes in **#6** (a dark pole wiping across her face at `9.04s`, cleared by `9.20s`, plus omitting the tower edge that $R_{5b}$ nailed).
 
-##### Beyond $R_4$
+##### $R_5$ findings
 
-Building directly on $R_4$, four practical observations stand out ($n = 1$, strictly descriptive):
-
-1. **Named token lookup avoided $R_4$'s bare repetition drift:** Defining outfits once with short aliases (`-> WHITE-TRENCH`, `-> BLACK-SUIT`, `-> STRIPED-SHIRT`) and writing compact inline bindings (`wearing ...` / `in ...`) kept the script far easier to read than bulky `Group —` headers while resolving hidden details cleanly — including a textbook rear Y-back suspender junction ($R_{5a}$ **#5**).
-2. **Standalone `[EMOTION]` works as a silent performance rail — possibly carrying side effects:** Without `[EMOTION]`, **Ruby** stayed nearly deadpan ($R_{5a}$); with one top-level chain and zero per-shot expressions, five of six beats shifted visibly ($R_{5b}$). Isolating `[EMOTION]` inside the exact same alias prompt later would cleanly test whether warm affect truly invites softer lighting and hair chroma leak.
-3. **Subject-attribute bleed decouples from wardrobe bleed — reinforce locally:** Even with $0/12$ mustard sweater leakage, vivid red hair escaped grayscale where `[CHARACTERS]` omitted positive monochrome phrasing. High-salience portrait traits benefit from **local affirmative enforcement**, not just global style notes at the top.
-4. **Unequal holds scale cleanly, though duration and lock-off remain separate:** Asymmetric $1.5\,\text{s}$ and $3.0\,\text{s}$ holds hit near-exact $2\text{:}1$ spacing, while reminding us to distinguish *asked-for subject motion* from *unasked-for camera drift* on shorter holds.
+Taken as a whole, $R_5$ draws a clean line between **structural obedience** and **global tone**. Concrete local cues — unequal holds, clean rear views, hidden alias geometry, and a single top-level emotion chain — landed far more reliably than broad style notes sitting at the top of the script. Where output drifted, the gap generally pointed back to missing or ambiguous wording *at the line level*: no local monochrome phrasing beside **Ruby**'s portrait, and prism phrasing that placed her inside the lamp. Broad rules set the default; specific local wording does the real steering.
 
 ::: {.callout-note appearance="minimal"}
-## Method reminder — single pass ($n = 1$)
+## Method & audio note
 
-Nothing above is causal proof or general evidence about any model. Each clip ran once without rerolls ($n = 1$), and $R_{5a}$ vs. $R_{5b}$ moved two prompt choices at once. Treat this section strictly as a **method for inspecting and comparing your own prompts** — run your own controlled experiments to draw conclusions for your setup.
-:::
-
-::: {.callout-note appearance="minimal"}
-## Audio arbitration note
-
-My by-ear check confirmed **no music, no dialogue, ambient and foley only** on both clips. Automated multimodal audio review briefly flagged a soft wind-gust sweep inside $R_{5b}$ **#5** around `6.8–7.5s` as sounding exhale-like while **Ruby**'s lips stayed visually closed; it remains logged transparently as an AI-vs-human discrepancy rather than silently dropped.
+- **Single pass ($n = 1$):** Not causal proof or general evidence — two variables moved at once between $R_{5a}$ and $R_{5b}$. Treat this as an inspection method and run controlled tests for your own conclusions.
+- **Audio arbitration:** By ear, both clips hold **no music, no dialogue, ambient and foley only**; automated audio review briefly flagged a soft wind gust inside $R_{5b}$ **#5** (`6.8–7.5s`) as exhale-like (lips closed) and remains logged as an AI-vs-human discrepancy.
 :::
 
 ::: {.callout-note appearance="minimal" collapse="true"}
