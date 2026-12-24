@@ -69,6 +69,7 @@
   const allVideos = new Set();
   const gridTimeListeners = new Map(); // runId -> Set<(time, shotIdx, isPlaying) => void>
   const pairTabListeners = new Map(); // pairKey -> Set<(tab, source) => void>
+  const collapseMiniListeners = new Set();
   const notifyPairTab = (pairKey, tab, source) => {
     const set = pairTabListeners.get(pairKey);
     if (set) set.forEach((fn) => fn(tab, source));
@@ -77,10 +78,16 @@
     const set = gridTimeListeners.get(runId);
     if (set) set.forEach((fn) => fn(t, shotIdx, isPlaying));
   };
+  const collapseTimelineVideos = () => {
+    collapseMiniListeners.forEach((fn) => fn());
+  };
   const pauseOthers = (current, alsoKeep) => {
     allVideos.forEach((v) => {
       if (v !== current && v !== alsoKeep && !v.paused) v.pause();
     });
+    if (current && typeof current.closest === 'function' && !current.closest('.ye-grid-monitor')) {
+      collapseTimelineVideos();
+    }
   };
 
   // Load all inline JSON payloads keyed by run id
@@ -159,8 +166,10 @@
     allVideos,
     gridTimeListeners,
     pairTabListeners,
+    collapseMiniListeners,
     notifyPairTab,
     notifyGridListeners,
+    collapseTimelineVideos,
     pauseOthers,
     playerApis,
     pairApis,

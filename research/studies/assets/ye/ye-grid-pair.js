@@ -340,6 +340,18 @@
       }
     };
 
+    const collapseMini = () => {
+      if (!previewOpen) return;
+      stopMiniTick();
+      previewOpen = false;
+      mountMonitorDOM();
+      const vb = el.querySelector('[data-dg-vtoggle]');
+      if (vb) {
+        vb.classList.remove('is-active');
+        vb.setAttribute('aria-pressed', 'false');
+      }
+    };
+
     const mountMonitorDOM = () => {
       destroyMiniVideos();
       if (!previewOpen) { monitorEl.hidden = true; monitorEl.classList.remove('is-dual'); monitorEl.innerHTML = ''; return; }
@@ -553,13 +565,7 @@
         if (miniVidA && !miniVidA.paused) miniVidA.pause();
         if (miniVidB && !miniVidB.paused) miniVidB.pause();
         if (playing) {
-          previewOpen = false;
-          mountMonitor();
-          const vb = el.querySelector('[data-dg-vid]');
-          if (vb) {
-            vb.classList.remove('is-active');
-            vb.setAttribute('aria-pressed', 'false');
-          }
+          collapseMini();
         } else {
           syncOpenMiniVideos(t, true);
         }
@@ -696,6 +702,8 @@
         if (activeView === sk) syncPlayhead(t, shotIdx, playing, true);
       });
     });
+
+    YE.collapseMiniListeners?.add(collapseMini);
 
     updateHead();
     renderTracks();

@@ -1102,6 +1102,9 @@
         syncPlayheadDOM(t, shotIdx, playing, true);
       });
     }
+    YE.collapseMiniListeners?.add(() => {
+      if (previewOpen) setPreviewOpen(false);
+    });
 
     renderControls();
     updateView();
