@@ -1,8 +1,8 @@
 # *You, Everywhere* Study Components & Deviations Reference
 
-This internal maintainer document is the single source of truth for the bespoke components, configuration flags, layout conventions, and Quarto gotchas used in `research/studies/when-you-stop-writing-the-script.qmd` (`assets/you-everywhere.css` + `assets/you-everywhere.js`).
+This internal maintainer document is the single source of truth for the bespoke components, configuration flags, layout conventions, and Quarto gotchas used in `research/studies/when-you-stop-writing-the-script.qmd` (`assets/you-everywhere.css` + `assets/ye/*.js`).
 
-> **Scope note:** This is an internal maintainer guide (alongside `docs/layout-and-design.md` and `docs/auteur-card-guide.md`), outside `_quarto.yml`'s public site build. The study itself is currently a **draft in progress** (`Rev 0.47`) — not yet wired into `_quarto.yml`, `research/overview.qmd`, or `CHANGELOG.md` — and does not alter **Auteur Script `v0.4.0`** or **Website `v1.1.0`**.
+> **Scope note:** This is an internal maintainer guide (alongside `docs/layout-and-design.md` and `docs/auteur-card-guide.md`), outside `_quarto.yml`'s public site build. The study itself is a **draft in progress** — not yet wired into `_quarto.yml`, `research/overview.qmd`, or `CHANGELOG.md` — and does not alter **Auteur Script `v0.4.0`** or **Website `v1.1.0`**. *(Do not track study revision numbers inside this guide; revision history lives strictly in the study itself.)*
 
 ---
 
@@ -34,21 +34,21 @@ include-in-header:
   - text: '<script src="assets/ye/ye-init.js" defer></script>'
 ```
 
-> **Quarto nested-include rule (`Rev 0.39`):** Per-run prose lives in `research/studies/_you-everywhere/_r1.qmd`, `_r2.qmd`, `_r3.qmd` (leading `_` prevents standalone HTML rendering). Inside those partials, **nested `{{< include >}}` paths resolve relative to the parent document (`research/studies/`)**, so JSON includes must be written `{{< include _you-everywhere/_data/<name>.json >}}` — never `_data/<name>.json`. Image paths similarly stay `assets/you-everywhere/...`.
+> **Quarto nested-include rule:** Per-run prose lives in `research/studies/_you-everywhere/_r1.qmd`, `_r2.qmd`, `_r3.qmd`, and `_triad-a-recap.qmd` (leading `_` prevents standalone HTML rendering). Inside those partials, **nested `{{< include >}}` paths resolve relative to the parent document (`research/studies/`)**, so JSON includes must be written `{{< include _you-everywhere/_data/<name>.json >}}` — never `_data/<name>.json`. Image paths similarly stay `assets/you-everywhere/...`.
 
-### Decoupled File Map (`Rev 0.39`)
+### Decoupled File Map
 
 | File | Role |
 |---|---|
-| `research/studies/when-you-stop-writing-the-script.qmd` | Thin narrative spine (~560 lines) calling `{{< include _you-everywhere/_r#.qmd >}}` |
+| `research/studies/when-you-stop-writing-the-script.qmd` | Thin narrative spine calling `{{< include _you-everywhere/_*.qmd >}}` |
 | `research/studies/_you-everywhere/_r1.qmd`..`_r3.qmd`, `_triad-a-recap.qmd` | Per-run prose, visual plates, Triad pause checkpoints, and `<script type="application/json">` include tags |
 | `research/studies/_you-everywhere/_data/*.json` | Pure, lintable JSON payloads (`r1`, `r2a`, `r2b`, `r2-morph`, `r2-dissector`, `r3a`, `r3b`, `r3-morph`, `r3a-dissector`, `r3b-dissector`, `r3-audit`) |
-| `assets/ye/ye-core.js` | Shared `window.YE` registry (`esc`, `ICON`, formatters, `runs`, `loadRuns`, `allVideos`, `pauseOthers`, `playerApis`, `pairApis`, listeners, lightbox + Escape close) |
+| `assets/ye/ye-core.js` | Shared `window.YE` registry (`esc`, `ICON`, formatters, `runs`, `loadRuns`, `allVideos`, `pauseOthers`, `collapseMiniListeners`, `collapseTimelineVideos`, `playerApis`, `pairApis`, listeners, lightbox + Escape close) |
 | `assets/ye/ye-run-card.js` | Single Run Card + Inspect modal (`mountSingleRunCard`, `closeModal`, `isModalOpen`) |
 | `assets/ye/ye-run-pair.js` | Dual-Run Pair Card (`mountRunPair`, `separatePrompts`, `pauseAll`, `isAnyPlaying`) |
-| `assets/ye/ye-grid.js` | Single 2-track timeline + Triad C simulator (`mountArithmeticGrid`, silent mini-video frame mirror on external play) |
-| `assets/ye/ye-grid-pair.js` | Shared-ruler dual timeline (`mountPairedGrid`, live Play/Pause sync + silent mini-video frame mirror on external play) |
-| `assets/ye/ye-morph.js` | Stacked pacing comparison + SVG duration graph (`mountPacingMorph`) |
+| `assets/ye/ye-grid.js` | Single 2-track timeline + Triad C simulator (`mountArithmeticGrid`; auto-collapses mini-video on any Media play) |
+| `assets/ye/ye-grid-pair.js` | Shared-ruler dual timeline (`mountPairedGrid`, live Play/Pause sync; auto-collapses mini-video on any Media play via `collapseMini()`) |
+| `assets/ye/ye-morph.js` | Stacked pacing comparison + SVG duration graph (`mountPacingMorph`) and 2-variant grouped bar mode (`mode: "paired-bars"`, sticky click-lock) |
 | `assets/ye/ye-dissector.js` | Interactive Prompt Dissector + paired switcher (`mountPromptDissector`, `mountDissectorPair`, default-on Focus mode + right-side Browse glow) |
 | `assets/ye/ye-audit-visuals.js` | Data-driven visual audit plates replacing wide tables (`mountPoolProof`, `mountIdentityCheck`, `mountEmotionStrip`, `mountAestheticBoard`) |
 | `assets/ye/ye-init.js` | Deterministic boot entrypoint (`YE.loadRuns()` → mount all 11 selectors in order with nesting guards) |
@@ -69,7 +69,7 @@ To give a Run Card a numbered Quarto **`Media`** caption and cross-reference (`@
 
 <div class="ye-run-card" data-ye-run="R1"></div>
 
-`R1` run plate — Coastal Brazil ($L_0$, `FIONA`, $10\,\text{s}$).
+$R_1$ run plate — Coastal Brazil ($L_0$, Fiona, $10\,\text{s}$).
 :::
 
 <script type="application/json" data-ye-data="R1">{ ... }</script>
@@ -90,7 +90,7 @@ To give a Run Card a numbered Quarto **`Media`** caption and cross-reference (`@
 | `audit[]` | `{ tag, cue, text }` | Qualitative Pass 2 cue-tag list rendered inside `Inspect` → `Audit` with automatic tag counts. |
 | `prompts[]` | `{ key, label, selected, text }` | **Archive only the selected verbatim prompt** per run (candidate variants stay in drafting notes, not published). |
 
-#### Locked UI Contracts (`Rev 0.23`–`Rev 0.27`)
+#### Locked UI Contracts
 
 - **Inline plate:** `Player` (`760px`) | `Rail` (`1000px`) underline switch, centered frosted Play overlay (`.ye-center-play`), corner `Ref` portrait (auto-collapses after `3s` of playback, restores on pause), single-active-video guard, separate **`Clip`** loop (default ON) & **`Shot`** loop, `1× / 0.5× / 0.25×` speed, borderless `2 fps` drag/click scrubber, 5-column CSS Grid right rail (`3px | 1.65rem | 3.7rem | minmax(0, 1fr) | 8px`), live active-shot detail readout, bottom-anchored `Flagged issues` jump links + **`Audit`** quick button, and collapsed-by-default `Prompt used` strip.
 - **`Inspect` modal (`min(1180px, 95vw)` × `min(680px, 88dvh)`):** Left column mirrors synced video + transport + scrubber + bottom-anchored issues + keyboard hints; right column holds 5 tabs: **`Shots`**, **`Audit`** (with tag-count summary), **`Prompt`**, **`Contact strip`** (with `Enlarge` + `Input reference` zoom), and **`Meta`** (single-column ruled `<dl>` specimen sheet).
@@ -102,13 +102,13 @@ To give a Run Card a numbered Quarto **`Media`** caption and cross-reference (`@
 
 ### B. Interactive Two-Track (`Visual` + `Audio`) Timeline (`.ye-grid-diagram`)
 
-Mounted via `<div class="ye-grid-diagram" data-ye-grid="R1" …></div>` inside `::: {.study-outset}` → `::: {#fig-*}`. Pulls shot labels, pairs, and flags directly from `runs[id]` (the same inline JSON payload used by the Run Card) — zero duplicate HTML tables.
+Mounted via `<div class="ye-grid-diagram" data-ye-grid="R1" …></div>` inside `::: {.study-outset}` → `::: {#fig-*}`. Pulls shot labels, pairs, and flags directly from `runs[id]` (the same inline JSON payload used by the Run Card) — zero duplicate HTML tables. **Do not stack a Timeline directly beneath its Media card with no text buffer** (let an introductory paragraph separate watching the clip from dissecting the schedule).
 
 Each diagram renders **two grouped tracks**:
 - **Visual:** `Place` layer (`5 × 2s` clickable blocks) + `Shots` layer (`10 × 1s` clickable cells with alternating **Wide → Tight** pair brackets).
 - **Audio:** `Music` layer (acoustic instrumental bar, cut-boundary ticks, clickable `3s` same-palette dot) + `Foley / SFX` layer (unscripted ambience/footsteps strip).
 
-Even with `data-ye-grid-sim="false"`, `R1` remains interactively inspectable within its own clip context: a synced **`Play` / `Pause`** button (state-guarded so `rAF` never replaces button DOM during clicks), a **`Video`** toggle opening a compact inline `16:9` mini monitor (**collapsed by default**; auto-opens on **`Play`** and shares the single-active-video guard with `Media 1`), a live vertical playhead sweeping across both tracks (aligned via `.ye-grid-playhead-rail`), **`All | Wide | Tight`** role filter pills, clickable layers, and an inline active-detail readout bar with **`↑ Media 1`** scroll jump.
+Even with `data-ye-grid-sim="false"`, `R1` remains interactively inspectable within its own clip context: a synced **`Play` / `Pause`** button (state-guarded so `rAF` never replaces button DOM during clicks), a **`Video`** toggle opening a compact inline `16:9` mini monitor (**collapsed by default**; auto-opens on **`Play`** inside the timeline, and **auto-collapses whenever any Media card starts playing** via `YE.collapseMiniListeners`), a live vertical playhead sweeping across both tracks (aligned via `.ye-grid-playhead-rail`), **`All | Wide | Tight`** role filter pills, clickable layers, and a height-stabilized inline readout bar (`min-height: 3.15rem`) with **`↑ Media 1`** scroll jump.
 
 #### Declarative Feature Flags (`data-ye-grid-*`)
 
@@ -124,18 +124,6 @@ Even with `data-ye-grid-sim="false"`, `R1` remains interactively inspectable wit
 | `data-ye-grid-hold` | `"true"` \| `"false"` | `"false"` | Initial `2× 2s` hold state (`tight < 0.90s`, `starved < 0.70s` budget indicators). |
 | `data-ye-grid-seek` | `"true"` \| `"false"` | `"true"` | Enables bidirectional playhead sync, clickable layers, detail readout bar, and Run Card seeking (`playerApis.get(runId)` + `gridTimeListeners`). |
 | `data-ye-grid-contrast` | `"true"` \| `"false"` | `"false"` | Opt-in dashed *Illustrative (not generated)* uneven-rhythm comparison row (off on `R1`). |
-
-**Calm `R1` usage (current, clip-scoped interactivity):**
-
-```html
-<div class="ye-grid-diagram"
-     data-ye-grid="R1"
-     data-ye-grid-sim="false"
-     data-ye-grid-seek="true"
-     data-ye-grid-contrast="false"
-     role="region"
-     aria-label="R1 interactive two-track Visual and Audio timeline across 10 seconds"></div>
-```
 
 **Full Triad C (`R7`–`R9`) simulator example (reuse same code, just flip flags):**
 
@@ -154,7 +142,7 @@ Even with `data-ye-grid-sim="false"`, `R1` remains interactively inspectable wit
 
 #### Optional `timeline` Override Schema (`data.timeline`)
 
-For non-uniform runs (such as `R2a` and `R2b`), add an optional `timeline` object to the run's inline `<script type="application/json" data-ye-data="R#">` payload. When omitted (as on `R1`), `.ye-grid-diagram` keeps its default uniform behavior. All fields inside `timeline` are optional and active whenever `data-ye-grid-sim="false"` (or while the simulator drawer is closed):
+For non-uniform runs (such as `R2a`, `R2b`, `R3a`, `R3b`), add an optional `timeline` object to the run's inline `<script type="application/json" data-ye-data="R#">` payload. When omitted (as on `R1`), `.ye-grid-diagram` keeps its default uniform behavior. All fields are optional and active whenever `data-ye-grid-sim="false"` (or while the simulator drawer is closed):
 
 | Key | Type | Default / Behavior |
 |---|---|---|
@@ -169,11 +157,11 @@ For non-uniform runs (such as `R2a` and `R2b`), add an optional `timeline` objec
 | `foot` | `string` *(HTML)* | Replaces the footer summary note inside `[data-g-foot]`. |
 | `showFilter` | `boolean` | `false` — hides the `Show All | Wide | Tight` filter strip on non-uniform timelines unless explicitly opted in. |
 
-Sub-second shots (`dur < 0.9s`) automatically receive `.is-compact` for tighter padding and ellipsis-safe clipping so narrow segments never overflow the track. Multiple Run Cards and grids (`R1`, `R2a`, `R2b`, …) share the page-wide single-active-video guard (`allVideos`) while scoping playhead listeners (`gridTimeListeners`) and mini-monitor controls strictly by `runId`.
+Sub-second shots (`dur < 0.9s`) automatically receive `.is-compact` for tighter padding and ellipsis-safe clipping so narrow segments never overflow the track. Multiple Run Cards and grids share the page-wide single-active-video guard (`allVideos` + `collapseMiniListeners`) while scoping playhead listeners (`gridTimeListeners`) and mini-monitor controls strictly by `runId`.
 
 ---
 
-### C. Evidence Plates & Side-by-Side Layouts
+### C. Evidence Plates, Recap Grid & Side-by-Side Layouts
 
 All placed inside `::: {.study-outset}` (`1000px`) — **never** built-in Quarto `.column-*` classes (see `docs/layout-and-design.md` Override Contract #5).
 
@@ -185,67 +173,70 @@ All placed inside `::: {.study-outset}` (`1000px`) — **never** built-in Quarto
 | `.ye-pair-stack` + `.ye-stack-item` + `.ye-stack-tag` | Vertical 2-frame stack with translucent corner tags | Contrasts consecutive locations (e.g., `#5` glasshouse vs. `#7` overlook). |
 | `.ye-evidence-trio` | Equal-height flex trio (`0.747 : 1.779 : 1.779`) | Portrait reference beside two `16:9` frames (e.g., `R2` collar-bleed plate). |
 | `.ye-pair-grid` | Responsive `2×2` grid of `16:9` frames | Compact insert/closing-hold gallery (collapses to 1 col on mobile). |
-| `.ye-strip-figure` | Styles Quarto `::: {#fig-* layout-ncol=3}` subfigures | Crisp 3-panel progression strips with left-aligned subcaptions and `group="r1-evidence"` lightbox navigation. |
+| `.ye-recap-grid` + `.ye-recap-card` (`.is-l0` / `.is-l1` / `.is-l2`) | Responsive 3-column hairline editorial strip | Triad pause-and-pickup checkpoint cards (e.g., `_triad-a-recap.qmd`). |
+| `.ye-strip-figure` | Styles Quarto `::: {#fig-* layout-ncol=3}` subfigures | Crisp 3-panel progression strips with left-aligned subcaptions and lightbox group navigation. |
 
 ---
 
-### D. Reusable Dual-Run Pair Card & Merged Timeline (`Rev 0.30`)
+### D. Reusable Dual-Run Pair Card & Merged Timeline
 
-Designed for **`R2` (`R2a`/`R2b`)** and reusable for twin pairs (`R4`↔`R6`, `R10`↔`R20`) so paired runs keep **one** `Media` number (`Media 2`, reserving `Media 3` for `R3`) and **one** shared time ruler:
+Designed for paired runs (`R2a`/`R2b`, `R3a`/`R3b`) and twin pairs (`R4`↔`R6`, `R10`↔`R20`) so pairs keep **one** `Media` number and **one** shared time ruler:
 
 - **Pair Run Plate:** `<div class="ye-run-pair" data-ye-pair="R2a,R2b" data-ye-pair-id="R2" data-ye-pair-title="..." data-ye-label-a="Seed A" data-ye-label-b="Seed B" data-ye-default-tab="compare"></div>`
-  - **Tabs:** `Compare` (`2-up sync` side-by-side clips with shared scrubber and single-active-audio switch **`A | B | Mute`**, plus aligned `2 fps strips` stacked view) | `Seed A` (full Run Card) | `Seed B` (full Run Card).
+  - **Tabs:** `Compare` (`2-up sync` side-by-side clips with shared scrubber and single-active-audio switch **`A | B | Mute`**, plus aligned `2 fps strips` stacked view) | `Seed A` / `Var B` (full Run Card) | `Seed B` / `Var C` (full Run Card).
   - Deduplicates the shared verbatim `Prompt used` strip at the bottom (`hidePrompt: true` on child Run Cards).
-  - **Distinct-prompt pairs (`Rev 0.37`, e.g. `R3`):** add `data-ye-separate-prompts="true"` (and optional `data-ye-pair-sub="..."` to override the default `2 seeds` subtitle). Hides the single shared bottom prompt strip on `Compare` and mounts each child Run Card with its own verbatim `Prompt used` strip (`hidePrompt: false`). Audio dot `aria-label` dynamically reflects `data-ye-label-a` / `data-ye-label-b`.
-- **Merged Shared-Ruler Timeline (2-way synced, `Rev 0.31` / `Rev 0.38`):** `<div class="ye-grid-diagram" data-ye-grid-pair="R2a,R2b" data-ye-label-a="Seed A" data-ye-label-b="Seed B" data-ye-media-label="Media 2"></div>`
-  - Shares **`Compare | Seed A | Seed B`** state 2-way with `Media 2` (`pairTabListeners`): switching either control updates both.
-  - **`Rev 0.38` / `Rev 0.47` playback & mini-video sync:** `syncPlayhead` updates the timeline's Play/Pause button live (`updatePlayBtnUI`), `toggleMiniPlayback` pauses the active `Media` plate player (`pairApis.get(pairKey).pauseAll()`) instead of launching a competing audio stream, and whenever **Media** starts playing (`fromExternal && playing`), the timeline's inline **Video** mini preview auto-collapses (`previewOpen = false`) so two videos never compete on screen. The same auto-collapse applies to single-run grids (`ye-grid.js`).
-  - Optional per-pair overrides: `data-ye-shared-audio`, `data-ye-shared-audio-note`, and `data-ye-legend-warn` (prevents `R2` foghorn/collar-bleed copy leaking into other paired timelines).
-  - **`Compare` mode:** compact color-coded `Place` micro-strips (dot visual indicator on `< 1.6s` segments, short text on wider segments) right above slim proportional `Shots` cut-timing bars, plus a default-closed compact **`2-up` mini video preview** (`Audio: A | B | Mute`).
-  - **`Seed A` / `Seed B` mode:** expands only the active seed's full 2-track timeline (`Place` + `Shots` + `Brackets` + `Music`/`Foley` + `cutMarkers`) with a single-stream mini preview and `↑ Media 2` jump link.
+  - **Distinct-prompt pairs (e.g., `R3`):** add `data-ye-separate-prompts="true"` (and optional `data-ye-pair-sub="..."`). Hides the shared bottom prompt strip on `Compare` and mounts each child Run Card with its own verbatim `Prompt used` strip (`hidePrompt: false`). Audio dot `aria-label` reflects `data-ye-label-a` / `data-ye-label-b`.
+- **Merged Shared-Ruler Timeline (2-way synced):** `<div class="ye-grid-diagram" data-ye-grid-pair="R2a,R2b" data-ye-label-a="Seed A" data-ye-label-b="Seed B" data-ye-media-label="Media 2"></div>`
+  - Shares tab state 2-way with its paired `Media` card (`pairTabListeners`).
+  - **Playback & auto-collapse:** `syncPlayhead` updates Play/Pause live (`updatePlayBtnUI`), `toggleMiniPlayback` pauses the active `Media` player (`pairApis.get(pairKey).pauseAll()`), and whenever **any** `Media` card plays (`YE.pauseOthers` → `collapseTimelineVideos()`), `collapseMini()` stops and collapses the inline **Video** mini preview and resets `[data-dg-vtoggle]`.
+  - Optional per-pair overrides: `data-ye-shared-audio`, `data-ye-shared-audio-note`, and `data-ye-legend-warn`.
+  - **`Compare` mode:** compact color-coded `Place` micro-strips (dot marker on `< 1.6s` segments, short text on wider segments) right above slim proportional `Shots` cut-timing bars, plus a default-closed compact **`2-up` mini video preview**.
+  - **Single-variant mode:** expands only the active run's full 2-track timeline (`Place` + `Shots` + `Brackets` + `Music`/`Foley` + `cutMarkers`) with a single-stream mini preview and `↑ Media` jump link.
 
 ---
 
-### E. Animated Pacing Morph & Interactive Prompt Dissector (`Rev 0.32`)
+### E. Animated Pacing Morph, Paired Duration Bars & Interactive Prompt Dissector
 
-Two reusable pre-generation monograph plates designed to introduce a run's intent, Auteur Script mapping, and educated guesses *before* showing footage (zero prompt duplication — both read straight from the run's inline `data-ye-data` JSON):
+Two reusable monograph plates that read directly from inline `data-ye-data` JSON (zero prompt duplication):
 
-- **Stacked Pacing Comparison & Paired Duration Bars (`data-ye-morph` + `data-ye-morph-data`, `Rev 0.34` / `Rev 0.42`):**
-  - Default mode renders all states stacked vertically on one shared `0–10s` ruler plus an aligned inline SVG **shot-duration dynamics** line graph with hover tooltips, click-to-isolate rows/legend pills, and **`Play sweep`**.
-  - `"mode": "paired-bars"` (`r3-morph.json`) renders a clean 2-variant comparison with aligned cut-seam lanes above shoulder-to-shoulder SVG grouped bars (`#1`–`#8`), cap/tie whiskers, and hover cross-highlighting + `↑ Media` jumps.
-  - States with `"runId": "R2a"` pull exact shot start/end widths, shot sizes, and pair colors directly from `runs[runId]`.
-  - Optional `jumpTarget` + `jumpPairId` + `jumpLabel` links straight into `Media 2` (`Seed A` / `Seed B`) via `pairApis.get(id).showAndSeek(id, 0)`.
-- **Interactive Prompt Dissector (`data-ye-dissector` + `data-ye-dissector-data`, `Rev 0.34` / `Rev 0.38`):**
-  - Explicitly overrides Quarto `<figure>` `text-align: center` inheritance (`text-align: left` across both prompt and inspector columns).
-  - Splits `runs[sourceRunId].prompts[0].text` into **collapsible** `[TAG]` Macro-Block sections (supports multi-word tags like `[LOCATION POOL]` and `[WARDROBE POOL]`, `Rev 0.38`), auto-renders `[AESTHETIC]` `Key: value` lines as crisp 2-column rows, wraps `cues[].match` into clickable highlight buttons, and styles non-clickable `emphasis[]` phrases with subtle bold dotted underlines.
-  - Optional labels (`compareLabel`, `bridgeTargetLabel`, `stillAbsentLabel`, `revealLabel`, `br.target`) generalize the inspector across $L_1$, $L_2$, and future levels.
-  - **Paired switcher (`data-ye-dissector-pair="R3a,R3b"`):** mounts two distinct dissectors behind a compact **Var B | Var C** tab header (`data-ye-label-a`, `data-ye-label-b`).
-  - **Focus mode (default ON) & Browse glow (`Rev 0.40`):** Only the active Macro-Block stays expanded on load and while stepping through notes on the right inspector; clicking **Focus mode: On / Off** or **Expand all / Collapse all** unlocks every pillar cleanly. A calm, theme-aware pulsing glow highlights the top-right **Browse `← n / total →`** pill (stopped automatically after first click and disabled under `prefers-reduced-motion: reduce`).
-  - Sticky right inspector places the **`← n / total →`** pager inside a **fixed top bar** (never shifted by note length) above **3 underline lenses**: **`Why written`**, **`Auteur bridge`** (`Kept` / `Split out` / `Expanded` / `Flattened`, compiled `.html` URLs in `docHref`), and spoiler-safe **`Guess → Result`** (`Pre-run guess` → `Reveal R2a / R2b`, plus optional `rangeDial`). Uses `<div>` (not `<h6>`) for the inspector title.
+- **Stacked Pacing Comparison & Paired Duration Bars (`data-ye-morph` + `data-ye-morph-data`):**
+  - **Default mode (`r2-morph.json`):** renders all states stacked vertically on one shared `0–10s` ruler plus an aligned inline SVG **shot-duration dynamics** line graph with hover tooltips, click-to-isolate rows/legend pills, **`Play sweep`**, and optional `chartTitle`, `summaryHTML`, `playAria`, `svgAria`, per-state `dashed` / `straight`, and `compareRunIds` delta strip.
+  - **`"mode": "paired-bars"` (`r3-morph.json`):** focused 2-variant comparison (no prior-run baselines) with aligned 2-row cut-seam lanes above **shoulder-to-shoulder SVG grouped bars (`#1`–`#8`)**, cap/gap whiskers (`tie` marker on exact matches), hover preview, **sticky click-lock** (`Locked` badge + `.is-locked` ring + **`Unlock`** button), and `↑ Media` jumps inside a height-stabilized readout (`min-height: 3.4rem`).
+- **Interactive Prompt Dissector (`data-ye-dissector` + `data-ye-dissector-data`):**
+  - Explicitly overrides Quarto `<figure>` `text-align: center` inheritance (`text-align: left` across both columns).
+  - Splits `runs[sourceRunId].prompts[0].text` into collapsible `[TAG]` Macro-Block sections (supports multi-word tags like `[LOCATION POOL]` and `[WARDROBE POOL]`), auto-renders `[AESTHETIC]` `Key: value` lines as 2-column rows, wraps `cues[].match` into clickable highlight buttons, and styles `emphasis[]` phrases with dotted underlines.
+  - Optional labels (`compareLabel`, `bridgeTargetLabel`, `stillAbsentLabel`, `revealLabel`, `br.target`) generalize the inspector across levels.
+  - **Paired switcher (`data-ye-dissector-pair="R3a,R3b"`):** mounts two distinct dissectors behind a compact tab header (`data-ye-label-a`, `data-ye-label-b`).
+  - **Focus mode (default ON) & Browse glow:** Only the active Macro-Block stays expanded on load and while stepping through notes; **Focus mode: On / Off** and **Expand all / Collapse all** unlock every block. A pulsing glow highlights the top-right **Browse `← n / total →`** pill (stopped after first click and disabled under `prefers-reduced-motion: reduce`).
+  - Sticky right inspector places the **`← n / total →`** pager inside a **fixed top bar** above **3 underline lenses**: **`Why written`**, **`Auteur bridge`** (compiled `.html` URLs in `docHref`), and spoiler-safe **`Guess → Result`** (plus optional `rangeDial`). Uses `<div>` (not `<h6>`) for the inspector title.
 
 ---
 
-### F. Reusable Visual Audit Plates (`ye-audit-visuals.js`, `Rev 0.40` / `Rev 0.41`)
+### F. Reusable Visual Audit Plates (`ye-audit-visuals.js`)
 
 Replaces static Markdown comparison tables with theme-aware, data-driven visual plates powered by `script[type="application/json"][data-ye-audit-data="<key>"]`:
 
-- **8-Column Pool-Indirection Matrix (`data-ye-pool-proof="<key>"`):** Always-visible 5-tier layout (no toggle): `[LOCATION POOL]` chips → `8` location frames → center `[EXECUTION]` bar (`#1`–`#8`) → `8` wardrobe frames (dashed `No cast`/`Hand` slots) → `[WARDROBE POOL]` chips. Hovering/clicking any column highlights both frames and draws live SVG wires (dashed amber = cross-pool borrow); hovering any pool chip lights up every shot pulling or borrowing from it.
-- **Identity & Written `[EMOTION]` Check (`data-ye-identity-check="<key>"`):** Keeps the studio reference portrait locked on the left beside an interactive visible-shot switcher verifying both likeness/exclusion and whether the written `[EMOTION]` beat appeared.
-- **Face-Visibility Bar & Emotion Chain (`data-ye-emotion-strip="<key>"`):** Proportional `0–10s` shot bar color-coded across **Face visible**, **Rear / profile**, **Hand only**, and **Empty scenery** (click any segment for exact no-face timestamps and jump link), stacked above an explicit **Planned vs. On-screen `[EMOTION]` order check** strip and the 5-beat frame cards with per-card order tags.
-- **`[AESTHETIC]` Visual Key Viewer (`data-ye-aesthetic-board="<key>"`):** Interactive key-pill bar (default **Key viewer**) rendering side-by-side real shot frames (`Var B` | `Var C`, lightbox-zoomable) with prompt cues, status badges, and `↑ Media` jump links. Quiet **All keys** toggle opens the compact 2-column summary grid.
+- **8-Column Pool-Indirection Matrix (`data-ye-pool-proof="<key>"`):** Always-visible 5-tier layout (no view toggle): `[LOCATION POOL]` chips → `8` location frames → center `[EXECUTION]` bar (`#1`–`#8`) → `8` wardrobe frames (dashed `No cast`/`Hand` slots) → `[WARDROBE POOL]` chips. Hover previews while unlocked; **clicking any shot column or pool chip locks its live SVG wires** (`Locked` badge + inset `.is-locked` outline + **`Unlock`** button; clicking a locked frame again opens the lightbox). Dashed amber arcs mark cross-pool borrows; dashed red chips mark omitted entries. Readout uses `min-height: 5.5rem`.
+- **Identity & Written `[EMOTION]` Check (`data-ye-identity-check="<key>"`):** Locks the studio reference portrait on the left beside an interactive visible-shot switcher checking both likeness/exclusion and whether the written `[EMOTION]` beat appeared (`min-height: 224px`).
+- **Face-Visibility Bar & Emotion Chain (`data-ye-emotion-strip="<key>"`):** Proportional `0–10s` shot bar color-coded across **Face visible**, **Rear / profile**, **Hand only**, and **Empty scenery** (click any segment for exact no-face timestamps and jump link; `min-height: 3.25rem` readout), stacked above an explicit **Planned vs. On-screen `[EMOTION]` order check** strip and 5-beat frame cards with per-card order tags (`In slot`, `Late`, `Early`, `Swapped`).
+- **`[AESTHETIC]` Visual Key Viewer (`data-ye-aesthetic-board="<key>"`):** Interactive key-pill bar (default **Key viewer**) rendering side-by-side real shot frames (lightbox-zoomable) with prompt cues, status badges, and `↑ Media` jump links (`min-height: 122px` body). Quiet **All keys** toggle opens the compact 2-column summary grid.
 
 ---
 
 ## 3. Study-Specific Authoring & Typography Rules
 
-- **3-Tier Typography Standard for Long-Form Readability (`Rev 0.25` + `Rev 0.33`):**
+- **3-Tier Typography Standard for Long-Form Readability:**
   1. **LaTeX math (`$...$`):** Run identifiers (`$R_1$`–`$R_{20}$`, `$R_{2a}$`, `$R_{2b}$`), conceptual series (`$L_0$`–`$L_4$`, `$H_1$`–`$H_6$`, `$\text{RQ}_1$`–`$\text{RQ}_4$`), durations (`$10\,\text{s}$`, `$2.13\,\text{s}$`), aspect ratios (`$16\text{:}9$`, `$9\text{:}16$`), frame rates (`$2\,\text{fps}$`), sample sizes (`$n = 1$`), formulas (`$10\,\text{s} \div 5$`), and numeric counts in prose/tables/captions. *(Keep literal `R1`/`R2a`/`R2b` inside YAML, JSON, HTML attributes, filenames, and UI plate badges.)*
   2. **Inline `` `code` ``:** Strictly literal script/prompt syntax and technical tokens — Macro-Blocks (`[INTENT]`, `[CHARACTERS]`, `[AESTHETIC]`, `[EXECUTION]`, `[EMOTION]`), `->`, `@image1`, prompt fields/toggles (`Shot Count`, `Pacing`, `Optional V.O.`, `Hold On`, `Hold Off`, `V.O. Off`, `Auto V.O.`, `Custom V.O.`), filenames (`<run-id>.mp4`), versions (`v0.4.0`, `0.7.1`), CLI commands, and literal timecodes (`` `00:00` ``).
-  3. **Plain / Bold text (no pill boxes):** Shot references (`#1`, `#7`), cast names (`FIONA`, `ROBERT`), variant labels (`Variant B`, `Variant C`), and UI/tab/track names (**Place**, **Shots**, **Music**, **Compare**, **Seed A**, **Seed B**, **Media 1**, **Media 2**).
+  3. **Plain / Bold text (no pill boxes):** Shot references (`#1`, `#7`), cast names in **normal case** (`Fiona`, `Robert`, `Rosa` — bold when emphasizing), variant labels (`Variant B`, `Variant C`), and UI/tab/track names (**Place**, **Shots**, **Music**, **Compare**, **Seed A**, **Seed B**, **Media 1**, **Media 2**).
+- **Zero-number *at a glance* callouts:** Keep every `$R_n$ at a glance` callout a pure qualitative session recap with **zero digits** in the bullet text — all counts, timings, and percentages stay in body prose, figures, and visual plates.
+- **Collapsible technical notes:** Wrap cut-detection/frame-rounding technical footnotes inside `::: {.callout-note appearance="minimal" collapse="true"} ## Technical cut-detection note`.
+- **Prefer interactive/visual plates over static Markdown tables** when presenting comparisons, pools, or per-key audits.
 - **Platform-agnostic body:** `HappyWan`, `eachlabs.ai`, and `Gemini Helium` appear strictly in Metadata, Disclosure, Abstract, Introduction, and Revision history.
 - **No `notes/` or unpublished internal paths:** Never link or cite `notes/` or `FRAMEWORK_INTENT.md` in the `.qmd`.
 - **Observation prose vs. `Meta`:** Keep technical file metrics (`Mbps`, `SSIM`, `PSNR`, `dB`) out of narrative observations — store them strictly inside `Inspect` → `Meta`.
 - **Introduce controls once (no repeat tutorials):** Walk readers through *how to use* a component only on its **first appearance** (`R1` for single Run Card & timeline; `R2` for Pacing Morph, Prompt Anatomy, dual-seed pair card, and shared-ruler timeline). Subsequent runs ($R_3$+) skip UI click-by-click instructions and go straight to findings, relying on self-evident UI labels and cues. *(Brand-new components receive at most one crisp sentence explaining what they show.)*
+- **Verify `jumpTarget` anchors after replacing tables/figures:** Whenever a table becomes a figure (`#tbl-*` → `#fig-*`), update all `"jumpTarget"` entries inside `_data/*-dissector.json` and `_data/*-morph.json`.
 - **Multimodal audit hygiene:** Never pass `["transcript"]` when auditing instrumental/non-dialogue clips (automated ASR hallucinates text on quiet music). Pass `["frames", "audio"]` only and verify audio with human listening.
 - **Display vs. generator portraits:** Generator receives clean unwatermarked portraits; published web cards/plates display watermarked copies from `vector-film-dashboard`.
 
@@ -255,7 +246,7 @@ Replaces static Markdown comparison tables with theme-aware, data-driven visual 
 
 Keep these in mind when extending `you-everywhere.{css,js}` or reusing these plates in future studies:
 
-1. **Nested `#####`/`######` prose width (`styles/layout.css`):** Quarto nests a `<section>` for every heading level. Originally `styles/layout.css` only centered prose up to depth 3 (`####`), causing `#####` beats inside `#### R1` to stretch across `1000px`. Extended to depths 4 and 5 in `styles/layout.css` (`Rev 0.26`).
+1. **Nested `#####`/`######` prose width (`styles/layout.css`):** Quarto nests a `<section>` for every heading level. Originally `styles/layout.css` only centered prose up to depth 3 (`####`), causing `#####` beats inside `#### R1` to stretch across `1000px`. Extended to depths 4 and 5 in `styles/layout.css`.
 2. **Raw `{=html}` blocks bypass Pandoc `$...$` math:** Inside `.study-meta-grid` and `.study-disclosure`, write `<span class="math inline">\(10\,\text{s}\)</span>` and `<span class="math inline">\(n = 1\)</span>` rather than `$...$`.
 3. **Global `main pre` rule (`styles/base.css`):** `main pre:not(.sourceCode):not([class*="auteur-"])` overrides low-specificity `<pre>` styles. `Prompt used` requires `main .ye-card .ye-used-prompt pre.ye-prompt-pre` to stay borderless and flush.
 4. **`.ye-tabs` scrollbar bug on Windows:** `margin-bottom: -1px` inside `overflow-x: auto` triggers a 1px vertical scrollbar. Keep `box-shadow: inset 0 -1px 0 var(--as-border)` + `overflow-y: hidden; scrollbar-width: none;`.
@@ -263,8 +254,10 @@ Keep these in mind when extending `you-everywhere.{css,js}` or reusing these pla
 6. **Inline status dot collapse:** `.ye-flag-dot` requires `display: inline-block;` so empty spans don't collapse to `0×0`.
 7. **Bootstrap `<aside>` grid override:** Never use bare `<aside>` inside custom CSS grids (use `<div role="region">`). See `docs/layout-and-design.md` Override Contract #6.
 8. **Quarto lightbox `title=` & MathJax:** Quarto copies raw subfigure caption text into the anchor `title="..."` attribute (so `$2.13\,\text{s}$` appears literally as `2.13\,\text{s}` in the popup header), and adding `description="..."` displays a second line below it. Decide per study whether to accept that popup quirk or use plain `2.13 s` inside subfigure captions.
-9. **Windows `quarto preview` rename race (`os error 2`):** Running `quarto render <file>` while `quarto preview` watches the same `.qmd` can collide on `_site/` file rename. Check `_site/` mtime / output before re-running, and sync static CSS/JS edits via `Copy-Item` into `_site/`.
+9. **Windows `quarto preview` rename race (`os error 2` / standalone HTML):** Running `quarto render <file>` while `quarto preview` watches the same `.qmd` can collide on `_site/` file rename or emit a stray standalone `.html` beside the `.qmd`. Remove any stray root `.html`/`_files/`, check `_site/` output mtime, and sync static CSS/JS edits via `Copy-Item` into `_site/`.
 10. **Cosmo `p code:not(.sourceCode)` specificity leak inside `.ye-stack-tag`:** Quarto/Cosmo sets `background-color: #f1eee7` with specificity `(0,2,2)`, beating a bare `.ye-stack-tag code` rule `(0,1,1)` and turning corner tags into blank light boxes (light text on light background). Override explicitly with `.ye-stack-tag code:not(.sourceCode)` + `background-color: transparent !important; color: inherit !important;`.
+11. **`overflow-x: auto` + edge transforms/shadows spawn horizontal scrollbars:** Scaling edge frames (`transform: scale(1.03)`), outer `box-shadow: 0 0 0 2px` rings, or the `8px` `.ye-grid-playhead::after` triangle at `left: 100%` overflow scroll containers by a few pixels, triggering full-width OS scrollbars with arrow buttons. Use **inset `outline`** (`outline-offset: -2px`) inside `.ye-pm-scroll` and add internal horizontal padding (`padding: 6px 6px 0.25rem;`) on `.ye-grid-scroll` (plus `overflow-y: hidden` + thin custom scrollbars).
+12. **Height-jumping readouts & tab panels (vertical CLS):** Dynamic hover/click readouts and switched key cards push captions and prose up and down unless reserved upfront. Keep stable `min-height` values on `.ye-pm-readout` (`5.5rem`), `.ye-pbar-readout` (`3.4rem`), `.ye-grid-detail` (`3.15rem`), `.ye-morph-foot` (`3.25rem`), `.ye-vis-detail` (`3.25rem`), `.ye-id-card` (`224px`), and `.ye-aes-stage-body` (`122px`).
 
 ---
 
