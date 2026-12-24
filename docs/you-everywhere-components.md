@@ -52,8 +52,8 @@ include-in-header:
 | `assets/ye/ye-morph.js` | Stacked pacing comparison + SVG duration graph (`mountPacingMorph`) and 2-variant grouped bar mode (`mode: "paired-bars"`, sticky click-lock) |
 | `assets/ye/ye-dissector.js` | Interactive Prompt Dissector + paired switcher (`mountPromptDissector`, `mountDissectorPair`, default-on Focus mode + right-side Browse glow) |
 | `assets/ye/ye-audit-visuals.js` | Data-driven visual audit plates replacing wide tables (`mountPoolProof`, `mountIdentityCheck`, `mountEmotionStrip`, `mountAestheticBoard`) |
-| `assets/ye/ye-r4-visuals.js` | Reusable `L₃` continuity, polarity, presence & color-ribbon plates (`mountWardrobeMatrix`, `mountPolarityDiff`, `mountPresenceBars`, `mountColorRibbon`) |
-| `assets/ye/ye-init.js` | Deterministic boot entrypoint (`YE.loadRuns()` → mount all 15 selectors in order with nesting guards) |
+| `assets/ye/ye-r4-visuals.js` | Reusable `L₃` continuity, polarity, presence, color-ribbon & boundary-corridor plates (`mountWardrobeMatrix`, `mountPolarityDiff`, `mountPresenceBars`, `mountColorRibbon`, `mountBoundaryCorridor`) |
+| `assets/ye/ye-init.js` | Deterministic boot entrypoint (`YE.loadRuns()` → mount all 16 selectors in order with nesting guards) |
 
 ---
 
@@ -231,6 +231,7 @@ Driven by `script[type="application/json"][data-ye-audit-data="<key>"]` (first u
 - **Negative vs. Positive Polarity Diff Board (`data-ye-polarity-diff="<key>"`):** Compact paired quote-to-proof rows contrasting negative prohibition wording against affirmative rephrasing alongside lightbox-zoomable frame proofs.
 - **Subject-Presence Progression Bar (`data-ye-presence-bars="<key>"`):** Stacked `100%` horizontal bars across runs (`Empty scenery | Wide / rear / insert | Readable face`) with hover/click breakdown (`min-height: 2.9rem` readout).
 - **Mirrored Lighting Adherence Ribbon (`data-ye-color-ribbon="<key>"`):** Symmetric stack aligning each clip's `20×1` `2 fps` filmstrip 1-to-1 with its `20`-swatch mean RGB strip and luminance polyline across a shared `0–10s` center ruler (`min-height: 2rem` readout; click locks comparison column).
+- **Side-by-Side Set-Boundary Triptych & `S → T` Trajectory Corridor (`data-ye-boundary-corridor="<key>"`):** Six always-visible conceptual SVGs inside `.study-wide` (`P₁ ∧ P₂`, `Ω \ B`, `(P₁ ∧ P₂) \ B` beside `Open`, `Shaped`, `Pinched`) with hover/click highlighting and a height-stabilized 1-line readout (`min-height: 2.65rem`).
 
 ---
 

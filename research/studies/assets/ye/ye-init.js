@@ -72,4 +72,8 @@
   document.querySelectorAll('[data-ye-color-ribbon]').forEach((mount) => {
     YE.mountColorRibbon?.(mount);
   });
+
+  document.querySelectorAll('[data-ye-boundary-corridor]').forEach((mount) => {
+    YE.mountBoundaryCorridor?.(mount);
+  });
 })();

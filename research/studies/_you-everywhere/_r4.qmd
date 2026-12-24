@@ -173,6 +173,21 @@ $$S_{\text{target}} = \bigl\{\, x \in \Omega \;\big|\; P_1(x) \land P_2(x) \land
 
 Positive rules narrow $\Omega$ by **intersection** ($\land$, *"fences and boundaries, not handcuffs"*). Negative exclusions carve out a **complement** ($\Omega \setminus B$) — genuinely useful whenever your real intent *is* exclusionary (*"not what the reference portrait is wearing"*), even though naming $B$ inside $\Omega \setminus B$ keeps that concept sitting inside the prompt text. In practice, you can mix both deliberately.
 
+@fig-r4-fences places that rule-shape triptych side by side with **how wide you place the fences** from start ($S$, $t = 0$) to finish ($T$, $t = \text{duration}$): leave fences off and paths wander (or fall into the model's own default prior); shape curved boundaries and paths stay varied yet land on intent; pinch them into handcuffs and an off-angle start breaks outside or ricochets tightly down to $T$.
+
+::: {.study-wide}
+::: {#fig-r4-fences}
+```{=html}
+<div class="ye-boundary-corridor"
+     data-ye-boundary-corridor="R4"
+     role="region"
+     aria-label="Side-by-side conceptual SVG diagrams comparing set boundaries inside Omega and S-to-T trajectory corridors"></div>
+```
+
+Side-by-side conceptual geometry — **rule shape** inside $\Omega$ (`P₁ ∧ P₂`, `Ω \ B`, `(P₁ ∧ P₂) \ B`) beside **fence width** from start $S$ to finish $T$ (open, shaped boundaries, and pinched handcuffs).
+:::
+:::
+
 More importantly, that leaves a deeper authorial choice: **write strictly for a model's suspected quirks, or write clearly for yourself as a human reader.** Because model behavior shifts across versions and engines, anchoring the script to clear human-readable intent keeps your work adaptable to whatever model arrives next — the exact reason **Auteur Script stays platform- and model-agnostic**.
 
 ::: {.study-outset}

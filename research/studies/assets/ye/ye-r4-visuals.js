@@ -517,8 +517,232 @@
     showCol(null);
   }
 
+  /* -------------------------------------------------------------------------
+   * 5. Side-by-Side Set-Boundary Triptych + S→T Trajectory Corridor
+   *    ([data-ye-boundary-corridor])
+   * Left group:  3-panel Ω diagram (Intersect | Exclude | Mix deliberately)
+   * Right group: 3-panel S→T corridor (Open | Shaped fences | Handcuffs)
+   * Always visible side by side inside .study-wide; hover/click highlights
+   * any panel and updates a calm height-stabilized 1-line readout below.
+   * ------------------------------------------------------------------------- */
+  function mountBoundaryCorridor(el) {
+    const sets = [
+      {
+        id: 'intersect',
+        label: 'P₁ ∧ P₂',
+        sub: 'Intersect',
+        note: 'Positive rules narrow Ω into a bounded target region — clear destination with room to move inside (e.g., “crimson windbreaker” + “lips calmly closed”).',
+        svg: `
+          <svg viewBox="0 0 180 144" class="ye-bc-svg" aria-hidden="true">
+            <rect x="8" y="8" width="164" height="128" rx="4" class="ye-bc-omega"/>
+            <text x="16" y="23" class="ye-bc-sym">Ω</text>
+            <circle cx="74" cy="76" r="40" class="ye-bc-set-a"/>
+            <circle cx="108" cy="76" r="40" class="ye-bc-set-b"/>
+            <path d="M 91 40.3 A 40 40 0 0 1 91 111.7 A 40 40 0 0 1 91 40.3 Z" class="ye-bc-target"/>
+            <text x="51" y="79" text-anchor="middle" class="ye-bc-lbl">P₁</text>
+            <text x="131" y="79" text-anchor="middle" class="ye-bc-lbl">P₂</text>
+            <text x="91" y="79" text-anchor="middle" class="ye-bc-lbl-target">S</text>
+            <text x="91" y="128" text-anchor="middle" class="ye-bc-cap">bounded target</text>
+          </svg>`,
+      },
+      {
+        id: 'exclude',
+        label: 'Ω \\ B',
+        sub: 'Exclude',
+        note: 'Negative bans punch a hole out of Ω — clear what to avoid, vague where to land (and naming B keeps it visible inside the prompt, as in R₄ₐ’s blue/sigh leaks).',
+        svg: `
+          <svg viewBox="0 0 180 144" class="ye-bc-svg" aria-hidden="true">
+            <rect x="8" y="8" width="164" height="128" rx="4" class="ye-bc-omega-fill"/>
+            <text x="16" y="23" class="ye-bc-sym">Ω</text>
+            <circle cx="106" cy="72" r="24" class="ye-bc-hole"/>
+            <circle cx="106" cy="72" r="4" class="ye-bc-echo"/>
+            <text x="106" y="64" text-anchor="middle" class="ye-bc-hole-lbl">B</text>
+            <text x="106" y="86" text-anchor="middle" class="ye-bc-tiny">echo?</text>
+            <text x="46" y="75" text-anchor="middle" class="ye-bc-cap-muted">open</text>
+            <text x="91" y="128" text-anchor="middle" class="ye-bc-cap">tiny hole, vast space</text>
+          </svg>`,
+      },
+      {
+        id: 'mix',
+        label: '(P₁ ∧ P₂) \\ B',
+        sub: 'Mix',
+        note: 'Positive rules define where to land; a surgical exclusion trims one unwanted corner off the target (e.g., “fresh crimson outfit, minus the portrait coat”).',
+        svg: `
+          <svg viewBox="0 0 180 144" class="ye-bc-svg" aria-hidden="true">
+            <defs>
+              <mask id="ye-bc-mix-mask">
+                <rect x="0" y="0" width="180" height="144" fill="#fff"/>
+                <circle cx="103" cy="54" r="15" fill="#000"/>
+              </mask>
+            </defs>
+            <rect x="8" y="8" width="164" height="128" rx="4" class="ye-bc-omega"/>
+            <text x="16" y="23" class="ye-bc-sym">Ω</text>
+            <circle cx="74" cy="76" r="40" class="ye-bc-set-a"/>
+            <circle cx="108" cy="76" r="40" class="ye-bc-set-b"/>
+            <path d="M 91 40.3 A 40 40 0 0 1 91 111.7 A 40 40 0 0 1 91 40.3 Z" class="ye-bc-target" mask="url(#ye-bc-mix-mask)"/>
+            <circle cx="103" cy="54" r="15" class="ye-bc-hole-sm"/>
+            <text x="103" y="57.5" text-anchor="middle" class="ye-bc-hole-lbl-sm">B</text>
+            <text x="88" y="88" text-anchor="middle" class="ye-bc-lbl-target">S</text>
+            <text x="91" y="128" text-anchor="middle" class="ye-bc-cap">fenced + trimmed</text>
+          </svg>`,
+      },
+    ];
+
+    const corridors = [
+      {
+        id: 'open',
+        label: 'No user fences',
+        sub: 'Open',
+        note: 'Without user boundaries, trajectories wander widely (sometimes getting lucky) — or fall back into the model’s own default rut (dashed), echoing R₁–R₃’s repeating patterns.',
+        svg: `
+          <svg viewBox="0 0 180 144" class="ye-bc-svg" aria-hidden="true">
+            <defs>
+              <marker id="ye-arr-g1" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse">
+                <path d="M 0 1 L 7 4 L 0 7 z" class="ye-bc-arr-g"/>
+              </marker>
+              <marker id="ye-arr-m1" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse">
+                <path d="M 0 1 L 7 4 L 0 7 z" class="ye-bc-arr-m"/>
+              </marker>
+            </defs>
+            <text x="14" y="21" class="ye-bc-time">t = 0</text>
+            <text x="14" y="131" class="ye-bc-time">t = D</text>
+            <path d="M 80 28 C 68 56, 68 92, 80 116" class="ye-bc-ghost"/>
+            <path d="M 100 28 C 112 56, 112 92, 100 116" class="ye-bc-ghost"/>
+            <path d="M 86 24 C 24 38, 18 96, 64 120" class="ye-bc-path" marker-end="url(#ye-arr-g1)"/>
+            <path d="M 94 24 C 158 38, 162 96, 118 118" class="ye-bc-path" marker-end="url(#ye-arr-g1)"/>
+            <path d="M 88 26 C 46 62, 134 62, 92 114" class="ye-bc-path" marker-end="url(#ye-arr-g1)"/>
+            <path d="M 90 26 L 90 112" class="ye-bc-path is-soft" marker-end="url(#ye-arr-m1)"/>
+            <text x="142" y="72" class="ye-bc-tiny" text-anchor="middle">default</text>
+            <text x="142" y="81" class="ye-bc-tiny" text-anchor="middle">prior?</text>
+            <circle cx="90" cy="20" r="7" class="ye-bc-node"/>
+            <text x="104" y="23" class="ye-bc-node-lbl">S</text>
+            <circle cx="90" cy="124" r="7" class="ye-bc-node is-t"/>
+            <text x="104" y="128" class="ye-bc-node-lbl">T</text>
+          </svg>`,
+      },
+      {
+        id: 'shaped',
+        label: 'Boundaries',
+        sub: 'Shaped',
+        note: 'Organic curved fences give enough room for natural variation while reliably guiding diverse starting trajectories into your intended finish T.',
+        svg: `
+          <svg viewBox="0 0 180 144" class="ye-bc-svg" aria-hidden="true">
+            <defs>
+              <marker id="ye-arr-g2" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse">
+                <path d="M 0 1 L 7 4 L 0 7 z" class="ye-bc-arr-g"/>
+              </marker>
+            </defs>
+            <path d="M 76 21 C 34 40, 44 74, 52 92 C 58 106, 68 118, 78 122 L 102 122 C 112 118, 122 106, 128 92 C 136 74, 146 40, 104 21 Z" class="ye-bc-corridor"/>
+            <path d="M 72 22 C 30 42, 42 74, 50 93 C 56 107, 68 119, 79 123" class="ye-bc-fence"/>
+            <path d="M 108 22 C 150 42, 138 74, 130 93 C 124 107, 112 119, 101 123" class="ye-bc-fence"/>
+            <path d="M 86 26 C 60 52, 110 74, 86 114" class="ye-bc-path" marker-end="url(#ye-arr-g2)"/>
+            <path d="M 94 26 C 122 50, 74 78, 94 114" class="ye-bc-path" marker-end="url(#ye-arr-g2)"/>
+            <path d="M 89 27 C 76 62, 76 88, 90 113" class="ye-bc-path" marker-end="url(#ye-arr-g2)"/>
+            <circle cx="90" cy="20" r="7" class="ye-bc-node"/>
+            <text x="108" y="18" class="ye-bc-node-lbl">S</text>
+            <circle cx="90" cy="124" r="7" class="ye-bc-node is-t"/>
+            <text x="108" y="131" class="ye-bc-node-lbl">T</text>
+          </svg>`,
+      },
+      {
+        id: 'pinched',
+        label: 'Handcuffs',
+        sub: 'Too tight',
+        note: 'Razor-narrow walls leave zero recovery room: an off-angle launch snaps straight outside the fence or ricochets tightly back and forth down to T.',
+        svg: `
+          <svg viewBox="0 0 180 144" class="ye-bc-svg" aria-hidden="true">
+            <defs>
+              <marker id="ye-arr-g3" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse">
+                <path d="M 0 1 L 7 4 L 0 7 z" class="ye-bc-arr-g"/>
+              </marker>
+              <marker id="ye-arr-w3" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse">
+                <path d="M 0 1 L 7 4 L 0 7 z" class="ye-bc-arr-w"/>
+              </marker>
+            </defs>
+            <rect x="81" y="24" width="18" height="94" class="ye-bc-corridor-tight"/>
+            <line x1="81" y1="24" x2="81" y2="119" class="ye-bc-fence"/>
+            <line x1="99" y1="24" x2="99" y2="119" class="ye-bc-fence"/>
+            <path d="M 85 24 L 22 64 C 14 70, 52 84, 96 90 C 102 91, 90 102, 92 114" class="ye-bc-path is-break" marker-end="url(#ye-arr-w3)"/>
+            <path d="M 95 25 C 122 36, 126 52, 85 68 C 79 71, 134 86, 108 117" class="ye-bc-path is-break" marker-end="url(#ye-arr-w3)"/>
+            <path d="M 89 27 L 97 39 L 83 51 L 97 63 L 83 75 L 97 87 L 83 99 L 90 113" class="ye-bc-path" marker-end="url(#ye-arr-g3)"/>
+            <text x="38" y="42" class="ye-bc-tiny is-warn" text-anchor="middle">breakout</text>
+            <circle cx="90" cy="20" r="7" class="ye-bc-node"/>
+            <text x="108" y="18" class="ye-bc-node-lbl">S</text>
+            <circle cx="90" cy="124" r="7" class="ye-bc-node is-t"/>
+            <text x="108" y="131" class="ye-bc-node-lbl">T</text>
+          </svg>`,
+      },
+    ];
+
+    const cardHTML = (item, group) => `
+      <button type="button" class="ye-bc-card" data-bc-group="${group}" data-bc-id="${item.id}">
+        <span class="ye-bc-card-head">
+          <span class="ye-bc-card-lbl">${YE.esc(item.label)}</span>
+          <span class="ye-bc-card-sub">${YE.esc(item.sub)}</span>
+        </span>
+        ${item.svg}
+      </button>
+    `;
+
+    el.innerHTML = `
+      <div class="ye-bc-head">
+        <div>
+          <span class="ye-audit-kicker">Conceptual geometry</span>
+          <span class="ye-audit-title">What shape of rule you write — and how tight you place the fences</span>
+        </div>
+        <span class="ye-bc-disclaimer">Thinking diagram — not a literal map of model internals</span>
+      </div>
+      <div class="ye-bc-split">
+        <div class="ye-bc-group">
+          <div class="ye-bc-group-k">Set boundaries inside possibility space Ω</div>
+          <div class="ye-bc-trio">${sets.map((s) => cardHTML(s, 'set')).join('')}</div>
+        </div>
+        <div class="ye-bc-divider" aria-hidden="true"></div>
+        <div class="ye-bc-group">
+          <div class="ye-bc-group-k">Trajectory corridor from start (S) to finish (T)</div>
+          <div class="ye-bc-trio">${corridors.map((c) => cardHTML(c, 'cor')).join('')}</div>
+        </div>
+      </div>
+      <div class="ye-bc-readout" data-bc-readout></div>
+    `;
+
+    const all = [...sets.map((x) => ({ ...x, group: 'set' })), ...corridors.map((x) => ({ ...x, group: 'cor' }))];
+    const readout = el.querySelector('[data-bc-readout]');
+    let lockedId = null;
+
+    const show = (id) => {
+      el.querySelectorAll('.ye-bc-card').forEach((btn) => {
+        const hit = id && btn.dataset.bcId === id;
+        btn.classList.toggle('is-active', Boolean(hit));
+        btn.classList.toggle('is-locked', Boolean(lockedId && btn.dataset.bcId === lockedId));
+        btn.classList.toggle('is-dim', Boolean(id && !hit));
+      });
+      if (!readout) return;
+      if (!id) {
+        readout.innerHTML = `<span>Hover or click any panel to inspect its role — left shows <strong>rule shape</strong> (<code>P₁ ∧ P₂</code> vs. <code>Ω \\ B</code>), right shows <strong>fence width</strong> from start <code>S</code> to finish <code>T</code>.</span>`;
+        return;
+      }
+      const item = all.find((x) => x.id === id);
+      if (!item) return;
+      readout.innerHTML = `<strong>${YE.esc(item.label)} (${YE.esc(item.sub)}):</strong> ${YE.esc(item.note)}`;
+    };
+
+    el.querySelectorAll('.ye-bc-card').forEach((btn) => {
+      const id = btn.dataset.bcId;
+      btn.addEventListener('mouseenter', () => { if (!lockedId) show(id); });
+      btn.addEventListener('mouseleave', () => { if (!lockedId) show(null); });
+      btn.addEventListener('click', () => {
+        lockedId = lockedId === id ? null : id;
+        show(lockedId);
+      });
+    });
+
+    show(null);
+  }
+
   YE.mountWardrobeMatrix = mountWardrobeMatrix;
   YE.mountPolarityDiff = mountPolarityDiff;
   YE.mountPresenceBars = mountPresenceBars;
   YE.mountColorRibbon = mountColorRibbon;
+  YE.mountBoundaryCorridor = mountBoundaryCorridor;
 })();
