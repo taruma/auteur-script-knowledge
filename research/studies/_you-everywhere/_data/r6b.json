@@ -98,7 +98,7 @@
       "loc": "Neon/amber bokeh",
       "motion": "Slow push-in",
       "outfit": "CREAM-TRENCH · dark knit, untucked scarf, cyan tint",
-      "note": "0/8 shirt bleed; crisp rain mist; helpful slow blink/eye-close at ~6.33s; zero exhales.",
+      "note": "0/8 shirt bleed; crisp rain mist; helpful slow blink/eye-close at ~6.46s; zero exhales.",
       "flag": "good"
     },
     {
@@ -149,7 +149,7 @@
     },
     {
       "tag": "Improvised (Helpful)",
-      "cue": "Slow calm blink (#6, ~6.33s)",
+      "cue": "Slow calm blink (#6, ~6.46s)",
       "text": "Natural unprompted slow blink during tight CU push-in adds quiet life without parting lips."
     },
     {
@@ -235,7 +235,7 @@
         "shotIndices": [
           5
         ],
-        "note": "Cyan bokeh only; slow blink (~6.33s); zero exhales."
+        "note": "Cyan bokeh only; slow blink (~6.46s); zero exhales."
       },
       {
         "name": "Rail",
@@ -303,7 +303,7 @@
         "note": "Steel column passes cleanly behind Robbie in midground — zero foreground occlusion."
       },
       {
-        "time": 6.33,
+        "time": 6.46,
         "tag": "Slow blink",
         "note": "Natural unprompted slow eye-close during tight CU push-in."
       }

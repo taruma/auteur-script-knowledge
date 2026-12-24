@@ -13,7 +13,7 @@ Pause checkpoint before stressing the $10\,\text{s}$ pacing budget. Holding expl
     <div class="ye-recap-sub">Night-to-Dawn &amp; Dawn-to-Dusk · Evan (2 prompts)</div>
     <div class="ye-recap-row"><strong>What we tested</strong><span>Removed pools completely; bound every shot bullet to one location, outfit, lighting beat, and positive-vs-negative exclusion wording.</span></div>
     <div class="ye-recap-row"><strong>What broke</strong><span>Minor garment micro-slips and one unprompted relief sigh (R<sub>4a</sub> #8); repeated full outfit text invited re-interpretation across cuts.</span></div>
-    <div class="ye-recap-row"><strong>Carried forward</strong><span>Exact shot order, clean likeness, and strong hold timing — proving explicit per-bullet contracts anchor continuity inside 10s.</span></div>
+    <div class="ye-recap-row"><strong>Carried forward</strong><span>Exact shot order, clean likeness, and strong hold timing — showing explicit per-bullet contracts anchored continuity inside 10s.</span></div>
   </article>
 
   <article class="ye-recap-card is-l3b">
@@ -35,7 +35,7 @@ Pause checkpoint before stressing the $10\,\text{s}$ pacing budget. Holding expl
     <div class="ye-recap-sub">Night train station · Robbie (16:9 / 9:16 + R<sub>6b2</sub>)</div>
     <div class="ye-recap-row"><strong>What we tested</strong><span>One portrait-agnostic prompt shared verbatim across 16:9 and 9:16, dropping standalone <code>[EMOTION]</code> to inline cues with foreground wipe and right-hand traps.</span></div>
     <div class="ye-recap-row"><strong>What broke</strong><span>R<sub>6b</sub> truncated #3 (1.46s → #8 1.92s) and routed #2 behind the subject; 3/3 flipped #7 to LEFT; both hold-compliant seeds exhaled on #3/#6.</span></div>
-    <div class="ye-recap-row"><strong>Carried forward</strong><span>0/24 shirt bleed across all 3 seeds; R<sub>6b2</sub> recovered #3 (2.46s) and #2 wipe — shifting blame from 9:16 geometry to brittle pacing cues and seed variance.</span></div>
+    <div class="ye-recap-row"><strong>Carried forward</strong><span>0/24 shirt bleed across all 3 seeds; R<sub>6b2</sub> recovered #3 (2.46s) and #2 wipe — showing 9:16 alone did not break the hold, pointing to brittle pacing cues and seed variance.</span></div>
   </article>
 </div>
 ```

@@ -85,7 +85,7 @@
       "size": "MW Door",
       "loc": "Vestibule doorway",
       "motion": "Edge-wipe exit",
-      "outfit": "CREAM-TRENCH · BARE hands, untucked scarf",
+      "outfit": "CREAM-TRENCH · visible bare left hand, untucked scarf",
       "note": "Glass-metal vestibule door (partial right-sleeve wipe only); upper-left station sign; zero glove leak.",
       "flag": "good"
     },
@@ -140,7 +140,7 @@
     {
       "tag": "Realized",
       "cue": "0/8 shirt bleed & bare #4–#5 hands",
-      "text": "Universal exclusion held across all 8 cuts (3/3 runs, 0/24 total); zero early glove leak in CREAM-TRENCH (#4–#5) and clean rear coat back."
+      "text": "Universal exclusion held across all 8 cuts (3/3 runs, 0/24 total); zero early glove leak in CREAM-TRENCH (both bare in #4; visible left hand bare in #5) and clean rear coat back."
     },
     {
       "tag": "Realized",

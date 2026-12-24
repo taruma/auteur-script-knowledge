@@ -69,7 +69,7 @@
         "status": "Universal",
         "auteur": "Swappable digital-actor identity binding.",
         "target": "Single @image1 binding + positive and exclusionary guardrails.",
-        "note": "Reusable without edits across cast members.",
+        "note": "Drafted to swap cast members without edits (tested on Robbie only so far).",
         "docHref": "../../language/macro-blocks/intent.html",
         "docLabel": "Intent"
       },

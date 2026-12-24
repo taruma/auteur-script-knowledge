@@ -415,7 +415,7 @@
           });
         });
         monitorEl.querySelectorAll('[data-gm-audio]').forEach((b) => b.addEventListener('click', () => { miniAudio = b.dataset.gmAudio; syncAudioMini(); }));
-        monitorEl.querySelector('[data-gm-jump]')?.addEventListener('click', () => YE.pairApis.get(idA)?.showAndSeek('compare', activeTime));
+        monitorEl.querySelector('[data-gm-jump]')?.addEventListener('click', () => (YE.pairApis.get(pairKey) || YE.pairApis.get(idA))?.showAndSeek('compare', activeTime));
         monitorEl.querySelector('[data-gm-close]')?.addEventListener('click', () => { previewOpen = false; mountMonitorDOM(); updateHead(); });
         syncAudioMini();
       } else {
@@ -451,7 +451,7 @@
           miniVidSingle.muted = miniAudio === 'mute';
           e.currentTarget.innerHTML = `${miniAudio === 'mute' ? YE.ICON.volOff : YE.ICON.volOn}<span>${miniAudio === 'mute' ? 'Muted' : 'Audio'}</span>`;
         });
-        monitorEl.querySelector('[data-gm-jump]')?.addEventListener('click', () => YE.pairApis.get(d.id)?.showAndSeek(d.id, activeTime));
+        monitorEl.querySelector('[data-gm-jump]')?.addEventListener('click', () => (YE.pairApis.get(pairKey) || YE.pairApis.get(d.id))?.showAndSeek(d.id, activeTime));
         monitorEl.querySelector('[data-gm-close]')?.addEventListener('click', () => { previewOpen = false; mountMonitorDOM(); updateHead(); });
       }
       updateMonitorBadges();
@@ -550,7 +550,7 @@
         detailEl.innerHTML = `<div class="ye-grid-detail-main">${YE.flagDot(s.flag)}<strong>${YE.esc(d.id)} #${s.n} ${YE.esc(s.size)}</strong>${role ? `<span class="ye-grid-detail-role">${YE.esc(role)}</span>` : ''}<span class="ye-grid-detail-time">${fmtRange(s)}</span><span class="ye-grid-detail-sep">·</span><span>${YE.esc(s.loc)} · ${YE.esc(s.motion)} — ${YE.esc(s.note)}</span></div>${jumpBtn}`;
       }
       detailEl.querySelector('[data-dg-jump]')?.addEventListener('click', () => {
-        YE.pairApis.get(targetId)?.showAndSeek(targetId, activeTime);
+        (YE.pairApis.get(pairKey) || YE.pairApis.get(targetId))?.showAndSeek(targetId, activeTime);
       });
     };
 

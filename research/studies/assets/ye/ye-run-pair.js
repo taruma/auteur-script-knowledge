@@ -365,8 +365,8 @@
         || (apiB?.video && !apiB.video.paused && !apiB.video.ended)
       ),
     };
-    YE.pairApis.set(idA, controller);
-    YE.pairApis.set(idB, controller);
+    if (!YE.pairApis.has(idA)) YE.pairApis.set(idA, controller);
+    if (!YE.pairApis.has(idB)) YE.pairApis.set(idB, controller);
     YE.pairApis.set(`${idA},${idB}`, controller);
 
     syncAudioUI();

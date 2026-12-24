@@ -231,7 +231,7 @@ At $n = 1$ per aspect ratio, separating **shared prompt-side behavior** from **a
 
 - **Shared across both clips (likely prompt-side):** `CRIMSON-PARKA` dropped the subtle *straight stitched shoulder storm-flap*; `CREAM-TRENCH`'s *tucked* amber scarf draped loose and fringed down the front in both; **#3** gave static overhead glass glow instead of sweeping headlight bloom; **#4** dropped the subtle metallic door chime; and **#7** rendered a dorsal **LEFT** hand in both runs despite asking for **right**.
 - **Plausible aspect effects:** Edge-to-edge canopy vs. tall sky/tracks (**#1**), full departures board vs. vertical mullions (**#3**), deep yellow-stripe lead line (**#8**), and routing **#2**'s steel column into foreground wipe ($16\text{:}9$) versus midground bypass ($9\text{:}16$).
-- **Seed variance (do not blame aspect ratio):** The **#3 ↔ #8** hold flip ($2.54\,\text{s}$ vs. $1.46\,\text{s}$), $R_{6a}$'s early tan-glove leak (**#5**), $R_{6b}$'s matte-silver half-zip (**#8**) and slow eye-close blink (**#6**, $\sim 6.33\,\text{s}$), and **$R_{6a}$'s two audible sighs/exhales** ($\sim 3.7\text{–}4.5\,\text{s}$ and $\sim 7.0\text{–}7.8\,\text{s}$).
+- **Seed variance (do not blame aspect ratio):** The **#3 ↔ #8** hold flip ($2.54\,\text{s}$ vs. $1.46\,\text{s}$), $R_{6a}$'s early tan-glove leak (**#5**), $R_{6b}$'s matte-silver half-zip (**#8**) and slow eye-close blink (**#6**, $\sim 6.46\,\text{s}$), and **$R_{6a}$'s two audible sighs/exhales** ($\sim 3.7\text{–}4.5\,\text{s}$ and $\sim 7.0\text{–}7.8\,\text{s}$).
 
 ::: {.callout-note appearance="minimal" collapse="true"}
 ## Technical cut-detection note
@@ -296,6 +296,21 @@ $R_{6b}$ vs. $R_{6b2}$ shared-ruler timeline ($10\,\text{s}$).
 
 Lining both vertical clips up on one shared ruler (@fig-r6b2-grid) makes the pacing trade visible in one sweep. Every cut lands cleanly in order ($8/8$ shots each), yet **Seed 1** cuts **#3** short at $1.46\,\text{s}$ and gives the surplus quiet time to **#8** ($1.92\,\text{s}$), whereas **Seed 2** lands **#3** at **$2.46\,\text{s}$** ($59$ frames, one frame shy of the $2.50\,\text{s}$ ask) and snaps **#8** right back to **$1.00\,\text{s}$** — putting all seven unheld cuts right on the $\sim 1.08\,\text{s}$ average budget.
 
+::: {.study-outset}
+::: {#fig-r6-seeds-dur}
+```{=html}
+<div class="ye-r6-sd"
+     data-ye-r6-seed-durations="R6"
+     role="region"
+     aria-label="Three-seed shot duration bars and aligned Shot 3 hold motion energy curves for R6a, R6b, and R6b2"></div>
+```
+
+Three-seed durations (**#1**–**#8**) and aligned **#3** motion energy ($R_{6a}$, $R_{6b}$, $R_{6b2}$).
+:::
+:::
+
+Stacking all three seeds onto the same duration bars and aligning **#3** from cut-in (@fig-r6-seeds-dur) reveals a subtle pattern hidden inside the timestamps. Both vertical seeds opened **#3** with nearly identical frame-to-frame movement (`2.11` vs. `2.16` `|Δluma|`): **$R_{6b2}$** took a $\sim 0.6\,\text{s}$ settling step before snapping down onto the locked floor (`2.23 → 0.95` including the amber headlight bloom) through **$2.46\,\text{s}$**, whereas **$R_{6b}$** stayed unsettled (`mean 1.93`) and cut away early at **$1.46\,\text{s}$**. Meanwhile **$R_{6a}$** locked straight onto the floor from frame $1$ (`mean 0.46`, `min 0.11`).
+
 Stepping back to compare all three identical-prompt generations at once ($R_{6a}$, $R_{6b}$, and $R_{6b2}$) separates what truly bent with seed luck from what locked down across every run.
 
 ::: {.study-outset}
@@ -307,7 +322,7 @@ Stepping back to compare all three identical-prompt generations at once ($R_{6a}
      aria-label="Interactive 3-seed visual indicator scorecard comparing R6a, R6b, and R6b2"></div>
 ```
 
-Three-seed visual scorecard under the exact verbatim $R_6$ prompt ($R_{6b2}$ appended in real time; $R_{6b}$ stays untouched as the primary $n = 1$ vertical run).
+Three-seed visual scorecard — identical verbatim $R_6$ prompt ($R_{6a}$, $R_{6b}$, $R_{6b2}$).
 :::
 :::
 
@@ -315,7 +330,7 @@ Three-seed visual scorecard under the exact verbatim $R_6$ prompt ($R_{6b2}$ app
 
 - **Vertical $9\text{:}16$ did not break the hold:** Re-running the identical prompt recovered **$2.46\,\text{s}$** on **#3** with dead-locked mullions, restored the **#2** foreground steel-column wipe, animated the **#3** headlight bloom, and closed **#8** at $1.00\,\text{s}$ with a full matte-silver zip.
 - **Pacing stays working-but-brittle:** Two of three seeds nailed the single early hold within $\pm 0.04\,\text{s}$, yet $R_{6b}$ still split the quiet budget toward **#8** — and even $R_{6b2}$ spent its first $\sim 0.6\,\text{s}$ ($2.38\text{–}3.00\,\text{s}$) taking a settling step before locking still. Spelling out *explicit play-out pacing* (naming **#3** directly, anchoring stillness on frame $1$, and trimming **#8**'s taper wording) remains a clean candidate to test for tighter consistency in Triad C.
-- **Three patterns held $3/3$ across all seeds:** Universal garment exclusion produced **$0/24$** sky-blue reference shirt bleeds; **#7** drew a dorsal **LEFT** hand in **all three runs** (left-to-right arm entry overrides the word *"right"*); and both hold-compliant seeds ($R_{6a}$ and $R_{6b2}$) slipped soft **closed-lip sighs/exhales** into the **exact same two shots** (**#3** $\sim 4.1\text{–}4.3\,\text{s}$ and **#6** $\sim 7.0\text{–}7.2\,\text{s}$, independently heard blind), while truncated $R_{6b}$ stayed silent — tying *"quiet wonder"* / *"quiet resolve"* phrasing plus calm hold room directly to unprompted breath audio.
+- **Three patterns held $3/3$ across all seeds:** Universal garment exclusion produced **$0/24$** sky-blue reference shirt bleeds; **#7** drew a dorsal **LEFT** hand in **all three runs** (all three arms entered upper-left with the near-side thumb facing camera — consistent with a framing prior overriding *"right"*, though reverse entry remains untested); and both hold-compliant seeds slipped soft **closed-lip sighs/exhales** into the **exact same two shots** (**#3** and **#6** — $R_{6a}$ at $\sim 3.7\text{–}4.5\,\text{s}$ and $\sim 7.0\text{–}7.8\,\text{s}$; $R_{6b2}$ at $\sim 4.1\text{–}4.3\,\text{s}$ and $\sim 7.0\text{–}7.2\,\text{s}$, independently heard blind), while truncated $R_{6b}$ stayed silent — consistent with *"quiet wonder"* / *"quiet resolve"* cues alongside calm hold room, though three seeds cannot separate phrasing from random vocal synthesis.
 
 ::: {.callout-note appearance="minimal" collapse="true"}
 ## Technical cut-detection note ($R_{6b2}$)
