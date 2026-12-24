@@ -128,4 +128,8 @@
   document.querySelectorAll('[data-ye-r7-palette]').forEach((mount) => {
     YE.mountR7Palette?.(mount);
   });
+
+  document.querySelectorAll('[data-ye-r7-wardrobe]').forEach((mount) => {
+    YE.mountR7WardrobeLedger?.(mount);
+  });
 })();

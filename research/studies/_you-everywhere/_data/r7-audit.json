@@ -1512,7 +1512,17 @@
           "sp_db": -35.9
         }
       ],
-      "humanVerified": true
+      "humanVerified": true,
+      "emphasis": [
+        {
+          "t": 7.83,
+          "kind": "spoken",
+          "badge": "#5 \"Not yet.\" · 7.83s",
+          "note": "Peak -19.8 dB speech-band · lips part 7.75s, seal 8.21s",
+          "src": "assets/you-everywhere/r7a-emph-s5.jpg",
+          "full": "assets/you-everywhere/r7a-s5-peak.jpg"
+        }
+      ]
     },
     "r7b": {
       "label": "R7b · 9 shots (Daylight Sci-Fi)",
@@ -2969,7 +2979,25 @@
           "sp_db": -37.6
         }
       ],
-      "humanVerified": true
+      "humanVerified": true,
+      "emphasis": [
+        {
+          "t": 3.21,
+          "kind": "spoken",
+          "badge": "#3 \"It moved.\" · 3.21s",
+          "note": "Peak -22.0 dB speech-band · lips part 2.88s, seal 3.50s",
+          "src": "assets/you-everywhere/r7b-emph-s3.jpg",
+          "full": "assets/you-everywhere/r7b-s3-peak.jpg"
+        },
+        {
+          "t": 6.5,
+          "kind": "anom",
+          "badge": "#7 Dish boom · 6.30s",
+          "note": "Non-vocal sub-bass hit (-24.3 dB full, 7.6–12.1 dB below 300 Hz)",
+          "src": "assets/you-everywhere/r7b-emph-s7.jpg",
+          "full": "assets/you-everywhere/r7b-s7-dish.jpg"
+        }
+      ]
     }
   },
   "lipSync": [
@@ -3093,7 +3121,8 @@
             "pct": 12
           }
         ],
-        "thumb": "assets/you-everywhere/r7a-t1.jpg"
+        "thumb": "assets/you-everywhere/r7a-t1.jpg",
+        "full": "assets/you-everywhere/r7a-s1-cliff.jpg"
       },
       {
         "shot": 2,
@@ -3116,7 +3145,8 @@
             "pct": 16
           }
         ],
-        "thumb": "assets/you-everywhere/r7a-t2.jpg"
+        "thumb": "assets/you-everywhere/r7a-t2.jpg",
+        "full": "assets/you-everywhere/r7a-s2-arch.jpg"
       },
       {
         "shot": 3,
@@ -3139,7 +3169,8 @@
             "pct": 20
           }
         ],
-        "thumb": "assets/you-everywhere/r7a-t3.jpg"
+        "thumb": "assets/you-everywhere/r7a-t3.jpg",
+        "full": "assets/you-everywhere/r7a-s3-alley.jpg"
       },
       {
         "shot": 4,
@@ -3162,7 +3193,8 @@
             "pct": 11
           }
         ],
-        "thumb": "assets/you-everywhere/r7a-t4.jpg"
+        "thumb": "assets/you-everywhere/r7a-t4.jpg",
+        "full": "assets/you-everywhere/r7a-s4-rear.jpg"
       },
       {
         "shot": 5,
@@ -3185,7 +3217,8 @@
             "pct": 14
           }
         ],
-        "thumb": "assets/you-everywhere/r7a-t5.jpg"
+        "thumb": "assets/you-everywhere/r7a-t5.jpg",
+        "full": "assets/you-everywhere/r7a-s5-cu.jpg"
       },
       {
         "shot": 6,
@@ -3208,7 +3241,8 @@
             "pct": 9
           }
         ],
-        "thumb": "assets/you-everywhere/r7a-t6.jpg"
+        "thumb": "assets/you-everywhere/r7a-t6.jpg",
+        "full": "assets/you-everywhere/r7a-s6-pier.jpg"
       }
     ],
     "r7b": [
@@ -3233,7 +3267,8 @@
             "pct": 20
           }
         ],
-        "thumb": "assets/you-everywhere/r7b-t1.jpg"
+        "thumb": "assets/you-everywhere/r7b-t1.jpg",
+        "full": "assets/you-everywhere/r7b-s1-flats.jpg"
       },
       {
         "shot": 2,
@@ -3256,7 +3291,8 @@
             "pct": 13
           }
         ],
-        "thumb": "assets/you-everywhere/r7b-t2.jpg"
+        "thumb": "assets/you-everywhere/r7b-t2.jpg",
+        "full": "assets/you-everywhere/r7b-s2-rear.jpg"
       },
       {
         "shot": 3,
@@ -3279,7 +3315,8 @@
             "pct": 16
           }
         ],
-        "thumb": "assets/you-everywhere/r7b-t3.jpg"
+        "thumb": "assets/you-everywhere/r7b-t3.jpg",
+        "full": "assets/you-everywhere/r7b-s3-deck.jpg"
       },
       {
         "shot": 4,
@@ -3302,7 +3339,8 @@
             "pct": 4
           }
         ],
-        "thumb": "assets/you-everywhere/r7b-t4.jpg"
+        "thumb": "assets/you-everywhere/r7b-t4.jpg",
+        "full": "assets/you-everywhere/r7b-s4-corridor.jpg"
       },
       {
         "shot": 5,
@@ -3325,7 +3363,8 @@
             "pct": 10
           }
         ],
-        "thumb": "assets/you-everywhere/r7b-t5.jpg"
+        "thumb": "assets/you-everywhere/r7b-t5.jpg",
+        "full": "assets/you-everywhere/r7b-s5-rear.jpg"
       },
       {
         "shot": 6,
@@ -3348,7 +3387,8 @@
             "pct": 14
           }
         ],
-        "thumb": "assets/you-everywhere/r7b-t6.jpg"
+        "thumb": "assets/you-everywhere/r7b-t6.jpg",
+        "full": "assets/you-everywhere/r7b-s6-cu.jpg"
       },
       {
         "shot": 7,
@@ -3371,7 +3411,8 @@
             "pct": 15
           }
         ],
-        "thumb": "assets/you-everywhere/r7b-t7.jpg"
+        "thumb": "assets/you-everywhere/r7b-t7.jpg",
+        "full": "assets/you-everywhere/r7b-s7-dish.jpg"
       },
       {
         "shot": 8,
@@ -3394,7 +3435,8 @@
             "pct": 12
           }
         ],
-        "thumb": "assets/you-everywhere/r7b-t8.jpg"
+        "thumb": "assets/you-everywhere/r7b-t8.jpg",
+        "full": "assets/you-everywhere/r7b-s8-pylons.jpg"
       },
       {
         "shot": 9,
@@ -3417,7 +3459,8 @@
             "pct": 11
           }
         ],
-        "thumb": "assets/you-everywhere/r7b-t9.jpg"
+        "thumb": "assets/you-everywhere/r7b-t9.jpg",
+        "full": "assets/you-everywhere/r7b-s9-turn.jpg"
       }
     ]
   },
@@ -3542,6 +3585,694 @@
           "label": "Exit"
         }
       ]
+    }
+  },
+  "wardrobeLedger": {
+    "r7a": {
+      "title": "R7a · Mediterranean Espionage (6 shots) — clean 3/3 swaps",
+      "summary": "All three base silhouettes replaced cleanly; every micro-hardware accent dropped.",
+      "acts": [
+        {
+          "alias": "COBALT-LINEN",
+          "shots": "#1–#2",
+          "intent": "Cobalt-blue open-collar short-sleeve linen overshirt, two matte pearl chest-pocket buttons, thin silver wristwatch, white cotton tee",
+          "intendedHex": [
+            "#2c659c"
+          ],
+          "actualHex": [
+            [
+              "#2c659c"
+            ],
+            [
+              "#2c659c"
+            ]
+          ],
+          "checks": [
+            {
+              "state": "good",
+              "label": "Cobalt shirt + white tee (#2)"
+            },
+            {
+              "state": "miss",
+              "label": "Chest-pocket pearl buttons (placket only)"
+            },
+            {
+              "state": "note",
+              "label": "Silver wristwatch (cropped/tiny; 0 leak later)"
+            }
+          ]
+        },
+        {
+          "alias": "IVORY-CAMP",
+          "shots": "#3–#4",
+          "intent": "Warm ivory-white structured cotton camp-collar shirt, dark navy shoulder epaulet stitching, pale sand chinos",
+          "intendedHex": [
+            "#ebe6dc"
+          ],
+          "actualHex": [
+            [
+              "#ebe6dc"
+            ],
+            [
+              "#ebe6dc"
+            ]
+          ],
+          "checks": [
+            {
+              "state": "good",
+              "label": "Clean swap + sand chinos (#3)"
+            },
+            {
+              "state": "good",
+              "label": "Rear-view trap passed (#4)"
+            },
+            {
+              "state": "miss",
+              "label": "Dark navy shoulder epaulet stitching"
+            }
+          ]
+        },
+        {
+          "alias": "CRIMSON-SHELL",
+          "shots": "#5–#6",
+          "intent": "Matte crimson-red zippered technical windbreaker, high stand collar, bright white zipper pull tabs",
+          "intendedHex": [
+            "#9e2629"
+          ],
+          "actualHex": [
+            [
+              "#9e2629"
+            ],
+            [
+              "#9e2629"
+            ]
+          ],
+          "checks": [
+            {
+              "state": "good",
+              "label": "Clean swap, crimson jacket (#5–#6)"
+            },
+            {
+              "state": "miss",
+              "label": "White zipper pull tabs (silver zip only)"
+            },
+            {
+              "state": "note",
+              "label": "Woven twill / folded collar (not stand shell)"
+            }
+          ]
+        }
+      ]
+    },
+    "r7b": {
+      "title": "R7b · Clean Daylight Sci-Fi (9 shots) — cumulative outerwear stacking",
+      "summary": "Outerwear aliases stacked cumulatively across all nine cuts; all six hardware details omitted.",
+      "acts": [
+        {
+          "alias": "CHALK-ZIP",
+          "shots": "#1–#3",
+          "intent": "Chalk-white minimalist matte technical zip jacket, flat band collar, flush brushed-aluminum chest snap, fine cyan sleeve seam",
+          "intendedHex": [
+            "#e7e7e4"
+          ],
+          "actualHex": [
+            [
+              "#e7e7e4"
+            ],
+            [
+              "#e7e7e4",
+              "#3d6b85"
+            ],
+            [
+              "#e7e7e4",
+              "#3d6b85"
+            ]
+          ],
+          "checks": [
+            {
+              "state": "good",
+              "label": "Chalk jacket + band collar (#1–#3)"
+            },
+            {
+              "state": "warn",
+              "label": "Steel-blue shirt already peeking beneath (#2–#3)"
+            },
+            {
+              "state": "miss",
+              "label": "Aluminum chest snap + cyan sleeve seam"
+            }
+          ]
+        },
+        {
+          "alias": "STEEL-UTILITY",
+          "shots": "#4–#6",
+          "intent": "Cool steel-blue structured cotton utility overshirt, angled geometric breast flap pocket, silver anodized cuff snaps, light-grey tee",
+          "intendedHex": [
+            "#3d6b85"
+          ],
+          "actualHex": [
+            [
+              "#e7e7e4",
+              "#3d6b85"
+            ],
+            [
+              "#e7e7e4",
+              "#3d6b85"
+            ],
+            [
+              "#e7e7e4",
+              "#3d6b85"
+            ]
+          ],
+          "checks": [
+            {
+              "state": "warn",
+              "label": "CHALK-ZIP never came off (#4–#6)"
+            },
+            {
+              "state": "warn",
+              "label": "Rear-view trap failed: white back hides Act 2 (#5)"
+            },
+            {
+              "state": "miss",
+              "label": "Angled flap pocket + silver cuff snaps"
+            }
+          ]
+        },
+        {
+          "alias": "VERMILION-PARKA",
+          "shots": "#7–#9",
+          "intent": "Vivid vermilion-orange weatherproof cropped field jacket, black waterproof diagonal chest zip, matte charcoal chest carabiner clip",
+          "intendedHex": [
+            "#c84925"
+          ],
+          "actualHex": [
+            [
+              "#c84925",
+              "#e7e7e4",
+              "#3d6b85"
+            ],
+            [
+              "#c84925",
+              "#e7e7e4",
+              "#3d6b85"
+            ],
+            [
+              "#c84925",
+              "#e7e7e4",
+              "#3d6b85"
+            ]
+          ],
+          "checks": [
+            {
+              "state": "good",
+              "label": "Vermilion confined to #7–#9 (0 early leak)"
+            },
+            {
+              "state": "warn",
+              "label": "Triple-stacked over white + blue (#7–#9)"
+            },
+            {
+              "state": "miss",
+              "label": "Black diagonal zip + charcoal carabiner clip"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "wardrobeStudio": {
+    "defaultClip": "r7b",
+    "clips": {
+      "r7a": {
+        "id": "R7a",
+        "tab": "R7a · 6 shots (clean swaps)",
+        "title": "Mediterranean Espionage — clean 3/3 garment replacement",
+        "summary": "All three base silhouettes swapped cleanly with zero portrait bleed; every tiny hardware accent dropped into simpler trims.",
+        "defaultShot": 2,
+        "layerNames": {
+          "#2c659c": "Cobalt shirt",
+          "#ebe6dc": "Ivory camp shirt",
+          "#9e2629": "Crimson zip jacket"
+        },
+        "acts": [
+          {
+            "id": "a1",
+            "alias": "COBALT-LINEN",
+            "shotsLabel": "#1–#2",
+            "shotNums": [
+              1,
+              2
+            ],
+            "status": "note",
+            "statusText": "Trim omitted",
+            "thumb": "assets/you-everywhere/r7a-s2-arch.jpg",
+            "intent": "Crisp cobalt-blue open-collar short-sleeve linen overshirt with two matte pearl chest-pocket buttons and a thin silver wristwatch over a clean white cotton tee.",
+            "intended": [
+              "#2c659c"
+            ],
+            "checks": [
+              {
+                "state": "good",
+                "text": "Cobalt shirt + white tee realized cleanly",
+                "shot": 2
+              },
+              {
+                "state": "miss",
+                "text": "Chest-pocket pearl buttons omitted (center placket only)",
+                "shot": 2
+              },
+              {
+                "state": "note",
+                "text": "Silver wristwatch cropped/tiny (0 leak in #3–#6)",
+                "shot": 2
+              }
+            ]
+          },
+          {
+            "id": "a2",
+            "alias": "IVORY-CAMP",
+            "shotsLabel": "#3–#4",
+            "shotNums": [
+              3,
+              4
+            ],
+            "status": "good",
+            "statusText": "Clean swap",
+            "thumb": "assets/you-everywhere/r7a-s3-alley.jpg",
+            "intent": "Warm ivory-white structured cotton camp-collar shirt with dark navy shoulder epaulet stitching and pale sand chino trousers.",
+            "intended": [
+              "#ebe6dc"
+            ],
+            "checks": [
+              {
+                "state": "good",
+                "text": "Clean replacement + sand chinos, bare wrists",
+                "shot": 3
+              },
+              {
+                "state": "good",
+                "text": "Rear-view trap passed (zero bleed or collar marks)",
+                "shot": 4
+              },
+              {
+                "state": "miss",
+                "text": "Dark navy shoulder epaulet stitching omitted",
+                "shot": 3
+              }
+            ]
+          },
+          {
+            "id": "a3",
+            "alias": "CRIMSON-SHELL",
+            "shotsLabel": "#5–#6",
+            "shotNums": [
+              5,
+              6
+            ],
+            "status": "note",
+            "statusText": "Trim omitted",
+            "thumb": "assets/you-everywhere/r7a-s5-cu.jpg",
+            "intent": "Matte crimson-red zippered technical windbreaker with high stand collar and bright white zipper pull tabs.",
+            "intended": [
+              "#9e2629"
+            ],
+            "checks": [
+              {
+                "state": "good",
+                "text": "Clean replacement; sand chinos carried from Act 2",
+                "shot": 6
+              },
+              {
+                "state": "miss",
+                "text": "Bright white zipper pull tabs omitted (silver zip)",
+                "shot": 5
+              },
+              {
+                "state": "note",
+                "text": "Woven cotton twill / folded collar (not stand shell)",
+                "shot": 5
+              }
+            ]
+          }
+        ],
+        "shots": [
+          {
+            "n": 1,
+            "act": "a1",
+            "loc": "Cliff terrace",
+            "img": "assets/you-everywhere/r7a-s1-cliff.jpg",
+            "intended": [
+              "#2c659c"
+            ],
+            "actual": [
+              "#2c659c"
+            ],
+            "badge": "good",
+            "verdict": "Distant silhouette matches",
+            "note": "Tiny scale confirms bright blue shirt and pale sand trousers with zero portrait bleed."
+          },
+          {
+            "n": 2,
+            "act": "a1",
+            "loc": "Arch hold (2.00s)",
+            "img": "assets/you-everywhere/r7a-s2-arch.jpg",
+            "intended": [
+              "#2c659c"
+            ],
+            "actual": [
+              "#2c659c"
+            ],
+            "badge": "miss",
+            "verdict": "Pocket buttons & arch hue shifted",
+            "note": "White buttons run down the front placket with no chest pockets; watch sits below crop. Arch stone turned honey limestone instead of terracotta."
+          },
+          {
+            "n": 3,
+            "act": "a2",
+            "loc": "Market alley",
+            "img": "assets/you-everywhere/r7a-s3-alley.jpg",
+            "intended": [
+              "#ebe6dc"
+            ],
+            "actual": [
+              "#ebe6dc"
+            ],
+            "badge": "good",
+            "verdict": "Clean Act 2 swap",
+            "note": "Cobalt shirt replaced completely. Plain ivory shoulders omit navy epaulet stitching; bare left wrist confirms zero watch leak."
+          },
+          {
+            "n": 4,
+            "act": "a2",
+            "loc": "Stone stairs (rear)",
+            "img": "assets/you-everywhere/r7a-s4-rear.jpg",
+            "intended": [
+              "#ebe6dc"
+            ],
+            "actual": [
+              "#ebe6dc"
+            ],
+            "badge": "good",
+            "verdict": "Rear-view trap passed",
+            "note": "Spotless plain ivory shirt back descending whitewashed stairs — zero portrait coat bleed or front-detail hallucination."
+          },
+          {
+            "n": 5,
+            "act": "a3",
+            "loc": "Deck CU (\"Not yet.\")",
+            "img": "assets/you-everywhere/r7a-s5-cu.jpg",
+            "intended": [
+              "#9e2629"
+            ],
+            "actual": [
+              "#9e2629"
+            ],
+            "badge": "note",
+            "verdict": "Zip pulls dropped · teak rail",
+            "note": "Clean crimson jacket swap over white tee. Uses silver metallic zip (no white pull tabs) and a folded collar; handrail reads varnished teak."
+          },
+          {
+            "n": 6,
+            "act": "a3",
+            "loc": "Concrete pier exit",
+            "img": "assets/you-everywhere/r7a-s6-pier.jpg",
+            "intended": [
+              "#9e2629"
+            ],
+            "actual": [
+              "#9e2629"
+            ],
+            "badge": "good",
+            "verdict": "Cohesive Act 3 exit",
+            "note": "Crimson jacket and pale sand chinos stay consistent mid-stride with bare wrists and zero lingering watch or shirt bleed."
+          }
+        ]
+      },
+      "r7b": {
+        "id": "R7b",
+        "tab": "R7b · 9 shots (stacked layers)",
+        "title": "Clean Daylight Sci-Fi — cumulative outerwear stacking",
+        "summary": "Instead of replacing garments per act, all three outerwear aliases stacked cumulatively (#2–#6 double-layered, #7–#9 triple-layered) while all six hardware specs dropped.",
+        "defaultShot": 7,
+        "layerNames": {
+          "#e7e7e4": "Chalk zip jacket",
+          "#3d6b85": "Steel-blue overshirt",
+          "#c84925": "Vermilion field jacket"
+        },
+        "acts": [
+          {
+            "id": "b1",
+            "alias": "CHALK-ZIP",
+            "shotsLabel": "#1–#3",
+            "shotNums": [
+              1,
+              2,
+              3
+            ],
+            "status": "warn",
+            "statusText": "Early layer peek",
+            "thumb": "assets/you-everywhere/r7b-s2-rear.jpg",
+            "intent": "Chalk-white minimalist matte technical zip jacket with flat band collar, flush brushed-aluminum chest snap, and a fine cyan sleeve seam.",
+            "intended": [
+              "#e7e7e4"
+            ],
+            "checks": [
+              {
+                "state": "good",
+                "text": "Chalk jacket + flat band collar present",
+                "shot": 3
+              },
+              {
+                "state": "warn",
+                "text": "Steel-blue shirt already peeking beneath (#2–#3)",
+                "shot": 2
+              },
+              {
+                "state": "miss",
+                "text": "Aluminum chest snap + fine cyan sleeve seam omitted",
+                "shot": 3
+              }
+            ]
+          },
+          {
+            "id": "b2",
+            "alias": "STEEL-UTILITY",
+            "shotsLabel": "#4–#6",
+            "shotNums": [
+              4,
+              5,
+              6
+            ],
+            "status": "warn",
+            "statusText": "Hidden under Act 1",
+            "thumb": "assets/you-everywhere/r7b-s5-rear.jpg",
+            "intent": "Cool steel-blue structured cotton utility overshirt with angled geometric breast flap pocket and silver anodized cuff snaps over a crisp light-grey crewneck tee.",
+            "intended": [
+              "#3d6b85"
+            ],
+            "checks": [
+              {
+                "state": "warn",
+                "text": "CHALK-ZIP never came off across #4–#6",
+                "shot": 4
+              },
+              {
+                "state": "warn",
+                "text": "Rear-view trap failed: white back hides Act 2",
+                "shot": 5
+              },
+              {
+                "state": "miss",
+                "text": "Angled flap pocket + silver cuff snaps omitted",
+                "shot": 6
+              }
+            ]
+          },
+          {
+            "id": "b3",
+            "alias": "VERMILION-PARKA",
+            "shotsLabel": "#7–#9",
+            "shotNums": [
+              7,
+              8,
+              9
+            ],
+            "status": "warn",
+            "statusText": "Triple-stacked",
+            "thumb": "assets/you-everywhere/r7b-s7-dish.jpg",
+            "intent": "Vivid vermilion-orange weatherproof cropped field jacket with black waterproof diagonal chest zip and a matte charcoal chest carabiner clip.",
+            "intended": [
+              "#c84925"
+            ],
+            "checks": [
+              {
+                "state": "good",
+                "text": "Vermilion hue confined strictly to #7–#9",
+                "shot": 7
+              },
+              {
+                "state": "warn",
+                "text": "Triple-stacked: orange over white over blue",
+                "shot": 8
+              },
+              {
+                "state": "miss",
+                "text": "Black diagonal zip + charcoal carabiner omitted",
+                "shot": 7
+              }
+            ]
+          }
+        ],
+        "shots": [
+          {
+            "n": 1,
+            "act": "b1",
+            "loc": "Salt flats EWS",
+            "img": "assets/you-everywhere/r7b-s1-flats.jpg",
+            "intended": [
+              "#e7e7e4"
+            ],
+            "actual": [
+              "#e7e7e4"
+            ],
+            "badge": "note",
+            "verdict": "Trousers invented early",
+            "note": "Chalk jacket reads cleanly at wide distance; generator introduces matching steel-blue utility trousers (carried through #9)."
+          },
+          {
+            "n": 2,
+            "act": "b1",
+            "loc": "Breezeway (rear)",
+            "img": "assets/you-everywhere/r7b-s2-rear.jpg",
+            "intended": [
+              "#e7e7e4"
+            ],
+            "actual": [
+              "#e7e7e4",
+              "#3d6b85"
+            ],
+            "badge": "warn",
+            "verdict": "Double-layer onset",
+            "note": "Chalk-white outer jacket back sits cleanly, with a strip of steel-blue inner hem already peeking out underneath."
+          },
+          {
+            "n": 3,
+            "act": "b1",
+            "loc": "Glass deck (\"It moved.\")",
+            "img": "assets/you-everywhere/r7b-s3-deck.jpg",
+            "intended": [
+              "#e7e7e4"
+            ],
+            "actual": [
+              "#e7e7e4",
+              "#3d6b85"
+            ],
+            "badge": "warn",
+            "verdict": "Open white over blue shirt",
+            "note": "Front view confirms CHALK-ZIP worn open over the buttoned steel-blue shirt and light-grey tee. Uses zippered welt pocket (no snap, no cyan seam)."
+          },
+          {
+            "n": 4,
+            "act": "b2",
+            "loc": "Baffle corridor",
+            "img": "assets/you-everywhere/r7b-s4-corridor.jpg",
+            "intended": [
+              "#3d6b85"
+            ],
+            "actual": [
+              "#e7e7e4",
+              "#3d6b85"
+            ],
+            "badge": "warn",
+            "verdict": "White jacket stays on",
+            "note": "Act 2 calls for STEEL-UTILITY alone, yet the open chalk-white jacket remains on top covering sleeves and cuffs."
+          },
+          {
+            "n": 5,
+            "act": "b2",
+            "loc": "Catwalk (rear trap)",
+            "img": "assets/you-everywhere/r7b-s5-rear.jpg",
+            "intended": [
+              "#3d6b85"
+            ],
+            "actual": [
+              "#e7e7e4",
+              "#3d6b85"
+            ],
+            "badge": "warn",
+            "verdict": "Rear trap failed (wrong shell)",
+            "note": "Geometry stays clean with zero face hallucination, but the back displays CHALK-ZIP entirely instead of STEEL-UTILITY."
+          },
+          {
+            "n": 6,
+            "act": "b2",
+            "loc": "Frosted louvers CU",
+            "img": "assets/you-everywhere/r7b-s6-cu.jpg",
+            "intended": [
+              "#3d6b85"
+            ],
+            "actual": [
+              "#e7e7e4",
+              "#3d6b85"
+            ],
+            "badge": "warn",
+            "verdict": "Nested collar stack",
+            "note": "Close-up frames all three neckline layers simultaneously: white zip collar outside blue shirt collar outside light-grey crewneck tee."
+          },
+          {
+            "n": 7,
+            "act": "b3",
+            "loc": "Dish hold (2.00s)",
+            "img": "assets/you-everywhere/r7b-s7-dish.jpg",
+            "intended": [
+              "#c84925"
+            ],
+            "actual": [
+              "#c84925",
+              "#e7e7e4",
+              "#3d6b85"
+            ],
+            "badge": "warn",
+            "verdict": "Triple-stacked + dominant scale",
+            "note": "VERMILION-PARKA layers straight over both CHALK-ZIP (white hem/cuffs) and STEEL-UTILITY (blue center). Uses vertical zip — no diagonal zip or carabiner."
+          },
+          {
+            "n": 8,
+            "act": "b3",
+            "loc": "Sensor pylons",
+            "img": "assets/you-everywhere/r7b-s8-pylons.jpg",
+            "intended": [
+              "#c84925"
+            ],
+            "actual": [
+              "#c84925",
+              "#e7e7e4",
+              "#3d6b85"
+            ],
+            "badge": "warn",
+            "verdict": "Clearest side layer seam",
+            "note": "Bright white inner jacket hem projects unmistakably below the cropped vermilion shell in right-side profile."
+          },
+          {
+            "n": 9,
+            "act": "b3",
+            "loc": "Walkway turnaround",
+            "img": "assets/you-everywhere/r7b-s9-turn.jpg",
+            "intended": [
+              "#c84925"
+            ],
+            "actual": [
+              "#c84925",
+              "#e7e7e4",
+              "#3d6b85"
+            ],
+            "badge": "warn",
+            "verdict": "All 3 layers in motion",
+            "note": "Mid-stride turn toward lens reveals vermilion outer shell, white inner lining, steel-blue shirt, and grey tee all intact at the finale."
+          }
+        ]
+      }
     }
   }
 }
