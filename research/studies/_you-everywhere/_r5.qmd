@@ -243,9 +243,9 @@ Non-color tradeoffs (**#4** optics & **#6** finale).
 
 ##### Beyond $R_4$
 
-Connecting $R_1$–$R_4$ forward into $R_5$ sharpens four practical observations ($n = 1$, strictly descriptive):
+Building directly on $R_4$, four practical observations stand out ($n = 1$, strictly descriptive):
 
-1. **Named token lookup avoided both detached-pool shuffling ($R_3$) and bare repetition drift ($R_4$):** Defining outfits once with short aliases (`-> WHITE-TRENCH`, `-> BLACK-SUIT`, `-> STRIPED-SHIRT`) and writing compact inline bindings (`wearing ...` / `in ...`) kept the script far easier to read than bulky `Group —` headers while resolving hidden details cleanly — including a textbook rear Y-back suspender junction ($R_{5a}$ **#5**).
+1. **Named token lookup avoided $R_4$'s bare repetition drift:** Defining outfits once with short aliases (`-> WHITE-TRENCH`, `-> BLACK-SUIT`, `-> STRIPED-SHIRT`) and writing compact inline bindings (`wearing ...` / `in ...`) kept the script far easier to read than bulky `Group —` headers while resolving hidden details cleanly — including a textbook rear Y-back suspender junction ($R_{5a}$ **#5**).
 2. **Standalone `[EMOTION]` works as a silent performance rail — possibly carrying side effects:** Without `[EMOTION]`, **Ruby** stayed nearly deadpan (`R5a`); with one top-level chain and zero per-shot expressions, five of six beats shifted visibly (`R5b`). Isolating `[EMOTION]` inside the exact same alias prompt later would cleanly test whether warm affect truly invites softer lighting and hair chroma leak.
 3. **Subject-attribute bleed decouples from wardrobe bleed — reinforce locally:** Even with $0/12$ mustard sweater leakage, vivid red hair escaped grayscale where `[CHARACTERS]` omitted positive monochrome phrasing. High-salience portrait traits benefit from **local affirmative enforcement**, not just global style notes at the top.
 4. **Unequal holds scale cleanly, though duration and lock-off remain separate:** Asymmetric $1.5\,\text{s}$ and $3.0\,\text{s}$ holds hit near-exact $2\text{:}1$ spacing, while reminding us to distinguish *asked-for subject motion* from *unasked-for camera drift* on shorter holds.
