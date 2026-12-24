@@ -2,7 +2,7 @@
   "sourceRunId": "R5b",
   "idLabel": "R5b",
   "levelLabel": "L3 · Group Scope + [EMOTION]",
-  "title": "Desert Lighthouse Prompt Anatomy (Option B)",
+  "title": "Lighthouse Prompt (Opt B · Group)",
   "compareLabel": "Compared to R5a",
   "bridgeTargetLabel": "R5b (L₃ · Group)",
   "stillAbsentLabel": "Still absent at R5b",
@@ -34,7 +34,7 @@
     {
       "id": "characters",
       "tag": "[CHARACTERS]",
-      "title": "Pointer aligned to grouped wardrobe sections",
+      "title": "Pointer to grouped outfits",
       "why": "Changes only one phrase from R5a ('grouped in each wardrobe section below') to match [EXECUTION]'s Group — headers.",
       "vsR1": "1-phrase alignment edit only; identical portrait fidelity rules.",
       "bridge": { "status": "Aligned", "auteur": "Identity anchors stay consistent across drafts.", "target": "Points to grouped headers instead of [AESTHETIC] aliases.", "note": "Still contains zero negative hoodie/hair bans.", "docHref": "../../language/macro-blocks/intent.html", "docLabel": "Intent" },
@@ -46,7 +46,7 @@
     {
       "id": "emotion",
       "tag": "[EMOTION]",
-      "title": "Standalone 6-beat emotion chain (2nd changed variable!)",
+      "title": "Standalone 6-beat chain (confound)",
       "why": "Tests whether a global -> emotion chain alone steers Ruby's facial expression and posture across 6 shots with ZERO per-shot Expression: words inside [EXECUTION].",
       "vsR1": "Major added variable absent from R5a — explicitly flagged as an n = 1 confound alongside Group — binding.",
       "bridge": { "status": "Test pillar", "auteur": "Auteur Script normally carries affect inside [ACT] per line.", "target": "Isolates whether a detached top-level emotion rail broadcasts silently into shots.", "note": "May also co-activate warm portrait lighting/chroma priors.", "docHref": "../../language/macro-blocks/execution.html", "docLabel": "Execution" },
@@ -58,7 +58,7 @@
     {
       "id": "aesthetic",
       "tag": "[AESTHETIC]",
-      "title": "Pure lookbook (Wardrobe moved into [EXECUTION])",
+      "title": "Lookbook (Wardrobe moved below)",
       "why": "Word-for-word identical World, Color & Light, Optics, Scale, Pacing, and Audio lines — only the Wardrobe: dictionary line moves down into Group — scopes.",
       "vsR1": "Removes token indirection by keeping outfit wording physically next to each 2-shot pair.",
       "bridge": { "status": "No aliases", "auteur": "Pure sensory lookbook without token definitions.", "target": "Separates style rules from scoped outfit headers.", "note": "Identical monochrome wording to R5a.", "docHref": "../../language/macro-blocks/aesthetic.html", "docLabel": "Aesthetic" },
@@ -70,7 +70,7 @@
     {
       "id": "execution",
       "tag": "[EXECUTION]",
-      "title": "Inline Group — scopes + identical 6 shots",
+      "title": "Inline Group — scopes + 6 shots",
       "why": "Wraps each consecutive 2-shot pair under a literal Group — outfit header. All 6 shot bullets match R5a word-for-word (minus 'wearing ALIAS').",
       "vsR1": "Replaces pointer tokens with spatial scoping directly above each pair.",
       "bridge": { "status": "Scoped", "auteur": "Spatial grouping alternative to [AESTHETIC] token mapping.", "target": "Tests whether proximity locks pairs more tightly than alias lookup.", "note": "Pairs stayed cleanly locked; front-button wording still drifted.", "docHref": "../../language/macro-blocks/execution.html", "docLabel": "Execution" },

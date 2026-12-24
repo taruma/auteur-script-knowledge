@@ -36,8 +36,8 @@
     ]
   },
   "wardrobeMatrix": {
-    "title": "4-Wardrobe Continuity Arc Matrix — Interleaved (R4a) vs. Linear (R4b)",
-    "subtitle": "Hover any shot card or wardrobe chip to trace cross-gap recall vs. adjacent-pair continuity; click to lock or click again to unfocus.",
+    "title": "Wardrobe arcs — Interleaved vs. Linear",
+    "subtitle": "Trace cross-gap recall vs. adjacent pairs; click to lock or unfocus.",
     "palette": {
       "W1": { "label": "W1 · Crimson windbreaker", "color": "#b83b36" },
       "W2": { "label": "W2 · Mustard field jacket", "color": "#c08d22" },
@@ -95,8 +95,8 @@
     ]
   },
   "polarityDiff": {
-    "title": "Negative Exclusions (R4a) vs. Positive Rephrase (R4b)",
-    "subtitle": "Single-pass (n = 1) observational contrast — not causal proof, but every negative rule in R4a leaked the exact trait it named.",
+    "title": "Negative bans vs. positive phrasing",
+    "subtitle": "Single-pass (n = 1) contrast — every ban in R4a leaked its named trait.",
     "rows": [
       {
         "topic": "Wardrobe & portrait bleed",
@@ -154,8 +154,8 @@
     ]
   },
   "presenceBars": {
-    "title": "Subject presence across Triad A → R4 (L₀ → L₃)",
-    "subtitle": "Hover or click any bar to inspect exact runtime split across empty scenery, body/rear/insert shots, and readable faces.",
+    "title": "Subject presence (L₀ → L₃)",
+    "subtitle": "Share of empty scenery, body/rear/insert shots, and readable faces.",
     "rows": [
       { "id": "R1", "lvl": "L₀", "empty": 0.00, "body": 6.00, "face": 4.04, "dur": 10.04, "note": "All 10 shots include Fiona; 4 MCU/CU portraits (#2, #4, #6, #10) carry readable faces while 6 wide/rear cuts stay distant." },
       { "id": "R2a", "lvl": "L₁", "empty": 2.62, "body": 5.67, "face": 1.75, "dur": 10.04, "note": "Closing empty sea hold (#8, 2.62s) + two inserts (#3, #4) leave 2 tight CU portraits (#2, #7)." },
@@ -167,8 +167,8 @@
     ]
   },
   "colorRibbon": {
-    "title": "Mirrored lighting adherence — filmstrips & mean luminance (0–10s)",
-    "subtitle": "Each 2 fps filmstrip aligns 1-to-1 with its 20 sampled mean RGB swatches and brightness curve across a shared center ruler.",
+    "title": "Lighting adherence (0–10s)",
+    "subtitle": "2 fps filmstrips aligned with mean RGB swatches and luminance curves.",
     "rows": [
       {
         "runId": "R4a",

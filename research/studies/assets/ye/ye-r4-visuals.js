@@ -726,7 +726,7 @@
       <div class="ye-bc-head">
         <div>
           <span class="ye-audit-kicker">Conceptual geometry</span>
-          <span class="ye-audit-title">Rule shape inside Ω — and fence width from start (0) to finish (D)</span>
+          <span class="ye-audit-title">Rule shape in Ω &amp; fence width (0 → D)</span>
         </div>
         <span class="ye-bc-disclaimer">Thinking diagram — not a literal map of model internals</span>
       </div>

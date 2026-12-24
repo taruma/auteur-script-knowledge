@@ -1,7 +1,7 @@
 {
   "holdEnergy": {
-    "title": "Unequal holds (2:1) — duration vs. actual camera stillness",
-    "subtitle": "Top: exact shot lengths vs. 1.5s, 3.0s, and 1.38s residual budget. Bottom: intra-shot motion energy (cut spikes excluded) — showing why Hold #5 locked flat while Hold #2 kept drifting.",
+    "title": "Unequal holds — length vs. stillness",
+    "subtitle": "Shot durations vs. 1.5s, 3.0s & 1.38s targets, paired with intra-shot motion energy.",
     "duration": 10.04,
     "residualAvg": 1.375,
     "shotsA": [
@@ -631,8 +631,8 @@
     "summaryHTML": "<strong>Duration ≠ stillness:</strong> both clips hit Hold <strong>#2</strong> at exact <strong>1.50s</strong> and Hold <strong>#5</strong> at <strong>3.00s / 2.96s</strong> (2.00× / 1.97×), solving (10s − 4.5s) ÷ 4 = 1.38s average. Yet the motion curve exposes a clean split: <strong>#2</strong> kept drifting/turning inside both clips, while <strong>#5</strong> flattened into genuine locked-off stillness."
   },
   "canaryProof": {
-    "title": "Canary lookup microscope — did the model dereference hidden alias details?",
-    "subtitle": "Every outfit alias (WHITE-TRENCH, BLACK-SUIT, STRIPED-SHIRT) deliberately omitted its distinctive detail. Compare Option A (alias lookup) vs. Option B (inline Group —) across tight crops and full frames.",
+    "title": "Canary lookup microscope",
+    "subtitle": "Each alias omits its distinctive detail. Compare Opt A (aliases) vs. Opt B (Group —).",
     "bleedSummary": "Mustard knit sweater bleed from @image1: 0 / 6 shots in both R5a and R5b",
     "items": [
       {
@@ -730,8 +730,8 @@
     ]
   },
   "emotionArc": {
-    "title": "Standalone [EMOTION] — zero per-shot expression words, yet 5/6 shifts landed",
-    "subtitle": "All six shot bullets are word-for-word identical in action and blocking. Option A omits [EMOTION] completely; Option B adds one top-level chain only.",
+    "title": "Standalone [EMOTION] — 5/6 shifts landed",
+    "subtitle": "Identical action bullets: Opt A omits [EMOTION]; Opt B adds one top-level chain.",
     "beats": [
       {
         "n": 1,
@@ -808,8 +808,8 @@
     ]
   },
   "chromaLeak": {
-    "title": "Selective monochrome leak — Ruby's fiery hair breaks through pure grayscale",
-    "subtitle": "Percent of frame pixels exceeding neutral RGB spread (> 12) across 20 evenly spaced samples (full 241-frame peak noted in legend). Toggle Chroma mask below to reveal exactly where color survived.",
+    "title": "Hair chroma leak in monochrome",
+    "subtitle": "Pixels over RGB spread > 12 (20-bin curve; 241f peak in legend). Toggle mask to inspect.",
     "binsA": [
       0.0,
       0.0,

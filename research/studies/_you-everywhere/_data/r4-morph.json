@@ -9,8 +9,8 @@
   "runIdB": "R4b",
   "colorA": "var(--as-accent, #9e3a20)",
   "colorB": "var(--ye-p1, #2b7a78)",
-  "title": "Hold-budget arithmetic under L₃ — Opt A vs. Opt B",
-  "subtitle": "Hover or click any shot (#1–#8) to see how both prompts solved (10s − 4s holds) ÷ 6 action cuts ≈ 1.00s each",
+  "title": "Hold budget — Opt A vs. Opt B",
+  "subtitle": "Shots #1–#8 vs. (10s − 4s holds) ÷ 6 ≈ 1.00s per cut.",
   "refLines": [
     { "value": 1.0, "label": "1.0s action budget" },
     { "value": 2.0, "label": "2.0s hold target" }

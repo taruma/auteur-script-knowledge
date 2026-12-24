@@ -2,7 +2,7 @@
   "sourceRunId": "R4b",
   "idLabel": "R4b",
   "levelLabel": "L3 · Option B",
-  "title": "Dawn-to-Dusk Prompt Anatomy (Linear / Positive)",
+  "title": "Dawn-to-Dusk Prompt (Opt B)",
   "compareLabel": "Compared to R4a",
   "bridgeTargetLabel": "R4b (L₃)",
   "stillAbsentLabel": "Still absent at L₃",
@@ -32,7 +32,7 @@
     {
       "id": "characters",
       "tag": "[CHARACTERS]",
-      "title": "Positive full-swap rule (zero 'hoodie' or 'blue')",
+      "title": "Positive swap (zero 'hoodie'/'blue')",
       "why": "Removes every forbidden garment keyword — testing whether affirmatively saying 'completely fresh from skin outward' prevents Evan's dusty slate-blue hoodie bleed without ever priming the word hoodie or blue.",
       "vsR1": "Direct controlled contrast against R4a's explicit negative ban on 'hoodie, hood, drawstrings, or blue clothing'.",
       "bridge": { "status": "Split out", "auteur": "Dedicated image-to-video identity pillar (not canonical).", "target": "100% positive wardrobe replacement statement.", "note": "Separates color bleed from underlying silhouette bleed.", "docHref": "../../language/macro-blocks/intent.html", "docLabel": "Intent" },

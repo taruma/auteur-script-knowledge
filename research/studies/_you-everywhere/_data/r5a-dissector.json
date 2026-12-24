@@ -2,7 +2,7 @@
   "sourceRunId": "R5a",
   "idLabel": "R5a",
   "levelLabel": "L3 · Aliases · No [EMOTION]",
-  "title": "Desert Lighthouse Prompt Anatomy (Option A)",
+  "title": "Lighthouse Prompt (Opt A · Aliases)",
   "compareLabel": "Compared to R4",
   "bridgeTargetLabel": "R5a (L₃ · Alias)",
   "stillAbsentLabel": "Still absent at R5a",
@@ -36,7 +36,7 @@
     {
       "id": "characters",
       "tag": "[CHARACTERS]",
-      "title": "Pointer to Wardrobe aliases (zero sweater ban)",
+      "title": "Alias pointer (no sweater ban)",
       "why": "Names Ruby's real facial traits ('choppy bob with micro-bangs, freckles') while directing the generator to pull garments strictly from Wardrobe aliases below.",
       "vsR1": "Drops R4a's negative hoodie ban completely — tests affirmative garment replacement with a mustard knit portrait.",
       "bridge": { "status": "Pointed", "auteur": "Identity anchors live in [INTENT] / character sheets.", "target": "Adds 'defined in Wardrobe below' so alias lookup is explicit.", "note": "Only 1-phrase difference vs. R5b ('grouped in each wardrobe section below').", "docHref": "../../language/macro-blocks/intent.html", "docLabel": "Intent" },
@@ -48,7 +48,7 @@
     {
       "id": "aesthetic",
       "tag": "[AESTHETIC]",
-      "title": "Lookbook + semantic Wardrobe alias dictionary",
+      "title": "Lookbook + Wardrobe aliases",
       "why": "Core R5a innovation: defines 3 non-knit outfits once with hidden canary details omitted from the alias strings (-> WHITE-TRENCH, -> BLACK-SUIT, -> STRIPED-SHIRT), directly mirroring Auteur Script token mapping.",
       "vsR1": "R4 repeated full outfit prose inside every bullet; R5a defines each outfit once and assigns a short pointer token.",
       "bridge": { "status": "Token map", "auteur": "Exact native syntax: Label: description -> TOKEN inside [AESTHETIC].", "target": "Tests whether a video generator actually dereferences semantic alias definitions.", "note": "Canary details prove true lookup vs. guessing from the alias word alone.", "docHref": "../../craft/workflows/token-mapping.html", "docLabel": "Token mapping" },
@@ -60,7 +60,7 @@
     {
       "id": "shotlist",
       "tag": "[SHOTLIST]",
-      "title": "6 word-for-word shots + 2 unequal holds (zero expressions)",
+      "title": "6 shots + unequal holds (no emotion)",
       "why": "Places three stress tests (#1 extreme wide, #3 rear-view button trap, #4 Fresnel refraction) and two asymmetric holds (#2 = 1.5s, #5 = 3.0s) with ZERO Expression: words or [EMOTION] block.",
       "vsR1": "Shrinks from 8 shots + equal 2s/2s holds (R4) to 6 shots + unequal 1.5s/3.0s holds, removing all emotion text to serve as the neutral baseline.",
       "bridge": { "status": "Baseline", "auteur": "Concise concrete lines using alias tokens inside [EXECUTION].", "target": "Establishes the deadpan/unprompted emotional baseline against R5b's standalone [EMOTION].", "note": "Identical action, camera, lighting, and foley text as R5b.", "docHref": "../../language/macro-blocks/execution.html", "docLabel": "Execution" },

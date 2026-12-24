@@ -481,7 +481,7 @@
         <div class="ye-audit-head">
           <div class="ye-audit-head-left">
             <span class="ye-audit-kicker">Identity &amp; emotion check</span>
-            <span class="ye-audit-title">Does the locked portrait also deliver the written [EMOTION]?</span>
+            <span class="ye-audit-title">Does the portrait deliver [EMOTION]?</span>
           </div>
           <div class="ye-id-head-controls">
             <button type="button" class="ye-id-cycle-btn${isLocked ? ' is-locked' : ''}" data-id-cycle-toggle title="${isLocked ? 'Resume 2-second shot rotation' : 'Lock current shot'}">
@@ -721,7 +721,7 @@
         <div class="ye-audit-head">
           <div class="ye-audit-head-left">
             <span class="ye-audit-kicker">Face visibility &amp; emotion chain</span>
-            <span class="ye-audit-title">When is Rosa's face visible — and what carries emotion when it isn't?</span>
+            <span class="ye-audit-title">Face visibility vs. [EMOTION] chain</span>
           </div>
           <div class="ye-pair-switch" role="tablist" aria-label="Emotion chain variant">
             ${emo.variants.map((vr, i) => `

@@ -1,4 +1,4 @@
-#### $R_1$ — Coastal Brazil ($L_0$, baseline) {#sec-r1}
+#### $R_1$ — Coastal Brazil ($L_0$) {#sec-r1}
 
 $R_1$ tests the plainest possible starting point: one natural-language paragraph asking for $10$ distinct shots across $5$ locations with varied angles and movement — zero structural blocks, zero shot slots, zero timestamps, and zero aspect-ratio text. @med-r1-card packages the unedited first-pass clip alongside its controls: the left stage holds the playable clip, corner Ref portrait overlay, and clickable $2\,\text{fps}$ filmstrip scrubber; the right rail indexes all $10$ cuts with live active-shot readouts and bottom-anchored issue jumps; the collapsed strip beneath stores the verbatim prompt; and **Inspect** opens the full tabbed audit, contact strip, and metadata view.
 

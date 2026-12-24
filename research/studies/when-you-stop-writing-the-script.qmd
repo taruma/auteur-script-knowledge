@@ -193,7 +193,7 @@ How much planning variety comes purely from adding prompt structure before elimi
 
 :::
 
-#### Triad B — Explicit binding and visual robustness ($R_4$–$R_6$)
+#### Triad B — Explicit binding ($R_4$–$R_6$)
 
 Does zero-indirection $L_3$ hold up under monochrome styling and vertical geometry? @tbl-triad-b anchors explicit $16\text{:}9$ binding ($R_4$), tests a distinct black-and-white world ($R_5$), and isolates aspect ratio with a dedicated $16\text{:}9$ vs. $9\text{:}16$ exact-prompt pair ($R_6$).
 
@@ -205,11 +205,11 @@ Does zero-indirection $L_3$ hold up under monochrome styling and vertical geomet
 | **$R_5$** | $L_3$ | Monochrome bias | Distinct location in a strict black-and-white $L_3$ style ($16\text{:}9$), explicit outfit naming per bullet. | Tests whether explicit naming defeats monochrome drift toward dark, uniform clothing. |
 | **$R_6$** | $L_3$ | Aspect geometry ($16\text{:}9$ vs. $9\text{:}16$) | **Dedicated exact-prompt & same-portrait pair** generated horizontally ($16\text{:}9$) and vertically ($9\text{:}16$) — **zero wording edits**. | Pure aspect-ratio isolation: catches crop, scale, or foreground-occlusion failures. |
 
-: Triad B ($R_4$–$R_6$): explicit zero-indirection binding under monochrome styling and vertical geometry. {#tbl-triad-b tbl-colwidths="[7,7,22,33,31]"}
+: Triad B ($R_4$–$R_6$): explicit binding across style and aspect. {#tbl-triad-b tbl-colwidths="[7,7,22,33,31]"}
 
 :::
 
-#### Triad C — Ten-second pacing and time-budget physics ($R_7$–$R_9$)
+#### Triad C — Pacing budget ($R_7$–$R_9$)
 
 Where does shot density shift from breathing rhythm into mechanical pacing or dropped cuts? @tbl-triad-c sweeps three $L_3$ hold-and-cut budgets inside $10\,\text{s}$ across three distinct $16\text{:}9$ locations and styles.
 
@@ -221,11 +221,11 @@ Where does shot density shift from breathing rhythm into mechanical pacing or dr
 | **$R_8$** | $L_3$ | Uniform budget (no holds) | Distinct location and style ($16\text{:}9$), $10$ shots + `Hold Off` ($\sim 1.0\,\text{s}$ avg per cut across $10\,\text{s}$). | Tests whether removing holds triggers a rigid, uniform metronome rhythm. |
 | **$R_9$** | $L_3$ | Starved budget | Distinct location and style ($16\text{:}9$), $12$ shots + `Hold On` ($2 \times 2\,\text{s}$ = $4\,\text{s}$ held; $\sim 0.6\,\text{s}$ avg per remaining cut). | Maps the practical cut-drop / merge ceiling inside $10\,\text{s}$. |
 
-: Triad C ($R_7$–$R_9$): ten-second pacing and time-budget curve across shot densities. {#tbl-triad-c tbl-colwidths="[7,7,22,33,31]"}
+: Triad C ($R_7$–$R_9$): shot density and hold budgets in $10\,\text{s}$. {#tbl-triad-c tbl-colwidths="[7,7,22,33,31]"}
 
 :::
 
-#### Triad D — Compiler parity and voiceover separation ($R_{10}$–$R_{12}$)
+#### Triad D — Compiler & V.O. ($R_{10}$–$R_{12}$)
 
 How closely does a single-prompt compiler match hand-written $L_3$ adherence, and how cleanly does off-screen voiceover separate from video? @tbl-triad-d tests three distinct $16\text{:}9$ briefs covering `V.O. Off`, `Auto V.O.`, and `Custom V.O.`.
 
@@ -237,11 +237,11 @@ How closely does a single-prompt compiler match hand-written $L_3$ adherence, an
 | **$R_{11}$** | $L_4$ | `Auto V.O.` | Distinct $16\text{:}9$ brief with `Voiceover = Auto` (off-screen guard active). | Checks whether compiler-invented narration leaks sighs or drifts in placement. |
 | **$R_{12}$** | $L_4$ | `Custom V.O.` | Distinct $16\text{:}9$ brief with an exact user-written line (off-screen guard active). | Checks verbatim line fidelity and lip-sync suppression on camera. |
 
-: Triad D ($R_{10}$–$R_{12}$): single-prompt compiler adherence and off-screen voiceover separation. {#tbl-triad-d tbl-colwidths="[7,7,22,33,31]"}
+: Triad D ($R_{10}$–$R_{12}$): compiler adherence and V.O. separation. {#tbl-triad-d tbl-colwidths="[7,7,22,33,31]"}
 
 :::
 
-#### Triad E — One locked compiler across creative registers ($R_{13}$–$R_{15}$)
+#### Triad E — Genre stretch ($R_{13}$–$R_{15}$)
 
 Without editing the compiler instruction, how far does one prompt architecture stretch across distinct genres? @tbl-triad-e tests three contrasting $16\text{:}9$ creative registers.
 
@@ -253,11 +253,11 @@ Without editing the compiler instruction, how far does one prompt architecture s
 | **$R_{14}$** | $L_4$ | Drama / screen test | Brief emphasizing stillness, subtle close-up acting shifts ($16\text{:}9$), `Hold On`, and `V.O. Off`. | Tests whether a montage compiler can slow down to hold face and performance. |
 | **$R_{15}$** | $L_4$ | Cinematic teaser | Brief built from concrete objects, physics, and stakes ($16\text{:}9$) — **zero genre buzzwords**. | Tests trailer-scale energy derived strictly from physical cues rather than labels. |
 
-: Triad E ($R_{13}$–$R_{15}$): generalization of one locked compiler across fantasy, drama, and teaser briefs. {#tbl-triad-e tbl-colwidths="[7,7,22,33,31]"}
+: Triad E ($R_{13}$–$R_{15}$): one locked compiler across fantasy, drama, and teaser. {#tbl-triad-e tbl-colwidths="[7,7,22,33,31]"}
 
 :::
 
-#### Triad F — Brief format and compiler prior gravity ($R_{16}$–$R_{18}$)
+#### Triad F — Blank & format ($R_{16}$–$R_{18}$)
 
 What does the compiler default to when given nothing, and how strongly does brief writing style shift the plan? @tbl-triad-f pairs two identical blank briefs ($16\text{:}9$) with a distinct keyword-soup brief.
 
@@ -269,11 +269,11 @@ What does the compiler default to when given nothing, and how strongly does brie
 | **$R_{17}$** | $L_4$ | Blank brief (#2) | Exact same empty brief run a second time ($16\text{:}9$, `V.O. Off`). | Separates genuine randomness from **repeating prior gravity** across blank runs. |
 | **$R_{18}$** | $L_4$ | Keyword-soup brief | Distinct $16\text{:}9$ location and style written strictly as terse `field \| tokens` instead of prose. | Tests whether compressed structured tokens yield crisper or flatter shot plans than prose briefs. |
 
-: Triad F ($R_{16}$–$R_{18}$): compiler prior gravity under blank briefs and prose versus keyword-soup input. {#tbl-triad-f tbl-colwidths="[7,7,22,33,31]"}
+: Triad F ($R_{16}$–$R_{18}$): blank-brief priors and keyword-soup format. {#tbl-triad-f tbl-colwidths="[7,7,22,33,31]"}
 
 :::
 
-#### Capstone pair — Edge-case literalism and variance check ($R_{19}$–$R_{20}$)
+#### Capstone — Stress & variance ($R_{19}$–$R_{20}$)
 
 Do targeted defensive rules hold under stress, and how stable is one compiled prompt on a fresh seed? @tbl-capstone closes the matrix with a distinct rear-view literalism test ($R_{19}$) and the locked seed-variance twin of $R_{10}$ ($R_{20}$).
 
@@ -284,7 +284,7 @@ Do targeted defensive rules hold under stress, and how stable is one compiled pr
 | **$R_{19}$** | $L_4$ | Rear-view / accessory stress | Distinct $16\text{:}9$ brief deliberately inviting rear-tracking shots, accessories, and active postures. | Stress-tests **camera-visible wardrobe phrasing** against hallucinated front-only details. |
 | **$R_{20}$** | $L_4$ | Seed variance ($R_{10}$ twin) | **Exact $R_{10}$ compiled prompt (`<R10>_prompt.txt`) and same portrait** re-run untouched ($16\text{:}9$) on a new seed. | Gives one concrete visual check of how much variation stems from seed luck versus structure. |
 
-: Capstone pair ($R_{19}$–$R_{20}$): rear-view wardrobe literalism stress test and seed-variance check. {#tbl-capstone tbl-colwidths="[7,7,22,33,31]"}
+: Capstone ($R_{19}$–$R_{20}$): rear-view stress test and seed variance. {#tbl-capstone tbl-colwidths="[7,7,22,33,31]"}
 
 :::
 
@@ -436,7 +436,7 @@ Triad C holds explicit $L_3$ binding constant while pushing shot count and hold 
 **Triad C recap:** *Pending $R_7$–$R_9$ footage (early read on $H_3$).*
 
 ::: {.callout-note collapse="true"}
-## Verbatim prompt template used per manual run ($R_1$–$R_9$)
+## Manual prompt template ($R_1$–$R_9$)
 
 Each completed run stores its exact, unedited prompt directly inside the run entry using this collapsible callout pattern so the page stays readable while every prompt remains copyable in full (no duplicate copy required in the Appendix):
 
@@ -457,7 +457,7 @@ After seeing what manual prompting ($L_0$–$L_3$) solves and where hand-writing
 - Surface two internal tensions to test directly in [Compiled trials](#sec-compiled-trials): **rule fatigue** inside a single-prompt node and **replacement priors** triggered by negative-example phrasing.
 
 ::: {.callout-note collapse="true"}
-## Locked single-prompt compiler instruction (frozen unchanged for $R_{10}$–$R_{19}$)
+## Locked compiler prompt ($R_{10}$–$R_{19}$)
 
 ```text
 [PENDING: Paste the exact verbatim compiler prompt frozen before generating Triad D (R10)–Capstone (R19).]

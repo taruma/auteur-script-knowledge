@@ -1,4 +1,4 @@
-#### $R_3$ — Abstract shot slots + pool ($L_2$) {#sec-r3}
+#### $R_3$ — Alpine Lake & Dome ($L_2$) {#sec-r3}
 
 To isolate **pool indirection** without jumping straight to shot-by-shot binding, $R_3$ tests two distinct $L_2$ prompts on **Rosa**'s neutral studio portrait (plain dark-navy crewneck tee, dark wavy hair, bright yellow front streak) — both aimed at **wonder and happiness** in opposite worlds:
 
@@ -20,7 +20,7 @@ Both verbatim $L_2$ structures sit in @fig-r3-prompt.
      aria-label="Interactive annotated breakdown of both verbatim R3 prompts"></div>
 ```
 
-Annotated verbatim $R_3$ prompts — seven Macro-Blocks, pool indirection, Auteur Script bridge, and pre-run guesses.
+Annotated $R_3$ prompts ($R_{3a}$ and $R_{3b}$).
 :::
 
 <script type="application/json" data-ye-dissector-data="R3a">
@@ -51,7 +51,7 @@ Why add `[EMOTION]` as its own Macro-Block? In $R_1$ and $R_2$, the generator fu
      data-ye-separate-prompts="true"
      data-ye-default-tab="compare"></div>
 
-$R_3$ dual run plate — Variant B Alpine Lake ($R_{3a}$) and Variant C Botanical Dome ($R_{3b}$), both $L_2$, Rosa, $10\,\text{s}$.
+$R_3$ run plate — Alpine Lake & Dome ($L_2$, Rosa, $10\,\text{s}$).
 :::
 
 <script type="application/json" data-ye-data="R3a">
@@ -82,7 +82,7 @@ $R_3$ dual run plate — Variant B Alpine Lake ($R_{3a}$) and Variant C Botanica
      aria-label="R3 merged shared-ruler timeline comparing Variant B Alpine Lake and Variant C Botanical Dome"></div>
 ```
 
-$R_3$ shared-ruler timeline comparing $R_{3a}$ (Var B, Alpine Lake) and $R_{3b}$ (Var C, Botanical Dome) across $10\,\text{s}$.
+$R_3$ shared-ruler timeline ($10\,\text{s}$).
 :::
 :::
 
@@ -97,7 +97,7 @@ Comparing shot durations directly side by side (@fig-r3-morph) exposes a strong 
      aria-label="Paired shot-duration bar chart comparing Var B and Var C across shots 1 through 8"></div>
 ```
 
-Side-by-side shot durations for $R_{3a}$ (Var B) and $R_{3b}$ (Var C) — exposing a shared **planning prior** across unrelated prompts.
+$R_3$ shot durations: shared planning prior.
 :::
 
 <script type="application/json" data-ye-morph-data="R3">
@@ -118,7 +118,7 @@ Side-by-side shot durations for $R_{3a}$ (Var B) and $R_{3b}$ (Var C) — exposi
      aria-label="Eight-column visual pool proof linking Location Pool above and Wardrobe Pool below across all eight Execution slots"></div>
 ```
 
-All-frame pool-indirection matrix — hover any shot column (#1–#8) or pool chip to trace every location pull, wardrobe pull, cross-pool borrow, and omitted entry.
+Pool-indirection matrix ($R_{3a}$ and $R_{3b}$).
 :::
 
 <script type="application/json" data-ye-audit-data="R3">
@@ -139,7 +139,7 @@ All-frame pool-indirection matrix — hover any shot column (#1–#8) or pool ch
      aria-label="Interactive check pairing Rosa reference portrait with visible shots for likeness, exclusion, and written emotion"></div>
 ```
 
-Studio reference beside each visible **Rosa** shot — checking $0\%$ navy bleed, unnamed streak lock, and whether the written `[EMOTION]` beat appeared.
+Identity & `[EMOTION]` check (**Rosa**).
 :::
 :::
 
@@ -156,7 +156,7 @@ Studio reference beside each visible **Rosa** shot — checking $0\%$ navy bleed
      aria-label="Interactive visual key check of Aesthetic fields across R3a and R3b"></div>
 ```
 
-Interactive Pass 2 visual check of `[AESTHETIC]` across $R_{3a}$ (Var B) and $R_{3b}$ (Var C).
+Per-key `[AESTHETIC]` check.
 :::
 :::
 
@@ -179,7 +179,7 @@ Emotion is **not** tied solely to shots where **Rosa** faces the lens — each s
      aria-label="Interactive face visibility timeline and five-step emotion chain proof for R3a and R3b"></div>
 ```
 
-Face-visibility windows across $10\,\text{s}$ paired with every step of both 5-beat `[EMOTION]` chains.
+Face visibility & `[EMOTION]` chain.
 :::
 :::
 
@@ -218,7 +218,7 @@ Generic roles without a named subject in every slot shape framing directly (@fig
 :::
 :::
 
-Selected $R_3$ framing moments — borrowed denim ($R_{3a}$ #2), spin hair starburst ($R_{3a}$ #7), bioluminescent touch ($R_{3b}$ #3), and pond-edge crop ($R_{3b}$ #7).
+Selected $R_3$ framing moments.
 :::
 :::
 

@@ -1,4 +1,4 @@
-#### $R_5$ — Token lookup, standalone `[EMOTION]`, & selective color ($L_3$, B&W) {#sec-r5}
+#### $R_5$ — Desert Lighthouse ($L_3$) {#sec-r5}
 
 $R_4$ left two sharp open questions on the table. First, repeating outfit words across bullets only invites *similar* re-interpretations rather than guaranteed memory — which is why Auteur Script relies on [token mapping](../../craft/workflows/token-mapping.qmd). Second, stripping color away inside a strict **black-and-white** world removes hue separation completely, testing whether silhouettes, trims, and garments stay crisp on their own.
 
@@ -22,7 +22,7 @@ Every action, camera move, lighting cue, location, sound cue, and hold marker st
      aria-label="Interactive annotated breakdown of both verbatim R5 prompts"></div>
 ```
 
-Annotated verbatim $R_5$ prompts — comparing `[AESTHETIC]` alias pointers with zero emotion text ($R_{5a}$) against inline `Group —` scoping with a standalone `[EMOTION]` chain ($R_{5b}$).
+Annotated $R_5$ prompts ($R_{5a}$ and $R_{5b}$).
 :::
 
 <script type="application/json" data-ye-dissector-data="R5a">
@@ -51,7 +51,7 @@ Annotated verbatim $R_5$ prompts — comparing `[AESTHETIC]` alias pointers with
      data-ye-separate-prompts="true"
      data-ye-default-tab="compare"></div>
 
-$R_5$ dual run plate — Option A semantic alias lookup ($R_{5a}$) and Option B grouped scope with standalone `[EMOTION]` ($R_{5b}$), both $L_3$, **Ruby**, $10\,\text{s}$.
+$R_5$ run plate — Desert Lighthouse ($L_3$, Ruby, $10\,\text{s}$).
 :::
 
 <script type="application/json" data-ye-data="R5a">
@@ -63,7 +63,7 @@ $R_5$ dual run plate — Option A semantic alias lookup ($R_{5a}$) and Option B 
 </script>
 :::
 
-##### Unequal holds scale at $2\text{:}1$ — and separate duration from stillness
+##### Unequal holds & stillness
 
 Stacked on one shared $0\text{–}10\,\text{s}$ ruler (@fig-r5-grid), both clips hit all $6/6$ shots in exact order with **zero** missed cuts across all three automated detectors.
 
@@ -82,7 +82,7 @@ Stacked on one shared $0\text{–}10\,\text{s}$ ruler (@fig-r5-grid), both clips
      aria-label="R5 merged shared-ruler timeline comparing Option A and Option B across 10 seconds"></div>
 ```
 
-$R_5$ shared-ruler timeline comparing $R_{5a}$ (aliases, no `[EMOTION]`) and $R_{5b}$ (`Group —`, standalone `[EMOTION]`) across $10\,\text{s}$.
+$R_5$ shared-ruler timeline ($10\,\text{s}$).
 :::
 :::
 
@@ -99,7 +99,7 @@ More revealing is the lower curve: **exact duration does not guarantee stillness
      aria-label="Dual SVG plot comparing unequal hold durations and intra-shot motion energy for R5a and R5b"></div>
 ```
 
-Unequal hold duration versus intra-shot motion energy — both clips nailed `#2` at $1.50\,\text{s}$ and `#5` near $3.00\,\text{s}$, yet only `#5` flattened into a true locked-off camera hold.
+Hold duration vs. motion energy ($R_{5a}$ vs. $R_{5b}$).
 :::
 
 <script type="application/json" data-ye-audit-data="R5">
@@ -107,7 +107,7 @@ Unequal hold duration versus intra-shot motion energy — both clips nailed `#2`
 </script>
 :::
 
-##### Did the generator actually *look up* hidden aliases?
+##### Hidden alias lookup
 
 With semantic aliases like `WHITE-TRENCH`, `BLACK-SUIT`, or `STRIPED-SHIRT`, seeing a generic white coat or striped top proves nothing — the model could just be guessing from the alias word itself. That is why every outfit hid **canary details omitted from its token name**. Click through @fig-r5-canary (and flip between **Tight crop** and **Full frame**) to inspect all four checks directly:
 
@@ -127,11 +127,11 @@ And across all twelve shots combined ($6$ + $6$), **Ruby**'s chunky ribbed musta
      aria-label="Interactive tight-crop and full-frame canary lookup proof comparing R5a and R5b"></div>
 ```
 
-Canary lookup microscope — switch between the four hidden-detail tests and toggle **Tight crop** vs. **Full frame** to inspect exact alias dereferencing ($R_{5a}$) against inline grouping ($R_{5b}$).
+Canary lookup microscope ($R_{5a}$ vs. $R_{5b}$).
 :::
 :::
 
-##### Standalone `[EMOTION]` acted like a silent performance track
+##### Standalone `[EMOTION]`
 
 Unlike $R_4$ — which embedded explicit `Expression:` cues inside every single shot bullet — **$R_{5b}$ placed one bare emotion chain at the top of the prompt** and stripped every affect word out of the six shots. Placed side by side with $R_{5a}$'s undirected baseline (@fig-r5-emotion), the difference reads almost immediately:
 
@@ -147,11 +147,11 @@ Unlike $R_4$ — which embedded explicit `Expression:` cues inside every single 
      aria-label="Six-beat comparison matrix showing R5a undirected expressions above R5b standalone EMOTION chain"></div>
 ```
 
-Six-beat expression comparison — identical action and blocking bullets with no `[EMOTION]` ($R_{5a}$, top) versus one top-level `[EMOTION]` chain ($R_{5b}$, bottom). Click any shot `#1`–`#6` to inspect blind observations.
+Six-beat `[EMOTION]` comparison (**Ruby**).
 :::
 :::
 
-##### Selective monochrome leak: only Ruby's hair escaped grayscale
+##### Selective hair color leak
 
 The starkest surprise of $R_5$ did not touch **Ruby**'s clothes at all. While $R_{5a}$ held **effectively pure silver-gelatin grayscale** ($0.00\%$ mean color pixels; $0.01\%$ single-bin trace across all $241$ frames), **$R_{5b}$ let her fiery ginger hair break through an otherwise dead-neutral black-and-white world** — measuring **$3.07\%$** on the single **#2** mask frame ($3.16\%$ in the $20$-bin curve, **$3.22\%$** full-clip peak across all $241$ frames) and **$2.45\%$** on the **#5** mask frame ($2.47\%$ in the $20$-bin curve).
 
@@ -166,11 +166,11 @@ Flipping between **Original** and **Chroma mask** in @fig-r5-chroma makes that i
      aria-label="Chroma leak curve and interactive false-color mask comparing pure B&W R5a against R5b ginger hair leak"></div>
 ```
 
-Monochrome purity curve and false-color chroma mask — click any shot tab or click either frame to toggle **Original ↔ Chroma mask** ($R_{5a}$ flat near $0.00\%$ vs. $R_{5b}$ fiery red hair isolation in **#2** and **#5**).
+Monochrome purity & chroma mask ($R_{5a}$ vs. $R_{5b}$).
 :::
 :::
 
-##### Why did $R_{5b}$ drift? Semantic hypotheses, not blaming the model
+##### Why $R_{5b}$ drifted
 
 It is tempting to look at $R_{5b}$'s leaks and simply say *"that seed rolled worse."* Sometimes that really is all it is at $n = 1$. Still, reading both prompts beside the pixels points to **concrete text-and-semantics tensions** worth keeping on our radar:
 
@@ -217,11 +217,11 @@ It is tempting to look at $R_{5b}$'s leaks and simply say *"that seed rolled wor
 </div>
 ```
 
-Non-color visual tradeoffs side by side — lighting optics in **#4** (side-framed bands vs. bullseye bloom) and finale framing in **#6** ($R_{5a}$ pole wipe at `9.04s`, cleared by `9.20s`, omitting tower edge vs. $R_{5b}$ tower base arrival at `9.95s`).
+Non-color tradeoffs (**#4** optics & **#6** finale).
 :::
 :::
 
-##### What $R_5$ adds beyond $R_4$
+##### Beyond $R_4$
 
 Connecting $R_1$–$R_4$ forward into $R_5$ sharpens four practical observations ($n = 1$, strictly descriptive):
 
@@ -246,6 +246,6 @@ Unlike $R_{4a}$'s dark rain footage, stark high-contrast monochrome let **every 
 - **Unequal pacing worked:** Asymmetric holds scaled naturally without stopwatch timestamps, though the longer hold locked far stiller than the shorter pause.
 :::
 
-##### Why move to $R_6$ (and adjust Triad C)
+##### Moving to $R_6$
 
 Because $R_5$ already tested a **spacious six-shot budget with unequal holds**, Triad C does not need to repeat that exact slot verbatim later — when we reach [Triad C](#sec-manual-triad-c), $R_7$ can be repurposed to test a sharper remaining variable (such as isolating `[EMOTION]` inside pure monochrome or testing a locked-off vs. kinetic camera contract) while $R_8$ and $R_9$ push shot density toward the uniform metronome and starved ceiling. Next up, **$R_6$** closes Triad B with a dedicated **exact-prompt horizontal vs. vertical aspect pair ($16\text{:}9$ vs. $9\text{:}16$)** to isolate framing geometry cleanly.

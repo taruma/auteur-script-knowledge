@@ -181,7 +181,7 @@
     el.innerHTML = `
       <div class="ye-r5-head">
         <div>
-          <span class="ye-audit-kicker">Unequal hold arithmetic &amp; stillness</span>
+          <span class="ye-audit-kicker">Holds &amp; stillness</span>
           <span class="ye-audit-title">${YE.esc(cfg.title)}</span>
         </div>
         <div class="ye-r5-leg">
@@ -388,7 +388,7 @@
       el.innerHTML = `
         <div class="ye-r5-head">
           <div>
-            <span class="ye-audit-kicker">Monochrome purity &amp; hair leak</span>
+            <span class="ye-audit-kicker">Monochrome purity</span>
             <span class="ye-audit-title">${YE.esc(cfg.title)}</span>
           </div>
           <div class="ye-r5-leg">

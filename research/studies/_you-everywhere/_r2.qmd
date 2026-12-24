@@ -1,4 +1,4 @@
-#### $R_2$ — Norwegian Fjord Ferry & Fog ($L_1$, global pillars) {#sec-r2}
+#### $R_2$ — Fjord Ferry ($L_1$) {#sec-r2}
 
 $R_1$ showed what a single paragraph can already hold — likeness, wardrobe swap, and musical mood — yet its timing fell flat into ten identical $1\,\text{s}$ cuts and five repeating **Wide $\to$ Tight** pairs. Rather than jumping straight to stopwatch timestamps or a written shot list, $R_2$ tests a gentler shift on a completely different world (a foggy morning ferry crossing along a Norwegian fjord): **can naming *where* to hold and *where* to accelerate bend that flat metronome?**
 
@@ -13,7 +13,7 @@ To picture that shift before inspecting the prompt itself, read all four timelin
      aria-label="Stacked pacing comparison and duration dynamics line graph across R1 grid, R2 intent, R2a, and R2b"></div>
 ```
 
-Stacked pacing comparison and shot-duration dynamics ($R_1$ vs. $R_2$ intent, $R_{2a}$, $R_{2b}$).
+Pacing comparison ($R_1$ vs. $R_2$ intent, $R_{2a}$, $R_{2b}$).
 :::
 
 <script type="application/json" data-ye-morph-data="R2">
@@ -21,7 +21,7 @@ Stacked pacing comparison and shot-duration dynamics ($R_1$ vs. $R_2$ intent, $R
 </script>
 :::
 
-##### Translating Auteur Script to an $L_1$ prompt
+##### Translating Auteur Script to $L_1$
 
 Moving from plain prose into structured pillars also connects directly back to **Auteur Script `v0.4.0`** — though $R_2$ deliberately adapts [the 3 core pillars]{term="core_pillars"} for rapid delegation rather than writing a full scene script. Familiar [Macro-Blocks]{term="macro_block"} return (`[INTENT]`, `[AESTHETIC]`, `[EXECUTION]`), yet their jobs shift: a new `[CHARACTERS]` pillar splits out `@image1` [reference binding]{term="reference_binding"} and wardrobe replacement, `[AESTHETIC]` expands into nine fields (adding `Shot Count`, qualitative `Pacing`, and `Optional V.O.`), and `[EXECUTION]` flattens into one prose micro-arc instead of [Macro-State]{term="macro_state"} lines using the `->` [chaining operator]{term="chaining_operator"}. Still absent are shot-list bullets, `[EMOTION]` chains, separate pools, timestamps, and aspect-ratio numbers.
 
@@ -40,7 +40,7 @@ Before reading the footage, use @fig-r2-prompt to walk through the **exact verba
      aria-label="Interactive annotated breakdown of the verbatim R2 prompt"></div>
 ```
 
-Annotated verbatim $R_2$ prompt across rationale, Auteur Script bridge, and pre-run guesses.
+Annotated $R_2$ prompt.
 :::
 
 <script type="application/json" data-ye-dissector-data="R2">
@@ -63,7 +63,7 @@ Because the same prompt was accidentally generated twice with **Robert** on the 
      data-ye-note-b="Navy parka · mirrored pairs · 3-layer bleed"
      data-ye-default-tab="compare"></div>
 
-$R_2$ dual-seed run plate — Norwegian Fjord Ferry & Fog ($L_1$, Robert, $10\,\text{s}$, seeds A & B).
+$R_2$ dual-seed plate — Fjord Ferry ($L_1$, Robert, $10\,\text{s}$).
 :::
 
 <script type="application/json" data-ye-data="R2a">
@@ -75,7 +75,7 @@ $R_2$ dual-seed run plate — Norwegian Fjord Ferry & Fog ($L_1$, Robert, $10\,\
 </script>
 :::
 
-##### Breaking the arithmetic grid without timestamps
+##### Breaking the grid
 
 Compare @fig-r2-grid directly against @fig-r1-grid. Stacking Seed A above Seed B on one **shared $0\text{–}10\,\text{s}$ time ruler** shows the difference at a glance: **without writing a single timestamp, duration, or shot-list bullet**, both seeds moved off $R_1$'s even $1\,\text{s}$ metronome and landed dead-center on **$8$ shots** inside the requested $7\text{–}9$ range (two seeds is too small to call midpoint bias a rule yet, though worth watching on future open ranges). Both also carved out real breathing room at the edges: a $2.21\text{–}2.42\,\text{s}$ opening hold, a brisk middle cluster dipping to $0.67\text{–}0.79\,\text{s}$, and a $2\text{–}2.62\,\text{s}$ empty-horizon close.
 
@@ -97,7 +97,7 @@ $R_2$ shared-ruler timeline comparing seeds A and B ($10\,\text{s}$).
 :::
 :::
 
-##### Same prompt, two seeds: what held and what leaked
+##### Seed A vs. Seed B
 
 Having two untouched seeds from one verbatim $L_1$ prompt exposes the split between structural control and portrait prior gravity. @tbl-r2-compare aligns $R_{2a}$ and $R_{2b}$ side by side on the traits that matter most at $L_1$.
 

@@ -5,7 +5,7 @@
       {
         "runId": "R3a",
         "tabLabel": "Var B · Alpine Lake",
-        "title": "R3a — Written shot slots branching to grabbed pool entries",
+        "title": "R3a — Shot slots to pool picks",
         "locationMeta": "5/5 unique settings hit · order shuffled (L1 → L4 → L2 → L5 → L3)",
         "wardrobeMeta": "4/4 outer looks hit · order exact top-to-bottom (W1 → W2 → W3 → W4)",
         "rolesNote": "All 8 generic [EXECUTION] slots fired in exact listed order. Location order shuffled from the pool; wardrobe order marched top-to-bottom with lateral denim/tank drift.",
@@ -599,7 +599,7 @@
       {
         "runId": "R3b",
         "tabLabel": "Var C · Botanical Dome",
-        "title": "R3b — Written shot slots branching to grabbed pool entries",
+        "title": "R3b — Shot slots to pool picks",
         "locationMeta": "4/5 unique settings hit · order shuffled & L3 canopy tunnel omitted",
         "wardrobeMeta": "4/4 outer looks hit · order shuffled (W2 → W1 → W4 → W3)",
         "rolesNote": "All 8 generic [EXECUTION] slots fired in exact listed order — yet BOTH pools shuffled, L3 disappeared entirely, and W1 borrowed W3's ribbed knit.",
@@ -1640,7 +1640,7 @@
     "labelA": "Var B",
     "labelB": "Var C",
     "defaultKey": "Framing",
-    "subtitle": "Click any key to inspect real rendered proof side by side (caveats & vocal-leak tension highlighted)",
+    "subtitle": "Per-key rendered proof (caveats & vocal-leak notes flagged).",
     "keys": [
       {
         "key": "Framing",

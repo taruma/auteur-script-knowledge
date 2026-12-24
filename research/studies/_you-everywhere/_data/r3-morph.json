@@ -9,8 +9,8 @@
   "runIdB": "R3b",
   "colorA": "var(--ye-p1, #2b7a78)",
   "colorB": "var(--as-accent, #9e3a20)",
-  "title": "Shot durations side by side — Var B vs. Var C",
-  "subtitle": "Hover or click any shot (#1–#8) to compare exact length and cut position across both unrelated prompts",
+  "title": "Shot durations — Var B vs. Var C",
+  "subtitle": "Length and cut position across both unrelated prompts (#1–#8).",
   "summaryHTML": "<strong>Shared planning prior:</strong> across two opposite worlds, shoulder-to-shoulder bars stay nearly level from #2 through #7 — <strong>#5 hits the exact same 0.96s</strong>, with only #8 diverging noticeably (2.04s vs. 1.62s).",
   "mediaLabel": "Media 3"
 }
