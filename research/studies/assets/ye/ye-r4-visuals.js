@@ -528,11 +528,11 @@
    * ------------------------------------------------------------------------- */
   function mountBoundaryCorridor(el) {
     const symbols = [
-      { key: 'omega', tok: 'Ω', meaning: 'All possible takes the generator could produce before any wording narrows it.' },
-      { key: 'p1', tok: 'P₁', meaning: 'First positive rule — e.g., “warm ivory quilted vest and green waffle shirt.”' },
-      { key: 'p2', tok: 'P₂', meaning: 'Second positive rule — e.g., “lips calmly closed in quiet physical focus.”' },
-      { key: 'target', tok: 'Sₜ', meaning: 'Target region (S_target) — takes that satisfy every rule together, with room to vary.' },
-      { key: 'b', tok: 'B', meaning: 'Excluded set — e.g., “portrait slate-blue hoodie” or “audible sighs” subtracted via \\.' },
+      { key: 'omega', tok: 'Ω', meaning: 'Possibility space — the Venn frame above and the entire grid plane below before any wording narrows it.' },
+      { key: 'p1', tok: 'P₁', meaning: 'First positive rule — circle P₁ above acts like the left orange fence wall guiding paths inward below.' },
+      { key: 'p2', tok: 'P₂', meaning: 'Second positive rule — circle P₂ above acts like the right orange fence wall steering paths inward below.' },
+      { key: 'target', tok: 'Sₜ', meaning: 'Target region (S_target) — the overlapping set above corresponds to the shaded safe corridor below where varied takes land.' },
+      { key: 'b', tok: 'B', meaning: 'Excluded / unwanted zone — carved out as a hole above, echoed by off-path drift or breakout curves below.' },
     ];
 
     const sets = [
@@ -600,7 +600,8 @@
     ];
 
     const gridBg = `
-      <g class="ye-bc-grid" aria-hidden="true">
+      <g class="ye-bc-grid" data-bc-sym="omega" aria-hidden="true">
+        <rect x="34" y="24" width="192" height="116" class="ye-bc-grid-frame"/>
         <line x1="34" y1="24" x2="226" y2="24"/>
         <line x1="34" y1="53" x2="226" y2="53"/>
         <line x1="34" y1="82" x2="226" y2="82"/>
@@ -619,8 +620,8 @@
     const corridors = [
       {
         id: 'open',
-        label: 'No user fences',
-        sub: 'Open',
+        label: 'Open',
+        sub: 'No user fences',
         note: 'Paths wander freely (sometimes getting lucky) — or snap into the model’s own invisible default rut (dashed), echoing R₁–R₃’s repeating habits.',
         svg: `
           <svg viewBox="0 0 240 162" class="ye-bc-svg" aria-hidden="true">
@@ -633,25 +634,24 @@
               </marker>
             </defs>
             ${gridBg}
-            <path d="M 118 28 C 102 60, 102 104, 118 135" class="ye-bc-ghost"/>
-            <path d="M 142 28 C 158 60, 158 104, 142 135" class="ye-bc-ghost"/>
+            <path d="M 118 28 C 102 60, 102 104, 118 135" class="ye-bc-ghost" data-bc-sym="b"/>
+            <path d="M 142 28 C 158 60, 158 104, 142 135" class="ye-bc-ghost" data-bc-sym="b"/>
             <path d="M 124 26 C 46 42, 42 112, 98 136" class="ye-bc-path" marker-end="url(#ye-arr-g1)"/>
             <path d="M 136 26 C 216 42, 220 112, 162 136" class="ye-bc-path" marker-end="url(#ye-arr-g1)"/>
             <path d="M 127 28 C 72 68, 186 70, 132 131" class="ye-bc-path" marker-end="url(#ye-arr-g1)"/>
-            <path d="M 130 28 L 130 130" class="ye-bc-path is-soft" marker-end="url(#ye-arr-m1)"/>
-            <text x="190" y="76" class="ye-bc-tiny" text-anchor="middle">default</text>
-            <text x="190" y="86" class="ye-bc-tiny" text-anchor="middle">prior rut</text>
+            <path d="M 130 28 L 130 130" class="ye-bc-path is-soft" data-bc-sym="b" marker-end="url(#ye-arr-m1)"/>
+            <text x="130" y="103" class="ye-bc-tiny ye-bc-halo" data-bc-sym="b" text-anchor="middle">default rut</text>
             <circle cx="130" cy="24" r="6.5" class="ye-bc-node"/>
             <text x="148" y="21" class="ye-bc-node-lbl">Start</text>
             <circle cx="130" cy="140" r="6.5" class="ye-bc-node is-t"/>
-            <text x="148" y="146" class="ye-bc-node-lbl">Finish (T)</text>
+            <text x="148" y="146" class="ye-bc-node-lbl">Target</text>
           </svg>`,
       },
       {
         id: 'shaped',
         label: 'Boundaries',
-        sub: 'Shaped room',
-        note: 'Organic curved fences give enough room for natural variation while reliably guiding diverse initial paths straight toward your intended finish.',
+        sub: 'Room to move',
+        note: 'Organic curved fences (P₁, P₂) frame a comfortable corridor (Sₜ) so varied initial paths still converge cleanly onto your intended target.',
         svg: `
           <svg viewBox="0 0 240 162" class="ye-bc-svg" aria-hidden="true">
             <defs>
@@ -660,23 +660,26 @@
               </marker>
             </defs>
             ${gridBg}
-            <path d="M 110 24 C 60 44, 72 80, 82 104 C 90 120, 104 134, 118 140 L 142 140 C 156 134, 170 120, 178 104 C 188 80, 200 44, 150 24 Z" class="ye-bc-corridor"/>
-            <path d="M 106 24 C 56 44, 68 80, 78 104 C 86 121, 102 135, 116 140" class="ye-bc-fence"/>
-            <path d="M 154 24 C 204 44, 192 80, 182 104 C 174 121, 158 135, 144 140" class="ye-bc-fence"/>
-            <path d="M 124 28 C 90 58, 156 84, 126 132" class="ye-bc-path" marker-end="url(#ye-arr-g2)"/>
-            <path d="M 136 28 C 172 58, 108 86, 134 132" class="ye-bc-path" marker-end="url(#ye-arr-g2)"/>
-            <path d="M 129 29 C 110 72, 112 102, 130 131" class="ye-bc-path" marker-end="url(#ye-arr-g2)"/>
+            <path d="M 110 24 C 60 44, 72 80, 82 104 C 90 120, 104 134, 118 140 L 142 140 C 156 134, 170 120, 178 104 C 188 80, 200 44, 150 24 Z" class="ye-bc-corridor" data-bc-sym="target"/>
+            <path d="M 106 24 C 56 44, 68 80, 78 104 C 86 121, 102 135, 116 140" class="ye-bc-fence" data-bc-sym="p1"/>
+            <path d="M 154 24 C 204 44, 192 80, 182 104 C 174 121, 158 135, 144 140" class="ye-bc-fence" data-bc-sym="p2"/>
+            <path d="M 124 28 C 90 58, 156 84, 126 132" class="ye-bc-path" data-bc-sym="target" marker-end="url(#ye-arr-g2)"/>
+            <path d="M 136 28 C 172 58, 108 86, 134 132" class="ye-bc-path" data-bc-sym="target" marker-end="url(#ye-arr-g2)"/>
+            <path d="M 129 29 C 110 72, 112 102, 130 131" class="ye-bc-path" data-bc-sym="target" marker-end="url(#ye-arr-g2)"/>
+            <text x="58" y="84" class="ye-bc-tiny ye-bc-halo" data-bc-sym="p1" text-anchor="middle">P₁</text>
+            <text x="202" y="84" class="ye-bc-tiny ye-bc-halo" data-bc-sym="p2" text-anchor="middle">P₂</text>
+            <text x="130" y="121" class="ye-bc-tiny ye-bc-halo" data-bc-sym="target" text-anchor="middle">Sₜ corridor</text>
             <circle cx="130" cy="24" r="6.5" class="ye-bc-node"/>
             <text x="148" y="21" class="ye-bc-node-lbl">Start</text>
             <circle cx="130" cy="140" r="6.5" class="ye-bc-node is-t"/>
-            <text x="148" y="146" class="ye-bc-node-lbl">Finish (T)</text>
+            <text x="148" y="146" class="ye-bc-node-lbl">Target</text>
           </svg>`,
       },
       {
         id: 'pinched',
         label: 'Handcuffs',
-        sub: 'Over-tight',
-        note: 'Razor-narrow walls leave zero room to recover: an off-angle launch breaks straight outside the fence or ricochets tightly down to the finish.',
+        sub: 'Too tight',
+        note: 'Over-tight walls (P₁, P₂) leave zero room to recover: an off-angle launch breaks outside (B) or ricochets tightly down to the target.',
         svg: `
           <svg viewBox="0 0 240 162" class="ye-bc-svg" aria-hidden="true">
             <defs>
@@ -688,17 +691,17 @@
               </marker>
             </defs>
             ${gridBg}
-            <rect x="119" y="24" width="22" height="116" class="ye-bc-corridor-tight"/>
-            <line x1="119" y1="24" x2="119" y2="140" class="ye-bc-fence"/>
-            <line x1="141" y1="24" x2="141" y2="140" class="ye-bc-fence"/>
-            <path d="M 124 27 L 48 76 C 39 84, 86 100, 137 108 C 144 109, 131 120, 132 132" class="ye-bc-path is-break" marker-end="url(#ye-arr-w3)"/>
-            <path d="M 136 28 C 174 42, 180 62, 123 80 C 115 84, 186 102, 148 134" class="ye-bc-path is-break" marker-end="url(#ye-arr-w3)"/>
-            <path d="M 128 30 L 139 45 L 121 60 L 139 75 L 121 90 L 139 105 L 121 120 L 130 131" class="ye-bc-path" marker-end="url(#ye-arr-g3)"/>
-            <text x="66" y="48" class="ye-bc-tiny is-warn" text-anchor="middle">breakout</text>
+            <rect x="119" y="24" width="22" height="116" class="ye-bc-corridor-tight" data-bc-sym="target"/>
+            <line x1="119" y1="24" x2="119" y2="140" class="ye-bc-fence" data-bc-sym="p1"/>
+            <line x1="141" y1="24" x2="141" y2="140" class="ye-bc-fence" data-bc-sym="p2"/>
+            <path d="M 124 27 L 48 76 C 39 84, 86 100, 137 108 C 144 109, 131 120, 132 132" class="ye-bc-path is-break" data-bc-sym="b" marker-end="url(#ye-arr-w3)"/>
+            <path d="M 136 28 C 174 42, 180 62, 123 80 C 115 84, 186 102, 148 134" class="ye-bc-path is-break" data-bc-sym="b" marker-end="url(#ye-arr-w3)"/>
+            <path d="M 128 30 L 139 45 L 121 60 L 139 75 L 121 90 L 139 105 L 121 120 L 130 131" class="ye-bc-path" data-bc-sym="target" marker-end="url(#ye-arr-g3)"/>
+            <text x="66" y="49" class="ye-bc-tiny is-warn ye-bc-halo" data-bc-sym="b" text-anchor="middle">breakout</text>
             <circle cx="130" cy="24" r="6.5" class="ye-bc-node"/>
             <text x="148" y="21" class="ye-bc-node-lbl">Start</text>
             <circle cx="130" cy="140" r="6.5" class="ye-bc-node is-t"/>
-            <text x="148" y="146" class="ye-bc-node-lbl">Finish (T)</text>
+            <text x="148" y="146" class="ye-bc-node-lbl">Target</text>
           </svg>`,
       },
     ];
@@ -796,7 +799,7 @@
       });
       if (!readout) return;
       if (!id) {
-        readout.innerHTML = `<span>Hover or click any symbol (<code>Ω</code>, <code>P₁</code>, <code>P₂</code>, <code>Sₜ</code>, <code>B</code>) to spotlight it across row 1, or click any panel to inspect it.</span>`;
+        readout.innerHTML = `<span>Hover or click any symbol (<code>Ω</code>, <code>P₁</code>, <code>P₂</code>, <code>Sₜ</code>, <code>B</code>) to trace how <strong>row 1</strong> maps straight onto <strong>row 2</strong> below, or click any panel to inspect it.</span>`;
         return;
       }
       const item = all.find((x) => x.id === id);

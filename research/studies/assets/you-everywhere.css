@@ -8229,6 +8229,21 @@ button.ye-audio-cut.is-soft.is-selected {
   stroke-width: 0 !important;
   font-weight: 800;
 }
+.ye-bc-grid-frame {
+  fill: none;
+  stroke: none;
+}
+.ye-bc-grid.is-sym-hi .ye-bc-grid-frame {
+  fill: color-mix(in srgb, var(--ye-p1, #2b7a78) 9%, transparent);
+  stroke: var(--ye-p1, #2b7a78);
+  stroke-width: 1.4;
+}
+.ye-bc-halo {
+  paint-order: stroke;
+  stroke: var(--as-bg, #f7f4ee);
+  stroke-width: 3.4px;
+  stroke-linejoin: round;
+}
 .ye-bc-grid line {
   stroke: color-mix(in srgb, var(--as-ink, #1f1f1c) 11%, transparent);
   stroke-width: 0.8;
