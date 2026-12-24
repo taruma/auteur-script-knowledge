@@ -183,6 +183,8 @@ Face-visibility windows across $10\,\text{s}$ paired with every step of both 5-b
 :::
 :::
 
+**Implicit order vs. model freedom.** Neither prompt strictly demanded sequential pool order — though the arrow chain inside `[EMOTION]` *implies* sequence. What the footage shows is the generator roughly leaning toward order, then reshuffling beats and pool entries whenever its own shot-planning freedom takes over. If exact sequence matters, an arrow chain or detached list is only a gentle hint; binding each cue directly onto its shot is what makes order explicit.
+
 ##### Framing under abstract slots
 
 Generic roles without a named subject in every slot shape framing directly (@fig-r3-framing):
@@ -229,7 +231,7 @@ Dark blue-hour lighting lowered cut contrast in $R_{3b}$: `ffmpeg scene >= 0.20`
 ::: {.callout-note appearance="minimal"}
 **$R_3$ at a glance**
 
-- **Held cleanly:** $8/8$ roles in exact order, $0\%$ navy-tee bleed, unnamed yellow hair streak locked ($3/3$ and $4/4$), zero consecutive **Wide $\to$ Tight** pairs.
-- **Pool indirection cost:** shuffled pool order (except $R_{3a}$ wardrobe), lateral outfit mixing in both clips, one dropped location in $R_{3b}$ (lush canopy tunnel), and $45\text{–}46\%$ subjectless B-roll ($63\text{–}65\%$ without a readable face).
-- **Audio & planning prior:** both runs snapped onto nearly the same duration curve (within $0.12\,\text{s}$ across #2–#7), leaked non-speech vocals ($R_{3a}$ laughter `~6.x s`; $R_{3b}$ *"haah"* `~4.x s`), and outsourced Step 5 to empty scenery.
+- **Held cleanly:** Every generic shot role landed in order, reference shirt bleed disappeared, **Rosa**'s unnamed hair streak stayed locked, and consecutive **Wide $\to$ Tight** loops stopped.
+- **Indirection cost:** Detached pools shuffled (aside from **Var B**'s wardrobe), one setting vanished completely, outfits blended laterally across pool items, and nearly half of each clip stayed empty.
+- **Prior, order & audio:** Opposite worlds snapped onto nearly the same pacing curve, implied emotion order shifted in both runs, non-speech vocals leaked through, and the final calm beat leaned on empty scenery.
 :::

@@ -161,17 +161,20 @@
         const ni = Number(node.dataset.pbIdx);
         node.classList.toggle('is-active', idx !== null && ni === idx);
         node.classList.toggle('is-dim', idx !== null && ni !== idx);
+        node.classList.toggle('is-locked', lockedIdx === ni);
       });
       if (!readout) return;
       if (idx === null) {
-        readout.innerHTML = `<span class="ye-pbar-hint">Tip: hover or click any shot (#1–#${count}) to inspect exact timings and jump straight into ${YE.esc(mediaLabel)}.</span>`;
+        readout.innerHTML = `<span class="ye-pbar-hint">Hover to preview or <strong>click any shot</strong> to lock its timing and jump straight into ${YE.esc(mediaLabel)}.</span>`;
         return;
       }
       const p = pairs[idx];
       const tag = p.diff < 0.01 ? 'Exact tie' : (p.diff <= 0.125 ? `Within ${p.diff.toFixed(2)}s` : `${p.diff.toFixed(2)}s apart`);
+      const isLocked = lockedIdx === idx;
       readout.innerHTML = `
         <div class="ye-pbar-ro-main">
           <strong>Shot #${p.n}</strong>
+          ${isLocked ? '<span class="ye-lock-badge">Locked</span>' : ''}
           <span class="ye-pbar-ro-chip" style="--ye-c:${colorA}">${YE.esc(shortA)}: <strong>${p.da.toFixed(2)}s</strong> (${YE.esc(p.sa.loc)})</span>
           <span class="ye-pbar-ro-chip" style="--ye-c:${colorB}">${YE.esc(shortB)}: <strong>${p.db.toFixed(2)}s</strong> (${YE.esc(p.sb.loc)})</span>
           <span class="ye-proof-status ${p.diff <= 0.125 ? 'is-good' : 'is-warn'}">${tag}</span>
@@ -179,6 +182,7 @@
         <div class="ye-pbar-ro-jumps">
           <button type="button" class="ye-proof-jump" data-pb-jump="${YE.esc(cfg.runIdA)}" data-pb-time="${p.sa.start + 0.05}">↑ ${YE.esc(shortA)} · ${YE.fmtTime(p.sa.start)}s</button>
           <button type="button" class="ye-proof-jump" data-pb-jump="${YE.esc(cfg.runIdB)}" data-pb-time="${p.sb.start + 0.05}">↑ ${YE.esc(shortB)} · ${YE.fmtTime(p.sb.start)}s</button>
+          ${isLocked ? '<button type="button" class="ye-unlock-btn" data-pb-unlock>Unlock</button>' : ''}
         </div>
       `;
       readout.querySelectorAll('[data-pb-jump]').forEach((btn) => {
@@ -187,17 +191,22 @@
           api?.showAndSeek(btn.dataset.pbJump, Math.max(0, Number(btn.dataset.pbTime) || 0));
         });
       });
+      readout.querySelector('[data-pb-unlock]')?.addEventListener('click', () => {
+        lockedIdx = null;
+        hoverIdx = null;
+        updateReadout(null);
+      });
     };
 
     el.querySelectorAll('[data-pb-idx]').forEach((node) => {
       const idx = Number(node.dataset.pbIdx);
       node.addEventListener('mouseenter', () => {
         hoverIdx = idx;
-        updateReadout(idx);
+        if (lockedIdx === null) updateReadout(idx);
       });
       node.addEventListener('mouseleave', () => {
         hoverIdx = null;
-        updateReadout(lockedIdx);
+        if (lockedIdx === null) updateReadout(null);
       });
       node.addEventListener('click', () => {
         lockedIdx = lockedIdx === idx ? null : idx;

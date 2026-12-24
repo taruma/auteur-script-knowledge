@@ -70,6 +70,7 @@
 
     let activeIdx = 0;
     let lockedShot = null; // 0..7 or null
+    let lockedPool = null; // e.g. 'L1' or 'W2'
     let hoverShot = null;  // 0..7 or null
     let hoverPool = null;  // e.g. 'L1' or 'W2'
     let ro = null;
@@ -95,7 +96,8 @@
 
       const v = pools.variants[activeIdx];
       const shots = v.shotMatrix || [];
-      const activeShotIdx = hoverShot ?? lockedShot;
+      const activePoolId = lockedPool ?? (lockedShot === null ? hoverPool : null);
+      const activeShotIdx = activePoolId ? null : (lockedShot ?? hoverShot);
       const paths = [];
 
       const connect = (fromEl, toEl, fromSide, toSide, stroke, dashed, strong) => {
@@ -124,19 +126,19 @@
 
         (sh.locPool || []).forEach((pid) => {
           const chip = stage.querySelector(`[data-pm-chip="${pid}"]`);
-          const isStrong = isShotStrong || hoverPool === pid;
+          const isStrong = isShotStrong || activePoolId === pid;
           connect(locCard, chip, 'top', 'bottom', 'var(--ye-p1, #2b7a78)', false, isStrong);
         });
 
         (sh.wardPool || []).forEach((pid) => {
           const chip = stage.querySelector(`[data-pm-chip="${pid}"]`);
-          const isStrong = isShotStrong || hoverPool === pid;
+          const isStrong = isShotStrong || activePoolId === pid;
           connect(wardCard, chip, 'bottom', 'top', 'var(--as-accent, #9e3a20)', false, isStrong);
         });
 
         (sh.wardCross || []).forEach((pid) => {
           const chip = stage.querySelector(`[data-pm-chip="${pid}"]`);
-          const isStrong = isShotStrong || hoverPool === pid;
+          const isStrong = isShotStrong || activePoolId === pid;
           connect(wardCard, chip, 'bottom', 'top', 'var(--ye-p4, #b9892f)', true, isStrong);
         });
       });
@@ -148,17 +150,18 @@
       const v = pools.variants[activeIdx];
       const shots = v.shotMatrix || [];
       const mediaLabel = cfg.mediaLabel || 'Media 3';
-      const activeShotIdx = hoverShot ?? lockedShot;
-      const hasFocus = activeShotIdx !== null || hoverPool !== null;
+      const activePoolId = lockedPool ?? (lockedShot === null ? hoverPool : null);
+      const activeShotIdx = activePoolId ? null : (lockedShot ?? hoverShot);
+      const hasFocus = activeShotIdx !== null || activePoolId !== null;
       const poolMap = getPoolMap(v);
 
       const litShots = new Set();
       const litChips = new Set();
 
-      if (hoverPool) {
-        litChips.add(hoverPool);
+      if (activePoolId) {
+        litChips.add(activePoolId);
         shots.forEach((sh, i) => {
-          if ((sh.locPool || []).includes(hoverPool) || (sh.wardPool || []).includes(hoverPool) || (sh.wardCross || []).includes(hoverPool)) {
+          if ((sh.locPool || []).includes(activePoolId) || (sh.wardPool || []).includes(activePoolId) || (sh.wardCross || []).includes(activePoolId)) {
             litShots.add(i);
           }
         });
@@ -183,6 +186,7 @@
         const pid = chip.dataset.pmChip;
         chip.classList.toggle('is-active', hasFocus && litChips.has(pid));
         chip.classList.toggle('is-dim', hasFocus && !litChips.has(pid));
+        chip.classList.toggle('is-locked', lockedPool === pid);
       });
 
       drawMatrixWires();
@@ -190,19 +194,34 @@
       const readout = el.querySelector('[data-pm-readout]');
       if (!readout) return;
 
-      if (hoverPool && poolMap.has(hoverPool)) {
-        const item = poolMap.get(hoverPool);
+      const bindUnlock = () => {
+        readout.querySelector('[data-pm-unlock]')?.addEventListener('click', () => {
+          lockedShot = null;
+          lockedPool = null;
+          hoverShot = null;
+          hoverPool = null;
+          applyHighlight();
+        });
+      };
+
+      if (activePoolId && poolMap.has(activePoolId)) {
+        const item = poolMap.get(activePoolId);
         const hits = [...litShots].map((i) => `#${shots[i].n}`).join(', ') || '0 shots (omitted)';
+        const isLocked = lockedPool === activePoolId;
         readout.innerHTML = `
-          <div class="ye-pm-ro-grid">
-            <div class="ye-pm-ro-item">
-              <span class="ye-proof-idx">${YE.esc(hoverPool)}</span>
-              <span class="ye-proof-status ${statusTone(item.status)}">${YE.esc(item.status)}</span>
-              <strong>${YE.esc(item.prompt)}</strong>
-              <span class="ye-pm-ro-note">Referenced by: ${YE.esc(hits)} — ${YE.esc(item.note)}</span>
-            </div>
+          <div class="ye-pm-ro-head">
+            <span class="ye-proof-idx">${YE.esc(activePoolId)}</span>
+            <span class="ye-proof-status ${statusTone(item.status)}">${YE.esc(item.status)}</span>
+            ${isLocked ? '<span class="ye-lock-badge">Locked</span>' : ''}
+            <strong>${YE.esc(item.short || activePoolId)}</strong>
+            ${isLocked ? '<button type="button" class="ye-unlock-btn" data-pm-unlock>Unlock</button>' : ''}
+          </div>
+          <div class="ye-pm-ro-item">
+            <span>${YE.esc(item.prompt)}</span>
+            <span class="ye-pm-ro-note"> — Referenced by: ${YE.esc(hits)}. ${YE.esc(item.note)}</span>
           </div>
         `;
+        bindUnlock();
         return;
       }
 
@@ -211,12 +230,17 @@
         const locRef = (sh.locPool || []).map((id) => poolMap.get(id)).filter(Boolean);
         const wRef = (sh.wardPool || []).map((id) => ({ ...poolMap.get(id), cross: false })).filter((x) => x.id);
         const cRef = (sh.wardCross || []).map((id) => ({ ...poolMap.get(id), cross: true })).filter((x) => x.id);
+        const isLocked = lockedShot === activeShotIdx;
 
         readout.innerHTML = `
           <div class="ye-pm-ro-head">
             <strong>#${sh.n} · ${YE.esc(sh.role)}</strong>
+            ${isLocked ? '<span class="ye-lock-badge">Locked</span>' : ''}
             <span class="ye-pm-ro-loc">↑ ${YE.esc(sh.locNote)}</span>
-            <button type="button" class="ye-proof-jump" data-proof-jump="${YE.esc(v.runId)}" data-proof-time="${YE.esc(sh.time)}">↑ ${YE.esc(mediaLabel)} · ${YE.fmtTime(sh.time)}s</button>
+            <div class="ye-pm-ro-actions">
+              <button type="button" class="ye-proof-jump" data-proof-jump="${YE.esc(v.runId)}" data-proof-time="${YE.esc(sh.time)}">↑ ${YE.esc(mediaLabel)} · ${YE.fmtTime(sh.time)}s</button>
+              ${isLocked ? '<button type="button" class="ye-unlock-btn" data-pm-unlock>Unlock</button>' : ''}
+            </div>
           </div>
           <div class="ye-pm-ro-pair">
             <div><span class="ye-pm-ro-lbl">Location pool:</span> ${locRef.length ? locRef.map((x) => `<span class="ye-proof-idx">${YE.esc(x.id)}</span> ${YE.esc(x.prompt)}`).join(' · ') : '<em>Not drawn from pool</em>'}</div>
@@ -226,10 +250,11 @@
         readout.querySelectorAll('[data-proof-jump]').forEach((btn) => {
           btn.addEventListener('click', () => jumpToMedia(btn.dataset.proofJump, btn.dataset.proofTime));
         });
+        bindUnlock();
         return;
       }
 
-      readout.innerHTML = `<div class="ye-pm-ro-hint">Hover or click any shot column (#1–#8) to trace its location above and wardrobe below — or hover any pool chip (<strong>L1–L5</strong>, <strong>W1–W4</strong>) to spotlight every frame that pulled or borrowed from it.</div>`;
+      readout.innerHTML = `<div class="ye-pm-ro-hint">Hover to preview or <strong>click any shot (#1–#8) or pool chip</strong> to lock its wires (click a locked frame again to enlarge).</div>`;
     };
 
     const render = () => {
@@ -345,6 +370,7 @@
         btn.addEventListener('click', () => {
           activeIdx = Number(btn.dataset.poolTab);
           lockedShot = null;
+          lockedPool = null;
           hoverShot = null;
           hoverPool = null;
           render();
@@ -356,19 +382,19 @@
         node.addEventListener('mouseenter', () => {
           hoverPool = null;
           hoverShot = ci;
-          applyHighlight();
+          if (lockedShot === null && lockedPool === null) applyHighlight();
         });
         node.addEventListener('mouseleave', () => {
           hoverShot = null;
-          applyHighlight();
+          if (lockedShot === null && lockedPool === null) applyHighlight();
         });
         node.addEventListener('click', () => {
           if (node.dataset.proofZoom && lockedShot === ci) {
             YE.openLightbox(node.dataset.proofZoom, node.dataset.proofAlt);
             return;
           }
+          lockedPool = null;
           lockedShot = lockedShot === ci ? null : ci;
-          hoverPool = null;
           applyHighlight();
         });
       });
@@ -378,15 +404,15 @@
         chip.addEventListener('mouseenter', () => {
           hoverShot = null;
           hoverPool = pid;
-          applyHighlight();
+          if (lockedShot === null && lockedPool === null) applyHighlight();
         });
         chip.addEventListener('mouseleave', () => {
           hoverPool = null;
-          applyHighlight();
+          if (lockedShot === null && lockedPool === null) applyHighlight();
         });
         chip.addEventListener('click', () => {
-          hoverPool = hoverPool === pid ? null : pid;
           lockedShot = null;
+          lockedPool = lockedPool === pid ? null : pid;
           applyHighlight();
         });
       });

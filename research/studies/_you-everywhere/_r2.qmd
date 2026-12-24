@@ -183,9 +183,9 @@ Heavy coastal fog defeated default cut detection far more often than $R_1$'s sun
 ::: {.callout-note appearance="minimal"}
 **$R_2$ at a glance**
 
-- **What broke from $R_1$:** Both untouched seeds escaped the $1\,\text{s}$ metronome with zero timestamps ($2\text{–}2.62\,\text{s}$ bookend holds, $0.67\text{–}1.21\,\text{s}$ middle cuts, inserts, empty B-roll), both hitting $8$ shots inside the $7\text{–}9$ range.
-- **What held / surfaced:** Facial likeness and glasses locked cleanly; outer parkas swapped while all $3$ unexcluded studio collar layers stayed underneath (**literal compliance**). $R_{2b}$ drifted back to mirrored **Wide $\to$ Tight** pairs (#1–#2, #6–#7); $R_{2a}$ #4 left rail orientation visually ambiguous.
-- **Open wording question:** Since repeating hair, beard, and glasses echoed `@image1`, does a generalized identity line hold likeness just as well?
+- **What shifted:** Both seeds broke the even metronome without timestamps — carving out calm bookend holds, quick middle cuts, tactile inserts, and empty closing horizons inside the requested range.
+- **What held and what leaked:** Facial likeness and glasses locked cleanly, while unexcluded studio collar layers stayed tucked beneath each new parka (**literal compliance**). One seed still slipped back into mirrored **Wide $\to$ Tight** pairs, and one close insert left rail footing visually ambiguous.
+- **Open wording question:** Since repeating portrait traits echoed the reference image, does a generalized identity line hold likeness just as well?
 :::
 
 ##### Why move to $R_3$
