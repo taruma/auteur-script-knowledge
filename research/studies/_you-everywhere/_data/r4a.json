@@ -1,0 +1,98 @@
+{
+  "id": "R4a",
+  "level": "L3",
+  "levelLabel": "Explicit Shot Contract (Interleaved)",
+  "title": "Night-to-Dawn Escape (Opt A)",
+  "variant": "Option A · Interleaved",
+  "aspect": "16:9",
+  "duration": 10.04,
+  "res": "854×480 · 24 fps · 1.52 Mbps review copy",
+  "date": "2026-12-24",
+  "generatorMeta": "TBD (original archive: 5.78 Mbps, SSIM 0.9814 / 17.30 dB, PSNR 43.09 dB vs. review copy; audio -25.7 dB mean / -3.8 dB max)",
+  "portrait": {
+    "name": "Evan",
+    "src": "assets/you-everywhere/input-evan.jpg",
+    "note": "Watermarked web display copy; clean unwatermarked file sent to generator."
+  },
+  "video": "https://media.taruma.my.id/tests/you-everywhere/R4_A_EVAN%20-%20compressed.mp4",
+  "scrubber": "assets/you-everywhere/r4a-scrubber.jpg",
+  "strip": "assets/you-everywhere/r4a-strip-2fps.jpg",
+  "cutMethod": "Hybrid 24 fps audit (7 hard cuts / 8 shots). PySceneDetect 0.7.1 detect-adaptive found 5 cuts (missed 4.833s & 6.792s); ffmpeg scene >= 0.12 caught 6 true cuts (missed 6.792s, plus 2 motion false positives). I-frame list + frame-by-frame 24 fps check confirmed all 7 cuts and excluded GOP I-frames at 7.625s & 9.625s.",
+  "rhythm": "0.96–1.04s action cuts · 1.96s & 2.21s holds · 100% subject",
+  "audio": "Driving instrumental electronic-percussive pulse + dawn chord + wet-city foley · Human-verified: zero dialogue, audible relief sigh in #8 (~8.5–9.2s).",
+  "prompts": [
+    {
+      "key": "A",
+      "label": "Night-to-Dawn Urban Escape (Interleaved, Negative Rules)",
+      "selected": true,
+      "text": "[INTENT]\nCreate a 10-second in-medias-res urban action montage about a relentless night-to-dawn escape across a rain-slicked city, starring Subject in every single shot—never empty scenery, with Subject visible as a moving body, back view, hand, or full portrait in every cut. Keep one consistent full-frame format with no shifting letterboxes, no readable street signs or neon text, no subtitles, no on-screen text, and no watermarks.\n\n[CHARACTERS]\n@image1 as Subject: Preserve exact face, hair, age, and build from the reference portrait only. Completely replace all reference clothing—do not keep, layer, or show any hoodie, hood, drawstrings, or blue clothing from the reference portrait underneath. Render strictly the exact garments visible from each shot's camera angle and crop as written below.\n\n[EMOTION]\nalert -> driven -> locked-in -> urgent -> defiant -> relentless -> resolved -> steady\n\n[AESTHETIC]\nMood: Kinetic, taut, adrenaline-charged night pursuit breaking into crisp, hard-won dawn clarity\nStyle Approach: Vary gritty rain-night lighting, sodium amber decks, neon puddle color, and crisp dawn cinema textures across shots while keeping cohesive thriller polish and clean open sightlines with zero thick foreground obstructions\nMusic: Driving, taut instrumental electronic-percussive pulse with tight analog bassline, muted tom drums, and crisp metallic risers building steadily toward a bright sustained dawn chord at the finale—strictly instrumental with zero vocals, chants, or shouting\nAudio: Crisp, grounded diegetic foley matched strictly to wet asphalt, steel, concrete, and fabric motion—zero spoken dialogue, zero voiceover, zero sighs, gasps, grunts, laughter, or heavy breathing\nV.O.: None\n\n[SHOTLIST]\n- Wet Alley Sprint Launch: Low dynamic front three-quarter action shot of Subject bursting mid-stride through a shallow puddle across a rain-slicked downtown asphalt crosswalk streaked with blurred magenta and cyan reflections; Subject wears white running sneakers, black jogger trousers, and a glossy crimson-red ripstop windbreaker zipped halfway. Expression: sharp, focused forward glare, jaw set. Camera: brisk low forward-tracking glide retreating right ahead of the splashing footfalls. Style: punchy wet-night contemporary cinema, deep charcoal shadows and sharp electric magenta-cyan street reflections. Sound: sharp water splash and rapid sneaker slap on wet asphalt.\n- Fire-Escape Climb: Wide dynamic rear three-quarter view of Subject taking wet exterior industrial steel fire-escape stairs two at a time along a dark rain-streaked brick building wall, climbing upward toward faint skyline glow; seen strictly from behind wearing the back of a mustard-yellow waxed canvas field jacket, olive cargo pants, and tan leather lace-up boots; no face visible. Camera: buoyant rising backward-push climbing rapidly up the open metal frame beside them with clear unobstructed sightlines. Style: cool teal-slate rain-night look with sharp metallic rim speculars and falling mist. Sound: clattering boot strikes on wet iron grates.\n- Transit Platform Lock-In: [HOLD FOR 2 SECONDS] Medium-close three-quarter portrait of Subject standing abruptly still beside the low clear glass safety rail of an elevated night transit platform as distant blurred city traffic streaks softly below; wearing the open-collar crimson-red ripstop windbreaker zipped halfway over a crisp white crew neck tee. Expression: intense, alert stillness—dark eyes scanning sharply forward, chin lifted, lips closed in cool focus as rain beads settle on shoulders. Camera: ultra-slow steady lateral creep holding Subject cleanly centered in clear open air. Style: crisp rain-beaded night cinema with creamy amber and cyan bokeh halos and natural skin light. Sound: muted high-altitude wind rush and low distant train hum fading underneath the pulse.\n- Rooftop Door Burst: Tight dynamic action insert of Subject's bare right hand wearing a matte-black digital sport watch and a pushed-up forest-green long-sleeve waffle shirt, slamming hard into the steel push-bar of a wet brushed-steel rooftop exit door and shoving it wide open toward cool night sky, with the ribbed shoulder edge of a warm ivory-cream quilted nylon vest visible; no face visible. Camera: punchy handheld snap-push surging straight forward with the swinging door. Style: stark high-contrast steel-blue practical doorway light against dark stormy sky. Sound: heavy metallic bar clank and forceful steel door swing.\n- Open Rooftop Dash: Medium side-profile action view of Subject sprinting fast across a broad, empty flat concrete rooftop walkway framed cleanly against blurred distant night towers with zero foreground pillars; wearing an open rust-orange suede zip moto jacket flapping backward over a heather-gray tee and dark charcoal slim denim. Expression: fiercely determined side gaze locked straight ahead. Camera: fast fluid whip-tracking lateral run racing parallel across the wide wet parapet. Style: electric contemporary thriller look with crisp rain mist, deep navy sky, and vivid warm jacket contrast. Sound: brisk rhythmic pounding footsteps on wet concrete and rushing wind whip.\n- Parking Deck Arc: High wide sweeping view of Subject running hard in a curved sprint across a completely empty open-air top-level concrete parking deck clear of columns under warm amber overhead sodium lamps; full moving figure wearing a mustard-yellow waxed canvas field jacket over a charcoal ribbed tee, olive cargo pants, and tan leather lace-up boots. Expression: small in frame, driven forward momentum. Camera: soaring fast sweeping overhead arc circling swiftly around the wide wet deck. Style: gritty high-contrast amber sodium-vapor cinema reflecting sharp golden trails on glistening dark tarmac. Sound: echoing sneaker sprint over gritty wet concrete and rising wind sweep.\n- Sunken Plaza Skid: Medium-tight front three-quarter kinetic shot of Subject dropping low into a sharp boot skid and ninety-degree pivot across glistening dark stone paving in an open sunken urban plaza flanked by wide low steps and glowing amber bollard lights; wearing the open rust-orange suede zip moto jacket over a heather-gray tee and dark charcoal slim denim at the hip. Expression: defiant, quick eyes cutting sharply toward off-camera horizon, brow tight, lips pressed closed. Camera: aggressive low circling whip-arc swinging cleanly into the pivot with zero obstacles crossing frame. Style: sharp rain-drenched obsidian stone, vivid warm amber and cool cyan ground reflections, fine organic texture. Sound: crisp rubber boot scrape across wet stone and quick fabric snap.\n- Dawn Bridge Landing: [HOLD FOR 2 SECONDS] Off-center medium-wide three-quarter view on a wide open elevated riverfront steel-truss pedestrian bridge deck at crisp amber-and-slate-blue dawn overlooking a gleaming open river horizon; Subject stands upright, shoulders dropping calmly into a grounded stance wearing the warm ivory-cream quilted nylon vest layered over the forest-green long-sleeve waffle shirt, dark stone chinos, and matte-black trail sneakers. Expression: quiet hard-won resolve softening into a subtle, closed-mouth calm smirk looking out across first sunlight. Camera: smooth, steady pulling arc widening gently onto the glowing open river sky. Style: expansive crisp dawn cinema, luminous golden horizon glow against cool slate-blue shadows and fine clean detail. Sound: steady open morning river breeze settling gently under the final sustained chord.\n\n[EXECUTION]\nExecute all eight explicit shots in exact order across 10 seconds directly in medias res. Feature Subject in every single cut with zero empty scenery shots. Honor each shot's exact location, exact repeated outfit pair (matching jacket color, fabric, and inner layer identically wherever the same outfit returns), camera-visible garment scope, body-part focus, open unobstructed framing, kinetic camera movement, facial expression, and distinct lighting style. Maintain both 2-second holds strictly as marked, weave the strictly instrumental pulse and crisp surface foley together with zero dialogue or vocal sounds, and avoid skipping shots, blending outfit colors between garments, or carrying any hoodie or blue clothing from the reference portrait."
+    }
+  ],
+  "shots": [
+    { "n": 1, "start": 0.00, "end": 0.96, "pair": 1, "size": "Low WS", "loc": "Wet neon alley", "motion": "Low track back", "outfit": "W1 · Crimson hooded zip, black joggers, white sneakers", "note": "Strong puddle splash & neon glow; head/eyes cropped at upper lip across entire shot", "flag": "warn" },
+    { "n": 2, "start": 0.96, "end": 1.96, "pair": 2, "size": "Rear MW", "loc": "Fire-escape stairs", "motion": "Rising climb track", "outfit": "W2 · Mustard field jacket, olive cargos, tan boots", "note": "Clean rear view & rain mist; faint olive/khaki hood bunch behind collar (1.67s)", "flag": "good" },
+    { "n": 3, "start": 1.96, "end": 3.92, "pair": 1, "size": "MCU Hold", "loc": "Transit platform", "motion": "Slow lateral creep", "outfit": "W1 · Crimson hooded zip + white tee", "note": "1.96s hold, strong likeness & rain beads; adds hood & collar cord stoppers", "flag": "note" },
+    { "n": 4, "start": 3.92, "end": 4.83, "pair": 3, "size": "Insert", "loc": "Rooftop steel door", "motion": "Handheld snap push", "outfit": "W3 · Ivory vest edge, green sleeve, black watch (R)", "note": "Clean 5-finger right hand & watch; palm pushes slightly above horizontal bar", "flag": "note" },
+    { "n": 5, "start": 4.83, "end": 5.83, "pair": 4, "size": "MS prof.", "loc": "Concrete rooftop", "motion": "Whip-track lateral", "outfit": "W4 · Bright rust-orange shirt-collar jacket, gray tee", "note": "Clear side profile & open parapet; brighter/smooth shirt-collar cut vs. #7", "flag": "note" },
+    { "n": 6, "start": 5.83, "end": 6.79, "pair": 2, "size": "Aerial WS", "loc": "Parking deck", "motion": "Overhead sweeping arc", "outfit": "W2 · Mustard jacket + dusty slate-blue hood BLEED", "note": "Confirmed @image1 dusty slate-blue hood/collar patch (6.50–6.75s) & pale tee", "flag": "warn" },
+    { "n": 7, "start": 6.79, "end": 7.83, "pair": 4, "size": "MW→MCU", "loc": "Sunken stone plaza", "motion": "Low circling whip-arc", "outfit": "W4 · Cognac suede moto, gray tee, charcoal denim, tan boots", "note": "Sharp defiant 3/4 likeness (7.63s I-frame non-cut); darker suede cut vs. #5", "flag": "note" },
+    { "n": 8, "start": 7.83, "end": 10.04, "pair": 3, "size": "MW Hold", "loc": "Dawn truss bridge", "motion": "Steady pull-back arc", "outfit": "W3 top + watch · LEAKED W2 olive cargos & tan boots", "note": "2.21s hold, dimpled smirk, watch match (#4); W2 bottom leak + relief sigh (~8.5–9.2s)", "flag": "warn" }
+  ],
+  "audit": [
+    { "tag": "Realized", "cue": "8/8 explicit shots & 100% subject", "text": "All 8 written shots fired in exact order across 10.04s with zero empty scenery frames (241/241 frames occupied)." },
+    { "tag": "Realized", "cue": "Hold budget & open sightlines", "text": "Hold #3 landed at 1.96s (-0.04s) and Hold #8 at 2.21s (+0.21s); zero thick foreground occlusions, letterboxes, subtitles, or readable signage." },
+    { "tag": "Realized", "cue": "W3 top + right-wrist watch recall", "text": "Carried the warm ivory quilted vest, forest-green sleeve, and matte-black digital sport watch on the right wrist across a 4-shot gap (#4 → #8)." },
+    { "tag": "Realized", "cue": "Evan likeness & dimples", "text": "Preserved wavy curtain hair, wispy mustache, and chin scruff across #3, #5, #7, #8 — peaking with Evan's signature cheek dimples in #8." },
+    { "tag": "Realized", "cue": "Score & foley sync", "text": "Driving instrumental electronic-percussive pulse dropped cleanly into a dawn chord at 7.83s with surface-matched foley on every cut; zero dialogue." },
+    { "tag": "Drifted / Leaked", "cue": "Blue hoodie bleed (#6)", "text": "Despite banning 'hoodie, hood, drawstrings, or blue clothing', Shot #6 leaked a dusty slate-blue hood/collar patch at Evan's neck (6.50–6.75s) plus a pale inner tee." },
+    { "tag": "Drifted / Leaked", "cue": "Human-verified relief sigh (#8)", "text": "Lips parted (8.25–9.0s) with an audible relief exhale/sigh (~8.5–9.2s) despite explicit 'zero sighs, gasps, grunts, laughter, or heavy breathing'." },
+    { "tag": "Drifted / Leaked", "cue": "W2 → W3 lower-body leak (#8)", "text": "Shot #8 rendered W2's olive cargo pants and tan leather lace-up boots instead of dark stone chinos and matte-black trail sneakers." },
+    { "tag": "Drifted / Leaked", "cue": "Non-blue hood & cord hardware (#1, #3)", "text": "Crimson windbreaker gained a hood and small collar cord toggles (#3) — even though Evan's actual reference portrait shows no drawstrings." },
+    { "tag": "Drifted / Leaked", "cue": "W4 jacket hue/cut drift (#5 vs. #7)", "text": "Bright rust-orange smooth shirt-collared jacket flapping in #5 shifted to a darker cognac-brown suede asymmetrical moto jacket in #7." },
+    { "tag": "Omitted", "cue": "Head framing & glare (#1)", "text": "Low sprint shot cropped Evan at the upper lip/nose for the entire 0.96s, hiding the requested forward glare." },
+    { "tag": "Omitted", "cue": "W3 chinos & black sneakers (#8)", "text": "Replaced outright by W2's olive cargo pants and tan boots." },
+    { "tag": "Omitted", "cue": "Direct push-bar contact (#4)", "text": "Clean 5-finger palm landed on the steel door just above the horizontal push-bar rather than squarely across the bar." },
+    { "tag": "Improvised (Helpful)", "cue": "Momentum-absorbing #8 arrival", "text": "Evan enters #8 low/braced as if absorbing #7's skid, straightens, sighs, and settles into a dimpled dawn smirk." },
+    { "tag": "Ambiguous", "cue": "#5 motion-blur texture", "text": "Fast lateral shutter blur softens fabric grain in #5, though brighter orange hue and pointed collar clearly differ from #7's moto cut." }
+  ],
+  "timeline": {
+    "mediaLabel": "Media 4",
+    "formulaHTML": "<span><strong>Shots:</strong> 8 (ask: 8)</span><span><strong>Shape:</strong> 6× ~0.98s cuts + 1.96s / 2.21s holds · 100% subject</span>",
+    "places": [
+      { "name": "Alley", "start": 0.00, "end": 0.96, "color": "var(--ye-p1)", "shotIndices": [0], "note": "W1 crimson · head cropped at upper lip." },
+      { "name": "Stairs", "start": 0.96, "end": 1.96, "color": "var(--ye-p2)", "shotIndices": [1], "note": "W2 mustard rear climb." },
+      { "name": "Platform", "start": 1.96, "end": 3.92, "color": "var(--ye-p1)", "shotIndices": [2], "note": "W1 Hold (1.96s) · hood & cord stoppers added." },
+      { "name": "Door", "start": 3.92, "end": 4.83, "color": "var(--ye-p3)", "shotIndices": [3], "note": "W3 hand insert · right-wrist black watch." },
+      { "name": "Rooftop", "start": 4.83, "end": 5.83, "color": "var(--ye-p4)", "shotIndices": [4], "note": "W4 bright orange shirt-collar dash." },
+      { "name": "Parking", "start": 5.83, "end": 6.79, "color": "var(--ye-p2)", "shotIndices": [5], "note": "W2 aerial · dusty slate-blue hood bleed (6.50–6.75s)." },
+      { "name": "Plaza", "start": 6.79, "end": 7.83, "color": "var(--ye-p4)", "shotIndices": [6], "note": "W4 darker cognac suede moto skid." },
+      { "name": "Bridge", "start": 7.83, "end": 10.04, "color": "var(--ye-p3)", "shotIndices": [7], "note": "W3 Hold (2.21s) · watch match, W2 bottom leak, sigh." }
+    ],
+    "brackets": [
+      { "label": "Night kinetic", "start": 0.00, "end": 1.96, "color": "var(--ye-p1)" },
+      { "label": "<strong>Hold · 1.96s</strong>", "start": 1.96, "end": 3.92, "color": "var(--ye-p1)" },
+      { "label": "Night chase (4 cuts)", "start": 3.92, "end": 7.83, "color": "var(--ye-p4)" },
+      { "label": "<strong>Hold · 2.21s</strong>", "start": 7.83, "end": 10.04, "color": "var(--ye-p3)" }
+    ],
+    "roles": ["W1", "W2", "W1 Hold", "W3", "W4", "W2", "W4", "W3 Hold"],
+    "audio": {
+      "musicSub": "Pulse · chord",
+      "musicBar": "Instrumental synth/tom pulse (0–7.83s) → dawn chord (7.83–10.04s)",
+      "musicNote": "Tight bass pulse and metallic risers drive cuts 1–7, dropping cleanly onto a sustained bright dawn chord on Shot #8.",
+      "foleySub": "SFX + sigh",
+      "foleyBar": "Wet asphalt, iron grate, steel door, stone skid + relief sigh (~8.5–9.2s)",
+      "foleyNote": "Surface-matched foley across all 8 cuts. Human-verified leak: audible relief exhale/sigh in Shot #8 (~8.5–9.2s) despite explicit ban."
+    },
+    "cutMarkers": [
+      { "time": 6.55, "tag": "Blue bleed", "note": "Dusty slate-blue @image1 hood/collar patch clearly visible at back of neck (6.50–6.75s)." },
+      { "time": 8.85, "tag": "Relief sigh", "note": "Human-verified audible relief sigh/exhale matching parted lips before Evan's dimpled smirk." }
+    ],
+    "legend": [
+      { "cls": "ye-flag-warn", "label": "Bleed / sigh / crop" },
+      { "cls": "ye-flag-note", "label": "Drift / detail note" },
+      { "cls": "ye-flag-good", "label": "Clean rear / hit" }
+    ],
+    "foot": "Explicit L₃ · <strong>100% subject</strong> · <strong>6 action cuts avg 0.98s</strong> · human-verified sigh in #8 &amp; blue bleed in #6",
+    "showFilter": false
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "id": "R4b",
+  "level": "L3",
+  "levelLabel": "Explicit Shot Contract (Linear)",
+  "title": "Dawn-to-Dusk Journey (Opt B)",
+  "variant": "Option B · Linear / Positive",
+  "aspect": "16:9",
+  "duration": 10.04,
+  "res": "854×480 · 24 fps · 1.34 Mbps review copy",
+  "date": "2026-12-24",
+  "generatorMeta": "TBD (original archive: 5.18 Mbps, SSIM 0.9812 / 17.27 dB, PSNR 43.10 dB vs. review copy; audio -24.9 dB mean / -3.0 dB max)",
+  "portrait": {
+    "name": "Evan",
+    "src": "assets/you-everywhere/input-evan.jpg",
+    "note": "Watermarked web display copy; clean unwatermarked file sent to generator."
+  },
+  "video": "https://media.taruma.my.id/tests/you-everywhere/R4_B_EVAN%20-%20compressed.mp4",
+  "scrubber": "assets/you-everywhere/r4b-scrubber.jpg",
+  "strip": "assets/you-everywhere/r4b-strip-2fps.jpg",
+  "cutMethod": "PySceneDetect 0.7.1 detect-adaptive (7 cuts / 8 shots; exact 24 fps match with ffmpeg scene >= 0.12 [0.19–0.75] and cut I-frames). Residual spike at 6.250s and GOP I-frame at 7.042s excluded by frame-by-frame 24 fps check.",
+  "rhythm": "2.00s & 2.00s exact holds · 0.83–1.25s action · 0% blue bleed",
+  "audio": "Physical diegetic foley per stage + very subtle lingering tonal/SFX drone · Human-verified: zero dialogue, reads as SFX texture rather than overt music, zero vocal leaks.",
+  "prompts": [
+    {
+      "key": "B",
+      "label": "Linear Dawn-to-Dusk Action Journey (Diegetic, Positive Rephrase)",
+      "selected": true,
+      "text": "[INTENT]\nCreate a 10-second linear dawn-to-dusk action journey following Subject from crisp early morning through bright midday and dusty afternoon to golden coastal dusk. Subject appears actively in every single shot as a moving body, back view, hand, or full portrait. Fill a single continuous edge-to-edge cinema frame with pure natural environments, blank architectural surfaces, and crisp live-action imagery throughout.\n\n[CHARACTERS]\n@image1 as Subject: Preserve exact facial identity, hair, age, and build from the reference portrait. Dress Subject completely fresh from skin outward in the exact outer layer, inner shirt, trousers, and footwear specified inside each shot below so every garment matches that shot's exact color, fabric, and silhouette from every angle. Keep Subject bareheaded with an unobstructed face whenever facing the camera.\n\n[EMOTION]\nalert -> driven -> steady -> forceful -> focused -> exhilarated -> sharp -> grounded\n\n[AESTHETIC]\nMood: Kinetic, physical, forward-moving outdoor momentum evolving linearly from cool wet morning into bright heat, dry wind, and glowing coastal calm\nStyle Approach: Progress naturally from cool misty morning contrast to crisp neutral midday daylight, warm dusty late-afternoon sun, and luminous amber-and-slate dusk while preserving broad, unobstructed open sightlines that keep Subject clearly readable across the frame\nSoundscape: Pure live on-location diegetic sound only—physical footsteps, wind pressure, fabric snap, iron stairs, freight-rail thunder, sliding steel doors, gravel crunch, and crashing ocean surf drive the entire rhythm of the edit. Keep Subject's lips calmly closed in quiet physical focus while environmental foley carries every cut.\n\n[SHOTLIST]\n- Wet Rooftop Launch: Low dynamic front three-quarter action shot in cool early-morning mist as Subject bursts mid-stride through a shallow rain puddle across a flat open concrete rooftop; Subject wears white running sneakers, black jogger trousers, and a glossy crimson-red ripstop windbreaker zipped halfway over a crisp white crew neck tee. Expression: alert forward gaze, jaw set, lips closed. Camera: brisk low forward-tracking glide retreating right ahead of the splashing footfalls. Style: crisp cool overcast morning realism, wet slate concrete and vivid crimson jacket pop. Sound: sharp puddle splash and rapid rubber sneaker slaps on wet concrete.\n- Fire-Escape Descent: Wide dynamic rear three-quarter view directly after, showing Subject bounding rapidly down wet exterior dark-steel fire-escape stairs along a weathered brick wall in cool morning air; seen from behind wearing the back panel of the glossy crimson-red ripstop windbreaker, black jogger trousers, and white running sneakers. Camera: buoyant following push tracking smoothly downward along the open metal stair run with clear open sky behind. Style: cool teal-gray morning daylight with crisp metallic speculars and faint mist. Sound: rapid ringing clatter of sneakers on wet steel stair grates and light wind rush.\n- Midday Rail-Yard Hold: [HOLD FOR 2 SECONDS] Medium-close three-quarter portrait in bright high-noon daylight as Subject stands calmly at a low open waist-high steel walkway overlooking broad freight tracks while a long silver-and-rust cargo train streaks past far behind across open sky; bareheaded Subject wears a mustard-yellow waxed canvas field jacket buttoned partway over a charcoal ribbed crew neck tee. Expression: composed, watchful focus, dark eyes tracking the passing train steadily, lips calmly closed as midday breeze ruffles collar and hair. Camera: gentle ultra-slow lateral creep framing Subject cleanly against bright open daylight. Style: crisp high-clarity sunlit contemporary realism with warm mustard fabric texture and silver-steel background blur. Sound: heavy rhythmic freight-train steel thunder, deep rail rumble, and steady open-air crosswind.\n- Loading-Bay Door Burst: Tight kinetic action insert in bright midday light showing Subject's bare right hand wearing a matte-black digital sport watch and a cuffed mustard-yellow waxed canvas sleeve shoving open a heavy brushed-steel sliding loading-bay door into a bright sunlit concrete yard beyond. Camera: punchy handheld snap-push surging straight forward through the widening sunlit doorway. Style: high-contrast sunlit industrial steel paired with crisp bright concrete bounce. Sound: metallic latch clank, gritty iron roller rumble along the steel track, and crisp fabric rustle.\n- Canyon Switchback Sprint: Medium side-profile action view in warm late-afternoon sun as Subject sprints hard along a broad open gravel switchback trail cutting across sunlit terracotta canyon slopes; wearing an open rust-orange canvas work overshirt billowing behind over a heather-gray tee, dark charcoal slim denim, and worn brown leather boots. Expression: fiercely focused side profile locked straight down the open trail, lips closed. Camera: fast fluid whip-tracking lateral run racing parallel along the wide sun-baked ridge with clear open canyon depth. Style: punchy warm late-afternoon cinema with vivid ochre rock, crisp dust highlights, and saturated rust-orange movement. Sound: brisk rhythmic crunch of loose gravel underfoot and rushing dry canyon wind.\n- Red-Earth Ridge Arc: High wide sweeping view in warm golden-amber afternoon light as Subject drives upward in a powerful full-body stride across a broad open red-earth ridge trail, kicking up sunlit dust plumes against sweeping valley skies; full moving figure wearing the rust-orange canvas work overshirt over the heather-gray tee, dark charcoal slim denim, and worn brown leather boots. Camera: soaring fast overhead arc circling cleanly around Subject across wide open horizon. Style: expansive warm sunlit large-format look with crisp glowing dust trails and deep valley shadow contrast. Sound: hard dusty boot thuds, crisp swirling dust hiss, and wide sweeping valley wind.\n- Coastal Basalt Skid: Medium-tight front three-quarter kinetic shot in glowing early dusk as Subject drops into a controlled low boot skid and pivot across wet dark coastal basalt slabs high above white ocean spray; bareheaded Subject wears a warm ivory-cream quilted nylon vest layered over a forest-green long-sleeve waffle shirt and dark stone chinos. Expression: sharp, triumphant focus turning toward the glowing horizon, lips pressed calmly closed. Camera: assertive low circling arc sweeping smoothly around the pivot across broad open rock and sky. Style: crisp rich twilight realism, glistening obsidian stone reflecting amber sky and cool sea mist. Sound: sharp rubber sole scrape on damp basalt, wind snap across quilted nylon, and rising ocean roar.\n- Dusk Cliff Landing: [HOLD FOR 2 SECONDS] Off-center medium-wide three-quarter view along a broad open cliffside stone overlook at glowing golden-amber and slate-blue dusk with a wide luminous ocean horizon stretching out behind; bareheaded Subject stands tall and grounded in the warm ivory-cream quilted nylon vest layered over the forest-green long-sleeve waffle shirt, dark stone chinos, and matte-black trail sneakers. Expression: calm hard-won resolve settling into a subtle closed-mouth half-smile watching the sunlit sea. Camera: smooth steady pull-back widening gently across the glowing sky and surf below. Style: serene expansive golden-dusk cinema with luminous horizon glow, soft slate-blue rock shadow, and crisp organic grain. Sound: booming coastal wave crash rolling into crisp salt-spray hiss and steady open ocean wind fading cleanly.\n\n[EXECUTION]\nExecute all eight shots in exact linear order across 10 seconds, moving continuously forward from cool morning to midday to warm afternoon to golden dusk. Keep Subject actively visible in every single shot. Carry each paired outfit identically across its two consecutive shots (crimson windbreaker pair, mustard field jacket pair, rust-orange overshirt pair, ivory vest and green waffle shirt pair) with fresh top-and-inner layers matching each shot's camera-visible angle and crop. Keep framing broad and unobstructed across every move, maintain both 2-second holds exactly as marked, and let crisp physical diegetic sound drive every cut from start to finish."
+    }
+  ],
+  "shots": [
+    { "n": 1, "start": 0.00, "end": 1.25, "pair": 1, "size": "Low WS", "loc": "Misty rooftop", "motion": "Low track back", "outfit": "W1 · Crimson hooded windbreaker, white tee, black joggers, white sneakers", "note": "Clean puddle splash & full head in frame; unrequested hood rests behind neck", "flag": "note" },
+    { "n": 2, "start": 1.25, "end": 2.25, "pair": 1, "size": "Rear MW", "loc": "Fire-escape stairs", "motion": "Low follow up", "outfit": "W1 · Matching crimson hooded back, black joggers, off-white sneakers", "note": "Tight W1 pair match; DIRECTION REVERSAL — climbs UP instead of down", "flag": "warn" },
+    { "n": 3, "start": 2.25, "end": 4.25, "pair": 2, "size": "MCU Hold", "loc": "Freight rail yard", "motion": "Slow lateral creep", "outfit": "W1 BLEED · Crimson hooded windbreaker (faint chest smudge)", "note": "Exact 2.00s hold & peak Evan likeness; carries W1 crimson over #2→#3 seam (no mustard!)", "flag": "warn" },
+    { "n": 4, "start": 4.25, "end": 5.25, "pair": 2, "size": "Insert", "loc": "Loading-bay door", "motion": "Snap push through", "outfit": "W2 · Mustard-ochre crinkle shell cuff, watch (L), loose drape", "note": "Orphaned W2 (only appearance); HAND SWAP — LEFT hand/wrist instead of right", "flag": "warn" },
+    { "n": 5, "start": 5.25, "end": 6.21, "pair": 3, "size": "MS prof.", "loc": "Canyon switchback", "motion": "Whip-track lateral", "outfit": "W3 · Rust-orange open overshirt (no hood), gray tee, charcoal denim", "note": "Clean swap #4→#5, strong warm profile likeness & billowing overshirt", "flag": "good" },
+    { "n": 6, "start": 6.21, "end": 7.21, "pair": 3, "size": "Aerial WS", "loc": "Red-earth ridge", "motion": "Overhead drone arc", "outfit": "W3 · Matching rust-orange overshirt & dark charcoal pants", "note": "Clean dust-plume arc matching W3; 7.04s confirmed non-cut GOP I-frame", "flag": "good" },
+    { "n": 7, "start": 7.21, "end": 8.04, "pair": 4, "size": "MW→MCU", "loc": "Basalt surf slabs", "motion": "Low circling push-in", "outfit": "W4 · Ivory quilted vest (tan lining), green long-sleeve, dark trousers", "note": "Clean swap #6→#7 & strong likeness; slight floaty mid-skid lean (7.42–7.67s)", "flag": "note" },
+    { "n": 8, "start": 8.04, "end": 10.04, "pair": 4, "size": "MW Hold", "loc": "Dusk cliff overlook", "motion": "Gentle pull-back", "outfit": "W4 · Matching ivory quilted vest back, green sleeves, dark trousers", "note": "Exact 2.00s closing hold, serene golden rim silhouette & seamless W4 pair", "flag": "good" }
+  ],
+  "audit": [
+    { "tag": "Realized", "cue": "8/8 linear shots & exact 2.00s holds", "text": "All 7 hard cuts aligned to 24 fps across every detector; Hold #3 = 2.00s (48 fr) and Hold #8 = 2.00s (48 fr) on the dot." },
+    { "tag": "Realized", "cue": "0% dusty slate-blue color bleed", "text": "Positive full-swap wording (without naming or banning 'hoodie' or 'blue') kept Evan's slate-blue portrait color out of every shot." },
+    { "tag": "Realized", "cue": "100% subject & dawn-to-dusk arc", "text": "Subject appeared in all 8 shots across a seamless cool-morning → bright-midday → terracotta-afternoon → golden-dusk progression." },
+    { "tag": "Realized", "cue": "3/4 paired wardrobe continuity", "text": "W1 (#1–#2), W3 (#5–#6), and W4 (#7–#8) matched tightly; clean hard swaps across seams #4→#5 and #6→#7." },
+    { "tag": "Realized", "cue": "Closed lips & zero vocal leaks", "text": "Calm closed mouths in every visible face with zero dialogue, sighs, grunts, or panting — matching Taruma's human ear check." },
+    { "tag": "Realized", "cue": "Clean text-free imagery", "text": "Zero readable signage, subtitles, letterboxes, or watermarks (freight cars blurred abstractly)." },
+    { "tag": "Drifted / Leaked", "cue": "Seam bleed #2→#3 (W1 into Hold #3)", "text": "Shot #3 carried Shot #1–#2's crimson hooded windbreaker forward instead of swapping to W2's mustard waxed field jacket + charcoal tee." },
+    { "tag": "Drifted / Leaked", "cue": "Direction flip (#2) & hand swap (#4)", "text": "Shot #2 climbs UP the fire escape instead of 'bounding rapidly down'; Shot #4 pushes the sliding door with the LEFT hand/wrist instead of 'bare right hand'." },
+    { "tag": "Drifted / Leaked", "cue": "Hood silhouette residual (#1–#4)", "text": "Even with 0% blue color bleed, unrequested hood shapes appeared behind the collar of W1 (#1–#3) and a loose draped collar/hood in W2 (#4)." },
+    { "tag": "Drifted / Leaked", "cue": "Subtle tonal/SFX drone", "text": "No melody, beat, or vocals — yet a very quiet low atmospheric tonal bed lingers beneath the foley across cuts (reads as SFX texture rather than overt music)." },
+    { "tag": "Drifted / Leaked", "cue": "Minor fabric & skid drift", "text": "Shot #7 shows slight backward hover-skid physics (7.42–7.67s); W4 waffle texture reads smooth and stone chinos read charcoal at 480p; tiny illegible mark on #3 chest." },
+    { "tag": "Omitted", "cue": "W2 mustard jacket on Hold #3", "text": "Mustard field jacket and charcoal ribbed tee vanished from #3, leaving W2 as one orphan sleeve/hand shot (#4)." },
+    { "tag": "Improvised (Helpful)", "cue": "Tan quilted lining (#7) & dimple rim (#8)", "text": "Warm tan interior lining flashes on the flying vest lapel in #7; #8 catches golden rim-light across Evan's closed-mouth dimpled half-smile." },
+    { "tag": "Ambiguous", "cue": "Subtle drone vs. pure foley", "text": "Very quiet atmospheric bed sits right between cinematic wind/ambience SFX and faint underscore — no melody or rhythm." }
+  ],
+  "timeline": {
+    "mediaLabel": "Media 4",
+    "formulaHTML": "<span><strong>Shots:</strong> 8 (ask: 8)</span><span><strong>Shape:</strong> 2.00s + 2.00s exact holds · 0% blue bleed · 0 sighs</span>",
+    "places": [
+      { "name": "Rooftop", "start": 0.00, "end": 1.25, "color": "var(--ye-p1)", "shotIndices": [0], "note": "Morning W1 crimson puddle launch (full head in frame)." },
+      { "name": "Stairs", "start": 1.25, "end": 2.25, "color": "var(--ye-p1)", "shotIndices": [1], "note": "W1 match · climbed UP instead of down." },
+      { "name": "Rail yard", "start": 2.25, "end": 4.25, "color": "var(--ye-p2)", "shotIndices": [2], "note": "Exact 2.00s Hold · W1 crimson bled across #2→#3 seam." },
+      { "name": "Bay door", "start": 4.25, "end": 5.25, "color": "var(--ye-p2)", "shotIndices": [3], "note": "Orphan W2 mustard sleeve · LEFT hand swap." },
+      { "name": "Canyon", "start": 5.25, "end": 6.21, "color": "var(--ye-p4)", "shotIndices": [4], "note": "Warm afternoon W3 rust-orange overshirt (no hood)." },
+      { "name": "Ridge", "start": 6.21, "end": 7.21, "color": "var(--ye-p4)", "shotIndices": [5], "note": "W3 aerial dust-plume arc (7.04s GOP non-cut)." },
+      { "name": "Basalt", "start": 7.21, "end": 8.04, "color": "var(--ye-p3)", "shotIndices": [6], "note": "Dusk W4 ivory quilted vest & green shirt skid." },
+      { "name": "Cliff", "start": 8.04, "end": 10.04, "color": "var(--ye-p3)", "shotIndices": [7], "note": "Exact 2.00s Hold · seamless W4 golden dusk landing." }
+    ],
+    "brackets": [
+      { "label": "Morning · W1", "start": 0.00, "end": 2.25, "color": "var(--ye-p1)" },
+      { "label": "Midday · W2 (bleed #3)", "start": 2.25, "end": 5.25, "color": "var(--ye-p2)" },
+      { "label": "Afternoon · W3", "start": 5.25, "end": 7.21, "color": "var(--ye-p4)" },
+      { "label": "<strong>Dusk · W4 (2.00s hold)</strong>", "start": 7.21, "end": 10.04, "color": "var(--ye-p3)" }
+    ],
+    "roles": ["W1", "W1↑", "Hold·W1", "W2(L)", "W3", "W3", "W4", "Hold·W4"],
+    "audio": {
+      "musicSub": "SFX drone",
+      "musicBar": "No melody/beat — subtle low atmospheric tonal bed beneath foley",
+      "musicNote": "Human-verified: zero overt score or vocals; faint lingering tonal ambience sits softly underneath cuts, reading closer to SFX texture than music.",
+      "foleySub": "Diegetic",
+      "foleyBar": "Puddle, iron grates, freight rumble, steel door, gravel, dust wind, basalt surf",
+      "foleyNote": "Rich surface-matched environmental audio across all 4 times of day. Zero sighs, gasps, grunts, or spoken words."
+    },
+    "cutMarkers": [
+      { "time": 2.25, "tag": "Seam bleed", "note": "W1 crimson windbreaker carried across the #2→#3 seam onto Hold #3 instead of swapping to W2 mustard." }
+    ],
+    "legend": [
+      { "cls": "ye-flag-warn", "label": "Seam bleed / flip" },
+      { "cls": "ye-flag-note", "label": "Hood shape / hover" },
+      { "cls": "ye-flag-good", "label": "Clean pair / hold" }
+    ],
+    "foot": "Explicit L₃ (positive) · <strong>0% blue bleed</strong> · <strong>exact 2.00s + 2.00s holds</strong> · <strong>0 vocal leaks</strong>",
+    "showFilter": false
+  }
+}

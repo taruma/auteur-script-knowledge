@@ -27,6 +27,7 @@ include-in-header:
   - text: '<script src="assets/ye/ye-morph.js" defer></script>'
   - text: '<script src="assets/ye/ye-dissector.js" defer></script>'
   - text: '<script src="assets/ye/ye-audit-visuals.js" defer></script>'
+  - text: '<script src="assets/ye/ye-r4-visuals.js" defer></script>'
   - text: '<script src="assets/ye/ye-init.js" defer></script>'
 ---
 
@@ -39,7 +40,7 @@ include-in-header:
   <div><span class="study-meta-label">Platform</span><span class="study-meta-val">eachlabs.ai <em>(free credits)</em></span></div>
   <div><span class="study-meta-label">Video generator</span><span class="study-meta-val">HappyWan <em>(<code>TBD</code>)</em></span></div>
   <div><span class="study-meta-label">Evaluation</span><span class="study-meta-val">Gemini Helium + human review</span></div>
-  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Draft in progress · Rev 0.47</span></div>
+  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Draft in progress · Rev 0.48</span></div>
 </div>
 <p class="study-disclosure"><strong>Disclosure &amp; funding:</strong> All video generations in this study are run through <strong>eachlabs.ai</strong> using free credits provided courtesy of eachlabs.ai, on <strong>HappyWan</strong> (<span class="math inline">\(n = 1\)</span> per run, without rerolls or cherry-picking). I am not paid to conduct or publish this study. Every observation, opinion, and conclusion here is strictly my own and does not reflect the views of eachlabs.ai or any other company. This draft was co-written with <strong>Gemini Helium</strong>, which also assists with structured evaluation alongside my own human review. This is a non-normative observational study and does not alter the <strong>Auteur Script <code>v0.4.0</code></strong> specification.</p>
 ```
@@ -65,7 +66,7 @@ The underlying thesis reframes the purpose of structured prompting: **Auteur Scr
 |---|---|---|
 | **Introduction** | Defines the authoring-vs-delegation problem, states $\text{RQ}_1$–$\text{RQ}_4$, explains $n = 1$, and sets scope boundaries. | **Drafted** (ready for review) |
 | **Methodology** | Establishes the $L_0$–$L_4$ prompt ladder, triplet logging, 20-run triad design, inspection protocol, limits, and pre-run hypotheses ($H_1$–$H_6$). | **Drafted** (ready for review) |
-| **Manual trials** | Live sequential log for $R_1$–$R_9$ (Triads A–C, $L_0$–$L_3$): design note, collapsible prompt, clip/strip, and real-time Pass 2 eval. | **In progress** ($R_1$–$R_3$ logged) |
+| **Manual trials** | Live sequential log for $R_1$–$R_9$ (Triads A–C, $L_0$–$L_3$): design note, collapsible prompt, clip/strip, and real-time Pass 2 eval. | **In progress** ($R_1$–$R_4$ logged) |
 | **Prompt anatomy** | Dissects the locked Step 1 compiler prompt (hosted inline, collapsible) built ahead of $R_{10}$ across inheritance, guardrails, and headroom. | Outlined (lock before $R_{10}$) |
 | **Compiled trials** | Live sequential log for $R_{10}$–$R_{20}$ (Triads D–F + Capstone, $L_4$): brief, Pass 1 audit, compiled prompt, clip/strip, Pass 2 eval, and cross-run synthesis. | Outlined (awaiting $R_{10}$–$R_{20}$) |
 | **Discussion** | Separates brief-side, compiler-side, and generator-side failures; reframes the boundary between authored scripting and compiled generation. | Outlined (awaiting footage) |
@@ -388,9 +389,9 @@ Before delegating any shot planning to a compiler, these first nine runs test wh
 | **$R_1$** | $L_0$ | Unstructured baseline | Coastal Brazil · vivid handheld | Fiona | $16\text{:}9$ | Reviewed |
 | **$R_2$** | $L_1$ | Global pillars | Norwegian fjord ferry · overcast *(2 seeds: $R_{2a}$, $R_{2b}$)* | Robert | $16\text{:}9$ | Reviewed |
 | **$R_3$** | $L_2$ | Abstract shot slots + pool | Alpine Lake & Botanical Dome *(2 distinct prompts: $R_{3a}$, $R_{3b}$)* | Rosa | $16\text{:}9$ | Reviewed |
-| **$R_4$** | $L_3$ | Explicit contract (anchor) | *TBD* | *TBD* *(pair A)* | $16\text{:}9$ | Pending |
+| **$R_4$** | $L_3$ | Explicit contract (anchor) | Night-to-Dawn & Dawn-to-Dusk *(2 distinct prompts: $R_{4a}$, $R_{4b}$)* | Evan | $16\text{:}9$ | Reviewed |
 | **$R_5$** | $L_3$ | Monochrome bias | *TBD* | *TBD* | $16\text{:}9$ | Pending |
-| **$R_6$** | $L_3$ | Aspect twin ($R_4$ exact) | Same as $R_4$ | Same as $R_4$ | $9\text{:}16$ | Pending |
+| **$R_6$** | $L_3$ | Aspect pair ($16\text{:}9$ vs. $9\text{:}16$) | *TBD* | *TBD* | $9\text{:}16$ | Pending |
 | **$R_7$** | $L_3$ | Spacious budget ($6$ + hold) | *TBD* | *TBD* | $16\text{:}9$ | Pending |
 | **$R_8$** | $L_3$ | Uniform budget ($10$, no hold) | *TBD* | *TBD* | $16\text{:}9$ | Pending |
 | **$R_9$** | $L_3$ | Starved budget ($12$ + hold) | *TBD* | *TBD* | $16\text{:}9$ | Pending |
@@ -413,13 +414,14 @@ Triad A asks how much planning variety comes from adding structure alone before 
 
 ### Triad B: explicit binding {#sec-manual-triad-b}
 
-Triad B removes indirection entirely ($L_3$) to test monochrome wardrobe stability and vertical framing geometry against $H_2$.
+Triad B removes indirection entirely ($L_3$) to test explicit zero-indirection adherence, recurring wardrobe consistency, monochrome stability, and vertical framing geometry against $H_2$.
 
-- **$R_4$ ($L_3$, explicit anchor, $16\text{:}9$)** — *Pending $R_3$ review. Serves as the exact-prompt and portrait anchor for $R_6$.*
+{{< include _you-everywhere/_r4.qmd >}}
+
 - **$R_5$ ($L_3$, monochrome world, $16\text{:}9$)** — *Pending $R_4$ review.*
-- **$R_6$ ($L_3$, vertical twin, $9\text{:}16$)** — *Pending $R_4$ generation. Uses $R_4$'s byte-identical prompt and portrait with only aspect changed in settings (linked back rather than duplicated).*
+- **$R_6$ ($L_3$, vertical aspect check, $9\text{:}16$)** — *Pending $R_5$ review (planned paired $16\text{:}9$ / $9\text{:}16$ generation).*
 
-**Triad B recap:** *Pending $R_4$–$R_6$ footage (early read on $H_2$).*
+**Triad B recap:** *Pending $R_5$–$R_6$ footage (early read on $H_2$).*
 
 ### Triad C: pacing budget {#sec-manual-triad-c}
 
@@ -532,6 +534,7 @@ On $R_1$, both PySceneDetect (`detect-content` and `detect-adaptive`) and raw `f
 
 | Date | Revision | Summary |
 |---|---|---|
+| **2026-12-24** | **Rev 0.48** | Added **$R_4$** (`_r4.qmd`, `R4a` interleaved night-to-dawn & `R4b` linear dawn-to-dusk diegetic/positive-rephrase, **Evan**): dual prompt dissector (`L₃`), dual run plate, shared-ruler timeline, paired hold-budget duration bars with dashed `1.0s` / `2.0s` reference lines, `R1→R4b` subject-presence progression bar, sampled 20-swatch color/luminance ribbon, interactive 4-wardrobe continuity arc matrix, negative-vs-positive polarity diff board, identity/hood-shape check, and 4-panel micro-slip plate. Confirmed human-verified relief sigh in `R4a #8` (`~8.5–9.2s`). Updated `@tbl-manual-index` (`R4` reviewed; `R6` left open for dedicated `$16:9$` vs. `$9:16$` pair). |
 | **2026-12-24** | **Rev 0.47** | Synced **Methodology**, **Abstract**, **Triad A**, and **Compiled trials** outline with live study instruments (zero spoilers): clarified `20` planned slots (`a`/`b` sub-run retention policy), fixed `"Four operating rules"` → `"Five operating rules"`, updated `@tbl-triad-a` `$R_3$` to *location and wardrobe pools*, added `frames + direct audio` (no non-dialogue ASR) to Pass 2, updated sampling notes from `~1 fps` to `2 fps` labeled strips + hybrid cut detection, and clarified *per shot bullet* in `_triad-a-recap.qmd`. Updated `ye-grid.js` & `ye-grid-pair.js` so playing **Media** auto-collapses the timeline's inline mini-video preview. |
 | **2026-12-24** | **Rev 0.46** | Sharpened $R_3$'s **Implicit order vs. model freedom** note (`_r3.qmd`): explicitly contrasted the locked **`[EXECUTION]`** shot-role order against shuffled `[EMOTION]` / pool entries, using the concrete $R_{3b}$ #3 hand-macro example (*wide-eyed disbelief* can't sit on a fingertip insert, so *enchanted wonder* jumped ahead to #3). |
 | **2026-12-24** | **Rev 0.45** | Resolved all `R1`–`R3` audit inconsistencies ahead of Triad B: fixed `6` stale `jumpTarget` links (`#tbl-r3-*` → `#fig-r3-*`) and clarified `W2`/`W3` pool IDs, `4/4` non-macro streak count, and swapped `R3b` Beats `2`/`3` inside `r3a-dissector.json` & `r3b-dissector.json`; unified `R3b` `#8` duration to `1.62s` (`r3b.json` & `@med-r3-card`); fixed `R3` framing prose (`3/8` shots *combined*, `5.4–5.5s` on-screen / `< 3.7s` readable face time); added `±0.01s` `24 fps` rounding note in `R2`'s technical callout; updated Drafting Checklist to `$R_1$–$R_3$ logged`; and added a matching zero-number **`$R_1$` at a glance** callout (`_r1.qmd`). |

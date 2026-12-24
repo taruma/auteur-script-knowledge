@@ -56,4 +56,20 @@
   document.querySelectorAll('[data-ye-aesthetic-board]').forEach((mount) => {
     YE.mountAestheticBoard?.(mount);
   });
+
+  document.querySelectorAll('[data-ye-wardrobe-matrix]').forEach((mount) => {
+    YE.mountWardrobeMatrix?.(mount);
+  });
+
+  document.querySelectorAll('[data-ye-polarity-diff]').forEach((mount) => {
+    YE.mountPolarityDiff?.(mount);
+  });
+
+  document.querySelectorAll('[data-ye-presence-bars]').forEach((mount) => {
+    YE.mountPresenceBars?.(mount);
+  });
+
+  document.querySelectorAll('[data-ye-color-ribbon]').forEach((mount) => {
+    YE.mountColorRibbon?.(mount);
+  });
 })();

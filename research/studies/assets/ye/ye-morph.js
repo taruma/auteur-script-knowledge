@@ -62,6 +62,14 @@
         + (isWhole ? `<text class="ye-morph-axis-lbl" x="${PL - 8}" y="${Number(y) + 3}" text-anchor="end">${v}s</text>` : '');
     }).join('');
 
+    const refLinesHTML = (Array.isArray(cfg.refLines) ? cfg.refLines : []).map((rl) => {
+      const y = yOf(Number(rl.value) || 0).toFixed(1);
+      return `<g class="ye-pbar-refline">
+        <line x1="${PL}" x2="${VW - PR}" y1="${y}" y2="${y}"/>
+        <text x="${VW - PR - 4}" y="${(Number(y) - 4).toFixed(1)}" text-anchor="end">${YE.esc(rl.label || `${rl.value}s`)}</text>
+      </g>`;
+    }).join('');
+
     const groupsHTML = pairs.map((p) => {
       const cx = PL + groupW * p.idx + groupW / 2;
       const xA = cx - barGap / 2 - barW;
@@ -140,6 +148,7 @@
           <div class="ye-pbar-svg-box">
             <svg class="ye-morph-svg" viewBox="0 0 ${VW} ${VH}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${YE.esc(cfg.title || 'Paired shot duration bar chart')}">
               ${gridHTML}
+              ${refLinesHTML}
               ${groupsHTML}
             </svg>
           </div>

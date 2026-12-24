@@ -13,7 +13,7 @@ This internal maintainer document is the single source of truth for the bespoke 
 | **Data storage** | External JSON (`research/studies/data/*.json`) + build-time SVG charts (`tools/eval-charts.mjs`) | YAML frontmatter `footage:` + standalone `.txt` scripts | **Decoupled pure JSON partials** (`research/studies/_you-everywhere/_data/*.json`) inlined at build time via Quarto `{{< include >}}` (zero `fetch()`, `file://`-safe) |
 | **Visual chrome** | Okabe–Ito charts, KPI cards, rubric badges | Minimal media player + syntax-highlighted script card | **Borderless editorial monograph plates** (hairline top/bottom rules, inline SVG icons, zero card borders) |
 | **Evaluation style** | Numeric rubric pass/partial/fail scores | N/A | **Qualitative tags only** (`Realized`, `Drifted / Leaked`, `Omitted`, `Improvised (Helpful)`, `Ambiguous`) + human review |
-| **Runtime JS** | `assets/eval-interactive.js` | `_extensions/auteur/controls.html` | **9 classic `defer` scripts under `assets/ye/`** sharing `window.YE` (zero bundler, zero deps, theme-aware via `--as-*` CSS tokens) |
+| **Runtime JS** | `assets/eval-interactive.js` | `_extensions/auteur/controls.html` | **10 classic `defer` scripts under `assets/ye/`** sharing `window.YE` (zero bundler, zero deps, theme-aware via `--as-*` CSS tokens) |
 | **Timeline / pacing** | Static generated contact sheets | Video playback only | **2 fps filmstrip playback scrubber** + **interactive two-track arithmetic grid** (feature-flagged per run) |
 
 Do **not** mix `eval.css` / `eval-interactive.js` into this study, and do **not** load `you-everywhere.css` or `assets/ye/*` globally in `_quarto.yml`. Opt in strictly via the study's YAML `include-in-header`:
@@ -31,6 +31,7 @@ include-in-header:
   - text: '<script src="assets/ye/ye-morph.js" defer></script>'
   - text: '<script src="assets/ye/ye-dissector.js" defer></script>'
   - text: '<script src="assets/ye/ye-audit-visuals.js" defer></script>'
+  - text: '<script src="assets/ye/ye-r4-visuals.js" defer></script>'
   - text: '<script src="assets/ye/ye-init.js" defer></script>'
 ```
 
@@ -41,8 +42,8 @@ include-in-header:
 | File | Role |
 |---|---|
 | `research/studies/when-you-stop-writing-the-script.qmd` | Thin narrative spine calling `{{< include _you-everywhere/_*.qmd >}}` |
-| `research/studies/_you-everywhere/_r1.qmd`..`_r3.qmd`, `_triad-a-recap.qmd` | Per-run prose, visual plates, Triad pause checkpoints, and `<script type="application/json">` include tags |
-| `research/studies/_you-everywhere/_data/*.json` | Pure, lintable JSON payloads (`r1`, `r2a`, `r2b`, `r2-morph`, `r2-dissector`, `r3a`, `r3b`, `r3-morph`, `r3a-dissector`, `r3b-dissector`, `r3-audit`) |
+| `research/studies/_you-everywhere/_r1.qmd`..`_r4.qmd`, `_triad-a-recap.qmd` | Per-run prose, visual plates, Triad pause checkpoints, and `<script type="application/json">` include tags |
+| `research/studies/_you-everywhere/_data/*.json` | Pure, lintable JSON payloads (`r1`, `r2a`, `r2b`, `r2-morph`, `r2-dissector`, `r3a`, `r3b`, `r3-morph`, `r3a-dissector`, `r3b-dissector`, `r3-audit`, `r4a`, `r4b`, `r4-morph`, `r4a-dissector`, `r4b-dissector`, `r4-audit`) |
 | `assets/ye/ye-core.js` | Shared `window.YE` registry (`esc`, `ICON`, formatters, `runs`, `loadRuns`, `allVideos`, `pauseOthers`, `collapseMiniListeners`, `collapseTimelineVideos`, `playerApis`, `pairApis`, listeners, lightbox + Escape close) |
 | `assets/ye/ye-run-card.js` | Single Run Card + Inspect modal (`mountSingleRunCard`, `closeModal`, `isModalOpen`) |
 | `assets/ye/ye-run-pair.js` | Dual-Run Pair Card (`mountRunPair`, `separatePrompts`, `pauseAll`, `isAnyPlaying`) |
@@ -51,7 +52,8 @@ include-in-header:
 | `assets/ye/ye-morph.js` | Stacked pacing comparison + SVG duration graph (`mountPacingMorph`) and 2-variant grouped bar mode (`mode: "paired-bars"`, sticky click-lock) |
 | `assets/ye/ye-dissector.js` | Interactive Prompt Dissector + paired switcher (`mountPromptDissector`, `mountDissectorPair`, default-on Focus mode + right-side Browse glow) |
 | `assets/ye/ye-audit-visuals.js` | Data-driven visual audit plates replacing wide tables (`mountPoolProof`, `mountIdentityCheck`, `mountEmotionStrip`, `mountAestheticBoard`) |
-| `assets/ye/ye-init.js` | Deterministic boot entrypoint (`YE.loadRuns()` → mount all 11 selectors in order with nesting guards) |
+| `assets/ye/ye-r4-visuals.js` | Reusable `L₃` continuity, polarity, presence & color-ribbon plates (`mountWardrobeMatrix`, `mountPolarityDiff`, `mountPresenceBars`, `mountColorRibbon`) |
+| `assets/ye/ye-init.js` | Deterministic boot entrypoint (`YE.loadRuns()` → mount all 15 selectors in order with nesting guards) |
 
 ---
 
@@ -201,7 +203,7 @@ Two reusable monograph plates that read directly from inline `data-ye-data` JSON
 
 - **Stacked Pacing Comparison & Paired Duration Bars (`data-ye-morph` + `data-ye-morph-data`):**
   - **Default mode (`r2-morph.json`):** renders all states stacked vertically on one shared `0–10s` ruler plus an aligned inline SVG **shot-duration dynamics** line graph with hover tooltips, click-to-isolate rows/legend pills, **`Play sweep`**, and optional `chartTitle`, `summaryHTML`, `playAria`, `svgAria`, per-state `dashed` / `straight`, and `compareRunIds` delta strip.
-  - **`"mode": "paired-bars"` (`r3-morph.json`):** focused 2-variant comparison (no prior-run baselines) with aligned 2-row cut-seam lanes above **shoulder-to-shoulder SVG grouped bars (`#1`–`#8`)**, cap/gap whiskers (`tie` marker on exact matches), hover preview, **sticky click-lock** (`Locked` badge + `.is-locked` ring + **`Unlock`** button), and `↑ Media` jumps inside a height-stabilized readout (`min-height: 3.4rem`).
+  - **`"mode": "paired-bars"` (`r3-morph.json`, `r4-morph.json`):** focused 2-variant comparison (no prior-run baselines) with aligned 2-row cut-seam lanes above **shoulder-to-shoulder SVG grouped bars (`#1`–`#8`)**, optional horizontal dashed `refLines[]` (`{ value, label }`), cap/gap whiskers (`tie` marker on exact matches), hover preview, **sticky click-lock** (`Locked` badge + `.is-locked` ring + **`Unlock`** button), and `↑ Media` jumps inside a height-stabilized readout (`min-height: 3.4rem`).
 - **Interactive Prompt Dissector (`data-ye-dissector` + `data-ye-dissector-data`):**
   - Explicitly overrides Quarto `<figure>` `text-align: center` inheritance (`text-align: left` across both columns).
   - Splits `runs[sourceRunId].prompts[0].text` into collapsible `[TAG]` Macro-Block sections (supports multi-word tags like `[LOCATION POOL]` and `[WARDROBE POOL]`), auto-renders `[AESTHETIC]` `Key: value` lines as 2-column rows, wraps `cues[].match` into clickable highlight buttons, and styles `emphasis[]` phrases with dotted underlines.
@@ -220,6 +222,15 @@ Replaces static Markdown comparison tables with theme-aware, data-driven visual 
 - **Identity & Written `[EMOTION]` Check (`data-ye-identity-check="<key>"`):** Locks the studio reference portrait on the left beside an interactive visible-shot switcher checking both likeness/exclusion and whether the written `[EMOTION]` beat appeared (`min-height: 224px`).
 - **Face-Visibility Bar & Emotion Chain (`data-ye-emotion-strip="<key>"`):** Proportional `0–10s` shot bar color-coded across **Face visible**, **Rear / profile**, **Hand only**, and **Empty scenery** (click any segment for exact no-face timestamps and jump link; `min-height: 3.25rem` readout), stacked above an explicit **Planned vs. On-screen `[EMOTION]` order check** strip and 5-beat frame cards with per-card order tags (`In slot`, `Late`, `Early`, `Swapped`).
 - **`[AESTHETIC]` Visual Key Viewer (`data-ye-aesthetic-board="<key>"`):** Interactive key-pill bar (default **Key viewer**) rendering side-by-side real shot frames (lightbox-zoomable) with prompt cues, status badges, and `↑ Media` jump links (`min-height: 122px` body). Quiet **All keys** toggle opens the compact 2-column summary grid.
+
+### G. Reusable `L₃` Continuity, Polarity, Presence & Color-Ribbon Plates (`ye-r4-visuals.js`)
+
+Driven by `script[type="application/json"][data-ye-audit-data="<key>"]` (first used on `R4` via `r4-audit.json`):
+
+- **4-Wardrobe Continuity Arc Matrix (`data-ye-wardrobe-matrix="<key>"`):** Stacked 8-shot horizontal strips comparing interleaved cross-gap jump arcs (`from` → `to`) against linear adjacent pairs and transition `seams[]`, with cropped thumbnails, split status chips, hover preview, click-lock, and `↑ Media` jumps (`min-height: 3.45rem` readout).
+- **Negative vs. Positive Polarity Diff Board (`data-ye-polarity-diff="<key>"`):** Compact paired quote-to-proof rows contrasting negative prohibition wording against affirmative rephrasing alongside frame/audio jump buttons.
+- **Subject-Presence Progression Bar (`data-ye-presence-bars="<key>"`):** Stacked `100%` horizontal bars across runs (`Empty scenery | Wide / rear / insert | Readable face`) with hover/click breakdown (`min-height: 2.9rem` readout).
+- **Sampled Color & Brightness Ribbon (`data-ye-color-ribbon="<key>"`):** `20`-swatch mean RGB strip (`0–10s`, sampled every `0.5s`) with a luminance polyline overlay and click-to-jump swatch readouts (`min-height: 1.85rem`).
 
 ---
 
