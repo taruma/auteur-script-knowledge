@@ -36,7 +36,7 @@ include-in-header:
   - text: '<script src="assets/ye/ye-init.js" defer></script>'
 ```
 
-> **Quarto nested-include rule:** Per-run prose lives in `research/studies/_you-everywhere/_r1.qmd`, `_r2.qmd`, `_r3.qmd`, and `_triad-a-recap.qmd` (leading `_` prevents standalone HTML rendering). Inside those partials, **nested `{{< include >}}` paths resolve relative to the parent document (`research/studies/`)**, so JSON includes must be written `{{< include _you-everywhere/_data/<name>.json >}}` — never `_data/<name>.json`. Image paths similarly stay `assets/you-everywhere/...`.
+> **Quarto nested-include rule:** Per-run prose lives in `research/studies/_you-everywhere/_r1.qmd`–`_r5.qmd` and `_triad-a-recap.qmd` (leading `_` prevents standalone HTML rendering). Inside those partials, **nested `{{< include >}}` paths resolve relative to the parent document (`research/studies/`)**, so JSON includes must be written `{{< include _you-everywhere/_data/<name>.json >}}` — never `_data/<name>.json`. Image paths similarly stay `assets/you-everywhere/...`.
 
 ### Decoupled File Map
 
@@ -99,7 +99,7 @@ $R_1$ run plate — Coastal Brazil ($L_0$, Fiona, $10\,\text{s}$).
 - **Inline plate:** `Player` (`760px`) | `Rail` (`1000px`) underline switch, centered frosted Play overlay (`.ye-center-play`), corner `Ref` portrait (auto-collapses after `3s` of playback, restores on pause), single-active-video guard, separate **`Clip`** loop (default ON) & **`Shot`** loop, `1× / 0.5× / 0.25×` speed, borderless `2 fps` drag/click scrubber, 5-column CSS Grid right rail (`3px | 1.65rem | 3.7rem | minmax(0, 1fr) | 8px`), live active-shot detail readout, bottom-anchored `Flagged issues` jump links + **`Audit`** quick button, and collapsed-by-default `Prompt used` strip.
 - **`Inspect` modal (`min(1180px, 95vw)` × `min(680px, 88dvh)`):** Left column mirrors synced video + transport + scrubber + bottom-anchored issues + keyboard hints; right column holds 5 tabs: **`Shots`**, **`Audit`** (with tag-count summary), **`Prompt`**, **`Contact strip`** (with `Enlarge` + `Input reference` zoom), and **`Meta`** (single-column ruled `<dl>` specimen sheet).
 - **Planned future extensions (defer until reached):**
-  1. **Before `R6` (`9:16` vertical twin):** add `.ye-video-wrap.is-vertical` pillarbox framing when `data.aspect === '9:16'`.
+  1. **Before `R6` (`16:9` / `9:16` aspect pair):** add `.ye-video-wrap.is-vertical` pillarbox framing when `data.aspect === '9:16'`.
   2. **Before `R10` (`L4` compiled runs `R10`–`R20`):** add optional `brief`, `controls`, and `pass1` JSON fields so `L4` cards display `Brief → Pass 1 audit → Compiled prompt → Clip` cleanly.
 
 ---
@@ -184,7 +184,7 @@ All placed inside `::: {.study-outset}` (`1000px`) — **never** built-in Quarto
 
 ### D. Reusable Dual-Run Pair Card & Merged Timeline
 
-Designed for paired runs (`R2a`/`R2b`, `R3a`/`R3b`) and twin pairs (`R4`↔`R6`, `R10`↔`R20`) so pairs keep **one** `Media` number and **one** shared time ruler:
+Designed for paired runs (`R2a`/`R2b`, `R3a`/`R3b`, `R4a`/`R4b`, `R5a`/`R5b`) and planned exact-prompt pairs (`R6` `16:9` vs. `9:16`, `R10`↔`R20`) so pairs keep **one** `Media` number and **one** shared time ruler:
 
 - **Pair Run Plate:** `<div class="ye-run-pair" data-ye-pair="R2a,R2b" data-ye-pair-id="R2" data-ye-pair-title="..." data-ye-label-a="Seed A" data-ye-label-b="Seed B" data-ye-default-tab="compare"></div>`
   - **Tabs:** `Compare` (`2-up sync` side-by-side clips with shared scrubber and single-active-audio switch **`A | B | Mute`**, plus aligned `2 fps strips` stacked view) | `Seed A` / `Var B` (full Run Card) | `Seed B` / `Var C` (full Run Card).

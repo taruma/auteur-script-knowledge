@@ -173,7 +173,7 @@ In all $L_4$ runs, the text-only compiler operates inside a **single plain-text 
 
 ### 20-run triad design {#sec-triads}
 
-Rather than scattering runs across unrelated ideas, the study divides **20 single-pass ($n = 1$), $10\,\text{s}$ runs** into **six diagnostic triads (18 runs)** plus **two capstone checks (2 runs)**. All runs default to a **horizontal $16\text{:}9$ frame** — except $R_6$, the sole vertical $9\text{:}16$ test. Every triad is designed to answer **one bounded question** before moving on.
+Rather than scattering runs across unrelated ideas, the study divides **20 single-pass ($n = 1$), $10\,\text{s}$ runs** into **six diagnostic triads (18 runs)** plus **two capstone checks (2 runs)**. All runs default to a **horizontal $16\text{:}9$ frame** — except $R_6$, which pairs $16\text{:}9$ with the study's sole vertical $9\text{:}16$ clip. Every triad is designed to answer **one bounded question** before moving on.
 
 To avoid repetition fatigue and surface richer wording insights even when a run fails, **every independent run uses a distinct location and visual style** (while mood may stay comparable). That deliberately trades strict pixel-to-pixel isolation for stronger **prompt-adherence and planning-variety review**: both evaluator and reader must read each prompt line by line rather than skimming a repeated world. Only **two planned exact-prompt twin pairs** hold wording and reference portrait completely fixed — $R_6$ ($16\text{:}9$ vs. $9\text{:}16$ aspect pair) and $R_{10}$↔$R_{20}$ (same compiled prompt, new seed). *(When a slot produces two unedited outputs — whether an extra seed or paired prompt variants — both are logged intact as `a`/`b` sub-runs instead of discarding either.)* *(Run prompts are drafted sequentially; @tbl-triad-a through @tbl-capstone specify each experimental contract and expected insight.)*
 
@@ -290,7 +290,7 @@ Do targeted defensive rules hold under stress, and how stable is one compiled pr
 
 Five operating rules bind the 20 planned slots together:
 
-1. **Horizontal $16\text{:}9$ default:** Every run uses $16\text{:}9$ landscape framing except $R_6$ ($9\text{:}16$ vertical twin of $R_4$).
+1. **Horizontal $16\text{:}9$ default:** Every run uses $16\text{:}9$ landscape framing except the vertical half of $R_6$ (paired exact-prompt $16\text{:}9$ vs. $9\text{:}16$ check).
 2. **Distinct worlds, comparable intent:** Every independent run uses a different location and visual style (mood may stay similar); only $R_6$ (paired $16\text{:}9$ vs. $9\text{:}16$) and $R_{10}$↔$R_{20}$ are planned exact-prompt twins. Unedited extra outputs generated inside one slot are retained intact as `a`/`b` sub-runs rather than discarded.
 3. **Sequential drafting, frozen contract:** While the table contracts and hypotheses stay fixed, each run's creative concept and prompt are written one iteration at a time — paused, generated, and reviewed before moving on, with completed runs never edited retroactively. Three candidate options are drafted during review; **only the selected verbatim prompt** is archived inside the published run card.
 4. **One locked compiler prompt ($R_{10}$–$R_{19}$):** Finalized before $R_{10}$ begins (and archived inline in [Prompt anatomy](#sec-anatomy)), then held untouched through $R_{19}$.
@@ -392,7 +392,7 @@ Before delegating any shot planning to a compiler, these first nine runs test wh
 | **$R_3$** | $L_2$ | Abstract shot slots + pool | Alpine Lake & Botanical Dome *(2 distinct prompts: $R_{3a}$, $R_{3b}$)* | Rosa | $16\text{:}9$ | Reviewed |
 | **$R_4$** | $L_3$ | Explicit contract (anchor) | Night-to-Dawn & Dawn-to-Dusk *(2 distinct prompts: $R_{4a}$, $R_{4b}$)* | Evan | $16\text{:}9$ | Reviewed |
 | **$R_5$** | $L_3$ | Monochrome, aliases & `[EMOTION]` | Desert lighthouse B&W *(2 distinct prompts: $R_{5a}$, $R_{5b}$)* | Ruby | $16\text{:}9$ | Reviewed |
-| **$R_6$** | $L_3$ | Aspect pair ($16\text{:}9$ vs. $9\text{:}16$) | *TBD* | *TBD* | $9\text{:}16$ | Pending |
+| **$R_6$** | $L_3$ | Aspect pair ($16\text{:}9$ vs. $9\text{:}16$) | *TBD* | *TBD* | $16\text{:}9$ / $9\text{:}16$ | Pending |
 | **$R_7$** | $L_3$ | Repurposed slot *(spacious $6$ + holds folded into $R_5$)* | *TBD* | *TBD* | $16\text{:}9$ | Pending |
 | **$R_8$** | $L_3$ | Uniform budget ($10$, no hold) | *TBD* | *TBD* | $16\text{:}9$ | Pending |
 | **$R_9$** | $L_3$ | Starved budget ($12$ + hold) | *TBD* | *TBD* | $16\text{:}9$ | Pending |
@@ -421,9 +421,9 @@ Triad B removes indirection entirely ($L_3$) to test explicit zero-indirection a
 
 {{< include _you-everywhere/_r5.qmd >}}
 
-- **$R_6$ ($L_3$, vertical aspect check, $9\text{:}16$)** — *Pending $R_5$ review (planned paired $16\text{:}9$ / $9\text{:}16$ generation).*
+- **$R_6$ ($L_3$, aspect pair, $16\text{:}9$ vs. $9\text{:}16$)** — *Next up (planned exact-prompt, same-portrait paired generation).*
 
-**Triad B recap:** *Pending $R_5$–$R_6$ footage (early read on $H_2$).*
+**Triad B recap:** *Pending $R_6$ footage (early read on $H_2$).*
 
 ### Triad C: pacing budget {#sec-manual-triad-c}
 
@@ -536,6 +536,7 @@ On $R_1$, both PySceneDetect (`detect-content` and `detect-adaptive`) and raw `f
 
 | Date | Revision | Summary |
 |---|---|---|
+| **2026-12-24** | **Rev 0.55** | Added **$R_5$** (`_r5.qmd`, $R_{5a}$ alias lookup / no `[EMOTION]` & $R_{5b}$ `Group —` scope / standalone `[EMOTION]`, **Ruby**, B&W desert lighthouse) with `5` JSON payloads, `45` extracted media assets, and `4` interactive plates (`ye-r5-visuals.js`: hold vs. motion energy, canary lookup microscope, 6-beat `[EMOTION]` matrix, and chroma-leak mask). Aligned `.ye-em5-rowlabels` grid spacing, reordered figures ahead of prose, added collapsible `Prompt line` snippets on `@fig-r5-defects`, condensed findings and method/audio note, standardized prose typography, flagged $R_7$ for repurposing in Triad C, and synced stale $R_6$/Triad B status lines and `docs/you-everywhere-components.md`. |
 | **2026-12-24** | **Rev 0.54** | Full `$R_4$` audit & alignment pass: fixed `r4a.json` `rhythm` (`0.96–1.04s` → `0.92–1.04s` for exact `22/24` fr `#4`) and `43–56%` dawn luminance range (`_r4.qmd` & `r4-audit.json`), reordered `_r4.qmd` so all evidence (**Identity**, **Four slips**) precedes **Polarity**, `@fig-r4-fences`, and the `Ω` synthesis peak, and synced `R6` as a dedicated `$16:9$` vs. `$9:16$` pair across Methodology, Triad B, References, Limits, and `$H_2$`. |
 | **2026-12-24** | **Rev 0.53** | Enabled direct SVG hover/click symbol inspection on `@fig-r4-fences` (`Ω`, `P₁`, `P₂`, `Sₜ`, `B` regions and fence paths highlight live across both rows while keeping the top chips). |
 | **2026-12-24** | **Rev 0.52** | Linked `@fig-r4-fences` symbol chips (`Ω`, `P₁`, `P₂`, `Sₜ`, `B`) directly across both stacked rows (row 1 set regions ↔ row 2 grid, orange fence walls, `Sₜ` corridor, and default-rut/breakout zones), tightened row 2 labels (`Open`, `Boundaries`, `Handcuffs`; `Target`), and added subtle halo backing to fix `default rut` overlap. |
