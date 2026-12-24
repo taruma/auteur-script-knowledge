@@ -773,8 +773,8 @@
       const dB = s3.durB[i];
       const dC = s3.durC[i];
       const cx = padL + i * colW + colW / 2;
-      const bw = 18;
-      const gap = 3;
+      const bw = 20;
+      const gap = 4;
       const totalBW = bw * 3 + gap * 2;
       const xA = cx - totalBW / 2;
       const xB = xA + bw + gap;
@@ -798,8 +798,8 @@
       `;
     }).join('');
 
-    // Bottom SVG: Shot #3 aligned motion energy (0.00s -> 2.75s from #3 cut-in)
-    const hMaxT = 2.75;
+    // Bottom SVG: Shot #3 aligned motion energy (0.00s -> 2.90s from #3 cut-in)
+    const hMaxT = 2.9;
     const hMaxM = 4.0;
     const hH = 182;
     const hTop = 20;
@@ -875,8 +875,8 @@
           <circle cx="${xH(s3.hold3Dluma.b.length / 24).toFixed(1)}" cy="${yH(lastB).toFixed(1)}" r="3.2" class="ye-r6-endpt is-b"/>
           <circle cx="${xH(s3.hold3Dluma.c.length / 24).toFixed(1)}" cy="${yH(lastC).toFixed(1)}" r="3.2" class="ye-r6-endpt is-c"/>
           <text x="${(xH(endB) + 5).toFixed(1)}" y="${(yH(lastB) + 3).toFixed(1)}" class="ye-r6-ann is-b">R6b exits · ${endB.toFixed(2)}s</text>
-          <text x="${(xH(endC) + 5).toFixed(1)}" y="${(yH(lastC) - 3).toFixed(1)}" class="ye-r6-ann is-c">R6b2 · ${endC.toFixed(2)}s</text>
-          <text x="${(xH(endA) + 5).toFixed(1)}" y="${(yH(lastA) + 4).toFixed(1)}" class="ye-r6-ann is-a">R6a · ${endA.toFixed(2)}s</text>
+          <text x="${(xH(2.5) + 6).toFixed(1)}" y="${(yH(lastC) - 2).toFixed(1)}" class="ye-r6-ann is-c">R6b2 · ${endC.toFixed(2)}s</text>
+          <text x="${(xH(2.5) + 6).toFixed(1)}" y="${(yH(lastA) + 4).toFixed(1)}" class="ye-r6-ann is-a">R6a · ${endA.toFixed(2)}s</text>
           <line x1="0" y1="${hTop}" x2="0" y2="${hBot}" class="ye-r6-scrub" data-h3-scrub hidden/>
           <rect x="${padL}" y="${hTop}" width="${plotW}" height="${hPlotH}" class="ye-r6-hit" data-h3-hit/>
           ${hTimeTicks}
