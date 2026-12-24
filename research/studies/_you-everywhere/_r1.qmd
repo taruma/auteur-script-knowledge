@@ -16,28 +16,6 @@ $R_1$ run plate — Coastal Brazil ($L_0$, Fiona, $10\,\text{s}$).
 
 :::
 
-::: {.study-outset}
-::: {#fig-r1-grid}
-```{=html}
-<!-- Grid simulator flags (reuse later in Triad C):
-     data-ye-grid-sim="false" | "toggle" | "true"
-     data-ye-grid-modes="divide,cutoff"
-     data-ye-grid-presets="r1,cut6,r7,r9"
-     data-ye-grid-controls="duration,locations,shots,hold"
-     data-ye-grid-seek="true" data-ye-grid-contrast="true" -->
-<div class="ye-grid-diagram"
-     data-ye-grid="R1"
-     data-ye-grid-sim="false"
-     data-ye-grid-seek="true"
-     data-ye-grid-contrast="false"
-     role="region"
-     aria-label="R1 interactive two-track Visual and Audio timeline across 10 seconds"></div>
-```
-
-$R_1$ two-track timeline ($10\,\text{s}$, unscheduled brief).
-:::
-:::
-
 **AI evaluator note.** The initial multimodal pass accurately verified shot count, exact integer-second cadence, wardrobe continuity between #7 and #8, and zero cardigan bleed. Comparing the web review copy against the original archive confirmed no visible sunset banding or detail loss — and showed that pronounced film grain was absent even before compression. On the quiet non-speech soundtrack, an automated transcript emitted a false English sentence at `00:00`, confirming that human audio verification remains mandatory and automated transcripts should not be run on instrumental-only clips.
 
 ::: {.study-outset}
@@ -83,6 +61,28 @@ Without a single timestamp or shot duration written in the prompt, asking for $1
 People often try to force pacing with literal stopwatch timestamps, even though human directors never write scenes that way. The generator already schedules rhythm internally; when given equal-weight nouns and a bare shot count, even arithmetic division is simply its cleanest default. What drops out completely is editorial variety: zero breathing holds, zero object inserts, zero empty scenery B-roll.
 
 You can inspect $R_1$'s schedule directly inside @fig-r1-grid: press **Play** to watch the live playhead sweep across both tracks in sync with @med-r1-card, toggle **All | Wide | Tight** to isolate the alternating **Wide $\to$ Tight** rhythm, or click any Place, Shot, $3\,\text{s}$ cut marker, or audio layer to read its note and jump back to **Media 1**.
+
+::: {.study-outset}
+::: {#fig-r1-grid}
+```{=html}
+<!-- Grid simulator flags (reuse later in Triad C):
+     data-ye-grid-sim="false" | "toggle" | "true"
+     data-ye-grid-modes="divide,cutoff"
+     data-ye-grid-presets="r1,cut6,r7,r9"
+     data-ye-grid-controls="duration,locations,shots,hold"
+     data-ye-grid-seek="true" data-ye-grid-contrast="true" -->
+<div class="ye-grid-diagram"
+     data-ye-grid="R1"
+     data-ye-grid-sim="false"
+     data-ye-grid-seek="true"
+     data-ye-grid-contrast="false"
+     role="region"
+     aria-label="R1 interactive two-track Visual and Audio timeline across 10 seconds"></div>
+```
+
+$R_1$ two-track timeline ($10\,\text{s}$, unscheduled brief).
+:::
+:::
 
 ::: {.study-outset}
 ::: {.ye-evidence-split .is-media-right}
