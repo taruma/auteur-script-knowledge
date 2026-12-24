@@ -47,4 +47,4 @@ Pause checkpoint before removing indirection entirely. Across three escalating p
 Moving $L_0 \to L_1 \to L_2$ broke the $1\,\text{s}$ metronome ($R_2$), stopped consecutive **Wide $\to$ Tight** loops ($R_3$), ended portrait shirt bleed via explicit exclusion ($R_3$), and executed $8/8$ roles in order. What structure *plus indirection* still failed to control — **dropped settings ($R_{3b}$ $4/5$), cross-pool outfit mixing, $45\text{–}46\%$ subjectless B-roll, and a shared pacing prior** — points straight to the next isolation.
 :::
 
-**Next — Triad B ($R_4$, $L_3$):** remove pools completely and bind one exact location, camera-visible outfit, framing, posture, expression, camera move, style, and sound line directly onto every unnumbered shot bullet.
+**Next — Triad B ($R_4$, $L_3$):** remove pools completely and bind one specific location **per shot bullet** (spanning multiple locations across the clip), along with its camera-visible outfit, framing, posture, expression, camera move, style, and sound line.

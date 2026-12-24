@@ -548,11 +548,21 @@
         ph.classList.toggle('is-visible', t > 0.01 || playing);
       }
       if (fromExternal && previewOpen) {
-        // Keep timeline mini-video frame-synced (silently muted/paused) while Media owns playback & audio.
+        stopMiniTick();
         if (miniVidSingle && !miniVidSingle.paused) miniVidSingle.pause();
         if (miniVidA && !miniVidA.paused) miniVidA.pause();
         if (miniVidB && !miniVidB.paused) miniVidB.pause();
-        syncOpenMiniVideos(t, !playing);
+        if (playing) {
+          previewOpen = false;
+          mountMonitor();
+          const vb = el.querySelector('[data-dg-vid]');
+          if (vb) {
+            vb.classList.remove('is-active');
+            vb.setAttribute('aria-pressed', 'false');
+          }
+        } else {
+          syncOpenMiniVideos(t, true);
+        }
       }
       updatePlayBtnUI(playing);
       if (shotIdx !== activeShotIdx) {

@@ -559,9 +559,13 @@
         ph.style.left = `${pct.toFixed(3)}%`;
         ph.classList.toggle('is-visible', t > 0.01 || playing);
       }
-      if (fromExternal && previewOpen && miniVideo) {
-        if (!miniVideo.paused) miniVideo.pause();
-        mirrorMiniVideoTime(t, !playing);
+      if (fromExternal && previewOpen) {
+        if (playing) {
+          setPreviewOpen(false);
+        } else if (miniVideo) {
+          if (!miniVideo.paused) miniVideo.pause();
+          mirrorMiniVideoTime(t, true);
+        }
       }
       updatePlayBtnUI(playing);
       if (shotIdx !== activeShotIdx) {

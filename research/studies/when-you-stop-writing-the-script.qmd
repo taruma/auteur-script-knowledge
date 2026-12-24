@@ -35,11 +35,11 @@ include-in-header:
   <div><span class="study-meta-label">Author</span><span class="study-meta-val">Taruma Sakti <em>(co-written with Gemini Helium)</em></span></div>
   <div><span class="study-meta-label">Date</span><span class="study-meta-val">Dec 2026</span></div>
   <div><span class="study-meta-label">Spec relation</span><span class="study-meta-val">Beyond Auteur Script <code>v0.4.0</code></span></div>
-  <div><span class="study-meta-label">Sample</span><span class="study-meta-val">20 runs · <span class="math inline">\(10\,\text{s}\)</span> (<span class="math inline">\(n = 1\)</span>)</span></div>
+  <div><span class="study-meta-label">Sample</span><span class="study-meta-val">20 slots · <span class="math inline">\(10\,\text{s}\)</span> (<span class="math inline">\(n = 1\)</span>)</span></div>
   <div><span class="study-meta-label">Platform</span><span class="study-meta-val">eachlabs.ai <em>(free credits)</em></span></div>
   <div><span class="study-meta-label">Video generator</span><span class="study-meta-val">HappyWan <em>(<code>TBD</code>)</em></span></div>
   <div><span class="study-meta-label">Evaluation</span><span class="study-meta-val">Gemini Helium + human review</span></div>
-  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Draft in progress · Rev 0.46</span></div>
+  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Draft in progress · Rev 0.47</span></div>
 </div>
 <p class="study-disclosure"><strong>Disclosure &amp; funding:</strong> All video generations in this study are run through <strong>eachlabs.ai</strong> using free credits provided courtesy of eachlabs.ai, on <strong>HappyWan</strong> (<span class="math inline">\(n = 1\)</span> per run, without rerolls or cherry-picking). I am not paid to conduct or publish this study. Every observation, opinion, and conclusion here is strictly my own and does not reflect the views of eachlabs.ai or any other company. This draft was co-written with <strong>Gemini Helium</strong>, which also assists with structured evaluation alongside my own human review. This is a non-normative observational study and does not alter the <strong>Auteur Script <code>v0.4.0</code></strong> specification.</p>
 ```
@@ -49,7 +49,7 @@ include-in-header:
 
 [Auteur Script]{term="auteur_script"} (`v0.4.0`) assumes a human director writes, reads, and revises every scene decision in plain text as the persistent source of truth. This observational study examines what happens when that responsibility is deliberately delegated: given a single reference portrait and a short creative brief (or none at all), how far can generative models plan a coherent, visually varied $10\,\text{s}$ discontinuous montage on a single pass ($n = 1$)?
 
-Rather than treating the task as a software demo or a multi-seed benchmark, the study organizes **20 logged single-pass runs** on **HappyWan** (default $16\text{:}9$ horizontal format) into a **five-level prompt abstraction ladder ($L_0$–$L_4$)**, grouped into six focused three-run triads and two capstone checks. To avoid visual staleness and familiarity bias, every independent run uses a distinct location and visual style (keeping mood comparable where helpful) alongside randomized reference portraits; only two exact-prompt twin pairs hold both wording and portrait constant to isolate aspect ratio ($16\text{:}9$ vs. $9\text{:}16$) and seed variance. Together, the triads examine structure, indirection, monochrome bias, $10\,\text{s}$ pacing, a locked text-only compiler, audio separation, genre stretch, blank-brief prior gravity, and wardrobe literalism against pre-registered hypotheses ($H_1$–$H_6$). Every run preserves a complete, inspectable triplet: the input brief and settings, the verbatim intermediate prompt passed to the video generator, and the unedited first-pass clip.
+Rather than treating the task as a software demo or a multi-seed benchmark, the study organizes **20 planned single-pass slots** on **HappyWan** (default $16\text{:}9$ horizontal format; when a slot yields two unedited outputs, both are retained as sub-runs rather than discarding either) into a **five-level prompt abstraction ladder ($L_0$–$L_4$)**, grouped into six focused three-run triads and two capstone checks. To avoid visual staleness and familiarity bias, every independent run uses a distinct location and visual style (keeping mood comparable where helpful) alongside randomized reference portraits; only two deliberate exact-prompt twin pairs hold both wording and portrait constant to isolate aspect ratio ($16\text{:}9$ vs. $9\text{:}16$) and seed variance. Together, the triads examine structure, indirection, monochrome bias, $10\,\text{s}$ pacing, a locked text-only compiler, audio separation, genre stretch, blank-brief prior gravity, and wardrobe literalism against pre-registered hypotheses ($H_1$–$H_6$). Every run preserves a complete, inspectable triplet: the input brief and settings, the verbatim intermediate prompt passed to the video generator, and the unedited first-pass clip.
 
 **[PENDING — Results:]** *After generating and inspecting all 20 logged runs, insert 2–3 concise sentences summarizing which hypotheses held, where drift or repetition emerged across the three handoffs, and what the blank-brief pair revealed.*
 
@@ -173,7 +173,7 @@ In all $L_4$ runs, the text-only compiler operates inside a **single plain-text 
 
 Rather than scattering runs across unrelated ideas, the study divides **20 single-pass ($n = 1$), $10\,\text{s}$ runs** into **six diagnostic triads (18 runs)** plus **two capstone checks (2 runs)**. All runs default to a **horizontal $16\text{:}9$ frame** — except $R_6$, the sole vertical $9\text{:}16$ test. Every triad is designed to answer **one bounded question** before moving on.
 
-To avoid repetition fatigue and surface richer wording insights even when a run fails, **every independent run uses a distinct location and visual style** (while mood may stay comparable). That deliberately trades strict pixel-to-pixel isolation for stronger **prompt-adherence and planning-variety review**: both evaluator and reader must read each prompt line by line rather than skimming a repeated world. Only **two exact-prompt twin pairs** hold wording and reference portrait completely fixed — $R_4$↔$R_6$ ($16\text{:}9$ vs. $9\text{:}16$) and $R_{10}$↔$R_{20}$ (same compiled prompt, new seed). *(Run prompts are not written yet; @tbl-triad-a through @tbl-capstone specify each experimental contract and expected insight.)*
+To avoid repetition fatigue and surface richer wording insights even when a run fails, **every independent run uses a distinct location and visual style** (while mood may stay comparable). That deliberately trades strict pixel-to-pixel isolation for stronger **prompt-adherence and planning-variety review**: both evaluator and reader must read each prompt line by line rather than skimming a repeated world. Only **two planned exact-prompt twin pairs** hold wording and reference portrait completely fixed — $R_4$↔$R_6$ ($16\text{:}9$ vs. $9\text{:}16$) and $R_{10}$↔$R_{20}$ (same compiled prompt, new seed). *(When a slot produces two unedited outputs — whether an extra seed or paired prompt variants — both are logged intact as `a`/`b` sub-runs instead of discarding either.)* *(Run prompts are drafted sequentially; @tbl-triad-a through @tbl-capstone specify each experimental contract and expected insight.)*
 
 #### Triad A — Floor vs. structure ($R_1$–$R_3$)
 
@@ -185,7 +185,7 @@ How much planning variety comes purely from adding prompt structure before elimi
 |---|---|---|---|---|
 | **$R_1$** | $L_0$ | Unstructured baseline | Plain brief asking for 10 varied shots in a distinct location and style ($16\text{:}9$). | Establishes the generator's raw default planning floor. |
 | **$R_2$** | $L_1$ | Global pillars | Distinct location and style ($16\text{:}9$) wrapped in `[INTENT]`/`[CHARACTERS]`/`[AESTHETIC]` + paragraph `[EXECUTION]`. | Tests whether global style and arc rules break repetitive framing. |
-| **$R_3$** | $L_2$ | Abstract shot slots + pool | Distinct location and style ($16\text{:}9$) with `[EMOTION]`, unnumbered generic shot roles, and a separate landmark pool. | Isolates the exact cost of **pool indirection** (dropped cues, leaked outfits). |
+| **$R_3$** | $L_2$ | Abstract shot slots + pool | Distinct location and style ($16\text{:}9$) with `[EMOTION]`, unnumbered generic shot roles, and separate location and wardrobe pools. | Isolates the exact cost of **pool indirection** (dropped cues, leaked outfits). |
 
 : Triad A ($R_1$–$R_3$): baseline floor versus prompt structure before removing indirection. {#tbl-triad-a tbl-colwidths="[7,7,22,33,31]"}
 
@@ -286,10 +286,10 @@ Do targeted defensive rules hold under stress, and how stable is one compiled pr
 
 :::
 
-Four operating rules bind the 20 runs together:
+Five operating rules bind the 20 planned slots together:
 
 1. **Horizontal $16\text{:}9$ default:** Every run uses $16\text{:}9$ landscape framing except $R_6$ ($9\text{:}16$ vertical twin of $R_4$).
-2. **Distinct worlds, comparable intent:** Every independent run uses a different location and visual style (mood may stay similar); only $R_4$↔$R_6$ and $R_{10}$↔$R_{20}$ repeat identical prompt text.
+2. **Distinct worlds, comparable intent:** Every independent run uses a different location and visual style (mood may stay similar); only $R_4$↔$R_6$ and $R_{10}$↔$R_{20}$ are planned exact-prompt twins. Unedited extra outputs generated inside one slot are retained intact as `a`/`b` sub-runs rather than discarded.
 3. **Sequential drafting, frozen contract:** While the table contracts and hypotheses stay fixed, each run's creative concept and prompt are written one iteration at a time — paused, generated, and reviewed before moving on, with completed runs never edited retroactively. Three candidate options are drafted during review; **only the selected verbatim prompt** is archived inside the published run card.
 4. **One locked compiler prompt ($R_{10}$–$R_{19}$):** Finalized before $R_{10}$ begins (and archived inline in [Prompt anatomy](#sec-anatomy)), then held untouched through $R_{19}$.
 5. **Every slot stays traceable:** No failed run is silently replaced or skipped; unexpected failures are treated as primary findings.
@@ -312,7 +312,7 @@ Once each run produces its verbatim prompt and $10\,\text{s}$ clip, the same two
 To separate upstream wording flaws from downstream generation artifacts without numeric scoring, every run undergoes **two sequential inspections** — structured first with an AI evaluator, then reviewed, corrected, and expanded through my own human observation:
 
 1. **Pass 1 — Prompt-only audit (before viewing video).** For $L_4$ runs ($R_{10}$–$R_{19}$), inspect `<run-id>_prompt.txt` directly against the input brief and compiler constraints *before* playing the clip. Log compiler-side defects first: echoed example phrases, guessed physical traits of an unseen portrait, front-only accessories named on rear-view shots, repeated camera-motion families, recurring emotional arcs, or missing hold markers.
-2. **Pass 2 — Clip and audio inspection.** Watch each unedited $10\,\text{s}$ clip with audio intact (supplemented by sampled contact strips), tagging written cues with the five descriptive labels defined in @tbl-tags:
+2. **Pass 2 — Clip and audio inspection.** Watch each unedited $10\,\text{s}$ clip using frames and direct audio intact (automated speech transcripts are skipped on non-dialogue clips to avoid hallucinated lines), supplemented by labeled $2\,\text{fps}$ contact strips and hybrid automated cut detection cross-checked visually. Tag written cues with the five descriptive labels defined in @tbl-tags:
 
 ::: {.study-outset}
 
@@ -331,7 +331,7 @@ To separate upstream wording flaws from downstream generation artifacts without 
 ::: {.callout-note}
 ## Sampling precision note
 
-Contact strips and automated frame sampling at roughly $1$ frame per second ($\sim 10$ frames across $10\,\text{s}$) can miss ultra-brief $0.5\text{–}0.6\,\text{s}$ flashes — especially in $R_9$. Any cut that cannot be verified cleanly against playback is marked ***Ambiguous*** rather than guessed.
+Contact strips sampled at $2$ frames per second ($20$ frames across $10\,\text{s}$), paired with hybrid automated cut detection, can still miss ultra-brief $0.5\text{–}0.6\,\text{s}$ flashes — especially in $R_9$ or low-contrast lighting. Any cut that cannot be verified cleanly against direct playback is marked ***Ambiguous*** rather than guessed.
 :::
 
 ### Limits and validity {#sec-limits}
@@ -343,7 +343,7 @@ Even a 20-run triad design carries clear boundaries that govern what the eventua
 | Threat | Scope in this study | Boundary / mitigation |
 |---|---|---|
 | **Single-pass sampling ($n = 1$)** | Individual clips cannot establish statistical pass rates. | Findings describe first-pass failure pathways and qualitative shifts; $R_{20}$ adds one explicit seed-variance check. |
-| **Sub-second cut sampling** | $\sim 1\,\text{fps}$ strips can miss $0.5\text{–}0.6\,\text{s}$ cuts in high-density runs ($R_8$–$R_9$). | Direct video playback supplements strips; uncertain rapid cuts are tagged *Ambiguous*. |
+| **Sub-second cut sampling** | $2\,\text{fps}$ strips ($20$ frames) can still miss $0.5\text{–}0.6\,\text{s}$ cuts in high-density runs ($R_8$–$R_9$). | Direct video playback + hybrid cut detection supplement strips; uncertain rapid cuts are tagged *Ambiguous*. |
 | **Cross-world & portrait variation** | Except for $R_4$↔$R_6$ and $R_{10}$↔$R_{20}$, runs vary location, visual style, and reference portrait simultaneously. | Deliberately trades pixel-to-pixel isolation for prompt-adherence review, planning variety, and reduced familiarity bias; each run is judged against its own written input. |
 | **Cross-genre confounding (Triad E)** | $R_{13}$–$R_{15}$ vary creative register, world, and brief phrasing together (all in $16\text{:}9$). | Read as qualitative generalization tests, not strict A/B comparisons. |
 | **AI-assisted + single-human review** | Both an AI evaluator and one human author carry systematic blind spots and confirmation bias. | Verbatim briefs, intermediate prompts, and unedited clips stay inspectable for independent verification. |
@@ -472,7 +472,7 @@ This chapter tests one locked text-only compiler instruction across **Triads D�
 - **Triad E: creative registers ($R_{13}$–$R_{15}$)** — Fantasy, Drama/screen test, and physical-cue Teaser ($16\text{:}9$), ending with a Triad E recap.
 - **Triad F: brief format & prior gravity ($R_{16}$–$R_{18}$)** — two identical blank briefs plus one terse `field | tokens` brief, ending with a Triad F recap.
 - **Capstone pair ($R_{19}$–$R_{20}$)** — rear-view/accessory stress test and untouched seed-variance twin of $R_{10}$, testing $H_6$.
-- For each run: **design note → input & settings → Pass 1 prompt-only audit → collapsible raw compiled prompt → clip & $\sim 1\,\text{fps}$ strip → Pass 2 cue-tag table + AI evaluator note + my observation**. ($R_{20}$ links directly back to $R_{10}$'s prompt rather than duplicating it.)
+- For each run: **design note → input & settings → Pass 1 prompt-only audit → collapsible raw compiled prompt → clip & $2\,\text{fps}$ strip → Pass 2 cue-tag table + AI evaluator note + my observation**. ($R_{20}$ links directly back to $R_{10}$'s prompt rather than duplicating it.)
 - Close with one compact **cross-run synthesis table** mapping all 20 runs ($R_1$–$R_{20}$) against $H_1$–$H_6$ (confirmed, partial, or falsified) without numeric grades.
 
 Once all 20 logged runs are recorded side by side, the next chapter steps back to trace where breakdowns actually occurred across the three handoffs.
@@ -532,6 +532,7 @@ On $R_1$, both PySceneDetect (`detect-content` and `detect-adaptive`) and raw `f
 
 | Date | Revision | Summary |
 |---|---|---|
+| **2026-12-24** | **Rev 0.47** | Synced **Methodology**, **Abstract**, **Triad A**, and **Compiled trials** outline with live study instruments (zero spoilers): clarified `20` planned slots (`a`/`b` sub-run retention policy), fixed `"Four operating rules"` → `"Five operating rules"`, updated `@tbl-triad-a` `$R_3$` to *location and wardrobe pools*, added `frames + direct audio` (no non-dialogue ASR) to Pass 2, updated sampling notes from `~1 fps` to `2 fps` labeled strips + hybrid cut detection, and clarified *per shot bullet* in `_triad-a-recap.qmd`. Moved **`@fig-r1-grid`** immediately after **`@med-r1-card`** (`_r1.qmd`) so Media → Timeline pair consecutively across $R_1$–$R_3$. Updated `ye-grid.js` & `ye-grid-pair.js` so playing **Media** auto-collapses the timeline's inline mini-video preview. |
 | **2026-12-24** | **Rev 0.46** | Sharpened $R_3$'s **Implicit order vs. model freedom** note (`_r3.qmd`): explicitly contrasted the locked **`[EXECUTION]`** shot-role order against shuffled `[EMOTION]` / pool entries, using the concrete $R_{3b}$ #3 hand-macro example (*wide-eyed disbelief* can't sit on a fingertip insert, so *enchanted wonder* jumped ahead to #3). |
 | **2026-12-24** | **Rev 0.45** | Resolved all `R1`–`R3` audit inconsistencies ahead of Triad B: fixed `6` stale `jumpTarget` links (`#tbl-r3-*` → `#fig-r3-*`) and clarified `W2`/`W3` pool IDs, `4/4` non-macro streak count, and swapped `R3b` Beats `2`/`3` inside `r3a-dissector.json` & `r3b-dissector.json`; unified `R3b` `#8` duration to `1.62s` (`r3b.json` & `@med-r3-card`); fixed `R3` framing prose (`3/8` shots *combined*, `5.4–5.5s` on-screen / `< 3.7s` readable face time); added `±0.01s` `24 fps` rounding note in `R2`'s technical callout; updated Drafting Checklist to `$R_1$–$R_3$ logged`; and added a matching zero-number **`$R_1$` at a glance** callout (`_r1.qmd`). |
 | **2026-12-24** | **Rev 0.44** | Fixed edge-overflow horizontal scrollbars inside **Pool Proof (`@fig-r3-pools`)** (replaced `transform: scale(1.03)` & outer `box-shadow` rings with inset `outline`, added quiet thin scrollbar fallback, and lowered `min-width` to `720px`) and **Timeline view (`@fig-r1-grid`–`@fig-r3-grid`)** (added `6px` horizontal/top padding inside `.ye-grid-scroll` so the `8px` playhead triangle at `10s` never overflows `scrollWidth`). Stabilized dynamic readout/card heights across every interactive figure (`ye-pm-readout`, `ye-pbar-readout`, `ye-grid-detail`, `ye-morph-foot`, `ye-vis-detail`, `ye-id-card`, `ye-aes-stage-body`) to prevent vertical layout shift on hover, click, or tab switch. |
