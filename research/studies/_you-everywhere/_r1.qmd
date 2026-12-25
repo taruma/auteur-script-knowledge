@@ -1,6 +1,6 @@
 #### $R_1$ — Coastal Brazil ($L_0$) {#sec-r1}
 
-$R_1$ tests the plainest possible starting point: one natural-language paragraph asking for $10$ distinct shots across $5$ locations with varied angles and movement — zero structural blocks, zero shot slots, zero timestamps, and zero aspect-ratio text. @med-r1-card packages the unedited first-pass clip alongside its controls: the left stage holds the playable clip, corner Ref portrait overlay, and clickable $2\,\text{fps}$ filmstrip scrubber; the right rail indexes all $10$ cuts with live active-shot readouts and bottom-anchored issue jumps; the collapsed strip beneath stores the verbatim prompt; and **Inspect** opens the full tabbed audit, contact strip, and metadata view.
+$R_1$ tests the plainest possible starting point: one natural-language paragraph featuring **Fiona** (portrait variant **B**; wearing an oatmeal cable-knit cardigan in the reference photo) and asking for $10$ distinct shots across $5$ locations with varied angles and movement — zero structural blocks, zero shot slots, zero timestamps, and zero aspect-ratio text. @med-r1-card packages the unedited first-pass clip alongside its controls: the left stage holds the playable clip, corner Ref portrait overlay, and clickable $2\,\text{fps}$ filmstrip scrubber; the right rail indexes all $10$ cuts with live active-shot readouts and bottom-anchored issue jumps; the collapsed strip beneath stores the verbatim prompt; and **Inspect** opens the full tabbed audit, contact strip, and metadata view.
 
 ::: {.study-outset .ye-run-figure}
 ::: {#med-r1-card}
@@ -16,7 +16,7 @@ $R_1$ run plate — Coastal Brazil ($L_0$, Fiona, $10\,\text{s}$).
 
 :::
 
-**AI evaluator note.** The initial multimodal pass accurately verified shot count, exact integer-second cadence, wardrobe continuity between #7 and #8, and zero cardigan bleed. Comparing the web review copy against the original archive confirmed no visible sunset banding or detail loss — and showed that pronounced film grain was absent even before compression. On the quiet non-speech soundtrack, an automated transcript emitted a false English sentence at `00:00`, confirming that human audio verification remains mandatory and automated transcripts should not be run on instrumental-only clips.
+**AI evaluator note *(one-off $R_1$ archive check)*.** The initial multimodal pass accurately verified shot count, exact integer-second cadence, wardrobe continuity between #7 and #8, and zero cardigan bleed. Comparing the web review copy against the original archive confirmed no visible sunset banding or detail loss — and showed that pronounced film grain was absent even before compression. On the quiet non-speech soundtrack, an automated transcript emitted a false English sentence at `00:00`, confirming that human audio verification remains mandatory and automated transcripts should not be run on instrumental-only clips. *(Subsequent rounds fold cut-detection details into collapsed technical notes rather than repeating this standalone block.)*
 
 ::: {.study-outset}
 ::: {.ye-evidence-split .is-media-left}
@@ -55,7 +55,7 @@ If the goal were simply a pleasant clip, it would be easy to stop right here. St
 
 Without a single timestamp or shot duration written in the prompt, asking for $10$ shots across $10\,\text{s}$ and $5$ locations pushed the generator straight onto a uniform two-track schedule (@fig-r1-grid):
 
-- **Visual** holds two stacked layers: **Place** splits the $10\,\text{s}$ bar into five identical $2\,\text{s}$ blocks ($10\,\text{s} \div 5$) in exact written order, while **Shots** splits each place in half into ten identical $1\,\text{s}$ cuts ($10\,\text{s} \div 10$) forming five repeating **Wide $\to$ Tight** pairs (with #8 shifting to a rear follow).
+- **Visual** holds two stacked layers: **Place** splits the $10\,\text{s}$ bar into five identical $2\,\text{s}$ blocks ($10\,\text{s} \div 5$) in exact written order, while **Shots** splits each place in half into ten $1\,\text{s}$ cuts ($10\,\text{s} \div 10$; #10 carries the extra `+0.04s` container tail to `10.04s`) forming five repeating **Wide $\to$ Tight** pairs (with #8 shifting to a rear follow).
 - **Audio** likewise stacks two layers: **Music** carries a continuous acoustic instrumental track that swells gently after each $1\,\text{s}$ cut (the hollow dot at $3\,\text{s}$ marks the same-palette cut between #3 and #4), and **Foley / SFX** adds unscripted ambient footsteps underneath across the walking shots.
 
 People often try to force pacing with literal stopwatch timestamps, even though human directors never write scenes that way. The generator already schedules rhythm internally; when given equal-weight nouns and a bare shot count, even arithmetic division is simply its cleanest default. What drops out completely is editorial variety: zero breathing holds, zero object inserts, zero empty scenery B-roll.

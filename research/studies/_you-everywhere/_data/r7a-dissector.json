@@ -55,8 +55,8 @@
       "id": "characters",
       "tag": "[CHARACTERS]",
       "title": "Portrait-agnostic dual boundary",
-      "why": "Keeps R6's universal single-@image1 rule — swapped directly onto Mark (brown herringbone, black vest, olive turtleneck) with zero wording edits.",
-      "vsR1": "First reuse of R6's portrait-agnostic block on a completely different actor portrait.",
+      "why": "Keeps R6's universal single-@image1 identity and exclusion sentences verbatim on Mark (brown herringbone, black vest, olive turtleneck), adapting only sentence 2 (textures and lighting) for coastal midday sunlight.",
+      "vsR1": "First reuse of R6's portrait-agnostic identity/exclusion frame on a second actor portrait (sentence 2 adapted for sunlit linen/cotton).",
       "bridge": {
         "status": "Reused",
         "auteur": "Swappable digital-actor identity binding.",
@@ -104,7 +104,7 @@
           "text": "#2 = 2.00s (48f), #5 = 2.00s (48f), unheld avg 1.51s, 0 sighs/exhales, crisp #6 pullback."
         }
       ],
-      "jumpTarget": "#fig-r7-holds",
+      "jumpTarget": "#fig-r7-durations",
       "jumpLabel": "↓ Hold balance"
     },
     {

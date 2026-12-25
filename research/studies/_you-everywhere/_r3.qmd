@@ -1,11 +1,11 @@
 #### $R_3$ — Alpine Lake & Dome ($L_2$) {#sec-r3}
 
-To isolate **pool indirection** without jumping straight to shot-by-shot binding, $R_3$ tests two distinct $L_2$ prompts on **Rosa**'s neutral studio portrait (plain dark-navy crewneck tee, dark wavy hair, bright yellow front streak) — both aimed at **wonder and happiness** in opposite worlds:
+To isolate **pool indirection** without jumping straight to shot-by-shot binding, $R_3$ deliberately pairs two distinct $L_2$ prompts on **Rosa**'s neutral studio portrait (plain dark-navy crewneck tee, dark wavy hair, bright yellow front streak) — testing whether pool-indirection drift repeats across opposite worlds aimed at **wonder and happiness**:
 
-- **$R_{3a}$ (Var B — Alpine Lake):** sunlit turquoise water, wildflowers, bright piano and plucked strings.
-- **$R_{3b}$ (Var C — Botanical Dome):** blue-hour conservatory, amber lanterns, glowing ferns, harp and cello swells.
+- **$R_{3a}$ (Variant B — Alpine Lake):** sunlit turquoise water, wildflowers, bright piano and plucked strings.
+- **$R_{3b}$ (Variant C — Botanical Dome):** blue-hour conservatory, amber lanterns, glowing ferns, harp and cello swells.
 
-Both add a decoupled `[EMOTION]` chain, separate `[LOCATION POOL]` ($5$ items) and `[WARDROBE POOL]` ($4$ items), and eight unnumbered generic shot-role bullets — while carrying two wording fixes from $R_2$: a **generalized `[CHARACTERS]` line** (never naming Rosa's hair streak) and **explicit inner-layer exclusion**. Every pool outfit avoids navy tees so any portrait bleed stands out immediately.
+Both add a decoupled `[EMOTION]` chain, separate `[LOCATION POOL]` ($5$ items) and `[WARDROBE POOL]` ($4$ items), and eight unnumbered generic shot-role bullets — dropping $R_2$'s `World` key inside `[AESTHETIC]` ($9 \to 8$ keys) because locations moved into `[LOCATION POOL]`. Both also carry two wording fixes from $R_2$: a **generalized `[CHARACTERS]` line** (never naming Rosa's hair streak) and **explicit inner-layer exclusion**. Every pool outfit avoids navy tees so any portrait bleed stands out immediately.
 
 Both verbatim $L_2$ structures sit in @fig-r3-prompt.
 
@@ -14,8 +14,8 @@ Both verbatim $L_2$ structures sit in @fig-r3-prompt.
 ```{=html}
 <div class="ye-dissector-tabs"
      data-ye-dissector-pair="R3a,R3b"
-     data-ye-label-a="Var B · Alpine Lake"
-     data-ye-label-b="Var C · Botanical Dome"
+     data-ye-label-a="Variant B · Alpine Lake"
+     data-ye-label-b="Variant C · Botanical Dome"
      role="region"
      aria-label="Interactive annotated breakdown of both verbatim R3 prompts"></div>
 ```
@@ -44,10 +44,10 @@ Why add `[EMOTION]` as its own Macro-Block? In $R_1$ and $R_2$, the generator fu
      data-ye-pair-id="R3"
      data-ye-pair-title="Alpine Lake &amp; Botanical Dome"
      data-ye-pair-sub="2 distinct L2 prompts · Rosa · 16:9 · 10.04s"
-     data-ye-label-a="Var B"
-     data-ye-label-b="Var C"
-     data-ye-note-a="1.42s → 0.79s → 2.04s · 5/5 locs · laughter ~6.x s"
-     data-ye-note-b="1.63s → 0.83s → 1.62s · 4/5 locs · 'haah' ~4.x s"
+     data-ye-label-a="Variant B"
+     data-ye-label-b="Variant C"
+     data-ye-note-a="1.42s → 0.79s → 2.04s · 5/5 locs · laughter #7 (~7.00s)"
+     data-ye-note-b="1.63s → 0.83s → 1.62s · 4/5 locs · 'haah' #4 (~4.20s)"
      data-ye-separate-prompts="true"
      data-ye-default-tab="compare"></div>
 
@@ -72,12 +72,12 @@ $R_3$ run plate — Alpine Lake & Dome ($L_2$, Rosa, $10\,\text{s}$).
 ```{=html}
 <div class="ye-grid-diagram"
      data-ye-grid-pair="R3a,R3b"
-     data-ye-label-a="Var B"
-     data-ye-label-b="Var C"
+     data-ye-label-a="Variant B"
+     data-ye-label-b="Variant C"
      data-ye-media-label="Media 3"
      data-ye-legend-warn="Drift / vocal leak"
-     data-ye-shared-audio="Score + ambient foley (Var B: laughter ~6.x s · Var C: 'haah' ~4.x s) · zero dialogue"
-     data-ye-shared-audio-note="Human-verified: zero spoken dialogue in both clips. Var B emitted laughter (~6.x s, #7); Var C emitted a soft 'haah' sigh/gasp (~4.x s, #4)."
+     data-ye-shared-audio="Score + ambient foley (Variant B: laughter #7 ~7.00s · Variant C: 'haah' #4 ~4.20s) · zero dialogue"
+     data-ye-shared-audio-note="Human-verified: zero spoken dialogue in both clips. Variant B emitted laughter in #7 (6.67–8.00s, marker ~7.00s); Variant C emitted a soft 'haah' sigh/gasp in #4 (3.46–4.79s, marker ~4.20s)."
      role="region"
      aria-label="R3 merged shared-ruler timeline comparing Variant B Alpine Lake and Variant C Botanical Dome"></div>
 ```
@@ -86,7 +86,7 @@ $R_3$ shared-ruler timeline ($10\,\text{s}$).
 :::
 :::
 
-Comparing shot durations directly side by side (@fig-r3-morph) exposes a strong **planning prior**. Qualitative words like *"asymmetrical"* feel open-ended to us, yet across two unrelated worlds and moods, Var B and Var C stood at nearly identical bar heights across #2–#7 — hitting an exact tie (**$0.96\,\text{s}$**) on #5. Breaking that default pacing shape requires stating *what* happens and *when* explicitly.
+Comparing shot durations directly side by side (@fig-r3-morph) exposes a strong **planning prior**. Qualitative words like *"asymmetrical"* feel open-ended to us, yet across two unrelated worlds and moods, Variant B and Variant C stood at nearly identical bar heights across #2–#7 — hitting an exact tie (**$0.96\,\text{s}$**) on #5. Breaking that default pacing shape requires stating *what* happens and *when* explicitly.
 
 ::: {.study-outset}
 ::: {#fig-r3-morph}
@@ -94,7 +94,7 @@ Comparing shot durations directly side by side (@fig-r3-morph) exposes a strong 
 <div class="ye-morph-wrap"
      data-ye-morph="R3"
      role="region"
-     aria-label="Paired shot-duration bar chart comparing Var B and Var C across shots 1 through 8"></div>
+     aria-label="Paired shot-duration bar chart comparing Variant B and Variant C across shots 1 through 8"></div>
 ```
 
 $R_3$ shot durations: shared planning prior.
@@ -145,7 +145,7 @@ Identity & `[EMOTION]` check (**Rosa**).
 
 ##### Per-key `[AESTHETIC]` check
 
-@fig-r3-aesthetic pairs every `[AESTHETIC]` key with real frame proof side by side — spotlighting the wording tension behind both vocal leaks and each visual caveat.
+@fig-r3-aesthetic pairs every `[AESTHETIC]` key with real frame proof side by side — distinguishing the prompt-internal wording tension behind $R_{3a}$'s laughter (*"laughing out loud"* in `[EXECUTION]` vs. the non-vocal `Audio:` line) from $R_{3b}$'s direct negative-ban leak (*`'haah'`* against *"zero dialogue, sighs, gasps, or voiceover"*).
 
 ::: {.study-outset}
 ::: {#fig-r3-aesthetic}
@@ -183,7 +183,7 @@ Face visibility & `[EMOTION]` chain.
 :::
 :::
 
-**Implicit order vs. model freedom.** Neither prompt strictly demanded sequential pool order — though the arrow chain inside `[EMOTION]` *implies* sequence. What actually held rigid was **`[EXECUTION]`**: all eight shot-role bullets fired in exact order in both runs, while `[EMOTION]`, `[LOCATION POOL]`, and `[WARDROBE POOL]` shuffled to fit them. In $R_{3b}$, for example, *wide-eyed disbelief* can't sit on a fingertip macro (#3), so the cyan fern touch carried *enchanted wonder* early and pushed disbelief onto #4's close-up. Detached lists and arrow chains only hint at order — binding each cue directly onto its shot is what locks it.
+**Implicit order vs. model freedom.** Neither prompt strictly demanded sequential pool order — though the arrow chain inside `[EMOTION]` *implies* sequence. What actually held rigid was **`[EXECUTION]`**: all eight shot-role bullets fired in exact order in both runs, while `[EMOTION]` and `[LOCATION POOL]` shuffled in both runs — and `[WARDROBE POOL]` shuffled in $R_{3b}$, while staying top-to-bottom (`W1→W2→W3→W4`) in $R_{3a}$. In $R_{3b}$, for example, *wide-eyed disbelief* can't sit on a fingertip macro (#3), so the cyan fern touch carried *enchanted wonder* early and pushed disbelief onto #4's close-up. Detached lists and arrow chains only hint at order — binding each cue directly onto its shot is what locks it.
 
 ##### Framing under abstract slots
 
@@ -232,6 +232,10 @@ Dark blue-hour lighting lowered cut contrast in $R_{3b}$: `ffmpeg scene >= 0.20`
 **$R_3$ at a glance**
 
 - **Held cleanly:** Every generic shot role landed in order, reference shirt bleed disappeared, **Rosa**'s unnamed hair streak stayed locked, and consecutive **Wide $\to$ Tight** loops stopped.
-- **Indirection cost:** Detached pools shuffled (aside from **Var B**'s wardrobe), one setting vanished completely, outfits blended laterally across pool items, and nearly half of each clip stayed empty.
+- **Indirection cost:** Detached pools shuffled (aside from **Variant B**'s wardrobe), one setting vanished completely, outfits blended laterally across pool items, and nearly half of each clip stayed empty.
 - **Prior, order & audio:** Opposite worlds snapped onto nearly the same pacing curve, implied emotion order shifted in both runs, non-speech vocals leaked through, and the final calm beat leaned on empty scenery.
 :::
+
+##### Why pause for the Triad A recap
+
+$R_3$ closes the first structural climb ($L_0 \to L_1 \to L_2$) by showing exactly what wording fixes *already* solve — and what indirection keeps breaking. Before deleting pools altogether in Triad B, pause at the checkpoint below to compare all three rungs side by side.

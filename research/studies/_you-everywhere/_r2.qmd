@@ -1,25 +1,6 @@
 #### $R_2$ — Fjord Ferry ($L_1$) {#sec-r2}
 
-$R_1$ showed what a single paragraph can already hold — likeness, wardrobe swap, and musical mood — yet its timing fell flat into ten identical $1\,\text{s}$ cuts and five repeating **Wide $\to$ Tight** pairs. Rather than jumping straight to stopwatch timestamps or a written shot list, $R_2$ tests a gentler shift on a completely different world (a foggy morning ferry crossing along a Norwegian fjord): **can naming *where* to hold and *where* to accelerate bend that flat metronome?**
-
-To picture that shift before inspecting the prompt itself, read all four timelines stacked on one shared $0\text{–}10\,\text{s}$ ruler inside @fig-r2-morph, with a **shot-duration dynamics** line graph directly underneath. $R_1$ sits completely flat along the dashed $1\,\text{s}$ reference line, while $R_2$'s qualitative intent bends into a deep U-curve — an extended opening hold, a brisk middle cluster, and an unhurried final exhale — written entirely in words with **zero timestamps** ([boundaries, not handcuffs]{term="boundaries_not_handcuffs"}). Press **Play sweep** (or click any row or legend item) to isolate each curve from baseline to both generated seeds.
-
-::: {.study-outset}
-::: {#fig-r2-morph}
-```{=html}
-<div class="ye-morph"
-     data-ye-morph="R2"
-     role="region"
-     aria-label="Stacked pacing comparison and duration dynamics line graph across R1 grid, R2 intent, R2a, and R2b"></div>
-```
-
-Pacing comparison ($R_1$ vs. $R_2$ intent, $R_{2a}$, $R_{2b}$).
-:::
-
-<script type="application/json" data-ye-morph-data="R2">
-{{< include _you-everywhere/_data/r2-morph.json >}}
-</script>
-:::
+$R_1$ showed what a single paragraph can already hold — likeness, wardrobe swap, and musical mood — yet its timing fell flat into ten $1\,\text{s}$ cuts (+`0.04s` tail on #10) and five repeating **Wide $\to$ Tight** pairs. Rather than jumping straight to stopwatch timestamps or a written shot list, $R_2$ tests a gentler shift on a completely different world (a foggy morning ferry crossing along a Norwegian fjord, with **Robert**, portrait variant **C**): **can naming *where* to hold and *where* to accelerate bend that flat metronome?**
 
 ##### Translating Auteur Script to $L_1$
 
@@ -77,7 +58,26 @@ $R_2$ dual-seed plate — Fjord Ferry ($L_1$, Robert, $10\,\text{s}$).
 
 ##### Breaking the grid
 
-Compare @fig-r2-grid directly against @fig-r1-grid. Stacking Seed A above Seed B on one **shared $0\text{–}10\,\text{s}$ time ruler** shows the difference at a glance: **without writing a single timestamp, duration, or shot-list bullet**, both seeds moved off $R_1$'s even $1\,\text{s}$ metronome and landed dead-center on **$8$ shots** inside the requested $7\text{–}9$ range (two seeds is too small to call midpoint bias a rule yet, though worth watching on future open ranges). Both also carved out real breathing room at the edges: a $2.21\text{–}2.42\,\text{s}$ opening hold, a brisk middle cluster dipping to $0.67\text{–}0.79\,\text{s}$, and a $2\text{–}2.62\,\text{s}$ empty-horizon close.
+With both untouched clips on the page, @fig-r2-morph stacks all four timelines on one shared $0\text{–}10\,\text{s}$ ruler, with a **shot-duration dynamics** line graph directly underneath. $R_1$ sits flat along the dashed $1\,\text{s}$ reference line, while $R_2$'s qualitative intent bends into a deep U-curve — an extended opening hold, a brisk middle cluster, and an unhurried final exhale — written entirely in words with **zero timestamps** ([boundaries, not handcuffs]{term="boundaries_not_handcuffs"}). Press **Play sweep** (or click any row or legend item) to isolate each curve from baseline to both generated seeds.
+
+::: {.study-outset}
+::: {#fig-r2-morph}
+```{=html}
+<div class="ye-morph"
+     data-ye-morph="R2"
+     role="region"
+     aria-label="Stacked pacing comparison and duration dynamics line graph across R1 grid, R2 intent, R2a, and R2b"></div>
+```
+
+Pacing comparison ($R_1$ vs. $R_2$ intent, $R_{2a}$, $R_{2b}$).
+:::
+
+<script type="application/json" data-ye-morph-data="R2">
+{{< include _you-everywhere/_data/r2-morph.json >}}
+</script>
+:::
+
+Compare @fig-r2-grid directly against @fig-r1-grid. Stacking Seed A above Seed B on one **shared $0\text{–}10\,\text{s}$ time ruler** shows the difference at a glance: **without writing a single timestamp, duration, or shot-list bullet**, both seeds moved off $R_1$'s even $1\,\text{s}$ metronome and landed dead-center on **$8$ shots** inside the requested $7\text{–}9$ range (two seeds is too small to call midpoint bias a rule yet, though worth watching on future open ranges). Both also carved out real breathing room at the edges: a $2.21\text{–}2.42\,\text{s}$ opening hold, a brisk middle cluster dipping to $0.71\,\text{s}$ in $R_{2a}$ (#3/#4) and $0.67\,\text{s}$ frame-rounded ($0.66\,\text{s}$ raw) in $R_{2b}$ (#4), and a $2\text{–}2.62\,\text{s}$ empty-horizon close.
 
 Click any Place, Shot, or Audio layer inside @fig-r2-grid to inspect that moment — switching **Compare | Seed A | Seed B** stays synced two ways with @med-r2-card. In **Compare**, compact color-coded Place strips sit right above slim cut-timing bars (with dots marking narrow zones), and **Video** opens a synced 2-up side-by-side preview; switching to **Seed A** or **Seed B** expands that seed's full two-track timeline on its own. Notice how Seed A breaks the repeating **Wide $\to$ Tight** pattern almost entirely (only #1 $\to$ #2), while Seed B still bookends its rapid middle with two nearly mirrored right-profile **Wide $\to$ Tight** pairs (#1–#2 and #6–#7).
 
@@ -106,14 +106,14 @@ Having two untouched seeds from one verbatim $L_1$ prompt exposes the split betw
 | Observation | $R_{2a}$ (seed A) | $R_{2b}$ (seed B) |
 |---|---|---|
 | **Shot count** *(ask: $7\text{–}9$)* | $8$ shots | $8$ shots |
-| **Pacing shape** | Arch: $2.42\,\text{s}$ → $0.71\text{–}1.04\,\text{s}$ → $2.62\,\text{s}$ | Symmetric arch: $2.21\,\text{s}$ → $0.67\text{–}0.83\,\text{s}$ → $2\,\text{s}$ |
+| **Pacing shape** | Arch: $2.42\,\text{s}$ → $0.71\text{–}1.04\,\text{s}$ → $2.62\,\text{s}$ | Symmetric arch: $2.21\,\text{s}$ → $0.67\text{–}1.21\,\text{s}$ → $2\,\text{s}$ |
 | **Wide $\to$ Tight pairs** | Only #1 $\to$ #2 | Two mirrored pairs (#1–#2, #6–#7) |
 | **Inserts & empty B-roll** | Boot insert, hand insert, empty sea | Boot insert, rain-glass wipe, empty twin headlands |
 | **Signal-red accent** | Whole outer rain parka | Tiny defocused dot behind cabin glass |
 | **Studio collar bleed** | All $3$ portrait layers inside red parka (#2, #7) | All $3$ portrait layers inside navy parka (#7; partial #2) |
 | **Audio** *(human-verified)* | Subtle piano/foghorn + coastal foley, no dialogue | Subtle music + coastal foley, no dialogue |
 
-: Side-by-side comparison of the two untouched $R_2$ seeds (Variant C, Robert). {#tbl-r2-compare tbl-colwidths="[24,38,38]"}
+: Side-by-side comparison of the two untouched $R_2$ seeds (portrait Variant C, Robert). {#tbl-r2-compare tbl-colwidths="[24,38,38]"}
 
 :::
 

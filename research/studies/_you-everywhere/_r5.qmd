@@ -9,7 +9,7 @@ Two distinct $L_3$ prompts run side by side — and it is worth flagging up fron
 - **$R_{5a}$ (Option A — Semantic aliases, no `[EMOTION]`):** Defines each outfit once inside `[AESTHETIC]` using short tokens (`WHITE-TRENCH`, `BLACK-SUIT`, `STRIPED-SHIRT`) that **deliberately omit** the canary details (diagonal crossbody strap, white collar/buttons, Y-back suspenders), then points to them inside flat `[SHOTLIST]` bullets with zero emotion words anywhere.
 - **$R_{5b}$ (Option B — Inline `Group —` scope, standalone `[EMOTION]`):** Moves each full outfit wording directly above its two-shot pair inside `[EXECUTION]`, and adds a single top-level `[EMOTION]` chain (`curious -> amused -> eager -> fascinated -> delighted stillness -> mischievous spark`) with **zero** per-shot `Expression:` cues inside the six bullets.
 
-Every action, camera move, lighting cue, location, sound cue, and hold marker stays word-for-word identical between the two prompts (@fig-r5-prompt).
+Each shot's core action, camera move, lighting cue, location, sound cue, and hold marker stay word-for-word identical between the two prompts (@fig-r5-prompt). What changes deliberately between arms is the wrapper and wardrobe binding: **`R5a`** defines short aliases inside `[AESTHETIC]`, uses `[SHOTLIST]`, and appends `, wearing <ALIAS>` to each bullet, whereas **`R5b`** expands inline garment prose inside `[CHARACTERS]`/`[AESTHETIC]`, switches to `[EXECUTION]` with `Group —` headers, and adds a standalone `[EMOTION]` chain.
 
 ::: {.study-outset}
 ::: {#fig-r5-prompt}
@@ -238,7 +238,7 @@ Non-color tradeoffs (**#4** optics & **#6** finale).
 :::
 
 1. **Spatial wording in #4 put Ruby *"inside the light"*:** Asking to film *"through curved glass rings of the lighthouse Fresnel prism"* literally places the camera **outside** the lens looking in — meaning **Ruby** stands inside the bright lamp housing itself. $R_{5b}$ obeyed that geometry literally, producing an awkward radial backlight bloom directly behind her head; $R_{5a}$ rescued readability by framing her cleanly *beside* the glass rings instead.
-2. **Positive `[EMOTION]` may soften contrast and wake up portrait color:** **Ruby**'s reference photo is warm, smiling, and framed by vivid copper-red hair. Asking $R_{5b}$ for `amused`, `fascinated`, `delighted stillness`, and `mischievous spark` coincided with both hair-chroma leak shots (**#2**, **#5**) and softer open-shade lighting against a **closed wooden plank door** in **#2**.
+2. **Positive `[EMOTION]` may soften contrast and wake up portrait color:** **Ruby**'s reference photo is warm, smiling, and framed by vivid copper-red hair. Asking $R_{5b}$ for `amused`, `fascinated`, `delighted stillness`, and `mischievous spark` coincided with both hair-chroma leak shots (**#2**, **#5**) and softer open-shade lighting against a closed wooden plank door in **#2** *(neither prompt specified wood or planks)*.
 3. **Everyday garment priors resist unusual wording — and Option A missed too:** *"Twin flat white round lapel buttons on the front"* fights how real tailored jackets look, explaining why neither run placed symmetrical buttons on the upper lapels. Meanwhile, $R_{5b}$'s deeper *"eager"* twist in **#3** merely exposed real front-edge buttons rather than painting onto her back — and $R_{5a}$ picked up its own blemishes in **#6** (a dark pole wiping across her face at $9.04\,\text{s}$, cleared by $9.20\,\text{s}$, plus omitting the tower edge that $R_{5b}$ nailed).
 
 ::: {.callout-note appearance="minimal"}
@@ -264,4 +264,4 @@ Unlike $R_{4a}$'s dark rain footage, stark high-contrast monochrome let **every 
 
 ##### Moving to $R_6$
 
-Because $R_5$ already tested a **spacious six-shot budget with unequal holds**, Triad C does not need to repeat that exact slot verbatim later — when we reach [Triad C](#sec-manual-triad-c), $R_7$ can be repurposed to test a sharper remaining variable (such as isolating `[EMOTION]` inside pure monochrome with local grayscale enforcement in `[CHARACTERS]`) while $R_8$ and $R_9$ push shot density toward the uniform metronome and starved ceiling. Next up, **$R_6$** closes Triad B with a dedicated **exact-prompt horizontal vs. vertical aspect pair ($16\text{:}9$ vs. $9\text{:}16$)** to isolate framing geometry cleanly.
+Because $R_5$ already tested a **spacious six-shot budget with unequal holds**, Triad C does not need to repeat that exact slot verbatim later — leaving $R_7$ free to explore a sharper pacing and format contrast while $R_8$ and $R_9$ push shot density toward the uniform metronome and starved ceiling. First, **$R_6$** closes Triad B with a dedicated **exact-prompt horizontal vs. vertical aspect pair ($16\text{:}9$ vs. $9\text{:}16$)** to isolate framing geometry cleanly.
