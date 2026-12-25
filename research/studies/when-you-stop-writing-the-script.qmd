@@ -43,7 +43,7 @@ include-in-header:
   <div><span class="study-meta-label">Platform</span><span class="study-meta-val">eachlabs.ai <em>(free credits)</em></span></div>
   <div><span class="study-meta-label">Video generator</span><span class="study-meta-val">HappyWan <em>(<code>TBD</code>)</em></span></div>
   <div><span class="study-meta-label">Evaluation</span><span class="study-meta-val">Gemini Helium + human review</span></div>
-  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Draft in progress · Rev 0.64</span></div>
+  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Draft in progress · Rev 0.65</span></div>
 </div>
 <p class="study-disclosure"><strong>Disclosure &amp; funding:</strong> All video generations in this study are run through <strong>eachlabs.ai</strong> using free credits provided courtesy of eachlabs.ai, on <strong>HappyWan</strong> (<span class="math inline">\(n = 1\)</span> per run, without rerolls or cherry-picking). I am not paid to conduct or publish this study. Every observation, opinion, and conclusion here is strictly my own and does not reflect the views of eachlabs.ai or any other company. This draft was co-written with <strong>Gemini Helium</strong>, which also assists with structured evaluation alongside my own human review. This is a non-normative observational study and does not alter the <strong>Auteur Script <code>v0.4.0</code></strong> specification.</p>
 ```
@@ -539,6 +539,7 @@ On $R_1$, both PySceneDetect (`detect-content` and `detect-adaptive`) and raw `f
 
 | Date | Revision | Summary |
 |---|---|---|
+| **2026-12-25** | **Rev 0.65** | Proofread **`_r7.qmd`**: added a preface immediately beneath `$R_7$` and brief opening paragraphs after every subsection heading, connected each figure and subsection with natural transitions, tightened minor wording, and dropped inner code backticks around spoken dialogue lines in prose. |
 | **2026-12-25** | **Rev 0.64** | Standardized every prompt-anatomy dissector (`R2`–`R7b`) to open consistently at item **`1 / N`** (`[INTENT]`) instead of mid-list spotlights (`ye-dissector.js` + all 10 `*-dissector.json` files). |
 | **2026-12-25** | **Rev 0.63** | Upgraded all **`wardrobeStudio`** inspector shots (`15/15`) and lightbox targets on **`mountR7Palette`** & **`mountR7AudioRuler`** to native **`854×480`** keyframes extracted directly from the unedited source MP4s (replacing the `240×134` thumbnail reuse on 7 shots and adding `r7a-s5-peak.jpg` / `r7b-s3-peak.jpg`). |
 | **2026-12-25** | **Rev 0.62** | Merged **`#fig-r7-wardrobe`** and **`#fig-r7-evidence`** into one unified **Interactive Wardrobe Inspector** (`mountR7WardrobeLedger` backed by `wardrobeStudio` in `r7-audit.json`): clip tabs (`R7a`/`R7b`), clickable Intended-vs-Actual per-shot timeline, SVG nested garment-layer diagrams (`1` vs. `2` vs. `3` layers), real proof frames (click-to-enlarge), verbatim original intent, jump-to-shot checklists, and 3 quick-jump act cards — full dark-theme parity. |
