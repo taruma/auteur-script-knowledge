@@ -29,7 +29,7 @@ Annotated $R_2$ prompt.
 </script>
 :::
 
-Because the same prompt was accidentally generated twice with **Robert** on the exact same settings, **both** unedited first-pass outputs are housed inside one compact comparison plate (@med-r2-card) rather than discarding either — defaulting to a **Compare** view (2-up sync and aligned $2\,\text{fps}$ strips) with **Seed A** and **Seed B** tabs opening each full shot rail. Treating both seeds together turns an unintentional duplicate into an early look at $L_1$ seed variance long before the formal $R_{10}$↔$R_{20}$ check.
+Because the same prompt was accidentally generated twice with **Robert** on the exact same settings, **both** unedited first-pass outputs are housed inside one compact comparison plate (@med-r2-card) rather than discarding either — defaulting to a **Compare** view (2-up sync and aligned $2\,\text{fps}$ strips) with **Seed A** and **Seed B** tabs opening each full shot rail. Treating both seeds together turns an unintentional duplicate into an early look at $L_1$ seed variance long before the formal $R_{10a}$↔$R_{10b}$ check.
 
 ::: {.study-outset .ye-run-figure}
 ::: {#med-r2-card}
