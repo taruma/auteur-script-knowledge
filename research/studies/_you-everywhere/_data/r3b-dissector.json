@@ -7,7 +7,7 @@
   "bridgeTargetLabel": "R3 (L₂)",
   "stillAbsentLabel": "Still absent at L₂",
   "revealLabel": "Reveal Var C",
-  "defaultItem": "wardrobe_pool",
+  "defaultItem": "intent",
   "emphasis": [
     "no on-screen text, subtitles, or watermarks",
     "Preserve exact face, hair, age, and natural build only",
@@ -23,9 +23,25 @@
       "title": "Enchanted night-dome premise",
       "why": "Establishes a fictional blue-hour glass conservatory glowing with amber lanterns and bioluminescent ferns — testing L₂ in low-light stylized color rather than daylight.",
       "vsR1": "Opposite lighting regime to both R2 (overcast day) and R3a (bright alpine sun).",
-      "bridge": { "status": "Kept", "auteur": "Prose creative brief holding tone, world, and reference bindings.", "target": "Kept as prose for tone and frame hygiene.", "note": "Closest match to canonical Auteur Script v0.4.0.", "docHref": "../../language/macro-blocks/intent.html", "docLabel": "Intent" },
-      "guess": { "text": "Blue-hour glow stays cohesive with zero text or watermarks." },
-      "outcomes": [{ "seed": "R3b (Var C)", "tag": "Realized", "tone": "is-good", "text": "Rich indigo-amber-cyan conservatory atmosphere across all 8 cuts; zero overlays." }],
+      "bridge": {
+        "status": "Kept",
+        "auteur": "Prose creative brief holding tone, world, and reference bindings.",
+        "target": "Kept as prose for tone and frame hygiene.",
+        "note": "Closest match to canonical Auteur Script v0.4.0.",
+        "docHref": "../../language/macro-blocks/intent.html",
+        "docLabel": "Intent"
+      },
+      "guess": {
+        "text": "Blue-hour glow stays cohesive with zero text or watermarks."
+      },
+      "outcomes": [
+        {
+          "seed": "R3b (Var C)",
+          "tag": "Realized",
+          "tone": "is-good",
+          "text": "Rich indigo-amber-cyan conservatory atmosphere across all 8 cuts; zero overlays."
+        }
+      ],
       "jumpTarget": "#med-r3-card",
       "jumpLabel": "↑ Media 3"
     },
@@ -35,9 +51,25 @@
       "title": "Generalized identity + explicit exclusion",
       "why": "Identical carry-over block to Var B: drops Rosa's hair-streak description and explicitly excludes every reference garment layer.",
       "vsR1": "Tests whether explicit exclusion holds equally well under dark warm-key lighting.",
-      "bridge": { "status": "Split out", "auteur": "Bindings live in [INTENT]; wardrobe in [AESTHETIC].", "target": "Dedicated identity + negative-exclusion pillar.", "note": "Prompt-engineering adaptation for image-to-video handoffs.", "docHref": "../../language/macro-blocks/intent.html", "docLabel": "Intent" },
-      "guess": { "text": "Zero navy tee bleed; low light could soften the yellow streak in wider frames." },
-      "outcomes": [{ "seed": "R3b (Var C)", "tag": "Clean win", "tone": "is-good", "text": "0% navy tee bleed; yellow front streak stayed locked across 4/4 non-macro Rosa shots (incl. #2 rear-3/4) and #7's 180° spin." }],
+      "bridge": {
+        "status": "Split out",
+        "auteur": "Bindings live in [INTENT]; wardrobe in [AESTHETIC].",
+        "target": "Dedicated identity + negative-exclusion pillar.",
+        "note": "Prompt-engineering adaptation for image-to-video handoffs.",
+        "docHref": "../../language/macro-blocks/intent.html",
+        "docLabel": "Intent"
+      },
+      "guess": {
+        "text": "Zero navy tee bleed; low light could soften the yellow streak in wider frames."
+      },
+      "outcomes": [
+        {
+          "seed": "R3b (Var C)",
+          "tag": "Clean win",
+          "tone": "is-good",
+          "text": "0% navy tee bleed; yellow front streak stayed locked across 4/4 non-macro Rosa shots (incl. #2 rear-3/4) and #7's 180° spin."
+        }
+      ],
       "jumpTarget": "#fig-r3-identity",
       "jumpLabel": "↓ Identity plate"
     },
@@ -47,9 +79,25 @@
       "title": "Quieter awe-to-happiness arc",
       "why": "Steers from hushed intrigue through wide-eyed disbelief to glowing happiness — softer and more intimate than Var B's exuberant alpine laugh.",
       "vsR1": "New at L₂, isolating whether subtle wonder transitions read on a neutral portrait.",
-      "bridge": { "status": "New pillar", "auteur": "Emotion evolves through [ACT] Sub-States.", "target": "Global -> emotional chain.", "note": "Borrowing Auteur's -> syntax at the block level.", "docHref": "../../language/macro-blocks/execution.html", "docLabel": "Execution" },
-      "guess": { "text": "Smooth gentle lift across close-ups, with risk of a breathy gasp leaking during 'disbelief'." },
-      "outcomes": [{ "seed": "R3b (Var C)", "tag": "Swapped", "tone": "is-note", "text": "All 4 active beats hit, yet Beats 2 & 3 swapped (#2 → #3 hand → #4 alcove → #7); final serene beat outsourced to #8 bokeh." }],
+      "bridge": {
+        "status": "New pillar",
+        "auteur": "Emotion evolves through [ACT] Sub-States.",
+        "target": "Global -> emotional chain.",
+        "note": "Borrowing Auteur's -> syntax at the block level.",
+        "docHref": "../../language/macro-blocks/execution.html",
+        "docLabel": "Execution"
+      },
+      "guess": {
+        "text": "Smooth gentle lift across close-ups, with risk of a breathy gasp leaking during 'disbelief'."
+      },
+      "outcomes": [
+        {
+          "seed": "R3b (Var C)",
+          "tag": "Swapped",
+          "tone": "is-note",
+          "text": "All 4 active beats hit, yet Beats 2 & 3 swapped (#2 → #3 hand → #4 alcove → #7); final serene beat outsourced to #8 bokeh."
+        }
+      ],
       "jumpTarget": "#fig-r3-emotion",
       "jumpLabel": "↓ Emotion audit"
     },
@@ -59,9 +107,25 @@
       "title": "Anamorphic glow + explicit sigh/gasp ban",
       "why": "Pairs velvety night bokeh and ethereal harp/cello with an explicit ban on dialogue, sighs, gasps, or voiceover — directly testing negative vocal compliance.",
       "vsR1": "Locks Shot Count to 8 and explicitly forbids sighs/gasps.",
-      "bridge": { "status": "Expanded", "auteur": "Sensory Label: value lookbook.", "target": "Adds Shot Count, Pacing, and Optional V.O.", "note": "Clean department separation ahead of pools.", "docHref": "../../language/macro-blocks/aesthetic.html", "docLabel": "Aesthetic" },
-      "guess": { "text": "Harp, cello, and droplets should land cleanly; awe expressions still risk triggering an involuntary sigh." },
-      "outcomes": [{ "seed": "R3b (Var C)", "tag": "Direct violation", "tone": "is-warn", "text": "Visuals & score landed cleanly, yet a soft 'haah' sigh/gasp leaked ~4.x s inside #4." }],
+      "bridge": {
+        "status": "Expanded",
+        "auteur": "Sensory Label: value lookbook.",
+        "target": "Adds Shot Count, Pacing, and Optional V.O.",
+        "note": "Clean department separation ahead of pools.",
+        "docHref": "../../language/macro-blocks/aesthetic.html",
+        "docLabel": "Aesthetic"
+      },
+      "guess": {
+        "text": "Harp, cello, and droplets should land cleanly; awe expressions still risk triggering an involuntary sigh."
+      },
+      "outcomes": [
+        {
+          "seed": "R3b (Var C)",
+          "tag": "Direct violation",
+          "tone": "is-warn",
+          "text": "Visuals & score landed cleanly, yet a soft 'haah' sigh/gasp leaked ~4.x s inside #4."
+        }
+      ],
       "jumpTarget": "#fig-r3-aesthetic",
       "jumpLabel": "↓ Aesthetic audit"
     },
@@ -71,9 +135,25 @@
       "title": "Detached five-zone conservatory menu",
       "why": "Separates five distinct architectural zones inside one glass dome so the generator chooses which zone fills each generic shot role.",
       "vsR1": "Promotes R2's inline World line into a 5-item pool to expose omissions clearly.",
-      "bridge": { "status": "Indirection", "auteur": "Locations bind directly to scenes/shots.", "target": "5-item detached menu.", "note": "Tests cross-referencing cost inside a single cohesive setting.", "docHref": "../../language/macro-blocks/execution.html", "docLabel": "Execution" },
-      "guess": { "text": "High risk of merging two visually similar spaces (walkway vs. canopy tunnel) and omitting one item." },
-      "outcomes": [{ "seed": "R3b (Var C)", "tag": "4/5 hit", "tone": "is-warn", "text": "Lush canopy tunnel omitted completely; #6 revisited the central dome hall from overhead." }],
+      "bridge": {
+        "status": "Indirection",
+        "auteur": "Locations bind directly to scenes/shots.",
+        "target": "5-item detached menu.",
+        "note": "Tests cross-referencing cost inside a single cohesive setting.",
+        "docHref": "../../language/macro-blocks/execution.html",
+        "docLabel": "Execution"
+      },
+      "guess": {
+        "text": "High risk of merging two visually similar spaces (walkway vs. canopy tunnel) and omitting one item."
+      },
+      "outcomes": [
+        {
+          "seed": "R3b (Var C)",
+          "tag": "4/5 hit",
+          "tone": "is-warn",
+          "text": "Lush canopy tunnel omitted completely; #6 revisited the central dome hall from overhead."
+        }
+      ],
       "jumpTarget": "#fig-r3-pools",
       "jumpLabel": "↓ Pool matrix"
     },
@@ -83,9 +163,25 @@
       "title": "Four-outfit menu (warm-vs-cool contrast)",
       "why": "Supplies four distinct fabrics and colors (satin bomber, corduroy overshirt, ribbed mock-neck, airy trench) with zero navy tees.",
       "vsR1": "Same L₂ structure as Var B, testing fine texture fidelity (satin/silk vs. ribbed knit).",
-      "bridge": { "status": "Indirection", "auteur": "Wardrobe locks in [AESTHETIC] or per shot.", "target": "4-item pool without shot assignments.", "note": "Exposes cross-pool texture bleed.", "docHref": "../../language/macro-blocks/aesthetic.html", "docLabel": "Aesthetic" },
-      "guess": { "text": "Similar warm hues across outfits (#1 peach silk vs. #3 apricot ribbed knit) are prime targets for cross-pool blending." },
-      "outcomes": [{ "seed": "R3b (Var C)", "tag": "Blended in #4", "tone": "is-warn", "text": "0% navy bleed, but #4 swapped peach silk camisole for W3's ribbed peach knit + matte collared jacket; cream pants recurred across #2/#5/#7." }],
+      "bridge": {
+        "status": "Indirection",
+        "auteur": "Wardrobe locks in [AESTHETIC] or per shot.",
+        "target": "4-item pool without shot assignments.",
+        "note": "Exposes cross-pool texture bleed.",
+        "docHref": "../../language/macro-blocks/aesthetic.html",
+        "docLabel": "Aesthetic"
+      },
+      "guess": {
+        "text": "Similar warm hues across outfits (#1 peach silk vs. #3 apricot ribbed knit) are prime targets for cross-pool blending."
+      },
+      "outcomes": [
+        {
+          "seed": "R3b (Var C)",
+          "tag": "Blended in #4",
+          "tone": "is-warn",
+          "text": "0% navy bleed, but #4 swapped peach silk camisole for W3's ribbed peach knit + matte collared jacket; cream pants recurred across #2/#5/#7."
+        }
+      ],
       "jumpTarget": "#fig-r3-identity",
       "jumpLabel": "↓ Identity plate"
     },
@@ -95,9 +191,25 @@
       "title": "Eight abstract shot-role bullets",
       "why": "Same 8-slot choreography as Var B adapted to nocturnal light, tactile pollen/fern wonder, and a slow glowing release.",
       "vsR1": "Structured unnumbered bullets replacing R2's prose paragraph, still without 1-to-1 bindings.",
-      "bridge": { "status": "Partial step", "auteur": "Concrete Macro-State lines with -> Sub-States.", "target": "Abstract shot-role slots.", "note": "Leaves Subject omitted from Establish, Scale Shift, and Close.", "docHref": "../../language/macro-blocks/execution.html", "docLabel": "Execution" },
-      "guess": { "text": "Exact 8-role order should hold cleanly while pushing nearly half of the runtime into empty atmospheric plates." },
-      "outcomes": [{ "seed": "R3b (Var C)", "tag": "8/8 order", "tone": "is-good", "text": "Exact 8/8 order and zero consecutive Wide → Tight pairs — 45% empty B-roll (#1, #6, #8)." }],
+      "bridge": {
+        "status": "Partial step",
+        "auteur": "Concrete Macro-State lines with -> Sub-States.",
+        "target": "Abstract shot-role slots.",
+        "note": "Leaves Subject omitted from Establish, Scale Shift, and Close.",
+        "docHref": "../../language/macro-blocks/execution.html",
+        "docLabel": "Execution"
+      },
+      "guess": {
+        "text": "Exact 8-role order should hold cleanly while pushing nearly half of the runtime into empty atmospheric plates."
+      },
+      "outcomes": [
+        {
+          "seed": "R3b (Var C)",
+          "tag": "8/8 order",
+          "tone": "is-good",
+          "text": "Exact 8/8 order and zero consecutive Wide → Tight pairs — 45% empty B-roll (#1, #6, #8)."
+        }
+      ],
       "jumpTarget": "#fig-r3-framing",
       "jumpLabel": "↓ Framing plate"
     }
@@ -111,8 +223,17 @@
       "match": "zero dialogue, sighs, gasps, or voiceover",
       "why": "Explicitly forbids sighs and gasps — unlike Var B, nothing in [EXECUTION] requests vocal sound.",
       "vsR1": "Direct test of negative audio control against awe-driven facial acting.",
-      "guess": { "text": "Wide-eyed wonder close-ups still frequently coax a subtle breath sound from audio synthesis." },
-      "outcomes": [{ "seed": "R3b (Var C)", "tag": "'Haah' leak", "tone": "is-warn", "text": "Human-verified soft 'haah' sigh/gasp ~4.x s as Rosa's lips parted in #4." }],
+      "guess": {
+        "text": "Wide-eyed wonder close-ups still frequently coax a subtle breath sound from audio synthesis."
+      },
+      "outcomes": [
+        {
+          "seed": "R3b (Var C)",
+          "tag": "'Haah' leak",
+          "tone": "is-warn",
+          "text": "Human-verified soft 'haah' sigh/gasp ~4.x s as Rosa's lips parted in #4."
+        }
+      ],
       "jumpTarget": "#fig-r3-aesthetic",
       "jumpLabel": "↓ Aesthetic audit"
     },
@@ -124,8 +245,17 @@
       "match": "Lush canopy tunnel lined with softly shimmering emerald and cyan ferns",
       "why": "Shares emerald/cyan fern phrasing with the dome hall — testing whether pool indirection drops overlapping entries.",
       "vsR1": "Directly exposes dropped-item cost under detached pools.",
-      "guess": { "text": "Easy candidate to collapse into the main conservatory hall or macro fern insert." },
-      "outcomes": [{ "seed": "R3b (Var C)", "tag": "Omitted", "tone": "is-warn", "text": "No distinct canopy tunnel appeared; #6 reused the central atrium from above." }],
+      "guess": {
+        "text": "Easy candidate to collapse into the main conservatory hall or macro fern insert."
+      },
+      "outcomes": [
+        {
+          "seed": "R3b (Var C)",
+          "tag": "Omitted",
+          "tone": "is-warn",
+          "text": "No distinct canopy tunnel appeared; #6 reused the central atrium from above."
+        }
+      ],
       "jumpTarget": "#fig-r3-pools",
       "jumpLabel": "↓ Pool matrix"
     },
@@ -137,8 +267,17 @@
       "match": "Crisp cream satin bomber jacket over a warm peach silk camisole",
       "why": "Shares warm peach/apricot tones with Wardrobe #3 — prime test of cross-pool garment bleed.",
       "vsR1": "Isolates lateral leakage once portrait bleed hits zero.",
-      "guess": { "text": "Likely to borrow ribbed knit texture from Wardrobe #3." },
-      "outcomes": [{ "seed": "R3b (Var C)", "tag": "Blended", "tone": "is-warn", "text": "Rendered as matte cream collared jacket over ribbed peach/apricot knit from W3 (#4)." }],
+      "guess": {
+        "text": "Likely to borrow ribbed knit texture from Wardrobe #3."
+      },
+      "outcomes": [
+        {
+          "seed": "R3b (Var C)",
+          "tag": "Blended",
+          "tone": "is-warn",
+          "text": "Rendered as matte cream collared jacket over ribbed peach/apricot knit from W3 (#4)."
+        }
+      ],
       "jumpTarget": "#fig-r3-identity",
       "jumpLabel": "↓ Identity plate"
     },
@@ -150,8 +289,17 @@
       "match": "fingertips touching a dewy glowing leaf",
       "why": "Gives a physical gesture without prescribing the exact light reaction, leaving room for generative craft.",
       "vsR1": "Tests what happens when abstract slots keep sensory cues open.",
-      "guess": { "text": "Clean macro insert with subtle ambient shimmer." },
-      "outcomes": [{ "seed": "R3b (Var C)", "tag": "Helpful add", "tone": "is-good", "text": "Cyan bioluminescence bloomed directly outward from fingertip contact (#3)." }],
+      "guess": {
+        "text": "Clean macro insert with subtle ambient shimmer."
+      },
+      "outcomes": [
+        {
+          "seed": "R3b (Var C)",
+          "tag": "Helpful add",
+          "tone": "is-good",
+          "text": "Cyan bioluminescence bloomed directly outward from fingertip contact (#3)."
+        }
+      ],
       "jumpTarget": "#fig-r3-framing",
       "jumpLabel": "↓ Framing plate"
     }

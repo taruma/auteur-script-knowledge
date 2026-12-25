@@ -7,7 +7,7 @@
   "bridgeTargetLabel": "R5a (L₃ · Alias)",
   "stillAbsentLabel": "Still absent at R5a",
   "revealLabel": "Reveal Opt A",
-  "defaultItem": "aesthetic",
+  "defaultItem": "intent",
   "emphasis": [
     "-> WHITE-TRENCH",
     "-> BLACK-SUIT",
@@ -27,9 +27,25 @@
       "title": "Stark B&W montage frame",
       "why": "Establishes pure silver-gelatin monochrome, desert lighthouse setting, and unobstructed sightlines without naming Ruby's hair or sweater.",
       "vsR1": "Replaces R4's urban rain-night or outdoor journey with pure grayscale contrast where color cannot separate outfits.",
-      "bridge": { "status": "Kept", "auteur": "Prose creative brief holding world and global boundaries.", "target": "Kept crisp and purely affirmative (zero 'no red' or 'no sweater' bans).", "note": "Relies on positive boundaries rather than complement exclusions.", "docHref": "../../language/macro-blocks/intent.html", "docLabel": "Intent" },
-      "guess": { "text": "Pure monochrome framing and clear silhouettes should keep every shot uncluttered." },
-      "outcomes": [{ "seed": "R5a (Opt A)", "tag": "Realized (pole #6)", "tone": "is-note", "text": "Zero color leak across 241 frames — only #6's foreground pole wipe (9.04–9.20s) broke clean sightlines." }],
+      "bridge": {
+        "status": "Kept",
+        "auteur": "Prose creative brief holding world and global boundaries.",
+        "target": "Kept crisp and purely affirmative (zero 'no red' or 'no sweater' bans).",
+        "note": "Relies on positive boundaries rather than complement exclusions.",
+        "docHref": "../../language/macro-blocks/intent.html",
+        "docLabel": "Intent"
+      },
+      "guess": {
+        "text": "Pure monochrome framing and clear silhouettes should keep every shot uncluttered."
+      },
+      "outcomes": [
+        {
+          "seed": "R5a (Opt A)",
+          "tag": "Realized (pole #6)",
+          "tone": "is-note",
+          "text": "Zero color leak across 241 frames — only #6's foreground pole wipe (9.04–9.20s) broke clean sightlines."
+        }
+      ],
       "jumpTarget": "#fig-r5-chroma",
       "jumpLabel": "↓ Chroma mask"
     },
@@ -39,9 +55,25 @@
       "title": "Alias pointer (no sweater ban)",
       "why": "Names Ruby's real facial traits ('choppy bob with micro-bangs, freckles') while directing the generator to pull garments strictly from Wardrobe aliases below.",
       "vsR1": "Drops R4a's negative hoodie ban completely — tests affirmative garment replacement with a mustard knit portrait.",
-      "bridge": { "status": "Pointed", "auteur": "Identity anchors live in [INTENT] / character sheets.", "target": "Adds 'defined in Wardrobe below' so alias lookup is explicit.", "note": "Only 1-phrase difference vs. R5b ('grouped in each wardrobe section below').", "docHref": "../../language/macro-blocks/intent.html", "docLabel": "Intent" },
-      "guess": { "text": "Affirmative replacement should stop Ruby's chunky mustard knit sweater from leaking." },
-      "outcomes": [{ "seed": "R5a (Opt A)", "tag": "0/6 bleed", "tone": "is-good", "text": "Zero knit sweater bleed and zero ginger hair color leak across all 6 cuts." }],
+      "bridge": {
+        "status": "Pointed",
+        "auteur": "Identity anchors live in [INTENT] / character sheets.",
+        "target": "Adds 'defined in Wardrobe below' so alias lookup is explicit.",
+        "note": "Only 1-phrase difference vs. R5b ('grouped in each wardrobe section below').",
+        "docHref": "../../language/macro-blocks/intent.html",
+        "docLabel": "Intent"
+      },
+      "guess": {
+        "text": "Affirmative replacement should stop Ruby's chunky mustard knit sweater from leaking."
+      },
+      "outcomes": [
+        {
+          "seed": "R5a (Opt A)",
+          "tag": "0/6 bleed",
+          "tone": "is-good",
+          "text": "Zero knit sweater bleed and zero ginger hair color leak across all 6 cuts."
+        }
+      ],
       "jumpTarget": "#fig-r5-canary",
       "jumpLabel": "↓ Canary proof"
     },
@@ -51,9 +83,25 @@
       "title": "Lookbook + Wardrobe aliases",
       "why": "Core R5a innovation: defines 3 non-knit outfits once with hidden canary details omitted from the alias strings (-> WHITE-TRENCH, -> BLACK-SUIT, -> STRIPED-SHIRT), directly mirroring Auteur Script token mapping.",
       "vsR1": "R4 repeated full outfit prose inside every bullet; R5a defines each outfit once and assigns a short pointer token.",
-      "bridge": { "status": "Token map", "auteur": "Exact native syntax: Label: description -> TOKEN inside [AESTHETIC].", "target": "Tests whether a video generator actually dereferences semantic alias definitions.", "note": "Canary details prove true lookup vs. guessing from the alias word alone.", "docHref": "../../craft/workflows/token-mapping.html", "docLabel": "Token mapping" },
-      "guess": { "text": "If lookup works, popped collar, glossy crossbody strap, oversized white collar/buttons, and Y-back suspenders must appear even though none are in the alias names." },
-      "outcomes": [{ "seed": "R5a (Opt A)", "tag": "3/3 hit (btn drift)", "tone": "is-good", "text": "All 3 hidden outfits resolved — including textbook rear Y-back suspenders in #5 (6.05s); only #4 button count/placement drifted." }],
+      "bridge": {
+        "status": "Token map",
+        "auteur": "Exact native syntax: Label: description -> TOKEN inside [AESTHETIC].",
+        "target": "Tests whether a video generator actually dereferences semantic alias definitions.",
+        "note": "Canary details prove true lookup vs. guessing from the alias word alone.",
+        "docHref": "../../craft/workflows/token-mapping.html",
+        "docLabel": "Token mapping"
+      },
+      "guess": {
+        "text": "If lookup works, popped collar, glossy crossbody strap, oversized white collar/buttons, and Y-back suspenders must appear even though none are in the alias names."
+      },
+      "outcomes": [
+        {
+          "seed": "R5a (Opt A)",
+          "tag": "3/3 hit (btn drift)",
+          "tone": "is-good",
+          "text": "All 3 hidden outfits resolved — including textbook rear Y-back suspenders in #5 (6.05s); only #4 button count/placement drifted."
+        }
+      ],
       "jumpTarget": "#fig-r5-canary",
       "jumpLabel": "↓ Canary proof"
     },
@@ -63,9 +111,25 @@
       "title": "6 shots + unequal holds (no emotion)",
       "why": "Places three stress tests (#1 extreme wide, #3 rear-view button trap, #4 Fresnel refraction) and two asymmetric holds (#2 = 1.5s, #5 = 3.0s) with ZERO Expression: words or [EMOTION] block.",
       "vsR1": "Shrinks from 8 shots + equal 2s/2s holds (R4) to 6 shots + unequal 1.5s/3.0s holds, removing all emotion text to serve as the neutral baseline.",
-      "bridge": { "status": "Baseline", "auteur": "Concise concrete lines using alias tokens inside [EXECUTION].", "target": "Establishes the deadpan/unprompted emotional baseline against R5b's standalone [EMOTION].", "note": "Identical action, camera, lighting, and foley text as R5b.", "docHref": "../../language/macro-blocks/execution.html", "docLabel": "Execution" },
-      "guess": { "text": "Holds should hit 1.5s and 3.0s (2:1); rear #3 stays button-free; expressions default calm/neutral." },
-      "outcomes": [{ "seed": "R5a (Opt A)", "tag": "Exact 2:1 holds", "tone": "is-good", "text": "Hit 1.50s / 3.00s (2.00×), passed #3 rear trap cleanly, and kept uniformly cool/neutral expressions." }],
+      "bridge": {
+        "status": "Baseline",
+        "auteur": "Concise concrete lines using alias tokens inside [EXECUTION].",
+        "target": "Establishes the deadpan/unprompted emotional baseline against R5b's standalone [EMOTION].",
+        "note": "Identical action, camera, lighting, and foley text as R5b.",
+        "docHref": "../../language/macro-blocks/execution.html",
+        "docLabel": "Execution"
+      },
+      "guess": {
+        "text": "Holds should hit 1.5s and 3.0s (2:1); rear #3 stays button-free; expressions default calm/neutral."
+      },
+      "outcomes": [
+        {
+          "seed": "R5a (Opt A)",
+          "tag": "Exact 2:1 holds",
+          "tone": "is-good",
+          "text": "Hit 1.50s / 3.00s (2.00×), passed #3 rear trap cleanly, and kept uniformly cool/neutral expressions."
+        }
+      ],
       "jumpTarget": "#fig-r5-hold-energy",
       "jumpLabel": "↓ Hold & motion"
     }

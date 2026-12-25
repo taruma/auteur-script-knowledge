@@ -3,7 +3,7 @@
   "idLabel": "R2",
   "levelLabel": "L1 · Pillar Brief",
   "title": "Verbatim Prompt Anatomy",
-  "defaultItem": "shot_count",
+  "defaultItem": "intent",
   "emphasis": [
     "no on-screen text, subtitles, or watermarks",
     "exact face, curly salt-and-pepper hair, trimmed beard, age, build, and tortoiseshell glasses",
@@ -35,8 +35,18 @@
         "text": "Framing stays moody and clean (zero text or logos), though a single short header still relies on the generator to invent specific fjord geography."
       },
       "outcomes": [
-        { "seed": "R2a (Seed A)", "tag": "Realized", "tone": "is-good", "text": "Consistent austere fjord atmosphere across all 8 cuts; zero text, subtitles, or watermarks." },
-        { "seed": "R2b (Seed B)", "tag": "Realized", "tone": "is-good", "text": "Matching stark coastal tone and twin-headland horizon with zero overlays." }
+        {
+          "seed": "R2a (Seed A)",
+          "tag": "Realized",
+          "tone": "is-good",
+          "text": "Consistent austere fjord atmosphere across all 8 cuts; zero text, subtitles, or watermarks."
+        },
+        {
+          "seed": "R2b (Seed B)",
+          "tag": "Realized",
+          "tone": "is-good",
+          "text": "Matching stark coastal tone and twin-headland horizon with zero overlays."
+        }
       ],
       "jumpTarget": "#med-r2-card",
       "jumpLabel": "↑ Media 2"
@@ -59,8 +69,18 @@
         "text": "Glasses and facial structure should lock reliably; replacing layered studio clothing with equally heavy cold-weather layers carries higher bleed risk than R1's summer sundresses."
       },
       "outcomes": [
-        { "seed": "R2a (Seed A)", "tag": "Literal compliance", "tone": "is-warn", "text": "Face and tortoiseshell double-bridge glasses locked sharply; outer red parka swapped while all 3 unexcluded inner collar layers stayed stacked (#2, #7)." },
-        { "seed": "R2b (Seed B)", "tag": "Literal compliance", "tone": "is-warn", "text": "Exact same face/glasses lock — and exact same unexcluded 3-layer collar stack stayed inside the navy parka (#7)." }
+        {
+          "seed": "R2a (Seed A)",
+          "tag": "Literal compliance",
+          "tone": "is-warn",
+          "text": "Face and tortoiseshell double-bridge glasses locked sharply; outer red parka swapped while all 3 unexcluded inner collar layers stayed stacked (#2, #7)."
+        },
+        {
+          "seed": "R2b (Seed B)",
+          "tag": "Literal compliance",
+          "tone": "is-warn",
+          "text": "Exact same face/glasses lock — and exact same unexcluded 3-layer collar stack stayed inside the navy parka (#7)."
+        }
       ],
       "jumpTarget": "#fig-r2-bleed",
       "jumpLabel": "↓ Collar bleed"
@@ -83,8 +103,18 @@
         "text": "Explicit Framing and Pacing lines should unlock negative space, inserts, and uneven durations — even without specifying timestamps."
       },
       "outcomes": [
-        { "seed": "R2a (Seed A)", "tag": "Realized", "tone": "is-good", "text": "Delivered 2 holds, 2 inserts (#4 rail reads spatially ambiguous with no deck floor), 1 empty horizon close, and piano + foghorn drone." },
-        { "seed": "R2b (Seed B)", "tag": "Realized", "tone": "is-good", "text": "Delivered 2 holds, 1 boot insert, rain-glass shot, and empty twin-headland close; cafe window shifted to ferry glass." }
+        {
+          "seed": "R2a (Seed A)",
+          "tag": "Realized",
+          "tone": "is-good",
+          "text": "Delivered 2 holds, 2 inserts (#4 rail reads spatially ambiguous with no deck floor), 1 empty horizon close, and piano + foghorn drone."
+        },
+        {
+          "seed": "R2b (Seed B)",
+          "tag": "Realized",
+          "tone": "is-good",
+          "text": "Delivered 2 holds, 1 boot insert, rain-glass shot, and empty twin-headland close; cafe window shifted to ferry glass."
+        }
       ],
       "jumpTarget": "#fig-r2-grid",
       "jumpLabel": "↓ Timeline"
@@ -107,8 +137,18 @@
         "text": "The three-act curve should shape the opening and closing holds cleanly; prose anti-repetition rules may hold inconsistently across seeds."
       },
       "outcomes": [
-        { "seed": "R2a (Seed A)", "tag": "Realized", "tone": "is-good", "text": "Clear opening hold → tactile middle → lingering empty sea exhale; only one Wide → Tight pair (#1→#2)." },
-        { "seed": "R2b (Seed B)", "tag": "Partial", "tone": "is-note", "text": "Clean arch bookends, yet reverted to two mirrored Wide → Tight right-profile pairs (#1–#2 and #6–#7)." }
+        {
+          "seed": "R2a (Seed A)",
+          "tag": "Realized",
+          "tone": "is-good",
+          "text": "Clear opening hold → tactile middle → lingering empty sea exhale; only one Wide → Tight pair (#1→#2)."
+        },
+        {
+          "seed": "R2b (Seed B)",
+          "tag": "Partial",
+          "tone": "is-note",
+          "text": "Clean arch bookends, yet reverted to two mirrored Wide → Tight right-profile pairs (#1–#2 and #6–#7)."
+        }
       ],
       "jumpTarget": "#fig-r2-grid",
       "jumpLabel": "↓ Timeline"
@@ -127,8 +167,18 @@
         "text": "Outer coat will swap easily, but inner neckline layers (collar/knit/shirt) are likely to leak where cold-weather layering mirrors the studio photo."
       },
       "outcomes": [
-        { "seed": "R2a (Seed A)", "tag": "Literal compliance", "tone": "is-warn", "text": "Swapped outer shell to a red parka — unexcluded inner portrait layers stayed stacked inside the collar (#2, #7). Pants shifted to olive in #6." },
-        { "seed": "R2b (Seed B)", "tag": "Literal compliance", "tone": "is-warn", "text": "Swapped outer shell to navy — same tan/olive edge, navy knit, and charcoal shirt stayed inside (#7; partial #2). Complete refresh was never stated explicitly." }
+        {
+          "seed": "R2a (Seed A)",
+          "tag": "Literal compliance",
+          "tone": "is-warn",
+          "text": "Swapped outer shell to a red parka — unexcluded inner portrait layers stayed stacked inside the collar (#2, #7). Pants shifted to olive in #6."
+        },
+        {
+          "seed": "R2b (Seed B)",
+          "tag": "Literal compliance",
+          "tone": "is-warn",
+          "text": "Swapped outer shell to navy — same tan/olive edge, navy knit, and charcoal shirt stayed inside (#7; partial #2). Complete refresh was never stated explicitly."
+        }
       ],
       "jumpTarget": "#fig-r2-bleed",
       "jumpLabel": "↓ Collar bleed"
@@ -145,8 +195,18 @@
         "text": "An unassigned accent color could either anchor onto the hero prop/wardrobe or shrink into incidental harbor background details."
       },
       "outcomes": [
-        { "seed": "R2a (Seed A)", "tag": "Wardrobe hero", "tone": "is-good", "text": "Painted the entire waterproof rain parka signal red — anchoring Robert starkly against thick white fog." },
-        { "seed": "R2b (Seed B)", "tag": "Omitted / tiny", "tone": "is-note", "text": "Kept parka dark navy; signal red shrank to a tiny defocused indicator dot behind cabin glass (#4–#5)." }
+        {
+          "seed": "R2a (Seed A)",
+          "tag": "Wardrobe hero",
+          "tone": "is-good",
+          "text": "Painted the entire waterproof rain parka signal red — anchoring Robert starkly against thick white fog."
+        },
+        {
+          "seed": "R2b (Seed B)",
+          "tag": "Omitted / tiny",
+          "tone": "is-note",
+          "text": "Kept parka dark navy; signal red shrank to a tiny defocused indicator dot behind cabin glass (#4–#5)."
+        }
       ],
       "jumpTarget": "#fig-r2-craft",
       "jumpLabel": "↓ Craft plate"
@@ -160,20 +220,41 @@
       "why": "Rather than pinning an exact integer like R1's 10, this gives the generator a small band (7, 8, or 9). Watching which number wins reveals whether an open range defaults to the safest floor, the balanced midpoint, or the densest ceiling.",
       "vsR1": "R1 locked Shot Count implicitly at 10 (even 10s ÷ 10 = 1s). A 7–9 range invites slightly longer cuts and tests range bias.",
       "rangeDial": {
-        "values": [7, 8, 9],
-        "caps": ["Floor", "Middle", "Ceiling"],
+        "values": [
+          7,
+          8,
+          9
+        ],
+        "caps": [
+          "Floor",
+          "Middle",
+          "Ceiling"
+        ],
         "guessLabel": "Open range — which count does the generator pick?",
         "revealedLabel": "Both untouched seeds hit dead-center (8)",
         "hits": {
-          "8": ["R2a", "R2b"]
+          "8": [
+            "R2a",
+            "R2b"
+          ]
         }
       },
       "guess": {
         "text": "Either the conservative floor (7) to protect holds, or the balanced middle (8) as a default compromise. Note: two seeds only start a pattern — not yet a rule."
       },
       "outcomes": [
-        { "seed": "R2a (Seed A)", "tag": "Midpoint (8)", "tone": "is-good", "text": "Landed cleanly on 8 shots (7 hard cuts) — right between 7 and 9." },
-        { "seed": "R2b (Seed B)", "tag": "Midpoint (8)", "tone": "is-good", "text": "Independently landed on 8 shots as well — leaving 2s+ bookend holds around a brisk middle." }
+        {
+          "seed": "R2a (Seed A)",
+          "tag": "Midpoint (8)",
+          "tone": "is-good",
+          "text": "Landed cleanly on 8 shots (7 hard cuts) — right between 7 and 9."
+        },
+        {
+          "seed": "R2b (Seed B)",
+          "tag": "Midpoint (8)",
+          "tone": "is-good",
+          "text": "Independently landed on 8 shots as well — leaving 2s+ bookend holds around a brisk middle."
+        }
       ],
       "jumpTarget": "#fig-r2-grid",
       "jumpLabel": "↓ Timeline"
@@ -190,8 +271,18 @@
         "text": "Should break the strict 1s grid, pulling longer holds toward the opening and closing edges with shorter cuts clustered in between."
       },
       "outcomes": [
-        { "seed": "R2a (Seed A)", "tag": "Realized", "tone": "is-good", "text": "2.42s opening hold → six brisk cuts (0.71–1.04s) → 2.62s empty sea close." },
-        { "seed": "R2b (Seed B)", "tag": "Realized", "tone": "is-good", "text": "2.21s opening hold → rapid middle dipping to 0.67s → 2s empty twin-headland close." }
+        {
+          "seed": "R2a (Seed A)",
+          "tag": "Realized",
+          "tone": "is-good",
+          "text": "2.42s opening hold → six brisk cuts (0.71–1.04s) → 2.62s empty sea close."
+        },
+        {
+          "seed": "R2b (Seed B)",
+          "tag": "Realized",
+          "tone": "is-good",
+          "text": "2.21s opening hold → rapid middle dipping to 0.67s → 2s empty twin-headland close."
+        }
       ],
       "jumpTarget": "#fig-r2-grid",
       "jumpLabel": "↓ Timeline"
@@ -208,8 +299,18 @@
         "text": "Zero spoken words or narration; ambient coastal foley and sparse piano should carry every cut cleanly."
       },
       "outcomes": [
-        { "seed": "R2a (Seed A)", "tag": "Realized", "tone": "is-good", "text": "Human-verified: subtle piano, surf, gulls, boot splash, and low foghorn drone at #8. Zero dialogue." },
-        { "seed": "R2b (Seed B)", "tag": "Realized", "tone": "is-good", "text": "Human-verified: subtle ambient music bed and quiet coastal foley. Zero dialogue." }
+        {
+          "seed": "R2a (Seed A)",
+          "tag": "Realized",
+          "tone": "is-good",
+          "text": "Human-verified: subtle piano, surf, gulls, boot splash, and low foghorn drone at #8. Zero dialogue."
+        },
+        {
+          "seed": "R2b (Seed B)",
+          "tag": "Realized",
+          "tone": "is-good",
+          "text": "Human-verified: subtle ambient music bed and quiet coastal foley. Zero dialogue."
+        }
       ],
       "jumpTarget": "#med-r2-card",
       "jumpLabel": "↑ Media 2"
@@ -226,8 +327,18 @@
         "text": "Likely weakens the habit rather than eliminating it cleanly: negative instructions in prose can still wobble from seed to seed."
       },
       "outcomes": [
-        { "seed": "R2a (Seed A)", "tag": "Mostly broken", "tone": "is-good", "text": "Only #1→#2 forms a Wide → Tight pair; the middle alternates inserts, cabin glass, and shore walk." },
-        { "seed": "R2b (Seed B)", "tag": "Partial return", "tone": "is-note", "text": "Bookended the brisk middle with two mirrored WS → CU right-profile pairs (#1–#2, #6–#7)." }
+        {
+          "seed": "R2a (Seed A)",
+          "tag": "Mostly broken",
+          "tone": "is-good",
+          "text": "Only #1→#2 forms a Wide → Tight pair; the middle alternates inserts, cabin glass, and shore walk."
+        },
+        {
+          "seed": "R2b (Seed B)",
+          "tag": "Partial return",
+          "tone": "is-note",
+          "text": "Bookended the brisk middle with two mirrored WS → CU right-profile pairs (#1–#2, #6–#7)."
+        }
       ],
       "jumpTarget": "#fig-r2-grid",
       "jumpLabel": "↓ Timeline"

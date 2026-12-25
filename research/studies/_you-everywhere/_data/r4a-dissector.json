@@ -7,7 +7,7 @@
   "bridgeTargetLabel": "R4a (L₃)",
   "stillAbsentLabel": "Still absent at L₃",
   "revealLabel": "Reveal Opt A",
-  "defaultItem": "characters",
+  "defaultItem": "intent",
   "emphasis": [
     "never empty scenery",
     "do not keep, layer, or show any hoodie, hood, drawstrings, or blue clothing",
@@ -23,9 +23,25 @@
       "title": "100% subject mandate + night-to-dawn frame",
       "why": "Locks the thriller urban escape, guarantees Subject appears in every cut (eliminating R3's 45–46% empty scenery), and explicitly bans readable neon signage alongside letterboxes and watermarks.",
       "vsR1": "R3 left Subject out of three generic role slots; R4a makes active Subject presence non-negotiable across all eight shots.",
-      "bridge": { "status": "Kept", "auteur": "Prose creative brief holding tone, world, and global boundaries.", "target": "Kept as prose with explicit 100% subject presence and text-free framing.", "note": "Directly closes the empty-frame gap surfaced in Triad A.", "docHref": "../../language/macro-blocks/intent.html", "docLabel": "Intent" },
-      "guess": { "text": "All 8 cuts should feature Evan continuously with zero readable neon text or watermarks." },
-      "outcomes": [{ "seed": "R4a (Opt A)", "tag": "Realized", "tone": "is-good", "text": "100% subject occupancy (241/241 frames), zero empty B-roll, zero signage, zero letterboxes." }],
+      "bridge": {
+        "status": "Kept",
+        "auteur": "Prose creative brief holding tone, world, and global boundaries.",
+        "target": "Kept as prose with explicit 100% subject presence and text-free framing.",
+        "note": "Directly closes the empty-frame gap surfaced in Triad A.",
+        "docHref": "../../language/macro-blocks/intent.html",
+        "docLabel": "Intent"
+      },
+      "guess": {
+        "text": "All 8 cuts should feature Evan continuously with zero readable neon text or watermarks."
+      },
+      "outcomes": [
+        {
+          "seed": "R4a (Opt A)",
+          "tag": "Realized",
+          "tone": "is-good",
+          "text": "100% subject occupancy (241/241 frames), zero empty B-roll, zero signage, zero letterboxes."
+        }
+      ],
       "jumpTarget": "#fig-r4-presence",
       "jumpLabel": "↓ Presence bar"
     },
@@ -35,9 +51,25 @@
       "title": "Generalized identity + explicit negative ban",
       "why": "Tests the strict negative-exclusion rule carried forward from R3 — explicitly naming and banning 'hoodie, hood, drawstrings, or blue clothing' while staying blind to Evan's face traits.",
       "vsR1": "Extends R3's generic ban with concrete words matching Evan's dusty slate-blue hoodie (note: Evan's actual portrait has no visible drawstrings).",
-      "bridge": { "status": "Split out", "auteur": "No standalone [CHARACTERS] block; identity bindings live inside [INTENT].", "target": "Dedicated image-to-video identity and wardrobe-exclusion pillar.", "note": "Tests whether naming forbidden garments suppresses or primes them.", "docHref": "../../language/macro-blocks/intent.html", "docLabel": "Intent" },
-      "guess": { "text": "Explicitly banning hoodie and blue clothing should yield 0% reference bleed across every shot." },
-      "outcomes": [{ "seed": "R4a (Opt A)", "tag": "Bleed leaked", "tone": "is-warn", "text": "Shot #6 leaked a dusty slate-blue hood/collar patch (6.50–6.75s), and #3 added a crimson hood with collar cord stoppers." }],
+      "bridge": {
+        "status": "Split out",
+        "auteur": "No standalone [CHARACTERS] block; identity bindings live inside [INTENT].",
+        "target": "Dedicated image-to-video identity and wardrobe-exclusion pillar.",
+        "note": "Tests whether naming forbidden garments suppresses or primes them.",
+        "docHref": "../../language/macro-blocks/intent.html",
+        "docLabel": "Intent"
+      },
+      "guess": {
+        "text": "Explicitly banning hoodie and blue clothing should yield 0% reference bleed across every shot."
+      },
+      "outcomes": [
+        {
+          "seed": "R4a (Opt A)",
+          "tag": "Bleed leaked",
+          "tone": "is-warn",
+          "text": "Shot #6 leaked a dusty slate-blue hood/collar patch (6.50–6.75s), and #3 added a crimson hood with collar cord stoppers."
+        }
+      ],
       "jumpTarget": "#fig-r4-polarity",
       "jumpLabel": "↓ Polarity diff"
     },
@@ -47,9 +79,25 @@
       "title": "Eight-beat action progression",
       "why": "Matches an eight-step kinetic arc one-to-one with the eight shots, replacing R3's airy joy chain with thriller focus culminating in quiet dawn resolve.",
       "vsR1": "Steps up from 5 moods in R3 to 8 concrete tension states mapped 1:1 to explicit shots.",
-      "bridge": { "status": "New pillar", "auteur": "Emotion rides inside [ACT] Sub-States per line.", "target": "Global -> chain summarizing the shot-by-shot emotional trajectory.", "note": "Still backed up by shot-level expression cues inside [SHOTLIST].", "docHref": "../../language/macro-blocks/execution.html", "docLabel": "Execution" },
-      "guess": { "text": "Driven thriller intensity should hold through #7 and land calmly on #8." },
-      "outcomes": [{ "seed": "R4a (Opt A)", "tag": "Landed (#1 cropped)", "tone": "is-note", "text": "#3, #5, #7, and #8 delivered the exact arc — #8 peaking with Evan's dimpled smirk — while #1 cropped his glare off frame." }],
+      "bridge": {
+        "status": "New pillar",
+        "auteur": "Emotion rides inside [ACT] Sub-States per line.",
+        "target": "Global -> chain summarizing the shot-by-shot emotional trajectory.",
+        "note": "Still backed up by shot-level expression cues inside [SHOTLIST].",
+        "docHref": "../../language/macro-blocks/execution.html",
+        "docLabel": "Execution"
+      },
+      "guess": {
+        "text": "Driven thriller intensity should hold through #7 and land calmly on #8."
+      },
+      "outcomes": [
+        {
+          "seed": "R4a (Opt A)",
+          "tag": "Landed (#1 cropped)",
+          "tone": "is-note",
+          "text": "#3, #5, #7, and #8 delivered the exact arc — #8 peaking with Evan's dimpled smirk — while #1 cropped his glare off frame."
+        }
+      ],
       "jumpTarget": "#fig-r4-identity",
       "jumpLabel": "↓ Identity check"
     },
@@ -59,9 +107,25 @@
       "title": "Thriller lookbook + strict audio bans",
       "why": "Separates instrumental electronic pulse from grounded foley while keeping V.O. off (isolating voiceover for Triad D). Explicitly bans sighs, gasps, grunts, laughter, and heavy breathing.",
       "vsR1": "Drops Shot Count and Pacing (now encoded directly inside [SHOTLIST]) and switches Music from acoustic warmth to tense electronic-percussive drive.",
-      "bridge": { "status": "Trimmed", "auteur": "Sensory Label: value lookbook.", "target": "Four pure mood/style/music/audio lines plus V.O.: None.", "note": "No detached pools remain inside the prompt.", "docHref": "../../language/macro-blocks/aesthetic.html", "docLabel": "Aesthetic" },
-      "guess": { "text": "Instrumental pulse drops cleanly onto the dawn chord; banning sighs should keep #8 silent." },
-      "outcomes": [{ "seed": "R4a (Opt A)", "tag": "Sigh leaked", "tone": "is-warn", "text": "Score & foley nailed every cut with zero dialogue — yet human ear check confirmed a relief sigh in #8 (~8.5–9.2s)." }],
+      "bridge": {
+        "status": "Trimmed",
+        "auteur": "Sensory Label: value lookbook.",
+        "target": "Four pure mood/style/music/audio lines plus V.O.: None.",
+        "note": "No detached pools remain inside the prompt.",
+        "docHref": "../../language/macro-blocks/aesthetic.html",
+        "docLabel": "Aesthetic"
+      },
+      "guess": {
+        "text": "Instrumental pulse drops cleanly onto the dawn chord; banning sighs should keep #8 silent."
+      },
+      "outcomes": [
+        {
+          "seed": "R4a (Opt A)",
+          "tag": "Sigh leaked",
+          "tone": "is-warn",
+          "text": "Score & foley nailed every cut with zero dialogue — yet human ear check confirmed a relief sigh in #8 (~8.5–9.2s)."
+        }
+      ],
       "jumpTarget": "#fig-r4-polarity",
       "jumpLabel": "↓ Polarity diff"
     },
@@ -71,9 +135,25 @@
       "title": "Zero-indirection 8-shot contract",
       "why": "Collapses R3's detached [LOCATION POOL] and [WARDROBE POOL] directly into eight unnumbered bullets. Each shot binds its own location, camera-visible outfit, expression, camera move, style, and sound — interleaving 4 outfits ×2 (W1 #1/#3, W2 #2/#6, W3 #4/#8, W4 #5/#7).",
       "vsR1": "First L₃ prompt in the study: zero pools, zero cross-referencing, zero consecutive outfit repeats, and two explicit [HOLD FOR 2 SECONDS] markers (#3, #8).",
-      "bridge": { "status": "L₃ core", "auteur": "Closest kin to concrete Execution Macro-States with inline camera/action/sound.", "target": "Self-contained per-shot contract with zero detached references.", "note": "Interleaving forces cross-gap wardrobe memory instead of adjacent carry-over.", "docHref": "../../language/macro-blocks/execution.html", "docLabel": "Execution" },
-      "guess": { "text": "All 8 shots and both 2s holds should land; cross-gap outfits may drift slightly on lower-body pieces." },
-      "outcomes": [{ "seed": "R4a (Opt A)", "tag": "8/8 · lower leak", "tone": "is-note", "text": "8/8 shots, 1.96s & 2.21s holds, W3 top + right-wrist watch held #4→#8 — yet #8 leaked W2's cargos/boots and #5/#7 drifted jacket cut." }],
+      "bridge": {
+        "status": "L₃ core",
+        "auteur": "Closest kin to concrete Execution Macro-States with inline camera/action/sound.",
+        "target": "Self-contained per-shot contract with zero detached references.",
+        "note": "Interleaving forces cross-gap wardrobe memory instead of adjacent carry-over.",
+        "docHref": "../../language/macro-blocks/execution.html",
+        "docLabel": "Execution"
+      },
+      "guess": {
+        "text": "All 8 shots and both 2s holds should land; cross-gap outfits may drift slightly on lower-body pieces."
+      },
+      "outcomes": [
+        {
+          "seed": "R4a (Opt A)",
+          "tag": "8/8 · lower leak",
+          "tone": "is-note",
+          "text": "8/8 shots, 1.96s & 2.21s holds, W3 top + right-wrist watch held #4→#8 — yet #8 leaked W2's cargos/boots and #5/#7 drifted jacket cut."
+        }
+      ],
       "jumpTarget": "#fig-r4-wardrobe",
       "jumpLabel": "↓ Wardrobe arcs"
     },
@@ -83,9 +163,25 @@
       "title": "Explicit order, hold & anti-bleed lock",
       "why": "Reinforces exact sequence, 100% subject occupancy, identical outfit-pair recall, open framing, hold duration, and the final negative reminder against blending colors or carrying blue hoodies.",
       "vsR1": "Shifts from R3's pool-assignment instructions to strict literal execution of pre-bound shot bullets.",
-      "bridge": { "status": "Tightened", "auteur": "Global directive wrapping the sequence.", "target": "Execution checklist repeating the core non-negotiables.", "note": "Repeats negative keywords ('hoodie', 'blue') a second time at the very end.", "docHref": "../../language/macro-blocks/execution.html", "docLabel": "Execution" },
-      "guess": { "text": "Strong final checklist should lock order and hold budgets cleanly." },
-      "outcomes": [{ "seed": "R4a (Opt A)", "tag": "Order locked", "tone": "is-good", "text": "Exact 8/8 order and ~1.0s action / ~2.0s hold math held tightly; repeating 'hoodie/blue' did not stop #6's bleed." }],
+      "bridge": {
+        "status": "Tightened",
+        "auteur": "Global directive wrapping the sequence.",
+        "target": "Execution checklist repeating the core non-negotiables.",
+        "note": "Repeats negative keywords ('hoodie', 'blue') a second time at the very end.",
+        "docHref": "../../language/macro-blocks/execution.html",
+        "docLabel": "Execution"
+      },
+      "guess": {
+        "text": "Strong final checklist should lock order and hold budgets cleanly."
+      },
+      "outcomes": [
+        {
+          "seed": "R4a (Opt A)",
+          "tag": "Order locked",
+          "tone": "is-good",
+          "text": "Exact 8/8 order and ~1.0s action / ~2.0s hold math held tightly; repeating 'hoodie/blue' did not stop #6's bleed."
+        }
+      ],
       "jumpTarget": "#fig-r4-morph",
       "jumpLabel": "↓ Duration bars"
     }
@@ -99,8 +195,17 @@
       "match": "do not keep, layer, or show any hoodie, hood, drawstrings, or blue clothing from the reference portrait underneath",
       "why": "Direct follow-up to R3's 0% bleed win — though mentioning 'drawstrings' overshot Evan's actual portrait (no drawstrings visible).",
       "vsR1": "More specific than R3, explicitly naming the portrait's color and garment type.",
-      "guess": { "text": "Expected 0% slate-blue bleed and clean collarless silhouettes." },
-      "outcomes": [{ "seed": "R4a (Opt A)", "tag": "Primed?", "tone": "is-warn", "text": "Shot #6 still leaked a dusty slate-blue hood patch, and #3 grew collar cord stoppers." }],
+      "guess": {
+        "text": "Expected 0% slate-blue bleed and clean collarless silhouettes."
+      },
+      "outcomes": [
+        {
+          "seed": "R4a (Opt A)",
+          "tag": "Primed?",
+          "tone": "is-warn",
+          "text": "Shot #6 still leaked a dusty slate-blue hood patch, and #3 grew collar cord stoppers."
+        }
+      ],
       "jumpTarget": "#fig-r4-polarity",
       "jumpLabel": "↓ Polarity diff"
     },
@@ -112,8 +217,17 @@
       "match": "zero sighs, gasps, grunts, laughter, or heavy breathing",
       "why": "Targets R3's laughter and 'haah' vocal leaks by spelling out every forbidden non-verbal sound explicitly.",
       "vsR1": "Expands R3's ban list with grunts, laughter, and heavy breathing.",
-      "guess": { "text": "Expected completely clean instrumental + physical foley mix." },
-      "outcomes": [{ "seed": "R4a (Opt A)", "tag": "Verified sigh", "tone": "is-warn", "text": "Human-verified audible relief sigh in #8 (~8.5–9.2s) matching parted lips before the smirk." }],
+      "guess": {
+        "text": "Expected completely clean instrumental + physical foley mix."
+      },
+      "outcomes": [
+        {
+          "seed": "R4a (Opt A)",
+          "tag": "Verified sigh",
+          "tone": "is-warn",
+          "text": "Human-verified audible relief sigh in #8 (~8.5–9.2s) matching parted lips before the smirk."
+        }
+      ],
       "jumpTarget": "#fig-r4-polarity",
       "jumpLabel": "↓ Polarity diff"
     },
@@ -125,8 +239,17 @@
       "match": "matte-black digital sport watch and a pushed-up forest-green long-sleeve waffle shirt",
       "why": "Tests camera-visible-only wardrobe on a tight hand insert (#4) while anchoring a specific small prop to check later in #8.",
       "vsR1": "New cross-gap micro-prop consistency probe inside L₃.",
-      "guess": { "text": "Watch could easily vanish or swap wrists when #8 pulls wide." },
-      "outcomes": [{ "seed": "R4a (Opt A)", "tag": "Exact match", "tone": "is-good", "text": "Both matte-black watch and right-wrist placement survived intact across the 4-shot gap into #8." }],
+      "guess": {
+        "text": "Watch could easily vanish or swap wrists when #8 pulls wide."
+      },
+      "outcomes": [
+        {
+          "seed": "R4a (Opt A)",
+          "tag": "Exact match",
+          "tone": "is-good",
+          "text": "Both matte-black watch and right-wrist placement survived intact across the 4-shot gap into #8."
+        }
+      ],
       "jumpTarget": "#fig-r4-wardrobe",
       "jumpLabel": "↓ Wardrobe arcs"
     }

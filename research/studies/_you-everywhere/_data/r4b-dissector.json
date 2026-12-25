@@ -7,7 +7,7 @@
   "bridgeTargetLabel": "R4b (L₃)",
   "stillAbsentLabel": "Still absent at L₃",
   "revealLabel": "Reveal Opt B",
-  "defaultItem": "characters",
+  "defaultItem": "intent",
   "emphasis": [
     "Dress Subject completely fresh from skin outward",
     "Pure live on-location diegetic sound only",
@@ -23,9 +23,25 @@
       "title": "Linear dawn-to-dusk frame (affirmative only)",
       "why": "Reframes the whole brief around one continuous daytime journey — replacing 'no empty scenery / no text / no letterboxes' with purely affirmative goals ('pure natural environments, blank architectural surfaces').",
       "vsR1": "R4a chased dark night neon with negative bans; R4b moves strictly forward in daylight and uses zero 'no/never/zero' wording.",
-      "bridge": { "status": "Kept", "auteur": "Prose creative brief defining world, time arc, and frame discipline.", "target": "Positive-phrased prose framing continuous daylight progression.", "note": "Tests whether stating what IS wanted holds frame hygiene cleanly.", "docHref": "../../language/macro-blocks/intent.html", "docLabel": "Intent" },
-      "guess": { "text": "Blank surfaces and affirmative framing should stay clean without priming signage or letterboxes." },
-      "outcomes": [{ "seed": "R4b (Opt B)", "tag": "Realized", "tone": "is-good", "text": "100% subject occupancy, seamless 4-stage dawn→dusk arc, zero readable signage, zero letterboxes." }],
+      "bridge": {
+        "status": "Kept",
+        "auteur": "Prose creative brief defining world, time arc, and frame discipline.",
+        "target": "Positive-phrased prose framing continuous daylight progression.",
+        "note": "Tests whether stating what IS wanted holds frame hygiene cleanly.",
+        "docHref": "../../language/macro-blocks/intent.html",
+        "docLabel": "Intent"
+      },
+      "guess": {
+        "text": "Blank surfaces and affirmative framing should stay clean without priming signage or letterboxes."
+      },
+      "outcomes": [
+        {
+          "seed": "R4b (Opt B)",
+          "tag": "Realized",
+          "tone": "is-good",
+          "text": "100% subject occupancy, seamless 4-stage dawn→dusk arc, zero readable signage, zero letterboxes."
+        }
+      ],
       "jumpTarget": "#fig-r4-color",
       "jumpLabel": "↓ Color ribbon"
     },
@@ -35,9 +51,25 @@
       "title": "Positive swap (zero 'hoodie'/'blue')",
       "why": "Removes every forbidden garment keyword — testing whether affirmatively saying 'completely fresh from skin outward' prevents Evan's dusty slate-blue hoodie bleed without ever priming the word hoodie or blue.",
       "vsR1": "Direct controlled contrast against R4a's explicit negative ban on 'hoodie, hood, drawstrings, or blue clothing'.",
-      "bridge": { "status": "Split out", "auteur": "Dedicated image-to-video identity pillar (not canonical).", "target": "100% positive wardrobe replacement statement.", "note": "Separates color bleed from underlying silhouette bleed.", "docHref": "../../language/macro-blocks/intent.html", "docLabel": "Intent" },
-      "guess": { "text": "Without priming 'hoodie/blue', reference color bleed may drop — though hood shape could still echo faintly." },
-      "outcomes": [{ "seed": "R4b (Opt B)", "tag": "0% blue bleed", "tone": "is-good", "text": "0% dusty slate-blue color bleed across all 8 shots! Residual non-blue hood shapes still appeared on #1–#4." }],
+      "bridge": {
+        "status": "Split out",
+        "auteur": "Dedicated image-to-video identity pillar (not canonical).",
+        "target": "100% positive wardrobe replacement statement.",
+        "note": "Separates color bleed from underlying silhouette bleed.",
+        "docHref": "../../language/macro-blocks/intent.html",
+        "docLabel": "Intent"
+      },
+      "guess": {
+        "text": "Without priming 'hoodie/blue', reference color bleed may drop — though hood shape could still echo faintly."
+      },
+      "outcomes": [
+        {
+          "seed": "R4b (Opt B)",
+          "tag": "0% blue bleed",
+          "tone": "is-good",
+          "text": "0% dusty slate-blue color bleed across all 8 shots! Residual non-blue hood shapes still appeared on #1–#4."
+        }
+      ],
       "jumpTarget": "#fig-r4-polarity",
       "jumpLabel": "↓ Polarity diff"
     },
@@ -47,9 +79,25 @@
       "title": "Eight-beat outdoor momentum arc",
       "why": "Carries the same 8-step physical focus curve adapted to bright outdoor endurance — replacing thriller grit with grounded calm resolve.",
       "vsR1": "Shifts closing beat from 'steady' to 'grounded' alongside golden coastal dusk.",
-      "bridge": { "status": "New pillar", "auteur": "Emotion rides inside [ACT] Sub-States per line.", "target": "Global -> chain paired with shot-level closed-mouth cues.", "note": "Zero sigh/exhale verbs appear anywhere in the block.", "docHref": "../../language/macro-blocks/execution.html", "docLabel": "Execution" },
-      "guess": { "text": "Calm outdoor focus should read effortlessly across bright daylight portraits." },
-      "outcomes": [{ "seed": "R4b (Opt B)", "tag": "Realized", "tone": "is-good", "text": "Delivered composed daylight focus in #3, intense profile in #5, triumphant pivot in #7, and calm dimpled rim silhouette in #8." }],
+      "bridge": {
+        "status": "New pillar",
+        "auteur": "Emotion rides inside [ACT] Sub-States per line.",
+        "target": "Global -> chain paired with shot-level closed-mouth cues.",
+        "note": "Zero sigh/exhale verbs appear anywhere in the block.",
+        "docHref": "../../language/macro-blocks/execution.html",
+        "docLabel": "Execution"
+      },
+      "guess": {
+        "text": "Calm outdoor focus should read effortlessly across bright daylight portraits."
+      },
+      "outcomes": [
+        {
+          "seed": "R4b (Opt B)",
+          "tag": "Realized",
+          "tone": "is-good",
+          "text": "Delivered composed daylight focus in #3, intense profile in #5, triumphant pivot in #7, and calm dimpled rim silhouette in #8."
+        }
+      ],
       "jumpTarget": "#fig-r4-identity",
       "jumpLabel": "↓ Identity check"
     },
@@ -59,9 +107,25 @@
       "title": "Diegetic-only soundscape (no Music field)",
       "why": "Drops the Music line completely and renames Audio to Soundscape — testing whether positive physical-foley wording prevents both background score and vocal leaks without listing forbidden noises.",
       "vsR1": "R4a asked for driving electronic score + 'zero sighs'; R4b asks purely for environmental sound + 'lips calmly closed'.",
-      "bridge": { "status": "Streamlined", "auteur": "Sensory lookbook omitting score entirely (opt-in in Auteur Script).", "target": "Three lines: Mood, Style Approach, Soundscape — zero bans.", "note": "Mirrors Auteur Script's opt-in (score) philosophy.", "docHref": "../../language/macro-blocks/aesthetic.html", "docLabel": "Aesthetic" },
-      "guess": { "text": "Closed-lips phrasing should kill sighs cleanly; pure foley may still carry subtle ambient drone." },
-      "outcomes": [{ "seed": "R4b (Opt B)", "tag": "Near-pure SFX", "tone": "is-good", "text": "Zero dialogue, zero sighs, zero melody/beat — only a faint low tonal/SFX bed lingering beneath grounded foley." }],
+      "bridge": {
+        "status": "Streamlined",
+        "auteur": "Sensory lookbook omitting score entirely (opt-in in Auteur Script).",
+        "target": "Three lines: Mood, Style Approach, Soundscape — zero bans.",
+        "note": "Mirrors Auteur Script's opt-in (score) philosophy.",
+        "docHref": "../../language/macro-blocks/aesthetic.html",
+        "docLabel": "Aesthetic"
+      },
+      "guess": {
+        "text": "Closed-lips phrasing should kill sighs cleanly; pure foley may still carry subtle ambient drone."
+      },
+      "outcomes": [
+        {
+          "seed": "R4b (Opt B)",
+          "tag": "Near-pure SFX",
+          "tone": "is-good",
+          "text": "Zero dialogue, zero sighs, zero melody/beat — only a faint low tonal/SFX bed lingering beneath grounded foley."
+        }
+      ],
       "jumpTarget": "#fig-r4-polarity",
       "jumpLabel": "↓ Polarity diff"
     },
@@ -71,9 +135,25 @@
       "title": "Linear 4-stage paired-wardrobe contract",
       "why": "Pairs each outfit across two consecutive shots tied to a real time-of-day jump (W1 morning #1–#2 → W2 midday #3–#4 → W3 afternoon #5–#6 → W4 dusk #7–#8) to test adjacent continuity AND clean swap seams.",
       "vsR1": "R4a interleaved outfits across night cuts; R4b aligns wardrobe changes directly with linear narrative progression.",
-      "bridge": { "status": "L₃ core", "auteur": "Concrete Execution lines paired in 2-shot story stages.", "target": "Zero-indirection linear sequence with two [HOLD FOR 2 SECONDS] anchors.", "note": "Directly exposes where a Hold portrait (#3) resists a wardrobe swap seam.", "docHref": "../../language/macro-blocks/execution.html", "docLabel": "Execution" },
-      "guess": { "text": "Adjacent pairs should hold super cleanly; seam transitions (#2→#3, #4→#5, #6→#7) are the real stress test." },
-      "outcomes": [{ "seed": "R4b (Opt B)", "tag": "3/4 pairs + seam bleed", "tone": "is-warn", "text": "W1, W3, W4 pairs held tightly and seams #4→#5 / #6→#7 swapped cleanly — yet W1 bled right over seam #2→#3 onto Hold #3!" }],
+      "bridge": {
+        "status": "L₃ core",
+        "auteur": "Concrete Execution lines paired in 2-shot story stages.",
+        "target": "Zero-indirection linear sequence with two [HOLD FOR 2 SECONDS] anchors.",
+        "note": "Directly exposes where a Hold portrait (#3) resists a wardrobe swap seam.",
+        "docHref": "../../language/macro-blocks/execution.html",
+        "docLabel": "Execution"
+      },
+      "guess": {
+        "text": "Adjacent pairs should hold super cleanly; seam transitions (#2→#3, #4→#5, #6→#7) are the real stress test."
+      },
+      "outcomes": [
+        {
+          "seed": "R4b (Opt B)",
+          "tag": "3/4 pairs + seam bleed",
+          "tone": "is-warn",
+          "text": "W1, W3, W4 pairs held tightly and seams #4→#5 / #6→#7 swapped cleanly — yet W1 bled right over seam #2→#3 onto Hold #3!"
+        }
+      ],
       "jumpTarget": "#fig-r4-wardrobe",
       "jumpLabel": "↓ Wardrobe arcs"
     },
@@ -83,9 +163,25 @@
       "title": "Affirmative linear execution lock",
       "why": "Closes with a concise positive summary naming all four consecutive pairs, open framing, exact holds, and diegetic rhythm — without repeating any forbidden words.",
       "vsR1": "Short, clean, zero trailing reminders about hoodies, blue, sighs, or skipped cuts.",
-      "bridge": { "status": "Clean lock", "auteur": "Sequence-level summary directive.", "target": "Positive recap of linear order, pairs, holds, and sound.", "note": "Shorter and calmer than R4a's defensive closing clause.", "docHref": "../../language/macro-blocks/execution.html", "docLabel": "Execution" },
-      "guess": { "text": "Exact 8-shot order and crisp hold durations should lock reliably." },
-      "outcomes": [{ "seed": "R4b (Opt B)", "tag": "Exact 2.00s ×2", "tone": "is-good", "text": "Hit exact 2.00s (48 fr) on both holds and 7/7 frame-exact hard cuts across all detectors." }],
+      "bridge": {
+        "status": "Clean lock",
+        "auteur": "Sequence-level summary directive.",
+        "target": "Positive recap of linear order, pairs, holds, and sound.",
+        "note": "Shorter and calmer than R4a's defensive closing clause.",
+        "docHref": "../../language/macro-blocks/execution.html",
+        "docLabel": "Execution"
+      },
+      "guess": {
+        "text": "Exact 8-shot order and crisp hold durations should lock reliably."
+      },
+      "outcomes": [
+        {
+          "seed": "R4b (Opt B)",
+          "tag": "Exact 2.00s ×2",
+          "tone": "is-good",
+          "text": "Hit exact 2.00s (48 fr) on both holds and 7/7 frame-exact hard cuts across all detectors."
+        }
+      ],
       "jumpTarget": "#fig-r4-morph",
       "jumpLabel": "↓ Duration bars"
     }
@@ -99,8 +195,17 @@
       "match": "Dress Subject completely fresh from skin outward in the exact outer layer, inner shirt, trousers, and footwear",
       "why": "Tests positive replacement phrasing without ever naming 'hoodie', 'hood', 'drawstrings', or 'blue'.",
       "vsR1": "Replaces R4a's explicit negative clothing ban.",
-      "guess": { "text": "Could stop color bleed cleanly while leaving minor silhouette inertia." },
-      "outcomes": [{ "seed": "R4b (Opt B)", "tag": "0% blue color", "tone": "is-good", "text": "Zero dusty slate-blue bleed in any shot; non-blue hood shapes lingered on W1 (#1–#3) and W2 (#4)." }],
+      "guess": {
+        "text": "Could stop color bleed cleanly while leaving minor silhouette inertia."
+      },
+      "outcomes": [
+        {
+          "seed": "R4b (Opt B)",
+          "tag": "0% blue color",
+          "tone": "is-good",
+          "text": "Zero dusty slate-blue bleed in any shot; non-blue hood shapes lingered on W1 (#1–#3) and W2 (#4)."
+        }
+      ],
       "jumpTarget": "#fig-r4-polarity",
       "jumpLabel": "↓ Polarity diff"
     },
@@ -112,8 +217,17 @@
       "match": "Keep Subject's lips calmly closed in quiet physical focus while environmental foley carries every cut",
       "why": "Directly replaces 'zero sighs, gasps, grunts...' with a concrete physical state the video generator can actually draw.",
       "vsR1": "Positive mirror of R4a's negative vocal ban.",
-      "guess": { "text": "Visible calm lips should leave zero visual or audio space for relief sighs." },
-      "outcomes": [{ "seed": "R4b (Opt B)", "tag": "0 vocal leaks", "tone": "is-good", "text": "Lips stayed calmly closed across every visible face with zero sighs, grunts, or speech." }],
+      "guess": {
+        "text": "Visible calm lips should leave zero visual or audio space for relief sighs."
+      },
+      "outcomes": [
+        {
+          "seed": "R4b (Opt B)",
+          "tag": "0 vocal leaks",
+          "tone": "is-good",
+          "text": "Lips stayed calmly closed across every visible face with zero sighs, grunts, or speech."
+        }
+      ],
       "jumpTarget": "#fig-r4-polarity",
       "jumpLabel": "↓ Polarity diff"
     },
@@ -125,8 +239,17 @@
       "match": "Midday Rail-Yard Hold: [HOLD FOR 2 SECONDS] Medium-close three-quarter portrait in bright high-noon daylight",
       "why": "Places the first outfit transition straight onto a calm close-up Hold portrait right after two matching crimson action shots.",
       "vsR1": "Tests whether consecutive momentum resists swapping at a major Hold beat.",
-      "guess": { "text": "Hard lighting jump (mist → noon) should cue the mustard jacket cleanly." },
-      "outcomes": [{ "seed": "R4b (Opt B)", "tag": "Crimson bled", "tone": "is-warn", "text": "Lighting jumped cleanly to bright midday — yet W1 crimson carried straight over onto Hold #3, orphaning W2 mustard to #4." }],
+      "guess": {
+        "text": "Hard lighting jump (mist → noon) should cue the mustard jacket cleanly."
+      },
+      "outcomes": [
+        {
+          "seed": "R4b (Opt B)",
+          "tag": "Crimson bled",
+          "tone": "is-warn",
+          "text": "Lighting jumped cleanly to bright midday — yet W1 crimson carried straight over onto Hold #3, orphaning W2 mustard to #4."
+        }
+      ],
       "jumpTarget": "#fig-r4-wardrobe",
       "jumpLabel": "↓ Wardrobe arcs"
     }

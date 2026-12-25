@@ -7,7 +7,7 @@
   "bridgeTargetLabel": "R6 (L₃ · Aspect Pair)",
   "stillAbsentLabel": "Still absent at R6",
   "revealLabel": "Reveal Pair",
-  "defaultItem": "characters",
+  "defaultItem": "intent",
   "emphasis": [
     "one clean, uninterrupted image per shot",
     "@image1 as Subject",

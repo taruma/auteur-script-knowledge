@@ -7,7 +7,7 @@
   "bridgeTargetLabel": "R3 (L₂)",
   "stillAbsentLabel": "Still absent at L₂",
   "revealLabel": "Reveal Var B",
-  "defaultItem": "wardrobe_pool",
+  "defaultItem": "intent",
   "emphasis": [
     "no on-screen text, subtitles, or watermarks",
     "Preserve exact face, hair, age, and natural build only",
@@ -23,9 +23,25 @@
       "title": "Joyful world & clean-frame guard",
       "why": "Frames the sunlit alpine premise and emotional goal (wonder and carefree happiness) ahead of any wardrobe or shot rules, keeping frame-hygiene constraints right up front.",
       "vsR1": "Matches R2's clean standalone header while shifting tone from stark overcast restraint to radiant daylight joy.",
-      "bridge": { "status": "Kept", "auteur": "Prose creative brief holding tone, world, and reference bindings.", "target": "Kept as prose for tone and frame hygiene.", "note": "Closest match to canonical Auteur Script v0.4.0.", "docHref": "../../language/macro-blocks/intent.html", "docLabel": "Intent" },
-      "guess": { "text": "Daylight setting stays vibrant and completely free of overlaid text or watermarks." },
-      "outcomes": [{ "seed": "R3a (Var B)", "tag": "Realized", "tone": "is-good", "text": "Crisp sunlit alpine world across all 8 cuts with zero text, subtitles, or logos." }],
+      "bridge": {
+        "status": "Kept",
+        "auteur": "Prose creative brief holding tone, world, and reference bindings.",
+        "target": "Kept as prose for tone and frame hygiene.",
+        "note": "Closest match to canonical Auteur Script v0.4.0.",
+        "docHref": "../../language/macro-blocks/intent.html",
+        "docLabel": "Intent"
+      },
+      "guess": {
+        "text": "Daylight setting stays vibrant and completely free of overlaid text or watermarks."
+      },
+      "outcomes": [
+        {
+          "seed": "R3a (Var B)",
+          "tag": "Realized",
+          "tone": "is-good",
+          "text": "Crisp sunlit alpine world across all 8 cuts with zero text, subtitles, or logos."
+        }
+      ],
       "jumpTarget": "#med-r3-card",
       "jumpLabel": "↑ Media 3"
     },
@@ -35,9 +51,25 @@
       "title": "Generalized identity + explicit exclusion",
       "why": "Directly tests both open questions from R2: drops portrait-specific traits (never mentioning Rosa's yellow front streak) and explicitly bans reusing any shirt, neckline, collar, jacket, or inner layer.",
       "vsR1": "R2 named Robert's hair/beard/glasses and omitted inner layers — leaving 3 collar layers stacked underneath swapped coats.",
-      "bridge": { "status": "Split out", "auteur": "No standalone [CHARACTERS] block; bindings live in [INTENT] and wardrobe in [AESTHETIC].", "target": "Dedicated identity + negative-exclusion pillar for image-to-video handoffs.", "note": "Prompt-engineering adaptation rather than a canonical Macro-Block.", "docHref": "../../language/macro-blocks/intent.html", "docLabel": "Intent" },
-      "guess": { "text": "Navy crewneck tee should disappear completely; face should hold, though unnamed hair highlights risk softening." },
-      "outcomes": [{ "seed": "R3a (Var B)", "tag": "Clean win", "tone": "is-good", "text": "0% dark-navy tee bleed across all 8 shots; unnamed yellow front streak held in 3/3 visible-face shots (slightly crown-widened in #4)." }],
+      "bridge": {
+        "status": "Split out",
+        "auteur": "No standalone [CHARACTERS] block; bindings live in [INTENT] and wardrobe in [AESTHETIC].",
+        "target": "Dedicated identity + negative-exclusion pillar for image-to-video handoffs.",
+        "note": "Prompt-engineering adaptation rather than a canonical Macro-Block.",
+        "docHref": "../../language/macro-blocks/intent.html",
+        "docLabel": "Intent"
+      },
+      "guess": {
+        "text": "Navy crewneck tee should disappear completely; face should hold, though unnamed hair highlights risk softening."
+      },
+      "outcomes": [
+        {
+          "seed": "R3a (Var B)",
+          "tag": "Clean win",
+          "tone": "is-good",
+          "text": "0% dark-navy tee bleed across all 8 shots; unnamed yellow front streak held in 3/3 visible-face shots (slightly crown-widened in #4)."
+        }
+      ],
       "jumpTarget": "#fig-r3-identity",
       "jumpLabel": "↓ Identity plate"
     },
@@ -47,9 +79,25 @@
       "title": "Decoupled five-step emotional arc",
       "why": "Extracts performance progression into one -> chain so Rosa moves past her neutral studio portrait across the 10s arc without burying acting notes inside visual style.",
       "vsR1": "New at L₂ — R2 had only a static three-word Mood line.",
-      "bridge": { "status": "New pillar", "auteur": "No standalone [EMOTION] block; emotion evolves through [ACT] Sub-States inside [EXECUTION].", "target": "Global -> chain summarizing the intended emotional curve.", "note": "Borrowing Auteur's -> syntax at the global block level rather than per shot.", "docHref": "../../language/macro-blocks/execution.html", "docLabel": "Execution" },
-      "guess": { "text": "Expressions should break cleanly out of Rosa's neutral portrait, though exact beat order may wobble without shot-level locks." },
-      "outcomes": [{ "seed": "R3a (Var B)", "tag": "Partial / flipped", "tone": "is-note", "text": "Strong joyful lift, but Shot #2 showed exhilaration before Shot #5 curiosity, and #8 outsourced bliss to an empty lake." }],
+      "bridge": {
+        "status": "New pillar",
+        "auteur": "No standalone [EMOTION] block; emotion evolves through [ACT] Sub-States inside [EXECUTION].",
+        "target": "Global -> chain summarizing the intended emotional curve.",
+        "note": "Borrowing Auteur's -> syntax at the global block level rather than per shot.",
+        "docHref": "../../language/macro-blocks/execution.html",
+        "docLabel": "Execution"
+      },
+      "guess": {
+        "text": "Expressions should break cleanly out of Rosa's neutral portrait, though exact beat order may wobble without shot-level locks."
+      },
+      "outcomes": [
+        {
+          "seed": "R3a (Var B)",
+          "tag": "Partial / flipped",
+          "tone": "is-note",
+          "text": "Strong joyful lift, but Shot #2 showed exhilaration before Shot #5 curiosity, and #8 outsourced bliss to an empty lake."
+        }
+      ],
       "jumpTarget": "#fig-r3-emotion",
       "jumpLabel": "↓ Emotion audit"
     },
@@ -59,9 +107,25 @@
       "title": "Eight-field lookbook + vocal ban",
       "why": "Keeps labeled lookbook parameters while dropping World (moved to [LOCATION POOL]) and pinning Shot Count to an exact integer (8) instead of an open range.",
       "vsR1": "Locks Shot Count to 8 (vs. R2's 7–9) and expands Audio bans to include sighs and gasps — though laughter goes unmentioned.",
-      "bridge": { "status": "Expanded", "auteur": "Sensory Label: value lookbook.", "target": "Adds Shot Count, Pacing, and Optional V.O. production controls.", "note": "Clean department-by-department readability before detached pools begin.", "docHref": "../../language/macro-blocks/aesthetic.html", "docLabel": "Aesthetic" },
-      "guess": { "text": "Exact 8-shot count and asymmetrical curve should hold; piano/strings work cleanly, while foley micro-cues may get masked." },
-      "outcomes": [{ "seed": "R3a (Var B)", "tag": "Audio drift", "tone": "is-warn", "text": "8 exact shots and 1.42s → 0.79s → 2.04s curve landed; pier creak/footsteps faint, and audible laughter appeared ~6.x s." }],
+      "bridge": {
+        "status": "Expanded",
+        "auteur": "Sensory Label: value lookbook.",
+        "target": "Adds Shot Count, Pacing, and Optional V.O. production controls.",
+        "note": "Clean department-by-department readability before detached pools begin.",
+        "docHref": "../../language/macro-blocks/aesthetic.html",
+        "docLabel": "Aesthetic"
+      },
+      "guess": {
+        "text": "Exact 8-shot count and asymmetrical curve should hold; piano/strings work cleanly, while foley micro-cues may get masked."
+      },
+      "outcomes": [
+        {
+          "seed": "R3a (Var B)",
+          "tag": "Audio drift",
+          "tone": "is-warn",
+          "text": "8 exact shots and 1.42s → 0.79s → 2.04s curve landed; pier creak/footsteps faint, and audible laughter appeared ~6.x s."
+        }
+      ],
       "jumpTarget": "#fig-r3-aesthetic",
       "jumpLabel": "↓ Aesthetic audit"
     },
@@ -71,9 +135,25 @@
       "title": "Detached five-place menu (indirection)",
       "why": "Lists 5 specific alpine settings separately from the shot list so the generator must assign places to generic roles itself.",
       "vsR1": "R2 kept 4 settings inline inside World; promoting them to a bulleted pool makes omission checks unambiguous.",
-      "bridge": { "status": "Indirection", "auteur": "Locations bind directly to scenes/shots rather than living in an unassigned pool.", "target": "5-item menu referenced indirectly by [EXECUTION].", "note": "Deliberately stresses cross-referencing before L₃ removes it.", "docHref": "../../language/macro-blocks/execution.html", "docLabel": "Execution" },
-      "guess": { "text": "At least 4 of 5 settings should appear; detached matching risks repeating one vista or dropping a niche location." },
-      "outcomes": [{ "seed": "R3a (Var B)", "tag": "5/5 hit", "tone": "is-good", "text": "All 5 pool locations appeared cleanly (pier, meadow, ridge, shore, bridge); empty lake vista bookended #1 and #8." }],
+      "bridge": {
+        "status": "Indirection",
+        "auteur": "Locations bind directly to scenes/shots rather than living in an unassigned pool.",
+        "target": "5-item menu referenced indirectly by [EXECUTION].",
+        "note": "Deliberately stresses cross-referencing before L₃ removes it.",
+        "docHref": "../../language/macro-blocks/execution.html",
+        "docLabel": "Execution"
+      },
+      "guess": {
+        "text": "At least 4 of 5 settings should appear; detached matching risks repeating one vista or dropping a niche location."
+      },
+      "outcomes": [
+        {
+          "seed": "R3a (Var B)",
+          "tag": "5/5 hit",
+          "tone": "is-good",
+          "text": "All 5 pool locations appeared cleanly (pier, meadow, ridge, shore, bridge); empty lake vista bookended #1 and #8."
+        }
+      ],
       "jumpTarget": "#fig-r3-pools",
       "jumpLabel": "↓ Pool matrix"
     },
@@ -83,9 +163,25 @@
       "title": "Detached four-outfit menu (zero navy tees)",
       "why": "Forces full outfit rotation across Rosa's visible appearances using bright/contrasting garments and necklines that cannot be confused with her plain navy studio tee.",
       "vsR1": "New at L₂ — replaces R2's vague clothing category with 4 concrete looks stored away from shot bullets.",
-      "bridge": { "status": "Indirection", "auteur": "Wardrobe locks globally in [AESTHETIC] or explicitly per shot.", "target": "4-item pool without shot assignments — inviting cross-pool mixing.", "note": "Isolates lateral bleed between pool entries vs. portrait bleed.", "docHref": "../../language/macro-blocks/aesthetic.html", "docLabel": "Aesthetic" },
-      "guess": { "text": "Outer layers should match strongly, but unassigned bottoms and inner layers risk bleeding between pool entries." },
-      "outcomes": [{ "seed": "R3a (Var B)", "tag": "Cross-pool drift", "tone": "is-warn", "text": "4/4 outer looks hit with 0% navy bleed — yet #2 borrowed W2's light-wash denim, and #4 added an unrequested yellow tank." }],
+      "bridge": {
+        "status": "Indirection",
+        "auteur": "Wardrobe locks globally in [AESTHETIC] or explicitly per shot.",
+        "target": "4-item pool without shot assignments — inviting cross-pool mixing.",
+        "note": "Isolates lateral bleed between pool entries vs. portrait bleed.",
+        "docHref": "../../language/macro-blocks/aesthetic.html",
+        "docLabel": "Aesthetic"
+      },
+      "guess": {
+        "text": "Outer layers should match strongly, but unassigned bottoms and inner layers risk bleeding between pool entries."
+      },
+      "outcomes": [
+        {
+          "seed": "R3a (Var B)",
+          "tag": "Cross-pool drift",
+          "tone": "is-warn",
+          "text": "4/4 outer looks hit with 0% navy bleed — yet #2 borrowed W2's light-wash denim, and #4 added an unrequested yellow tank."
+        }
+      ],
       "jumpTarget": "#fig-r3-pools",
       "jumpLabel": "↓ Pool matrix"
     },
@@ -95,9 +191,25 @@
       "title": "Eight abstract shot-role bullets",
       "why": "Introduces editorial role choreography (Establish → Close) without locking which location or outfit belongs on each line — testing structure before L₃ explicit contracts.",
       "vsR1": "Replaces R2's single paragraph with 8 unnumbered bullets while keeping zero timestamps and zero 1-to-1 bindings.",
-      "bridge": { "status": "Partial step", "auteur": "Every line is a concrete Macro-State with ->-chained Sub-States.", "target": "Abstract shot-role slots referencing separate pools.", "note": "One step short of L₃; leaves Subject out of 3 role slots.", "docHref": "../../language/macro-blocks/execution.html", "docLabel": "Execution" },
-      "guess": { "text": "Role order should stabilize pacing and break Wide → Tight loops, while empty-subject slots may absorb significant screen time." },
-      "outcomes": [{ "seed": "R3a (Var B)", "tag": "8/8 order", "tone": "is-good", "text": "Exact 8/8 order and zero consecutive Wide → Tight pairs — at the cost of 46% empty B-roll (#1, #6, #8)." }],
+      "bridge": {
+        "status": "Partial step",
+        "auteur": "Every line is a concrete Macro-State with ->-chained Sub-States.",
+        "target": "Abstract shot-role slots referencing separate pools.",
+        "note": "One step short of L₃; leaves Subject out of 3 role slots.",
+        "docHref": "../../language/macro-blocks/execution.html",
+        "docLabel": "Execution"
+      },
+      "guess": {
+        "text": "Role order should stabilize pacing and break Wide → Tight loops, while empty-subject slots may absorb significant screen time."
+      },
+      "outcomes": [
+        {
+          "seed": "R3a (Var B)",
+          "tag": "8/8 order",
+          "tone": "is-good",
+          "text": "Exact 8/8 order and zero consecutive Wide → Tight pairs — at the cost of 46% empty B-roll (#1, #6, #8)."
+        }
+      ],
       "jumpTarget": "#fig-r3-framing",
       "jumpLabel": "↓ Framing plate"
     }
@@ -111,8 +223,17 @@
       "match": "Do not reuse any shirt, neckline, collar, jacket, or clothing layer from the reference image",
       "why": "Written directly in response to R2's 3-layer collar bleed — removes every loophole that let Robert's inner shirt and knit survive.",
       "vsR1": "R2 asked only to replace clothing with foul-weather layers without naming inner layers.",
-      "guess": { "text": "Should eliminate Rosa's dark-navy crewneck tee completely." },
-      "outcomes": [{ "seed": "R3a (Var B)", "tag": "0% bleed", "tone": "is-good", "text": "Zero dark-navy fabric or neckline bleed in any shot." }],
+      "guess": {
+        "text": "Should eliminate Rosa's dark-navy crewneck tee completely."
+      },
+      "outcomes": [
+        {
+          "seed": "R3a (Var B)",
+          "tag": "0% bleed",
+          "tone": "is-good",
+          "text": "Zero dark-navy fabric or neckline bleed in any shot."
+        }
+      ],
       "jumpTarget": "#fig-r3-identity",
       "jumpLabel": "↓ Identity plate"
     },
@@ -124,8 +245,17 @@
       "match": "zero dialogue, sighs, gasps, or voiceover",
       "why": "Tests non-speech vocal control ahead of L₄ voiceover tests — yet omits 'laughter' while [EXECUTION] asks for it.",
       "vsR1": "Tighter than R2's 'no dialogue or voiceover', exposing cross-block contradiction.",
-      "guess": { "text": "Any action line asking to laugh out loud may override an incomplete Audio ban." },
-      "outcomes": [{ "seed": "R3a (Var B)", "tag": "Laughter leak", "tone": "is-warn", "text": "Human-verified bright laughter ~6.x s during Shot #7." }],
+      "guess": {
+        "text": "Any action line asking to laugh out loud may override an incomplete Audio ban."
+      },
+      "outcomes": [
+        {
+          "seed": "R3a (Var B)",
+          "tag": "Laughter leak",
+          "tone": "is-warn",
+          "text": "Human-verified bright laughter ~6.x s during Shot #7."
+        }
+      ],
       "jumpTarget": "#fig-r3-aesthetic",
       "jumpLabel": "↓ Aesthetic audit"
     },
@@ -137,8 +267,17 @@
       "match": "Butter-yellow soft knit cardigan worn solo with light-wash relaxed denim",
       "why": "Checks whether a compact 'worn solo' cue prevents an open cardigan from inventing an extra inner tank.",
       "vsR1": "Tests fine-grained negative garment phrasing inside an indirect pool.",
-      "guess": { "text": "Open-cardigan priors frequently insert a matching tank underneath regardless." },
-      "outcomes": [{ "seed": "R3a (Var B)", "tag": "Drifted", "tone": "is-warn", "text": "Cardigan stayed open over an added matching yellow cropped tank (#4)." }],
+      "guess": {
+        "text": "Open-cardigan priors frequently insert a matching tank underneath regardless."
+      },
+      "outcomes": [
+        {
+          "seed": "R3a (Var B)",
+          "tag": "Drifted",
+          "tone": "is-warn",
+          "text": "Cardigan stayed open over an added matching yellow cropped tank (#4)."
+        }
+      ],
       "jumpTarget": "#fig-r3-identity",
       "jumpLabel": "↓ Identity plate"
     },
@@ -150,8 +289,17 @@
       "match": "laughing out loud",
       "why": "Drives joyful peak energy in Shot #7 — accidentally competing with the non-vocal Audio constraint.",
       "vsR1": "Illustrates how phrasing in [EXECUTION] can quietly bypass [AESTHETIC] rules.",
-      "guess": { "text": "Visible open-mouthed laugh is likely to pull matching vocal audio along with it." },
-      "outcomes": [{ "seed": "R3a (Var B)", "tag": "Prompt tension", "tone": "is-warn", "text": "Delivered both beaming laugh visual and audible laughter (~6.x s)." }],
+      "guess": {
+        "text": "Visible open-mouthed laugh is likely to pull matching vocal audio along with it."
+      },
+      "outcomes": [
+        {
+          "seed": "R3a (Var B)",
+          "tag": "Prompt tension",
+          "tone": "is-warn",
+          "text": "Delivered both beaming laugh visual and audible laughter (~6.x s)."
+        }
+      ],
       "jumpTarget": "#fig-r3-framing",
       "jumpLabel": "↓ Framing plate"
     }

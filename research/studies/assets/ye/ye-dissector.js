@@ -63,7 +63,7 @@
 
     let activeLens = 'why';
     let revealed = false;
-    let activeId = cfg.defaultItem || items[0]?.id || '';
+    let activeId = items[0]?.id || '';
     let focusMode = true;
     let hasBrowsed = false;
     const collapsedSet = new Set();
