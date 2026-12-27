@@ -1,6 +1,6 @@
 #### $R_7$ — Genre Montage Pair ($L_3$) {#sec-r7}
 
-Triad B closed with two open threads: an abstract `Pacing:` line (*"one $2.5$-second hold early in the sequence"*) left $R_6$'s hold sensitive to seed luck, and two of three seeds slipped soft closed-lip exhales into quiet calm shots. Originally scoped as one silent $6$-shot $L_3$ pacing baseline (with Triad B also floating a grayscale `[EMOTION]` option), $R_7$ instead opens Triad C in **vivid full color** ($16\text{:}9$, no B&W, no rain-night, no standalone `[EMOTION]`) as a two-prompt genre pair: pairing $6$-shot espionage ($R_{7a}$) against $9$-shot sci-fi ($R_{7b}$) to test explicit shot-numbered pacing and — ahead of Triad D's off-screen voiceover tests — one authorized on-camera micro-line per clip while keeping every other shot sealed. Both prompts carry $R_6$'s identity and exclusion sentences verbatim onto **Mark** (whose studio portrait wears a **brown herringbone wool overcoat, black lapel vest, and dark olive ribbed turtleneck**), adapting only the middle texture-and-lighting sentence for each world. Start with the verbatim anatomy of both prompts below.
+$R_7$ pairs two contrasting full-color $L_3$ prompts ($16\text{:}9$, **Mark**) to test explicit shot-numbered `Pacing:`, counterbalanced $2.0\,\text{s}$ holds, and one short spoken line per clip — addressing $R_6$'s seed-sensitive hold and quiet-shot exhales.
 
 ::: {.study-outset}
 ::: {#fig-r7-prompt}
@@ -25,12 +25,10 @@ Annotated $R_7$ prompts ($R_{7a}$ Mediterranean espionage and $R_{7b}$ clean day
 </script>
 :::
 
-Inside @fig-r7-prompt, two distinct $L_3$ genre teasers sit side by side across $10\,\text{s}$:
+Both prompts in @fig-r7-prompt keep Mark's studio portrait out of `[CHARACTERS]` (letting the portrait carry its own excluded wardrobe), name held shot numbers inside `Pacing:`, anchor tripod stillness from frame one, and keep every shot outside one spoken line sealed and silent:
 
-- **$R_{7a}$ (Sunlit espionage coastal thriller, $6$ shots):** Spacious $6$-shot pacing ($\sim 1.50\,\text{s}$ unheld avg) with two named $2.0\,\text{s}$ holds — **#2** early **silent** and **#5** late **spoken ("Not yet.")** — paired with three lighter garment silhouettes (`COBALT-LINEN`, `IVORY-CAMP`, `CRIMSON-SHELL`).
-- **$R_{7b}$ (Clean daylight sci-fi mystery, $9$ shots):** Denser $9$-shot pacing ($\sim 0.86\,\text{s}$ unheld avg) with counterbalanced $2.0\,\text{s}$ holds — **#3** early **spoken ("It moved.")** and **#7** late **silent** — paired with three outerwear aliases (`CHALK-ZIP`, `STEEL-UTILITY`, `VERMILION-PARKA`).
-
-Each prompt names its exact held shot numbers inside `Pacing:`, anchors tripod stillness from frame one, ends its final shot in continuous motion (zero taper cue), and reserves **one short spoken line** while keeping every other shot sealed and silent. Both unedited first-pass outputs appear side by side below.
+- **$R_{7a}$ ($6$ shots, espionage coast):** $\sim 1.50\,\text{s}$ unheld avg; **#2** silent hold, **#5** spoken hold ("Not yet."); three lighter garments (`COBALT-LINEN`, `IVORY-CAMP`, `CRIMSON-SHELL`).
+- **$R_{7b}$ ($9$ shots, daylight sci-fi):** $\sim 0.86\,\text{s}$ unheld avg; **#3** spoken hold ("It moved."), **#7** silent hold; three outerwear aliases (`CHALK-ZIP`, `STEEL-UTILITY`, `VERMILION-PARKA`).
 
 ::: {.study-outset .ye-run-figure}
 ::: {#med-r7-card}
@@ -63,11 +61,11 @@ $R_7$ run plate — Mediterranean Espionage vs. Clean Daylight Sci-Fi ($L_3$, Ma
 </script>
 :::
 
-From frame one in @med-r7-card, the two worlds separate cleanly. Hard Aegean noon shadows, chalk whitewash, and coiled stillness pull **$R_{7a}$** into coastal espionage, while blinding salt flats, brutalist concrete, and a tilted radar dish pull **$R_{7b}$** into daylight sci-fi mystery. Mark stays unmistakable across both clips ($\sim 9.5/10$ in $R_{7a}$ **#5**, $\sim 9/10$ in $R_{7b}$ **#6**), reference-garment bleed stays at **$0/15$**, and both finales (**#6** and **#9**) exit mid-stride on active pullbacks. Looking beneath those genre worlds, the first structural check asks how evenly each clip spends its $10.04\,\text{s}$ clock.
+Watching @med-r7-card, the two worlds separate cleanly from frame one, Mark stays unmistakable ($\sim 9.5/10$ in $R_{7a}$ **#5**, $\sim 9/10$ in $R_{7b}$ **#6**), portrait-wardrobe bleed stays **$0/15$**, and both finales (**#6**, **#9**) exit mid-stride. Yet neither clip feels like a montage or teaser — both read more like *a man exploring multiple places*. There is no real action driving the cuts, so shots feel unmotivated, and both spoken lines reduce to *look at camera, speak, cut*. That is a script problem, not a visual failure: I did not review the script closely before generating, and the visuals actually delivered what I asked for. Even a weak clip stays worth studying when the prompt is structured enough to trace — starting with how evenly it spent $10.04\,\text{s}$.
 
 ##### Pacing & even-grid rhythm
 
-Once held shot numbers are named explicitly inside `Pacing:`, do both $2.0\,\text{s}$ holds lock on target regardless of order or speech — and how does the remaining time divide across $6$-shot versus $9$-shot density? Lining both clips up on one shared ruler shows the cut rhythm directly.
+These checks test whether naming held shot numbers locks both $2.0\,\text{s}$ holds and how the remaining unheld time splits across $6$ vs. $9$ shots.
 
 ::: {.study-outset}
 ::: {#fig-r7-grid}
@@ -88,7 +86,7 @@ $R_7$ shared-ruler timeline comparing $6$-shot espionage and $9$-shot sci-fi ($1
 :::
 :::
 
-Along the shared ruler in @fig-r7-grid, a quieter rhythmic habit sits beneath the genre contrast: **neither clip speeds up or slows down across its unheld cuts.** Once the two $2.0\,\text{s}$ holds carve out $4.0\,\text{s}$ of the clock, the remaining time divides almost evenly across every unheld shot. Plotting each cut's duration side by side exposes that uniform spacing at a glance.
+Across @fig-r7-grid, neither clip speeds up or slows down across its unheld cuts. Subtracting the two $2.0\,\text{s}$ holds leaves a clock that divides evenly across every remaining shot, which the bar chart and contour line make unmistakable.
 
 ::: {.study-outset}
 ::: {#fig-r7-durations}
@@ -103,17 +101,17 @@ All-shot duration profile and rhythm contour comparing $R_{7a}$ ($6$ shots) and 
 :::
 :::
 
-Tracing the contour line across @fig-r7-durations makes the flat-and-spike geometry clear ($n = 1$, single seed per arm):
+The contour line in @fig-r7-durations flattens across every unheld shot ($n = 1$ per arm):
 
-- **Unheld cuts lock to $\pm 1$ frame of exact even division:** **$R_{7a}$** splits its remaining $6.04\,\text{s}$ into $1.54$, $1.54$, $1.46$, and $1.50\,\text{s}$ ($35\text{–}37\,\text{frames}$, spread $\pm 0.04\,\text{s}$ around $1.50\,\text{s}$). **$R_{7b}$** splits its remaining $6.13\,\text{s}$ into $0.88$, $0.88$, $0.88$, $0.83$, $0.88$, $0.88$, and $0.92\,\text{s}$ ($20\text{–}22\,\text{frames}$, exact mean $21.00\,\text{frames} = 0.875\,\text{s}$ vs. $(10 - 4) / 7 = 0.857\,\text{s}$, rounded as $\sim 0.85\,\text{s}$ in the prompt).
-- **All four holds land within $\pm 1$ frame regardless of position or dialogue:** **$R_{7a}$** hits exact $2.00\,\text{s}$ ($48\,\text{frames}$) on both **#2** (early, silent) and **#5** (late, spoken); **$R_{7b}$** hits $1.96\,\text{s}$ ($47\,\text{frames}$) on both **#3** (early, spoken) and **#7** (late, silent). Neither two-word line stretched its hold or borrowed time from a neighbor.
-- **Stillness inside each lock varied quietly:** **$R_{7a}$ #2** holds statue-still with zero blink or hair motion (where *"stops sharply"* meets *"completely still from frame one"*), whereas **$R_{7a}$ #5** stays alive with wind-lifted hair and sparkling water bokeh. **$R_{7b}$ #3** eases through an $\sim 0.42\,\text{s}$ entrance settle ($1.75\text{–}2.17\,\text{s}$) before locking, and **$R_{7b}$ #7** stays tripod-locked while Mark sweeps his head $\sim 75\text{–}85^\circ$ upward at $\sim 72\text{–}75\%$ of frame height rather than *"stands small"*.
+- **Unheld cuts hit $\pm 1$ frame of even division:** **$R_{7a}$** splits $6.04\,\text{s}$ into $1.54$, $1.54$, $1.46$, $1.50\,\text{s}$ ($35\text{–}37\,\text{frames}$ around $1.50\,\text{s}$). **$R_{7b}$** splits $6.13\,\text{s}$ into $0.88$, $0.88$, $0.88$, $0.83$, $0.88$, $0.88$, $0.92\,\text{s}$ ($20\text{–}22\,\text{frames}$, mean $0.875\,\text{s}$ vs. $(10 - 4) / 7 = 0.857\,\text{s}$, written as $\sim 0.85\,\text{s}$).
+- **All four holds hit $\pm 1$ frame:** **$R_{7a}$** hits $2.00\,\text{s}$ ($48\,\text{frames}$) on **#2** (silent) and **#5** (spoken); **$R_{7b}$** hits $1.96\,\text{s}$ ($47\,\text{frames}$) on **#3** (spoken) and **#7** (silent). Neither line stretched its hold.
+- **Lock behavior still varied inside the frame:** **$R_{7a}$ #2** holds statue-still (*"stops sharply"*), while **#5** keeps wind-lifted hair and sparkling water. **$R_{7b}$ #3** takes an $\sim 0.42\,\text{s}$ settle ($1.75\text{–}2.17\,\text{s}$) before locking, and **#7** keeps the tripod locked while Mark turns his head $\sim 75\text{–}85^\circ$ upward at $\sim 72\text{–}75\%$ frame height instead of *"stands small"*.
 
-With the cut timing accounted for, the next check turns to the soundtrack — verifying whether either two-word line kept its surrounding holds free of music, unrequested sighs, and stray vocal energy.
+The model followed `Pacing:` closely — echoing what $R_4$ hinted — so the next run can drop `Pacing:` altogether to see what happens without it. First, the audio envelope checks whether those two lines kept every other shot silent.
 
 ##### Audio envelope & lip-sync
 
-To separate true speech from low-frequency ambience across all $15$ shots, the envelope below plots full-band level directly over the $300\text{–}3400\,\text{Hz}$ speech band in $50\,\text{ms}$ bins, pairing each prominent peak with its frame.
+Full-band level plotted against the $300\text{–}3400\,\text{Hz}$ speech band ($50\,\text{ms}$ bins) separates spoken lines from low-frequency ambience across all $15$ shots.
 
 ::: {.study-outset}
 ::: {#fig-r7-audio}
@@ -128,9 +126,9 @@ Full-band vs. speech-band ($300\text{–}3400\,\text{Hz}$) $50\,\text{ms}$ audio
 :::
 :::
 
-In @fig-r7-audio, both clips stay free of music and free of unrequested sighs or exhales across all $15$ shots. The two authorized lines sit as sharp isolated spikes inside quiet hold beds, while **$R_{7b}$ #7** opens at $6.30\,\text{s}$ with a broad amber impact ($-24.3\,\text{dB}$ full-band, $-25.2\,\text{dB}$ speech-band) whose tail stays $7.6\text{–}12.1\,\text{dB}$ louder below $300\,\text{Hz}$ from $6.40\text{–}6.95\,\text{s}$ (after $0.9\,\text{dB}$ at $6.30\,\text{s}$ and $5.0\,\text{dB}$ at $6.35\,\text{s}$) — a deep non-vocal metallic dish boom, consistent with the prompt's own *"faint low parabolic steel resonance"* and *"low resonant wind brushing huge steel dish"* cues.
+Both clips in @fig-r7-audio stay free of music, sighs, and exhales across all $15$ shots. The two spoken lines stand out as isolated spikes inside quiet hold beds, while **$R_{7b}$ #7** opens at $6.30\,\text{s}$ with a broad impact ($-24.3\,\text{dB}$ full-band, $-25.2\,\text{dB}$ speech-band) staying $7.6\text{–}12.1\,\text{dB}$ louder below $300\,\text{Hz}$ from $6.40\text{–}6.95\,\text{s}$ (after $0.9\,\text{dB}$ at $6.30\,\text{s}$ and $5.0\,\text{dB}$ at $6.35\,\text{s}$) — a deep non-vocal metallic dish boom, likely cued by *"faint low parabolic steel resonance"* and *"low resonant wind brushing huge steel dish"*.
 
-Zooming directly into the two red vocal windows isolates how cleanly mouth movement tracks each spoken syllable.
+Zooming into both red vocal windows shows how mouth movement aligns with the waveform — and how little of each $2.0\,\text{s}$ hold the line actually fills.
 
 ::: {.study-outset}
 ::: {#fig-r7-lipsync}
@@ -145,16 +143,16 @@ Spoken-hold lip-sync micro-strips aligned to zoomed $2.0\,\text{s}$ speech-band 
 :::
 :::
 
-Across the twelve crops in @fig-r7-lipsync, both lines finish cleanly with closed lips well before the cut:
+Across @fig-r7-lipsync, both lines finish cleanly well before the cut — leaving long dead air ahead of them:
 
-- **$R_{7a}$ #5 ("Not yet."):** Speech runs $7.80\text{–}8.15\,\text{s}$ (peak $-19.8\,\text{dB}$ speech-band on "Not", crisp $-38.8\,\text{dB}$ /t/ closure dip at $7.95\,\text{s}$, "yet" peak at $8.10\,\text{s}$). Lips part at $7.750\,\text{s}$ and seal by $8.208\,\text{s}$ (crop shown at $8.25\,\text{s}$), leaving $8\,\text{frames}$ ($0.33\,\text{s}$) of calm silence before the $8.542\,\text{s}$ cut.
-- **$R_{7b}$ #3 ("It moved."):** Speech runs $3.00\text{–}3.30\,\text{s}$ (peak $-22.0\,\text{dB}$ speech-band at $3.20\,\text{s}$, faint "-d" release at $3.45\,\text{s}$). Pre-phonation parting begins at $2.875\text{–}2.917\,\text{s}$ and lips seal by $3.500\,\text{s}$ (crop shown at $3.54\,\text{s}$), leaving $5\,\text{frames}$ ($0.21\,\text{s}$) before the $3.708\,\text{s}$ cut.
+- **$R_{7a}$ #5 ("Not yet."):** Audio runs $7.80\text{–}8.15\,\text{s}$ ($0.35\,\text{s}$, peak $-19.8\,\text{dB}$ on "Not", $-38.8\,\text{dB}$ /t/ dip at $7.95\,\text{s}$). Lips part at $7.750\,\text{s}$ and seal at $8.208\,\text{s}$ ($0.46\,\text{s}$, shown at $8.25\,\text{s}$) — filling only $\sim 23\%$ of the $2.00\,\text{s}$ hold ($\sim 18\%$ audio), with $1.21\,\text{s}$ silent before speaking and $8\,\text{frames}$ ($0.33\,\text{s}$) after.
+- **$R_{7b}$ #3 ("It moved."):** Audio runs $3.00\text{–}3.30\,\text{s}$ ($0.30\,\text{s}$, peak $-22.0\,\text{dB}$ at $3.20\,\text{s}$, faint "-d" release at $3.45\,\text{s}$). Lips part at $2.875\text{–}2.917\,\text{s}$ and seal at $3.500\,\text{s}$ ($0.63\,\text{s}$, shown at $3.54\,\text{s}$) — filling only $\sim 32\%$ of the $1.96\,\text{s}$ hold ($\sim 15\%$ audio), with $1.13\,\text{s}$ ahead of speech and $5\,\text{frames}$ ($0.21\,\text{s}$) after.
 
-Timing and voice therefore stayed tightly bounded inside both runs. Leaving the soundtrack behind, the final visual check looks at color separation and costume continuity — testing whether vivid daylight worlds kept Mark's dark studio clothing out while swapping every act's new outfit cleanly.
+Two words inside a $2.0\,\text{s}$ hold leave too much idle time before the line lands, reinforcing the stiff *look at camera, deliver line, cut* feel. Turning from sound to picture, the final check tracks color separation and costume continuity.
 
 ##### Genre palettes & wardrobe stacking
 
-Color swatches answer the first half of that question quickly: how far each clip pulls away from Mark's reference portrait garments, and whether each shot maintains its own daylight palette without drifting toward monochrome or studio browns.
+Swatches below measure how far each daylight world moves away from Mark's portrait palette across all $15$ shots.
 
 ::: {.study-outset}
 ::: {#fig-r7-palette}
@@ -169,9 +167,9 @@ Per-shot thumbnails paired with four dominant RGB swatches against Mark's exclud
 :::
 :::
 
-Set directly beneath Mark's excluded portrait swatches in @fig-r7-palette — dark brown herringbone coat (`#37291f`), dark olive turtleneck (`#282924`), and black lapel vest (`#0d0c0c`) — both clips hold distinct, vivid daylight worlds with **$0/15$** portrait bleed. **$R_{7a}$** moves from Aegean cobalt and chalk whitewash through warm honey limestone into crimson; **$R_{7b}$** moves across high-key salt white, pale concrete, slate-cyan glass, and vermilion.
+Against Mark's excluded portrait swatches in @fig-r7-palette, both clips hold distinct daylight worlds with **$0/15$** reference-wardrobe bleed: **$R_{7a}$** moves from Aegean cobalt and chalk through honey limestone into crimson, while **$R_{7b}$** moves across salt white, concrete, slate-cyan glass, and vermilion.
 
-Yet beneath that clean color separation sits the sharpest split of the pair: **costume replacement versus cumulative outerwear stacking.** Watching both acts in motion makes the difference immediately obvious.
+The real split sits in how outfits hand off across cuts — clean replacement versus cumulative layering, visible directly in motion.
 
 ::: {.study-outset}
 ::: {#fig-r7-loops}
@@ -192,7 +190,7 @@ Motion loops comparing clean garment replacement ($R_{7a}$) against cumulative t
 :::
 :::
 
-In @fig-r7-loops, the white inner jacket hem peeks cleanly out beneath Mark's vermilion outer shell on every stride and swings through the **#9** turnaround. Comparing the original wardrobe intent against what actually rendered on each shot shows exactly where both clips succeeded and where smaller details dropped away.
+In @fig-r7-loops, the white inner jacket hem peeks out beneath Mark's vermilion shell on every stride and through the **#9** turnaround. The inspector below compares each shot directly against its verbatim wardrobe line.
 
 ::: {.study-outset}
 ::: {#fig-r7-wardrobe}
@@ -207,18 +205,18 @@ Interactive wardrobe inspector combining original `[AESTHETIC] Wardrobe:` intent
 :::
 :::
 
-Stepping through the shots inside @fig-r7-wardrobe separates two distinct behaviors. In **$R_{7a}$**, each of the three acts renders its intended single garment layer cleanly (`COBALT-LINEN` $\to$ `IVORY-CAMP` $\to$ `CRIMSON-SHELL`), while tiny accent trims — chest-pocket pearl buttons, navy epaulet stitching, and white zipper pull tabs — simplify into plainer seams and material shifts (honey limestone in **#2**, varnished teak rail in **#5**). In **$R_{7b}$**, all six hardware details likewise vanish, and the three outerwear aliases never replace one another: `STEEL-UTILITY` appears underneath `CHALK-ZIP` as early as **#2–#3**, the white shell stays on across all of Act 2 (hiding `STEEL-UTILITY` in rear-view **#5**), and `VERMILION-PARKA` lands straight over both in **#7–#9** — turning one intended jacket into three nested layers.
+In @fig-r7-wardrobe, **$R_{7a}$** replaces each act cleanly (`COBALT-LINEN` $\to$ `IVORY-CAMP` $\to$ `CRIMSON-SHELL`), dropping only small trims (pearl buttons, navy epaulet stitching, white zip pulls) alongside material shifts (honey limestone in **#2**, varnished teak rail in **#5**). **$R_{7b}$** drops all six hardware details and never swaps off earlier layers: `STEEL-UTILITY` peeks beneath `CHALK-ZIP` as early as **#2–#3**, the white shell stays on across Act 2 (hiding `STEEL-UTILITY` in rear-view **#5**), and `VERMILION-PARKA` lands over both in **#7–#9**.
 
-Portrait-agnostic exclusion therefore blocks *reference* clothing completely ($0/15$), yet leaves the generator free to layer its own newly defined outerwear aliases (`zip jacket` $\to$ `overshirt` $\to$ `field jacket`) across cuts. Stepping back to compare both runs together clarifies which outcomes held across the pair and which remain confounded at $n = 1$.
+Viewed through Auteur Script's **State** model — where a new state changes from the previous one — that reading makes sense: without explicit replacement phrasing, telling a model the character wears `COSTUME 2` after `COSTUME 1` can be read as *layer stacking*. One hypothesis to test next is binding the complete subject-plus-garment form inside the alias assignment (`Subject wearing ... -> LABEL`) so each recall resets the full silhouette rather than adding a coat on top.
 
 ##### Attribution
 
-Because genre, shot density ($6$ vs. $9$), outerwear phrasing, and hold order all change together between $R_{7a}$ and $R_{7b}$ ($n = 1$ per arm), the pair splits cleanly between shared findings and open questions:
+Genre, shot density ($6$ vs. $9$), outerwear nouns, and hold order all change together between $R_{7a}$ and $R_{7b}$ ($n = 1$ per arm):
 
-- **Consistent across both clips:** Naming held shot numbers inside `Pacing:` coincided with all four $2.0\,\text{s}$ holds landing within $\pm 1\,\text{frame}$ ($2.00\,\text{s} / 2.00\,\text{s}$ and $1.96\,\text{s} / 1.96\,\text{s}$) and unheld cuts dividing evenly within $\pm 1\,\text{frame}$ ($1.50\,\text{s}$ and $0.86\,\text{s}$). One authorized micro-line inside a $2.0\,\text{s}$ hold yielded clean lip-sync ($8\,\text{frames}$ / $5\,\text{frames}$ sealed pre-cut) with zero music, sighs, or exhales across all $15$ shots. The portrait-agnostic `[CHARACTERS]` block held $0/15$ bleed on Mark.
-- **Open confound:** We cannot separate whether $R_{7b}$'s stacking came from outerwear nouns (`zip jacket`, `overshirt`, `field jacket`, all omitting explicit trousers — prompting invented steel-blue trousers in **#1**, though `COBALT-LINEN` and `CRIMSON-SHELL` in $R_{7a}$ also omitted trousers without stacking) versus denser $9$-shot cuts, nor whether **#7**'s boom came solely from *"parabolic steel resonance"* versus sci-fi genre priors.
+- **Held across both clips:** Named shot numbers inside `Pacing:` coincided with $\pm 1\,\text{frame}$ accuracy on all four holds and on even-grid unheld cuts ($1.50\,\text{s}$, $0.86\,\text{s}$). One micro-line per clip produced clean lip-sync with zero music, sighs, or exhales across $15$ shots. Portrait-agnostic exclusion held **$0/15$** reference-wardrobe bleed.
+- **Open confounds:** Whether $R_{7b}$'s stacking came from outerwear nouns (`zip jacket`, `overshirt`, `field jacket`, all omitting trousers — though `COBALT-LINEN` and `CRIMSON-SHELL` in $R_{7a}$ also omitted trousers without stacking), denser $9$-shot cuts, or implicit state carryover remains open, as does whether **#7**'s boom came from *"parabolic steel resonance"* or sci-fi priors.
 
-On $H_3$, this gives a **partial early read**: although $R_7$ expanded from a single silent $6$-shot check into a counterbalanced two-hold pair, shot-numbered holds hit within $\pm 1\,\text{f}$ and unheld cuts divided evenly even after $R_{7b}$ **already compressed them below $1.0\,\text{s}$** ($0.83\text{–}0.92\,\text{s}$, avg $0.875\,\text{s}$). What remains open for $R_8$ and $R_9$ is what happens once holds disappear ($10$ shots, no holds) or unheld cuts push further below $\sim 0.85\,\text{s}$ ($12$ shots + holds) — along with whether those runs keep shot-numbered `Pacing:`, return to full silence or retain micro-lines, and add explicit replacement wording against outerwear stacking.
+On $H_3$, this gives a **partial early read**: shot-numbered holds hit within $\pm 1\,\text{frame}$ and unheld cuts divided evenly even after $R_{7b}$ compressed them below $1.0\,\text{s}$ ($0.83\text{–}0.92\,\text{s}$, avg $0.875\,\text{s}$). We cannot make a black-box generator deterministic — only learn how it interprets phrasing and calibrate expectations while holding onto whatever partial control works. Next, $R_8$ and $R_9$ push density further while testing what changes if we drop `Pacing:` and tighten wardrobe-replacement phrasing.
 
 ::: {.callout-note appearance="minimal" collapse="true"}
 ## Technical cut-detection & audio note
@@ -229,7 +227,7 @@ All cuts matched verbatim across `PySceneDetect 0.7.4` (`detect-adaptive`), `ffm
 ::: {.callout-note appearance="minimal"}
 **$R_7$ at a glance**
 
-- **Even-grid pacing + exact holds:** All four named $2.0\,\text{s}$ holds landed within $\pm 1\,\text{frame}$ ($2.00\,\text{s} / 2.00\,\text{s}$ and $1.96\,\text{s} / 1.96\,\text{s}$), while unheld cuts flattened into an even grid ($\pm 1\,\text{frame}$ around $1.50\,\text{s}$ in $R_{7a}$ and $0.86\,\text{s}$ in $R_{7b}$).
-- **One authorized line, silent everywhere else:** "Not yet." ($7.80\text{–}8.15\,\text{s}$, sealed $8\,\text{frames}$ pre-cut) and "It moved." ($3.00\text{–}3.30\,\text{s}$, sealed $5\,\text{frames}$ pre-cut) landed verbatim with zero music, zero sighs, and zero exhales across all $15$ shots; $R_{7b}$ **#7**'s $6.30\,\text{s}$ spike is a non-vocal metallic dish boom SFX.
-- **Outerwear self-stacking:** Portrait exclusion held $0/15$ bleed on Mark, yet $R_{7b}$ stacked all three outerwear aliases (double-layered **#2–#6**, triple-layered **#7–#9**), and tiny hardware trim dropped across both clips.
+- **Even-grid pacing + exact holds:** All four named $2.0\,\text{s}$ holds hit $\pm 1\,\text{frame}$ ($2.00\,\text{s} / 2.00\,\text{s}$ and $1.96\,\text{s} / 1.96\,\text{s}$); unheld cuts flattened evenly around $1.50\,\text{s}$ and $0.86\,\text{s}$.
+- **Short lines inside long holds:** "Not yet." ($0.35\,\text{s}$ audio, $8\,\text{frames}$ sealed pre-cut) and "It moved." ($0.30\,\text{s}$ audio, $5\,\text{frames}$ sealed pre-cut) landed verbatim with zero music, sighs, or exhales — filling under a third of each $2.0\,\text{s}$ hold. $R_{7b}$ **#7**'s $6.30\,\text{s}$ spike is a non-vocal metallic dish boom SFX.
+- **Outerwear self-stacking & script lesson:** **$0/15$** reference-wardrobe bleed, yet $R_{7b}$ stacked three outerwear aliases (**#2–#6** double, **#7–#9** triple). Visually it delivered what was asked; the weak teaser feel is a script-planning miss — and structured prompts keep even a bad clip worth studying.
 :::
