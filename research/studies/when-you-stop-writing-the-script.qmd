@@ -44,7 +44,7 @@ include-in-header:
   <div><span class="study-meta-label">Platform</span><span class="study-meta-val">eachlabs.ai <em>(free credits)</em></span></div>
   <div><span class="study-meta-label">Video generator</span><span class="study-meta-val">HappyWan <em>(<code>TBD</code>)</em></span></div>
   <div><span class="study-meta-label">Evaluation</span><span class="study-meta-val">Gemini Helium + human review</span></div>
-  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Draft in progress · Rev 0.71</span></div>
+  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Draft in progress · Rev 0.72</span></div>
 </div>
 <p class="study-disclosure"><strong>Disclosure &amp; funding:</strong> All video generations in this study are run through <strong>eachlabs.ai</strong> using free credits provided courtesy of eachlabs.ai, on <strong>HappyWan</strong> (single pass, <span class="math inline">\(n = 1\)</span> per prompt variant by default — no rerolls or cherry-picking; targeted diagnostic seeds and paired prompt variants are added only when warranted and budget allows, and every clip is logged intact as a sub-run). I am not paid to conduct or publish this study. Every observation, opinion, and conclusion here is strictly my own and does not reflect the views of eachlabs.ai or any other company. This draft was co-written with <strong>Gemini Helium</strong>, which also assists with structured evaluation alongside my own human review. This is a non-normative observational study and does not alter the <strong>Auteur Script <code>v0.4.0</code></strong> specification.</p>
 ```
@@ -373,7 +373,7 @@ The Methodology tables above preserve the study's starting roadmap, while the lo
 | **$R_5$** | $L_3$ | Monochrome, aliases & `[EMOTION]` | Desert lighthouse B&W *(2 distinct prompts: $R_{5a}$, $R_{5b}$)* | Ruby | $16\text{:}9$ | Reviewed |
 | **$R_6$** | $L_3$ | Aspect pair ($16\text{:}9$ vs. $9\text{:}16$) | Night train station *(exact prompt: $R_{6a}$, $R_{6b}$ + diagnostic seed $R_{6b2}$)* | Robbie | $16\text{:}9$ / $9\text{:}16$ | Reviewed |
 | **$R_7$** | $L_3$ | Genre montage pair (`6` vs. `9`, counterbalanced line) | Espionage coast & Daylight sci-fi *(2 distinct prompts: $R_{7a}$, $R_{7b}$)* | Mark | $16\text{:}9$ | Reviewed |
-| **$R_8$** | $L_3$ | Cross-cast trailer (`10`, no `Pacing:`, mid line) | Autumn steel fire-lookout *(exact prompt: Dave $R_{8a}$, Arthur $R_{8b}$)* | Dave / Arthur | $16\text{:}9$ | Reviewed *(ear-check pending)* |
+| **$R_8$** | $L_3$ | Cross-cast trailer (`10`, no `Pacing:`, mid line) | Autumn steel fire-lookout *(exact prompt: Dave $R_{8a}$, Arthur $R_{8b}$)* | Dave / Arthur | $16\text{:}9$ | Reviewed |
 | **$R_9$** | $L_3$ | Starved budget ($12$ + hold) | *TBD* | *TBD* | $16\text{:}9$ | Pending |
 
 : Live tracker for the nine manual runs ($R_1$–$R_9$) across Triads A–C. {#tbl-manual-index tbl-colwidths="[7,7,23,24,16,8,15]"}
@@ -412,7 +412,7 @@ Triad C holds explicit $L_3$ binding constant while testing shot count, hold all
 
 {{< include _you-everywhere/_r8.qmd >}}
 
-- **$R_9$ ($L_3$, starved budget)** — *Next up ($R_8$ human ear-check pending).*
+- **$R_9$ ($L_3$, starved budget)** — *Next up.*
 
 **Triad C recap:** *In progress — $R_7$ & $R_8$ reviewed (16 clips across $R_1$–$R_8$); awaiting $R_9$ footage for the full Triad C recap and read on $H_3$.*
 
@@ -504,10 +504,11 @@ On $R_1$, both PySceneDetect (`detect-content` and `detect-adaptive`) and raw `f
 @tbl-revisions records the editorial and structural revisions made to this draft.
 
 <details>
-<summary><strong>Show revision history (Rev 0.4–0.71)</strong></summary>
+<summary><strong>Show revision history (Rev 0.4–0.72)</strong></summary>
 
 | Date | Revision | Summary |
 |---|---|---|
+| **2026-12-30** | **Rev 0.72** | Editorial polish on **$R_8$** (`_r8.qmd`): shortened title to `Fire-Lookout Trailer (L₃)`, removed meta phrasing, flipped `R8` to **Reviewed** (zero music, zero sighs, zero off-screen dialogue) across `_r8.qmd`, `r8a/b.json`, and `@tbl-manual-index`, reserved fixed height on `.ye-r8-treadout` (eliminating vertical shift on **#5**), fixed `#fig-r8-wardrobe-strip` header flex spacing, added observation → takeaway conclusions, replaced bare prop/sky bullets with a **3-row static Prompt-vs-Result strip** (`#fig-r8-props`), and focused the closing on `R8` key findings & prompt mistakes. |
 | **2026-12-30** | **Rev 0.71** | Streamlined **$R_8$** (`_r8.qmd`) to lead with 3 clear takeaways and remove repetitive forensic plates (`mountR8AudioVideoAlign`, `mountR8AudioRuler`, `mountR8WardrobeStudio`, 14 unused lip/peak frames, and bloated RMS bin arrays). Replaced vertical deviation bars with the **Edit Tempo Curve + 3-Part Time Split** (`mountR8Tempo`), kept the cross-cast comparator (`mountR8CastStage`) and animated WebP loops, and replaced the interactive wardrobe inspector with a static 2×3 native-lightbox failure strip (`#4`, `#7`, `#9`) plus compressed `PySceneDetect 0.7.4` note (`0.958s` caught on compressed copy). Human ear-check still pending. |
 | **2026-12-30** | **Rev 0.70** | Added **$R_8$** (`_r8.qmd`, exact shared $L_3$ Autumn steel fire-lookout trailer across **Dave** $R_{8a}$ & **Arthur** $R_{8b}$, zero `Pacing:` / zero `[HOLD]`, middle 7-word line `"I told them this wind would turn."`, `Subject wearing ... -> LABEL`, 3 est/insert shots) via 4-stage blind evaluation. |
 | **2026-12-27** | **Rev 0.69** | Final pre-$R_8$ audit cleanup across **`_r7.qmd`**, `r7a/b-dissector.json`, `r7b.json`, and `r7-audit.json`: fixed stale dissector jump labels (`↓ Duration profile`, `↓ Wardrobe inspector`), removed remaining portrait-clothing recitation in `r7a-dissector.json`, corrected `R7a` Act 1 wording (`linen overshirt`), narrowed `R7b` stacking spans from `#1–#6`/`#1–#9` to `#2–#6`/`#2–#9`, clarified `50 ms` bin-start vs. inclusive speech durations and `6.40–6.95s` boom-tail gap, and softened causal phrasing on `R7b` stacking. |

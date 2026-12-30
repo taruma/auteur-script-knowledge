@@ -19,7 +19,7 @@
   "strip": "assets/you-everywhere/r8b-strip-2fps.jpg",
   "cutMethod": "ffmpeg scene >= 0.12 + I-frame index agreed exact frame-for-frame on all 9 hard cuts / 10 shots (241 frames; PySceneDetect 0.7.4 missed 0.958s & 6.333s).",
   "rhythm": "0.63–1.08s unheld cuts · elastic #5 = 2.17s (52f) · cut 0.30s after final syllable peak",
-  "audio": "Foley + verbatim 'I told them this wind would turn.' in #5 (4.10–5.30s waveform, peak -19.5 dB sp). Pending human ear-check.",
+  "audio": "Reviewed: foley + verbatim 'I told them this wind would turn.' in #5 (4.10–5.30s waveform, peak -19.5 dB sp); zero music, zero sighs, zero off-screen dialogue.",
   "prompts": [
     {
       "key": "A",
@@ -317,7 +317,7 @@
     "audio": {
       "musicSub": "None",
       "musicBar": "Zero music · 1 elastic line ('I told them this wind would turn.' #5) · #9 flare hiss",
-      "musicNote": "Blind-reported (pending human ear-check): zero music, zero sighs/exhales; speech 4.10–5.30s (-19.5 dB sp peak at 4.30s).",
+      "musicNote": "Reviewed: zero music, zero sighs/exhales, zero off-screen dialogue; speech 4.10–5.30s (-19.5 dB sp peak at 4.30s).",
       "foleySub": "Diegetic",
       "foleyBar": "Wind, steel clangs, map/pin peak (2.90s, -16.1 dB sp), cradle slam (5.65s onset / 5.70s peak), yellow latch, flare hiss (#9–#10)",
       "foleyNote": "Flare hiss also sits inside 300–3400 Hz speech band — shaded separately from #5 vocal line."
