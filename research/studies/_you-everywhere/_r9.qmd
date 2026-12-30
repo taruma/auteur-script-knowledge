@@ -1,0 +1,209 @@
+#### $R_9$ — Field-Hospital Trailer ($L_3$) {#sec-r9}
+
+$R_9$ pushes the shared $L_3$ trailer format to $12$ shots ($16\text{:}9$, no `Pacing:` line, no `[HOLD]` tags) across **Samira ($R_{9a}$)** and **John ($R_{9b}$)**, opening tight on a steel tray slam instead of an aerial wide. One sentence splits across the middle cut — on-camera in **#6**, then `Subject says (O.S.)` over hands in **#7** — bracketed by three dry mechanical SFX cues (**#3**, **#8**, **#11**), three sharply distinct silhouettes (`WHITE-COAT` → `AMBER-VEST` → `PLUM-ANORAK`), and the study's first voice binding (`@audio1`).
+
+Three results defined the run:
+
+- **Zero dropped cuts at $12$ shots:** Both clips delivered all $12/12$ shots in exact order, squeezing individual cuts down to **$0.38\,\text{s}$ ($9\,\text{frames}$)** on Samira's **#11** breaker click.
+- **The split sentence rode the cut cleanly:** Both actors spoke Part 1 on-camera in **#6**, paused for a natural $0.50\text{–}0.60\,\text{s}$ rain-bed breath right across the cut seam, and finished Part 2 off-screen over **#7**'s hands — with **#7** / **#6** pitch medians lining up cleanly with each actor's reference recording.
+- **Every $R_8$ wardrobe fix held:** Both clips hit **$3/3$** clean swaps with zero olive or navy bleed, zero outerwear stacking, and **zero reversion** when faces returned in **#10** and **#12**.
+
+::: {.study-outset}
+::: {#fig-r9-prompt}
+```{=html}
+<div class="ye-dissector" data-ye-dissector="R9" role="region" aria-label="Interactive annotated breakdown of the shared verbatim R9 prompt"></div>
+```
+
+Shared verbatim $R_9$ prompt sent identically to **Samira ($R_{9a}$)** and **John ($R_{9b}$)**.
+:::
+
+<script type="application/json" data-ye-dissector-data="R9">
+{{< include _you-everywhere/_data/r9-dissector.json >}}
+</script>
+:::
+
+The prompt in @fig-r9-prompt keeps `[AESTHETIC] Audio:` strictly sensory, declares both `@image1` and `@audio1` once in `[CHARACTERS]`, and pairs explicit `PLUM-ANORAK` descriptions on **#10** and **#12**. Both unedited first-pass clips appear side by side in @med-r9-card.
+
+::: {.study-outset .ye-run-figure}
+::: {#med-r9-card}
+
+<div class="ye-run-pair"
+     data-ye-pair="R9a,R9b"
+     data-ye-pair-id="R9"
+     data-ye-pair-title="Field-Hospital Trailer — Samira vs. John (Exact Prompt)"
+     data-ye-pair-sub="Exact shared L3 prompt · 12 shots · no Pacing: · #6 on-cam → #7 O.S. · 3 dry SFX · 16:9 · 10.04s"
+     data-ye-label-a="R9a · Samira"
+     data-ye-label-b="R9b · John"
+     data-ye-note-a="12/12 shots · 3/3 swaps · #6–#7 = 3.96s (min 9f)"
+     data-ye-note-b="12/12 shots · 3/3 swaps · #6–#7 = 2.42s (hood snap)"
+     data-ye-default-tab="compare"></div>
+
+$R_9$ run plate — Samira ($R_{9a}$) vs. John ($R_{9b}$), identical $L_3$ prompt ($10\,\text{s}$).
+:::
+
+<script type="application/json" data-ye-data="R9a">
+{{< include _you-everywhere/_data/r9a.json >}}
+</script>
+
+<script type="application/json" data-ye-data="R9b">
+{{< include _you-everywhere/_data/r9b.json >}}
+</script>
+
+<script type="application/json" data-ye-audit-data="R9">
+{{< include _you-everywhere/_data/r9-audit.json >}}
+</script>
+:::
+
+Both clips in @med-r9-card open directly in motion under cool overcast morning rain, land every requested location and outfit change in order, and stay free of background music.
+
+##### How $12$ cuts breathe without `Pacing:`
+
+With no `Pacing:` line and no `[HOLD]` tags, the shared timeline checks whether packing $12$ shots into $10\,\text{s}$ causes dropped cuts or compresses neighbors around the spoken pair.
+
+::: {.study-outset}
+::: {#fig-r9-grid}
+```{=html}
+<div class="ye-grid-diagram"
+     data-ye-grid-pair="R9a,R9b"
+     data-ye-label-a="R9a · Samira"
+     data-ye-label-b="R9b · John"
+     data-ye-media-label="Media 10"
+     data-ye-legend-warn="Minor quirk"
+     data-ye-shared-audio="Reviewed · rain bed + 3 dry SFX (#3, #8, #11) + split sentence across #6→#7 · no music"
+     data-ye-shared-audio-note="All 12 shots and all 3 explicit dry SFX hits landed in order on both actors. Samira added a brief effort breath/grunt entering #5–#6."
+     role="region"
+     aria-label="Shared-ruler timeline comparing R9a Samira and R9b John across 10 seconds"></div>
+```
+
+$R_9$ shared-ruler timeline comparing Samira ($R_{9a}$) and John ($R_{9b}$) across $10\,\text{s}$.
+:::
+:::
+
+In @fig-r9-grid, every shot survived in exact order — **zero cuts dropped or merged**. Plotting all $12$ durations against a flat $0.83\,\text{s}$ target reveals how sharply the split sentence pushed the rest of the edit.
+
+::: {.study-outset}
+::: {#fig-r9-tempo}
+```{=html}
+<div class="ye-r9-tempo"
+     data-ye-r9-tempo="R9"
+     role="region"
+     aria-label="12-shot edit tempo curve, 3-part time split, and Triad C shot-density strip"></div>
+```
+
+$12$-shot edit tempo curve against a $0.83\,\text{s}$ flat target, three-part time split, and Triad C density progression (**Samira** vs. **John**).
+:::
+:::
+
+Three clear timing patterns jump out of @fig-r9-tempo ($n = 2$, cast $\times$ seed confounded):
+
+- **Opening pace nearly matched again:** Both entered **#6** only $5\,\text{frames}$ apart ($3.54\,\text{s}$ on Samira vs. $3.75\,\text{s}$ on John), echoing $R_8$'s $3\,\text{frame}$ opening alignment.
+- **Dialogue still owns the clock:** Samira's **#6–#7** pair consumed **$3.96\,\text{s}$ ($95\,\text{frames}$, $39\%$ of the clip)** — largely because an effort breath preceded Part 1 — compressing **#8–#12** to $2.54\,\text{s}$ and pushing **#11** down to **$0.38\,\text{s}$ ($9\,\text{frames}$)**, the shortest cut in the study so far. John's tighter read took **$2.42\,\text{s}$ ($58\,\text{frames}$, $24\%$)**, leaving $3.88\,\text{s}$ for **#8–#12** and letting **#12** breathe to $1.42\,\text{s}$ ($34\,\text{frames}$).
+- **No `Pacing:` means wide elasticity:** Outside **#6–#7**, the remaining $10$ cuts averaged $0.61\,\text{s}$ on Samira ($0.38\text{–}0.92\,\text{s}$) and $0.76\,\text{s}$ on John ($0.50\text{–}1.42\,\text{s}$).
+
+Across Triad C, removing `Pacing:` did not trigger dropped shots even at $12$ cuts inside $10\,\text{s}$ — instead, **the generator sacrificed cut uniformity**, letting performance and breath dictate shot length while compressing silent inserts down below half a second.
+
+##### Does the sentence survive the cut?
+
+Zooming directly onto **#5 | #6 | #7 | #8** inspects whether splitting one sentence across an on-camera close-up and a faceless insert sounds seamless — and how each half tracks the actor's reference pitch.
+
+::: {.study-outset}
+::: {#fig-r9-bridge}
+```{=html}
+<div class="ye-r9-bridge"
+     data-ye-r9-bridge="R9"
+     role="region"
+     aria-label="Dialogue splice bridge across shots 5 to 8 showing F0 pitch steps and rain-bed comma pause"></div>
+```
+
+Dialogue splice bridge across **#5–#8**, aligning frame visibility, cut-seam rain pauses, and measured pitch ($F_0$) against each actor's reference recording.
+:::
+:::
+
+In @fig-r9-bridge, **both clips split the sentence right on the hard cut without a dead-silence splice**:
+
+- **Natural comma pause on the cut:** Samira finished Part 1 at $5.79\,\text{s}$, cut at $5.83\,\text{s}$, held a **$0.60\,\text{s}$** continuous rain-bed pause ($5.80\text{–}6.39\,\text{s}$), and re-entered off-screen in **#7** ($6.40\text{–}7.35\,\text{s}$). John finished at $4.89\,\text{s}$, cut at $5.00\,\text{s}$, held a **$0.50\,\text{s}$** rain-bed pause ($4.90\text{–}5.39\,\text{s}$), and re-entered off-screen in **#7** ($5.40\text{–}6.17\,\text{s}$).
+- **Expected rising → falling intonation ($F_0$):** Samira stepped down $4.4\,\text{semitones}$ from a rising **#6** clause ($207.8\,\text{Hz}$ median, $250.0\,\text{Hz}$ edge) to **#7** ($161.6\,\text{Hz}$ median — an **exact match** to her `voice.mp3` median). John stepped down $4.6\,\text{semitones}$ from **#6** ($131.1\,\text{Hz}$, close to his $124.0\,\text{Hz}$ reference) to **#7** ($100.6\,\text{Hz}$).
+- **Clean lip isolation:** Outside **#6**, John kept lips **sealed closed** on every face-visible shot (**#2, #4, #5, #10, #12**). Samira kept lips sealed on **#2, #4, #10, #12**, parting slightly only during **#5**'s crate lift and **#6**'s pre-line breath.
+
+The practical takeaway is clear: **putting a comma-split `O.S.` sentence across two consecutive shots works naturally even without `Pacing:`** — the generator places the breath right at the cut seam and keeps the face-off insert clean.
+
+##### Did the three SFX hits land on cue?
+
+With $12$ fast cuts competing for $10\,\text{s}$, the three explicit dry mechanical sound cues (**#3**, **#8**, **#11**) act as spotting-sheet anchors checking whether sound stays locked to picture.
+
+::: {.study-outset}
+::: {#fig-r9-foley}
+```{=html}
+<div class="ye-r9-foley"
+     data-ye-r9-foley="R9"
+     role="region"
+     aria-label="Three-cue foley spotting board comparing Samira and John across shots 3, 8, and 11"></div>
+```
+
+Three-cue foley spotting board checking explicit dry SFX hits across **#3**, **#8**, and **#11** (**Samira** vs. **John**).
+:::
+:::
+
+In @fig-r9-foley, **all six requested mechanical sound hits landed cleanly inside their assigned shots** — even inside Samira's $9\,\text{frame}$ **#11** breaker insert (at $9.20\,\text{s}$). Keeping those cues dry and isolated (separate from **#6–#7**) made every cut verifiable without muddying the voice or pulling background score into the mix. Only small visual micro-quirks crept into the props: Samira's loose left latch bail (**#3**) and subtle lever throw (**#11**), and John's different flight-case style between **#3** and **#8**.
+
+##### Two actors, three swaps, zero reversion
+
+Comparing all $12$ shots side by side checks whether $R_9$'s wardrobe and staging fixes solved the persistence and face-return reversion seen on Arthur in $R_8$.
+
+::: {.study-outset}
+::: {#fig-r9-cast-stage}
+```{=html}
+<div class="ye-r9-cast-stage"
+     data-ye-r9-cast-stage="R9"
+     role="region"
+     aria-label="Interactive side-by-side frame comparator for R9a Samira and R9b John across shots 1 to 12"></div>
+```
+
+Interactive $12$-shot cross-cast comparator (**Samira** vs. **John**, native $854\times 480$ frames and dominant RGB swatches).
+:::
+:::
+
+In @fig-r9-cast-stage, studio-garment exclusion held across all **$24/24$** frames ($0$ olive-green knit bleed on Samira, $0$ deep navy tee bleed on John), overcast morning light stayed completely consistent with zero sky jumps, and both actors maintained sharp identity across every face-visible angle. Act 3's motion loops show the decisive contrast against $R_8$:
+
+::: {.study-outset}
+::: {#fig-r9-loops}
+```{=html}
+<div class="ye-r8-loops" role="region" aria-label="Animated WebP loops showing both Samira and John holding PLUM-ANORAK across shots 9 to 12 with zero reversion">
+  <figure class="ye-r7-loop-card">
+    <img src="assets/you-everywhere/r9a-plum-loop.webp" alt="Looping animation of R9a Samira shots 9 to 12 holding deep burgundy-plum anorak cleanly from rear alley through face return, breaker box, and ramp exit." loading="lazy">
+    <figcaption><strong>R<sub>9a</sub> · Samira (#9 → #12):</strong> 2.2s loop. Deep burgundy-plum anorak stays locked from faceless rear alley through face return (#10), breaker click (#11), and ramp exit (#12).</figcaption>
+  </figure>
+  <figure class="ye-r7-loop-card">
+    <img src="assets/you-everywhere/r9b-plum-loop.webp" alt="Looping animation of R9b John shots 9 to 12 holding deep burgundy-plum anorak cleanly from hooded rear alley through face return, breaker toggle, and ramp exit." loading="lazy">
+    <figcaption><strong>R<sub>9b</sub> · John (#9 → #12):</strong> 2.5s loop. Burgundy-plum anorak holds cleanly across every face return (#10, #12) with zero reversion — only the hood snaps UP → DOWN on the cut.</figcaption>
+  </figure>
+</div>
+```
+
+Motion loops confirming clean **#9 → #12** `PLUM-ANORAK` continuity on both Samira ($R_{9a}$) and John ($R_{9b}$).
+:::
+:::
+
+In @fig-r9-loops, **neither actor reverted when their face returned after the faceless rear shot**. Distinct non-overlapping silhouettes (long white coat → sleeveless amber vest → burgundy-plum hooded jacket; Samira's **#10** rendered full-zip rather than half-zip pullover), high-contrast slate-grey canvas, and restating `PLUM-ANORAK` alongside its core color/shape tokens on **#10** and **#12** delivered the cleanest cross-cast wardrobe result in the study so far ($6/6$ swaps across two actors, zero stacking, zero reversion).
+
+##### Key findings & mistakes
+
+Wrapping up $R_9$ as a single exact-prompt pair ($n = 2$, cast $\times$ seed confounded):
+
+- **What worked:** All $12/12$ shots landed in order with zero drops; the comma-split on-camera → `O.S.` sentence bridged the hard cut naturally with a $0.50\text{–}0.60\,\text{s}$ rain pause and aligned $F_0$ pitch contours; all $6/6$ dry SFX cues landed inside their assigned shots; and $3/3$ wardrobe swaps held cleanly on both actors with zero reversion and zero olive/navy bleed.
+- **Minor slips observed:** Samira added an effort grunt (**#5**) and pre-line exhale (**#6**), stretching **#6–#7** to $3.96\,\text{s}$ and squeezing **#11** to $9\,\text{frames}$; John added an unrequested foreground shoulder in **#6**, snapped his hood **UP → DOWN** (**#9 → #10**), wore a black inner tee in **#1** vs. slate scrubs in **#2**, and softened the **#5** crate into a duffel; both **#7** red tags showed garbled pseudo-text.
+- **Prompt detail worth noting:** Writing `"hood"` on `PLUM-ANORAK` without stating *up vs. down* on **#9** let John raise it on the rear shot and drop it on **#10**, and tiny printed tags (`crimson-red triage tag`) inevitably invite illegible micro-text at $854\times 480$.
+
+::: {.callout-note appearance="minimal" collapse="true"}
+## Technical cut-detection & audio note
+
+`ffprobe` I-frames and `2 fps` contact strips confirmed all $11$ hard cuts ($12$ shots, $241\,\text{frames}$, $854\times 480$, $24\,\text{fps}$, $48\,\text{kHz}$ stereo AAC) on both clips: **$R_{9a}$** `0.583`, `1.333`, `1.833`, `2.625`, `3.542`, `5.833`, `7.500`, `7.958`, `8.542`, `9.000`, `9.375s` *(`PySceneDetect 0.7.4` raw & compressed both missed `1.833s`, `7.958s`, `9.000s`)*; **$R_{9b}$** `0.583`, `1.417`, `1.958`, `2.833`, `3.750`, `5.000`, `6.167`, `6.667`, `7.333`, `8.042`, `8.625s` *(`PySceneDetect 0.7.4` raw & compressed both missed `1.958s`, `6.667s`, `7.333s`)*. Pause durations ($0.60\,\text{s}$ / $0.50\,\text{s}$), SFX peaks, and $F_0$ pitch medians (40 ms/20 ms autocorrelation) were measured directly from extracted audio against `voice.mp3`; timbre/accent fidelity and subtle ambience remain open to human correction by ear.
+:::
+
+::: {.callout-note appearance="minimal"}
+**$R_9$ at a glance**
+
+- **Dense cutting held intact:** Pushing past prior shot counts without explicit pacing produced no dropped or merged cuts on either actor — the edit simply traded uniformity for breathing room around dialogue and effort.
+- **Split dialogue bridged the cut:** An on-camera opening clause followed by an off-screen continuation parked a natural rain-bed breath right across the splice while keeping lips sealed outside the talking shot and landing every requested dry mechanical sound cue.
+- **Wardrobe fixes paid off:** Sharply separated silhouettes, slate canvas contrast, and re-anchored garment cues eliminated both stacking and face-return reversion across both actors, leaving only minor micro-prop, tag-text, and hood-state quirks.
+:::

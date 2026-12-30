@@ -140,4 +140,20 @@
   document.querySelectorAll('[data-ye-r8-cast-stage]').forEach((mount) => {
     YE.mountR8CastStage?.(mount);
   });
+
+  document.querySelectorAll('[data-ye-r9-tempo]').forEach((mount) => {
+    YE.mountR9Tempo?.(mount);
+  });
+
+  document.querySelectorAll('[data-ye-r9-bridge]').forEach((mount) => {
+    YE.mountR9Bridge?.(mount);
+  });
+
+  document.querySelectorAll('[data-ye-r9-foley]').forEach((mount) => {
+    YE.mountR9FoleyBoard?.(mount);
+  });
+
+  document.querySelectorAll('[data-ye-r9-cast-stage]').forEach((mount) => {
+    YE.mountR9CastStage?.(mount);
+  });
 })();

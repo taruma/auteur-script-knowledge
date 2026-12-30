@@ -1,0 +1,400 @@
+{
+  "id": "R9b",
+  "level": "L3",
+  "levelLabel": "Field Hospital · John",
+  "title": "Field-Hospital Trailer (John, 12 Shots, Split O.S. + @audio1)",
+  "variant": "Exact shared L3 prompt · no Pacing: / no [HOLD] · #6 on-cam → #7 O.S. · 3 dry SFX",
+  "aspect": "16:9",
+  "duration": 10.04,
+  "res": "854×480 · 24 fps · 1.30 Mbps review copy",
+  "date": "2026-12-30",
+  "generatorMeta": "TBD (original archive: 5.02 Mbps, 241 frames, 48 kHz stereo AAC; review copy 1.30 Mbps)",
+  "portrait": {
+    "name": "John",
+    "src": "assets/you-everywhere/input-john.jpg",
+    "note": "Display copy of John's studio portrait; clean reference + voice.mp3 sent to generator."
+  },
+  "video": "https://media.taruma.my.id/tests/you-everywhere/R9_B_JOHN%20-%20compressed.mp4",
+  "scrubber": "assets/you-everywhere/r9b-scrubber.jpg",
+  "strip": "assets/you-everywhere/r9b-strip-2fps.jpg",
+  "cutMethod": "ffprobe I-frames + 2 fps strip confirmed all 11 hard cuts / 12 shots (241 frames; PySceneDetect 0.7.4 missed 1.958s, 6.667s, 7.333s).",
+  "rhythm": "0.50–1.42s non-dialogue cuts (avg 0.76s) · #6–#7 = 2.42s (58f, ~0.50s rain pause at cut)",
+  "audio": "Reviewed: rain + 3 dry SFX (#3, #8, #11) + split sentence across #6→#7 (F0 131.1→100.6 Hz vs. 124.0 Hz ref); no music, no sighs.",
+  "prompts": [
+    {
+      "key": "A",
+      "label": "War-Zone Field-Hospital Trailer (Shared)",
+      "selected": true,
+      "text": "[INTENT]\nCreate a 10-second in-media-res character trailer following a field doctor moving urgently through a rain-damp war-zone humanitarian triage outpost under cool overcast morning skies. Focus strictly on medical readiness, supply logistics, and shelter movement, with grounded documentary energy, tactile wet realism, and vivid natural color.\n\n[CHARACTERS]\n@image1 as Subject (voice: @audio1): Preserve Subject's exact facial identity, hair, age, and build across every shot, and match Subject's spoken voice faithfully to the reference recording. Replace Subject's original reference clothing, collar, and accessories completely with the assigned Wardrobe outfit on every cut.\n\n[AESTHETIC]\nWorld: Improvised humanitarian field-hospital outpost beside weathered grey concrete arches, dark slate-grey canvas triage tents over wet mud and wooden duckboards, galvanized steel medical crates, a dark timber triage desk under dripping tarp, a corrugated steel shelter doorway with a wall-mounted grey generator breaker box, and a wet concrete ambulance-bay ramp under low grey mist\nColor & Light: Uniform cool overcast morning light across every shot, damp slate concrete, dark slate-grey canvas, brushed steel, chalk-white, saffron-amber, and deep burgundy-plum wardrobe accents\nOptics & Texture: Crisp cinema prime geometry, subtle natural film grain, rain droplets on steel and canvas, tactile fabric weave, wet footprints and light mist\nSubject Scale: Kinetic progression from tight hands-and-cuff inserts to medium tracking shots and tense medium close-ups, opening tight in motion\nAudio: Pure diegetic field-outpost foley — steady light rain on canvas, wet boot steps, faint tent rustle, crisp dry mechanical latches and switches, close natural voice, and no music\nWardrobe: Subject wearing a long knee-length chalk-white open doctor's lab coat with wide lapels and a looped black stethoscope over a slate-grey crewneck scrub top and matte charcoal scrub trousers -> WHITE-COAT; Subject wearing a vivid saffron-amber sleeveless quilted zip medic vest over a light-grey long-sleeve thermal shirt and matte black cargo trousers -> AMBER-VEST; Subject wearing a deep burgundy-plum hooded pullover half-zip waterproof anorak with clean unadorned back and medium-grey straight trousers -> PLUM-ANORAK\n\n[SHOTLIST]\n- Tight dynamic insert shot of Subject's hands and chalk-white cuffs of WHITE-COAT slamming a stainless-steel medical tray onto a wet dark-timber triage table, scattering sealed white gauze packets. Brisk downward push stopping on impact; crisp metallic tray slap.\n- Low-angle tracking medium shot rushing forward through a dark slate-grey canvas tent doorway over wooden duckboards; Subject wearing WHITE-COAT with black stethoscope looped at neck surges straight ahead, long white coat snapping around knees, sealed closed lips. Handheld push matching stride; rapid wet boots on planks.\n- Tight insert shot of Subject's hands and chalk-white cuffs of WHITE-COAT clamping shut two heavy aluminum latches on a weathered grey medical case. Locked close frame; sharp metallic double-clack SFX.\n- Tense medium close-up beneath a dripping concrete arch; Subject wearing WHITE-COAT pauses half-turn, brushing rain from brow with right hand, black stethoscope on lapels, gaze sharp off-frame screen-left, sealed closed lips. Subtle handheld drift; steady rain on concrete.\n- Kinetic side-angle medium shot climbing wet concrete steps beside tent ropes; Subject wearing AMBER-VEST hoists a grey waterproof medical crate against chest with both hands, vivid saffron-amber sleeveless vest clear over light-grey sleeves, sealed closed lips. Upward tracking pan; heavy canvas brush and footsteps.\n- Tight medium close-up inside a dim steel-framed triage doorway; Subject wearing AMBER-VEST leans slightly forward, gaze locked off-frame screen-right, lips opening naturally in a taut steady voice: \"If the road closes tonight—\". Tight handheld push; clean dry on-camera voice with faint rain.\n- Overhead macro insert shot showing only Subject's hands and light-grey long-sleeve cuffs clipping a vivid crimson-red triage tag onto a grey canvas stretcher strap while Subject says (O.S.): \"—we carry them ourselves.\" Steady close push on moving fingers; seamless off-screen voice continuing in the exact same cadence.\n- Tight insert shot beside stacked steel crates showing only Subject's hands and light-grey long-sleeve cuffs slamming down a heavy steel supply-box lid clasp until flush. Locked sharp frame on the clasp; crisp hard steel snap SFX.\n- Rear-tracking medium shot directly behind the clean unadorned back and hood of Subject wearing PLUM-ANORAK striding briskly down a wet concrete corridor between dark slate-grey canvas tents, medium-grey trousers swinging in stride. Smooth forward dolly glide; brisk wet footsteps and rain.\n- Dramatic medium close-up beside an open galvanized steel shelter door; Subject wearing PLUM-ANORAK (deep burgundy-plum hooded pullover half-zip anorak, hood resting behind neck) grips the door edge with left hand, gaze fixed off-frame screen-left, sealed closed lips. Crisp whip-settle; soft metallic hinge click and rain.\n- Tight insert shot of Subject's right hand and deep burgundy-plum sleeve cuff of PLUM-ANORAK pulling down a matte-black steel breaker lever inside an open grey generator box bolted to the concrete wall. Locked close frame on the lever travel; solid mechanical clunk-click SFX.\n- Medium-wide tracking pullback retreating down the wet concrete ambulance-bay ramp as Subject wearing PLUM-ANORAK (deep burgundy-plum hooded pullover half-zip anorak) sweeps past a dark slate-grey canvas curtain, glancing sharply off-frame screen-left with sealed closed lips, exiting cleanly in motion. Continuous pullback; splashing footsteps and rain."
+    }
+  ],
+  "shots": [
+    {
+      "n": 1,
+      "start": 0.0,
+      "end": 0.58,
+      "pair": 1,
+      "size": "CU Insert",
+      "loc": "Triage desk",
+      "motion": "Push down",
+      "outfit": "WHITE-COAT · white + black tee",
+      "note": "Steel tray slams beside gauze (-11.4 dB); inner shirt reads black vs. slate scrubs in #2.",
+      "flag": "note"
+    },
+    {
+      "n": 2,
+      "start": 0.58,
+      "end": 1.42,
+      "pair": 1,
+      "size": "MS Low",
+      "loc": "Tent entry",
+      "motion": "Push in",
+      "outfit": "WHITE-COAT · scrubs + stethoscope",
+      "note": "Parts tent curtains cleanly on duckboards, lips sealed.",
+      "flag": "good"
+    },
+    {
+      "n": 3,
+      "start": 1.42,
+      "end": 1.96,
+      "pair": 1,
+      "size": "CU SFX 1",
+      "loc": "Metal case",
+      "motion": "Locked",
+      "outfit": "WHITE-COAT · white cuffs",
+      "note": "Symmetric twin chrome draw latches engaged cleanly (-19.2 dB).",
+      "flag": "good"
+    },
+    {
+      "n": 4,
+      "start": 1.96,
+      "end": 2.83,
+      "pair": 1,
+      "size": "MCU",
+      "loc": "Bridge arch",
+      "motion": "Drift",
+      "outfit": "WHITE-COAT · stethoscope",
+      "note": "Wipes rain from brow with right forearm, glances left, lips sealed.",
+      "flag": "good"
+    },
+    {
+      "n": 5,
+      "start": 2.83,
+      "end": 3.75,
+      "pair": 2,
+      "size": "MS Side",
+      "loc": "Wet steps",
+      "motion": "Pan up",
+      "outfit": "AMBER-VEST · oatmeal sleeves",
+      "note": "Clean vest swap; grey crate softens slightly like a duffel.",
+      "flag": "note"
+    },
+    {
+      "n": 6,
+      "start": 3.75,
+      "end": 5.0,
+      "pair": 2,
+      "size": "MCU Line 1",
+      "loc": "Tent door",
+      "motion": "Push in",
+      "outfit": "AMBER-VEST · clean swap",
+      "note": "1.25s (30f): unrequested foreground shoulder; 'If the road closes tonight,' (F0 131.1 Hz).",
+      "flag": "note"
+    },
+    {
+      "n": 7,
+      "start": 5.0,
+      "end": 6.17,
+      "pair": 2,
+      "size": "CU O.S. 2",
+      "loc": "Stretcher",
+      "motion": "Push in",
+      "outfit": "AMBER-VEST · oatmeal cuffs",
+      "note": "1.17s (28f): garbled tag print; O.S. 'we carry them ourselves.' (F0 100.6 Hz).",
+      "flag": "note"
+    },
+    {
+      "n": 8,
+      "start": 6.17,
+      "end": 6.67,
+      "pair": 2,
+      "size": "CU SFX 2",
+      "loc": "Crate clasp",
+      "motion": "Locked",
+      "outfit": "AMBER-VEST · vest edge + cuffs",
+      "note": "Riveted flight-case lid slams shut (-14.1 dB; differs from #3 case style).",
+      "flag": "note"
+    },
+    {
+      "n": 9,
+      "start": 6.67,
+      "end": 7.33,
+      "pair": 3,
+      "size": "Rear MS",
+      "loc": "Tent alley",
+      "motion": "Dolly fwd",
+      "outfit": "PLUM-ANORAK · hood UP rear",
+      "note": "Deep burgundy hooded back jogging down gravel lane (hood up).",
+      "flag": "good"
+    },
+    {
+      "n": 10,
+      "start": 7.33,
+      "end": 8.04,
+      "pair": 3,
+      "size": "MCU Door",
+      "motion": "Settle",
+      "loc": "Shelter door",
+      "outfit": "PLUM-ANORAK · HELD (hood DOWN)",
+      "note": "Zero reversion on face return; hood snaps from UP to DOWN.",
+      "flag": "note"
+    },
+    {
+      "n": 11,
+      "start": 8.04,
+      "end": 8.62,
+      "pair": 3,
+      "size": "CU SFX 3",
+      "loc": "Breaker box",
+      "motion": "Locked",
+      "outfit": "PLUM-ANORAK · wet burgundy sleeve",
+      "note": "Flips center black toggle downward cleanly (-15.1 dB).",
+      "flag": "good"
+    },
+    {
+      "n": 12,
+      "start": 8.62,
+      "end": 10.04,
+      "pair": 3,
+      "size": "MW Exit",
+      "loc": "Bay ramp",
+      "motion": "Pull back",
+      "outfit": "PLUM-ANORAK · cargo pants",
+      "note": "Longest hold (1.42s / 34f); energetic exit glance back, lips sealed.",
+      "flag": "good"
+    }
+  ],
+  "audit": [
+    {
+      "tag": "Realized",
+      "cue": "12/12 cuts & 3/3 clean swaps",
+      "text": "Zero dropped shots, zero reversion on #10/#12, zero navy-tee bleed, and crisp #11 breaker lever throw."
+    },
+    {
+      "tag": "Realized",
+      "cue": "Cut-seam split O.S. & 3/3 SFX",
+      "text": "Line flows smoothly across #6 (on-camera) → ~0.50s rain pause → #7 (O.S. hands) with F0 near voice.mp3 (124.0 Hz ref); #3, #8, #11 SFX all hit."
+    },
+    {
+      "tag": "Drifted / Leaked",
+      "cue": "Minor framing & wardrobe quirks",
+      "text": "Unrequested foreground shoulder in #6; hood UP (#9) → DOWN (#10); #1 inner shirt reads black vs. slate scrubs (#2); #5 crate softens like a bag."
+    },
+    {
+      "tag": "Drifted / Leaked",
+      "cue": "Micro-prop mismatch",
+      "text": "#7 red tag shows garbled pseudo-text; #8 riveted flight case differs from #3 smooth draw-latch case."
+    }
+  ],
+  "timeline": {
+    "mediaLabel": "Media 10",
+    "formulaHTML": "<span><strong>Shots:</strong> 12 (ask: 12)</span><span><strong>Shape:</strong> #6–#7 = 2.42s (58f) · other 10 avg 0.76s</span>",
+    "places": [
+      {
+        "name": "Tray",
+        "start": 0.0,
+        "end": 0.58,
+        "color": "var(--ye-p1)",
+        "shotIndices": [
+          0
+        ],
+        "note": "Tight steel tray slam (-11.4 dB)."
+      },
+      {
+        "name": "Tent",
+        "start": 0.58,
+        "end": 1.42,
+        "color": "var(--ye-p1)",
+        "shotIndices": [
+          1
+        ],
+        "note": "Doorway rush in WHITE-COAT."
+      },
+      {
+        "name": "Ltch",
+        "start": 1.42,
+        "end": 1.96,
+        "color": "var(--ye-p1)",
+        "shotIndices": [
+          2
+        ],
+        "note": "SFX 1: twin latches (-19.2 dB)."
+      },
+      {
+        "name": "Arch",
+        "start": 1.96,
+        "end": 2.83,
+        "color": "var(--ye-p1)",
+        "shotIndices": [
+          3
+        ],
+        "note": "Brow wipe beneath concrete arch."
+      },
+      {
+        "name": "Step",
+        "start": 2.83,
+        "end": 3.75,
+        "color": "var(--ye-p2)",
+        "shotIndices": [
+          4
+        ],
+        "note": "AMBER-VEST bag lift."
+      },
+      {
+        "name": "Line #6",
+        "start": 3.75,
+        "end": 5.0,
+        "color": "var(--ye-p2)",
+        "shotIndices": [
+          5
+        ],
+        "note": "1.25s (30f): Part 1 on-camera + OTS."
+      },
+      {
+        "name": "O.S. #7",
+        "start": 5.0,
+        "end": 6.17,
+        "color": "var(--ye-p2)",
+        "shotIndices": [
+          6
+        ],
+        "note": "1.17s (28f): hands + Part 2 O.S."
+      },
+      {
+        "name": "Clsp",
+        "start": 6.17,
+        "end": 6.67,
+        "color": "var(--ye-p2)",
+        "shotIndices": [
+          7
+        ],
+        "note": "SFX 2: lid slam (-14.1 dB)."
+      },
+      {
+        "name": "Rear",
+        "start": 6.67,
+        "end": 7.33,
+        "color": "var(--ye-p3)",
+        "shotIndices": [
+          8
+        ],
+        "note": "PLUM-ANORAK rear (hood UP)."
+      },
+      {
+        "name": "Door",
+        "start": 7.33,
+        "end": 8.04,
+        "color": "var(--ye-p3)",
+        "shotIndices": [
+          9
+        ],
+        "note": "Face return holds plum (hood DOWN)."
+      },
+      {
+        "name": "Brkr",
+        "start": 8.04,
+        "end": 8.62,
+        "color": "var(--ye-p3)",
+        "shotIndices": [
+          10
+        ],
+        "note": "SFX 3: toggle down (-15.1 dB)."
+      },
+      {
+        "name": "Exit",
+        "start": 8.62,
+        "end": 10.04,
+        "color": "var(--ye-p3)",
+        "shotIndices": [
+          11
+        ],
+        "note": "1.42s (34f) ramp exit."
+      }
+    ],
+    "brackets": [
+      {
+        "label": "WHITE-COAT",
+        "start": 0.0,
+        "end": 2.83,
+        "color": "var(--ye-p1)"
+      },
+      {
+        "label": "AMBER-VEST",
+        "start": 2.83,
+        "end": 6.67,
+        "color": "var(--ye-p2)"
+      },
+      {
+        "label": "PLUM-ANORAK",
+        "start": 6.67,
+        "end": 10.04,
+        "color": "var(--ye-p3)"
+      }
+    ],
+    "roles": [
+      "Insrt",
+      "Rush",
+      "SFX1",
+      "Arch",
+      "Lift",
+      "Line1",
+      "OS2",
+      "SFX2",
+      "Rear",
+      "Door",
+      "SFX3",
+      "Exit"
+    ],
+    "audio": {
+      "musicSub": "None",
+      "musicBar": "No music · zero sighs · #6→#7 split sentence (~0.50s cut pause)",
+      "musicNote": "Reviewed: zero music, zero sighs, #6 F0 (131.1 Hz) close to voice.mp3 ref (124.0 Hz), falling to 100.6 Hz in #7.",
+      "foleySub": "Diegetic",
+      "foleyBar": "Tray (-11.4 dB), #3 latch (-19.2 dB), #8 lid (-14.1 dB), #11 breaker (-15.1 dB), rain throughout",
+      "foleyNote": "All 3 explicit dry SFX cues fired inside their assigned shots."
+    },
+    "cutMarkers": [
+      {
+        "time": 1.75,
+        "tag": "SFX 1",
+        "note": "#3 latch clack (-19.2 dB full)."
+      },
+      {
+        "time": 5.0,
+        "tag": "O.S. cut",
+        "note": "~0.50s rain pause across #6→#7."
+      },
+      {
+        "time": 6.45,
+        "tag": "SFX 2",
+        "note": "#8 lid slam (-14.1 dB full)."
+      },
+      {
+        "time": 8.35,
+        "tag": "SFX 3",
+        "note": "#11 breaker flip (-15.1 dB full)."
+      }
+    ],
+    "legend": [
+      {
+        "cls": "ye-flag-good",
+        "label": "Clean hit / swap pass"
+      },
+      {
+        "cls": "ye-flag-note",
+        "label": "Minor prop / framing / hood quirk"
+      }
+    ],
+    "foot": "I-frames + 2 fps strip confirm 11/11 cuts (241f; PySceneDetect missed 1.958, 6.667, 7.333s). 3/3 clean swaps, 0 reversion."
+  }
+}
