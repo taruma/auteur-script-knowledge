@@ -2993,7 +2993,7 @@
           "t": 6.5,
           "kind": "anom",
           "badge": "#7 Dish boom · 6.30s",
-          "note": "Non-vocal sub-bass hit (-24.3 dB full, 7.6–12.1 dB below 300 Hz)",
+          "note": "Non-vocal sub-bass hit (-24.3 dB full; 6.40–6.95s tail 7.6–12.1 dB below 300 Hz)",
           "src": "assets/you-everywhere/r7b-emph-s7.jpg",
           "full": "assets/you-everywhere/r7b-s7-dish.jpg"
         }

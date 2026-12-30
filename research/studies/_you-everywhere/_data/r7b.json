@@ -152,7 +152,7 @@
     {
       "tag": "Drifted / Leaked",
       "cue": "Cumulative outerwear stacking (#1–#9)",
-      "text": "Chalk jacket stays layered over blue shirt in #1–#6 (failing #5 rear swap); vermilion jacket triple-stacks over both in #7–#9."
+      "text": "Chalk jacket stays layered over blue shirt in #2–#6 (failing #5 rear swap); vermilion jacket triple-stacks over both in #7–#9."
     },
     {
       "tag": "Drifted / Leaked",
@@ -262,7 +262,7 @@
     ],
     "brackets": [
       {
-        "label": "CHALK-ZIP (leaks 1–9)",
+        "label": "CHALK-ZIP (persists 1–9)",
         "start": 0.0,
         "end": 3.71,
         "color": "var(--ye-p1)"
@@ -325,6 +325,6 @@
         "label": "Stack / boom / settle"
       }
     ],
-    "foot": "PySceneDetect 0.7.4 + ffmpeg >= 0.12 + I-frames agree exact 8/8 cuts (241f). Both holds hit 1.96s (47f); cumulative layering persisted #1–#9."
+    "foot": "PySceneDetect 0.7.4 + ffmpeg >= 0.12 + I-frames agree exact 8/8 cuts (241f). Both holds hit 1.96s (47f); cumulative layering persisted #2–#9."
   }
 }

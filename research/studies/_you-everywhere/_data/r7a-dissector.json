@@ -55,7 +55,7 @@
       "id": "characters",
       "tag": "[CHARACTERS]",
       "title": "Portrait-agnostic dual boundary",
-      "why": "Keeps R6's universal single-@image1 identity and exclusion sentences verbatim on Mark (brown herringbone, black vest, olive turtleneck), adapting only sentence 2 (textures and lighting) for coastal midday sunlight.",
+      "why": "Keeps R6's universal single-@image1 identity and exclusion sentences verbatim on Mark (letting his portrait carry its own excluded wardrobe), adapting only sentence 2 (textures and lighting) for coastal midday sunlight.",
       "vsR1": "First reuse of R6's portrait-agnostic identity/exclusion frame on a second actor portrait (sentence 2 adapted for sunlit linen/cotton).",
       "bridge": {
         "status": "Reused",
@@ -66,7 +66,7 @@
         "docLabel": "Intent"
       },
       "guess": {
-        "text": "0/6 bleed of Mark's brown coat, black vest, or olive turtleneck."
+        "text": "0/6 bleed of Mark's studio portrait wardrobe."
       },
       "outcomes": [
         {
@@ -77,7 +77,7 @@
         }
       ],
       "jumpTarget": "#fig-r7-wardrobe",
-      "jumpLabel": "↓ Evidence cards"
+      "jumpLabel": "↓ Wardrobe inspector"
     },
     {
       "id": "aesthetic",
@@ -105,14 +105,14 @@
         }
       ],
       "jumpTarget": "#fig-r7-durations",
-      "jumpLabel": "↓ Hold balance"
+      "jumpLabel": "↓ Duration profile"
     },
     {
       "id": "shotlist",
       "tag": "[SHOTLIST]",
       "title": "6 crisp bullets + clean swaps",
       "why": "2-shot wardrobe pairs with 3 lighter garment silhouettes, 1 rear-view trap (#4), and 1 tight spoken CU (#5) keeping 1 silent hold (#2) for direct comparison.",
-      "vsR1": "Clean garment replacements (shirt → camp shirt → zip jacket) avoid outerwear stacking.",
+      "vsR1": "Lighter garment replacements (short-sleeve linen overshirt → camp-collar shirt → windbreaker) swapped cleanly without stacking.",
       "bridge": {
         "status": "Zero stacking",
         "auteur": "Flat shot list with inline alias tokens.",
