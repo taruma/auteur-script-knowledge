@@ -1,6 +1,6 @@
 #### $R_8$ — Fire-Lookout Trailer ($L_3$) {#sec-r8}
 
-$R_8$ hands one identical $L_3$ prompt (`10` shots, $16\text{:}9$, no `Pacing:` line, no `[HOLD]` tags) to two different actors — **Dave ($R_{8a}$)** and **Arthur ($R_{8b}$)**. A single seven-word line sits inside **#5**, every outfit is written with `Subject wearing ... -> LABEL`, and three establishing or insert shots (**#1**, **#4**, **#8**) break up the character framing.
+$R_8$ hands one identical $L_3$ prompt ($10$ shots, $16\text{:}9$, no `Pacing:` line, no `[HOLD]` tags) to two different actors — **Dave ($R_{8a}$)** and **Arthur ($R_{8b}$)**. A single seven-word line sits inside **#5**, every outfit is written with `Subject wearing ... -> LABEL`, and three establishing or insert shots (**#1**, **#4**, **#8**) break up the character framing.
 
 Three things stood out immediately:
 
@@ -22,7 +22,7 @@ Shared verbatim $R_8$ prompt sent identically to **Dave ($R_{8a}$)** and **Arthu
 </script>
 :::
 
-The prompt in @fig-r8-prompt removes `Pacing:` and `[HOLD]`, replaces passive walks with physical verbs, and places `"I told them this wind would turn."` mid-action beside the radio window. Both unedited first-pass clips appear side by side below.
+The prompt in @fig-r8-prompt removes `Pacing:` and `[HOLD]`, replaces passive walks with physical verbs, and places `"I told them this wind would turn."` mid-action beside the radio window. Both unedited first-pass clips appear side by side in @med-r8-card.
 
 ::: {.study-outset .ye-run-figure}
 ::: {#med-r8-card}
@@ -54,7 +54,7 @@ $R_8$ run plate — Dave ($R_{8a}$) vs. Arthur ($R_{8b}$), identical $L_3$ promp
 </script>
 :::
 
-Both clips land all $10/10$ cuts in exact order with climbing wildfire smoke and crisp foley — **reviewed for zero music, zero sighs, and zero off-screen dialogue**.
+Both clips in @med-r8-card land all $10/10$ cuts in exact order with climbing wildfire smoke and crisp foley — **reviewed for zero music, zero sighs, and zero off-screen dialogue**.
 
 ##### Same prompt, different clock
 
@@ -96,7 +96,7 @@ Edit tempo curve against an $R_7$-style $\pm 1\,\text{frame}$ locked zone and th
 
 Three timing patterns stand out in @fig-r8-tempo ($n = 2$, cast $\times$ seed confounded):
 
-- **Speech pulled #5 far past $1.00\,\text{s}$:** **Dave** ran **$1.58\,\text{s}$** ($38\,\text{frames}$); **Arthur** ran **$2.17\,\text{s}$** ($52\,\text{frames}$, $+14\,\text{frames}$ longer) because he started speaking $0.50\,\text{s}$ later ($4.10\,\text{s}$ vs. $3.60\,\text{s}$) and took slightly longer ($1.20\,\text{s}$ vs. $1.05\,\text{s}$). Both clips cut to **#6** right after the line fell to silence ($42\,\text{ms}$ past `4.75s` on Dave; $50\,\text{ms}$ past `5.45s` on Arthur — first `<-40 dB` speech-band bins, or $142\text{–}200\,\text{ms}$ after active speech ends).
+- **Speech pulled #5 far past $1.00\,\text{s}$:** Dave ran **$1.58\,\text{s}$** ($38\,\text{frames}$); Arthur ran **$2.17\,\text{s}$** ($52\,\text{frames}$, $+14\,\text{frames}$ longer) because he started speaking $0.50\,\text{s}$ later ($4.10\,\text{s}$ vs. $3.60\,\text{s}$) and took slightly longer ($1.20\,\text{s}$ vs. $1.05\,\text{s}$). Both clips cut to **#6** right after the line fell below $-40\,\text{dB}$ in the speech band ($42\,\text{ms}$ past $4.75\,\text{s}$ on Dave; $50\,\text{ms}$ past $5.45\,\text{s}$ on Arthur, or $142\text{–}200\,\text{ms}$ after active speech ends).
 - **Arthur stole the extra time from the back half:** Both entered **#5** almost together (**$3.21\,\text{s}$** vs. **$3.33\,\text{s}$**, $3\,\text{frames}$ apart), compressing **#6–#10** to **$4.54\,\text{s}$** on Arthur versus **$5.25\,\text{s}$** on Dave.
 - **Unspoken shots loosened:** Unlike $R_7$ (where `Pacing:` held unheld shots within $\pm 1\,\text{frame}$), the nine non-**#5** shots in both clips spanned an **$11\,\text{frame}$ ($0.46\,\text{s}$) spread** — $0.75\text{–}1.21\,\text{s}$ on Dave (average $0.94\,\text{s}$) and $0.63\text{–}1.08\,\text{s}$ on Arthur (average $0.88\,\text{s}$, squeezing **#4** to $15\,\text{frames}$).
 
@@ -119,7 +119,7 @@ Interactive cross-cast shot comparator (**Dave** vs. **Arthur**, native $854\tim
 :::
 :::
 
-In @fig-r8-cast-stage, studio-garment exclusion held across every garment-visible frame (**$0/19$** bleed; $R_{8b}$ **#1** shows only the tower), **Dave** kept his blonde front streak through **#3, #5, #6, #9** (shadowed in **#10**), **Arthur** dropped his studio smile across all five face-visible shots (**#3, #5, #6, #9, #10**), both held their gaze off-lens in **#5**, and both kept the burning flare in hand through **#10**.
+In @fig-r8-cast-stage, studio-garment exclusion held across every garment-visible frame ($0/19$ bleed; $R_{8b}$ **#1** shows only the tower), Dave kept his blonde front streak through **#3, #5, #6, #9** (shadowed in **#10**), Arthur dropped his studio smile across all five face-visible shots (**#3, #5, #6, #9, #10**), both held their gaze off-lens in **#5**, and both kept the burning flare in hand through **#10**.
 
 Where the two clips diverged most sharply was on **three short prop and lighting phrases** — showing how identical prompt wording can branch into different execution mistakes.
 
@@ -212,7 +212,7 @@ Prompt wording vs. actual execution across the three prop and lighting slips (**
 :::
 :::
 
-That side-by-side makes the difference clear: **when a phrase leaves a seam open, the intent reads the same to a human — yet two runs invent two different patches** (hand switch vs. prop morph, blurred pull vs. skipped beat, warm dusk vs. slate-blue jump). Tight prop physics and consistent lighting language matter just as much as shot order.
+In @fig-r8-props, the pattern is easy to spot: **when a phrase leaves a seam open, the intent reads the same to a human — yet two runs invent two different patches** (hand switch vs. prop morph, blurred pull vs. skipped beat, warm dusk vs. slate-blue jump). Tight prop physics and consistent lighting language matter just as much as shot order.
 
 ##### Where Arthur's wardrobe broke
 
@@ -237,7 +237,7 @@ Motion loops contrasting Dave's clean Act 2 → Act 3 swap ($R_{8a}$) against Ar
 :::
 :::
 
-Three shots tell the whole wardrobe story: **#4** (Act 2 cuff insert), **#7** (faceless Act 3 rear view), and **#9** (face returns with the flare).
+In @fig-r8-loops, Arthur's crimson jacket vanishes on the exact cut where his face returns in **#9**. Comparing just three still moments — **#4** (Act 2 cuff insert), **#7** (faceless Act 3 rear view), and **#9** (face returns with the flare) — isolates the break directly.
 
 ::: {.study-outset}
 ::: {#fig-r8-wardrobe-strip}
@@ -289,10 +289,10 @@ Side-by-side comparison across **#4**, **#7**, and **#9** (**Dave** clean swaps 
 :::
 :::
 
-Writing `Subject wearing ... -> LABEL` coincided with **zero bare-noun outerwear stacking** across all $20$ shots — a clear step up from $R_{7b}$'s triple-stack. On **Arthur**, though, two things help explain why replacement still broke:
+In @fig-r8-wardrobe-strip, writing `Subject wearing ... -> LABEL` coincided with **zero bare-noun outerwear stacking** across all $20$ shots — a clear step up from $R_{7b}$'s triple-stack. On Arthur, though, two things help explain why replacement still broke:
 
 - **Similar Act 1–2 silhouettes:** Both jackets were warm earth-tone collared button-fronts, inviting persistence through **#6** (along with a minor early inner-shirt leak in **#3**, where Act 2's buttoned henley collar showed under the mustard jacket instead of Act 1's plain white tee).
-- **Bare alias after a faceless gap:** Swapping to crimson succeeded on faceless **#7–#8**, yet returning to **Arthur**'s face in **#9** with only the bare `CRIMSON-PARKA` alias snapped back to his last face-bound jacket — staying mustard into golden-hour **#10**, confirming real garment reversion rather than red flare spill.
+- **Bare alias after a faceless gap:** Swapping to crimson succeeded on faceless **#7–#8**, yet returning to Arthur's face in **#9** with only the bare `CRIMSON-PARKA` alias snapped back to his last face-bound jacket — staying mustard into golden-hour **#10**, confirming real garment reversion rather than red flare spill.
 
 So the alias format helped kill **stacking**, not **reversion**: keeping outfits visually distinct and repeating a couple of garment cues after faceless gaps remains just as important as the definition syntax.
 
@@ -307,7 +307,7 @@ Wrapping up $R_8$ as a single exact-prompt pair ($n = 2$, cast $\times$ seed con
 ::: {.callout-note appearance="minimal" collapse="true"}
 ## Technical cut-detection & audio note
 
-`ffmpeg scene >= 0.12` and `ffprobe` I-frames agreed exact frame-for-frame on all $9$ hard cuts ($10$ shots, $241\,\text{frames}$, $854\times 480$, $24\,\text{fps}$, $48\,\text{kHz}$ stereo AAC) on both clips: **$R_{8a}$** `0.833`, `1.667`, `2.458`, `3.208`, `4.792`, `5.667`, `6.625`, `7.625`, `8.833s` *(`PySceneDetect 0.7.4` missed `1.667s`)*; **$R_{8b}$** `0.958`, `1.833`, `2.708`, `3.333`, `5.500`, `6.333`, `7.250`, `8.042`, `8.958s` *(`PySceneDetect 0.7.4` raw missed `0.958s` & `6.333s`; compressed copy caught `0.958s`, missed `6.333s`)*. Active speech timings (`3.60–4.65s` Dave, `4.10–5.30s` Arthur) and cut lags ($42\,\text{ms}$ past `4.75s` vs. $50\,\text{ms}$ past `5.45s` — the first `<-40 dB` speech-band bins; $142\,\text{ms}$ vs. $200\,\text{ms}$ after active speech end) were measured from $50\,\text{ms}$ bandpass RMS waveforms; audio reviewed for zero music, zero sighs, and zero off-screen dialogue.
+`ffmpeg scene >= 0.12` and `ffprobe` I-frames agreed exact frame-for-frame on all $9$ hard cuts ($10$ shots, $241\,\text{frames}$, $854\times 480$, $24\,\text{fps}$, $48\,\text{kHz}$ stereo AAC) on both clips: **$R_{8a}$** `0.833`, `1.667`, `2.458`, `3.208`, `4.792`, `5.667`, `6.625`, `7.625`, `8.833s` *(`PySceneDetect 0.7.4` missed `1.667s`)*; **$R_{8b}$** `0.958`, `1.833`, `2.708`, `3.333`, `5.500`, `6.333`, `7.250`, `8.042`, `8.958s` *(`PySceneDetect 0.7.4` raw missed `0.958s` & `6.333s`; compressed copy caught `0.958s`, missed `6.333s`)*. Active speech timings ($3.60\text{–}4.65\,\text{s}$ Dave, $4.10\text{–}5.30\,\text{s}$ Arthur) and cut lags ($42\,\text{ms}$ past $4.75\,\text{s}$ vs. $50\,\text{ms}$ past $5.45\,\text{s}$ — the first bins below $-40\,\text{dB}$ in the speech band; $142\,\text{ms}$ vs. $200\,\text{ms}$ after active speech end) were measured from $50\,\text{ms}$ bandpass RMS waveforms; audio reviewed for zero music, zero sighs, and zero off-screen dialogue.
 :::
 
 ::: {.callout-note appearance="minimal"}
