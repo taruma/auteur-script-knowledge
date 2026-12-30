@@ -1,0 +1,353 @@
+{
+  "id": "R8a",
+  "level": "L3",
+  "levelLabel": "Fire-Lookout · Dave",
+  "title": "Autumn Fire-Lookout Trailer (Dave, 10 Shots, No Pacing)",
+  "variant": "Exact shared L3 prompt · no Pacing: / no [HOLD] · middle line #5",
+  "aspect": "16:9",
+  "duration": 10.04,
+  "res": "854×480 · 24 fps · 1.37 Mbps review copy",
+  "date": "2026-12-30",
+  "generatorMeta": "TBD (original archive: 5.37 Mbps, 241 frames, 48 kHz stereo AAC; review copy 1.37 Mbps)",
+  "portrait": {
+    "name": "Dave",
+    "src": "assets/you-everywhere/input-dave.jpg",
+    "note": "Web display copy of Dave's studio portrait; clean unwatermarked file sent to generator."
+  },
+  "video": "https://media.taruma.my.id/tests/you-everywhere/R8_A_DAVE%20-%20compressed.mp4",
+  "scrubber": "assets/you-everywhere/r8a-scrubber.jpg",
+  "strip": "assets/you-everywhere/r8a-strip-2fps.jpg",
+  "cutMethod": "ffmpeg scene >= 0.12 + I-frame index agreed exact frame-for-frame on all 9 hard cuts / 10 shots (241 frames; PySceneDetect 0.7.4 missed 1.667s).",
+  "rhythm": "0.75–1.21s unheld cuts · elastic #5 = 1.58s (38f) · cut 0.24s after final syllable peak",
+  "audio": "Foley + verbatim 'I told them this wind would turn.' in #5 (3.60–4.65s waveform, peak -17.7 dB sp). Pending human ear-check.",
+  "prompts": [
+    {
+      "key": "A",
+      "label": "Autumn Steel Fire-Lookout Character Trailer (Shared)",
+      "selected": true,
+      "text": "[INTENT]\nCreate a 10-second in-media-res character trailer set at an isolated autumn steel fire-lookout tower while a distant wildfire smoke plume thickens across a pine valley. Keep one clean, uninterrupted image per shot, crisp golden-hour autumn contrast, taut urgent momentum, and vivid natural color.\n\n[CHARACTERS]\n@image1 as Subject: Preserve Subject's exact facial identity, hair, age, and build across every shot. Render Subject strictly in the active garment defined in Wardrobe below, keeping crisp canvas, heavy cotton, and weatherproof shell textures integrated into cool wind-swept autumn mountain daylight in every frame. Exclude Subject's original reference clothing, collar, and accessories completely — replace every original garment with the assigned Wardrobe outfit on every cut.\n\n[AESTHETIC]\nWorld: High steel-lattice fire-lookout tower above an endless deep-green pine valley with a grey smoke plume rising on the far ridge, rusted grated steel catwalk, glass-walled timber watch cabin with pinned topographic maps, narrow exterior steel stairs, weathered yellow-painted hazard locker, windswept corner balcony rail overlooking the canyon\nColor & Light: Deep pine evergreen, fiery amber and rust autumn foliage, oxidized dark steel, warm low golden-hour sun slicing sharp diagonal shadows, mustard-ochre, bone-ivory, and burnt-crimson wardrobe accents, faint smoke-haze glow along the far horizon\nOptics & Texture: Crisp cinema prime geometry, subtle natural film grain, sharp specular glint off weathered steel and glass panes, tactile canvas weave, drifting ash specks and pine needles in wind\nSubject Scale: Sharp swings from tiny lone figure against vast canyon ridge to macro inserts of hands and cuffs to tight close-up beside smoke-reflecting glass\nAudio: Pure diegetic mountain-lookout foley — brisk pine wind buffeting steel girders, hollow boot clangs on grated catwalk, heavy rustling map paper, crisp brass pin slam, faint crisp radio click, metallic locker latch snap, sharp flare hiss; exactly one short spoken line in Shot 5 (\"I told them this wind would turn.\") delivered clearly and naturally, and zero vocal sounds, zero sighs, zero exhales, zero extra dialogue, and zero music anywhere else — sealed closed lips in every other shot\nWardrobe: Subject wearing a structured mustard-ochre button-front canvas chore jacket with folded collar over a crisp white tee and dark charcoal straight-leg canvas trousers -> MUSTARD-CHORE; Subject wearing a heavyweight bone-ivory collared utility overshirt with buttoned chest flaps over a warm light-grey henley and khaki field trousers -> IVORY-UTILITY; Subject wearing a burnt-crimson matte weatherproof zip parka with high stand collar and matte black cargo trousers -> CRIMSON-PARKA\n\n[SHOTLIST]\n- Extreme wide establishing aerial shot sweeping across a vast deep-green pine ridge under sharp golden-hour sun as a dark column of wildfire smoke climbs behind the horizon; Subject in MUSTARD-CHORE appears tiny walking briskly along the rusted upper catwalk of a tall steel-lattice fire-lookout tower. Crisp steady wide drift establishing towering height and isolated stakes; roaring valley wind whipping through pines.\n- Low-angle dynamic tracking shot climbing rusted exterior steel grating stairs mid-stride; Subject wearing MUSTARD-CHORE surges upward gripping the weathered iron rail with shoulders braced forward and sealed closed lips as amber dust skims past the treads. Energetic upward tilt matching pace; rapid hollow steel boot clangs.\n- Medium close-up against bright glare on the high watch deck; Subject wearing MUSTARD-CHORE snaps weathered metal binoculars firmly up against brow line, jaw taut and sealed closed lips, eyes locked intensely onto the distant smoking ridge beyond frame. Crisp slight handheld settle matching the snap; sharp metallic hinge clink and whistling crosswind.\n- Macro insert shot showing only Subject's hands and the sleeve cuff of IVORY-UTILITY slamming a sharp brass marker pin straight onto a wind-fluttering topographic ridge map across a scarred wooden watch table, scattering curled paper corners. Tight overhead push with instant impact focus; fierce paper snap and hard wooden thud.\n- Tight medium close-up inside the sunlit glass watch cabin with drifting smoke reflected faintly across the corner panes; Subject wearing IVORY-UTILITY pulls a coiled black field-radio handset sharply toward jaw mid-lean, gaze riveted hard past the window frame toward the far smoking ridge, lips opening to say once in a taut, dry, clear low voice: \"I told them this wind would turn.\" before shutting tightly as the line ends. Subtle tight handheld push tracking the lean; faint crisp radio click framing the clear spoken line.\n- Kinetic side-angle medium shot inside the watch cabin as Subject wearing IVORY-UTILITY slams the radio handset sharply back onto its iron wall cradle, spinning away mid-step toward the cabin door with sealed closed lips while loose wall charts rattle in the vibration. Brisk whip-pan catching the turn; sharp plastic-on-steel clatter and trembling window glass.\n- Rear-tracking medium shot following directly behind the clean unadorned back and shoulders of Subject wearing CRIMSON-PARKA striding fast along the narrow rusted steel exterior catwalk while fierce dusk wind whips the parka hem sideways and sweeps pine needles past frame. Energetic forward dolly glide keeping clear headroom; roaring high-altitude gusts and rapid steel-deck footfalls.\n- Tight insert shot showing only Subject's hands and the sleeve cuff of CRIMSON-PARKA wrenching open a weathered yellow-painted metal hazard locker door and yanking the wire pull-ring cleanly off a heavy cardboard signal-flare tube. Crisp close lateral track following the pull; heavy steel latch shriek and taut metallic ring snap.\n- Dramatic low-angle medium close-up out on the open dusk balcony; Subject wearing CRIMSON-PARKA drives the lit flare outward at arm's length as bright scarlet smoke and sparks rip sideways across jaw and cheek, eyes narrowed hard against the smoke with sealed closed lips. Tight tense lateral slide holding fiery crimson backlight; furious sizzling magnesium flare hiss and howling wind.\n- Dynamic medium-wide tracking pullback sweeping away down the windswept steel balcony railing above the darkening pine canyon as Subject wearing CRIMSON-PARKA plants one hand firmly on the cold iron bar while the burning flare trails bright red smoke low in the other hand, turning sharply toward the towering distant smoke plume with sealed closed lips and parka flapping fiercely in golden-amber dusk wind. Continuous energetic pullback exiting straight in motion through the final frame; rushing canyon gusts and sharp wind whistling across the iron rail."
+    }
+  ],
+  "shots": [
+    {
+      "n": 1,
+      "start": 0.0,
+      "end": 0.83,
+      "pair": 1,
+      "size": "EWS Est",
+      "loc": "Tower aerial",
+      "motion": "Slight drift",
+      "outfit": "MUSTARD-CHORE · distant speck",
+      "note": "Tower above pines, smoke rising upper-right; faint low wind rumble.",
+      "flag": "good"
+    },
+    {
+      "n": 2,
+      "start": 0.83,
+      "end": 1.67,
+      "pair": 1,
+      "size": "MS Low",
+      "loc": "Steel stairs",
+      "motion": "Tilt up",
+      "outfit": "MUSTARD-CHORE · white tee + charcoal pants",
+      "note": "Brisk climb up rusted grating stairs; crisp steel boot clangs.",
+      "flag": "good"
+    },
+    {
+      "n": 3,
+      "start": 1.67,
+      "end": 2.46,
+      "pair": 1,
+      "size": "MCU",
+      "loc": "Watch deck",
+      "motion": "Subtle push",
+      "outfit": "MUSTARD-CHORE · clean plain white tee",
+      "note": "Binoculars raised cleanly; blonde front streak intact.",
+      "flag": "good"
+    },
+    {
+      "n": 4,
+      "start": 2.46,
+      "end": 3.21,
+      "pair": 2,
+      "size": "CU Insert",
+      "loc": "Map desk",
+      "motion": "Push down",
+      "outfit": "IVORY-UTILITY · matching cream cuff",
+      "note": "Shortest shot (0.75s / 18f); brass pin seats upright on map.",
+      "flag": "good"
+    },
+    {
+      "n": 5,
+      "start": 3.21,
+      "end": 4.79,
+      "pair": 2,
+      "size": "MCU Line",
+      "loc": "Radio cab",
+      "motion": "Subtle push",
+      "outfit": "IVORY-UTILITY · overshirt + grey Henley",
+      "note": "Elastic 1.58s (38f): speech 3.60–4.65s; cut 0.04s after floor drop; handset held to left ear.",
+      "flag": "good"
+    },
+    {
+      "n": 6,
+      "start": 4.79,
+      "end": 5.67,
+      "pair": 2,
+      "size": "MS Whip",
+      "loc": "Wall cradle",
+      "motion": "Pan right",
+      "outfit": "IVORY-UTILITY · khaki trousers glimpsed",
+      "note": "Slams handset with right hand (0.16s post-cut); clean pivot away.",
+      "flag": "note"
+    },
+    {
+      "n": 7,
+      "start": 5.67,
+      "end": 6.63,
+      "pair": 3,
+      "size": "Rear MW",
+      "loc": "Catwalk",
+      "motion": "Forward dolly",
+      "outfit": "CRIMSON-PARKA · clean rear trap pass",
+      "note": "Unadorned crimson back + dark cargo pants; ash flecks slightly large.",
+      "flag": "good"
+    },
+    {
+      "n": 8,
+      "start": 6.63,
+      "end": 7.63,
+      "pair": 3,
+      "size": "CU Insert",
+      "loc": "Yellow locker",
+      "motion": "Push right",
+      "outfit": "CRIMSON-PARKA · matching red cuffs",
+      "note": "Crisp red cuff on yellow locker; minor blur glitch pulling flare pin.",
+      "flag": "note"
+    },
+    {
+      "n": 9,
+      "start": 7.63,
+      "end": 8.83,
+      "pair": 3,
+      "size": "MCU Flare",
+      "loc": "Balcony",
+      "motion": "Track left",
+      "outfit": "CRIMSON-PARKA · zip stand collar",
+      "note": "True crimson parka (not flare light) + blonde streak; flare ignites ~7.7s.",
+      "flag": "good"
+    },
+    {
+      "n": 10,
+      "start": 8.83,
+      "end": 10.04,
+      "pair": 3,
+      "size": "MW Exit",
+      "loc": "Rail corner",
+      "motion": "Subtle drift",
+      "outfit": "CRIMSON-PARKA · chest zip + cargo",
+      "note": "Flare stays in right hand (shoulder→waist drop); blonde streak dimmed by shadow.",
+      "flag": "note"
+    }
+  ],
+  "audit": [
+    {
+      "tag": "Realized",
+      "cue": "Elastic #5 pacing (no Pacing:)",
+      "text": "#5 stretched to 1.58s (38f) with zero [HOLD] or Pacing: block; cut hit 0.24s after final syllable peak and 0.04s after floor drop."
+    },
+    {
+      "tag": "Realized",
+      "cue": "3/3 clean swaps & 0/10 bleed",
+      "text": "Mustard/white/charcoal → ivory/grey Henley/khaki → crimson zip parka/black cargo; zero forest-green sweater bleed; #4/#8 cuffs match."
+    },
+    {
+      "tag": "Realized",
+      "cue": "Dialogue & trailer energy",
+      "text": "Verbatim 'I told them this wind would turn.' with off-screen gaze, zero L-cut, zero sighs/music; blonde streak clear #3/#5/#6/#9."
+    },
+    {
+      "tag": "Drifted / Leaked",
+      "cue": "Radio hand & flare pose jump",
+      "text": "#5 held handset to left ear then hung up with right hand in #6; #9→#10 flare arm dropped sharply from shoulder to waist."
+    },
+    {
+      "tag": "Ambiguous",
+      "cue": "#8 pin blur & #10 shadow streak",
+      "text": "#8 pull-ring detaches inside motion blur; #1 faint low rumble (wind vs. subtle drone); #10 blonde streak shadowed/dimmed."
+    }
+  ],
+  "timeline": {
+    "mediaLabel": "Media 9",
+    "formulaHTML": "<span><strong>Shots:</strong> 10 (ask: 10)</span><span><strong>Shape:</strong> Elastic #5 = 1.58s (38f) · other 9 avg 0.94s (no Pacing:)</span>",
+    "places": [
+      {
+        "name": "Tower",
+        "start": 0.0,
+        "end": 0.83,
+        "color": "var(--ye-p1)",
+        "shotIndices": [
+          0
+        ],
+        "note": "EWS aerial establishing; tiny speck."
+      },
+      {
+        "name": "Stair",
+        "start": 0.83,
+        "end": 1.67,
+        "color": "var(--ye-p1)",
+        "shotIndices": [
+          1
+        ],
+        "note": "Low-angle grating stair climb."
+      },
+      {
+        "name": "Bino",
+        "start": 1.67,
+        "end": 2.46,
+        "color": "var(--ye-p1)",
+        "shotIndices": [
+          2
+        ],
+        "note": "Binoculars snap; blonde streak intact."
+      },
+      {
+        "name": "Map",
+        "start": 2.46,
+        "end": 3.21,
+        "color": "var(--ye-p2)",
+        "shotIndices": [
+          3
+        ],
+        "note": "Insert (0.75s): ivory cuff + brass pin."
+      },
+      {
+        "name": "Radio #5",
+        "start": 3.21,
+        "end": 4.79,
+        "color": "var(--ye-p2)",
+        "shotIndices": [
+          4
+        ],
+        "note": "1.58s (38f) elastic spoken line."
+      },
+      {
+        "name": "Slam",
+        "start": 4.79,
+        "end": 5.67,
+        "color": "var(--ye-p2)",
+        "shotIndices": [
+          5
+        ],
+        "note": "Handset cradle slam 0.16s post-cut."
+      },
+      {
+        "name": "Rear",
+        "start": 5.67,
+        "end": 6.63,
+        "color": "var(--ye-p3)",
+        "shotIndices": [
+          6
+        ],
+        "note": "Crimson parka rear-view trap PASSED."
+      },
+      {
+        "name": "Lockr",
+        "start": 6.63,
+        "end": 7.63,
+        "color": "var(--ye-p3)",
+        "shotIndices": [
+          7
+        ],
+        "note": "Yellow locker + matching red cuffs."
+      },
+      {
+        "name": "Flare",
+        "start": 7.63,
+        "end": 8.83,
+        "color": "var(--ye-p3)",
+        "shotIndices": [
+          8
+        ],
+        "note": "True crimson parka + flare hiss."
+      },
+      {
+        "name": "Exit",
+        "start": 8.83,
+        "end": 10.04,
+        "color": "var(--ye-p3)",
+        "shotIndices": [
+          9
+        ],
+        "note": "Flare retained in right hand."
+      }
+    ],
+    "brackets": [
+      {
+        "label": "MUSTARD-CHORE",
+        "start": 0.0,
+        "end": 2.46,
+        "color": "var(--ye-p1)"
+      },
+      {
+        "label": "IVORY-UTILITY",
+        "start": 2.46,
+        "end": 5.67,
+        "color": "var(--ye-p2)"
+      },
+      {
+        "label": "CRIMSON-PARKA",
+        "start": 5.67,
+        "end": 10.04,
+        "color": "var(--ye-p3)"
+      }
+    ],
+    "roles": [
+      "Est",
+      "Climb",
+      "Bino",
+      "Insrt",
+      "Line",
+      "Slam",
+      "Rear",
+      "Insrt",
+      "Flare",
+      "Exit"
+    ],
+    "audio": {
+      "musicSub": "None",
+      "musicBar": "Zero music · 1 elastic line ('I told them this wind would turn.' #5) · #9 flare hiss",
+      "musicNote": "Blind-reported (pending human ear-check): zero music, zero sighs/exhales; speech 3.60–4.65s (-17.7 dB sp peak at 3.80s).",
+      "foleySub": "Diegetic",
+      "foleyBar": "Wind, steel clangs, map/pin peak (2.70s, -15.8 dB sp), cradle slam (4.95s onset / 5.05s peak), yellow latch, flare hiss (#9–#10)",
+      "foleyNote": "Flare hiss also sits inside 300–3400 Hz speech band — shaded separately from #5 vocal line."
+    },
+    "cutMarkers": [
+      {
+        "time": 3.8,
+        "tag": "Speech peak",
+        "note": "Peak -17.7 dB sp at 3.80s; final syllable peak 4.55s (-24.0 dB sp), cut at 4.792s."
+      },
+      {
+        "time": 7.75,
+        "tag": "Flare hiss",
+        "note": "Non-vocal magnesium ignition & burn (-18.6 dB sp at 7.70s)."
+      }
+    ],
+    "legend": [
+      {
+        "cls": "ye-flag-good",
+        "label": "Clean hit / swap pass"
+      },
+      {
+        "cls": "ye-flag-note",
+        "label": "Prop / pose / blur quirk"
+      },
+      {
+        "cls": "ye-flag-warn",
+        "label": "Wardrobe merge / revert"
+      }
+    ],
+    "foot": "I-frames + ffmpeg >= 0.12 match 9/9 cuts (241f; PySceneDetect missed 1.667s). 3/3 clean wardrobe swaps."
+  }
+}

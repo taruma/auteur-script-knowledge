@@ -10977,3 +10977,144 @@ button.ye-audio-cut.is-soft.is-selected {
   .ye-ws-stage { grid-template-columns: 1fr; }
   .ye-ws-acts { grid-template-columns: 1fr; }
 }
+
+/* ==== R8 Bespoke Plates (Metronome Δ, Audio->Video Alignment, Cast Comparator) ==== */
+.ye-r8-loops {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.ye-r8-metro-svg,
+.ye-r8-av-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ye-r7-legend i.is-dave { background: #2b7a78; border: none; }
+.ye-r7-legend i.is-arthur { background: #b85d2b; border: none; }
+
+.ye-r8-zero { stroke: var(--as-ink, #1f1f1c); stroke-width: 1.25; stroke-dasharray: 4 3; opacity: 0.72; }
+.ye-ar-tick.is-zero { fill: var(--as-ink, #1f1f1c); font-weight: 700; }
+
+.ye-r8-sp-col { fill: color-mix(in srgb, #b83a2d 9%, transparent); }
+.ye-r8-ins-col { fill: color-mix(in srgb, var(--as-ink, #1f1f1c) 4%, transparent); }
+
+.ye-r8-dbar.is-dave { fill: #2b7a78; opacity: 0.86; }
+.ye-r8-dbar.is-arthur { fill: #b85d2b; opacity: 0.86; }
+.ye-r8-dbar.is-spoken { opacity: 1; stroke: var(--as-ink, #1f1f1c); stroke-width: 0.8; }
+.ye-r8-dval { font-family: var(--as-font-mono, monospace); font-size: 8.5px; fill: var(--as-ink, #1f1f1c); font-weight: 600; }
+.ye-dur-sn.is-spoken { fill: #b54735; font-weight: 700; }
+
+.ye-r8-av-lane {
+  padding: 0.58rem 0 0.72rem;
+  border-top: 1px solid var(--as-border, rgba(31, 31, 28, 0.12));
+  text-align: left;
+}
+.ye-r8-av-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+  margin-bottom: 0.25rem;
+}
+.ye-r8-av-head strong { font-size: 0.78rem; color: var(--as-ink, #1f1f1c); }
+.ye-r8-av-stats { font-family: var(--as-font-mono, monospace); font-size: 0.65rem; color: var(--as-muted, #5e5b54); }
+.ye-r8-av-stats b { color: var(--as-ink, #1f1f1c); }
+
+.ye-r8-sh4 { fill: color-mix(in srgb, var(--as-ink, #1f1f1c) 4%, transparent); }
+.ye-r8-sh5 { fill: color-mix(in srgb, #2b7a78 10%, transparent); }
+.ye-r8-sh6 { fill: color-mix(in srgb, #8c6d1f 7%, transparent); }
+.ye-r8-cutline { stroke: var(--as-muted, #5e5b54); stroke-width: 1; stroke-dasharray: 3 2; }
+.ye-r8-cutline.is-main { stroke: var(--as-ink, #1f1f1c); stroke-width: 1.8; stroke-dasharray: none; }
+
+.ye-r8-mkr { stroke-width: 1.1; stroke-dasharray: 2 2; }
+.ye-r8-mkr.is-peak { stroke: #b54735; }
+.ye-r8-mkr.is-floor { stroke: #2b7a78; stroke-dasharray: 2 2; }
+.ye-r8-mkr.is-slam { stroke: #8c6d1f; }
+.ye-r8-mlbl { font-family: var(--as-font-mono, monospace); font-size: 8.5px; font-weight: 700; }
+.ye-r8-mlbl.is-peak { fill: #b54735; }
+.ye-r8-mlbl.is-floor { fill: #2b7a78; }
+.ye-r8-mlbl.is-slam { fill: #8c6d1f; }
+.ye-ws-svg-shell { stroke: rgba(20, 20, 18, 0.42); }
+.ye-r8-lip-strip { margin-top: 0.45rem; }
+
+.ye-ar-emph-card.is-slam { border-left: 2.5px solid #8c6d1f; }
+
+.ye-r8-spills {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 0.28rem;
+  margin: 0.6rem 0 0.72rem;
+}
+.ye-r8-spill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.08rem;
+  padding: 0.28rem 0.2rem;
+  border: 1px solid var(--as-border, rgba(31, 31, 28, 0.14));
+  border-radius: 2px;
+  background: transparent;
+  color: var(--as-muted, #5e5b54);
+  font-family: var(--as-font-mono, monospace);
+  font-size: 0.6rem;
+  cursor: pointer;
+}
+.ye-r8-spill strong { font-size: 0.68rem; color: var(--as-ink, #1f1f1c); }
+.ye-r8-spill.is-active {
+  border-color: var(--as-ink, #1f1f1c);
+  background: var(--as-surface-alt, rgba(31, 31, 28, 0.06));
+  color: var(--as-ink, #1f1f1c);
+}
+
+.ye-r8-pairstage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.ye-r8-pcard { margin: 0; text-align: left; }
+.ye-r8-pimg {
+  border: 1px solid var(--as-border, rgba(31, 31, 28, 0.16));
+  border-radius: 2px;
+  overflow: hidden;
+  cursor: zoom-in;
+  line-height: 0;
+}
+.ye-r8-pimg img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin: 0; }
+.ye-r8-pcard figcaption { padding: 0.36rem 0.08rem 0; font-size: 0.74rem; line-height: 1.38; color: var(--as-muted, #5e5b54); }
+.ye-r8-pcap-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.4rem; margin-bottom: 0.16rem; }
+.ye-r8-pcap-top strong { color: var(--as-ink, #1f1f1c); font-size: 0.76rem; }
+.ye-r8-pcap-top span { font-family: var(--as-font-mono, monospace); font-size: 0.62rem; }
+.ye-r8-pcard p { margin: 0; }
+
+.ye-r8-pals .ye-pal-col { cursor: pointer; }
+.ye-r8-pals .ye-pal-col.is-cs-active .ye-pal-thumb { outline: 2px solid var(--as-ink, #1f1f1c); outline-offset: -1px; }
+.ye-r8-pals .ye-pal-col.is-cs-active .ye-pal-sn { color: var(--as-ink, #1f1f1c); font-weight: 700; }
+
+[data-bs-theme="dark"] .ye-r7-legend i.is-dave,
+[data-bs-theme="dark"] .ye-r8-dbar.is-dave { fill: #5ab8b4; background: #5ab8b4; }
+[data-bs-theme="dark"] .ye-r7-legend i.is-arthur,
+[data-bs-theme="dark"] .ye-r8-dbar.is-arthur { fill: #e08d58; background: #e08d58; }
+[data-bs-theme="dark"] .ye-r8-mlbl.is-peak,
+[data-bs-theme="dark"] .ye-dur-sn.is-spoken { fill: #e58875; }
+[data-bs-theme="dark"] .ye-r8-mkr.is-peak { stroke: #e58875; }
+[data-bs-theme="dark"] .ye-r8-mlbl.is-floor { fill: #6cc0bd; }
+[data-bs-theme="dark"] .ye-r8-mkr.is-floor { stroke: #6cc0bd; }
+[data-bs-theme="dark"] .ye-r8-mlbl.is-slam { fill: #dfb05a; }
+[data-bs-theme="dark"] .ye-r8-mkr.is-slam { stroke: #dfb05a; }
+[data-bs-theme="dark"] .ye-r8-sp-col { fill: color-mix(in srgb, #e58875 13%, transparent); }
+[data-bs-theme="dark"] .ye-r8-sh5 { fill: color-mix(in srgb, #5ab8b4 14%, transparent); }
+[data-bs-theme="dark"] .ye-r8-sh6 { fill: color-mix(in srgb, #dfb05a 11%, transparent); }
+[data-bs-theme="dark"] .ye-ws-svg-shell { stroke: rgba(244, 241, 234, 0.36); }
+[data-bs-theme="dark"] .ye-ar-emph-card.is-slam { border-left-color: #dfb05a; }
+[data-bs-theme="dark"] .ye-r8-pimg { border-color: rgba(244, 241, 234, 0.16); }
+
+@media (max-width: 780px) {
+  .ye-r8-loops { grid-template-columns: 1fr; }
+  .ye-r8-spills { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .ye-r8-pairstage { grid-template-columns: 1fr; }
+}

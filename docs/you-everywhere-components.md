@@ -13,7 +13,7 @@ This internal maintainer document is the single source of truth for the bespoke 
 | **Data storage** | External JSON (`research/studies/data/*.json`) + build-time SVG charts (`tools/eval-charts.mjs`) | YAML frontmatter `footage:` + standalone `.txt` scripts | **Decoupled pure JSON partials** (`research/studies/_you-everywhere/_data/*.json`) inlined at build time via Quarto `{{< include >}}` (zero `fetch()`, `file://`-safe) |
 | **Visual chrome** | Okabe–Ito charts, KPI cards, rubric badges | Minimal media player + syntax-highlighted script card | **Borderless editorial monograph plates** (hairline top/bottom rules, inline SVG icons, zero card borders) |
 | **Evaluation style** | Numeric rubric pass/partial/fail scores | N/A | **Qualitative tags only** (`Realized`, `Drifted / Leaked`, `Omitted`, `Improvised (Helpful)`, `Ambiguous`) + human review |
-| **Runtime JS** | `assets/eval-interactive.js` | `_extensions/auteur/controls.html` | **13 classic `defer` scripts under `assets/ye/`** sharing `window.YE` (zero bundler, zero deps, theme-aware via `--as-*` CSS tokens) |
+| **Runtime JS** | `assets/eval-interactive.js` | `_extensions/auteur/controls.html` | **14 classic `defer` scripts under `assets/ye/`** sharing `window.YE` (zero bundler, zero deps, theme-aware via `--as-*` CSS tokens) |
 | **Timeline / pacing** | Static generated contact sheets | Video playback only | **2 fps filmstrip playback scrubber** + **interactive two-track arithmetic grid** (feature-flagged per run) |
 
 Do **not** mix `eval.css` / `eval-interactive.js` into this study, and do **not** load `you-everywhere.css` or `assets/ye/*` globally in `_quarto.yml`. Opt in strictly via the study's YAML `include-in-header`:
@@ -35,18 +35,19 @@ include-in-header:
   - text: '<script src="assets/ye/ye-r5-visuals.js" defer></script>'
   - text: '<script src="assets/ye/ye-r6-visuals.js" defer></script>'
   - text: '<script src="assets/ye/ye-r7-visuals.js" defer></script>'
+  - text: '<script src="assets/ye/ye-r8-visuals.js" defer></script>'
   - text: '<script src="assets/ye/ye-init.js" defer></script>'
 ```
 
-> **Quarto nested-include rule:** Per-run prose lives in `research/studies/_you-everywhere/_r1.qmd`–`_r7.qmd`, `_triad-a-recap.qmd`, and `_triad-b-recap.qmd` (leading `_` prevents standalone HTML rendering). Inside those partials, **nested `{{< include >}}` paths resolve relative to the parent document (`research/studies/`)**, so JSON includes must be written `{{< include _you-everywhere/_data/<name>.json >}}` — never `_data/<name>.json`. Image paths similarly stay `assets/you-everywhere/...`.
+> **Quarto nested-include rule:** Per-run prose lives in `research/studies/_you-everywhere/_r1.qmd`–`_r8.qmd`, `_triad-a-recap.qmd`, and `_triad-b-recap.qmd` (leading `_` prevents standalone HTML rendering). Inside those partials, **nested `{{< include >}}` paths resolve relative to the parent document (`research/studies/`)**, so JSON includes must be written `{{< include _you-everywhere/_data/<name>.json >}}` — never `_data/<name>.json`. Image paths similarly stay `assets/you-everywhere/...`.
 
 ### Decoupled File Map
 
 | File | Role |
 |---|---|
 | `research/studies/when-you-stop-writing-the-script.qmd` | Thin narrative spine calling `{{< include _you-everywhere/_*.qmd >}}` |
-| `research/studies/_you-everywhere/_r1.qmd`..`_r7.qmd`, `_triad-a-recap.qmd`, `_triad-b-recap.qmd` | Per-run prose, visual plates, Triad pause checkpoints, and `<script type="application/json">` include tags |
-| `research/studies/_you-everywhere/_data/*.json` | Pure, lintable JSON payloads (`r1`, `r2a`, `r2b`, `r2-morph`, `r2-dissector`, `r3a`, `r3b`, `r3-morph`, `r3a-dissector`, `r3b-dissector`, `r3-audit`, `r4a`, `r4b`, `r4-morph`, `r4a-dissector`, `r4b-dissector`, `r4-audit`, `r5a`, `r5b`, `r5a-dissector`, `r5b-dissector`, `r5-audit`, `r6a`, `r6b`, `r6b2`, `r6-dissector`, `r6-audit`, `r7a`, `r7b`, `r7a-dissector`, `r7b-dissector`, `r7-audit`) |
+| `research/studies/_you-everywhere/_r1.qmd`..`_r8.qmd`, `_triad-a-recap.qmd`, `_triad-b-recap.qmd` | Per-run prose, visual plates, Triad pause checkpoints, and `<script type="application/json">` include tags |
+| `research/studies/_you-everywhere/_data/*.json` | Pure, lintable JSON payloads (`r1`, `r2a`, `r2b`, `r2-morph`, `r2-dissector`, `r3a`, `r3b`, `r3-morph`, `r3a-dissector`, `r3b-dissector`, `r3-audit`, `r4a`, `r4b`, `r4-morph`, `r4a-dissector`, `r4b-dissector`, `r4-audit`, `r5a`, `r5b`, `r5a-dissector`, `r5b-dissector`, `r5-audit`, `r6a`, `r6b`, `r6b2`, `r6-dissector`, `r6-audit`, `r7a`, `r7b`, `r7a-dissector`, `r7b-dissector`, `r7-audit`, `r8a`, `r8b`, `r8-dissector`, `r8-audit`) |
 | `assets/ye/ye-core.js` | Shared `window.YE` registry (`esc`, `ICON`, formatters, `runs`, `loadRuns`, `allVideos`, `pauseOthers`, `collapseMiniListeners`, `collapseTimelineVideos`, `playerApis`, `pairApis`, listeners, lightbox + Escape close) |
 | `assets/ye/ye-run-card.js` | Single Run Card + Inspect modal (`mountSingleRunCard`, `closeModal`, `isModalOpen`) |
 | `assets/ye/ye-run-pair.js` | Dual-Run Pair Card (`mountRunPair`, `separatePrompts`, `pauseAll`, `isAnyPlaying`) |
@@ -59,7 +60,8 @@ include-in-header:
 | `assets/ye/ye-r5-visuals.js` | `R5` bespoke token-lookup, standalone `[EMOTION]`, unequal-hold stillness & false-color chroma-mask plates (`mountHoldEnergy`, `mountCanaryProof`, `mountEmotionArc`, `mountChromaLeak`) |
 | `assets/ye/ye-r6-visuals.js` | `R6` bespoke mixed-aspect `16:9` vs. `9:16` plates (`mountAspectStage`, `mountR6HoldMotion`, `mountOcclusionStrip`, `mountR6SeedMatrix`, `mountR6SeedDurations`) |
 | `assets/ye/ye-r7-visuals.js` | `R7` bespoke duration-profile (with rhythm contour), audio-envelope (with emphasized frames), lip-sync, thumbnail-palette & wardrobe-intent ledger plates (`mountR7DurationProfile`, `mountR7AudioRuler`, `mountR7LipSync`, `mountR7Palette`, `mountR7WardrobeLedger`) |
-| `assets/ye/ye-init.js` | Deterministic boot entrypoint (`YE.loadRuns()` → mount all 30 selectors in order with nesting guards) |
+| `assets/ye/ye-r8-visuals.js` | `R8` bespoke cross-cast trailer plates (`mountR8Metronome`, `mountR8AudioVideoAlign`, `mountR8AudioRuler`, `mountR8CastStage`, `mountR8WardrobeStudio`) with cut-locked vs. absolute `Audio → Video` alignment toggle and keyboard/focus restoration |
+| `assets/ye/ye-init.js` | Deterministic boot entrypoint (`YE.loadRuns()` → mount all 35 selectors in order with nesting guards) |
 
 ---
 

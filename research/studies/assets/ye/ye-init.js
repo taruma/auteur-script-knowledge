@@ -132,4 +132,24 @@
   document.querySelectorAll('[data-ye-r7-wardrobe]').forEach((mount) => {
     YE.mountR7WardrobeLedger?.(mount);
   });
+
+  document.querySelectorAll('[data-ye-r8-metronome]').forEach((mount) => {
+    YE.mountR8Metronome?.(mount);
+  });
+
+  document.querySelectorAll('[data-ye-r8-av-align]').forEach((mount) => {
+    YE.mountR8AudioVideoAlign?.(mount);
+  });
+
+  document.querySelectorAll('[data-ye-r8-audio]').forEach((mount) => {
+    YE.mountR8AudioRuler?.(mount);
+  });
+
+  document.querySelectorAll('[data-ye-r8-cast-stage]').forEach((mount) => {
+    YE.mountR8CastStage?.(mount);
+  });
+
+  document.querySelectorAll('[data-ye-r8-wardrobe]').forEach((mount) => {
+    YE.mountR8WardrobeStudio?.(mount);
+  });
 })();

@@ -31,6 +31,7 @@ include-in-header:
   - text: '<script src="assets/ye/ye-r5-visuals.js" defer></script>'
   - text: '<script src="assets/ye/ye-r6-visuals.js" defer></script>'
   - text: '<script src="assets/ye/ye-r7-visuals.js" defer></script>'
+  - text: '<script src="assets/ye/ye-r8-visuals.js" defer></script>'
   - text: '<script src="assets/ye/ye-init.js" defer></script>'
 ---
 
@@ -39,11 +40,11 @@ include-in-header:
   <div><span class="study-meta-label">Author</span><span class="study-meta-val">Taruma Sakti <em>(co-written with Gemini Helium)</em></span></div>
   <div><span class="study-meta-label">Date</span><span class="study-meta-val">Dec 2026</span></div>
   <div><span class="study-meta-label">Spec relation</span><span class="study-meta-val">Beyond Auteur Script <code>v0.4.0</code></span></div>
-  <div><span class="study-meta-label">Sample</span><span class="study-meta-val">15 planned slots · <span class="math inline">\(10\,\text{s}\)</span> (14 clips, <span class="math inline">\(R_1\)</span>–<span class="math inline">\(R_7\)</span>)</span></div>
+  <div><span class="study-meta-label">Sample</span><span class="study-meta-val">15 planned slots · <span class="math inline">\(10\,\text{s}\)</span> (16 clips, <span class="math inline">\(R_1\)</span>–<span class="math inline">\(R_8\)</span>)</span></div>
   <div><span class="study-meta-label">Platform</span><span class="study-meta-val">eachlabs.ai <em>(free credits)</em></span></div>
   <div><span class="study-meta-label">Video generator</span><span class="study-meta-val">HappyWan <em>(<code>TBD</code>)</em></span></div>
   <div><span class="study-meta-label">Evaluation</span><span class="study-meta-val">Gemini Helium + human review</span></div>
-  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Draft in progress · Rev 0.69</span></div>
+  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Draft in progress · Rev 0.70</span></div>
 </div>
 <p class="study-disclosure"><strong>Disclosure &amp; funding:</strong> All video generations in this study are run through <strong>eachlabs.ai</strong> using free credits provided courtesy of eachlabs.ai, on <strong>HappyWan</strong> (single pass, <span class="math inline">\(n = 1\)</span> per prompt variant by default — no rerolls or cherry-picking; targeted diagnostic seeds and paired prompt variants are added only when warranted and budget allows, and every clip is logged intact as a sub-run). I am not paid to conduct or publish this study. Every observation, opinion, and conclusion here is strictly my own and does not reflect the views of eachlabs.ai or any other company. This draft was co-written with <strong>Gemini Helium</strong>, which also assists with structured evaluation alongside my own human review. This is a non-normative observational study and does not alter the <strong>Auteur Script <code>v0.4.0</code></strong> specification.</p>
 ```
@@ -372,7 +373,7 @@ The Methodology tables above preserve the study's starting roadmap, while the lo
 | **$R_5$** | $L_3$ | Monochrome, aliases & `[EMOTION]` | Desert lighthouse B&W *(2 distinct prompts: $R_{5a}$, $R_{5b}$)* | Ruby | $16\text{:}9$ | Reviewed |
 | **$R_6$** | $L_3$ | Aspect pair ($16\text{:}9$ vs. $9\text{:}16$) | Night train station *(exact prompt: $R_{6a}$, $R_{6b}$ + diagnostic seed $R_{6b2}$)* | Robbie | $16\text{:}9$ / $9\text{:}16$ | Reviewed |
 | **$R_7$** | $L_3$ | Genre montage pair (`6` vs. `9`, counterbalanced line) | Espionage coast & Daylight sci-fi *(2 distinct prompts: $R_{7a}$, $R_{7b}$)* | Mark | $16\text{:}9$ | Reviewed |
-| **$R_8$** | $L_3$ | Uniform budget ($10$, no hold) | *TBD* | *TBD* | $16\text{:}9$ | Pending |
+| **$R_8$** | $L_3$ | Cross-cast trailer (`10`, no `Pacing:`, mid line) | Autumn steel fire-lookout *(exact prompt: Dave $R_{8a}$, Arthur $R_{8b}$)* | Dave / Arthur | $16\text{:}9$ | Reviewed *(ear-check pending)* |
 | **$R_9$** | $L_3$ | Starved budget ($12$ + hold) | *TBD* | *TBD* | $16\text{:}9$ | Pending |
 
 : Live tracker for the nine manual runs ($R_1$–$R_9$) across Triads A–C. {#tbl-manual-index tbl-colwidths="[7,7,23,24,16,8,15]"}
@@ -409,10 +410,11 @@ Triad C holds explicit $L_3$ binding constant while testing shot count, hold all
 
 {{< include _you-everywhere/_r7.qmd >}}
 
-- **$R_8$ ($L_3$, uniform budget, no holds)** — *Next up ($R_7$ human ear-check complete).*
-- **$R_9$ ($L_3$, starved budget)** — *Pending $R_8$ review.*
+{{< include _you-everywhere/_r8.qmd >}}
 
-**Triad C recap:** *In progress — $R_7$ reviewed (color `6` vs. `9` genre pair); awaiting $R_8$–$R_9$ footage for the full Triad C recap and read on $H_3$.*
+- **$R_9$ ($L_3$, starved budget)** — *Next up ($R_8$ human ear-check pending).*
+
+**Triad C recap:** *In progress — $R_7$ & $R_8$ reviewed (16 clips across $R_1$–$R_8$); awaiting $R_9$ footage for the full Triad C recap and read on $H_3$.*
 
 Once $R_1$–$R_9$ are complete, the manual phase will be summarized here — separating what explicit human direction reliably solved from what remained tedious or fragile. That friction directly motivates the next chapter: dissecting the single-prompt compiler built to handle the remaining six slots ($R_{10}$–$R_{15}$).
 
@@ -502,10 +504,11 @@ On $R_1$, both PySceneDetect (`detect-content` and `detect-adaptive`) and raw `f
 @tbl-revisions records the editorial and structural revisions made to this draft.
 
 <details>
-<summary><strong>Show revision history (Rev 0.4–0.69)</strong></summary>
+<summary><strong>Show revision history (Rev 0.4–0.70)</strong></summary>
 
 | Date | Revision | Summary |
 |---|---|---|
+| **2026-12-30** | **Rev 0.70** | Added **$R_8$** (`_r8.qmd`, exact shared $L_3$ Autumn steel fire-lookout trailer across **Dave** $R_{8a}$ & **Arthur** $R_{8b}$, zero `Pacing:` / zero `[HOLD]`, middle 7-word line `"I told them this wind would turn."`, `Subject wearing ... -> LABEL`, 3 est/insert shots) via 4-stage blind evaluation (`ffmpeg >= 0.12` + I-frames + `2 fps` strips; `PySceneDetect 0.7.4` missed `1.667s` in $R_{8a}$ and `0.958s`/`6.333s` in $R_{8b}$; `50 ms` full/speech-band envelopes; isolated blind evaluators + cross-cast arbitration). Added **`ye-r8-visuals.js`** (Metronome $\Delta$, Cut-locked/Absolute `Audio → Video` zoom, speech-vs-flare ruler, cross-cast `854×480` comparator, Wardrobe Inspector), `r8a/b.json`, `r8-dissector.json`, `r8-audit.json`, 2 portraits, 20 native `854×480` frames, 20 thumbs, 12 lip-sync crops, 2 peak frames, and 2 WebP loops. Human ear-check pending. |
 | **2026-12-27** | **Rev 0.69** | Final pre-$R_8$ audit cleanup across **`_r7.qmd`**, `r7a/b-dissector.json`, `r7b.json`, and `r7-audit.json`: fixed stale dissector jump labels (`↓ Duration profile`, `↓ Wardrobe inspector`), removed remaining portrait-clothing recitation in `r7a-dissector.json`, corrected `R7a` Act 1 wording (`linen overshirt`), narrowed `R7b` stacking spans from `#1–#6`/`#1–#9` to `#2–#6`/`#2–#9`, clarified `50 ms` bin-start vs. inclusive speech durations and `6.40–6.95s` boom-tail gap, and softened causal phrasing on `R7b` stacking. |
 | **2026-12-27** | **Rev 0.68** | Trimmed filler and portrait-clothing recitations in **`_r7.qmd`** and integrated Taruma's reflections: weak teaser feel as a script-planning miss (still readable via structured prompts), dialogue-vs-hold share ($\sim 18\%$/$23\%$ and $\sim 15\%$/$32\%$), Auteur Script `State`-stacking hypothesis (`Subject wearing ... -> LABEL`), dropping `Pacing:` next run, and calibrated black-box expectations. |
 | **2026-12-25** | **Rev 0.67** | Reshaped the study plan from **20 slots (6 triads + capstone)** down to **15 planned slots / 5 Triads (A–E)** with single-pass ($n = 1$) per prompt variant by default (extra seeds/paired variants only when diagnostically warranted and budget allows): folded old `R20` into `R10a`/`R10b`, old `R11+R12` into `R11a`/`R11b`, old `R16+R17` into `R12a`/`R12b`, and old `R19` (+ optional `R18` terse format) into `R15`; dropped redundant teaser `R15`; updated YAML metadata, Abstract, Drafting checklist, `#sec-triads` (`#tbl-triad-d`/`e`), Operating Rules, Reference portraits (`15` slots / `11` worlds already in `R1–R7`), Pass 1, `#tbl-limits`, `H4`–`H6`, Prompt anatomy, and Compiled trials. |
