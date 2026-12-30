@@ -60,8 +60,8 @@ include-in-header:
 | `assets/ye/ye-r5-visuals.js` | `R5` bespoke token-lookup, standalone `[EMOTION]`, unequal-hold stillness & false-color chroma-mask plates (`mountHoldEnergy`, `mountCanaryProof`, `mountEmotionArc`, `mountChromaLeak`) |
 | `assets/ye/ye-r6-visuals.js` | `R6` bespoke mixed-aspect `16:9` vs. `9:16` plates (`mountAspectStage`, `mountR6HoldMotion`, `mountOcclusionStrip`, `mountR6SeedMatrix`, `mountR6SeedDurations`) |
 | `assets/ye/ye-r7-visuals.js` | `R7` bespoke duration-profile (with rhythm contour), audio-envelope (with emphasized frames), lip-sync, thumbnail-palette & wardrobe-intent ledger plates (`mountR7DurationProfile`, `mountR7AudioRuler`, `mountR7LipSync`, `mountR7Palette`, `mountR7WardrobeLedger`) |
-| `assets/ye/ye-r8-visuals.js` | `R8` bespoke cross-cast trailer plates (`mountR8Metronome`, `mountR8AudioVideoAlign`, `mountR8AudioRuler`, `mountR8CastStage`, `mountR8WardrobeStudio`) with cut-locked vs. absolute `Audio → Video` alignment toggle and keyboard/focus restoration |
-| `assets/ye/ye-init.js` | Deterministic boot entrypoint (`YE.loadRuns()` → mount all 35 selectors in order with nesting guards) |
+| `assets/ye/ye-r8-visuals.js` | `R8` bespoke cross-cast trailer plates (`mountR8Tempo`, `mountR8CastStage`) — edit tempo curve against a `±1f` locked zone with 3-part time split (`Pre-#5 \| #5 \| Post-#5`), plus native `854×480` side-by-side cast comparator |
+| `assets/ye/ye-init.js` | Deterministic boot entrypoint (`YE.loadRuns()` → mount all 32 selectors in order with nesting guards) |
 
 ---
 

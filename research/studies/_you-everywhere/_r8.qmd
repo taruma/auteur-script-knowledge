@@ -1,6 +1,12 @@
 #### $R_8$ — Cross-Cast Fire-Lookout Trailer ($L_3$, No `Pacing:`) {#sec-r8}
 
-$R_8$ hands one **exact verbatim $L_3$ prompt** (`10` shots, $16\text{:}9$, portrait-only `@image1`, zero voice MP3) to two different actors — **Dave ($R_{8a}$)** and **Arthur ($R_{8b}$)**. Every `Pacing:` line and `[HOLD]` tag is removed, and a seven-word line sits right inside **#5** to test whether speech bends the $1.00\,\text{s}$ grid when nothing protects the clock — alongside full-state wardrobe aliases (`Subject wearing ... -> LABEL`) and an in-media-res trailer structure with three establishing or insert shots (**#1**, **#4**, **#8**).
+$R_8$ gives one **exact verbatim $L_3$ prompt** (`10` shots, $16\text{:}9$, portrait-only `@image1`, zero voice MP3) to two different actors — **Dave ($R_{8a}$)** and **Arthur ($R_{8b}$)** — with every `Pacing:` line and `[HOLD]` tag removed. A single seven-word line sits inside **#5**, every outfit uses `Subject wearing ... -> LABEL`, and three establishing/insert shots (**#1**, **#4**, **#8**) break up the character framing.
+
+Three things stood out immediately:
+
+- **Speech bent the clock:** Without `Pacing:`, both clips stretched **#5** around their own actor's spoken line (**$1.58\,\text{s}$** on Dave, **$2.17\,\text{s}$** on Arthur) and cut right after the last word, letting the other nine shots spread across $0.63\text{–}1.21\,\text{s}$ instead of locking flat like $R_7$.
+- **Same prompt, opposite wardrobe luck:** **Dave** landed all three swaps cleanly. **Arthur** kept his mustard jacket through **#6**, switched to crimson on faceless **#7–#8**, and **snapped back to mustard** the moment his face returned in **#9**.
+- **Trailer verbs beat postcard walks:** Even with minor prop slips (radio hand/style, skipped flare strike, **#9** sky shift), both clips actually *move* like an in-media-res teaser.
 
 ::: {.study-outset}
 ::: {#fig-r8-prompt}
@@ -16,7 +22,7 @@ Shared verbatim $R_8$ prompt sent identically to **Dave ($R_{8a}$)** and **Arthu
 </script>
 :::
 
-The prompt in @fig-r8-prompt removes three choices that shaped $R_7$: no `Pacing:` line, no `[HOLD]` tags, and no passive postcard walks. Every outfit is written with `Subject wearing ... -> LABEL` (top and trousers), **#4** and **#8** show only hands and cuffs, **#7** tests a rear-view swap, and **#5** puts `"I told them this wind would turn."` mid-action beside the radio and window. Both unedited first-pass clips appear side by side below.
+The prompt in @fig-r8-prompt drops `Pacing:` and `[HOLD]`, replaces passive walks with physical verbs, and puts `"I told them this wind would turn."` mid-action beside the radio window. Both unedited first-pass clips appear side by side below.
 
 ::: {.study-outset .ye-run-figure}
 ::: {#med-r8-card}
@@ -48,11 +54,11 @@ $R_8$ run plate — Dave ($R_{8a}$) vs. Arthur ($R_{8b}$), identical $L_3$ promp
 </script>
 :::
 
-From frame one in @med-r8-card, the in-media-res trailer structure shifts sharply away from $R_7$'s postcard feel: both clips land all $10/10$ shots in exact order with climbing smoke, urgent motion, zero studio-garment bleed (**$0/19$** garment-visible frames; $R_{8b}$ **#1** shows only the tower), and zero studio-smile bleed across Arthur's five face-visible shots (**#3, #5, #6, #9, #10**). The two actors speak the exact line at different speeds — and both clips let picture bend around it.
+Both clips deliver all $10/10$ cuts in exact order with climbing wildfire smoke, sharp foley, and **zero music, zero sighs, and zero off-screen dialogue spillover** *(audio pending human ear-check)*.
 
-##### Metronome break & audio-to-video timing
+##### Same prompt, different clock
 
-With zero `Pacing:` and zero `[HOLD]` tags, these plates check whether the clips settle into a flat $1.00\,\text{s}$ metronome — or stretch **#5** around each actor's own spoken line.
+When `Pacing:` and `[HOLD]` disappear, the shared timeline shows whether both clips fall into a flat $1.00\,\text{s}$ grid — or bend around **#5**'s spoken line.
 
 ::: {.study-outset}
 ::: {#fig-r8-grid}
@@ -64,7 +70,7 @@ With zero `Pacing:` and zero `[HOLD]` tags, these plates check whether the clips
      data-ye-media-label="Media 9"
      data-ye-legend-warn="Wardrobe merge / revert"
      data-ye-shared-audio="Pending human ear-check · blind reports heard verbatim 'I told them this wind would turn.' in #5, zero music, zero sighs"
-     data-ye-shared-audio-note="Both isolated blind evaluators heard the exact 7-word line cleanly inside #5 with zero L-cut spillover, zero music, and zero sighs. #9–#10 magnesium flare hiss sits inside 300–3400 Hz and is shaded separately below."
+     data-ye-shared-audio-note="Both clips kept the 7-word line cleanly inside #5 with zero L-cut spillover, zero music, and zero sighs. #9–#10 carry magnesium flare hiss."
      role="region"
      aria-label="Shared-ruler timeline comparing R8a Dave and R8b Arthur across 10 seconds"></div>
 ```
@@ -73,68 +79,30 @@ $R_8$ shared-ruler timeline comparing Dave ($R_{8a}$) and Arthur ($R_{8b}$) acro
 :::
 :::
 
-In @fig-r8-grid, **neither clip cut on a flat $1.00\,\text{s}$ metronome.** Plotting every shot's deviation from $1.00\,\text{s}$ exposes the elastic spike right on **#5** and the squeeze across its neighbors.
+In @fig-r8-grid, neither clip cuts on a flat $1.00\,\text{s}$ metronome. Plotting the shot durations as a **tempo curve** beside a three-part time split makes the elastic swing around **#5** obvious at a glance.
 
 ::: {.study-outset}
-::: {#fig-r8-durations}
+::: {#fig-r8-tempo}
 ```{=html}
-<div class="ye-r8-durations"
-     data-ye-r8-metronome="R8"
+<div class="ye-r8-tempo"
+     data-ye-r8-tempo="R8"
      role="region"
-     aria-label="Deviation from 1.00s baseline across all 10 shots for Dave and Arthur"></div>
+     aria-label="Edit tempo curve and 3-part time split across all 10 shots for Dave and Arthur"></div>
 ```
 
-Deviation from a flat $1.00\,\text{s}$ cut across all $10$ shots (**Dave** vs. **Arthur**, zero `Pacing:` / zero `[HOLD]`).
+Edit tempo curve against an $R_7$-style $\pm 1\,\text{frame}$ locked zone and three-part time split (**Dave** vs. **Arthur**).
 :::
 :::
 
-The bars in @fig-r8-durations show clear elastic rubber-banding ($n = 2$, same prompt, cast $\times$ seed):
+Three clear timing patterns jump out of @fig-r8-tempo ($n = 2$, cast $\times$ seed confounded):
 
-- **Both clips stretched #5 well past $1.00\,\text{s}$:** **Dave** ran **$1.58\,\text{s}$** ($38\,\text{frames}$, $+0.58\,\text{s}$), leaving the other nine shots averaging $0.94\,\text{s}$ ($0.75\text{–}1.21\,\text{s}$). **Arthur** ran **$2.17\,\text{s}$** ($52\,\text{frames}$, $+1.17\,\text{s}$ — **$+14\,\text{frames}$ longer than Dave**), squeezing the other nine shots down to $0.88\,\text{s}$ average ($0.63\text{–}1.08\,\text{s}$, with **#4** compressed to just $15\,\text{frames}$).
-- **The `#1–#4` opening stayed nearly synced:** Both clips entered **#5** only $3\,\text{frames}$ apart ($3.208\,\text{s}$ vs. $3.333\,\text{s}$), then diverged sharply once speech started.
+- **Speech pulled `#5` far past $1.00\,\text{s}$:** **Dave** ran **$1.58\,\text{s}$** ($38\,\text{frames}$), **Arthur** ran **$2.17\,\text{s}$** ($52\,\text{frames}$, $+14\,\text{frames}$ longer) because Arthur started speaking $0.50\,\text{s}$ later ($4.10\,\text{s}$ vs. $3.60\,\text{s}$) and took slightly longer ($1.20\,\text{s}$ vs. $1.05\,\text{s}$). Yet both clips cut to **#6** right after the line dropped to silence ($42\,\text{ms}$ past `4.75s` on Dave; $50\,\text{ms}$ past `5.45s` on Arthur — first `<-40 dB` speech-band bins, or $142\text{–}200\,\text{ms}$ after active speech ends) — no off-screen spillover *(pending human ear-check)*.
+- **Arthur stole the extra time from the back half:** Both entered **#5** almost together (**$3.21\,\text{s}$** vs. **$3.33\,\text{s}$**, just $3\,\text{frames}$ apart), leaving **#6–#10** squeezed to **$4.54\,\text{s}$** on Arthur versus **$5.25\,\text{s}$** on Dave.
+- **Unspoken shots loosened dramatically:** Unlike $R_7$ (where `Pacing:` held unheld shots within $\pm 1\,\text{frame}$), the nine non-**#5** shots in *both* clips wandered across an **$11\,\text{frame}$ ($0.46\,\text{s}$) spread** — $0.75\text{–}1.21\,\text{s}$ on Dave (average $0.94\,\text{s}$) and $0.63\text{–}1.08\,\text{s}$ on Arthur (average $0.88\,\text{s}$, squeezing **#4** to $15\,\text{frames}$).
 
-Toggle between **Cut-locked** and **Absolute clock** below to see why Arthur's **#5** stretched $+14\,\text{frames}$ longer.
+##### Same prompt, two actors
 
-::: {.study-outset}
-::: {#fig-r8-av-align}
-```{=html}
-<div class="ye-r8-av-align"
-     data-ye-r8-av-align="R8"
-     role="region"
-     aria-label="Audio to video alignment zoom overlaying #4, #5, and #6 cut seams against 50ms speech waveforms"></div>
-```
-
-`Audio → Video` alignment zoom overlaying **#4 | #5 | #6** cuts against $50\,\text{ms}$ speech-band waveforms and **#5** face crops.
-:::
-:::
-
-Switching @fig-r8-av-align to **Cut-locked ($\Delta t = 0$)** exposes the sharpest timing lock in the study so far:
-
-- **Different speech start, tightly aligned cut exit:** Arthur started speaking **$0.50\,\text{s}$ later** ($4.10\,\text{s}$ vs. $3.60\,\text{s}$) and ran **$0.15\,\text{s}$ longer** ($1.20\,\text{s}$ vs. $1.05\,\text{s}$), yet both clips landed **#5 → #6** at **$42\,\text{ms}$ vs. $50\,\text{ms}$** after the first bin dropping below $-40\,\text{dB}$ speech-band *(note: Dave's speech-band level keeps falling post-cut to $-44.0\,\text{dB}$ at $4.85\,\text{s}$)* and **$158\,\text{ms}$ vs. $150\,\text{ms}$** ahead of the **#6** cradle-slam onset *(final syllable peak **$242\,\text{ms}$ vs. $300\,\text{ms}$** pre-cut — a $58\,\text{ms}$ gap across a $0.58\,\text{s}$ shot-length swing)*. That $8\,\text{ms}$ spread sits well below both one $50\,\text{ms}$ audio bin and one $24\,\text{fps}$ frame ($41.7\,\text{ms}$), so read it as close alignment, not sub-frame precision.
-- **Methodology catch (ear vs. waveform):** Both isolated blind ear estimates ran $200\text{–}400\,\text{ms}$ early (conflating Dave's $3.25\,\text{s}$ radio grab click with onset, and Arthur's $5.05\,\text{s}$ mid-phrase dip with end). Cut-lag math in this section comes strictly from the $50\,\text{ms}$ speech-band waveform.
-
-##### Full-track audio check
-
-Because **#9–#10** introduce a loud magnesium flare hiss inside the same $300\text{–}3400\,\text{Hz}$ band as human speech, the full-track ruler separates **#5**'s vocal line from the flare burn and checks for music or unrequested sighs.
-
-::: {.study-outset}
-::: {#fig-r8-audio}
-```{=html}
-<div class="ye-r8-audio"
-     data-ye-r8-audio="R8"
-     role="region"
-     aria-label="Full-track 50ms audio envelope separating #5 speech from #9-10 magnesium flare hiss"></div>
-```
-
-Full-band vs. speech-band ($300\text{–}3400\,\text{Hz}$) $50\,\text{ms}$ envelope separating **#5** speech from **#9–#10** flare hiss *(pending human ear-check)*.
-:::
-:::
-
-In @fig-r8-audio, both clips stay free of music and free of sighs or exhales across all $20$ shots combined *(pending human ear-check)*. The single loudest transient in *both* clips is actually the **#4** brass pin / map snap (**$-15.8\,\text{dB}$ sp / $-14.3\,\text{dB}$ full** at $2.70\,\text{s}$ on Dave; **$-16.1\,\text{dB}$ sp / $-14.8\,\text{dB}$ full** at $2.90\,\text{s}$ on Arthur), followed cleanly by **#5** speech ($-17.7\,\text{dB}$ / $-19.5\,\text{dB}$ sp), the **#6** cradle-slam peak ($-18.1\,\text{dB}$ at $5.05\,\text{s}$ / $-17.0\,\text{dB}$ at $5.70\,\text{s}$ sp), and the **#9** flare ignition and burn ($-18.6\,\text{dB}$ / $-18.1\,\text{dB}$ sp).
-
-##### Cross-cast comparison & wardrobe state test
-
-Because both clips share the exact same prompt, stepping through **#1–#10** compares likeness, props, and whether `Subject wearing ... -> LABEL` held cleanly across both actors.
+Stepping through **#1–#10** side by side checks whether identity, gaze, props, and studio-garment exclusion hold up across two very different actors.
 
 ::: {.study-outset}
 ::: {#fig-r8-cast-stage}
@@ -149,9 +117,15 @@ Interactive cross-cast shot comparator (**Dave** vs. **Arthur**, native $854\tim
 :::
 :::
 
-In @fig-r8-cast-stage, **zero studio-garment bleed** appears in any garment-visible frame (**$0/19$** against Dave's `#10231c` sweater and Arthur's `#1f2234` sweatshirt; $R_{8b}$ **#1** shows only the tower), Dave's blonde front streak survives **#3, #5, #6, #9** (shadowed in **#10**) with his bright blue eyes clearly visible in **#5**'s tight crop, Arthur drops his studio smile across all five face-visible shots (**#3, #5, #6, #9, #10**), the yellow locker gives razor-sharp crimson cuff contrast in **#8**, and both finales keep the burning flare in the right hand through **#10**.
+In @fig-r8-cast-stage, portrait exclusion worked across every garment-visible frame (**$0/19$** bleed; $R_{8b}$ **#1** shows only the tower), **Dave** kept his blonde front streak through **#3, #5, #6, #9** (shadowed in **#10**), **Arthur** dropped his studio smile across all five face-visible shots (**#3, #5, #6, #9, #10**), both held their gaze off-lens in **#5**, and both kept the burning flare in hand through **#10**. The remaining glitches were small prop and sky slips:
 
-Yet Act 3 diverges dramatically in motion — clean crimson continuity on Dave versus a snap reversion back to mustard on Arthur.
+- **Radio handset (`#5 → #6`):** **Dave** held it to his left ear in **#5** then slammed with his right hand in **#6**; **Arthur** switched from a CB palm mic in **#5** to a tall phone handset in **#6**.
+- **Flare ignition (`#8 → #9`):** Prompting a *"wire pull-ring"* straight into a *"lit flare"* left no strike beat — **Dave** blurred the pull in **#8**, while **Arthur** cut clean pre-ignition.
+- **Sky shift (`#9`):** Writing *"dusk balcony"* inside a golden-hour world coincided with **Arthur**'s sky jumping dark slate-blue in **#9**, then back to golden hour in **#10**.
+
+##### Where Arthur's wardrobe broke
+
+Even with zero bare-noun jacket stacking on either clip, Act 3 diverged sharply in motion — clean crimson continuity on **Dave** versus a snap reversion back to mustard on **Arthur**.
 
 ::: {.study-outset}
 ::: {#fig-r8-loops}
@@ -163,7 +137,7 @@ Yet Act 3 diverges dramatically in motion — clean crimson continuity on Dave v
   </figure>
   <figure class="ye-r7-loop-card">
     <img src="assets/you-everywhere/r8b-revert-loop.webp" alt="Looping animation of R8b Arthur shots 7 to 10 showing crimson jacket on faceless rear view and yellow locker, then reverting to mustard jacket on #9 flare and #10 exit." loading="lazy">
-    <figcaption><strong>R<sub>8b</sub> · Arthur reversion (#7 → #10):</strong> 3.6s loop. Crimson jacket appears cleanly on faceless #7–#8, then snaps back to mustard chore jacket + cream Henley when his face returns in #9–#10.</figcaption>
+    <figcaption><strong>R<sub>8b</sub> · Arthur reversion (#7 → #10):</strong> 3.6s loop. Crimson jacket appears cleanly on faceless #7–#8, then snaps back to mustard chore jacket when his face returns in #9–#10.</figcaption>
   </figure>
 </div>
 ```
@@ -172,47 +146,82 @@ Motion loops contrasting Dave's clean Act 2 → Act 3 swap ($R_{8a}$) against Ar
 :::
 :::
 
-In @fig-r8-loops, Arthur's **#7–#8** red jacket disappears on the exact cut where his face returns in **#9**. Inspecting every shot against its verbatim `Subject wearing ... -> LABEL` definition maps all three failures cleanly.
+Comparing just three moments — **#4** (Act 2 cuff insert), **#7** (faceless Act 3 rear view), and **#9** (face returns with flare) — shows the exact break without needing a full swatch matrix.
 
 ::: {.study-outset}
-::: {#fig-r8-wardrobe}
-```{=html}
-<div class="ye-r8-wardrobe"
-     data-ye-r8-wardrobe="R8"
-     role="region"
-     aria-label="Interactive wardrobe inspector contrasting Subject wearing aliases against observed frames in R8a and R8b"></div>
-```
+::: {#fig-r8-wardrobe-strip}
+::: {.ye-r8-wgrid}
+::: {.ye-r8-wrow-label}
+**R~8a~ · Dave** — clean replacement baseline [3/3 swaps]{.is-ok}
+:::
+::: {.ye-r8-wcells}
+::: {.ye-r8-wcell}
+![](assets/you-everywhere/r8a-s4-map.jpg){.lightbox group="r8-wardrobe" description="R8a Dave · #4 Map cuff — swapped cleanly to bone-ivory." fig-alt="R8a Dave shot 4 map insert showing clean bone-ivory sleeve cuff."}
 
-Interactive wardrobe inspector auditing `Subject wearing ... -> LABEL` across all $20$ shots of **Dave ($R_{8a}$)** and **Arthur ($R_{8b}$)**.
+**#4 · Map cuff:** Swapped cleanly to bone-ivory.
+:::
+::: {.ye-r8-wcell}
+![](assets/you-everywhere/r8a-s7-rear.jpg){.lightbox group="r8-wardrobe" description="R8a Dave · #7 Rear catwalk — clean crimson parka back." fig-alt="R8a Dave shot 7 rear catwalk view showing clean crimson zip parka."}
+
+**#7 · Rear catwalk:** Clean crimson parka back.
+:::
+::: {.ye-r8-wcell}
+![](assets/you-everywhere/r8a-s9-flare.jpg){.lightbox group="r8-wardrobe" description="R8a Dave · #9 Face returns — holds crimson zip parka." fig-alt="R8a Dave shot 9 balcony flare shot holding crimson zip parka."}
+
+**#9 · Face returns:** Holds crimson zip parka.
 :::
 :::
 
-In @fig-r8-wardrobe, **`Subject wearing ... -> LABEL` coincided with zero bare-noun jacket stacking on either actor** — Dave nailed **$3/3$** clean swaps with matching insert cuffs (**#4**, **#8**). On Arthur ($n = 1$ failing clip; Dave passed identical wording), two different failure modes appeared:
+::: {.ye-r8-wrow-label}
+**R~8b~ · Arthur** — persistence + faceless-gap reversion [kept mustard #1–#6 · reverted #9–#10]{.is-bad}
+:::
+::: {.ye-r8-wcells}
+::: {.ye-r8-wcell .is-fail}
+![](assets/you-everywhere/r8b-s4-map.jpg){.lightbox group="r8-wardrobe" description="R8b Arthur · #4 Map cuff — mustard-tan persisted (no ivory swap)." fig-alt="R8b Arthur shot 4 map insert showing mustard-tan cuff persisting instead of bone-ivory."}
 
-- **Outer-shell persistence + early Henley merge (#3–#6):** Acts 1 and 2 shared collared, button-front earth-tone layers — a plausible cue for why Arthur kept the mustard outer shell through **#6** (including **#4**'s tan cuff) and pulled Act 2's buttoned cream Henley inward early in **#3**.
-- **Face-return reversion (#9–#10):** One plausible reading is retrieval after the faceless gap: after two faceless crimson shots (**#7** rear, **#8** hands), returning to Arthur's face in **#9** with only the bare `CRIMSON-PARKA` alias may have snapped back to the last face-bound jacket (mustard chore + cream Henley). Shaded shoulder light in **#9** and golden-hour back light in **#10** confirm the reversion is real garment color, not flare spill.
+**#4 · Map cuff:** Mustard-tan persisted (no ivory swap).
+:::
+::: {.ye-r8-wcell}
+![](assets/you-everywhere/r8b-s7-rear.jpg){.lightbox group="r8-wardrobe" description="R8b Arthur · #7 Rear catwalk — crimson swapped cleanly (faceless)." fig-alt="R8b Arthur shot 7 rear catwalk view showing clean crimson jacket swap without face."}
 
-##### Attribution & prompt self-audit
+**#7 · Rear catwalk:** Crimson swapped cleanly (faceless).
+:::
+::: {.ye-r8-wcell .is-fail}
+![](assets/you-everywhere/r8b-s9-flare.jpg){.lightbox group="r8-wardrobe" description="R8b Arthur · #9 Face returns — snapped back to mustard jacket." fig-alt="R8b Arthur shot 9 balcony flare shot reverted back to mustard chore jacket."}
 
-Several minor glitches trace directly back to our own prompt wording:
+**#9 · Face returns:** Snapped back to mustard jacket.
+:::
+:::
+:::
 
-- **Broken flare physics (#8 → #9):** Calling for a *"wire pull-ring"* (smoke-grenade mechanic) immediately before a *"lit flare"* left no strike beat — producing a motion-blur glitch on Dave and a skipped ignition cut on Arthur.
-- **Underspecified radio & hand (#5 → #6):** *"field-radio handset"* without naming ear-phone vs. PTT mic or cradle side produced Dave's left-to-right hand switch and Arthur's CB-mic-to-phone morph.
-- **Time-of-day clash (**#9**):** Writing *"dusk balcony"* against a golden-hour world coincided with Arthur's sky snapping dark slate-blue in **#9**, then back to golden hour in **#10**.
-- **Same-silhouette Acts 1–2 + bare alias after faceless gap:** Likely contributed to Arthur's Act 1→2 merge and **#9** face-return reversion (while Dave passed the exact same phrasing).
+Side-by-side failure check across **#4**, **#7**, and **#9** (**Dave** clean baseline vs. **Arthur** persistence and reversion).
+:::
+:::
 
-On $H_3$, this is a **strong `Audio → Video` signal at $n = 2$ (cast $\times$ seed confounded — not yet proven)**: without `Pacing:` or `[HOLD]`, both clips bent **#5** around their own spoken line and cut within **$8\,\text{ms}$** of the same acoustic landmarks, squeezing non-speaking cuts down to $0.63\text{–}0.96\,\text{s}$. Next, **$R_9$ (`12` shots + holds)** will test where shot dropping begins — using distinct non-overlapping silhouettes, consistent sky light, explicit radio/flare mechanics, and positive garment re-anchoring on face returns.
+`Subject wearing ... -> LABEL` coincided with **zero bare-noun outerwear stacking** across all $20$ shots — a clear step up from $R_{7b}$'s triple-stack. On **Arthur**, two clues point to why replacement still slipped:
+
+- **Similar Act 1–2 silhouettes:** Both jackets were warm earth-tone collared button-fronts, inviting persistence through **#6** (and a minor early inner-shirt leak: **#3** already showed a buttoned henley collar from Act 2 under the mustard jacket instead of Act 1's plain white tee).
+- **Bare alias after a faceless gap:** Swapping to crimson worked on faceless **#7–#8**, yet returning to **Arthur**'s face in **#9** with only the bare `CRIMSON-PARKA` alias snapped back to the last face-bound jacket — persisting into golden-hour **#10**, confirming it is real garment color and not red flare spill.
+
+##### What to carry into $R_9$
+
+On $H_3$, this is a strong **`Audio → Video` signal at $n = 2$** (cast $\times$ seed confounded): without `Pacing:` or `[HOLD]`, each clip bent **#5** around its own spoken line and pushed non-speaking cuts into an $11\,\text{frame}$ spread. Next, **$R_9$ (`12` shots + holds)** will test budget compression while fixing four prompt habits caught here:
+
+1. Give Acts 1–3 **distinct silhouettes, closures, and hues** (no adjacent earth-tone button-fronts).
+2. **Re-anchor 2–3 garment tokens** on face-return shots after faceless gaps.
+3. Lock **radio mic style/hand/cradle side** and **matching flare ignition mechanics**.
+4. Keep **time-of-day consistent** across all shots (no *"dusk"* inside a golden-hour world).
 
 ::: {.callout-note appearance="minimal" collapse="true"}
 ## Technical cut-detection & audio note
 
-`ffmpeg scene >= 0.12` and `ffprobe` I-frames agreed exact frame-for-frame on all $9$ hard cuts ($10$ shots, $241\,\text{frames}$, $854\times 480$, $24\,\text{fps}$, $48\,\text{kHz}$ stereo AAC) on both clips: **$R_{8a}$** `0.833`, `1.667`, `2.458`, `3.208`, `4.792`, `5.667`, `6.625`, `7.625`, `8.833s` *(excluding motion dupes; `PySceneDetect 0.7.4` missed `1.667s`)*; **$R_{8b}$** `0.958`, `1.833`, `2.708`, `3.333`, `5.500`, `6.333`, `7.250`, `8.042`, `8.958s` *(excluding `1.000s` dup; `PySceneDetect 0.7.4` missed `0.958s` & `6.333s`)*. Both isolated blind evaluations ran directly on frames + audio (no transcript calls), followed by cross-cast arbitration and waveform verification; **human ear-check pending**.
+`ffmpeg scene >= 0.12` and `ffprobe` I-frames agreed exact frame-for-frame on all $9$ hard cuts ($10$ shots, $241\,\text{frames}$, $854\times 480$, $24\,\text{fps}$, $48\,\text{kHz}$ stereo AAC) on both clips: **$R_{8a}$** `0.833`, `1.667`, `2.458`, `3.208`, `4.792`, `5.667`, `6.625`, `7.625`, `8.833s` *(`PySceneDetect 0.7.4` missed `1.667s`)*; **$R_{8b}$** `0.958`, `1.833`, `2.708`, `3.333`, `5.500`, `6.333`, `7.250`, `8.042`, `8.958s` *(`PySceneDetect 0.7.4` raw missed `0.958s` & `6.333s`; compressed copy caught `0.958s`, missed `6.333s`)*. Active speech timings (`3.60–4.65s` Dave, `4.10–5.30s` Arthur) and cut lags ($42\,\text{ms}$ past `4.75s` vs. $50\,\text{ms}$ past `5.45s` — the first `<-40 dB` speech-band bins; $142\,\text{ms}$ vs. $200\,\text{ms}$ after active speech end) were measured from $50\,\text{ms}$ bandpass RMS waveforms; **human ear-check pending**.
 :::
 
 ::: {.callout-note appearance="minimal"}
 **$R_8$ at a glance**
 
-- **Audio bent the picture ($8\,\text{ms}$ floor/slam lock):** With zero `Pacing:` and zero `[HOLD]`, **#5** stretched to $1.58\,\text{s}$ (Dave) and $2.17\,\text{s}$ (Arthur, $+14\,\text{frames}$), cutting **$42\,\text{ms}$ vs. $50\,\text{ms}$** after the silence floor drop and **$158\,\text{ms}$ vs. $150\,\text{ms}$** before the cradle-slam onset *(final syllable peak **$242\,\text{ms}$ vs. $300\,\text{ms}$** pre-cut)*.
-- **In-media-res trailer worked:** All $10/10$ shots landed in order with crisp foley, **$0/19$** garment-visible studio bleed ($R_{8b}$ **#1** establishing only), **$0/5$** studio-smile bleed on Arthur's face-visible shots, off-glass gaze in **#5**, and flares retained through **#10** *(audio pending human ear-check)*.
-- **No stacking, new reversion mode:** `Subject wearing ... -> LABEL` gave **$3/3$** clean swaps on Dave and zero bare-noun stacking on either actor — yet Arthur kept his mustard jacket **#1–#6** (cream Henley leaked early in **#3**) and reverted from crimson (**#7–#8**) back to mustard (**#9–#10**) on face return.
+- **Elastic clock without pacing:** Dropping `Pacing:` let the spoken shot stretch around each actor's delivery and loosened the remaining shots away from a flat locked grid, with the slower actor's extra time absorbed from the back half.
+- **No stacking, new reversion mode:** Full-state wardrobe aliases kept both clips free of studio-garment bleed and outerwear stacking, yet one actor persisted across the first two acts and snapped back to his earlier jacket when his face returned after faceless shots.
+- **In-media-res energy worked:** Physical trailer verbs and crisp inserts read dramatically stronger than passive walks, while minor prop and sky slips traced directly back to underspecified wording.
 :::

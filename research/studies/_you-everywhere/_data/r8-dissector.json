@@ -56,8 +56,8 @@
           "text": "Strong urgency & 0 studio smile; #5 stretched 52f (+14f vs. Dave)."
         }
       ],
-      "jumpTarget": "#fig-r8-durations",
-      "jumpLabel": "↓ Metronome delta"
+      "jumpTarget": "#fig-r8-tempo",
+      "jumpLabel": "↓ Tempo curve"
     },
     {
       "id": "characters",
@@ -108,7 +108,7 @@
         "docLabel": "Token mapping"
       },
       "guess": {
-        "text": "Speech stretches #5 beyond 1.0s; 'Subject wearing ... -> LABEL' prevents stacking."
+        "text": "Tests whether speech stretches #5 beyond 1.0s and whether 'Subject wearing ... -> LABEL' avoids stacking."
       },
       "outcomes": [
         {
@@ -124,8 +124,8 @@
           "text": "0 stacking, yet #1–#6 kept mustard jacket & #9–#10 reverted; cut 0.05s after floor drop."
         }
       ],
-      "jumpTarget": "#fig-r8-av-align",
-      "jumpLabel": "↓ Audio → Video zoom"
+      "jumpTarget": "#fig-r8-tempo",
+      "jumpLabel": "↓ Tempo curve"
     },
     {
       "id": "shotlist",
@@ -158,8 +158,8 @@
           "text": "10/10 cuts, flare kept; CB→phone morph (#5→#6), #9 sky jump & reversion."
         }
       ],
-      "jumpTarget": "#fig-r8-wardrobe",
-      "jumpLabel": "↓ Wardrobe inspector"
+      "jumpTarget": "#fig-r8-wardrobe-strip",
+      "jumpLabel": "↓ Where Arthur broke"
     }
   ]
 }
