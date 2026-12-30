@@ -177,6 +177,7 @@ website:
           - section: Studies & essays
             contents:
               - href: research/studies/grocery-run-seedance-eval.qmd
+              - href: research/studies/when-you-stop-writing-the-script.qmd
       - section: Resources
         contents:
           - text: Overview
