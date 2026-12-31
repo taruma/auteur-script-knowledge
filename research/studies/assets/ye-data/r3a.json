@@ -11,12 +11,13 @@
   "generatorMeta": "TBD (original archive: 6.09 Mbps, SSIM 0.9768 / 16.34 dB vs. review copy; audio -27.3 dB mean / -6.7 dB max, 0 silences)",
   "portrait": {
     "name": "Rosa",
-    "src": "assets/you-everywhere/input-rosa.jpg",
+    "src": "assets/you-everywhere/input-rosa.webp",
     "note": "Watermarked web display copy; clean unwatermarked file sent to generator."
   },
   "video": "https://media.taruma.my.id/tests/you-everywhere/R3_B_ROSA%20-%20compressed.mp4",
-  "scrubber": "assets/you-everywhere/r3b-scrubber.jpg",
-  "strip": "assets/you-everywhere/r3b-strip-2fps.jpg",
+  "poster": "assets/you-everywhere/poster-r3a.webp",
+  "scrubber": "assets/you-everywhere/r3b-scrubber.webp",
+  "strip": "assets/you-everywhere/r3b-strip-2fps.webp",
   "cutMethod": "PySceneDetect 0.7.1 detect-content (7 cuts / 8 shots; exact 24 fps match with ffmpeg scene >= 0.20 [0.21–0.46], 7/7 cut I-frames, and MAD spikes 31.1–65.0; non-cut GOP I-frame at f157/6.54s excluded by visual check & MAD 17.6; verified against 2 fps strip).",
   "rhythm": "1.42s → 6 quick (0.79–1.33s) → 2.04s · 0% navy bleed",
   "audio": "Uplifting acoustic piano & plucked strings, stream & wind foley · Human-verified: zero dialogue, audible laughter at ~7.00s (#7).",

@@ -11,12 +11,13 @@
   "generatorMeta": "TBD (original archive: 4.84 Mbps, 241 frames, 48 kHz stereo AAC; review copy 1.23 Mbps)",
   "portrait": {
     "name": "Robbie",
-    "src": "assets/you-everywhere/input-robbie.jpg",
+    "src": "assets/you-everywhere/input-robbie.webp",
     "note": "Watermarked web display copy; clean unwatermarked file sent to generator."
   },
   "video": "https://media.taruma.my.id/tests/you-everywhere/R6_B_ROBBIE%20-%20compressed.mp4",
-  "scrubber": "assets/you-everywhere/r6b-scrubber.jpg",
-  "strip": "assets/you-everywhere/r6b-strip-2fps.jpg",
+  "poster": "assets/you-everywhere/poster-r6b.webp",
+  "scrubber": "assets/you-everywhere/r6b-scrubber.webp",
+  "strip": "assets/you-everywhere/r6b-strip-2fps.webp",
   "cutMethod": "All 3 detectors agreed exact frame-for-frame on all 7 hard cuts / 8 shots (241 frames): PySceneDetect 0.7.1, I-frames, and ffmpeg scene >= 0.12 (excluding 5.000s / 7.042s motion residuals).",
   "rhythm": "1.00–1.33s cuts · truncated 1.46s #3 · 1.92s #8 linger",
   "audio": "Pure diegetic night station foley & ambient only — HUMAN-CONFIRMED: no music, no dialogue, zero sighs/exhales, no #4 chime.",

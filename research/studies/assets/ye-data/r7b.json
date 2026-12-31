@@ -11,12 +11,13 @@
   "generatorMeta": "TBD (original archive: 3.44 Mbps, 241 frames, 48 kHz stereo AAC; review copy 0.81 Mbps)",
   "portrait": {
     "name": "Mark",
-    "src": "assets/you-everywhere/input-mark.jpg",
+    "src": "assets/you-everywhere/input-mark.webp",
     "note": "Web display copy of Mark's studio portrait; clean unwatermarked file sent to generator."
   },
   "video": "https://media.taruma.my.id/tests/you-everywhere/R7_B_MARK%20-%20compressed.mp4",
-  "scrubber": "assets/you-everywhere/r7b-scrubber.jpg",
-  "strip": "assets/you-everywhere/r7b-strip-2fps.jpg",
+  "poster": "assets/you-everywhere/poster-r7b.webp",
+  "scrubber": "assets/you-everywhere/r7b-scrubber.webp",
+  "strip": "assets/you-everywhere/r7b-strip-2fps.webp",
   "cutMethod": "PySceneDetect 0.7.4 (detect-adaptive) + ffmpeg scene >= 0.12 + I-frame index agreed exact frame-for-frame on all 8 hard cuts / 9 shots (241 frames; excl. 7.417s GOP I-frame & 3.750s motion dup).",
   "rhythm": "0.83–0.92s unheld cuts (avg 0.875s / 21f exact) · 1.96s holds (#3 spoken, #7 silent) · crisp pullback exit",
   "audio": "Foley + verbatim 'It moved.' in #3 (3.00–3.30s, peak -22.0 dB sp) + deep non-vocal metallic boom opening #7 (6.30s). Zero sighs/exhales/music.",

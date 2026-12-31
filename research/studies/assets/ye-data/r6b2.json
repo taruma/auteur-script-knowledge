@@ -11,12 +11,13 @@
   "generatorMeta": "TBD (original archive: 4.50 Mbps, 241 frames, 48 kHz stereo AAC; review copy 1.15 Mbps)",
   "portrait": {
     "name": "Robbie",
-    "src": "assets/you-everywhere/input-robbie.jpg",
+    "src": "assets/you-everywhere/input-robbie.webp",
     "note": "Watermarked web display copy; clean unwatermarked file sent to generator."
   },
   "video": "https://media.taruma.my.id/tests/you-everywhere/R6_B_ROBBIE_B%20-%20compressed.mp4",
-  "scrubber": "assets/you-everywhere/r6b2-scrubber.jpg",
-  "strip": "assets/you-everywhere/r6b2-strip-2fps.jpg",
+  "poster": "assets/you-everywhere/poster-r6b2.webp",
+  "scrubber": "assets/you-everywhere/r6b2-scrubber.webp",
+  "strip": "assets/you-everywhere/r6b2-strip-2fps.webp",
   "cutMethod": "I-frames + ffmpeg scene >= 0.12 agreed verbatim on all 7 hard cuts / 8 shots (241 frames): 1.208, 2.375, 4.833, 5.958, 6.958, 8.125, 9.042s (excluding 6.000s post-cut motion residual).",
   "rhythm": "0.92–1.21s cuts · 2.46s locked #3 · 2 exhales (#3, #6)",
   "audio": "Foley & ambient only (no music, no dialogue, latch click only at #4→#5) — HUMAN-CONFIRMED & BLIND-VERIFIED: 2 soft sighs/exhales (~4.1–4.3s in #3 and ~7.0–7.2s in #6), closed lips.",

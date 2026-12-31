@@ -117,17 +117,17 @@ We often expect models to read unspoken defaults, so tracing output back to the 
 ::: {#fig-r2-bleed}
 ::: {.ye-evidence-trio}
 ::: {.ye-stack-item}
-![](assets/you-everywhere/input-robert.jpg){.lightbox group="r2-bleed" fig-alt="Watermarked studio reference portrait of Robert wearing tortoiseshell double-bridge glasses, tan coat, dark navy knit layer, and charcoal-grey shirt."}
+![](assets/you-everywhere/input-robert.webp){.lightbox group="r2-bleed" fig-alt="Watermarked studio reference portrait of Robert wearing tortoiseshell double-bridge glasses, tan coat, dark navy knit layer, and charcoal-grey shirt."}
 [Ref · Robert]{.ye-stack-tag}
 :::
 
 ::: {.ye-stack-item}
-![](assets/you-everywhere/r2a-shot7-bleed.jpg){.lightbox group="r2-bleed" fig-alt="R2a Shot 7 profile close-up showing Robert's tan lapel, navy knit, and charcoal shirt peeking inside a red rain parka."}
+![](assets/you-everywhere/r2a-shot7-bleed.webp){.lightbox group="r2-bleed" fig-alt="R2a Shot 7 profile close-up showing Robert's tan lapel, navy knit, and charcoal shirt peeking inside a red rain parka."}
 [$R_{2a}$ #7 · Red parka + 3-layer bleed]{.ye-stack-tag}
 :::
 
 ::: {.ye-stack-item}
-![](assets/you-everywhere/r2b-shot7-bleed.jpg){.lightbox group="r2-bleed" fig-alt="R2b Shot 7 profile close-up showing Robert's olive-shifted tan edge, navy knit, and charcoal shirt peeking inside a dark navy parka."}
+![](assets/you-everywhere/r2b-shot7-bleed.webp){.lightbox group="r2-bleed" fig-alt="R2b Shot 7 profile close-up showing Robert's olive-shifted tan edge, navy knit, and charcoal shirt peeking inside a dark navy parka."}
 [$R_{2b}$ #7 · Navy parka + 3-layer bleed]{.ye-stack-tag}
 :::
 :::
@@ -142,22 +142,22 @@ The middle shots show how qualitative pacing reads on screen (@fig-r2-craft): $R
 ::: {#fig-r2-craft}
 ::: {.ye-pair-grid}
 ::: {.ye-pair-slot}
-![](assets/you-everywhere/r2a-shot3-boots.jpg){.lightbox group="r2-craft" fig-alt="R2a Shot 3 close insert of black rubber boots stepping along a wet harbor quay."}
+![](assets/you-everywhere/r2a-shot3-boots.webp){.lightbox group="r2-craft" fig-alt="R2a Shot 3 close insert of black rubber boots stepping along a wet harbor quay."}
 [$R_{2a}$ #3 · Boots insert · $3.25\,\text{s}$]{.ye-stack-tag}
 :::
 
 ::: {.ye-pair-slot}
-![](assets/you-everywhere/r2a-shot4-hand.jpg){.lightbox group="r2-craft" fig-alt="R2a Shot 4 close insert of a hand in a red rain sleeve sliding along a wet steel handrail."}
+![](assets/you-everywhere/r2a-shot4-hand.webp){.lightbox group="r2-craft" fig-alt="R2a Shot 4 close insert of a hand in a red rain sleeve sliding along a wet steel handrail."}
 [$R_{2a}$ #4 · Hand-on-rail insert · $3.96\,\text{s}$]{.ye-stack-tag}
 :::
 
 ::: {.ye-pair-slot}
-![](assets/you-everywhere/r2b-shot5-glass.jpg){.lightbox group="r2-craft" fig-alt="R2b Shot 5 view of Robert walking behind a rain-spotted ferry cabin window beside a small red indicator dot."}
+![](assets/you-everywhere/r2b-shot5-glass.webp){.lightbox group="r2-craft" fig-alt="R2b Shot 5 view of Robert walking behind a rain-spotted ferry cabin window beside a small red indicator dot."}
 [$R_{2b}$ #5 · Rain-glass cut · $4.83\,\text{s}$]{.ye-stack-tag}
 :::
 
 ::: {.ye-pair-slot}
-![](assets/you-everywhere/r2b-shot8-sea.jpg){.lightbox group="r2-craft" fig-alt="R2b Shot 8 empty closing hold of foggy gray sea and faint twin headlands."}
+![](assets/you-everywhere/r2b-shot8-sea.webp){.lightbox group="r2-craft" fig-alt="R2b Shot 8 empty closing hold of foggy gray sea and faint twin headlands."}
 [$R_{2b}$ #8 · Empty headland hold · $8.04\,\text{s}$]{.ye-stack-tag}
 :::
 :::

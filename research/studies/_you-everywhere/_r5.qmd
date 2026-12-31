@@ -176,8 +176,8 @@ Reading the exact shot lines directly beneath the frames (@fig-r5-defects) separ
 <div class="ye-pair-grid">
   <div class="ye-slip-card">
     <div class="ye-pair-slot">
-      <a href="assets/you-everywhere/r5a-shot4-fresnel.jpg" class="lightbox" data-gallery="r5-defects" title="R5a #4 · Side Fresnel + light bands · 5.25s">
-        <img src="assets/you-everywhere/r5a-shot4-fresnel.jpg" alt="R5a Shot 4 side-framed Fresnel rings casting crisp horizontal white light bands across Ruby's face." loading="lazy">
+      <a href="assets/you-everywhere/r5a-shot4-fresnel.webp" class="lightbox" data-gallery="r5-defects" title="R5a #4 · Side Fresnel + light bands · 5.25s">
+        <img src="assets/you-everywhere/r5a-shot4-fresnel.webp" alt="R5a Shot 4 side-framed Fresnel rings casting crisp horizontal white light bands across Ruby's face." loading="lazy">
       </a>
       <span class="ye-stack-tag">R<sub>5a</sub> #4 · Crisp light bands · 5.25s</span>
     </div>
@@ -188,8 +188,8 @@ Reading the exact shot lines directly beneath the frames (@fig-r5-defects) separ
   </div>
   <div class="ye-slip-card">
     <div class="ye-pair-slot">
-      <a href="assets/you-everywhere/r5b-shot4-fresnel.jpg" class="lightbox" data-gallery="r5-defects" title="R5b #4 · Bullseye bloom · 5.30s">
-        <img src="assets/you-everywhere/r5b-shot4-fresnel.jpg" alt="R5b Shot 4 center bullseye Fresnel lens creating bright radial backlight bloom instead of light bands." loading="lazy">
+      <a href="assets/you-everywhere/r5b-shot4-fresnel.webp" class="lightbox" data-gallery="r5-defects" title="R5b #4 · Bullseye bloom · 5.30s">
+        <img src="assets/you-everywhere/r5b-shot4-fresnel.webp" alt="R5b Shot 4 center bullseye Fresnel lens creating bright radial backlight bloom instead of light bands." loading="lazy">
       </a>
       <span class="ye-stack-tag">R<sub>5b</sub> #4 · Radial bloom + mullion · 5.30s</span>
     </div>
@@ -200,8 +200,8 @@ Reading the exact shot lines directly beneath the frames (@fig-r5-defects) separ
   </div>
   <div class="ye-slip-card">
     <div class="ye-pair-slot">
-      <a href="assets/you-everywhere/r5a-shot6-pole.jpg" class="lightbox" data-gallery="r5-defects" title="R5a #6 · Pole wipe across face · 9.04s">
-        <img src="assets/you-everywhere/r5a-shot6-pole.jpg" alt="R5a Shot 6 foreground dark vertical pole sweeping straight across Ruby's face and torso at 9.04s." loading="lazy">
+      <a href="assets/you-everywhere/r5a-shot6-pole.webp" class="lightbox" data-gallery="r5-defects" title="R5a #6 · Pole wipe across face · 9.04s">
+        <img src="assets/you-everywhere/r5a-shot6-pole.webp" alt="R5a Shot 6 foreground dark vertical pole sweeping straight across Ruby's face and torso at 9.04s." loading="lazy">
       </a>
       <span class="ye-stack-tag">R<sub>5a</sub> #6 · Pole wipe + no tower · 9.04s</span>
     </div>
@@ -212,8 +212,8 @@ Reading the exact shot lines directly beneath the frames (@fig-r5-defects) separ
   </div>
   <div class="ye-slip-card">
     <div class="ye-pair-slot">
-      <a href="assets/you-everywhere/r5b-shot6-tower.jpg" class="lightbox" data-gallery="r5-defects" title="R5b #6 · Tower corner arrived · 9.95s">
-        <img src="assets/you-everywhere/r5b-shot6-tower.jpg" alt="R5b Shot 6 brisk profile stride arriving beside the dark concrete lighthouse corner and railing." loading="lazy">
+      <a href="assets/you-everywhere/r5b-shot6-tower.webp" class="lightbox" data-gallery="r5-defects" title="R5b #6 · Tower corner arrived · 9.95s">
+        <img src="assets/you-everywhere/r5b-shot6-tower.webp" alt="R5b Shot 6 brisk profile stride arriving beside the dark concrete lighthouse corner and railing." loading="lazy">
       </a>
       <span class="ye-stack-tag">R<sub>5b</sub> #6 · Tower corner arrived · 9.95s</span>
     </div>

@@ -11,12 +11,13 @@
   "generatorMeta": "TBD (original archive: 5.02 Mbps, 241 frames, 48 kHz stereo AAC; review copy 1.30 Mbps)",
   "portrait": {
     "name": "John",
-    "src": "assets/you-everywhere/input-john.jpg",
+    "src": "assets/you-everywhere/input-john.webp",
     "note": "Display copy of John's studio portrait; clean reference + voice.mp3 sent to generator."
   },
   "video": "https://media.taruma.my.id/tests/you-everywhere/R9_B_JOHN%20-%20compressed.mp4",
-  "scrubber": "assets/you-everywhere/r9b-scrubber.jpg",
-  "strip": "assets/you-everywhere/r9b-strip-2fps.jpg",
+  "poster": "assets/you-everywhere/poster-r9b.webp",
+  "scrubber": "assets/you-everywhere/r9b-scrubber.webp",
+  "strip": "assets/you-everywhere/r9b-strip-2fps.webp",
   "cutMethod": "ffprobe I-frames + 2 fps strip confirmed all 11 hard cuts / 12 shots (241 frames; PySceneDetect 0.7.4 missed 1.958s, 6.667s, 7.333s).",
   "rhythm": "0.50–1.42s non-dialogue cuts (avg 0.76s) · #6–#7 = 2.42s (58f, ~0.50s rain pause at cut)",
   "audio": "Reviewed: rain + 3 dry SFX (#3, #8, #11) + split sentence across #6→#7 (F0 131.1→100.6 Hz vs. 124.0 Hz ref); no music, no sighs.",

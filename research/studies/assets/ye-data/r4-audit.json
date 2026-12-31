@@ -1,7 +1,7 @@
 {
   "mediaLabel": "Media 4",
   "identity": {
-    "refSrc": "assets/you-everywhere/input-evan.jpg",
+    "refSrc": "assets/you-everywhere/input-evan.webp",
     "refAlt": "Watermarked studio reference portrait of Evan wearing a dusty slate-blue cotton pullover hoodie with a crossed neck seam and no visible drawstrings.",
     "refLabel": "Ref · Evan (slate-blue hoodie, no drawstrings)",
     "refChecks": [
@@ -15,22 +15,22 @@
         "runId": "R4a",
         "tabLabel": "Opt A · Interleaved (R4a)",
         "shots": [
-          { "n": 3, "label": "#3 · Platform Hold", "time": 3.50, "img": "assets/you-everywhere/r4a-shot3-platform.jpg", "alt": "R4a Shot 3 MCU portrait of Evan in crimson hooded windbreaker on night transit platform", "idStatus": "Hood + cord drift", "idNote": "Strong likeness & rain beads; 0% blue bleed, yet crimson windbreaker grew a hood + red collar cord stoppers.", "emoTarget": "locked-in", "emoStatus": "Realized", "emoNote": "Alert, steady eyes and closed mouth hold cleanly across the 1.96s platform pause." },
-          { "n": 5, "label": "#5 · Rooftop Dash", "time": 5.33, "img": "assets/you-everywhere/r4a-shot5-rooftop.jpg", "alt": "R4a Shot 5 side profile of Evan sprinting in bright rust-orange jacket", "idStatus": "Locked profile", "idNote": "0% blue/hood bleed; crisp wavy curtain hair in wind, brighter shirt-collared jacket vs. #7.", "emoTarget": "defiant", "emoStatus": "Realized", "emoNote": "Fierce forward sprint profile locked down the open wet parapet." },
-          { "n": 6, "label": "#6 · Parking Bleed", "time": 6.50, "img": "assets/you-everywhere/r4a-shot6-parking.jpg", "alt": "R4a Shot 6 high aerial view of Evan under amber sodium lamps with dusty slate-blue hood patch at neck", "idStatus": "BLUE BLEED", "idNote": "Confirmed dusty slate-blue @image1 hood/collar patch at back of neck (6.50–6.75s) plus pale inner tee.", "emoTarget": "relentless", "emoStatus": "Realized", "emoNote": "Tiny distant figure conveys relentless forward momentum across open tarmac." },
-          { "n": 7, "label": "#7 · Plaza Skid", "time": 7.63, "img": "assets/you-everywhere/r4a-shot7-plaza.jpg", "alt": "R4a Shot 7 sharp close-up of Evan pivoting in darker cognac suede moto jacket", "idStatus": "Locked · jacket shift", "idNote": "Razor-sharp 3/4 likeness, wispy mustache & tight brow; 0% blue bleed; darker cognac suede vs. #5.", "emoTarget": "resolved", "emoStatus": "Realized", "emoNote": "Sharp defiant eye cut with lips pressed closed lands the pivot cleanly." },
-          { "n": 8, "label": "#8 · Bridge Hold", "time": 9.58, "img": "assets/you-everywhere/r4a-shot8-bridge.jpg", "alt": "R4a Shot 8 golden dawn portrait of Evan showing signature cheek dimples and watch on right wrist", "idStatus": "Dimples · sigh leak", "idNote": "Peak Evan likeness (signature cheek dimples + right-wrist watch); W2 cargos/boots leaked below; audible sigh (~8.5–9.2s).", "emoTarget": "steady", "emoStatus": "Drifted (sigh)", "emoNote": "Lips parted for a human-verified relief sigh before settling into the calm dimpled smirk." }
+          { "n": 3, "label": "#3 · Platform Hold", "time": 3.50, "img": "assets/you-everywhere/r4a-shot3-platform.webp", "alt": "R4a Shot 3 MCU portrait of Evan in crimson hooded windbreaker on night transit platform", "idStatus": "Hood + cord drift", "idNote": "Strong likeness & rain beads; 0% blue bleed, yet crimson windbreaker grew a hood + red collar cord stoppers.", "emoTarget": "locked-in", "emoStatus": "Realized", "emoNote": "Alert, steady eyes and closed mouth hold cleanly across the 1.96s platform pause." },
+          { "n": 5, "label": "#5 · Rooftop Dash", "time": 5.33, "img": "assets/you-everywhere/r4a-shot5-rooftop.webp", "alt": "R4a Shot 5 side profile of Evan sprinting in bright rust-orange jacket", "idStatus": "Locked profile", "idNote": "0% blue/hood bleed; crisp wavy curtain hair in wind, brighter shirt-collared jacket vs. #7.", "emoTarget": "defiant", "emoStatus": "Realized", "emoNote": "Fierce forward sprint profile locked down the open wet parapet." },
+          { "n": 6, "label": "#6 · Parking Bleed", "time": 6.50, "img": "assets/you-everywhere/r4a-shot6-parking.webp", "alt": "R4a Shot 6 high aerial view of Evan under amber sodium lamps with dusty slate-blue hood patch at neck", "idStatus": "BLUE BLEED", "idNote": "Confirmed dusty slate-blue @image1 hood/collar patch at back of neck (6.50–6.75s) plus pale inner tee.", "emoTarget": "relentless", "emoStatus": "Realized", "emoNote": "Tiny distant figure conveys relentless forward momentum across open tarmac." },
+          { "n": 7, "label": "#7 · Plaza Skid", "time": 7.63, "img": "assets/you-everywhere/r4a-shot7-plaza.webp", "alt": "R4a Shot 7 sharp close-up of Evan pivoting in darker cognac suede moto jacket", "idStatus": "Locked · jacket shift", "idNote": "Razor-sharp 3/4 likeness, wispy mustache & tight brow; 0% blue bleed; darker cognac suede vs. #5.", "emoTarget": "resolved", "emoStatus": "Realized", "emoNote": "Sharp defiant eye cut with lips pressed closed lands the pivot cleanly." },
+          { "n": 8, "label": "#8 · Bridge Hold", "time": 9.58, "img": "assets/you-everywhere/r4a-shot8-bridge.webp", "alt": "R4a Shot 8 golden dawn portrait of Evan showing signature cheek dimples and watch on right wrist", "idStatus": "Dimples · sigh leak", "idNote": "Peak Evan likeness (signature cheek dimples + right-wrist watch); W2 cargos/boots leaked below; audible sigh (~8.5–9.2s).", "emoTarget": "steady", "emoStatus": "Drifted (sigh)", "emoNote": "Lips parted for a human-verified relief sigh before settling into the calm dimpled smirk." }
         ]
       },
       {
         "runId": "R4b",
         "tabLabel": "Opt B · Linear / Positive (R4b)",
         "shots": [
-          { "n": 1, "label": "#1 · Rooftop Launch", "time": 0.50, "img": "assets/you-everywhere/r4b-shot1-rooftop.jpg", "alt": "R4b Shot 1 full-body sprint of Evan through rain puddle in crimson hooded windbreaker", "idStatus": "0% blue · hood shape", "idNote": "Full head safely in frame; 0% slate-blue bleed, unrequested crimson hood rests behind neck.", "emoTarget": "alert", "emoStatus": "Realized", "emoNote": "Upbeat composed forward sprint with closed lips (softer than 'jaw set')." },
-          { "n": 3, "label": "#3 · Rail-Yard Hold", "time": 3.00, "img": "assets/you-everywhere/r4b-shot3-railyard.jpg", "alt": "R4b Shot 3 midday close-up of Evan in crimson hooded windbreaker overlooking freight rail yard", "idStatus": "Seam bleed (W1)", "idNote": "Best likeness in clip (curtain hair, dimple, mustache); 0% blue bleed, yet carried W1 crimson over seam #2→#3.", "emoTarget": "steady", "emoStatus": "Realized", "emoNote": "Exact 2.00s calm hold with softly closed lips against passing silver freight cars." },
-          { "n": 5, "label": "#5 · Canyon Sprint", "time": 5.50, "img": "assets/you-everywhere/r4b-shot5-canyon.jpg", "alt": "R4b Shot 5 warm side profile of Evan running in open rust-orange overshirt", "idStatus": "Locked · 0% hood", "idNote": "0% blue and 0% hood bleed — flat collar billowing cleanly over heather-gray tee.", "emoTarget": "focused", "emoStatus": "Realized", "emoNote": "Strong fierce side-profile concentration down the sunlit canyon switchback." },
-          { "n": 7, "label": "#7 · Basalt Skid", "time": 7.67, "img": "assets/you-everywhere/r4b-shot7-basalt.jpg", "alt": "R4b Shot 7 dusk close-up of Evan in ivory quilted vest and forest-green shirt", "idStatus": "Locked · 0% hood", "idNote": "Clean Evan likeness & dimple in warm dusk rim light; zero hood or portrait bleed; tan inner vest lining visible.", "emoTarget": "sharp", "emoStatus": "Realized", "emoNote": "Triumphant closed-mouth half-smile turning sharply toward the ocean horizon." },
-          { "n": 8, "label": "#8 · Dusk Cliff Hold", "time": 9.00, "img": "assets/you-everywhere/r4b-shot8-cliff.jpg", "alt": "R4b Shot 8 golden-dusk rear three-quarter silhouette of Evan overlooking ocean surf", "idStatus": "Locked profile", "idNote": "Exact 2.00s closing hold; seamless W4 vest quilting match and subtle dimpled rim silhouette.", "emoTarget": "grounded", "emoStatus": "Realized", "emoNote": "Serene closed-mouth resolve watching glowing amber surf with zero sigh/vocal leak." }
+          { "n": 1, "label": "#1 · Rooftop Launch", "time": 0.50, "img": "assets/you-everywhere/r4b-shot1-rooftop.webp", "alt": "R4b Shot 1 full-body sprint of Evan through rain puddle in crimson hooded windbreaker", "idStatus": "0% blue · hood shape", "idNote": "Full head safely in frame; 0% slate-blue bleed, unrequested crimson hood rests behind neck.", "emoTarget": "alert", "emoStatus": "Realized", "emoNote": "Upbeat composed forward sprint with closed lips (softer than 'jaw set')." },
+          { "n": 3, "label": "#3 · Rail-Yard Hold", "time": 3.00, "img": "assets/you-everywhere/r4b-shot3-railyard.webp", "alt": "R4b Shot 3 midday close-up of Evan in crimson hooded windbreaker overlooking freight rail yard", "idStatus": "Seam bleed (W1)", "idNote": "Best likeness in clip (curtain hair, dimple, mustache); 0% blue bleed, yet carried W1 crimson over seam #2→#3.", "emoTarget": "steady", "emoStatus": "Realized", "emoNote": "Exact 2.00s calm hold with softly closed lips against passing silver freight cars." },
+          { "n": 5, "label": "#5 · Canyon Sprint", "time": 5.50, "img": "assets/you-everywhere/r4b-shot5-canyon.webp", "alt": "R4b Shot 5 warm side profile of Evan running in open rust-orange overshirt", "idStatus": "Locked · 0% hood", "idNote": "0% blue and 0% hood bleed — flat collar billowing cleanly over heather-gray tee.", "emoTarget": "focused", "emoStatus": "Realized", "emoNote": "Strong fierce side-profile concentration down the sunlit canyon switchback." },
+          { "n": 7, "label": "#7 · Basalt Skid", "time": 7.67, "img": "assets/you-everywhere/r4b-shot7-basalt.webp", "alt": "R4b Shot 7 dusk close-up of Evan in ivory quilted vest and forest-green shirt", "idStatus": "Locked · 0% hood", "idNote": "Clean Evan likeness & dimple in warm dusk rim light; zero hood or portrait bleed; tan inner vest lining visible.", "emoTarget": "sharp", "emoStatus": "Realized", "emoNote": "Triumphant closed-mouth half-smile turning sharply toward the ocean horizon." },
+          { "n": 8, "label": "#8 · Dusk Cliff Hold", "time": 9.00, "img": "assets/you-everywhere/r4b-shot8-cliff.webp", "alt": "R4b Shot 8 golden-dusk rear three-quarter silhouette of Evan overlooking ocean surf", "idStatus": "Locked profile", "idNote": "Exact 2.00s closing hold; seamless W4 vest quilting match and subtle dimpled rim silhouette.", "emoTarget": "grounded", "emoStatus": "Realized", "emoNote": "Serene closed-mouth resolve watching glowing amber surf with zero sigh/vocal leak." }
         ]
       }
     ]
@@ -56,14 +56,14 @@
           { "w": "W4", "from": 4, "to": 6, "status": "note", "note": "Gray tee/denim match; jacket shifts orange shirt-collar → dark suede moto." }
         ],
         "shots": [
-          { "n": 1, "w": "W1", "time": 0.67, "img": "assets/you-everywhere/r4a-shot1-alley.jpg", "alt": "R4a Shot 1 low sprint in crimson hooded zip jacket", "chips": [{ "t": "Top ✓", "c": "good" }, { "t": "Hood ~", "c": "note" }], "note": "W1 crimson, black joggers, white sneakers (head cropped at lip)." },
-          { "n": 2, "w": "W2", "time": 1.33, "img": "assets/you-everywhere/r4a-shot2-stairs.jpg", "alt": "R4a Shot 2 rear fire-escape climb in mustard field jacket", "chips": [{ "t": "Rear ✓", "c": "good" }, { "t": "Hood ~", "c": "note" }], "note": "Clean mustard back, olive cargos, tan boots; faint khaki collar bump." },
-          { "n": 3, "w": "W1", "time": 3.50, "img": "assets/you-everywhere/r4a-shot3-platform.jpg", "alt": "R4a Shot 3 hold portrait in crimson hooded windbreaker", "chips": [{ "t": "Top ✓", "c": "good" }, { "t": "Cords ~", "c": "warn" }], "note": "Hold 1.96s · crimson + white tee match #1; adds hood & red cord stoppers." },
-          { "n": 4, "w": "W3", "time": 4.17, "img": "assets/you-everywhere/r4a-shot4-door.jpg", "alt": "R4a Shot 4 hand insert showing ivory vest, green sleeve, and right-wrist watch", "chips": [{ "t": "Watch R ✓", "c": "good" }], "note": "Tight crop: matte-black watch (right wrist), green sleeve, ivory vest edge." },
-          { "n": 5, "w": "W4", "time": 5.33, "img": "assets/you-everywhere/r4a-shot5-rooftop.jpg", "alt": "R4a Shot 5 lateral sprint in bright rust-orange jacket", "chips": [{ "t": "Hue ~", "c": "note" }], "note": "Bright rust-orange smooth shirt-collar jacket + gray tee + dark denim." },
-          { "n": 6, "w": "W2", "time": 6.50, "img": "assets/you-everywhere/r4a-shot6-parking.jpg", "alt": "R4a Shot 6 aerial view with dusty slate-blue hood patch", "chips": [{ "t": "BLUE ✗", "c": "bad" }, { "t": "Tee ~", "c": "warn" }], "note": "Mustard holds across 4 cuts — but leaks dusty slate-blue @image1 hood + pale tee." },
-          { "n": 7, "w": "W4", "time": 7.63, "img": "assets/you-everywhere/r4a-shot7-plaza.jpg", "alt": "R4a Shot 7 pivot in darker cognac suede moto jacket", "chips": [{ "t": "Cut ~", "c": "note" }, { "t": "Denim ✓", "c": "good" }], "note": "Darker cognac suede asymmetrical moto jacket; gray tee & denim match #5." },
-          { "n": 8, "w": "W3", "time": 9.58, "img": "assets/you-everywhere/r4a-shot8-bridge.jpg", "alt": "R4a Shot 8 dawn bridge hold wearing ivory vest, green shirt, watch, and leaked olive cargos", "chips": [{ "t": "Top/W ✓", "c": "good" }, { "t": "W2 btm ✗", "c": "bad" }], "note": "Hold 2.21s · ivory vest, green shirt & right watch match #4; LEAKED W2 olive cargos + tan boots!" }
+          { "n": 1, "w": "W1", "time": 0.67, "img": "assets/you-everywhere/r4a-shot1-alley.webp", "alt": "R4a Shot 1 low sprint in crimson hooded zip jacket", "chips": [{ "t": "Top ✓", "c": "good" }, { "t": "Hood ~", "c": "note" }], "note": "W1 crimson, black joggers, white sneakers (head cropped at lip)." },
+          { "n": 2, "w": "W2", "time": 1.33, "img": "assets/you-everywhere/r4a-shot2-stairs.webp", "alt": "R4a Shot 2 rear fire-escape climb in mustard field jacket", "chips": [{ "t": "Rear ✓", "c": "good" }, { "t": "Hood ~", "c": "note" }], "note": "Clean mustard back, olive cargos, tan boots; faint khaki collar bump." },
+          { "n": 3, "w": "W1", "time": 3.50, "img": "assets/you-everywhere/r4a-shot3-platform.webp", "alt": "R4a Shot 3 hold portrait in crimson hooded windbreaker", "chips": [{ "t": "Top ✓", "c": "good" }, { "t": "Cords ~", "c": "warn" }], "note": "Hold 1.96s · crimson + white tee match #1; adds hood & red cord stoppers." },
+          { "n": 4, "w": "W3", "time": 4.17, "img": "assets/you-everywhere/r4a-shot4-door.webp", "alt": "R4a Shot 4 hand insert showing ivory vest, green sleeve, and right-wrist watch", "chips": [{ "t": "Watch R ✓", "c": "good" }], "note": "Tight crop: matte-black watch (right wrist), green sleeve, ivory vest edge." },
+          { "n": 5, "w": "W4", "time": 5.33, "img": "assets/you-everywhere/r4a-shot5-rooftop.webp", "alt": "R4a Shot 5 lateral sprint in bright rust-orange jacket", "chips": [{ "t": "Hue ~", "c": "note" }], "note": "Bright rust-orange smooth shirt-collar jacket + gray tee + dark denim." },
+          { "n": 6, "w": "W2", "time": 6.50, "img": "assets/you-everywhere/r4a-shot6-parking.webp", "alt": "R4a Shot 6 aerial view with dusty slate-blue hood patch", "chips": [{ "t": "BLUE ✗", "c": "bad" }, { "t": "Tee ~", "c": "warn" }], "note": "Mustard holds across 4 cuts — but leaks dusty slate-blue @image1 hood + pale tee." },
+          { "n": 7, "w": "W4", "time": 7.63, "img": "assets/you-everywhere/r4a-shot7-plaza.webp", "alt": "R4a Shot 7 pivot in darker cognac suede moto jacket", "chips": [{ "t": "Cut ~", "c": "note" }, { "t": "Denim ✓", "c": "good" }], "note": "Darker cognac suede asymmetrical moto jacket; gray tee & denim match #5." },
+          { "n": 8, "w": "W3", "time": 9.58, "img": "assets/you-everywhere/r4a-shot8-bridge.webp", "alt": "R4a Shot 8 dawn bridge hold wearing ivory vest, green shirt, watch, and leaked olive cargos", "chips": [{ "t": "Top/W ✓", "c": "good" }, { "t": "W2 btm ✗", "c": "bad" }], "note": "Hold 2.21s · ivory vest, green shirt & right watch match #4; LEAKED W2 olive cargos + tan boots!" }
         ]
       },
       {
@@ -82,14 +82,14 @@
           { "after": 5, "status": "ok", "label": "Swap" }
         ],
         "shots": [
-          { "n": 1, "w": "W1", "time": 0.50, "img": "assets/you-everywhere/r4b-shot1-rooftop.jpg", "alt": "R4b Shot 1 misty rooftop launch in crimson hooded windbreaker", "chips": [{ "t": "Top ✓", "c": "good" }, { "t": "Hood ~", "c": "note" }], "note": "Full head in frame · crimson hooded windbreaker, white tee, black joggers, white sneakers." },
-          { "n": 2, "w": "W1", "time": 1.50, "img": "assets/you-everywhere/r4b-shot2-stairs.jpg", "alt": "R4b Shot 2 rear fire-escape ascent in matching crimson hooded windbreaker", "chips": [{ "t": "Pair ✓", "c": "good" }, { "t": "Dir ↑", "c": "warn" }], "note": "Tight W1 back match — but climbs UP instead of down." },
-          { "n": 3, "w": "W2", "renderedW": "W1", "time": 3.00, "img": "assets/you-everywhere/r4b-shot3-railyard.jpg", "alt": "R4b Shot 3 midday hold mistakenly carrying W1 crimson windbreaker", "chips": [{ "t": "W1 BLEED ✗", "c": "bad" }], "note": "Hold 2.00s · FAILED seam #2→#3: carried W1 crimson forward instead of W2 mustard!" },
-          { "n": 4, "w": "W2", "time": 4.75, "img": "assets/you-everywhere/r4b-shot4-door.jpg", "alt": "R4b Shot 4 left hand opening door in orphaned mustard jacket sleeve", "chips": [{ "t": "Orphan ~", "c": "warn" }, { "t": "Hand L", "c": "warn" }], "note": "Only appearance of mustard-ochre (crinkle shell + watch on LEFT wrist)." },
-          { "n": 5, "w": "W3", "time": 5.50, "img": "assets/you-everywhere/r4b-shot5-canyon.jpg", "alt": "R4b Shot 5 canyon sprint in rust-orange billowing overshirt", "chips": [{ "t": "Swap ✓", "c": "good" }, { "t": "0 hood", "c": "good" }], "note": "Clean #4→#5 swap · open rust-orange overshirt, gray tee, charcoal denim." },
-          { "n": 6, "w": "W3", "time": 6.50, "img": "assets/you-everywhere/r4b-shot6-ridge.jpg", "alt": "R4b Shot 6 aerial ridge run matching rust-orange overshirt", "chips": [{ "t": "Pair ✓", "c": "good" }], "note": "Aerial rust-orange overshirt + dark charcoal pants match #5 seamlessly." },
-          { "n": 7, "w": "W4", "time": 7.67, "img": "assets/you-everywhere/r4b-shot7-basalt.jpg", "alt": "R4b Shot 7 basalt skid in ivory quilted vest and green shirt", "chips": [{ "t": "Swap ✓", "c": "good" }, { "t": "Lining +", "c": "good" }], "note": "Clean #6→#7 swap · ivory diamond-quilted vest (tan lining glimpsed) + green sleeves." },
-          { "n": 8, "w": "W4", "time": 9.00, "img": "assets/you-everywhere/r4b-shot8-cliff.jpg", "alt": "R4b Shot 8 golden dusk hold matching ivory quilted vest back", "chips": [{ "t": "Pair ✓", "c": "good" }], "note": "Hold 2.00s · exact W4 back quilting match & dimpled golden rim profile." }
+          { "n": 1, "w": "W1", "time": 0.50, "img": "assets/you-everywhere/r4b-shot1-rooftop.webp", "alt": "R4b Shot 1 misty rooftop launch in crimson hooded windbreaker", "chips": [{ "t": "Top ✓", "c": "good" }, { "t": "Hood ~", "c": "note" }], "note": "Full head in frame · crimson hooded windbreaker, white tee, black joggers, white sneakers." },
+          { "n": 2, "w": "W1", "time": 1.50, "img": "assets/you-everywhere/r4b-shot2-stairs.webp", "alt": "R4b Shot 2 rear fire-escape ascent in matching crimson hooded windbreaker", "chips": [{ "t": "Pair ✓", "c": "good" }, { "t": "Dir ↑", "c": "warn" }], "note": "Tight W1 back match — but climbs UP instead of down." },
+          { "n": 3, "w": "W2", "renderedW": "W1", "time": 3.00, "img": "assets/you-everywhere/r4b-shot3-railyard.webp", "alt": "R4b Shot 3 midday hold mistakenly carrying W1 crimson windbreaker", "chips": [{ "t": "W1 BLEED ✗", "c": "bad" }], "note": "Hold 2.00s · FAILED seam #2→#3: carried W1 crimson forward instead of W2 mustard!" },
+          { "n": 4, "w": "W2", "time": 4.75, "img": "assets/you-everywhere/r4b-shot4-door.webp", "alt": "R4b Shot 4 left hand opening door in orphaned mustard jacket sleeve", "chips": [{ "t": "Orphan ~", "c": "warn" }, { "t": "Hand L", "c": "warn" }], "note": "Only appearance of mustard-ochre (crinkle shell + watch on LEFT wrist)." },
+          { "n": 5, "w": "W3", "time": 5.50, "img": "assets/you-everywhere/r4b-shot5-canyon.webp", "alt": "R4b Shot 5 canyon sprint in rust-orange billowing overshirt", "chips": [{ "t": "Swap ✓", "c": "good" }, { "t": "0 hood", "c": "good" }], "note": "Clean #4→#5 swap · open rust-orange overshirt, gray tee, charcoal denim." },
+          { "n": 6, "w": "W3", "time": 6.50, "img": "assets/you-everywhere/r4b-shot6-ridge.webp", "alt": "R4b Shot 6 aerial ridge run matching rust-orange overshirt", "chips": [{ "t": "Pair ✓", "c": "good" }], "note": "Aerial rust-orange overshirt + dark charcoal pants match #5 seamlessly." },
+          { "n": 7, "w": "W4", "time": 7.67, "img": "assets/you-everywhere/r4b-shot7-basalt.webp", "alt": "R4b Shot 7 basalt skid in ivory quilted vest and green shirt", "chips": [{ "t": "Swap ✓", "c": "good" }, { "t": "Lining +", "c": "good" }], "note": "Clean #6→#7 swap · ivory diamond-quilted vest (tan lining glimpsed) + green sleeves." },
+          { "n": 8, "w": "W4", "time": 9.00, "img": "assets/you-everywhere/r4b-shot8-cliff.webp", "alt": "R4b Shot 8 golden dusk hold matching ivory quilted vest back", "chips": [{ "t": "Pair ✓", "c": "good" }], "note": "Hold 2.00s · exact W4 back quilting match & dimpled golden rim profile." }
         ]
       }
     ]
@@ -103,7 +103,7 @@
         "negQuote": "“do not keep, layer, or show any hoodie, hood, drawstrings, or blue clothing from the reference portrait underneath”",
         "negResult": "Leaked slate-blue hood patch (#6) + crimson hood & red cord stoppers (#3) — even though Evan’s photo has no drawstrings.",
         "negTone": "bad",
-        "negImg": "assets/you-everywhere/r4a-shot6-parking.jpg",
+        "negImg": "assets/you-everywhere/r4a-shot6-parking.webp",
         "negImgAlt": "R4a Shot 6 showing dusty slate-blue hood patch behind Evan's neck",
         "negTag": "R4a #6 · blue bleed",
         "negRun": "R4a",
@@ -111,7 +111,7 @@
         "posQuote": "“Dress Subject completely fresh from skin outward in the exact outer layer, inner shirt, trousers, and footwear…”",
         "posResult": "0% dusty slate-blue color bleed across all 8 shots. Subtle non-blue hood shapes still echoed on #1–#4.",
         "posTone": "good",
-        "posImg": "assets/you-everywhere/r4b-shot7-basalt.jpg",
+        "posImg": "assets/you-everywhere/r4b-shot7-basalt.webp",
         "posImgAlt": "R4b Shot 7 showing clean hoodless ivory vest and green shirt",
         "posTag": "R4b #7 · 0% blue/hood",
         "posRun": "R4b",
@@ -122,7 +122,7 @@
         "negQuote": "“zero spoken dialogue, zero voiceover, zero sighs, gasps, grunts, laughter, or heavy breathing”",
         "negResult": "Human-verified audible relief sigh (~8.5–9.2s) in #8 right as Evan’s lips part before the closing smirk.",
         "negTone": "bad",
-        "negImg": "assets/you-everywhere/r4a-shot8-bridge.jpg",
+        "negImg": "assets/you-everywhere/r4a-shot8-bridge.webp",
         "negImgAlt": "R4a Shot 8 dawn portrait where Evan exhaled a verified relief sigh",
         "negTag": "R4a #8 · relief sigh",
         "negRun": "R4a",
@@ -130,7 +130,7 @@
         "posQuote": "“Keep Subject’s lips calmly closed in quiet physical focus while environmental foley carries every cut.”",
         "posResult": "Lips stayed calmly closed across every visible face (#1, #3, #5, #7, #8) with zero sighs, grunts, or speech.",
         "posTone": "good",
-        "posImg": "assets/you-everywhere/r4b-shot8-cliff.jpg",
+        "posImg": "assets/you-everywhere/r4b-shot8-cliff.webp",
         "posImgAlt": "R4b Shot 8 calm closed-mouth dusk landing silhouette",
         "posTag": "R4b #8 · closed lips",
         "posRun": "R4b",
@@ -174,7 +174,7 @@
         "runId": "R4a",
         "label": "R4a · Night → Dawn",
         "summary": "Dark 16–27% (0–8s) → 43–56% dawn jump",
-        "strip": "assets/you-everywhere/r4a-scrubber.jpg",
+        "strip": "assets/you-everywhere/r4a-scrubber.webp",
         "swatches": [
           { "t": 0.25, "hex": "#44445d", "lum": 27.4 }, { "t": 0.75, "hex": "#444357", "lum": 26.9 },
           { "t": 1.25, "hex": "#262c31", "lum": 16.9 }, { "t": 1.75, "hex": "#2e3841", "lum": 21.4 },
@@ -192,7 +192,7 @@
         "runId": "R4b",
         "label": "R4b · Morning → Dusk",
         "summary": "Cool mist → bright noon → terracotta → amber dusk",
-        "strip": "assets/you-everywhere/r4b-scrubber.jpg",
+        "strip": "assets/you-everywhere/r4b-scrubber.webp",
         "swatches": [
           { "t": 0.25, "hex": "#77919f", "lum": 55.1 }, { "t": 0.75, "hex": "#76909e", "lum": 54.7 },
           { "t": 1.25, "hex": "#748e9c", "lum": 53.9 }, { "t": 1.75, "hex": "#2b3037", "lum": 18.6 },

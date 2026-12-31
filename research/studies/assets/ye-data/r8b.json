@@ -11,12 +11,13 @@
   "generatorMeta": "TBD (original archive: 4.27 Mbps, 241 frames, 48 kHz stereo AAC; review copy 1.22 Mbps)",
   "portrait": {
     "name": "Arthur",
-    "src": "assets/you-everywhere/input-arthur.jpg",
+    "src": "assets/you-everywhere/input-arthur.webp",
     "note": "Web display copy of Arthur's studio portrait; clean unwatermarked file sent to generator."
   },
   "video": "https://media.taruma.my.id/tests/you-everywhere/R8_B_ARTHUR%20-%20compressed.mp4",
-  "scrubber": "assets/you-everywhere/r8b-scrubber.jpg",
-  "strip": "assets/you-everywhere/r8b-strip-2fps.jpg",
+  "poster": "assets/you-everywhere/poster-r8b.webp",
+  "scrubber": "assets/you-everywhere/r8b-scrubber.webp",
+  "strip": "assets/you-everywhere/r8b-strip-2fps.webp",
   "cutMethod": "ffmpeg scene >= 0.12 + I-frame index agreed exact frame-for-frame on all 9 hard cuts / 10 shots (241 frames; PySceneDetect 0.7.4 missed 0.958s & 6.333s).",
   "rhythm": "0.63–1.08s unheld cuts · elastic #5 = 2.17s (52f) · cut 0.30s after final syllable peak",
   "audio": "Reviewed: foley + verbatim 'I told them this wind would turn.' in #5 (4.10–5.30s waveform, peak -19.5 dB sp); zero music, zero sighs, zero off-screen dialogue.",

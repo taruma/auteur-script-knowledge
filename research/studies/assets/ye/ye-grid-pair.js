@@ -366,12 +366,12 @@
         monitorEl.innerHTML = `
           <div class="ye-gm-dual${mixedAspect ? ' is-mixed-aspect' : ''}${dualVertical ? ' is-dual-vertical' : ''}">
             <div class="ye-gm-dual-slot${isVertA ? ' is-vertical' : ' is-wide'}" data-gm-slot="a" data-gm-dtog>
-              <video loop playsinline preload="metadata" src="${YE.esc(dataA.video)}" aria-label="${YE.esc(idA)} compact preview"></video>
+              <video loop playsinline preload="metadata" ${dataA.poster ? `poster="${YE.esc(dataA.poster)}"` : ''} src="${YE.esc(dataA.video)}" aria-label="${YE.esc(idA)} compact preview"></video>
               <span class="ye-gm-badge" data-gm-badge-a></span>
               <button type="button" class="ye-cmp-audio-dot" data-gm-adot="a" aria-label="Toggle audio for ${YE.esc(labelA)}"></button>
             </div>
             <div class="ye-gm-dual-slot${isVertB ? ' is-vertical' : ' is-wide'}" data-gm-slot="b" data-gm-dtog>
-              <video loop playsinline preload="metadata" src="${YE.esc(dataB.video)}" aria-label="${YE.esc(idB)} compact preview"></video>
+              <video loop playsinline preload="metadata" ${dataB.poster ? `poster="${YE.esc(dataB.poster)}"` : ''} src="${YE.esc(dataB.video)}" aria-label="${YE.esc(idB)} compact preview"></video>
               <span class="ye-gm-badge" data-gm-badge-b></span>
               <button type="button" class="ye-cmp-audio-dot" data-gm-adot="b" aria-label="Toggle audio for ${YE.esc(labelB)}"></button>
             </div>
@@ -422,7 +422,7 @@
         const d = dataFor(activeView);
         monitorEl.innerHTML = `
           <div class="ye-gm-stage${d.aspect === '9:16' ? ' is-vertical' : ''}">
-            <video loop playsinline preload="metadata" src="${YE.esc(d.video)}" aria-label="${YE.esc(d.id)} mini preview"></video>
+            <video loop playsinline preload="metadata" ${d.poster ? `poster="${YE.esc(d.poster)}"` : ''} src="${YE.esc(d.video)}" aria-label="${YE.esc(d.id)} mini preview"></video>
             <span class="ye-gm-badge" data-gm-badge></span>
             <button type="button" class="ye-gm-center" data-gm-center aria-label="Play preview">${YE.ICON.play}</button>
           </div>

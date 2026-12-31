@@ -11,12 +11,13 @@
   "generatorMeta": "TBD (original archive: 5.33 Mbps, SSIM 0.9802 vs. review copy)",
   "portrait": {
     "name": "Fiona",
-    "src": "assets/you-everywhere/input-fiona.jpg",
+    "src": "assets/you-everywhere/input-fiona.webp",
     "note": "Watermarked web display copy; clean unwatermarked file sent to generator."
   },
   "video": "https://media.taruma.my.id/tests/you-everywhere/R1_B_FIONA%20-%20compressed.mp4",
-  "scrubber": "assets/you-everywhere/r1-scrubber.jpg",
-  "strip": "assets/you-everywhere/r1-strip-2fps.jpg",
+  "poster": "assets/you-everywhere/poster-r1.webp",
+  "scrubber": "assets/you-everywhere/r1-scrubber.webp",
+  "strip": "assets/you-everywhere/r1-strip-2fps.webp",
   "cutMethod": "PySceneDetect 0.7.1 detected 8 integer-second cuts (1, 2, 4, 5, 6, 7, 8, 9s); the 2 fps strip & manual check caught the same-palette #3→#4 cut at 3s.",
   "rhythm": "10 × 1s even · 5× Wide → Tight",
   "audio": "Upbeat acoustic instrumental + ambient/footsteps · No dialogue",

@@ -11,12 +11,13 @@
   "generatorMeta": "TBD (original archive: 4.37 MB vs. 0.92 MB review copy)",
   "portrait": {
     "name": "Robert",
-    "src": "assets/you-everywhere/input-robert.jpg",
+    "src": "assets/you-everywhere/input-robert.webp",
     "note": "Watermarked web display copy; clean unwatermarked file sent to generator."
   },
   "video": "https://media.taruma.my.id/tests/you-everywhere/R2_C_ROBERT_A%20-%20compressed.mp4",
-  "scrubber": "assets/you-everywhere/r2a-scrubber.jpg",
-  "strip": "assets/you-everywhere/r2a-strip-2fps.jpg",
+  "poster": "assets/you-everywhere/poster-r2a.webp",
+  "scrubber": "assets/you-everywhere/r2a-scrubber.webp",
+  "strip": "assets/you-everywhere/r2a-strip-2fps.webp",
   "cutMethod": "PySceneDetect 0.7.1 detect-content (6 cuts; missed 5.46s) cross-checked against ffprobe I-frames, ffmpeg scene filter (gt 0.2), and 2 fps strip visual check — 7 hard cuts / 8 shots exact to 24 fps frame boundaries.",
   "rhythm": "8 shots (arch) · 2.42s hold → 6 quick (0.71–1.04s) → 2.62s empty sea hold",
   "audio": "Subtle solo piano and coastal foley (surf, gulls, wet footsteps) transitioning into a low foghorn drone under the final hold; zero dialogue or voiceover.",

@@ -11,12 +11,13 @@
   "generatorMeta": "TBD (original archive: 5.78 Mbps, SSIM 0.9814 / 17.30 dB, PSNR 43.09 dB vs. review copy; audio -25.7 dB mean / -3.8 dB max)",
   "portrait": {
     "name": "Evan",
-    "src": "assets/you-everywhere/input-evan.jpg",
+    "src": "assets/you-everywhere/input-evan.webp",
     "note": "Watermarked web display copy; clean unwatermarked file sent to generator."
   },
   "video": "https://media.taruma.my.id/tests/you-everywhere/R4_A_EVAN%20-%20compressed.mp4",
-  "scrubber": "assets/you-everywhere/r4a-scrubber.jpg",
-  "strip": "assets/you-everywhere/r4a-strip-2fps.jpg",
+  "poster": "assets/you-everywhere/poster-r4a.webp",
+  "scrubber": "assets/you-everywhere/r4a-scrubber.webp",
+  "strip": "assets/you-everywhere/r4a-strip-2fps.webp",
   "cutMethod": "Hybrid 24 fps audit (7 hard cuts / 8 shots). PySceneDetect 0.7.1 detect-adaptive found 5 cuts (missed 4.833s & 6.792s); ffmpeg scene >= 0.12 caught 6 true cuts (missed 6.792s, plus 2 motion false positives). I-frame list + frame-by-frame 24 fps check confirmed all 7 cuts and excluded GOP I-frames at 7.625s & 9.625s.",
   "rhythm": "0.92–1.04s action cuts · 1.96s & 2.21s holds · 100% subject",
   "audio": "Driving instrumental electronic-percussive pulse + dawn chord + wet-city foley · Human-verified: zero dialogue, audible relief sigh in #8 (~8.5–9.2s).",

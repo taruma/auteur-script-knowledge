@@ -26,11 +26,11 @@ The initial multimodal pass verified shot count, exact integer-second cadence, w
 ::: {#fig-r1-likeness}
 ::: {.ye-pair-equal-h}
 ::: {.ye-pair-slot .ye-pair-slot-portrait}
-![](assets/you-everywhere/input-fiona.jpg){.lightbox group="r1-evidence" fig-alt="Fiona studio reference portrait wearing an oatmeal cable-knit cardigan (watermarked display copy)."}
+![](assets/you-everywhere/input-fiona.webp){.lightbox group="r1-evidence" fig-alt="Fiona studio reference portrait wearing an oatmeal cable-knit cardigan (watermarked display copy)."}
 :::
 
 ::: {.ye-pair-slot .ye-pair-slot-frame}
-![](assets/you-everywhere/r1-shot6-likeness.jpg){.lightbox group="r1-evidence" fig-alt="Frame from shot 6 at 5.5 seconds inside the botanical glasshouse showing Fiona in a sage linen jumpsuit."}
+![](assets/you-everywhere/r1-shot6-likeness.webp){.lightbox group="r1-evidence" fig-alt="Frame from shot 6 at 5.5 seconds inside the botanical glasshouse showing Fiona in a sage linen jumpsuit."}
 :::
 :::
 
@@ -100,12 +100,12 @@ Tracing that back to the prompt shows how rarely a mismatch is a model bug. **Of
 ::: {#fig-r1-intent}
 ::: {.ye-pair-stack}
 ::: {.ye-stack-item}
-![](assets/you-everywhere/r1-shot5-glasshouse.jpg){.lightbox group="r1-evidence" fig-alt="Shot 5 at 4.5 seconds showing Fiona walking through a lush emerald botanical glasshouse."}
+![](assets/you-everywhere/r1-shot5-glasshouse.webp){.lightbox group="r1-evidence" fig-alt="Shot 5 at 4.5 seconds showing Fiona walking through a lush emerald botanical glasshouse."}
 [#5 Glasshouse · $4.5\,\text{s}$]{.ye-stack-tag}
 :::
 
 ::: {.ye-stack-item}
-![](assets/you-everywhere/r1-shot7-overlook.jpg){.lightbox group="r1-evidence" fig-alt="Shot 7 at 6.5 seconds showing Fiona walking across a concrete overlook with drier coastal hills behind a metal railing."}
+![](assets/you-everywhere/r1-shot7-overlook.webp){.lightbox group="r1-evidence" fig-alt="Shot 7 at 6.5 seconds showing Fiona walking across a concrete overlook with drier coastal hills behind a metal railing."}
 [#7 Overlook · $6.5\,\text{s}$]{.ye-stack-tag}
 :::
 :::

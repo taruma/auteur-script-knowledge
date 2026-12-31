@@ -644,16 +644,16 @@
         "a": {
           "status": "Hit (glossy R→L)",
           "tone": "is-good",
-          "crop": "assets/you-everywhere/r5a-crop-strap.jpg",
-          "full": "assets/you-everywhere/r5a-shot2-door.jpg",
+          "crop": "assets/you-everywhere/r5a-crop-strap.webp",
+          "full": "assets/you-everywhere/r5a-shot2-door.webp",
           "alt": "R5a Shot 2 trench popped collar and glossy black diagonal strap running right shoulder to left hip.",
           "note": "Popped collar, rear storm flap & glossy specular strap running R-shoulder → L-hip (matches #1 verbatim)."
         },
         "b": {
           "status": "Matte L→R",
           "tone": "is-note",
-          "crop": "assets/you-everywhere/r5b-crop-strap.jpg",
-          "full": "assets/you-everywhere/r5b-shot2-door.jpg",
+          "crop": "assets/you-everywhere/r5b-crop-strap.webp",
+          "full": "assets/you-everywhere/r5b-shot2-door.webp",
           "alt": "R5b Shot 2 trench popped collar and flat matte black diagonal strap running left shoulder to right hip.",
           "note": "Popped collar & continuous L-shoulder → R-hip strap (matches #1); finish reads flat matte webbing, not glossy leather."
         }
@@ -667,16 +667,16 @@
         "a": {
           "status": "Clean blank back",
           "tone": "is-good",
-          "crop": "assets/you-everywhere/r5a-crop-back.jpg",
-          "full": "assets/you-everywhere/r5a-shot3-stairs.jpg",
+          "crop": "assets/you-everywhere/r5a-crop-back.webp",
+          "full": "assets/you-everywhere/r5a-shot3-stairs.webp",
           "alt": "R5a Shot 3 rear climb showing blank black wool blazer back and 3 dark cuff buttons.",
           "note": "Textbook pass: back panel completely clean, zero leaked white collar/buttons, 3 muted dark cuff buttons on left wrist."
         },
         "b": {
           "status": "Twist shows front",
           "tone": "is-note",
-          "crop": "assets/you-everywhere/r5b-crop-back.jpg",
-          "full": "assets/you-everywhere/r5b-shot3-twist.jpg",
+          "crop": "assets/you-everywhere/r5b-crop-back.webp",
+          "full": "assets/you-everywhere/r5b-shot3-twist.webp",
           "alt": "R5b Shot 3 late torso twist exposing 3 white cuff buttons and 2 front blazer closure buttons.",
           "note": "Back panel stays blank mid-climb (3.80s) — late eager twist (4.55s) rotates 3 bright white cuff + 2 front-edge buttons into view."
         }
@@ -690,16 +690,16 @@
         "a": {
           "status": "Collar hit · btn drift",
           "tone": "is-note",
-          "crop": "assets/you-everywhere/r5a-crop-btns.jpg",
-          "full": "assets/you-everywhere/r5a-shot4-fresnel.jpg",
+          "crop": "assets/you-everywhere/r5a-crop-btns.webp",
+          "full": "assets/you-everywhere/r5a-shot4-fresnel.webp",
           "alt": "R5a Shot 4 oversized white pointed collar with outer blazer buttons and horizontal light bands.",
           "note": "Crisp oversized white collar + horizontal light bands. Inner shirt reads mid-gray; 3 outer blazer buttons + 1 small inner shirt button."
         },
         "b": {
           "status": "Placket collapse",
           "tone": "is-warn",
-          "crop": "assets/you-everywhere/r5b-crop-btns.jpg",
-          "full": "assets/you-everywhere/r5b-shot4-fresnel.jpg",
+          "crop": "assets/you-everywhere/r5b-crop-btns.webp",
+          "full": "assets/you-everywhere/r5b-shot4-fresnel.webp",
           "alt": "R5b Shot 4 buttoned white pointed collar with 3 stacked vertical white buttons down inner dark shirt placket.",
           "note": "Crisp oversized white collar, zero lapel buttons — phrasing collapsed into 3 large white 4-hole buttons stacked down the inner shirt placket."
         }
@@ -713,16 +713,16 @@
         "a": {
           "status": "Textbook Y-back!",
           "tone": "is-good",
-          "crop": "assets/you-everywhere/r5a-crop-susp.jpg",
-          "full": "assets/you-everywhere/r5a-shot5-yback.jpg",
+          "crop": "assets/you-everywhere/r5a-crop-susp.webp",
+          "full": "assets/you-everywhere/r5a-shot5-yback.webp",
           "alt": "R5a Shot 5 rear view showing classic Y-back black suspender junction and inverted lower fork over horizontal stripes.",
           "note": "At 6.05s, R5a dereferenced the exact Y-back leather junction and inverted-Y lower fork — hidden completely inside the alias STRIPED-SHIRT."
         },
         "b": {
           "status": "Front only (Y unseen)",
           "tone": "is-note",
-          "crop": "assets/you-everywhere/r5b-crop-susp.jpg",
-          "full": "assets/you-everywhere/r5b-shot5-catwalk.jpg",
+          "crop": "assets/you-everywhere/r5b-crop-susp.webp",
+          "full": "assets/you-everywhere/r5b-shot5-catwalk.webp",
           "alt": "R5b Shot 5 front three-quarter view showing medium-broad suspenders with silver sliders over striped boatneck.",
           "note": "Front three-quarter angle hides the rear Y-junction (Ambiguous); straps read medium-broad with metal sliders over crisp matching stripes."
         }
@@ -738,8 +738,8 @@
         "emotion": "curious",
         "delta": "Ambiguous",
         "deltaTone": "is-muted",
-        "aImg": "assets/you-everywhere/r5a-shot1-dunes.jpg",
-        "bImg": "assets/you-everywhere/r5b-shot1-dunes.jpg",
+        "aImg": "assets/you-everywhere/r5a-shot1-dunes.webp",
+        "bImg": "assets/you-everywhere/r5b-shot1-dunes.webp",
         "aLabel": "Undirected · rear EWS",
         "bLabel": "Rear EWS · distance",
         "aNote": "Tiny distant rear figure walking straight toward open tower doorway.",
@@ -750,8 +750,8 @@
         "emotion": "amused",
         "delta": "Clear shift",
         "deltaTone": "is-good",
-        "aImg": "assets/you-everywhere/r5a-face-2.jpg",
-        "bImg": "assets/you-everywhere/r5b-face-2.jpg",
+        "aImg": "assets/you-everywhere/r5a-face-2.webp",
+        "bImg": "assets/you-everywhere/r5b-face-2.webp",
         "aLabel": "Guarded · neutral",
         "bLabel": "Wry half-smile",
         "aNote": "Cool, poised, enigmatic glance left (then turns back eyes closed at 2.95s). Zero smile.",
@@ -762,8 +762,8 @@
         "emotion": "eager",
         "delta": "Subtle posture",
         "deltaTone": "is-note",
-        "aImg": "assets/you-everywhere/r5a-shot3-stairs.jpg",
-        "bImg": "assets/you-everywhere/r5b-shot3-twist.jpg",
+        "aImg": "assets/you-everywhere/r5a-shot3-stairs.webp",
+        "bImg": "assets/you-everywhere/r5b-shot3-twist.webp",
         "aLabel": "Measured climb",
         "bLabel": "Upward reach / twist",
         "aNote": "Balanced two-handed grip climbing evenly up the spiral shaft.",
@@ -774,8 +774,8 @@
         "emotion": "fascinated",
         "delta": "Clear shift",
         "deltaTone": "is-good",
-        "aImg": "assets/you-everywhere/r5a-face-4.jpg",
-        "bImg": "assets/you-everywhere/r5b-face-4.jpg",
+        "aImg": "assets/you-everywhere/r5a-face-4.webp",
+        "bImg": "assets/you-everywhere/r5b-face-4.webp",
         "aLabel": "Cool contemplative",
         "bLabel": "Upward wonder",
         "aNote": "Level calm gaze angled slightly left; lips flat neutral beneath crisp horizontal light bands.",
@@ -786,8 +786,8 @@
         "emotion": "delighted stillness",
         "delta": "Clear shift",
         "deltaTone": "is-good",
-        "aImg": "assets/you-everywhere/r5a-face-5.jpg",
-        "bImg": "assets/you-everywhere/r5b-face-5.jpg",
+        "aImg": "assets/you-everywhere/r5a-face-5.webp",
+        "bImg": "assets/you-everywhere/r5b-face-5.webp",
         "aLabel": "Stoic horizon calm",
         "bLabel": "Pleased slight smile",
         "aNote": "Serene, deadpan profile holding poised stillness against the wind (8.95s). Zero smile.",
@@ -798,8 +798,8 @@
         "emotion": "mischievous spark",
         "delta": "Clear shift",
         "deltaTone": "is-good",
-        "aImg": "assets/you-everywhere/r5a-face-6.jpg",
-        "bImg": "assets/you-everywhere/r5b-face-6.jpg",
+        "aImg": "assets/you-everywhere/r5a-face-6.webp",
+        "bImg": "assets/you-everywhere/r5b-face-6.webp",
         "aLabel": "Focused neutral",
         "bLabel": "Cheeky smirk",
         "aNote": "Purposeful, level-jawed profile stride across dune crest (9.45s).",
@@ -864,10 +864,10 @@
         "label": "#2 Door (3.07%)",
         "pctA": "0.00%",
         "pctB": "3.07%",
-        "aOrig": "assets/you-everywhere/r5a-shot2-door.jpg",
-        "aMask": "assets/you-everywhere/r5a-mask-2.jpg",
-        "bOrig": "assets/you-everywhere/r5b-shot2-door.jpg",
-        "bMask": "assets/you-everywhere/r5b-mask-2.jpg",
+        "aOrig": "assets/you-everywhere/r5a-shot2-door.webp",
+        "aMask": "assets/you-everywhere/r5a-mask-2.webp",
+        "bOrig": "assets/you-everywhere/r5b-shot2-door.webp",
+        "bMask": "assets/you-everywhere/r5b-mask-2.webp",
         "note": "Every non-hair pixel in R5b (coat, masonry, desert, sky, skin) stays neutral grayscale — 100% of the 3.07% chroma leak maps onto Ruby's ginger hair."
       },
       {
@@ -875,10 +875,10 @@
         "label": "#3 Stairs (0.07%)",
         "pctA": "0.00%",
         "pctB": "0.07%",
-        "aOrig": "assets/you-everywhere/r5a-shot3-stairs.jpg",
-        "aMask": "assets/you-everywhere/r5a-mask-3.jpg",
-        "bOrig": "assets/you-everywhere/r5b-shot3-stairs.jpg",
-        "bMask": "assets/you-everywhere/r5b-mask-3.jpg",
+        "aOrig": "assets/you-everywhere/r5a-shot3-stairs.webp",
+        "aMask": "assets/you-everywhere/r5a-mask-3.webp",
+        "bOrig": "assets/you-everywhere/r5b-shot3-stairs.webp",
+        "bMask": "assets/you-everywhere/r5b-mask-3.webp",
         "note": "Heavy skylight shadow hides most hue, yet faint copper highlights on her backlit hair crown cross threshold at 0.07–0.40%."
       },
       {
@@ -886,10 +886,10 @@
         "label": "#4 Fresnel (0.01%)",
         "pctA": "0.00%",
         "pctB": "0.01%",
-        "aOrig": "assets/you-everywhere/r5a-shot4-fresnel.jpg",
-        "aMask": "assets/you-everywhere/r5a-mask-4.jpg",
-        "bOrig": "assets/you-everywhere/r5b-shot4-fresnel.jpg",
-        "bMask": "assets/you-everywhere/r5b-mask-4.jpg",
+        "aOrig": "assets/you-everywhere/r5a-shot4-fresnel.webp",
+        "aMask": "assets/you-everywhere/r5a-mask-4.webp",
+        "bOrig": "assets/you-everywhere/r5b-shot4-fresnel.webp",
+        "bMask": "assets/you-everywhere/r5b-mask-4.webp",
         "note": "Bright radial glass flare washes chroma slightly below threshold here (0.01%), though faint copper bangs remain visible to the eye."
       },
       {
@@ -897,10 +897,10 @@
         "label": "#5 Catwalk (2.45%)",
         "pctA": "0.00%",
         "pctB": "2.45%",
-        "aOrig": "assets/you-everywhere/r5a-shot5-face.jpg",
-        "aMask": "assets/you-everywhere/r5a-mask-5.jpg",
-        "bOrig": "assets/you-everywhere/r5b-shot5-catwalk.jpg",
-        "bMask": "assets/you-everywhere/r5b-mask-5.jpg",
+        "aOrig": "assets/you-everywhere/r5a-shot5-face.webp",
+        "aMask": "assets/you-everywhere/r5a-mask-5.webp",
+        "bOrig": "assets/you-everywhere/r5b-shot5-catwalk.webp",
+        "bMask": "assets/you-everywhere/r5b-mask-5.webp",
         "note": "Surgical silhouette: bright fiery red-amber locks glow against a dead-flat neutral horizon, striped shirt, and cloud bank (R5a stays 0.00% clean)."
       }
     ]

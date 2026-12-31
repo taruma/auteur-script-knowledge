@@ -11,12 +11,13 @@
   "generatorMeta": "TBD (original archive: 4.34 MB vs. 0.94 MB review copy)",
   "portrait": {
     "name": "Robert",
-    "src": "assets/you-everywhere/input-robert.jpg",
+    "src": "assets/you-everywhere/input-robert.webp",
     "note": "Watermarked web display copy; clean unwatermarked file sent to generator."
   },
   "video": "https://media.taruma.my.id/tests/you-everywhere/R2_C_ROBERT_B%20-%20compressed.mp4",
-  "scrubber": "assets/you-everywhere/r2b-scrubber.jpg",
-  "strip": "assets/you-everywhere/r2b-strip-2fps.jpg",
+  "poster": "assets/you-everywhere/poster-r2b.webp",
+  "scrubber": "assets/you-everywhere/r2b-scrubber.webp",
+  "strip": "assets/you-everywhere/r2b-strip-2fps.webp",
   "cutMethod": "PySceneDetect 0.7.1 detect-content (3 cuts; missed 4 low-contrast/same-palette cuts) cross-checked against ffprobe I-frames, ffmpeg scene filter (gt 0.1), and before/after frame inspection — 7 hard cuts / 8 shots exact to 24 fps frame boundaries (note: 4.83s hard cut behind rain-spotted glass scored 0.157).",
   "rhythm": "8 shots (symmetric arch) · 2.21s → 1.21s → 0.75/0.67/0.83s → 1.17/1.21s → 2s hold",
   "audio": "Subtle ambient music bed and quiet coastal foley; zero dialogue or voiceover.",

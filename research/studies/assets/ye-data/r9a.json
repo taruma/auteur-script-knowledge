@@ -11,12 +11,13 @@
   "generatorMeta": "TBD (original archive: 4.70 Mbps, 241 frames, 48 kHz stereo AAC; review copy 1.18 Mbps)",
   "portrait": {
     "name": "Samira",
-    "src": "assets/you-everywhere/input-samira.jpg",
+    "src": "assets/you-everywhere/input-samira.webp",
     "note": "Display copy of Samira's studio portrait; clean reference + voice.mp3 sent to generator."
   },
   "video": "https://media.taruma.my.id/tests/you-everywhere/R9_A_SAMIRA%20-%20compressed.mp4",
-  "scrubber": "assets/you-everywhere/r9a-scrubber.jpg",
-  "strip": "assets/you-everywhere/r9a-strip-2fps.jpg",
+  "poster": "assets/you-everywhere/poster-r9a.webp",
+  "scrubber": "assets/you-everywhere/r9a-scrubber.webp",
+  "strip": "assets/you-everywhere/r9a-strip-2fps.webp",
   "cutMethod": "ffprobe I-frames + 2 fps strip confirmed all 11 hard cuts / 12 shots (241 frames; PySceneDetect 0.7.4 missed 1.833s, 7.958s, 9.000s).",
   "rhythm": "0.38–0.92s non-dialogue cuts (avg 0.61s) · #6–#7 = 3.96s (95f, ~0.60s rain pause at cut)",
   "audio": "Reviewed: rain + 3 dry SFX (#3, #8, #11) + split sentence across #6→#7 (F0 207.8→161.6 Hz vs. 161.6 Hz ref); no music.",

@@ -11,12 +11,13 @@
   "generatorMeta": "TBD (original archive: 5.37 Mbps, 241 frames, 48 kHz stereo AAC; review copy 1.37 Mbps)",
   "portrait": {
     "name": "Dave",
-    "src": "assets/you-everywhere/input-dave.jpg",
+    "src": "assets/you-everywhere/input-dave.webp",
     "note": "Web display copy of Dave's studio portrait; clean unwatermarked file sent to generator."
   },
   "video": "https://media.taruma.my.id/tests/you-everywhere/R8_A_DAVE%20-%20compressed.mp4",
-  "scrubber": "assets/you-everywhere/r8a-scrubber.jpg",
-  "strip": "assets/you-everywhere/r8a-strip-2fps.jpg",
+  "poster": "assets/you-everywhere/poster-r8a.webp",
+  "scrubber": "assets/you-everywhere/r8a-scrubber.webp",
+  "strip": "assets/you-everywhere/r8a-strip-2fps.webp",
   "cutMethod": "ffmpeg scene >= 0.12 + I-frame index agreed exact frame-for-frame on all 9 hard cuts / 10 shots (241 frames; PySceneDetect 0.7.4 missed 1.667s).",
   "rhythm": "0.75–1.21s unheld cuts · elastic #5 = 1.58s (38f) · cut 0.24s after final syllable peak",
   "audio": "Reviewed: foley + verbatim 'I told them this wind would turn.' in #5 (3.60–4.65s waveform, peak -17.7 dB sp); zero music, zero sighs, zero off-screen dialogue.",

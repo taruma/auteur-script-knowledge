@@ -11,12 +11,13 @@
   "generatorMeta": "TBD (original archive: 3.52 Mbps, 241 frames, 48 kHz stereo AAC; review copy 0.81 Mbps)",
   "portrait": {
     "name": "Ruby",
-    "src": "assets/you-everywhere/input-ruby.jpg",
+    "src": "assets/you-everywhere/input-ruby.webp",
     "note": "Watermarked web display copy; clean unwatermarked file sent to generator."
   },
   "video": "https://media.taruma.my.id/tests/you-everywhere/R5_B_RUBY%20-%20compressed.mp4",
-  "scrubber": "assets/you-everywhere/r5b-scrubber.jpg",
-  "strip": "assets/you-everywhere/r5b-strip-2fps.jpg",
+  "poster": "assets/you-everywhere/poster-r5b.webp",
+  "scrubber": "assets/you-everywhere/r5b-scrubber.webp",
+  "strip": "assets/you-everywhere/r5b-strip-2fps.webp",
   "cutMethod": "All 3 detectors agreed exact frame-for-frame (5 hard cuts / 6 shots across 241 frames): PySceneDetect 0.7.1, ffmpeg scene >= 0.12, and I-frames (GOP non-cut I-frames at 7.875s & 9.875s excluded).",
   "rhythm": "1.04–1.75s cuts · 1.50s & 2.96s unequal holds · 100% subject",
   "audio": "Pure diegetic desert lighthouse foley (wind, cloth, iron stairs, glass ring, altitude wind, sand stride) · Human-verified: no music, no dialogue, ambient/foley only (AI audio pass noted a wind-gust transient at ~6.8–7.5s resembling a faint exhale).",

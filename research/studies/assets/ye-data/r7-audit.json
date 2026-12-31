@@ -1519,8 +1519,8 @@
           "kind": "spoken",
           "badge": "#5 \"Not yet.\" · 7.83s",
           "note": "Peak -19.8 dB speech-band · lips part 7.75s, seal 8.21s",
-          "src": "assets/you-everywhere/r7a-emph-s5.jpg",
-          "full": "assets/you-everywhere/r7a-s5-peak.jpg"
+          "src": "assets/you-everywhere/r7a-emph-s5.webp",
+          "full": "assets/you-everywhere/r7a-s5-peak.webp"
         }
       ]
     },
@@ -2986,16 +2986,16 @@
           "kind": "spoken",
           "badge": "#3 \"It moved.\" · 3.21s",
           "note": "Peak -22.0 dB speech-band · lips part 2.88s, seal 3.50s",
-          "src": "assets/you-everywhere/r7b-emph-s3.jpg",
-          "full": "assets/you-everywhere/r7b-s3-peak.jpg"
+          "src": "assets/you-everywhere/r7b-emph-s3.webp",
+          "full": "assets/you-everywhere/r7b-s3-peak.webp"
         },
         {
           "t": 6.5,
           "kind": "anom",
           "badge": "#7 Dish boom · 6.30s",
           "note": "Non-vocal sub-bass hit (-24.3 dB full; 6.40–6.95s tail 7.6–12.1 dB below 300 Hz)",
-          "src": "assets/you-everywhere/r7b-emph-s7.jpg",
-          "full": "assets/you-everywhere/r7b-s7-dish.jpg"
+          "src": "assets/you-everywhere/r7b-emph-s7.webp",
+          "full": "assets/you-everywhere/r7b-s7-dish.webp"
         }
       ]
     }
@@ -3013,32 +3013,32 @@
         {
           "t": 7.667,
           "label": "Closed",
-          "src": "assets/you-everywhere/r7a-lip-0.jpg"
+          "src": "assets/you-everywhere/r7a-lip-0.webp"
         },
         {
           "t": 7.75,
           "label": "Onset",
-          "src": "assets/you-everywhere/r7a-lip-1.jpg"
+          "src": "assets/you-everywhere/r7a-lip-1.webp"
         },
         {
           "t": 7.833,
           "label": "\"Not\"",
-          "src": "assets/you-everywhere/r7a-lip-2.jpg"
+          "src": "assets/you-everywhere/r7a-lip-2.webp"
         },
         {
           "t": 7.958,
           "label": "/t/ dip",
-          "src": "assets/you-everywhere/r7a-lip-3.jpg"
+          "src": "assets/you-everywhere/r7a-lip-3.webp"
         },
         {
           "t": 8.042,
           "label": "\"yet\"",
-          "src": "assets/you-everywhere/r7a-lip-4.jpg"
+          "src": "assets/you-everywhere/r7a-lip-4.webp"
         },
         {
           "t": 8.25,
           "label": "Sealed",
-          "src": "assets/you-everywhere/r7a-lip-5.jpg"
+          "src": "assets/you-everywhere/r7a-lip-5.webp"
         }
       ]
     },
@@ -3054,32 +3054,32 @@
         {
           "t": 2.792,
           "label": "Closed",
-          "src": "assets/you-everywhere/r7b-lip-0.jpg"
+          "src": "assets/you-everywhere/r7b-lip-0.webp"
         },
         {
           "t": 2.917,
           "label": "Pre-part",
-          "src": "assets/you-everywhere/r7b-lip-1.jpg"
+          "src": "assets/you-everywhere/r7b-lip-1.webp"
         },
         {
           "t": 3.0,
           "label": "\"It\"",
-          "src": "assets/you-everywhere/r7b-lip-2.jpg"
+          "src": "assets/you-everywhere/r7b-lip-2.webp"
         },
         {
           "t": 3.125,
           "label": "\"moo-\"",
-          "src": "assets/you-everywhere/r7b-lip-3.jpg"
+          "src": "assets/you-everywhere/r7b-lip-3.webp"
         },
         {
           "t": 3.208,
           "label": "Peak",
-          "src": "assets/you-everywhere/r7b-lip-4.jpg"
+          "src": "assets/you-everywhere/r7b-lip-4.webp"
         },
         {
           "t": 3.542,
           "label": "Sealed",
-          "src": "assets/you-everywhere/r7b-lip-5.jpg"
+          "src": "assets/you-everywhere/r7b-lip-5.webp"
         }
       ]
     }
@@ -3121,8 +3121,8 @@
             "pct": 12
           }
         ],
-        "thumb": "assets/you-everywhere/r7a-t1.jpg",
-        "full": "assets/you-everywhere/r7a-s1-cliff.jpg"
+        "thumb": "assets/you-everywhere/r7a-t1.webp",
+        "full": "assets/you-everywhere/r7a-s1-cliff.webp"
       },
       {
         "shot": 2,
@@ -3145,8 +3145,8 @@
             "pct": 16
           }
         ],
-        "thumb": "assets/you-everywhere/r7a-t2.jpg",
-        "full": "assets/you-everywhere/r7a-s2-arch.jpg"
+        "thumb": "assets/you-everywhere/r7a-t2.webp",
+        "full": "assets/you-everywhere/r7a-s2-arch.webp"
       },
       {
         "shot": 3,
@@ -3169,8 +3169,8 @@
             "pct": 20
           }
         ],
-        "thumb": "assets/you-everywhere/r7a-t3.jpg",
-        "full": "assets/you-everywhere/r7a-s3-alley.jpg"
+        "thumb": "assets/you-everywhere/r7a-t3.webp",
+        "full": "assets/you-everywhere/r7a-s3-alley.webp"
       },
       {
         "shot": 4,
@@ -3193,8 +3193,8 @@
             "pct": 11
           }
         ],
-        "thumb": "assets/you-everywhere/r7a-t4.jpg",
-        "full": "assets/you-everywhere/r7a-s4-rear.jpg"
+        "thumb": "assets/you-everywhere/r7a-t4.webp",
+        "full": "assets/you-everywhere/r7a-s4-rear.webp"
       },
       {
         "shot": 5,
@@ -3217,8 +3217,8 @@
             "pct": 14
           }
         ],
-        "thumb": "assets/you-everywhere/r7a-t5.jpg",
-        "full": "assets/you-everywhere/r7a-s5-cu.jpg"
+        "thumb": "assets/you-everywhere/r7a-t5.webp",
+        "full": "assets/you-everywhere/r7a-s5-cu.webp"
       },
       {
         "shot": 6,
@@ -3241,8 +3241,8 @@
             "pct": 9
           }
         ],
-        "thumb": "assets/you-everywhere/r7a-t6.jpg",
-        "full": "assets/you-everywhere/r7a-s6-pier.jpg"
+        "thumb": "assets/you-everywhere/r7a-t6.webp",
+        "full": "assets/you-everywhere/r7a-s6-pier.webp"
       }
     ],
     "r7b": [
@@ -3267,8 +3267,8 @@
             "pct": 20
           }
         ],
-        "thumb": "assets/you-everywhere/r7b-t1.jpg",
-        "full": "assets/you-everywhere/r7b-s1-flats.jpg"
+        "thumb": "assets/you-everywhere/r7b-t1.webp",
+        "full": "assets/you-everywhere/r7b-s1-flats.webp"
       },
       {
         "shot": 2,
@@ -3291,8 +3291,8 @@
             "pct": 13
           }
         ],
-        "thumb": "assets/you-everywhere/r7b-t2.jpg",
-        "full": "assets/you-everywhere/r7b-s2-rear.jpg"
+        "thumb": "assets/you-everywhere/r7b-t2.webp",
+        "full": "assets/you-everywhere/r7b-s2-rear.webp"
       },
       {
         "shot": 3,
@@ -3315,8 +3315,8 @@
             "pct": 16
           }
         ],
-        "thumb": "assets/you-everywhere/r7b-t3.jpg",
-        "full": "assets/you-everywhere/r7b-s3-deck.jpg"
+        "thumb": "assets/you-everywhere/r7b-t3.webp",
+        "full": "assets/you-everywhere/r7b-s3-deck.webp"
       },
       {
         "shot": 4,
@@ -3339,8 +3339,8 @@
             "pct": 4
           }
         ],
-        "thumb": "assets/you-everywhere/r7b-t4.jpg",
-        "full": "assets/you-everywhere/r7b-s4-corridor.jpg"
+        "thumb": "assets/you-everywhere/r7b-t4.webp",
+        "full": "assets/you-everywhere/r7b-s4-corridor.webp"
       },
       {
         "shot": 5,
@@ -3363,8 +3363,8 @@
             "pct": 10
           }
         ],
-        "thumb": "assets/you-everywhere/r7b-t5.jpg",
-        "full": "assets/you-everywhere/r7b-s5-rear.jpg"
+        "thumb": "assets/you-everywhere/r7b-t5.webp",
+        "full": "assets/you-everywhere/r7b-s5-rear.webp"
       },
       {
         "shot": 6,
@@ -3387,8 +3387,8 @@
             "pct": 14
           }
         ],
-        "thumb": "assets/you-everywhere/r7b-t6.jpg",
-        "full": "assets/you-everywhere/r7b-s6-cu.jpg"
+        "thumb": "assets/you-everywhere/r7b-t6.webp",
+        "full": "assets/you-everywhere/r7b-s6-cu.webp"
       },
       {
         "shot": 7,
@@ -3411,8 +3411,8 @@
             "pct": 15
           }
         ],
-        "thumb": "assets/you-everywhere/r7b-t7.jpg",
-        "full": "assets/you-everywhere/r7b-s7-dish.jpg"
+        "thumb": "assets/you-everywhere/r7b-t7.webp",
+        "full": "assets/you-everywhere/r7b-s7-dish.webp"
       },
       {
         "shot": 8,
@@ -3435,8 +3435,8 @@
             "pct": 12
           }
         ],
-        "thumb": "assets/you-everywhere/r7b-t8.jpg",
-        "full": "assets/you-everywhere/r7b-s8-pylons.jpg"
+        "thumb": "assets/you-everywhere/r7b-t8.webp",
+        "full": "assets/you-everywhere/r7b-s8-pylons.webp"
       },
       {
         "shot": 9,
@@ -3459,8 +3459,8 @@
             "pct": 11
           }
         ],
-        "thumb": "assets/you-everywhere/r7b-t9.jpg",
-        "full": "assets/you-everywhere/r7b-s9-turn.jpg"
+        "thumb": "assets/you-everywhere/r7b-t9.webp",
+        "full": "assets/you-everywhere/r7b-s9-turn.webp"
       }
     ]
   },
@@ -3826,7 +3826,7 @@
             ],
             "status": "note",
             "statusText": "Trim omitted",
-            "thumb": "assets/you-everywhere/r7a-s2-arch.jpg",
+            "thumb": "assets/you-everywhere/r7a-s2-arch.webp",
             "intent": "Crisp cobalt-blue open-collar short-sleeve linen overshirt with two matte pearl chest-pocket buttons and a thin silver wristwatch over a clean white cotton tee.",
             "intended": [
               "#2c659c"
@@ -3859,7 +3859,7 @@
             ],
             "status": "good",
             "statusText": "Clean swap",
-            "thumb": "assets/you-everywhere/r7a-s3-alley.jpg",
+            "thumb": "assets/you-everywhere/r7a-s3-alley.webp",
             "intent": "Warm ivory-white structured cotton camp-collar shirt with dark navy shoulder epaulet stitching and pale sand chino trousers.",
             "intended": [
               "#ebe6dc"
@@ -3892,7 +3892,7 @@
             ],
             "status": "note",
             "statusText": "Trim omitted",
-            "thumb": "assets/you-everywhere/r7a-s5-cu.jpg",
+            "thumb": "assets/you-everywhere/r7a-s5-cu.webp",
             "intent": "Matte crimson-red zippered technical windbreaker with high stand collar and bright white zipper pull tabs.",
             "intended": [
               "#9e2629"
@@ -3921,7 +3921,7 @@
             "n": 1,
             "act": "a1",
             "loc": "Cliff terrace",
-            "img": "assets/you-everywhere/r7a-s1-cliff.jpg",
+            "img": "assets/you-everywhere/r7a-s1-cliff.webp",
             "intended": [
               "#2c659c"
             ],
@@ -3936,7 +3936,7 @@
             "n": 2,
             "act": "a1",
             "loc": "Arch hold (2.00s)",
-            "img": "assets/you-everywhere/r7a-s2-arch.jpg",
+            "img": "assets/you-everywhere/r7a-s2-arch.webp",
             "intended": [
               "#2c659c"
             ],
@@ -3951,7 +3951,7 @@
             "n": 3,
             "act": "a2",
             "loc": "Market alley",
-            "img": "assets/you-everywhere/r7a-s3-alley.jpg",
+            "img": "assets/you-everywhere/r7a-s3-alley.webp",
             "intended": [
               "#ebe6dc"
             ],
@@ -3966,7 +3966,7 @@
             "n": 4,
             "act": "a2",
             "loc": "Stone stairs (rear)",
-            "img": "assets/you-everywhere/r7a-s4-rear.jpg",
+            "img": "assets/you-everywhere/r7a-s4-rear.webp",
             "intended": [
               "#ebe6dc"
             ],
@@ -3981,7 +3981,7 @@
             "n": 5,
             "act": "a3",
             "loc": "Deck CU (\"Not yet.\")",
-            "img": "assets/you-everywhere/r7a-s5-cu.jpg",
+            "img": "assets/you-everywhere/r7a-s5-cu.webp",
             "intended": [
               "#9e2629"
             ],
@@ -3996,7 +3996,7 @@
             "n": 6,
             "act": "a3",
             "loc": "Concrete pier exit",
-            "img": "assets/you-everywhere/r7a-s6-pier.jpg",
+            "img": "assets/you-everywhere/r7a-s6-pier.webp",
             "intended": [
               "#9e2629"
             ],
@@ -4032,7 +4032,7 @@
             ],
             "status": "warn",
             "statusText": "Early layer peek",
-            "thumb": "assets/you-everywhere/r7b-s2-rear.jpg",
+            "thumb": "assets/you-everywhere/r7b-s2-rear.webp",
             "intent": "Chalk-white minimalist matte technical zip jacket with flat band collar, flush brushed-aluminum chest snap, and a fine cyan sleeve seam.",
             "intended": [
               "#e7e7e4"
@@ -4066,7 +4066,7 @@
             ],
             "status": "warn",
             "statusText": "Hidden under Act 1",
-            "thumb": "assets/you-everywhere/r7b-s5-rear.jpg",
+            "thumb": "assets/you-everywhere/r7b-s5-rear.webp",
             "intent": "Cool steel-blue structured cotton utility overshirt with angled geometric breast flap pocket and silver anodized cuff snaps over a crisp light-grey crewneck tee.",
             "intended": [
               "#3d6b85"
@@ -4100,7 +4100,7 @@
             ],
             "status": "warn",
             "statusText": "Triple-stacked",
-            "thumb": "assets/you-everywhere/r7b-s7-dish.jpg",
+            "thumb": "assets/you-everywhere/r7b-s7-dish.webp",
             "intent": "Vivid vermilion-orange weatherproof cropped field jacket with black waterproof diagonal chest zip and a matte charcoal chest carabiner clip.",
             "intended": [
               "#c84925"
@@ -4129,7 +4129,7 @@
             "n": 1,
             "act": "b1",
             "loc": "Salt flats EWS",
-            "img": "assets/you-everywhere/r7b-s1-flats.jpg",
+            "img": "assets/you-everywhere/r7b-s1-flats.webp",
             "intended": [
               "#e7e7e4"
             ],
@@ -4144,7 +4144,7 @@
             "n": 2,
             "act": "b1",
             "loc": "Breezeway (rear)",
-            "img": "assets/you-everywhere/r7b-s2-rear.jpg",
+            "img": "assets/you-everywhere/r7b-s2-rear.webp",
             "intended": [
               "#e7e7e4"
             ],
@@ -4160,7 +4160,7 @@
             "n": 3,
             "act": "b1",
             "loc": "Glass deck (\"It moved.\")",
-            "img": "assets/you-everywhere/r7b-s3-deck.jpg",
+            "img": "assets/you-everywhere/r7b-s3-deck.webp",
             "intended": [
               "#e7e7e4"
             ],
@@ -4176,7 +4176,7 @@
             "n": 4,
             "act": "b2",
             "loc": "Baffle corridor",
-            "img": "assets/you-everywhere/r7b-s4-corridor.jpg",
+            "img": "assets/you-everywhere/r7b-s4-corridor.webp",
             "intended": [
               "#3d6b85"
             ],
@@ -4192,7 +4192,7 @@
             "n": 5,
             "act": "b2",
             "loc": "Catwalk (rear trap)",
-            "img": "assets/you-everywhere/r7b-s5-rear.jpg",
+            "img": "assets/you-everywhere/r7b-s5-rear.webp",
             "intended": [
               "#3d6b85"
             ],
@@ -4208,7 +4208,7 @@
             "n": 6,
             "act": "b2",
             "loc": "Frosted louvers CU",
-            "img": "assets/you-everywhere/r7b-s6-cu.jpg",
+            "img": "assets/you-everywhere/r7b-s6-cu.webp",
             "intended": [
               "#3d6b85"
             ],
@@ -4224,7 +4224,7 @@
             "n": 7,
             "act": "b3",
             "loc": "Dish hold (2.00s)",
-            "img": "assets/you-everywhere/r7b-s7-dish.jpg",
+            "img": "assets/you-everywhere/r7b-s7-dish.webp",
             "intended": [
               "#c84925"
             ],
@@ -4241,7 +4241,7 @@
             "n": 8,
             "act": "b3",
             "loc": "Sensor pylons",
-            "img": "assets/you-everywhere/r7b-s8-pylons.jpg",
+            "img": "assets/you-everywhere/r7b-s8-pylons.webp",
             "intended": [
               "#c84925"
             ],
@@ -4258,7 +4258,7 @@
             "n": 9,
             "act": "b3",
             "loc": "Walkway turnaround",
-            "img": "assets/you-everywhere/r7b-s9-turn.jpg",
+            "img": "assets/you-everywhere/r7b-s9-turn.webp",
             "intended": [
               "#c84925"
             ],

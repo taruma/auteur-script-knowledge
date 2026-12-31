@@ -186,22 +186,22 @@ Generic roles without a named subject in every slot shape framing directly (@fig
 ::: {#fig-r3-framing}
 ::: {.ye-pair-grid}
 ::: {.ye-pair-slot}
-![](assets/you-everywhere/r3a-shot2-pier.jpg){.lightbox group="r3-framing" fig-alt="R3a Shot 2 rear wide view on a wooden pier showing Rosa in a coral-pink zip shell and light-wash denim jeans facing a turquoise alpine lake."}
+![](assets/you-everywhere/r3a-shot2-pier.webp){.lightbox group="r3-framing" fig-alt="R3a Shot 2 rear wide view on a wooden pier showing Rosa in a coral-pink zip shell and light-wash denim jeans facing a turquoise alpine lake."}
 [$R_{3a}$ #2 · Rear pier & borrowed denim · $1.42\,\text{s}$]{.ye-stack-tag}
 :::
 
 ::: {.ye-pair-slot}
-![](assets/you-everywhere/r3a-shot7-hairburst.jpg){.lightbox group="r3-framing" fig-alt="R3a Shot 7 kinetic whip-spin frame over an alpine ridge lake showing Rosa laughing with radially splayed hair."}
+![](assets/you-everywhere/r3a-shot7-hairburst.webp){.lightbox group="r3-framing" fig-alt="R3a Shot 7 kinetic whip-spin frame over an alpine ridge lake showing Rosa laughing with radially splayed hair."}
 [$R_{3a}$ #7 · Peak spin hair starburst · $7.00\,\text{s}$]{.ye-stack-tag}
 :::
 
 ::: {.ye-pair-slot}
-![](assets/you-everywhere/r3b-shot3-fern.jpg){.lightbox group="r3-framing" fig-alt="R3b Shot 3 macro insert of Rosa's fingertips touching a wet fern frond as cyan bioluminescence blooms outward."}
+![](assets/you-everywhere/r3b-shot3-fern.webp){.lightbox group="r3-framing" fig-alt="R3b Shot 3 macro insert of Rosa's fingertips touching a wet fern frond as cyan bioluminescence blooms outward."}
 [$R_{3b}$ #3 · Cyan glow on touch · $2.63\,\text{s}$]{.ye-stack-tag}
 :::
 
 ::: {.ye-pair-slot}
-![](assets/you-everywhere/r3b-shot7-pond.jpg){.lightbox group="r3-framing" fig-alt="R3b Shot 7 medium shot of Rosa smiling mid-spin in an apricot ribbed crewneck and beige trousers cropped directly above a mirror-dark lily pond."}
+![](assets/you-everywhere/r3b-shot7-pond.webp){.lightbox group="r3-framing" fig-alt="R3b Shot 7 medium shot of Rosa smiling mid-spin in an apricot ribbed crewneck and beige trousers cropped directly above a mirror-dark lily pond."}
 [$R_{3b}$ #7 · Pond edge crop & knit lock · $7.04\,\text{s}$]{.ye-stack-tag}
 :::
 :::

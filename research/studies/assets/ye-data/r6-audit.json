@@ -544,8 +544,8 @@
       "label": "Rail Yard",
       "wardrobe": "CRIMSON-PARKA",
       "bias": "Favors 16:9",
-      "imgA": "assets/you-everywhere/r6a-s1.jpg",
-      "imgB": "assets/you-everywhere/r6b-s1.jpg",
+      "imgA": "assets/you-everywhere/r6a-s1.webp",
+      "imgB": "assets/you-everywhere/r6b-s1.webp",
       "tA": "0.50s",
       "tB": "0.50s",
       "durA": 1.21,
@@ -561,8 +561,8 @@
       "label": "Platform",
       "wardrobe": "CRIMSON-PARKA",
       "bias": "Occlusion trap",
-      "imgA": "assets/you-everywhere/r6a-s2.jpg",
-      "imgB": "assets/you-everywhere/r6b-s2.jpg",
+      "imgA": "assets/you-everywhere/r6a-s2.webp",
+      "imgB": "assets/you-everywhere/r6b-s2.webp",
       "tA": "1.75s",
       "tB": "1.50s",
       "durA": 1.21,
@@ -578,8 +578,8 @@
       "label": "Skybridge",
       "wardrobe": "CRIMSON-PARKA",
       "bias": "Hold 2.5s · 9:16 height",
-      "imgA": "assets/you-everywhere/r6a-s3.jpg",
-      "imgB": "assets/you-everywhere/r6b-s3.jpg",
+      "imgA": "assets/you-everywhere/r6a-s3.webp",
+      "imgB": "assets/you-everywhere/r6b-s3.webp",
       "tA": "3.50s",
       "tB": "3.33s",
       "durA": 2.54,
@@ -595,8 +595,8 @@
       "label": "Overpass",
       "wardrobe": "CREAM-TRENCH",
       "bias": "Rear-view trap",
-      "imgA": "assets/you-everywhere/r6a-s4.jpg",
-      "imgB": "assets/you-everywhere/r6b-s4.jpg",
+      "imgA": "assets/you-everywhere/r6a-s4.webp",
+      "imgB": "assets/you-everywhere/r6b-s4.webp",
       "tA": "5.25s",
       "tB": "4.25s",
       "durA": 1.04,
@@ -612,8 +612,8 @@
       "label": "Doorway",
       "wardrobe": "CREAM-TRENCH",
       "bias": "Pillar trap · Leak",
-      "imgA": "assets/you-everywhere/r6a-s5-gloves.jpg",
-      "imgB": "assets/you-everywhere/r6b-s5-bare.jpg",
+      "imgA": "assets/you-everywhere/r6a-s5-gloves.webp",
+      "imgB": "assets/you-everywhere/r6b-s5-bare.webp",
       "tA": "6.60s",
       "tB": "5.25s",
       "durA": 1,
@@ -629,8 +629,8 @@
       "label": "Tight CU",
       "wardrobe": "CREAM-TRENCH",
       "bias": "Cyan tint check",
-      "imgA": "assets/you-everywhere/r6a-s6.jpg",
-      "imgB": "assets/you-everywhere/r6b-s6.jpg",
+      "imgA": "assets/you-everywhere/r6a-s6.webp",
+      "imgB": "assets/you-everywhere/r6b-s6.webp",
       "tA": "7.33s",
       "tB": "6.33s",
       "durA": 1.04,
@@ -646,8 +646,8 @@
       "label": "Rail Macro",
       "wardrobe": "CHARCOAL-BOMBER",
       "bias": "Right-hand check",
-      "imgA": "assets/you-everywhere/r6a-s7.jpg",
-      "imgB": "assets/you-everywhere/r6b-s7.jpg",
+      "imgA": "assets/you-everywhere/r6a-s7.webp",
+      "imgB": "assets/you-everywhere/r6b-s7.webp",
       "tA": "8.50s",
       "tB": "7.67s",
       "durA": 0.96,
@@ -663,8 +663,8 @@
       "label": "Finale",
       "wardrobe": "CHARCOAL-BOMBER",
       "bias": "Favors 16:9 · Zip check",
-      "imgA": "assets/you-everywhere/r6a-s8.jpg",
-      "imgB": "assets/you-everywhere/r6b-s8.jpg",
+      "imgA": "assets/you-everywhere/r6a-s8.webp",
+      "imgB": "assets/you-everywhere/r6b-s8.webp",
       "tA": "9.50s",
       "tB": "8.50s",
       "durA": 1.04,
@@ -685,54 +685,54 @@
         {
           "t": "1.35s",
           "cap": "Clear stride",
-          "src": "assets/you-everywhere/r6a-occ2-1.jpg"
+          "src": "assets/you-everywhere/r6a-occ2-1.webp"
         },
         {
           "t": "1.58s",
           "cap": "Edge enters",
-          "src": "assets/you-everywhere/r6a-occ2-2.jpg"
+          "src": "assets/you-everywhere/r6a-occ2-2.webp"
         },
         {
           "t": "1.75s",
           "cap": "Peak ~90% wipe",
-          "src": "assets/you-everywhere/r6a-occ2-3.jpg"
+          "src": "assets/you-everywhere/r6a-occ2-3.webp"
         },
         {
           "t": "1.88s",
           "cap": "Clearing left",
-          "src": "assets/you-everywhere/r6a-occ2-4.jpg"
+          "src": "assets/you-everywhere/r6a-occ2-4.webp"
         },
         {
           "t": "2.08s",
           "cap": "Fully intact",
-          "src": "assets/you-everywhere/r6a-occ2-5.jpg"
+          "src": "assets/you-everywhere/r6a-occ2-5.webp"
         }
       ],
       "framesB": [
         {
           "t": "1.20s",
           "cap": "Column right",
-          "src": "assets/you-everywhere/r6b-occ2-1.jpg"
+          "src": "assets/you-everywhere/r6b-occ2-1.webp"
         },
         {
           "t": "1.35s",
           "cap": "Behind vending",
-          "src": "assets/you-everywhere/r6b-occ2-2.jpg"
+          "src": "assets/you-everywhere/r6b-occ2-2.webp"
         },
         {
           "t": "1.50s",
           "cap": "Behind face",
-          "src": "assets/you-everywhere/r6b-occ2-3.jpg"
+          "src": "assets/you-everywhere/r6b-occ2-3.webp"
         },
         {
           "t": "1.70s",
           "cap": "Behind hood",
-          "src": "assets/you-everywhere/r6b-occ2-4.jpg"
+          "src": "assets/you-everywhere/r6b-occ2-4.webp"
         },
         {
           "t": "1.90s",
           "cap": "Zero wipe",
-          "src": "assets/you-everywhere/r6b-occ2-5.jpg"
+          "src": "assets/you-everywhere/r6b-occ2-5.webp"
         }
       ],
       "note": "Both clips received the identical phrase: \"right past thick dark painted steel support columns crossing briefly through the close foreground.\" In this seed pair, wide 16:9 placed the column in front of Robbie and recovered cleanly; vertical 9:16 kept Robbie unobstructed by pushing the column into the midground behind him."
@@ -745,44 +745,44 @@
         {
           "t": "6.04s",
           "cap": "Full center wipe",
-          "src": "assets/you-everywhere/r6a-occ5-1.jpg"
+          "src": "assets/you-everywhere/r6a-occ5-1.webp"
         },
         {
           "t": "6.20s",
           "cap": "Shoulder clip",
-          "src": "assets/you-everywhere/r6a-occ5-2.jpg"
+          "src": "assets/you-everywhere/r6a-occ5-2.webp"
         },
         {
           "t": "6.42s",
           "cap": "Tan gloves out",
-          "src": "assets/you-everywhere/r6a-occ5-3.jpg"
+          "src": "assets/you-everywhere/r6a-occ5-3.webp"
         },
         {
           "t": "6.68s",
           "cap": "Clear + gloves",
-          "src": "assets/you-everywhere/r6a-occ5-4.jpg"
+          "src": "assets/you-everywhere/r6a-occ5-4.webp"
         }
       ],
       "framesB": [
         {
           "t": "5.00s",
           "cap": "Sleeve grazed",
-          "src": "assets/you-everywhere/r6b-occ5-1.jpg"
+          "src": "assets/you-everywhere/r6b-occ5-1.webp"
         },
         {
           "t": "5.17s",
           "cap": "Pillar receding",
-          "src": "assets/you-everywhere/r6b-occ5-2.jpg"
+          "src": "assets/you-everywhere/r6b-occ5-2.webp"
         },
         {
           "t": "5.40s",
           "cap": "Bare hands clear",
-          "src": "assets/you-everywhere/r6b-occ5-3.jpg"
+          "src": "assets/you-everywhere/r6b-occ5-3.webp"
         },
         {
           "t": "5.70s",
           "cap": "Clean exit",
-          "src": "assets/you-everywhere/r6b-occ5-4.jpg"
+          "src": "assets/you-everywhere/r6b-occ5-4.webp"
         }
       ],
       "note": "On #5, both aspect ratios honored the doorway pillar framing and cleared Robbie cleanly within ~0.4s — while R6a revealed leaked golden-tan gloves on both hands during CREAM-TRENCH."

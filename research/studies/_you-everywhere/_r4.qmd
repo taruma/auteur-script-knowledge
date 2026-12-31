@@ -178,8 +178,8 @@ Stepping back from wardrobe, **camera framing, locations, and sequence held far 
 <div class="ye-pair-grid">
   <div class="ye-slip-card">
     <div class="ye-pair-slot">
-      <a href="assets/you-everywhere/r4a-shot1-alley.jpg" class="lightbox" data-gallery="r4-slips" title="R4a #1 · Head cropped at lip · 0.67s">
-        <img src="assets/you-everywhere/r4a-shot1-alley.jpg" alt="R4a Shot 1 low front sprint through wet neon crosswalk with Evan's head cropped at the upper lip." loading="lazy">
+      <a href="assets/you-everywhere/r4a-shot1-alley.webp" class="lightbox" data-gallery="r4-slips" title="R4a #1 · Head cropped at lip · 0.67s">
+        <img src="assets/you-everywhere/r4a-shot1-alley.webp" alt="R4a Shot 1 low front sprint through wet neon crosswalk with Evan's head cropped at the upper lip." loading="lazy">
       </a>
       <span class="ye-stack-tag">R<sub>4a</sub> #1 · Head cropped at lip · 0.67s</span>
     </div>
@@ -191,8 +191,8 @@ Stepping back from wardrobe, **camera framing, locations, and sequence held far 
 
   <div class="ye-slip-card">
     <div class="ye-pair-slot">
-      <a href="assets/you-everywhere/r4a-shot4-door.jpg" class="lightbox" data-gallery="r4-slips" title="R4a #4 · Palm above bar · 4.17s">
-        <img src="assets/you-everywhere/r4a-shot4-door.jpg" alt="R4a Shot 4 tight hand insert pushing brushed-steel door just above horizontal push bar with black watch on right wrist." loading="lazy">
+      <a href="assets/you-everywhere/r4a-shot4-door.webp" class="lightbox" data-gallery="r4-slips" title="R4a #4 · Palm above bar · 4.17s">
+        <img src="assets/you-everywhere/r4a-shot4-door.webp" alt="R4a Shot 4 tight hand insert pushing brushed-steel door just above horizontal push bar with black watch on right wrist." loading="lazy">
       </a>
       <span class="ye-stack-tag">R<sub>4a</sub> #4 · Palm above bar · 4.17s</span>
     </div>
@@ -204,8 +204,8 @@ Stepping back from wardrobe, **camera framing, locations, and sequence held far 
 
   <div class="ye-slip-card">
     <div class="ye-pair-slot">
-      <a href="assets/you-everywhere/r4b-shot2-stairs.jpg" class="lightbox" data-gallery="r4-slips" title="R4b #2 · Climbed UP vs. down · 1.50s">
-        <img src="assets/you-everywhere/r4b-shot2-stairs.jpg" alt="R4b Shot 2 rear view showing Evan climbing upward on dark steel fire-escape stairs instead of descending." loading="lazy">
+      <a href="assets/you-everywhere/r4b-shot2-stairs.webp" class="lightbox" data-gallery="r4-slips" title="R4b #2 · Climbed UP vs. down · 1.50s">
+        <img src="assets/you-everywhere/r4b-shot2-stairs.webp" alt="R4b Shot 2 rear view showing Evan climbing upward on dark steel fire-escape stairs instead of descending." loading="lazy">
       </a>
       <span class="ye-stack-tag">R<sub>4b</sub> #2 · Climbed UP vs. down · 1.50s</span>
     </div>
@@ -217,8 +217,8 @@ Stepping back from wardrobe, **camera framing, locations, and sequence held far 
 
   <div class="ye-slip-card">
     <div class="ye-pair-slot">
-      <a href="assets/you-everywhere/r4b-shot4-door.jpg" class="lightbox" data-gallery="r4-slips" title="R4b #4 · LEFT hand swap · 4.75s">
-        <img src="assets/you-everywhere/r4b-shot4-door.jpg" alt="R4b Shot 4 insert showing Evan's left hand with matte-black digital watch pushing open a brushed-steel sliding loading door." loading="lazy">
+      <a href="assets/you-everywhere/r4b-shot4-door.webp" class="lightbox" data-gallery="r4-slips" title="R4b #4 · LEFT hand swap · 4.75s">
+        <img src="assets/you-everywhere/r4b-shot4-door.webp" alt="R4b Shot 4 insert showing Evan's left hand with matte-black digital watch pushing open a brushed-steel sliding loading door." loading="lazy">
       </a>
       <span class="ye-stack-tag">R<sub>4b</sub> #4 · LEFT hand swap · 4.75s</span>
     </div>

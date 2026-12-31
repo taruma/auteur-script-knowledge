@@ -11,12 +11,13 @@
   "generatorMeta": "TBD (original archive: 5.01 Mbps, SSIM 0.9752 / 16.05 dB vs. review copy; audio -31.7 dB mean / -13.6 dB max, 0 silences)",
   "portrait": {
     "name": "Rosa",
-    "src": "assets/you-everywhere/input-rosa.jpg",
+    "src": "assets/you-everywhere/input-rosa.webp",
     "note": "Watermarked web display copy; clean unwatermarked file sent to generator."
   },
   "video": "https://media.taruma.my.id/tests/you-everywhere/R3_C_ROSA%20-%20compressed.mp4",
-  "scrubber": "assets/you-everywhere/r3c-scrubber.jpg",
-  "strip": "assets/you-everywhere/r3c-strip-2fps.jpg",
+  "poster": "assets/you-everywhere/poster-r3b.webp",
+  "scrubber": "assets/you-everywhere/r3c-scrubber.webp",
+  "strip": "assets/you-everywhere/r3c-strip-2fps.webp",
   "cutMethod": "PySceneDetect 0.7.1 detect-content (7 cuts / 8 shots; exact 24 fps match with ffmpeg scene >= 0.12 [0.18–0.31; Cut 1 f39 scored 0.184, missed by 0.20] and MAD spikes 26.9–49.5; GOP I-frame at f111/4.63s excluded [MAD 2.6], true cut f115/4.79s has no I-frame; verified against 2 fps strip).",
   "rhythm": "1.63s → 6 quick (0.83–1.38s) → 1.62s · 0% navy bleed",
   "audio": "Ethereal harp, warm cello swells, water droplets & dome echo · Human-verified: zero dialogue, soft 'haah' sigh/gasp at ~4.20s (#4).",

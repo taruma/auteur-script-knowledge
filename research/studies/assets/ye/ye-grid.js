@@ -387,7 +387,7 @@
       if (miniVideo) return miniVideo;
       monitorEl.innerHTML = `
         <div class="ye-gm-stage">
-          <video loop playsinline preload="metadata" src="${YE.esc(baseData.video)}" aria-label="${YE.esc(runId)} inline preview video"></video>
+          <video loop playsinline preload="metadata" ${baseData.poster ? `poster="${YE.esc(baseData.poster)}"` : ''} src="${YE.esc(baseData.video)}" aria-label="${YE.esc(runId)} inline preview video"></video>
           <span class="ye-gm-badge" data-gm-badge>#1 · ${YE.esc(baseData.shots[0]?.size || '')} · 00.00s</span>
           <button type="button" class="ye-gm-center" data-gm-center aria-label="Play preview">${YE.ICON.play}</button>
         </div>

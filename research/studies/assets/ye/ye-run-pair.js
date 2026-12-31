@@ -94,7 +94,7 @@
             <div class="ye-cmp-videos${mixedAspect ? ' is-mixed-aspect' : ''}${dualVertical ? ' is-dual-vertical' : ''}">
               <div class="ye-cmp-slot${isVertA ? ' is-vertical' : ' is-wide'}">
                 <div class="ye-cmp-frame${isVertA ? ' is-vertical' : ''}" data-cmp-frame="a" title="Click to play/pause both clips">
-                  <video loop playsinline preload="metadata" src="${YE.esc(dataA.video)}" aria-label="${YE.esc(idA)} comparison video"></video>
+                  <video loop playsinline preload="metadata" ${dataA.poster ? `poster="${YE.esc(dataA.poster)}"` : ''} src="${YE.esc(dataA.video)}" aria-label="${YE.esc(idA)} comparison video"></video>
                   <span class="ye-cmp-badge">${YE.esc(labelA)} · ${YE.esc(idA)}</span>
                   <span class="ye-cmp-shot-badge" data-cmp-shot="a">#1 · 00.00s</span>
                   <button type="button" class="ye-cmp-audio-dot is-active" data-cmp-adot="a" aria-label="Switch audio source to ${YE.esc(labelA)}">${YE.ICON.volOn}<span>Audio</span></button>
@@ -106,7 +106,7 @@
               </div>
               <div class="ye-cmp-slot${isVertB ? ' is-vertical' : ' is-wide'}">
                 <div class="ye-cmp-frame${isVertB ? ' is-vertical' : ''}" data-cmp-frame="b" title="Click to play/pause both clips">
-                  <video loop playsinline preload="metadata" src="${YE.esc(dataB.video)}" aria-label="${YE.esc(idB)} comparison video"></video>
+                  <video loop playsinline preload="metadata" ${dataB.poster ? `poster="${YE.esc(dataB.poster)}"` : ''} src="${YE.esc(dataB.video)}" aria-label="${YE.esc(idB)} comparison video"></video>
                   <span class="ye-cmp-badge">${YE.esc(labelB)} · ${YE.esc(idB)}</span>
                   <span class="ye-cmp-shot-badge" data-cmp-shot="b">#1 · 00.00s</span>
                   <button type="button" class="ye-cmp-audio-dot" data-cmp-adot="b" aria-label="Switch audio source to ${YE.esc(labelB)}">${YE.ICON.volOff}<span>Muted</span></button>

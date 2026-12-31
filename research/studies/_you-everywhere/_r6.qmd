@@ -134,14 +134,14 @@ Four still pairs in @fig-r6-wardrobe capture the exact garment, hand-anatomy, an
   <figure class="ye-r6-wcard">
     <div class="ye-r6-wpair">
       <div class="ye-pair-slot is-wide">
-        <a href="assets/you-everywhere/r6a-s5-gloves.jpg" class="lightbox" data-gallery="r6-wardrobe" title="R6a #5 · Early golden-tan gloves on BOTH hands · 6.60s">
-          <img src="assets/you-everywhere/r6a-s5-gloves.jpg" alt="R6a Shot 5 showing golden-tan leather gloves leaked early on both hands during CREAM-TRENCH." loading="lazy">
+        <a href="assets/you-everywhere/r6a-s5-gloves.webp" class="lightbox" data-gallery="r6-wardrobe" title="R6a #5 · Early golden-tan gloves on BOTH hands · 6.60s">
+          <img src="assets/you-everywhere/r6a-s5-gloves.webp" alt="R6a Shot 5 showing golden-tan leather gloves leaked early on both hands during CREAM-TRENCH." loading="lazy">
         </a>
         <span class="ye-stack-tag">R<sub>6a</sub> #5 · Gloves leaked · 6.60s</span>
       </div>
       <div class="ye-pair-slot is-vertical">
-        <a href="assets/you-everywhere/r6b-s5-bare.jpg" class="lightbox" data-gallery="r6-wardrobe" title="R6b #5 · Bare pinkish hands (clean) · 5.25s">
-          <img src="assets/you-everywhere/r6b-s5-bare.jpg" alt="R6b Shot 5 showing bare hands during CREAM-TRENCH with zero glove leak." loading="lazy">
+        <a href="assets/you-everywhere/r6b-s5-bare.webp" class="lightbox" data-gallery="r6-wardrobe" title="R6b #5 · Bare pinkish hands (clean) · 5.25s">
+          <img src="assets/you-everywhere/r6b-s5-bare.webp" alt="R6b Shot 5 showing bare hands during CREAM-TRENCH with zero glove leak." loading="lazy">
         </a>
         <span class="ye-stack-tag">R<sub>6b</sub> #5 · Bare</span>
       </div>
@@ -156,14 +156,14 @@ Four still pairs in @fig-r6-wardrobe capture the exact garment, hand-anatomy, an
   <figure class="ye-r6-wcard">
     <div class="ye-r6-wpair">
       <div class="ye-pair-slot is-wide">
-        <a href="assets/you-everywhere/r6a-s7.jpg" class="lightbox" data-gallery="r6-wardrobe" title="R6a #7 · Dorsal LEFT hand (asked right) · 8.50s">
-          <img src="assets/you-everywhere/r6a-s7.jpg" alt="R6a Shot 7 showing a golden-tan gloved LEFT hand on the rain-beaded steel railing." loading="lazy">
+        <a href="assets/you-everywhere/r6a-s7.webp" class="lightbox" data-gallery="r6-wardrobe" title="R6a #7 · Dorsal LEFT hand (asked right) · 8.50s">
+          <img src="assets/you-everywhere/r6a-s7.webp" alt="R6a Shot 7 showing a golden-tan gloved LEFT hand on the rain-beaded steel railing." loading="lazy">
         </a>
         <span class="ye-stack-tag">R<sub>6a</sub> #7 · LEFT hand · 8.50s</span>
       </div>
       <div class="ye-pair-slot is-vertical">
-        <a href="assets/you-everywhere/r6b-s7.jpg" class="lightbox" data-gallery="r6-wardrobe" title="R6b #7 · ALSO dorsal LEFT hand · 7.67s">
-          <img src="assets/you-everywhere/r6b-s7.jpg" alt="R6b Shot 7 showing an espresso-brown gloved LEFT hand on the rain-beaded steel railing." loading="lazy">
+        <a href="assets/you-everywhere/r6b-s7.webp" class="lightbox" data-gallery="r6-wardrobe" title="R6b #7 · ALSO dorsal LEFT hand · 7.67s">
+          <img src="assets/you-everywhere/r6b-s7.webp" alt="R6b Shot 7 showing an espresso-brown gloved LEFT hand on the rain-beaded steel railing." loading="lazy">
         </a>
         <span class="ye-stack-tag">R<sub>6b</sub> #7 · LEFT</span>
       </div>
@@ -178,14 +178,14 @@ Four still pairs in @fig-r6-wardrobe capture the exact garment, hand-anatomy, an
   <figure class="ye-r6-wcard">
     <div class="ye-r6-wpair">
       <div class="ye-pair-slot is-wide">
-        <a href="assets/you-everywhere/r6a-s8.jpg" class="lightbox" data-gallery="r6-wardrobe" title="R6a #8 · Dark snap front (no zip) · 9.50s">
-          <img src="assets/you-everywhere/r6a-s8.jpg" alt="R6a Shot 8 showing dark snap placket without silver zipper and static framing." loading="lazy">
+        <a href="assets/you-everywhere/r6a-s8.webp" class="lightbox" data-gallery="r6-wardrobe" title="R6a #8 · Dark snap front (no zip) · 9.50s">
+          <img src="assets/you-everywhere/r6a-s8.webp" alt="R6a Shot 8 showing dark snap placket without silver zipper and static framing." loading="lazy">
         </a>
         <span class="ye-stack-tag">R<sub>6a</sub> #8 · Dark snaps · 9.50s</span>
       </div>
       <div class="ye-pair-slot is-vertical">
-        <a href="assets/you-everywhere/r6b-s8.jpg" class="lightbox" data-gallery="r6-wardrobe" title="R6b #8 · Matte-silver half-zip · 8.50s">
-          <img src="assets/you-everywhere/r6b-s8.jpg" alt="R6b Shot 8 showing a crisp matte-silver half-zip and darker espresso gloves." loading="lazy">
+        <a href="assets/you-everywhere/r6b-s8.webp" class="lightbox" data-gallery="r6-wardrobe" title="R6b #8 · Matte-silver half-zip · 8.50s">
+          <img src="assets/you-everywhere/r6b-s8.webp" alt="R6b Shot 8 showing a crisp matte-silver half-zip and darker espresso gloves." loading="lazy">
         </a>
         <span class="ye-stack-tag">R<sub>6b</sub> #8 · Silver zip</span>
       </div>
@@ -200,14 +200,14 @@ Four still pairs in @fig-r6-wardrobe capture the exact garment, hand-anatomy, an
   <figure class="ye-r6-wcard">
     <div class="ye-r6-wpair">
       <div class="ye-pair-slot is-wide">
-        <a href="assets/you-everywhere/r6a-s4.jpg" class="lightbox" data-gallery="r6-wardrobe" title="R6a #4 · Clean rear coat back · 5.25s">
-          <img src="assets/you-everywhere/r6a-s4.jpg" alt="R6a Shot 4 rear tracking view showing clean button-free cream coat back." loading="lazy">
+        <a href="assets/you-everywhere/r6a-s4.webp" class="lightbox" data-gallery="r6-wardrobe" title="R6a #4 · Clean rear coat back · 5.25s">
+          <img src="assets/you-everywhere/r6a-s4.webp" alt="R6a Shot 4 rear tracking view showing clean button-free cream coat back." loading="lazy">
         </a>
         <span class="ye-stack-tag">R<sub>6a</sub> #4 · Clean back · 5.25s</span>
       </div>
       <div class="ye-pair-slot is-vertical">
-        <a href="assets/you-everywhere/r6b-s4.jpg" class="lightbox" data-gallery="r6-wardrobe" title="R6b #4 · Clean rear back + bare pink hands · 4.25s">
-          <img src="assets/you-everywhere/r6b-s4.jpg" alt="R6b Shot 4 rear tracking view showing clean coat back and bare pinkish hands." loading="lazy">
+        <a href="assets/you-everywhere/r6b-s4.webp" class="lightbox" data-gallery="r6-wardrobe" title="R6b #4 · Clean rear back + bare pink hands · 4.25s">
+          <img src="assets/you-everywhere/r6b-s4.webp" alt="R6b Shot 4 rear tracking view showing clean coat back and bare pinkish hands." loading="lazy">
         </a>
         <span class="ye-stack-tag">R<sub>6b</sub> #4 · Bare hands</span>
       </div>

@@ -11,12 +11,13 @@
   "generatorMeta": "TBD (original archive: 5.23 Mbps, 241 frames, 48 kHz stereo AAC; review copy 1.29 Mbps)",
   "portrait": {
     "name": "Mark",
-    "src": "assets/you-everywhere/input-mark.jpg",
+    "src": "assets/you-everywhere/input-mark.webp",
     "note": "Web display copy of Mark's studio portrait; clean unwatermarked file sent to generator."
   },
   "video": "https://media.taruma.my.id/tests/you-everywhere/R7_A_MARK%20-%20compressed.mp4",
-  "scrubber": "assets/you-everywhere/r7a-scrubber.jpg",
-  "strip": "assets/you-everywhere/r7a-strip-2fps.jpg",
+  "poster": "assets/you-everywhere/poster-r7a.webp",
+  "scrubber": "assets/you-everywhere/r7a-scrubber.webp",
+  "strip": "assets/you-everywhere/r7a-strip-2fps.webp",
   "cutMethod": "PySceneDetect 0.7.4 (detect-adaptive) + ffmpeg scene >= 0.12 + I-frame index agreed exact frame-for-frame on all 5 hard cuts / 6 shots (241 frames; excl. 3.583s & 8.583s motion dups).",
   "rhythm": "1.46–1.54s unheld cuts (avg 1.51s) · exact 2.00s holds (#2 silent, #5 spoken) · crisp pullback exit",
   "audio": "Foley + single verbatim spoken line 'Not yet.' in #5 (7.80–8.15s, peak -19.8 dB speech-band). Zero sighs, zero exhales, zero music; seagulls open #1.",

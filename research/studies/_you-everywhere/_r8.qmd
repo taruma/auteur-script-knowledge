@@ -128,22 +128,22 @@ Left underspecified: no mic style, hand, or cradle side.
 :::
 ::: {.ye-r8-pframes .is-four}
 ::: {.ye-r8-pcell}
-![](assets/you-everywhere/r8a-s5-radio.jpg){.lightbox group="r8-props" description="R8a Dave #5 — handset held to left ear." fig-alt="R8a Dave shot 5 holding radio handset to left ear."}
+![](assets/you-everywhere/r8a-s5-radio.webp){.lightbox group="r8-props" description="R8a Dave #5 — handset held to left ear." fig-alt="R8a Dave shot 5 holding radio handset to left ear."}
 
 **Dave #5:** Left ear.
 :::
 ::: {.ye-r8-pcell}
-![](assets/you-everywhere/r8a-s6-slam.jpg){.lightbox group="r8-props" description="R8a Dave #6 — slams handset with right hand." fig-alt="R8a Dave shot 6 slamming radio handset onto wall cradle with right hand."}
+![](assets/you-everywhere/r8a-s6-slam.webp){.lightbox group="r8-props" description="R8a Dave #6 — slams handset with right hand." fig-alt="R8a Dave shot 6 slamming radio handset onto wall cradle with right hand."}
 
 **Dave #6:** Right hand slam.
 :::
 ::: {.ye-r8-pcell}
-![](assets/you-everywhere/r8b-s5-radio.jpg){.lightbox group="r8-props" description="R8b Arthur #5 — CB palm mic." fig-alt="R8b Arthur shot 5 speaking into compact CB palm mic."}
+![](assets/you-everywhere/r8b-s5-radio.webp){.lightbox group="r8-props" description="R8b Arthur #5 — CB palm mic." fig-alt="R8b Arthur shot 5 speaking into compact CB palm mic."}
 
 **Arthur #5:** CB palm mic.
 :::
 ::: {.ye-r8-pcell}
-![](assets/you-everywhere/r8b-s6-slam.jpg){.lightbox group="r8-props" description="R8b Arthur #6 — morphs into tall phone handset." fig-alt="R8b Arthur shot 6 hanging up a tall phone handset on the wall."}
+![](assets/you-everywhere/r8b-s6-slam.webp){.lightbox group="r8-props" description="R8b Arthur #6 — morphs into tall phone handset." fig-alt="R8b Arthur shot 6 hanging up a tall phone handset on the wall."}
 
 **Arthur #6:** Phone handset.
 :::
@@ -160,12 +160,12 @@ No strike beat between pulling the ring and burning.
 :::
 ::: {.ye-r8-pframes .is-two}
 ::: {.ye-r8-pcell}
-![](assets/you-everywhere/r8a-s8-locker.jpg){.lightbox group="r8-props" description="R8a Dave #8 — motion-blur glitch while pulling the wire ring." fig-alt="R8a Dave shot 8 pulling flare ring with motion blur glitch."}
+![](assets/you-everywhere/r8a-s8-locker.webp){.lightbox group="r8-props" description="R8a Dave #8 — motion-blur glitch while pulling the wire ring." fig-alt="R8a Dave shot 8 pulling flare ring with motion blur glitch."}
 
 **Dave #8:** Motion-blur glitch on pull.
 :::
 ::: {.ye-r8-pcell}
-![](assets/you-everywhere/r8b-s8-locker.jpg){.lightbox group="r8-props" description="R8b Arthur #8 — cuts clean before ignition." fig-alt="R8b Arthur shot 8 opening yellow locker before flare ignites."}
+![](assets/you-everywhere/r8b-s8-locker.webp){.lightbox group="r8-props" description="R8b Arthur #8 — cuts clean before ignition." fig-alt="R8b Arthur shot 8 opening yellow locker before flare ignites."}
 
 **Arthur #8:** Cuts clean pre-ignition.
 :::
@@ -182,17 +182,17 @@ One word clashed with the established afternoon light.
 :::
 ::: {.ye-r8-pframes .is-three}
 ::: {.ye-r8-pcell}
-![](assets/you-everywhere/r8a-s9-flare.jpg){.lightbox group="r8-props" description="R8a Dave #9 — warm golden-dusk light holds." fig-alt="R8a Dave shot 9 holding lit flare in warm golden dusk."}
+![](assets/you-everywhere/r8a-s9-flare.webp){.lightbox group="r8-props" description="R8a Dave #9 — warm golden-dusk light holds." fig-alt="R8a Dave shot 9 holding lit flare in warm golden dusk."}
 
 **Dave #9:** Warm dusk holds.
 :::
 ::: {.ye-r8-pcell}
-![](assets/you-everywhere/r8b-s9-flare.jpg){.lightbox group="r8-props" description="R8b Arthur #9 — sky snaps dark slate-blue." fig-alt="R8b Arthur shot 9 holding lit flare against dark slate-blue sky."}
+![](assets/you-everywhere/r8b-s9-flare.webp){.lightbox group="r8-props" description="R8b Arthur #9 — sky snaps dark slate-blue." fig-alt="R8b Arthur shot 9 holding lit flare against dark slate-blue sky."}
 
 **Arthur #9:** Snaps slate-blue.
 :::
 ::: {.ye-r8-pcell}
-![](assets/you-everywhere/r8b-s10-exit.jpg){.lightbox group="r8-props" description="R8b Arthur #10 — golden hour returns." fig-alt="R8b Arthur shot 10 on balcony with golden-hour sky restored."}
+![](assets/you-everywhere/r8b-s10-exit.webp){.lightbox group="r8-props" description="R8b Arthur #10 — golden hour returns." fig-alt="R8b Arthur shot 10 on balcony with golden-hour sky restored."}
 
 **Arthur #10:** Golden sky returns.
 :::
@@ -239,17 +239,17 @@ In @fig-r8-loops, Arthur's crimson jacket vanishes on the exact cut where his fa
 :::
 ::: {.ye-r8-wcells}
 ::: {.ye-r8-wcell}
-![](assets/you-everywhere/r8a-s4-map.jpg){.lightbox group="r8-wardrobe" description="R8a Dave · #4 Map cuff — swapped cleanly to bone-ivory." fig-alt="R8a Dave shot 4 map insert showing clean bone-ivory sleeve cuff."}
+![](assets/you-everywhere/r8a-s4-map.webp){.lightbox group="r8-wardrobe" description="R8a Dave · #4 Map cuff — swapped cleanly to bone-ivory." fig-alt="R8a Dave shot 4 map insert showing clean bone-ivory sleeve cuff."}
 
 **#4 · Map cuff:** Swapped cleanly to bone-ivory.
 :::
 ::: {.ye-r8-wcell}
-![](assets/you-everywhere/r8a-s7-rear.jpg){.lightbox group="r8-wardrobe" description="R8a Dave · #7 Rear catwalk — clean crimson parka back." fig-alt="R8a Dave shot 7 rear catwalk view showing clean crimson zip parka."}
+![](assets/you-everywhere/r8a-s7-rear.webp){.lightbox group="r8-wardrobe" description="R8a Dave · #7 Rear catwalk — clean crimson parka back." fig-alt="R8a Dave shot 7 rear catwalk view showing clean crimson zip parka."}
 
 **#7 · Rear catwalk:** Clean crimson parka back.
 :::
 ::: {.ye-r8-wcell}
-![](assets/you-everywhere/r8a-s9-flare.jpg){.lightbox group="r8-wardrobe" description="R8a Dave · #9 Face returns — holds crimson zip parka." fig-alt="R8a Dave shot 9 balcony flare shot holding crimson zip parka."}
+![](assets/you-everywhere/r8a-s9-flare.webp){.lightbox group="r8-wardrobe" description="R8a Dave · #9 Face returns — holds crimson zip parka." fig-alt="R8a Dave shot 9 balcony flare shot holding crimson zip parka."}
 
 **#9 · Face returns:** Holds crimson zip parka.
 :::
@@ -260,17 +260,17 @@ In @fig-r8-loops, Arthur's crimson jacket vanishes on the exact cut where his fa
 :::
 ::: {.ye-r8-wcells}
 ::: {.ye-r8-wcell .is-fail}
-![](assets/you-everywhere/r8b-s4-map.jpg){.lightbox group="r8-wardrobe" description="R8b Arthur · #4 Map cuff — mustard-tan persisted (no ivory swap)." fig-alt="R8b Arthur shot 4 map insert showing mustard-tan cuff persisting instead of bone-ivory."}
+![](assets/you-everywhere/r8b-s4-map.webp){.lightbox group="r8-wardrobe" description="R8b Arthur · #4 Map cuff — mustard-tan persisted (no ivory swap)." fig-alt="R8b Arthur shot 4 map insert showing mustard-tan cuff persisting instead of bone-ivory."}
 
 **#4 · Map cuff:** Mustard-tan persisted (no ivory swap).
 :::
 ::: {.ye-r8-wcell}
-![](assets/you-everywhere/r8b-s7-rear.jpg){.lightbox group="r8-wardrobe" description="R8b Arthur · #7 Rear catwalk — crimson swapped cleanly (faceless)." fig-alt="R8b Arthur shot 7 rear catwalk view showing clean crimson jacket swap without face."}
+![](assets/you-everywhere/r8b-s7-rear.webp){.lightbox group="r8-wardrobe" description="R8b Arthur · #7 Rear catwalk — crimson swapped cleanly (faceless)." fig-alt="R8b Arthur shot 7 rear catwalk view showing clean crimson jacket swap without face."}
 
 **#7 · Rear catwalk:** Crimson swapped cleanly (faceless).
 :::
 ::: {.ye-r8-wcell .is-fail}
-![](assets/you-everywhere/r8b-s9-flare.jpg){.lightbox group="r8-wardrobe" description="R8b Arthur · #9 Face returns — snapped back to mustard jacket." fig-alt="R8b Arthur shot 9 balcony flare shot reverted back to mustard chore jacket."}
+![](assets/you-everywhere/r8b-s9-flare.webp){.lightbox group="r8-wardrobe" description="R8b Arthur · #9 Face returns — snapped back to mustard jacket." fig-alt="R8b Arthur shot 9 balcony flare shot reverted back to mustard chore jacket."}
 
 **#9 · Face returns:** Snapped back to mustard jacket.
 :::

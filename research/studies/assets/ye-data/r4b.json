@@ -11,12 +11,13 @@
   "generatorMeta": "TBD (original archive: 5.18 Mbps, SSIM 0.9812 / 17.27 dB, PSNR 43.10 dB vs. review copy; audio -24.9 dB mean / -3.0 dB max)",
   "portrait": {
     "name": "Evan",
-    "src": "assets/you-everywhere/input-evan.jpg",
+    "src": "assets/you-everywhere/input-evan.webp",
     "note": "Watermarked web display copy; clean unwatermarked file sent to generator."
   },
   "video": "https://media.taruma.my.id/tests/you-everywhere/R4_B_EVAN%20-%20compressed.mp4",
-  "scrubber": "assets/you-everywhere/r4b-scrubber.jpg",
-  "strip": "assets/you-everywhere/r4b-strip-2fps.jpg",
+  "poster": "assets/you-everywhere/poster-r4b.webp",
+  "scrubber": "assets/you-everywhere/r4b-scrubber.webp",
+  "strip": "assets/you-everywhere/r4b-strip-2fps.webp",
   "cutMethod": "PySceneDetect 0.7.1 detect-adaptive (7 cuts / 8 shots; exact 24 fps match with ffmpeg scene >= 0.12 [0.19–0.75] and cut I-frames). Residual spike at 6.250s and GOP I-frame at 7.042s excluded by frame-by-frame 24 fps check.",
   "rhythm": "2.00s & 2.00s exact holds · 0.83–1.25s action · 0% blue bleed",
   "audio": "Physical diegetic foley per stage + very subtle lingering tonal/SFX drone · Human-verified: zero dialogue, reads as SFX texture rather than overt music, zero vocal leaks.",
