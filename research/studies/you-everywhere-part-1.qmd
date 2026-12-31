@@ -41,7 +41,7 @@ include-in-header:
   <div><span class="study-meta-label">Author</span><span class="study-meta-val">Taruma Sakti</span></div>
   <div><span class="study-meta-label">Date</span><span class="study-meta-val">Dec 2026</span></div>
   <div><span class="study-meta-label">Evaluation</span><span class="study-meta-val">Gemini Helium + human review</span></div>
-  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Part 1 · Rev 0.76</span></div>
+  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Part 1 · Rev 0.77</span></div>
 </div>
 <p class="study-disclosure"><strong>Disclosure:</strong> Video generations used free credits provided by a third-party platform. I was not paid to conduct or publish this study, and every observation and conclusion is strictly my own. Drafting and initial structured inspection used <strong>Gemini Helium</strong>, paired with my own human review. This study is non-normative and does not alter <strong>Auteur Script <code>v0.4.0</code></strong>.</p>
 ```
@@ -364,6 +364,62 @@ Across $9$ reviewed runs ($18$ unedited clips, $12$ distinct worlds), **manual s
 
 Part 2 will hand the lessons from $R_1$–$R_9$ upstream to a single locked text-only compiler ($L_4$) — testing how far one unedited compiler instruction stretches across everyday scenes, pure sustained off-screen narration, blank briefs, contrasting genres, and stateful continuity without hand-writing every shot. The exact slot lineup stays open while Part 2 is drafted.
 
+## Practical guide & rules of thumb {#sec-rules-of-thumb}
+
+An actionable checklist distilled from $R_1$–$R_9$. Every rule links back to the section or figure where it appeared — treat these as starting habits from single-pass ($n = 1$) observations rather than hard laws.
+
+### Structure & shot planning
+
+1. **Don't rely on a bare shot count for varied rhythm:** unscheduled counts split time evenly into repetitive **Wide $\to$ Tight** pairs ([$R_1$](#sec-r1), @fig-r1-grid).
+2. **Replace detached pools with direct per-shot bindings:** separate location and wardrobe pools shuffle, drop settings, and blend outfits across entries ([$R_3$](#sec-r3), @fig-r3-pools; [$R_4$](#sec-r4)).
+3. **Put the subject inside every shot where they belong:** abstract role slots without explicit subject presence push nearly half the runtime into empty scenery ([$R_3$](#sec-r3), [$R_4$](#sec-r4), @fig-r4-presence).
+4. **Use concrete regional cues, not one country label:** generic nouns still read generic without specific local architecture or texture ([$R_1$](#sec-r1), @fig-r1-intent).
+5. **Drive cuts with physical action verbs, not passive walks:** standing and looking at camera read like a location tour even when visuals obey the prompt ([$R_7$](#sec-r7), [$R_8$](#sec-r8)).
+6. **Check framing height against subject action in one sentence:** pairing a low puddle splash with a forward glare pulls the lens down and clips the head ([$R_4$](#sec-r4), @fig-r4-slips).
+7. **Anchor feet or floor lines on tight rail and water inserts:** unanchored tight framing creates ambiguous footing and edge crops ([$R_2$](#sec-r2), @fig-r2-craft; [$R_3$](#sec-r3), @fig-r3-framing).
+8. **Double-check camera placement around glass and optics:** *"filmed through curved glass rings"* can place the subject *inside* the light source instead of beside it ([$R_5$](#sec-r5), @fig-r5-defects).
+9. **Keep spoken shots hands-free and avoid skipped prop steps:** name `Subject's` hands on self-contained inserts, and don't jump straight from pulling a ring to a lit flare ([$R_8$](#sec-r8), @fig-r8-props; [$R_9$](#sec-r9)).
+10. **Keep aspect-ratio numbers out of prompt text:** set $16\text{:}9$ or $9\text{:}16$ only in generator settings, and expect vertical framing to occasionally reroute foreground wipes behind the subject ([Pipeline](#sec-pipeline); [$R_6$](#sec-r6), @fig-r6-occlusion).
+11. **Don't depend on exact left/right hand or vertical direction:** macro rail inserts flipped right hands to left across every seed, and stair direction reversed once ([$R_4$](#sec-r4), @fig-r4-slips; [$R_6$](#sec-r6), @fig-r6-wardrobe, @fig-r6-seeds).
+
+### Pacing, holds & dialogue timing
+
+12. **Pick a locked clock or an elastic clock on purpose:** use shot-numbered `Pacing:` naming every held shot to lock holds and unheld cuts within $\pm 1\,\text{frame}$, even below $1.0\,\text{s}$ ([$R_7$](#sec-r7), @fig-r7-durations); omit `Pacing:` and `[HOLD]` when you want dialogue to stretch its own shot while surrounding cuts flex down to $9\,\text{frames}$ ([$R_8$](#sec-r8), @fig-r8-tempo; [$R_9$](#sec-r9), @fig-r9-tempo; [Triad C recap](#sec-triad-c-recap)).
+13. **Expect qualitative pacing to bend flat grids — toward a shared default:** word-only pacing breaks even $1\,\text{s}$ division ([$R_2$](#sec-r2), @fig-r2-morph), yet unrelated prompts still drift toward a similar curve ([$R_3$](#sec-r3), @fig-r3-morph); bare `[HOLD FOR 2 SECONDS]` tags divide remaining shots evenly ([$R_4$](#sec-r4), @fig-r4-morph; [$R_5$](#sec-r5), @fig-r5-hold-energy).
+14. **Match line length to hold duration:** two-word lines inside $2.0\,\text{s}$ holds leave over a second of idle dead air before speech starts ([$R_7$](#sec-r7), @fig-r7-lipsync).
+15. **Anchor stillness from frame $1$, and separate camera lock from subject motion:** unnamed holds can spend $\sim 0.6\,\text{s}$ settling or cut short on another seed ([$R_5$](#sec-r5), @fig-r5-hold-energy; [$R_6$ follow-up](#sec-r6-seed2), @fig-r6-seeds-dur; [$R_7$](#sec-r7)).
+16. **Trim trailing audio-taper wording on final shots:** cues describing fading rumble can invite an unintended closing picture linger ([$R_6$ follow-up](#sec-r6-seed2)).
+17. **Split one sentence on-camera $\to$ `O.S.` to bridge a hard cut:** putting the opening clause on camera and the tail as `Subject says (O.S.)` over a faceless insert creates a natural pause across the splice while keeping lips sealed elsewhere ([$R_9$](#sec-r9), @fig-r9-bridge).
+
+### Wardrobe, identity & continuity
+
+18. **Declare `@image1` (and `@audio1`) once upfront, without reciting portrait traits:** a generalized, portrait-agnostic `[CHARACTERS]` line preserves likeness and unnamed hair details cleanly ([$R_2$](#sec-r2); [$R_3$](#sec-r3), @fig-r3-identity; [$R_6$](#sec-r6); [$R_9$](#sec-r9)).
+19. **Exclude portrait clothing explicitly — including inner layers:** *"replace clothing"* allows the outer coat to swap while portrait collars stay underneath ([$R_2$](#sec-r2), @fig-r2-bleed; [$R_3$](#sec-r3); [$R_6$](#sec-r6)).
+20. **Bind aliases with `Subject wearing … -> LABEL` instead of repeating prose or group headers:** short aliases pull hidden garment details cleanly across cuts, reduce re-interpretation drift, and stop bare-noun outerwear stacking ([$R_4$](#sec-r4), @fig-r4-wardrobe; [$R_5$](#sec-r5), @fig-r5-canary; [$R_7$](#sec-r7), @fig-r7-wardrobe; [$R_8$](#sec-r8)).
+21. **Separate consecutive outfits by silhouette and hue, then restate cues after faceless gaps:** visually similar jackets stack or snap back once the face returns; distinct silhouettes plus re-anchoring core color and shape post-gap stopped reversion completely ([$R_7$](#sec-r7), @fig-r7-loops; [$R_8$](#sec-r8), @fig-r8-loops, @fig-r8-wardrobe-strip; [$R_9$](#sec-r9), @fig-r9-loops).
+22. **State mutable garment positions across cuts:** naming *"hood"* without *up vs. down* invites snaps between consecutive shots ([$R_9$](#sec-r9)).
+23. **Assume portrait silhouettes, micro-hardware, and tiny text will drift:** hood shapes can linger after color clears ([$R_4$](#sec-r4), @fig-r4-identity), small buttons/zips/epaulets drop or morph ([$R_5$](#sec-r5), @fig-r5-defects; [$R_6$](#sec-r6), @fig-r6-wardrobe; [$R_7$](#sec-r7), @fig-r7-wardrobe), and small printed tags render garbled ([$R_9$](#sec-r9)).
+24. **Omit front-only details from rear-view shot lines:** keeping front buttons, collars, and scarves out of rear-tracking shots kept $7/7$ manual rear views clean ([$R_5$](#sec-r5); [$R_6$](#sec-r6), @fig-r6-wardrobe; [$R_9$](#sec-r9)).
+
+### Lighting, color & emotion
+
+25. **Reinforce monochrome locally inside `[CHARACTERS]`:** global B&W style lines alone let vivid portrait hair color leak into an otherwise grayscale frame ([$R_5$](#sec-r5), @fig-r5-chroma).
+26. **Hold one uniform lighting envelope unless a time shift is wanted:** naming *"dusk balcony"* inside a golden-hour clip coincided with an abrupt sky flip ([$R_8$](#sec-r8), @fig-r8-props).
+27. **Write explicit emotion cues when performance matters:** leaving mood unstated yields flat neutral faces, whereas a standalone `[EMOTION]` chain or inline cues drive clear expression turns ([$R_3$](#sec-r3), @fig-r3-emotion; [$R_5$](#sec-r5), @fig-r5-emotion).
+28. **Bind emotion directly to shots when beat order matters:** detached `[EMOTION]` chains reorder to fit visible framing, skipping hands-only inserts ([$R_3$](#sec-r3), @fig-r3-emotion).
+
+### Audio & negative wording
+
+29. **Prefer positive boundaries over long negative ban lists:** explicit bans on hoodies, blue clothing, or sighs/gasps coincided with those exact leaks — use affirmative wording, keeping only concise `no music` when needed ([$R_3$](#sec-r3), @fig-r3-aesthetic; [$R_4$](#sec-r4), @fig-r4-polarity).
+30. **Keep `[AESTHETIC] Audio:` strictly sensory:** put shot numbers, spoken lines, effort beats, and dry mechanical SFX hits inside their specific shot lines, not the global audio field ([$R_9$](#sec-r9), @fig-r9-foley).
+31. **Watch for low-frequency texture cues triggering bass SFX:** phrases like *"low parabolic steel resonance"* can generate deep booming impacts during silent holds ([$R_7$](#sec-r7), @fig-r7-audio).
+32. **Expect calm holds to invite subtle exhales, and no-music prompts to keep ambience:** breathy exhales clustered on quiet holds ([$R_4$](#sec-r4); [$R_6$ follow-up](#sec-r6-seed2)), and dropping `Music:` leaves faint drone/foley rather than dead silence ([$R_4$](#sec-r4)).
+
+### Review & debugging habits
+
+33. **Separate wording flaws from seed luck before rewriting:** identical prompts swung sharply on holds, foreground wipes, and glove leaks — and even weak scripts stay useful to diagnose when structured clearly ([Single-pass design](#sec-single-pass); [$R_1$](#sec-r1); [$R_2$](#sec-r2); [$R_6$ follow-up](#sec-r6-seed2), @fig-r6-seeds; [$R_7$](#sec-r7)).
+34. **Verify cuts and audio with hybrid checks, not detectors or ASR alone:** fog, rain, and rapid cuts fool automated scene detectors, and ASR hallucinates speech on quiet instrumentals — cross-check with `ffprobe` I-frames, $2\,\text{fps}$ strips, direct audio, and $50\,\text{ms}$ speech-band envelopes ([$R_1$](#sec-r1); [$R_2$](#sec-r2); [$R_4$](#sec-r4); [$R_9$](#sec-r9); [Appendix](#sec-appendix-repro)).
+
 ## Appendix {#sec-appendix}
 
 ### Frame-strip extraction & cut detection {#sec-appendix-repro}
@@ -394,10 +450,11 @@ On $R_1$, both PySceneDetect (`detect-content` and `detect-adaptive`) and raw `f
 @tbl-revisions records the editorial and structural revisions made to this draft.
 
 <details>
-<summary><strong>Show revision history (Rev 0.4–0.76)</strong></summary>
+<summary><strong>Show revision history (Rev 0.4–0.77)</strong></summary>
 
 | Date | Revision | Summary |
 |---|---|---|
+| **2026-12-31** | **Rev 0.77** | Added **`## Practical guide & rules of thumb`** (`#sec-rules-of-thumb`) — a 34-rule actionable checklist grouped across six categories, with every rule linked directly to its verified section and figure evidence across $R_1$–$R_9$ (zero unlinked claims, zero Part 2 mentions). |
 | **2026-12-31** | **Rev 0.76** | Reader-facing polish on **Part 1**: simplified the metadata grid to 4 items (`Author`, `Date`, `Evaluation`, `Status`), shortened disclosure to remove unpaid platform promotion (`eachlabs.ai` / `HappyWan`), completed the standalone Abstract with headline `R1–R9` findings and zero Part 2 teaser, consolidated all Part 2 mentions strictly into **`### Plan for Part 2`**, simplified Methodology (`#tbl-ladder`, `#fig-pipeline`, `RQ1`, `H1–H3`) to `L0–L3`, and removed pre-draft `"Originally planned as"` / `*(adapted)*` meta scaffolding from `#tbl-triad-b`/`c`, `#tbl-hypotheses`, and Manual trials intro. |
 | **2026-12-31** | **Rev 0.75** | Prepared **Part 1** for standalone early release (`9` manual runs, `18` clips, `12` distinct worlds, `L0–L3`, Triads A–C): hid Part 2 (`draft: true`, excluded from `_quarto.yml` sidebar/build; `tools/legacy-links.json` repointed to Part 1), removed Part 2 links/tables/checklist from Part 1 body while keeping light scope notes in Abstract/Intro/Methodology, added **`_triad-c-recap.qmd`**, **Part 1 takeaways & next part** (`#sec-part1-closing`), and self-contained **Appendix** (`#sec-appendix-repro`). Applied factual & adaptation audit fixes (`*(adapted)*` notes on `R8`/`R9` in `#tbl-triad-c` & `H3`, `R5` world count `11`→`10`/`12`, `R6b2` in `#tbl-triad-b`, `R8`/`R9` `cast × seed` confound, `R7–R9` + `F0` audio protocol, `R1–R8`→`R1–R9`, `R6b2` `#3` `split@15` parity in `_r6`/`ye-r6-visuals.js`, `R3` JSON `~7.00s`/`~4.20s` timestamps) and tightened `R1–R7` / recaps / `R9` prose to match the `R8–R9` benchmark (zero-digit `R7` recap, orphan-heading/stacked-float bridges, UI-filler trims, LaTeX numerals). |
 | **2026-12-31** | **Rev 0.74** | Refactored study for fast authoring & previews: externalized all `40` JSON payloads (`658 KB`) from inline `{{< include >}}` into `research/studies/assets/ye-data/*.json` via centralized `YE.preloadData()` / `YE.getData()` in `ye-core.js`, added `_quarto-fast.yml` (`--profile fast`, skipping `post-render` and dark theme), and split into **`you-everywhere-part-1.qmd`** (`R1`–`R9`) and **`you-everywhere-part-2.qmd`** (`R10`–`R15`, linked via `Part 1 ↔ Part 2` bar and `tools/legacy-links.json` redirect from `when-you-stop-writing-the-script.html`). |
