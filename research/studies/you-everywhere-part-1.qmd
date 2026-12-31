@@ -43,7 +43,7 @@ include-in-header:
   <div><span class="study-meta-label">Evaluation</span><span class="study-meta-val">Gemini Helium + human review</span></div>
   <div><span class="study-meta-label">Status</span><span class="study-meta-val">Part 1 · Rev 0.77</span></div>
 </div>
-<p class="study-disclosure"><strong>Disclosure:</strong> Video generations used free credits provided by a third-party platform. I was not paid to conduct or publish this study, and every observation and conclusion is strictly my own. Drafting and initial structured inspection used <strong>Gemini Helium</strong>, paired with my own human review. This study is non-normative and does not alter <strong>Auteur Script <code>v0.4.0</code></strong>.</p>
+<p class="study-disclosure"><strong>Disclosure:</strong> Video generations used <strong>HappyWan</strong> with free credits provided by a third-party platform. I was not paid to conduct or publish this study, and every observation and conclusion is strictly my own. Drafting and initial structured inspection used <strong>Gemini Helium</strong>, paired with my own human review. This study is non-normative and does not alter <strong>Auteur Script <code>v0.4.0</code></strong>.</p>
 ```
 
 ::: {.study-abstract}
@@ -351,24 +351,13 @@ Triad C holds explicit $L_3$ binding constant while testing shot count, hold all
 
 {{< include _you-everywhere/_triad-c-recap.qmd >}}
 
-## Part 1 takeaways & next part {#sec-part1-closing}
+## Key takeaways {#sec-part1-closing}
 
-Across $9$ reviewed runs ($18$ unedited clips, $12$ distinct worlds), **manual structure ($L_0 \to L_3$) solved shot order, empty B-roll, and portrait-wardrobe bleed reliably** — yet made clear how much creative intent still hides inside small phrasing decisions:
+Across $9$ reviewed runs ($18$ unedited clips, $12$ distinct worlds), explicit manual structure ($L_0 \to L_3$) reliably eliminated dropped settings, empty B-roll, and portrait-wardrobe bleed — while revealing how much creative intent still hinges on phrasing choices around pacing, garment state, lighting, and audio. Every observation below comes from single-pass ($n = 1$) runs on one generator, so read them as practical starting habits to test rather than hard laws.
 
-- **Clock control is bimodal:** Unscheduled prose defaults to even division ($R_1$); shot-numbered `Pacing:` locks holds and unheld cuts within $\pm 1\,\text{frame}$ ($R_7$); removing `Pacing:` and `[HOLD]` hands the clock to spoken dialogue, fitting $12$ shots cleanly with zero drops by flexing unspoken cuts down to $9\,\text{frames}$ ($R_8$–$R_9$).
-- **Indirection fails silently, binding keeps it traceable:** Separate pools shuffled, dropped a setting, and mixed outfits laterally ($R_3$). Direct per-shot contracts eliminated empty scenery ($R_4$), passed rear-view checks $7/7$ ($R_5$ **#3**, $R_6$ **#4** across $3$ seeds, $R_9$ **#9** across $2$ actors), and let even weak scripts ($R_7$) expose exactly what went wrong.
-- **Wardrobe continuity needs silhouette separation + restatement:** Bare-noun outerwear stacked ($R_{7b}$); full-state aliases stopped stacking but exposed face-return reversion after faceless gaps ($R_8$ Arthur); distinct silhouettes, uniform light, declare-once `@image1`/`@audio1`, and restating color/shape cues post-gap yielded $6/6$ clean swaps with zero reversion ($R_9$).
-- **Audio obeys positive boundaries and dry spotting:** Split on-camera $\to$ `O.S.` dialogue bridged a hard cut with a natural $0.50\text{–}0.60\,\text{s}$ rain pause and aligned $F_0$ pitch contours, while $6/6$ dry mechanical SFX cues landed on cue ($R_9$).
+### Rules of thumb {#sec-rules-of-thumb}
 
-### Plan for Part 2
-
-Part 2 will hand the lessons from $R_1$–$R_9$ upstream to a single locked text-only compiler ($L_4$) — testing how far one unedited compiler instruction stretches across everyday scenes, pure sustained off-screen narration, blank briefs, contrasting genres, and stateful continuity without hand-writing every shot. The exact slot lineup stays open while Part 2 is drafted.
-
-## Practical guide & rules of thumb {#sec-rules-of-thumb}
-
-An actionable checklist distilled from $R_1$–$R_9$. Every rule links back to the section or figure where it appeared — treat these as starting habits from single-pass ($n = 1$) observations rather than hard laws.
-
-### Structure & shot planning
+#### Structure & shot planning
 
 1. **Don't rely on a bare shot count for varied rhythm:** unscheduled counts split time evenly into repetitive **Wide $\to$ Tight** pairs ([$R_1$](#sec-r1), @fig-r1-grid).
 2. **Replace detached pools with direct per-shot bindings:** separate location and wardrobe pools shuffle, drop settings, and blend outfits across entries ([$R_3$](#sec-r3), @fig-r3-pools; [$R_4$](#sec-r4)).
@@ -382,7 +371,7 @@ An actionable checklist distilled from $R_1$–$R_9$. Every rule links back to t
 10. **Keep aspect-ratio numbers out of prompt text:** set $16\text{:}9$ or $9\text{:}16$ only in generator settings, and expect vertical framing to occasionally reroute foreground wipes behind the subject ([Pipeline](#sec-pipeline); [$R_6$](#sec-r6), @fig-r6-occlusion).
 11. **Don't depend on exact left/right hand or vertical direction:** macro rail inserts flipped right hands to left across every seed, and stair direction reversed once ([$R_4$](#sec-r4), @fig-r4-slips; [$R_6$](#sec-r6), @fig-r6-wardrobe, @fig-r6-seeds).
 
-### Pacing, holds & dialogue timing
+#### Pacing, holds & dialogue timing
 
 12. **Pick a locked clock or an elastic clock on purpose:** use shot-numbered `Pacing:` naming every held shot to lock holds and unheld cuts within $\pm 1\,\text{frame}$, even below $1.0\,\text{s}$ ([$R_7$](#sec-r7), @fig-r7-durations); omit `Pacing:` and `[HOLD]` when you want dialogue to stretch its own shot while surrounding cuts flex down to $9\,\text{frames}$ ([$R_8$](#sec-r8), @fig-r8-tempo; [$R_9$](#sec-r9), @fig-r9-tempo; [Triad C recap](#sec-triad-c-recap)).
 13. **Expect qualitative pacing to bend flat grids — toward a shared default:** word-only pacing breaks even $1\,\text{s}$ division ([$R_2$](#sec-r2), @fig-r2-morph), yet unrelated prompts still drift toward a similar curve ([$R_3$](#sec-r3), @fig-r3-morph); bare `[HOLD FOR 2 SECONDS]` tags divide remaining shots evenly ([$R_4$](#sec-r4), @fig-r4-morph; [$R_5$](#sec-r5), @fig-r5-hold-energy).
@@ -391,7 +380,7 @@ An actionable checklist distilled from $R_1$–$R_9$. Every rule links back to t
 16. **Trim trailing audio-taper wording on final shots:** cues describing fading rumble can invite an unintended closing picture linger ([$R_6$ follow-up](#sec-r6-seed2)).
 17. **Split one sentence on-camera $\to$ `O.S.` to bridge a hard cut:** putting the opening clause on camera and the tail as `Subject says (O.S.)` over a faceless insert creates a natural pause across the splice while keeping lips sealed elsewhere ([$R_9$](#sec-r9), @fig-r9-bridge).
 
-### Wardrobe, identity & continuity
+#### Wardrobe, identity & continuity
 
 18. **Declare `@image1` (and `@audio1`) once upfront, without reciting portrait traits:** a generalized, portrait-agnostic `[CHARACTERS]` line preserves likeness and unnamed hair details cleanly ([$R_2$](#sec-r2); [$R_3$](#sec-r3), @fig-r3-identity; [$R_6$](#sec-r6); [$R_9$](#sec-r9)).
 19. **Exclude portrait clothing explicitly — including inner layers:** *"replace clothing"* allows the outer coat to swap while portrait collars stay underneath ([$R_2$](#sec-r2), @fig-r2-bleed; [$R_3$](#sec-r3); [$R_6$](#sec-r6)).
@@ -401,24 +390,28 @@ An actionable checklist distilled from $R_1$–$R_9$. Every rule links back to t
 23. **Assume portrait silhouettes, micro-hardware, and tiny text will drift:** hood shapes can linger after color clears ([$R_4$](#sec-r4), @fig-r4-identity), small buttons/zips/epaulets drop or morph ([$R_5$](#sec-r5), @fig-r5-defects; [$R_6$](#sec-r6), @fig-r6-wardrobe; [$R_7$](#sec-r7), @fig-r7-wardrobe), and small printed tags render garbled ([$R_9$](#sec-r9)).
 24. **Omit front-only details from rear-view shot lines:** keeping front buttons, collars, and scarves out of rear-tracking shots kept $7/7$ manual rear views clean ([$R_5$](#sec-r5); [$R_6$](#sec-r6), @fig-r6-wardrobe; [$R_9$](#sec-r9)).
 
-### Lighting, color & emotion
+#### Lighting, color & emotion
 
 25. **Reinforce monochrome locally inside `[CHARACTERS]`:** global B&W style lines alone let vivid portrait hair color leak into an otherwise grayscale frame ([$R_5$](#sec-r5), @fig-r5-chroma).
 26. **Hold one uniform lighting envelope unless a time shift is wanted:** naming *"dusk balcony"* inside a golden-hour clip coincided with an abrupt sky flip ([$R_8$](#sec-r8), @fig-r8-props).
 27. **Write explicit emotion cues when performance matters:** leaving mood unstated yields flat neutral faces, whereas a standalone `[EMOTION]` chain or inline cues drive clear expression turns ([$R_3$](#sec-r3), @fig-r3-emotion; [$R_5$](#sec-r5), @fig-r5-emotion).
 28. **Bind emotion directly to shots when beat order matters:** detached `[EMOTION]` chains reorder to fit visible framing, skipping hands-only inserts ([$R_3$](#sec-r3), @fig-r3-emotion).
 
-### Audio & negative wording
+#### Audio & negative wording
 
 29. **Prefer positive boundaries over long negative ban lists:** explicit bans on hoodies, blue clothing, or sighs/gasps coincided with those exact leaks — use affirmative wording, keeping only concise `no music` when needed ([$R_3$](#sec-r3), @fig-r3-aesthetic; [$R_4$](#sec-r4), @fig-r4-polarity).
 30. **Keep `[AESTHETIC] Audio:` strictly sensory:** put shot numbers, spoken lines, effort beats, and dry mechanical SFX hits inside their specific shot lines, not the global audio field ([$R_9$](#sec-r9), @fig-r9-foley).
 31. **Watch for low-frequency texture cues triggering bass SFX:** phrases like *"low parabolic steel resonance"* can generate deep booming impacts during silent holds ([$R_7$](#sec-r7), @fig-r7-audio).
 32. **Expect calm holds to invite subtle exhales, and no-music prompts to keep ambience:** breathy exhales clustered on quiet holds ([$R_4$](#sec-r4); [$R_6$ follow-up](#sec-r6-seed2)), and dropping `Music:` leaves faint drone/foley rather than dead silence ([$R_4$](#sec-r4)).
 
-### Review & debugging habits
+#### Review & debugging habits
 
 33. **Separate wording flaws from seed luck before rewriting:** identical prompts swung sharply on holds, foreground wipes, and glove leaks — and even weak scripts stay useful to diagnose when structured clearly ([Single-pass design](#sec-single-pass); [$R_1$](#sec-r1); [$R_2$](#sec-r2); [$R_6$ follow-up](#sec-r6-seed2), @fig-r6-seeds; [$R_7$](#sec-r7)).
 34. **Verify cuts and audio with hybrid checks, not detectors or ASR alone:** fog, rain, and rapid cuts fool automated scene detectors, and ASR hallucinates speech on quiet instrumentals — cross-check with `ffprobe` I-frames, $2\,\text{fps}$ strips, direct audio, and $50\,\text{ms}$ speech-band envelopes ([$R_1$](#sec-r1); [$R_2$](#sec-r2); [$R_4$](#sec-r4); [$R_9$](#sec-r9); [Appendix](#sec-appendix-repro)).
+
+### Plan for Part 2
+
+Part 2 will hand the lessons from $R_1$–$R_9$ upstream to a single locked text-only compiler ($L_4$) — testing how far one unedited compiler instruction stretches across everyday scenes, pure sustained off-screen narration, blank briefs, contrasting genres, and stateful continuity without hand-writing every shot. The exact slot lineup stays open while Part 2 is drafted.
 
 ## Appendix {#sec-appendix}
 
