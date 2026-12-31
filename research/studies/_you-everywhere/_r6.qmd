@@ -11,9 +11,7 @@ $R_5$ showed that short wardrobe aliases hold hidden garment details across cuts
 Shared verbatim $R_6$ prompt ($16\text{:}9$ and $9\text{:}16$).
 :::
 
-<script type="application/json" data-ye-dissector-data="R6">
-{{< include _you-everywhere/_data/r6-dissector.json >}}
-</script>
+<script type="application/json" data-ye-dissector-data="R6" data-ye-src="assets/ye-data/r6-dissector.json"></script>
 :::
 
 Three design choices anchor the shared prompt in @fig-r6-prompt:
@@ -39,17 +37,11 @@ Three design choices anchor the shared prompt in @fig-r6-prompt:
 $R_6$ run plate — Night Train Station ($L_3$, Robbie, $10\,\text{s}$).
 :::
 
-<script type="application/json" data-ye-data="R6a">
-{{< include _you-everywhere/_data/r6a.json >}}
-</script>
+<script type="application/json" data-ye-data="R6a" data-ye-src="assets/ye-data/r6a.json"></script>
 
-<script type="application/json" data-ye-data="R6b">
-{{< include _you-everywhere/_data/r6b.json >}}
-</script>
+<script type="application/json" data-ye-data="R6b" data-ye-src="assets/ye-data/r6b.json"></script>
 
-<script type="application/json" data-ye-audit-data="R6">
-{{< include _you-everywhere/_data/r6-audit.json >}}
-</script>
+<script type="application/json" data-ye-audit-data="R6" data-ye-src="assets/ye-data/r6-audit.json"></script>
 :::
 
 @med-r6-card sets both unedited first-pass clips side by side at **equal height** with zero cropping and zero pillarbox bars inside **Compare**, keeping the shared verbatim prompt collapsible below.
@@ -270,9 +262,7 @@ Right after logging $R_{6b}$'s truncated **#3** hold ($1.46\,\text{s}$), I wonde
 $R_{6b}$ vs. $R_{6b2}$ vertical seed pair — Night Train Station ($L_3$, Robbie, $9\text{:}16$, $10\,\text{s}$).
 :::
 
-<script type="application/json" data-ye-data="R6b2">
-{{< include _you-everywhere/_data/r6b2.json >}}
-</script>
+<script type="application/json" data-ye-data="R6b2" data-ye-src="assets/ye-data/r6b2.json"></script>
 :::
 
 Playing both vertical seeds side by side in @med-r6b2-card shows how quickly the story flips without changing a single character of text. **Seed 2** routes the **#2** steel column straight across **Robbie** in the foreground (matching $R_{6a}$), locks the skybridge mullions on **#3** with animated amber headlight bloom, keeps **#4–#5** hands cleanly bare, and closes **#8** tightly with a full matte-silver front zip.

@@ -17,9 +17,7 @@ Three things stood out immediately:
 Shared verbatim $R_8$ prompt sent identically to **Dave ($R_{8a}$)** and **Arthur ($R_{8b}$)**.
 :::
 
-<script type="application/json" data-ye-dissector-data="R8">
-{{< include _you-everywhere/_data/r8-dissector.json >}}
-</script>
+<script type="application/json" data-ye-dissector-data="R8" data-ye-src="assets/ye-data/r8-dissector.json"></script>
 :::
 
 The prompt in @fig-r8-prompt removes `Pacing:` and `[HOLD]`, replaces passive walks with physical verbs, and places `"I told them this wind would turn."` mid-action beside the radio window. Both unedited first-pass clips appear side by side in @med-r8-card.
@@ -41,17 +39,11 @@ The prompt in @fig-r8-prompt removes `Pacing:` and `[HOLD]`, replaces passive wa
 $R_8$ run plate — Dave ($R_{8a}$) vs. Arthur ($R_{8b}$), identical $L_3$ prompt ($10\,\text{s}$).
 :::
 
-<script type="application/json" data-ye-data="R8a">
-{{< include _you-everywhere/_data/r8a.json >}}
-</script>
+<script type="application/json" data-ye-data="R8a" data-ye-src="assets/ye-data/r8a.json"></script>
 
-<script type="application/json" data-ye-data="R8b">
-{{< include _you-everywhere/_data/r8b.json >}}
-</script>
+<script type="application/json" data-ye-data="R8b" data-ye-src="assets/ye-data/r8b.json"></script>
 
-<script type="application/json" data-ye-audit-data="R8">
-{{< include _you-everywhere/_data/r8-audit.json >}}
-</script>
+<script type="application/json" data-ye-audit-data="R8" data-ye-src="assets/ye-data/r8-audit.json"></script>
 :::
 
 Both clips in @med-r8-card land all $10/10$ cuts in exact order with climbing wildfire smoke and crisp foley — **reviewed for zero music, zero sighs, and zero off-screen dialogue**.

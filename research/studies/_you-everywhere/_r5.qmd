@@ -25,13 +25,9 @@ Each shot's core action, camera move, lighting cue, location, sound cue, and hol
 Annotated $R_5$ prompts ($R_{5a}$ and $R_{5b}$).
 :::
 
-<script type="application/json" data-ye-dissector-data="R5a">
-{{< include _you-everywhere/_data/r5a-dissector.json >}}
-</script>
+<script type="application/json" data-ye-dissector-data="R5a" data-ye-src="assets/ye-data/r5a-dissector.json"></script>
 
-<script type="application/json" data-ye-dissector-data="R5b">
-{{< include _you-everywhere/_data/r5b-dissector.json >}}
-</script>
+<script type="application/json" data-ye-dissector-data="R5b" data-ye-src="assets/ye-data/r5b-dissector.json"></script>
 :::
 
 @med-r5-card pairs both unedited first-pass clips with their separate verbatim prompts, exact $24\,\text{fps}$ shot rails, and human-verified audio notes (*no music, no dialogue, ambient and foley only*).
@@ -54,13 +50,9 @@ Annotated $R_5$ prompts ($R_{5a}$ and $R_{5b}$).
 $R_5$ run plate — Desert Lighthouse ($L_3$, Ruby, $10\,\text{s}$).
 :::
 
-<script type="application/json" data-ye-data="R5a">
-{{< include _you-everywhere/_data/r5a.json >}}
-</script>
+<script type="application/json" data-ye-data="R5a" data-ye-src="assets/ye-data/r5a.json"></script>
 
-<script type="application/json" data-ye-data="R5b">
-{{< include _you-everywhere/_data/r5b.json >}}
-</script>
+<script type="application/json" data-ye-data="R5b" data-ye-src="assets/ye-data/r5b.json"></script>
 :::
 
 ##### Unequal holds & camera lock
@@ -98,9 +90,7 @@ $R_5$ shared-ruler timeline ($10\,\text{s}$).
 Hold duration vs. motion energy ($R_{5a}$ vs. $R_{5b}$).
 :::
 
-<script type="application/json" data-ye-audit-data="R5">
-{{< include _you-everywhere/_data/r5-audit.json >}}
-</script>
+<script type="application/json" data-ye-audit-data="R5" data-ye-src="assets/ye-data/r5-audit.json"></script>
 :::
 
 Extending $R_4$'s equal-hold rule ($2\,\text{s} / 2\,\text{s}$), @fig-r5-hold-energy pairs each shot's exact length against its **intra-shot motion energy** (frame-to-frame luminance change with hard-cut pairs excluded). Both prompts solved $(10\,\text{s} - 4.5\,\text{s holds}) \div 4 = 1.38\,\text{s}$ per unheld cut — averaging $1.39\,\text{s}$ in $R_{5a}$ and $1.40\,\text{s}$ in $R_{5b}$ — while hitting the **$2\text{:}1$ asymmetric hold ratio** almost to the single frame ($1.50\,\text{s} / 3.00\,\text{s}$ = **$2.00\times$** in $R_{5a}$; $1.50\,\text{s} / 2.96\,\text{s}$ = **$1.97\times$** in $R_{5b}$).

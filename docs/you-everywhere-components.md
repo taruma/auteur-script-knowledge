@@ -1,6 +1,6 @@
 # *You, Everywhere* Study Components & Deviations Reference
 
-This internal maintainer document is the single source of truth for the bespoke components, configuration flags, layout conventions, and Quarto gotchas used in `research/studies/when-you-stop-writing-the-script.qmd` (`assets/you-everywhere.css` + `assets/ye/*.js`).
+This internal maintainer document is the single source of truth for the bespoke components, configuration flags, layout conventions, and Quarto gotchas used in `research/studies/you-everywhere-part-1.qmd` and `research/studies/you-everywhere-part-2.qmd` (`assets/you-everywhere.css` + `assets/ye/*.js` + `assets/ye-data/*.json`).
 
 > **Scope note:** This is an internal maintainer guide (alongside `docs/layout-and-design.md` and `docs/auteur-card-guide.md`), outside `_quarto.yml`'s public site build. The study itself is a **draft in progress** — listed in `_quarto.yml`'s `Research → Studies & essays` sidebar and `research/overview.qmd` — and does not alter **Auteur Script `v0.4.0`** or **Website `v1.1.0`**. *(Do not track study revision numbers inside this guide; revision history lives strictly in the study itself.)*
 
@@ -8,9 +8,9 @@ This internal maintainer document is the single source of truth for the bespoke 
 
 ## 1. How This Page Differs from Standard Studies & `.auteur-card`
 
-| Dimension | `grocery-run-seedance-eval.qmd` (`eval.css`) | Script Pages (`.auteur-card`) | `when-you-stop-writing-the-script.qmd` (`you-everywhere.css`) |
+| Dimension | `grocery-run-seedance-eval.qmd` (`eval.css`) | Script Pages (`.auteur-card`) | `you-everywhere-part-{1,2}.qmd` (`you-everywhere.css`) |
 |---|---|---|---|
-| **Data storage** | External JSON (`research/studies/data/*.json`) + build-time SVG charts (`tools/eval-charts.mjs`) | YAML frontmatter `footage:` + standalone `.txt` scripts | **Decoupled pure JSON partials** (`research/studies/_you-everywhere/_data/*.json`) inlined at build time via Quarto `{{< include >}}` (zero `fetch()`, `file://`-safe) |
+| **Data storage** | External JSON (`research/studies/data/*.json`) + build-time SVG charts (`tools/eval-charts.mjs`) | YAML frontmatter `footage:` + standalone `.txt` scripts | **External pure JSON files** (`research/studies/assets/ye-data/*.json`) fetched in parallel via `YE.preloadData()` (`data-ye-src="..."`, HTTP / `quarto preview`) — keeps Pandoc AST small and allows instant JSON-only refreshes |
 | **Visual chrome** | Okabe–Ito charts, KPI cards, rubric badges | Minimal media player + syntax-highlighted script card | **Borderless editorial monograph plates** (hairline top/bottom rules, inline SVG icons, zero card borders) |
 | **Evaluation style** | Numeric rubric pass/partial/fail scores | N/A | **Qualitative tags only** (`Realized`, `Drifted / Leaked`, `Omitted`, `Improvised (Helpful)`, `Ambiguous`) + human review |
 | **Runtime JS** | `assets/eval-interactive.js` | `_extensions/auteur/controls.html` | **15 classic `defer` scripts under `assets/ye/`** sharing `window.YE` (zero bundler, zero deps, theme-aware via `--as-*` CSS tokens) |
@@ -40,16 +40,19 @@ include-in-header:
   - text: '<script src="assets/ye/ye-init.js" defer></script>'
 ```
 
-> **Quarto nested-include rule:** Per-run prose lives in `research/studies/_you-everywhere/_r1.qmd`–`_r9.qmd`, `_triad-a-recap.qmd`, and `_triad-b-recap.qmd` (leading `_` prevents standalone HTML rendering). Inside those partials, **nested `{{< include >}}` paths resolve relative to the parent document (`research/studies/`)**, so JSON includes must be written `{{< include _you-everywhere/_data/<name>.json >}}` — never `_data/<name>.json`. Image paths similarly stay `assets/you-everywhere/...`.
+> **Fast local authoring profile (`_quarto-fast.yml` / `_quarto-full.yml`):** `_quarto.yml` defaults to `full` (light + dark themes + `post-render` scripts). Use `quarto render research/studies/you-everywhere-part-1.qmd --profile fast` or `quarto preview --profile fast` while editing to skip dark-theme SCSS and `post-render` scripts; always run a normal `quarto render` before final commits.
+
+> **Quarto nested-include rule:** Per-run prose lives in `research/studies/_you-everywhere/_r1.qmd`–`_r9.qmd`, `_triad-a-recap.qmd`, and `_triad-b-recap.qmd` (leading `_` prevents standalone HTML rendering). Inside those partials, JSON tags point to `data-ye-src="assets/ye-data/<name>.json"` and image paths stay `assets/you-everywhere/...` (relative to `research/studies/`).
 
 ### Decoupled File Map
 
 | File | Role |
 |---|---|
-| `research/studies/when-you-stop-writing-the-script.qmd` | Thin narrative spine calling `{{< include _you-everywhere/_*.qmd >}}` |
-| `research/studies/_you-everywhere/_r1.qmd`..`_r9.qmd`, `_triad-a-recap.qmd`, `_triad-b-recap.qmd` | Per-run prose, visual plates, Triad pause checkpoints, and `<script type="application/json">` include tags |
-| `research/studies/_you-everywhere/_data/*.json` | Pure, lintable JSON payloads (`r1`, `r2a`, `r2b`, `r2-morph`, `r2-dissector`, `r3a`, `r3b`, `r3-morph`, `r3a-dissector`, `r3b-dissector`, `r3-audit`, `r4a`, `r4b`, `r4-morph`, `r4a-dissector`, `r4b-dissector`, `r4-audit`, `r5a`, `r5b`, `r5a-dissector`, `r5b-dissector`, `r5-audit`, `r6a`, `r6b`, `r6b2`, `r6-dissector`, `r6-audit`, `r7a`, `r7b`, `r7a-dissector`, `r7b-dissector`, `r7-audit`, `r8a`, `r8b`, `r8-dissector`, `r8-audit`, `r9a`, `r9b`, `r9-dissector`, `r9-audit`) |
-| `assets/ye/ye-core.js` | Shared `window.YE` registry (`esc`, `ICON`, formatters, `runs`, `loadRuns`, `allVideos`, `pauseOthers`, `collapseMiniListeners`, `collapseTimelineVideos`, `playerApis`, `pairApis`, listeners, lightbox + Escape close) |
+| `research/studies/you-everywhere-part-1.qmd` | Part 1 (`R1`–`R9`, Triads A–C, Intro & Methodology) calling `{{< include _you-everywhere/_*.qmd >}}` |
+| `research/studies/you-everywhere-part-2.qmd` | Part 2 (`R10`–`R15`, Triads D–E, Prompt anatomy, Discussion, Conclusions & Appendix; lightweight JS subset) |
+| `research/studies/_you-everywhere/_r1.qmd`..`_r9.qmd`, `_triad-a-recap.qmd`, `_triad-b-recap.qmd` | Per-run prose, visual plates, Triad pause checkpoints, and empty `<script type="application/json" data-ye-*="..." data-ye-src="assets/ye-data/*.json">` tags |
+| `research/studies/assets/ye-data/*.json` | Pure, lintable external JSON payloads fetched via `YE.preloadData()` (`r1`–`r9-audit`, `40` files total) |
+| `assets/ye/ye-core.js` | Shared `window.YE` registry (`esc`, `ICON`, formatters, `runs`, `getData`, `preloadData`, `loadRuns`, `allVideos`, `pauseOthers`, `collapseMiniListeners`, `collapseTimelineVideos`, `playerApis`, `pairApis`, listeners, lightbox + Escape close) |
 | `assets/ye/ye-run-card.js` | Single Run Card + Inspect modal (`mountSingleRunCard`, `closeModal`, `isModalOpen`) |
 | `assets/ye/ye-run-pair.js` | Dual-Run Pair Card (`mountRunPair`, `separatePrompts`, `pauseAll`, `isAnyPlaying`) |
 | `assets/ye/ye-grid.js` | Single 2-track timeline + Triad C simulator (`mountArithmeticGrid`; auto-collapses mini-video on any Media play) |
@@ -63,7 +66,7 @@ include-in-header:
 | `assets/ye/ye-r7-visuals.js` | `R7` bespoke duration-profile (with rhythm contour), audio-envelope (with emphasized frames), lip-sync, thumbnail-palette & wardrobe-intent ledger plates (`mountR7DurationProfile`, `mountR7AudioRuler`, `mountR7LipSync`, `mountR7Palette`, `mountR7WardrobeLedger`) |
 | `assets/ye/ye-r8-visuals.js` | `R8` bespoke cross-cast trailer plates (`mountR8Tempo`, `mountR8CastStage`) — edit tempo curve against a `±1f` locked zone with 3-part time split (`Pre-#5 \| #5 \| Post-#5`), plus native `854×480` side-by-side cast comparator |
 | `assets/ye/ye-r9-visuals.js` | `R9` bespoke 12-shot split-`O.S.` trailer plates (`mountR9Tempo` + Triad C density strip, `mountR9Bridge` dialogue splice bridge w/ $F_0$ pitch steps, `mountR9FoleyBoard` 3-cue spotting board, `mountR9CastStage`) |
-| `assets/ye/ye-init.js` | Deterministic boot entrypoint (`YE.loadRuns()` → mount all 36 selectors in order with nesting guards) |
+| `assets/ye/ye-init.js` | Deterministic async boot entrypoint (`await YE.preloadData()` → mount all 36 selectors in order with nesting guards) |
 
 ---
 
@@ -84,7 +87,7 @@ To give a Run Card a numbered Quarto **`Media`** caption and cross-reference (`@
 $R_1$ run plate — Coastal Brazil ($L_0$, Fiona, $10\,\text{s}$).
 :::
 
-<script type="application/json" data-ye-data="R1">{ ... }</script>
+<script type="application/json" data-ye-data="R1" data-ye-src="assets/ye-data/r1.json"></script>
 :::
 ```
 
@@ -268,7 +271,7 @@ Driven by `script[type="application/json"][data-ye-audit-data="<key>"]` (first u
 - **No `notes/` or unpublished internal paths:** Never link or cite `notes/` or `FRAMEWORK_INTENT.md` in the `.qmd`.
 - **Observation prose vs. `Meta`:** Keep technical file metrics (`Mbps`, `SSIM`, `PSNR`, `dB`) out of narrative observations — store them strictly inside `Inspect` → `Meta`.
 - **Introduce controls once (no repeat tutorials):** Walk readers through *how to use* a component only on its **first appearance** (`R1` for single Run Card & timeline; `R2` for Pacing Morph, Prompt Anatomy, dual-seed pair card, and shared-ruler timeline). Subsequent runs ($R_3$+) skip UI click-by-click instructions and go straight to findings, relying on self-evident UI labels and cues. *(Brand-new components receive at most one crisp sentence explaining what they show.)*
-- **Verify `jumpTarget` anchors after replacing tables/figures:** Whenever a table becomes a figure (`#tbl-*` → `#fig-*`), update all `"jumpTarget"` entries inside `_data/*-dissector.json` and `_data/*-morph.json`.
+- **Verify `jumpTarget` anchors after replacing tables/figures:** Whenever a table becomes a figure (`#tbl-*` → `#fig-*`), update all `"jumpTarget"` entries inside `assets/ye-data/*-dissector.json` and `assets/ye-data/*-morph.json`.
 - **Multimodal audit hygiene:** Never pass `["transcript"]` when auditing instrumental/non-dialogue clips (automated ASR hallucinates text on quiet music). Pass `["frames", "audio"]` only and verify audio with human listening.
 - **Display vs. generator portraits:** Generator receives clean unwatermarked portraits; published web cards/plates display watermarked copies from `vector-film-dashboard`.
 

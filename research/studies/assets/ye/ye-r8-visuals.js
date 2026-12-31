@@ -6,11 +6,7 @@
 (() => {
   const YE = (window.YE = window.YE || {});
 
-  const loadAudit = (key) => {
-    const el = document.querySelector(`script[type="application/json"][data-ye-audit-data="${key}"]`);
-    if (!el) return null;
-    try { return JSON.parse(el.textContent || '{}'); } catch { return null; }
-  };
+  const loadAudit = (key) => YE.getData?.('data-ye-audit-data', key) || null;
 
   const bindZoom = (root) => {
     root.querySelectorAll('[data-zoom]').forEach((el) => {

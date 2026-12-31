@@ -5,16 +5,7 @@
 (() => {
   const YE = (window.YE = window.YE || {});
 
-  const loadAuditConfig = (attr, key) => {
-    const el = document.querySelector(`script[type="application/json"][${attr}="${key}"]`);
-    if (!el) return null;
-    try {
-      return JSON.parse(el.textContent || '{}');
-    } catch (err) {
-      console.error('Failed to parse audit visual JSON:', key, err);
-      return null;
-    }
-  };
+  const loadAuditConfig = (attr, key) => YE.getData?.(attr, key) || null;
 
   const statusTone = (status) => {
     const s = String(status || '').toLowerCase();

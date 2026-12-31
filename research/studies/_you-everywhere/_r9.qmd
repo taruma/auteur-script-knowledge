@@ -17,9 +17,7 @@ Three results defined the run:
 Shared verbatim $R_9$ prompt sent identically to **Samira ($R_{9a}$)** and **John ($R_{9b}$)**.
 :::
 
-<script type="application/json" data-ye-dissector-data="R9">
-{{< include _you-everywhere/_data/r9-dissector.json >}}
-</script>
+<script type="application/json" data-ye-dissector-data="R9" data-ye-src="assets/ye-data/r9-dissector.json"></script>
 :::
 
 Compared to $R_8$, the prompt in @fig-r9-prompt changes how key instructions are written: it keeps `[AESTHETIC] Audio:` strictly sensory (no shot numbers or lip-sync direction), declares `@image1` and `@audio1` strictly once in `[CHARACTERS]`, gives all three outfits non-overlapping silhouettes and hues (restating `PLUM-ANORAK` alongside its core color and shape cues on **#10** and **#12**), names `Subject's` hands on self-contained inserts without unshown mechanics, keeps the spoken shot hands-free, and holds one uniform overcast light across all $12$ cuts. Both unedited first-pass clips appear side by side in @med-r9-card.
@@ -41,17 +39,11 @@ Compared to $R_8$, the prompt in @fig-r9-prompt changes how key instructions are
 $R_9$ run plate — Samira ($R_{9a}$) vs. John ($R_{9b}$), identical $L_3$ prompt ($10\,\text{s}$).
 :::
 
-<script type="application/json" data-ye-data="R9a">
-{{< include _you-everywhere/_data/r9a.json >}}
-</script>
+<script type="application/json" data-ye-data="R9a" data-ye-src="assets/ye-data/r9a.json"></script>
 
-<script type="application/json" data-ye-data="R9b">
-{{< include _you-everywhere/_data/r9b.json >}}
-</script>
+<script type="application/json" data-ye-data="R9b" data-ye-src="assets/ye-data/r9b.json"></script>
 
-<script type="application/json" data-ye-audit-data="R9">
-{{< include _you-everywhere/_data/r9-audit.json >}}
-</script>
+<script type="application/json" data-ye-audit-data="R9" data-ye-src="assets/ye-data/r9-audit.json"></script>
 :::
 
 Both clips in @med-r9-card open directly in motion under cool overcast morning rain, land every requested location and outfit change in order, and stay free of background music.

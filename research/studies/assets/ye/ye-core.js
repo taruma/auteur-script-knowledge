@@ -1,7 +1,6 @@
-/* You, Everywhere runtime — 1/8: Core namespace, icons, formatters, registries & lightbox.
+/* You, Everywhere runtime — Core namespace, icons, formatters, async JSON cache & lightbox.
  * Zero-bundler classic deferred script; attaches shared state and helpers to window.YE.
- * Load order: ye-core.js -> ye-run-card.js -> ye-run-pair.js -> ye-grid.js
- *          -> ye-grid-pair.js -> ye-morph.js -> ye-dissector.js -> ye-init.js
+ * Load first before all other assets/ye/*.js scripts (ye-init.js loads strictly last).
  */
 (() => {
   const YE = (window.YE = window.YE || {});
@@ -90,17 +89,79 @@
     }
   };
 
-  // Load all inline JSON payloads keyed by run id
+  // Load all JSON payloads (external data-ye-src via fetch, or inline fallback) keyed by attr+key
   const runs = {};
+  const dataCache = new Map();
+
+  const cacheKey = (attr, key) => `${attr}:${key}`;
+
+  const getData = (attr, key) => {
+    const ck = cacheKey(attr, key);
+    if (dataCache.has(ck)) return dataCache.get(ck);
+    const el = document.querySelector(`script[type="application/json"][${attr}="${key}"]`);
+    if (!el) return null;
+    const raw = (el.textContent || '').trim();
+    if (!raw) return null;
+    try {
+      const parsed = JSON.parse(raw);
+      dataCache.set(ck, parsed);
+      return parsed;
+    } catch (err) {
+      console.error('Failed to parse You, Everywhere JSON:', attr, key, err);
+      return null;
+    }
+  };
+
+  const DATA_ATTRS = ['data-ye-data', 'data-ye-audit-data', 'data-ye-dissector-data', 'data-ye-morph-data'];
+
+  const preloadData = async () => {
+    const els = Array.from(document.querySelectorAll('script[type="application/json"]')).filter((el) =>
+      DATA_ATTRS.some((a) => el.hasAttribute(a))
+    );
+    const urlCache = new Map();
+    const fetchJson = (url) => {
+      if (!urlCache.has(url)) {
+        urlCache.set(
+          url,
+          fetch(url).then((res) => {
+            if (!res.ok) throw new Error(`HTTP ${res.status} loading ${url}`);
+            return res.json();
+          })
+        );
+      }
+      return urlCache.get(url);
+    };
+
+    await Promise.all(
+      els.map(async (el) => {
+        const attr = DATA_ATTRS.find((a) => el.hasAttribute(a));
+        const key = el.getAttribute(attr);
+        const src = el.getAttribute('data-ye-src');
+        if (!key) return;
+        let data = null;
+        if (src) {
+          try {
+            data = await fetchJson(src);
+          } catch (err) {
+            console.error('Failed to fetch You, Everywhere JSON (open via quarto preview / HTTP):', src, err);
+          }
+        } else {
+          data = getData(attr, key);
+        }
+        if (data !== null && data !== undefined) {
+          dataCache.set(cacheKey(attr, key), data);
+          if (attr === 'data-ye-data' && data.id) runs[data.id] = data;
+        }
+      })
+    );
+    return runs;
+  };
 
   const loadRuns = () => {
     document.querySelectorAll('script[type="application/json"][data-ye-data]').forEach((el) => {
-      try {
-        const data = JSON.parse(el.textContent || '{}');
-        if (data.id) runs[data.id] = data;
-      } catch (err) {
-        console.error('Failed to parse You, Everywhere run JSON:', el.dataset.yeData, err);
-      }
+      const key = el.getAttribute('data-ye-data');
+      const data = getData('data-ye-data', key);
+      if (data && data.id) runs[data.id] = data;
     });
     return runs;
   };
@@ -225,6 +286,8 @@
     playerApis,
     pairApis,
     runs,
+    getData,
+    preloadData,
     loadRuns,
     resolvePrompts,
     openLightbox,

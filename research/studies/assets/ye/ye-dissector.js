@@ -16,15 +16,8 @@
    * ========================================================================= */
   function mountPromptDissector(el) {
     const key = el.dataset.yeDissector;
-    const cfgEl = document.querySelector(`script[type="application/json"][data-ye-dissector-data="${key}"]`);
-    if (!cfgEl) return;
-    let cfg;
-    try {
-      cfg = JSON.parse(cfgEl.textContent || '{}');
-    } catch (err) {
-      console.error('Failed to parse prompt dissector JSON:', key, err);
-      return;
-    }
+    const cfg = YE.getData?.('data-ye-dissector-data', key);
+    if (!cfg) return;
 
     const srcRun = YE.runs[cfg.sourceRunId];
     const rawPrompt = srcRun?.prompts?.[0]?.text || '';

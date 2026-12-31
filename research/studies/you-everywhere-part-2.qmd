@@ -1,0 +1,150 @@
+---
+title: "You, Everywhere (Part 2)"
+subtitle: "Compiled blueprints — handing shot planning to a single locked text-only compiler across Triads D–E (R10–R15)"
+description-meta: "Part 2 of You, Everywhere: testing one locked text-only compiler prompt across baseline seed twins, off-screen narration, blank-brief priors, fantasy, quiet drama, and rear-view stress."
+open-graph:
+  description: "Part 2 of You, Everywhere: testing one locked text-only compiler prompt across baseline seed twins, off-screen narration, blank-brief priors, fantasy, quiet drama, and rear-view stress."
+twitter-card:
+  description: "Part 2 of You, Everywhere: testing one locked text-only compiler prompt across baseline seed twins, off-screen narration, blank-brief priors, fantasy, quiet drama, and rear-view stress."
+toc-depth: 4
+toc-expand: 2
+number-sections: false
+crossref:
+  custom:
+    - kind: float
+      key: med
+      reference-prefix: "Media"
+      caption-prefix: "Media"
+include-in-header:
+  - text: '<meta property="og:type" content="article">'
+  - text: '<link rel="stylesheet" href="assets/study.css">'
+  - text: '<link rel="stylesheet" href="assets/you-everywhere.css">'
+  - text: '<script src="assets/ye/ye-core.js" defer></script>'
+  - text: '<script src="assets/ye/ye-run-card.js" defer></script>'
+  - text: '<script src="assets/ye/ye-run-pair.js" defer></script>'
+  - text: '<script src="assets/ye/ye-grid.js" defer></script>'
+  - text: '<script src="assets/ye/ye-grid-pair.js" defer></script>'
+  - text: '<script src="assets/ye/ye-dissector.js" defer></script>'
+  - text: '<script src="assets/ye/ye-init.js" defer></script>'
+---
+
+```{=html}
+<nav class="ye-series-nav" aria-label="You, Everywhere series navigation">
+  <a href="you-everywhere-part-1.html">← Part 1: Manual Trials (R<sub>1</sub>–R<sub>9</sub>)</a>
+  <span class="ye-series-sep">·</span>
+  <span class="ye-series-current">Part 2: Compiled Blueprints (R<sub>10</sub>–R<sub>15</sub>)</span>
+</nav>
+<div class="study-meta-grid">
+  <div><span class="study-meta-label">Author</span><span class="study-meta-val">Taruma Sakti <em>(co-written with Gemini Helium)</em></span></div>
+  <div><span class="study-meta-label">Date</span><span class="study-meta-val">Dec 2026</span></div>
+  <div><span class="study-meta-label">Spec relation</span><span class="study-meta-val">Beyond Auteur Script <code>v0.4.0</code></span></div>
+  <div><span class="study-meta-label">Sample</span><span class="study-meta-val">6 planned slots · <span class="math inline">\(10\,\text{s}\)</span> (<span class="math inline">\(R_{10}\)</span>–<span class="math inline">\(R_{15}\)</span>)</span></div>
+  <div><span class="study-meta-label">Platform</span><span class="study-meta-val">eachlabs.ai <em>(free credits)</em></span></div>
+  <div><span class="study-meta-label">Video generator</span><span class="study-meta-val">HappyWan <em>(<code>TBD</code>)</em></span></div>
+  <div><span class="study-meta-label">Evaluation</span><span class="study-meta-val">Gemini Helium + human review</span></div>
+  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Outlined · awaiting Triad C recap</span></div>
+</div>
+```
+
+::: {.callout-note appearance="minimal"}
+**Context from [Part 1: Manual Trials ($R_1$–$R_9$)](you-everywhere-part-1.qmd)**
+
+Part 1 tested human-authored prompts across $L_0$–$L_3$ (`18` clips, $9$ completed slots):
+
+- **Structure & pacing:** Unscheduled $L_0$ defaulted to a flat arithmetic grid ([`R1`](you-everywhere-part-1.qmd#sec-r1)); explicit shot-numbered `Pacing:` locked unheld cuts within $\pm 1\,\text{frame}$ ([`R7`](you-everywhere-part-1.qmd#sec-r7)); removing `Pacing:` turned spoken dialogue into an elastic clock anchor even at $12$ shots with zero dropped cuts ([`R8`](you-everywhere-part-1.qmd#sec-r8), [`R9`](you-everywhere-part-1.qmd#sec-r9)).
+- **Dialogue & `O.S.`:** A comma-split sentence spanning an on-camera close-up and a faceless `O.S.` insert bridged the hard cut naturally with a rain-bed pause and dry SFX cues on cue ([`R9`](you-everywhere-part-1.qmd#sec-r9)).
+- **Wardrobe & staging:** Distinct non-overlapping silhouettes, declare-once `@image1`/`@audio1`, uniform lighting, and re-anchored garment cues eliminated studio bleed, stacking, and face-return reversion across two actors ([`R9`](you-everywhere-part-1.qmd#sec-r9)).
+
+Read the full [Prompt ladder ($L_0$–$L_4$)](you-everywhere-part-1.qmd#sec-ladder), [Methodology](you-everywhere-part-1.qmd#sec-methodology), and [Manual trials ($R_1$–$R_9$)](you-everywhere-part-1.qmd#sec-manual-trials) in Part 1.
+:::
+
+## Prompt anatomy {#sec-anatomy}
+
+After seeing what manual prompting ($L_0$–$L_3$) solves and where hand-writing every bullet becomes costly, this chapter turns to the text-only compiler itself — unpacking the locked instruction before any $L_4$ brief is generated.
+
+*Status: Outlined — to be drafted and frozen before $R_{10}$ runs.*
+
+- Dissect the locked compiler prompt (embedded inline below inside a collapsible block) as three distinct layers: **(1) inherited Auteur Script structure** (what survived, dropped, and mutated into an implicit per-shot slot schema), **(2) defensive constraints** (zero-indirection flattening, camera-visible wardrobe, audio and narration decoupling, pacing budgets, open-parallax safety, portrait-blind neutrality, and anti-repetition rules), and **(3) deliberate interpretive headroom** ([boundaries, not handcuffs]{term="boundaries_not_handcuffs"}: qualitative timing/scale, plain-language optics, emotional intent over micro-blocking, free-form briefs).
+- Surface two internal tensions to test directly in [Compiled trials](#sec-compiled-trials): **rule fatigue** inside a single-prompt node and **replacement priors** triggered by negative-example phrasing.
+
+::: {.callout-note collapse="true"}
+## Locked compiler prompt ($R_{10}$–$R_{15}$)
+
+```text
+[PENDING: Paste the exact verbatim compiler prompt frozen before generating Triad D (R10)–Triad E (R15).]
+```
+:::
+
+With the compiler prompt's structure, guardrails, and deliberate headroom frozen on the page, the next chapter puts it through the remaining six planned slots ($R_{10}$–$R_{15}$).
+
+## Compiled trials {#sec-compiled-trials}
+
+This chapter tests one locked text-only compiler instruction across **Triads D–E ($R_{10}$–$R_{15}$)**, logging every slot sequentially with **Pass 1 prompt-only audits** *before* viewing footage and **Pass 2 clip inspection** afterward.
+
+*Status: Outlined — awaiting Triad C recap and frozen compiler prompt.*
+
+- **Triad D: compiled core ($R_{10}$–$R_{12}$)** — compiler baseline + untouched seed twin ($R_{10a}$/$R_{10b}$), off-screen narration pair ($R_{11a}$ model-written vs. $R_{11b}$ user-written verbatim), and identical-blank-brief prior twin ($R_{12a}$/$R_{12b}$), testing $H_4$–$H_5$ and seed variance ($H_6$), ending with a Triad D recap.
+- **Triad E: genre & stress ($R_{13}$–$R_{15}$)** — original Fantasy ($R_{13}$), Quiet Drama / screen test ($R_{14}$), and Rear-view & format stress capstone ($R_{15}$, optionally written in terse label-and-tags format), testing $H_5$–$H_6$, ending with a Triad E recap.
+- For each slot: **design note → input & settings → Pass 1 prompt-only audit → collapsible raw compiled prompt → clip & $2\,\text{fps}$ strip → Pass 2 cue-tag table + AI evaluator note + my observation**. ($R_{10b}$ links directly back to $R_{10a}$'s prompt rather than duplicating it.)
+- Close with one compact **cross-run synthesis table** mapping all 15 planned slots ($R_1$–$R_{15}$) against $H_1$–$H_6$ (confirmed, partial, or falsified) without numeric grades.
+
+Once all 15 planned slots are recorded side by side, the next chapter steps back to trace where breakdowns actually occurred across the three handoffs.
+
+## Discussion {#sec-discussion}
+
+Stepping back from individual clips, this chapter interprets what broke where — and what that means for writing scenes versus delegating montages.
+
+*Status: Outlined — awaiting [Manual trials](you-everywhere-part-1.qmd#sec-manual-trials) and [Compiled trials](#sec-compiled-trials) evidence.*
+
+- Separate observed breakdowns across all **three handoff layers**: **brief-side narrowing** (how phrasing and repeated emotional arcs bias the result before compilation even starts), **compiler-side habits** (rule fatigue, prior gravity, leaked examples), and **generator-side artifacts** (outfit bleed, literal interpretation, occlusion, pacing collapse).
+- Map the practical boundary between **authored Auteur Script** (persistent human-editable source of truth for continuous scenes) and **compiled intermediate blueprints** (disposable one-shot representation for rapid discontinuous montages).
+- Examine what the author trades away — revisability, predictable taste, and shot-level ownership — in exchange for speed and surprise.
+
+Having weighed those handoffs and tradeoffs, the final chapter returns directly to the study's research questions and working hypotheses.
+
+## Conclusions {#sec-conclusions}
+
+This closing chapter brings the findings back to the four research questions and six working hypotheses defined in [Part 1](you-everywhere-part-1.qmd#sec-rqs).
+
+*Status: Outlined — awaiting Discussion synthesis.*
+
+- Answer $\text{RQ}_1$–$\text{RQ}_4$ and report final verdicts on $H_1$–$H_6$ concisely against the logged evidence.
+- Offer grounded guidance for creators deciding where to place the boundary between human direction and model planning.
+- Propose concrete follow-up studies (e.g., running one winning brief across multiple portraits as a controlled screen test, repeating one prompt across $n = 5$ seeds to quantify variance, or injecting external randomization before compilation to break default priors).
+
+For technical reproducibility without duplicating prompts, frame-extraction commands and archived source notes sit in the Appendix below.
+
+## Appendix {#sec-appendix}
+
+### Frame-strip extraction & cut detection {#sec-appendix-repro}
+
+Cut timestamps use a **hybrid workflow** combining automated frame-accurate detection with visual verification:
+
+```powershell
+# 1. Automated cut list (PySceneDetect 0.7.4 — save CSV beside the watched clip)
+$clipDir = "<folder_containing_clip>"
+scenedetect -i "$clipDir\<clip.mp4>" detect-adaptive list-scenes -o $clipDir
+
+# 2. 2 fps contact strip (catches same-palette hard cuts automated detectors can miss)
+$font = "C\:/Windows/Fonts/consola.ttf"
+ffmpeg -y -v error -i "$clipDir\<clip.mp4>" `
+  -vf "fps=2,scale=340:-2,drawtext=fontfile='${font}':text='%{eif\:trunc(n/2)\:d}.%{eif\:mod(n\,2)*5\:d}s':x=6:y=6:fontsize=17:fontcolor=white:box=1:boxcolor=black@0.78:boxborderw=4,tile=5x4:padding=3:margin=3:color=black" `
+  -frames:v 1 -q:v 3 "<strip-2fps.jpg>"
+
+# 3. Borderless 20x1 center-cropped sprite for the interactive filmstrip scrubber (15:1 matches ~695x46px)
+ffmpeg -y -v error -i "$clipDir\<clip.mp4>" `
+  -vf "fps=2,crop=ih*0.75:ih,scale=72:96,tile=20x1:padding=0:margin=0" `
+  -frames:v 1 -q:v 4 "<scrubber-20x1.jpg>"
+```
+
+On $R_1$, both PySceneDetect (`detect-content` and `detect-adaptive`) and raw `ffmpeg` (`gt(scene,0.25)`) returned exact integer-second cuts ($1, 2, 4, 5, 6, 7, 8, 9\,\text{s}$) while missing the same-palette painted-stairs cut at $3\,\text{s}$. Pairing PySceneDetect with `ffprobe` I-frames and the $2\,\text{fps}$ contact strip catches rapid and same-palette cuts cleanly without low-threshold motion noise. Starting in $R_7$, runs with spoken lines or subtle acoustic cues also add `50 ms` full-band and speech-band audio-envelope checks (and $F_0$ pitch comparison against `voice.mp3` starting in $R_9$).
+
+```{=html}
+<nav class="ye-series-nav is-bottom" aria-label="You, Everywhere series navigation">
+  <a href="you-everywhere-part-1.html">← Back to Part 1: Manual Trials (R<sub>1</sub>–R<sub>9</sub>)</a>
+  <span class="ye-series-sep">·</span>
+  <a href="../overview.html">Research overview</a>
+</nav>
+```
+
+**Related pages:** [You, Everywhere (Part 1)](you-everywhere-part-1.qmd) · [Research overview](../overview.qmd) · [Blueprint](../../start/blueprint.qmd) · [Document structure](../../language/document-structure.qmd) · [Scene topologies](../../language/topologies.qmd) · [Execution](../../language/macro-blocks/execution.qmd)

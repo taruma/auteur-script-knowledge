@@ -16,13 +16,9 @@ $R_7$ pairs two contrasting full-color $L_3$ prompts ($16\text{:}9$, **Mark**) t
 Annotated $R_7$ prompts ($R_{7a}$ Mediterranean espionage and $R_{7b}$ clean daylight sci-fi).
 :::
 
-<script type="application/json" data-ye-dissector-data="R7a">
-{{< include _you-everywhere/_data/r7a-dissector.json >}}
-</script>
+<script type="application/json" data-ye-dissector-data="R7a" data-ye-src="assets/ye-data/r7a-dissector.json"></script>
 
-<script type="application/json" data-ye-dissector-data="R7b">
-{{< include _you-everywhere/_data/r7b-dissector.json >}}
-</script>
+<script type="application/json" data-ye-dissector-data="R7b" data-ye-src="assets/ye-data/r7b-dissector.json"></script>
 :::
 
 Both prompts in @fig-r7-prompt keep Mark's studio portrait out of `[CHARACTERS]` (letting the portrait carry its own excluded wardrobe), name held shot numbers inside `Pacing:`, anchor tripod stillness from frame one, and keep every shot outside one spoken line sealed and silent:
@@ -48,17 +44,11 @@ Both prompts in @fig-r7-prompt keep Mark's studio portrait out of `[CHARACTERS]`
 $R_7$ run plate — Mediterranean Espionage vs. Clean Daylight Sci-Fi ($L_3$, Mark, $10\,\text{s}$).
 :::
 
-<script type="application/json" data-ye-data="R7a">
-{{< include _you-everywhere/_data/r7a.json >}}
-</script>
+<script type="application/json" data-ye-data="R7a" data-ye-src="assets/ye-data/r7a.json"></script>
 
-<script type="application/json" data-ye-data="R7b">
-{{< include _you-everywhere/_data/r7b.json >}}
-</script>
+<script type="application/json" data-ye-data="R7b" data-ye-src="assets/ye-data/r7b.json"></script>
 
-<script type="application/json" data-ye-audit-data="R7">
-{{< include _you-everywhere/_data/r7-audit.json >}}
-</script>
+<script type="application/json" data-ye-audit-data="R7" data-ye-src="assets/ye-data/r7-audit.json"></script>
 :::
 
 Watching @med-r7-card, the two worlds separate cleanly from frame one, Mark stays unmistakable ($\sim 9.5/10$ in $R_{7a}$ **#5**, $\sim 9/10$ in $R_{7b}$ **#6**), portrait-wardrobe bleed stays **$0/15$**, and both finales (**#6**, **#9**) exit mid-stride. Yet neither clip feels like a montage or teaser — both read more like *a man exploring multiple places*. There is no real action driving the cuts, so shots feel unmotivated, and both spoken lines reduce to *look at camera, speak, cut*. That is a script problem, not a visual failure: I did not review the script closely before generating, and the visuals actually delivered what I asked for. Even a weak clip stays worth studying when the prompt is structured enough to trace — starting with how evenly it spent $10.04\,\text{s}$.

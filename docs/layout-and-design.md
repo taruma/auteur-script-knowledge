@@ -19,7 +19,7 @@ This document is the single source of truth for the **Auteur Script Knowledge Ba
 | **Rail Runtime Behavior** | `styles/sidebar-toggle.html` | `--as-header-h` `ResizeObserver`, `localStorage` collapse state (`as-sidebar-collapsed`, `as-toc-collapsed`), edge collapse/reopen tabs, and contextual `VIEW` controls. |
 | **Shared Study Primitives** | `research/studies/assets/study.css` | Opt-in paper chrome for new studies/essays (`.study-meta-grid`, `.study-disclosure`, `.study-abstract`). Zero charts, KPIs, or JS. |
 | **Legacy Evaluation Study** | `research/studies/assets/eval.css`, `eval-interactive.js` | Scoped strictly to `grocery-run-seedance-eval.qmd` (Okabe–Ito SVG charts, KPI cards, tooltips, moment inspector, lightbox). Keep isolated. |
-| ***You, Everywhere* Study Components** | `research/studies/assets/you-everywhere.css`, `you-everywhere.js` | Scoped strictly to `when-you-stop-writing-the-script.qmd` (borderless Run Card + `Inspect` modal, feature-flagged interactive arithmetic grid, evidence plates). See `docs/you-everywhere-components.md`. |
+| ***You, Everywhere* Study Components** | `research/studies/assets/you-everywhere.css`, `assets/ye/*.js`, `assets/ye-data/*.json` | Scoped strictly to `you-everywhere-part-1.qmd` and `you-everywhere-part-2.qmd` (borderless Run Card + `Inspect` modal, feature-flagged interactive arithmetic grid, evidence plates). See `docs/you-everywhere-components.md`. |
 
 Do **not** add a `grid:` block back to `_quarto.yml` expecting it to control desktop widths, and do **not** duplicate pixel `max-width` values inside study or component CSS — always reference the CSS custom properties from `styles/layout.css`.
 

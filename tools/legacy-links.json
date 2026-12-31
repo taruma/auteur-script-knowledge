@@ -80,7 +80,8 @@
     "workflows/reference-assets.html": "craft/workflows/reference-assets.html",
     "workflows/tagless.html": "craft/workflows/tagless.html",
     "workflows/token-mapping.html": "craft/workflows/token-mapping.html",
-    "workflows/writing.html": "craft/workflows/writing.html"
+    "workflows/writing.html": "craft/workflows/writing.html",
+    "research/studies/when-you-stop-writing-the-script.html": "research/studies/you-everywhere-part-1.html"
   },
   "fragments": {
     "grammar/01_conceptual_model.html": {
@@ -685,6 +686,14 @@
       "part-2-continuation-from-video1": "scripts/under-the-glass.html#part-1",
       "the-continuity-protocol-block": "craft/workflows/continuation.html#sec-clip",
       "verbatim-production-scripts": "scripts/under-the-glass.html#part-0"
+    },
+    "research/studies/when-you-stop-writing-the-script.html": {
+      "sec-anatomy": "research/studies/you-everywhere-part-2.html#sec-anatomy",
+      "sec-compiled-trials": "research/studies/you-everywhere-part-2.html#sec-compiled-trials",
+      "sec-discussion": "research/studies/you-everywhere-part-2.html#sec-discussion",
+      "sec-conclusions": "research/studies/you-everywhere-part-2.html#sec-conclusions",
+      "sec-appendix": "research/studies/you-everywhere-part-2.html#sec-appendix",
+      "sec-appendix-repro": "research/studies/you-everywhere-part-2.html#sec-appendix-repro"
     }
   },
   "anchors": {

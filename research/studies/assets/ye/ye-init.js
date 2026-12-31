@@ -1,15 +1,16 @@
-/* You, Everywhere runtime — 8/8: Deterministic mount entrypoint.
- * Loads inline JSON payloads first, then mounts every widget in canonical order.
+/* You, Everywhere runtime — Deterministic async mount entrypoint.
+ * Fetches external JSON payloads (assets/ye-data/*.json) first, then mounts every widget in order.
  * Load strictly last after all other assets/ye/*.js deferred scripts.
  */
-(() => {
+(async () => {
   const YE = window.YE;
   if (!YE) {
     console.error('You, Everywhere runtime failed to initialize: window.YE is missing.');
     return;
   }
 
-  YE.loadRuns?.();
+  if (YE.preloadData) await YE.preloadData();
+  else YE.loadRuns?.();
 
   document.querySelectorAll('.ye-run-card[data-ye-run]').forEach((mount) => {
     if (mount.closest('.ye-run-pair')) return;

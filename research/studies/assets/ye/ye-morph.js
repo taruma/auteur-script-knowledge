@@ -233,15 +233,8 @@
    * ========================================================================= */
   function mountPacingMorph(el) {
     const key = el.dataset.yeMorph;
-    const cfgEl = document.querySelector(`script[type="application/json"][data-ye-morph-data="${key}"]`);
-    if (!cfgEl) return;
-    let cfg;
-    try {
-      cfg = JSON.parse(cfgEl.textContent || '{}');
-    } catch (err) {
-      console.error('Failed to parse pacing morph JSON:', key, err);
-      return;
-    }
+    const cfg = YE.getData?.('data-ye-morph-data', key);
+    if (!cfg) return;
 
     if (cfg.mode === 'paired-bars') {
       mountPairedDurationBars(el, cfg);

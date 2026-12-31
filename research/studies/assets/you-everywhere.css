@@ -1,5 +1,5 @@
 /* Editorial Monograph Run Plate ("Player + 2 fps Filmstrip Scrubber + Cue Sheet" + Inspector Modal)
- * Scoped strictly to research/studies/when-you-stop-writing-the-script.qmd.
+ * Scoped strictly to research/studies/you-everywhere-part-1.qmd and you-everywhere-part-2.qmd.
  * Zero external dependencies. Designed to feel native to the printed page — borderless,
  * flat hairline rules (top/bottom like textbook tables & abstract), Warm Paper / Cinema Charcoal parity.
  * Width containers come from styles/layout.css (.study-outset / .study-wide).
@@ -11448,3 +11448,23 @@ button.ye-audio-cut.is-soft.is-selected {
   .ye-r9-fgrid { grid-template-columns: 1fr; }
   .ye-r8-spills.ye-r9-spills12 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
+
+/* ==== Series Navigation Bar (Part 1 <-> Part 2) ==== */
+.ye-series-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.65rem;
+  margin: 0.15rem 0 0.95rem;
+  padding: 0.45rem 0;
+  border-top: 1px solid var(--as-border, rgba(31, 31, 28, 0.14));
+  border-bottom: 1px solid var(--as-border, rgba(31, 31, 28, 0.14));
+  font-family: var(--as-font-mono, monospace);
+  font-size: 0.72rem;
+  color: var(--as-muted, #5e5b54);
+}
+.ye-series-nav.is-bottom { margin: 1.8rem 0 1.4rem; }
+.ye-series-nav a { color: var(--as-ink, #1f1f1c); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--as-ink, #1f1f1c) 30%, transparent); }
+.ye-series-nav a:hover { border-bottom-color: var(--as-ink, #1f1f1c); }
+.ye-series-current { color: var(--as-ink, #1f1f1c); font-weight: 700; }
+.ye-series-sep { opacity: 0.45; }

@@ -5,16 +5,7 @@
 (() => {
   const YE = (window.YE = window.YE || {});
 
-  const loadData = (key) => {
-    const el = document.querySelector(`script[type="application/json"][data-ye-audit-data="${key}"]`);
-    if (!el) return null;
-    try {
-      return JSON.parse(el.textContent || '{}');
-    } catch (err) {
-      console.error('Failed to parse R5 visual JSON:', key, err);
-      return null;
-    }
-  };
+  const loadData = (key) => YE.getData?.('data-ye-audit-data', key) || null;
 
   /* -------------------------------------------------------------------------
    * 1. Unequal Holds: Duration vs. Intra-Shot Motion Energy ([data-ye-hold-energy])

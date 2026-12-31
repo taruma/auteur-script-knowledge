@@ -23,13 +23,9 @@ Inspect both verbatim $L_3$ prompts inside @fig-r4-prompt to see how `[LOCATION 
 Annotated $R_4$ prompts ($R_{4a}$ and $R_{4b}$).
 :::
 
-<script type="application/json" data-ye-dissector-data="R4a">
-{{< include _you-everywhere/_data/r4a-dissector.json >}}
-</script>
+<script type="application/json" data-ye-dissector-data="R4a" data-ye-src="assets/ye-data/r4a-dissector.json"></script>
 
-<script type="application/json" data-ye-dissector-data="R4b">
-{{< include _you-everywhere/_data/r4b-dissector.json >}}
-</script>
+<script type="application/json" data-ye-dissector-data="R4b" data-ye-src="assets/ye-data/r4b-dissector.json"></script>
 :::
 
 @med-r4-card pairs both unedited first-pass outputs with their separate verbatim prompts, exact $24\,\text{fps}$ shot rails, and human-verified audio notes.
@@ -52,13 +48,9 @@ Annotated $R_4$ prompts ($R_{4a}$ and $R_{4b}$).
 $R_4$ run plate — Night City & Coast ($L_3$, Evan, $10\,\text{s}$).
 :::
 
-<script type="application/json" data-ye-data="R4a">
-{{< include _you-everywhere/_data/r4a.json >}}
-</script>
+<script type="application/json" data-ye-data="R4a" data-ye-src="assets/ye-data/r4a.json"></script>
 
-<script type="application/json" data-ye-data="R4b">
-{{< include _you-everywhere/_data/r4b.json >}}
-</script>
+<script type="application/json" data-ye-data="R4b" data-ye-src="assets/ye-data/r4b.json"></script>
 :::
 
 ##### Holds without timestamps
@@ -98,9 +90,7 @@ Read the same eight shots as grouped bars (@fig-r4-morph) against dashed **`1.0s
 $R_4$ shot durations vs. $1.0\,\text{s}$ / $2.0\,\text{s}$ targets.
 :::
 
-<script type="application/json" data-ye-morph-data="R4">
-{{< include _you-everywhere/_data/r4-morph.json >}}
-</script>
+<script type="application/json" data-ye-morph-data="R4" data-ye-src="assets/ye-data/r4-morph.json"></script>
 :::
 
 ##### Empty scenery ($L_2 \to L_3$)
@@ -119,9 +109,7 @@ That explicit control shows up even more starkly in *who* occupies the frame. Pl
 Subject presence share ($R_1$–$R_4$).
 :::
 
-<script type="application/json" data-ye-audit-data="R4">
-{{< include _you-everywhere/_data/r4-audit.json >}}
-</script>
+<script type="application/json" data-ye-audit-data="R4" data-ye-src="assets/ye-data/r4-audit.json"></script>
 :::
 
 ##### Mirrored lighting adherence

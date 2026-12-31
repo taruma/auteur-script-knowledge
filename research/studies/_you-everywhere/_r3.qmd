@@ -23,13 +23,9 @@ Both verbatim $L_2$ structures sit in @fig-r3-prompt.
 Annotated $R_3$ prompts ($R_{3a}$ and $R_{3b}$).
 :::
 
-<script type="application/json" data-ye-dissector-data="R3a">
-{{< include _you-everywhere/_data/r3a-dissector.json >}}
-</script>
+<script type="application/json" data-ye-dissector-data="R3a" data-ye-src="assets/ye-data/r3a-dissector.json"></script>
 
-<script type="application/json" data-ye-dissector-data="R3b">
-{{< include _you-everywhere/_data/r3b-dissector.json >}}
-</script>
+<script type="application/json" data-ye-dissector-data="R3b" data-ye-src="assets/ye-data/r3b-dissector.json"></script>
 :::
 
 Why add `[EMOTION]` as its own Macro-Block? In $R_1$ and $R_2$, the generator fulfilled framing and location literally, leaving performance mostly unguided. Framing and setting are only half the frame — `[EMOTION]` exists to state *what the actor performs* when the camera focuses on her. Before viewing footage, the natural guess is also that detached pools read **top to bottom** unless ordered explicitly.
@@ -54,13 +50,9 @@ Why add `[EMOTION]` as its own Macro-Block? In $R_1$ and $R_2$, the generator fu
 $R_3$ run plate — Alpine Lake & Dome ($L_2$, Rosa, $10\,\text{s}$).
 :::
 
-<script type="application/json" data-ye-data="R3a">
-{{< include _you-everywhere/_data/r3a.json >}}
-</script>
+<script type="application/json" data-ye-data="R3a" data-ye-src="assets/ye-data/r3a.json"></script>
 
-<script type="application/json" data-ye-data="R3b">
-{{< include _you-everywhere/_data/r3b.json >}}
-</script>
+<script type="application/json" data-ye-data="R3b" data-ye-src="assets/ye-data/r3b.json"></script>
 :::
 
 ##### Shared-ruler pacing & planning prior
@@ -100,9 +92,7 @@ Comparing shot durations directly side by side (@fig-r3-morph) exposes a strong 
 $R_3$ shot durations: shared planning prior.
 :::
 
-<script type="application/json" data-ye-morph-data="R3">
-{{< include _you-everywhere/_data/r3-morph.json >}}
-</script>
+<script type="application/json" data-ye-morph-data="R3" data-ye-src="assets/ye-data/r3-morph.json"></script>
 :::
 
 ##### Pool indirection proof
@@ -121,9 +111,7 @@ $R_3$ shot durations: shared planning prior.
 Pool-indirection matrix ($R_{3a}$ and $R_{3b}$).
 :::
 
-<script type="application/json" data-ye-audit-data="R3">
-{{< include _you-everywhere/_data/r3-audit.json >}}
-</script>
+<script type="application/json" data-ye-audit-data="R3" data-ye-src="assets/ye-data/r3-audit.json"></script>
 :::
 
 ##### Identity lock vs. `[EMOTION]`

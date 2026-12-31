@@ -10,9 +10,7 @@ $R_1$ tests the plainest possible starting point: one natural-language paragraph
 $R_1$ run plate — Coastal Brazil ($L_0$, Fiona, $10\,\text{s}$).
 :::
 
-<script type="application/json" data-ye-data="R1">
-{{< include _you-everywhere/_data/r1.json >}}
-</script>
+<script type="application/json" data-ye-data="R1" data-ye-src="assets/ye-data/r1.json"></script>
 
 :::
 

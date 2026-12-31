@@ -9,11 +9,7 @@
 (() => {
   const YE = (window.YE = window.YE || {});
 
-  const loadAudit = (key) => {
-    const el = document.querySelector(`script[type="application/json"][data-ye-audit-data="${key}"]`);
-    if (!el) return null;
-    try { return JSON.parse(el.textContent || '{}'); } catch { return null; }
-  };
+  const loadAudit = (key) => YE.getData?.('data-ye-audit-data', key) || null;
 
   // Map dB [-50 .. -15] onto [0 .. 1]
   const dbNorm = (db) => Math.max(0, Math.min(1, (db + 50) / 35));

@@ -5,16 +5,7 @@
 (() => {
   const YE = (window.YE = window.YE || {});
 
-  const loadData = (attr, key) => {
-    const el = document.querySelector(`script[type="application/json"][${attr}="${key}"]`);
-    if (!el) return null;
-    try {
-      return JSON.parse(el.textContent || '{}');
-    } catch (err) {
-      console.error('Failed to parse R4 visual JSON:', key, err);
-      return null;
-    }
-  };
+  const loadData = (attr, key) => YE.getData?.(attr, key) || null;
 
   /* -------------------------------------------------------------------------
    * 1. 4-Wardrobe Continuity Arc Matrix ([data-ye-wardrobe-matrix])
