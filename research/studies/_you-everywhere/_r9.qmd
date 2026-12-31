@@ -6,7 +6,7 @@ Three results defined the run:
 
 - **Zero dropped cuts at $12$ shots:** Both clips delivered all $12/12$ shots in exact order, squeezing individual cuts down to **$0.38\,\text{s}$ ($9\,\text{frames}$)** on Samira's **#11** breaker click.
 - **The split sentence rode the cut cleanly:** Both actors spoke Part 1 on-camera in **#6**, paused for a natural $0.50\text{–}0.60\,\text{s}$ rain-bed breath right across the cut seam, and finished Part 2 off-screen over **#7**'s hands — with **#7** / **#6** pitch medians lining up cleanly with each actor's reference recording.
-- **Every $R_8$ wardrobe fix held:** Both clips hit **$3/3$** clean swaps with zero olive or navy bleed, zero outerwear stacking, and **zero reversion** when faces returned in **#10** and **#12**.
+- **Clean wardrobe swaps across both actors:** Both clips hit $3/3$ swaps with zero olive or navy bleed, zero outerwear stacking, and zero reversion when faces returned in **#10** and **#12**.
 
 ::: {.study-outset}
 ::: {#fig-r9-prompt}
@@ -22,7 +22,7 @@ Shared verbatim $R_9$ prompt sent identically to **Samira ($R_{9a}$)** and **Joh
 </script>
 :::
 
-The prompt in @fig-r9-prompt keeps `[AESTHETIC] Audio:` strictly sensory, declares both `@image1` and `@audio1` once in `[CHARACTERS]`, and pairs explicit `PLUM-ANORAK` descriptions on **#10** and **#12**. Both unedited first-pass clips appear side by side in @med-r9-card.
+Compared to $R_8$, the prompt in @fig-r9-prompt changes how key instructions are written: it keeps `[AESTHETIC] Audio:` strictly sensory (no shot numbers or lip-sync direction), declares `@image1` and `@audio1` strictly once in `[CHARACTERS]`, gives all three outfits non-overlapping silhouettes and hues (restating `PLUM-ANORAK` alongside its core color and shape cues on **#10** and **#12**), names `Subject's` hands on self-contained inserts without unshown mechanics, keeps the spoken shot hands-free, and holds one uniform overcast light across all $12$ cuts. Both unedited first-pass clips appear side by side in @med-r9-card.
 
 ::: {.study-outset .ye-run-figure}
 ::: {#med-r9-card}
