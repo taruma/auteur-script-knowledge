@@ -1,0 +1,56 @@
+{
+  "id": "R1",
+  "level": "L0",
+  "levelLabel": "Brief-Only",
+  "title": "Coastal Brazil",
+  "variant": "Variant B",
+  "aspect": "16:9",
+  "duration": 10.04,
+  "res": "854×480 · 24 fps · 1.30 Mbps review copy",
+  "date": "2026-12-23",
+  "generatorMeta": "TBD (original archive: 5.33 Mbps, SSIM 0.9802 vs. review copy)",
+  "portrait": {
+    "name": "Fiona",
+    "src": "assets/you-everywhere/input-fiona.jpg",
+    "note": "Watermarked web display copy; clean unwatermarked file sent to generator."
+  },
+  "video": "https://media.taruma.my.id/tests/you-everywhere/R1_B_FIONA%20-%20compressed.mp4",
+  "scrubber": "assets/you-everywhere/r1-scrubber.jpg",
+  "strip": "assets/you-everywhere/r1-strip-2fps.jpg",
+  "cutMethod": "PySceneDetect 0.7.1 detected 8 integer-second cuts (1, 2, 4, 5, 6, 7, 8, 9s); the 2 fps strip & manual check caught the same-palette #3→#4 cut at 3s.",
+  "rhythm": "10 × 1s even · 5× Wide → Tight",
+  "audio": "Upbeat acoustic instrumental + ambient/footsteps · No dialogue",
+  "shots": [
+    { "n": 1, "pair": 1, "start": 0.0, "end": 1.0, "loc": "Beach boardwalk", "size": "WS", "motion": "Low pull-back", "outfit": "White linen sundress, tan sandals", "note": "Clean silhouette", "flag": null },
+    { "n": 2, "pair": 1, "start": 1.0, "end": 2.0, "loc": "Boardwalk railing", "size": "MCU", "motion": "Side track", "outfit": "Same white sundress", "note": "Crisp right profile", "flag": null },
+    { "n": 3, "pair": 2, "start": 2.0, "end": 3.0, "loc": "Painted steps", "size": "MW", "motion": "Side track up", "outfit": "Coral tank + white skirt", "note": "Head briefly outside top edge at entry; back in frame by 2.8s (ambiguous: framing choice vs. crop)", "flag": "note" },
+    { "n": 4, "pair": 2, "start": 3.0, "end": 4.0, "loc": "Painted steps", "size": "CU/OTS", "motion": "Rear follow", "outfit": "Same coral tank", "note": "Strong 3/4 likeness; opposite stair diagonal vs. #3", "flag": "note" },
+    { "n": 5, "pair": 3, "start": 4.0, "end": 5.0, "loc": "Glasshouse", "size": "EWS", "motion": "Glide past fronds", "outfit": "Sage linen jumpsuit", "note": "Strong emerald palette", "flag": null },
+    { "n": 6, "pair": 3, "start": 5.0, "end": 6.0, "loc": "Glasshouse", "size": "MCU/CU", "motion": "Subtle arc", "outfit": "Same sage jumpsuit", "note": "Strongest likeness shot", "flag": "good" },
+    { "n": 7, "pair": 4, "start": 6.0, "end": 7.0, "loc": "Elevated overlook", "size": "WS", "motion": "Nearly static", "outfit": "Butter-yellow blouse + terracotta skirt", "note": "Feels static instead of handheld; dry hills with no clear coastal-Brazil cues", "flag": "warn" },
+    { "n": 8, "pair": 4, "start": 7.0, "end": 8.0, "loc": "Elevated overlook", "size": "MS rear", "motion": "Rear follow", "outfit": "Same yellow blouse + terracotta skirt", "note": "Wardrobe continuous across cut", "flag": null },
+    { "n": 9, "pair": 5, "start": 8.0, "end": 9.0, "loc": "Sunset cliffs", "size": "WS", "motion": "Minimal drift", "outfit": "Pale sky-blue sundress", "note": "Golden-hour arc lands cleanly", "flag": null },
+    { "n": 10, "pair": 5, "start": 9.0, "end": 10.04, "loc": "Sunset cliffs", "size": "MCU/CU", "motion": "Profile float", "outfit": "Same sky-blue sundress", "note": "Strong left-profile likeness", "flag": "good" }
+  ],
+  "audit": [
+    { "tag": "Realized", "cue": "5 locations in order", "text": "Boardwalk → painted stairs → glasshouse → overlook → sunset cliffs appear in exact written sequence." },
+    { "tag": "Realized", "cue": "10 shots & likeness", "text": "Ten distinct cuts land cleanly; brown bob, straight bangs, and facial structure hold closely (#2, #4, #6, #10)." },
+    { "tag": "Realized", "cue": "Wardrobe replacement", "text": "Five distinct warm-weather outfits; zero oatmeal cable-knit cardigan bleed. No text or watermarks." },
+    { "tag": "Realized", "cue": "Audio (human-verified)", "text": "Upbeat instrumental acoustic music across cuts with zero dialogue or voiceover." },
+    { "tag": "Drifted / Leaked", "cue": "Editorial rhythm & variety", "text": "Collapsed into an exact 1s metronome and five identical Wide → Tight (or rear follow) pairs." },
+    { "tag": "Drifted / Leaked", "cue": "Handheld feel", "text": "#7 reads nearly static despite the requested handheld cinema style." },
+    { "tag": "Drifted / Leaked", "cue": "Regional distinctiveness", "text": "Stairs use solid primary paint and the overlook reads generic with dry ridges; hard to recognize as uniquely coastal Brazil." },
+    { "tag": "Omitted", "cue": "Cutaways / holds", "text": "Zero inserts, macro details, empty scenery B-roll, or breathing holds; subject occupies 10/10 shots." },
+    { "tag": "Improvised (Helpful)", "cue": "Ambient & footstep foley", "text": "Added subtle natural ambience and footsteps beneath the score, reinforcing walking shots." },
+    { "tag": "Ambiguous", "cue": "Entry framing (#3)", "text": "Head exits the top frame briefly before returning by 2.8s — could be a step-focused angle or an incidental crop." },
+    { "tag": "Ambiguous", "cue": "Film grain", "text": "Barely present even in the original generation — soft look comes from the generator, not compression." }
+  ],
+  "prompts": [
+    {
+      "key": "B",
+      "label": "Coastal Brazil",
+      "selected": true,
+      "text": "Create a breezy 10-second travel montage featuring the person in @image1 spending a day in coastal Brazil — wandering a sun-bleached beach boardwalk, climbing painted hillside steps, walking through a lush tropical botanical glasshouse, crossing an open elevated overlook, and watching the ocean from rocky cliffs at sunset. Show 10 distinct shots with varied camera angles, distances, and movement, changing her outfit naturally to suit the warm tropical heat while keeping her face and hair consistent. Shoot it in a vivid handheld cinema style with bright natural daylight, rich emerald and salt-washed color, subtle film grain, and a continuous upbeat instrumental acoustic score with no dialogue or voiceover. No on-screen text, subtitles, or watermarks."
+    }
+  ]
+}

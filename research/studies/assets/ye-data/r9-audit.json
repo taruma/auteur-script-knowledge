@@ -1,0 +1,949 @@
+{
+  "id": "R9",
+  "tempo": {
+    "baseline": 0.833,
+    "lockedBand": 0.0417,
+    "labels": [
+      "Insrt",
+      "Rush",
+      "SFX1",
+      "Arch",
+      "Lift",
+      "Line1",
+      "OS2",
+      "SFX2",
+      "Rear",
+      "Door",
+      "SFX3",
+      "Exit"
+    ],
+    "sfxShots": [
+      3,
+      8,
+      11
+    ],
+    "dialoguePair": [
+      6,
+      7
+    ],
+    "r9a": {
+      "label": "R9a · Samira",
+      "durs": [
+        0.583,
+        0.75,
+        0.5,
+        0.792,
+        0.917,
+        2.291,
+        1.667,
+        0.458,
+        0.584,
+        0.458,
+        0.375,
+        0.667
+      ],
+      "frames": [
+        14,
+        18,
+        12,
+        19,
+        22,
+        55,
+        40,
+        11,
+        14,
+        11,
+        9,
+        16
+      ]
+    },
+    "r9b": {
+      "label": "R9b · John",
+      "durs": [
+        0.583,
+        0.834,
+        0.541,
+        0.875,
+        0.917,
+        1.25,
+        1.167,
+        0.5,
+        0.666,
+        0.709,
+        0.583,
+        1.417
+      ],
+      "frames": [
+        14,
+        20,
+        13,
+        21,
+        22,
+        30,
+        28,
+        12,
+        16,
+        17,
+        14,
+        34
+      ]
+    },
+    "triadC": [
+      {
+        "id": "R7a",
+        "meta": "6 shots · Pacing: on",
+        "range": "1.46–1.54s (±1f)"
+      },
+      {
+        "id": "R7b",
+        "meta": "9 shots · Pacing: on",
+        "range": "0.83–0.92s (±1f)"
+      },
+      {
+        "id": "R8",
+        "meta": "10 shots · no Pacing:",
+        "range": "0.63–1.21s (11f spread/clip)"
+      },
+      {
+        "id": "R9",
+        "meta": "12 shots · no Pacing:",
+        "range": "0.38–1.42s (9–34f, 0 dropped)"
+      }
+    ]
+  },
+  "bridge": {
+    "r9a": {
+      "label": "R9a · Samira",
+      "refHz": 161.6,
+      "pauseSec": 0.6,
+      "pauseWindow": "5.80–6.39s",
+      "cutT": 5.833,
+      "line1": {
+        "t": "4.70–5.79s",
+        "hz": 207.8,
+        "edgeHz": 250.0,
+        "words": "If the road closes tonight,"
+      },
+      "line2": {
+        "t": "6.40–7.35s",
+        "hz": 161.6,
+        "edgeHz": 181.8,
+        "words": "we carry them ourselves."
+      },
+      "note": "~1.1s effort breath precedes #6 speech; #7 F0 lands dead-on her voice.mp3 median (161.6 Hz).",
+      "frames": [
+        {
+          "n": 5,
+          "tag": "Lift · closed",
+          "img": "assets/you-everywhere/r9a-s5-crate.jpg",
+          "state": "pre"
+        },
+        {
+          "n": 6,
+          "tag": "On-cam · 2.29s",
+          "img": "assets/you-everywhere/r9a-s6-line.jpg",
+          "state": "talk"
+        },
+        {
+          "n": 7,
+          "tag": "O.S. hands · 1.67s",
+          "img": "assets/you-everywhere/r9a-s7-tag.jpg",
+          "state": "os"
+        },
+        {
+          "n": 8,
+          "tag": "SFX 2 · 0.46s",
+          "img": "assets/you-everywhere/r9a-s8-clasp.jpg",
+          "state": "sfx"
+        }
+      ]
+    },
+    "r9b": {
+      "label": "R9b · John",
+      "refHz": 124.0,
+      "pauseSec": 0.5,
+      "pauseWindow": "4.90–5.39s",
+      "cutT": 5.0,
+      "line1": {
+        "t": "4.00–4.89s",
+        "hz": 131.1,
+        "edgeHz": 146.8,
+        "words": "If the road closes tonight,"
+      },
+      "line2": {
+        "t": "5.40–6.17s",
+        "hz": 100.6,
+        "edgeHz": 111.1,
+        "words": "we carry them ourselves."
+      },
+      "note": "Unrequested foreground shoulder enters right edge of #6; tight rising→falling pitch curve across cut.",
+      "frames": [
+        {
+          "n": 5,
+          "tag": "Lift · closed",
+          "img": "assets/you-everywhere/r9b-s5-crate.jpg",
+          "state": "pre"
+        },
+        {
+          "n": 6,
+          "tag": "On-cam · 1.25s",
+          "img": "assets/you-everywhere/r9b-s6-line.jpg",
+          "state": "talk"
+        },
+        {
+          "n": 7,
+          "tag": "O.S. hands · 1.17s",
+          "img": "assets/you-everywhere/r9b-s7-tag.jpg",
+          "state": "os"
+        },
+        {
+          "n": 8,
+          "tag": "SFX 2 · 0.50s",
+          "img": "assets/you-everywhere/r9b-s8-clasp.jpg",
+          "state": "sfx"
+        }
+      ]
+    }
+  },
+  "foley": [
+    {
+      "id": "sfx1",
+      "shot": 3,
+      "cue": "Double-latch clack",
+      "ask": "clamping shut two heavy aluminum latches",
+      "status": "On cue",
+      "a": {
+        "img": "assets/you-everywhere/r9a-s3-latch.jpg",
+        "dur": "0.50s (12f)",
+        "peak": "1.60s · −20.5 dB",
+        "note": "Two latches pressed; left wire bail loose at end."
+      },
+      "b": {
+        "img": "assets/you-everywhere/r9b-s3-latch.jpg",
+        "dur": "0.54s (13f)",
+        "peak": "1.75s · −19.2 dB",
+        "note": "Twin chrome draw latches engaged cleanly."
+      }
+    },
+    {
+      "id": "sfx2",
+      "shot": 8,
+      "cue": "Steel clasp snap",
+      "ask": "slamming down a heavy steel supply-box lid clasp",
+      "status": "On cue",
+      "a": {
+        "img": "assets/you-everywhere/r9a-s8-clasp.jpg",
+        "dur": "0.46s (11f)",
+        "peak": "7.75s · −17.3 dB",
+        "note": "Single centered silver latch snaps shut cleanly."
+      },
+      "b": {
+        "img": "assets/you-everywhere/r9b-s8-clasp.jpg",
+        "dur": "0.50s (12f)",
+        "peak": "6.45s · −14.1 dB",
+        "note": "Riveted flight-case lid slams (differs from #3 case)."
+      }
+    },
+    {
+      "id": "sfx3",
+      "shot": 11,
+      "cue": "Breaker clunk-click",
+      "ask": "pulling down a matte-black steel breaker lever",
+      "status": "On cue",
+      "a": {
+        "img": "assets/you-everywhere/r9a-s11-breaker.jpg",
+        "dur": "0.38s (9f)",
+        "peak": "9.20s · −16.6 dB",
+        "note": "Shortest cut in study; crisp click, subtle lever motion."
+      },
+      "b": {
+        "img": "assets/you-everywhere/r9b-s11-breaker.jpg",
+        "dur": "0.58s (14f)",
+        "peak": "8.35s · −15.1 dB",
+        "note": "Center black toggle flipped cleanly downward."
+      }
+    }
+  ],
+  "castStage": {
+    "excluded": [
+      {
+        "who": "Samira",
+        "label": "Olive-green knit",
+        "hex": "#3c3724"
+      },
+      {
+        "who": "John",
+        "label": "Deep navy tee",
+        "hex": "#162136"
+      }
+    ],
+    "shots": [
+      {
+        "n": 1,
+        "role": "Insrt",
+        "loc": "Triage desk",
+        "aImg": "assets/you-everywhere/r9a-s1-tray.jpg",
+        "bImg": "assets/you-everywhere/r9b-s1-tray.jpg",
+        "aTag": "Clean",
+        "bTag": "Dark tee",
+        "aNote": "Tray slam (-14.7 dB); chalk-white + grey cuffs.",
+        "bNote": "Tray slam (-11.4 dB); inner shirt reads black vs. #2 slate scrubs."
+      },
+      {
+        "n": 2,
+        "role": "Rush",
+        "loc": "Tent entry",
+        "aImg": "assets/you-everywhere/r9a-s2-tent.jpg",
+        "bImg": "assets/you-everywhere/r9b-s2-tent.jpg",
+        "aTag": "Clean",
+        "bTag": "Clean",
+        "aNote": "Strides through tent flaps, lips sealed; stethoscope visible.",
+        "bNote": "Parts tent curtains on duckboards, lips sealed; crisp identity."
+      },
+      {
+        "n": 3,
+        "role": "SFX1",
+        "loc": "Metal case",
+        "aImg": "assets/you-everywhere/r9a-s3-latch.jpg",
+        "bImg": "assets/you-everywhere/r9b-s3-latch.jpg",
+        "aTag": "Bail loose",
+        "bTag": "Clean",
+        "aNote": "Twin latches pressed (-20.5 dB); left wire bail hangs loose.",
+        "bNote": "Symmetric twin chrome draw latches engaged (-19.2 dB)."
+      },
+      {
+        "n": 4,
+        "role": "Arch",
+        "loc": "Bridge arch",
+        "aImg": "assets/you-everywhere/r9a-s4-arch.jpg",
+        "bImg": "assets/you-everywhere/r9b-s4-arch.jpg",
+        "aTag": "Clean",
+        "bTag": "Clean",
+        "aNote": "Brow wipe beneath concrete arch, lips sealed.",
+        "bNote": "Brow wipe with right forearm, glances left, lips sealed."
+      },
+      {
+        "n": 5,
+        "role": "Lift",
+        "loc": "Wet steps",
+        "aImg": "assets/you-everywhere/r9a-s5-crate.jpg",
+        "bImg": "assets/you-everywhere/r9b-s5-crate.jpg",
+        "aTag": "Grunt",
+        "bTag": "Soft bag",
+        "aNote": "Clean AMBER-VEST swap; soft exertion grunt lifting crate.",
+        "bNote": "Clean AMBER-VEST swap; grey crate softens like a duffel."
+      },
+      {
+        "n": 6,
+        "role": "Line1",
+        "loc": "Tent door",
+        "aImg": "assets/you-everywhere/r9a-s6-line.jpg",
+        "bImg": "assets/you-everywhere/r9b-s6-line.jpg",
+        "aTag": "2.29s · breath",
+        "bTag": "1.25s · OTS",
+        "aNote": "55f: ~1.1s breath then Part 1 (F0 207.8 Hz, rising).",
+        "bNote": "30f: unrequested right OTS shoulder; Part 1 (F0 131.1 Hz, rising)."
+      },
+      {
+        "n": 7,
+        "role": "OS2",
+        "loc": "Stretcher",
+        "aImg": "assets/you-everywhere/r9a-s7-tag.jpg",
+        "bImg": "assets/you-everywhere/r9b-s7-tag.jpg",
+        "aTag": "1.67s · morph",
+        "bTag": "1.17s · print",
+        "aNote": "40f: clip morphs + pseudo-text; O.S. Part 2 (161.6 Hz exact ref).",
+        "bNote": "28f: garbled tag print; O.S. Part 2 (F0 100.6 Hz)."
+      },
+      {
+        "n": 8,
+        "role": "SFX2",
+        "loc": "Crate clasp",
+        "aImg": "assets/you-everywhere/r9a-s8-clasp.jpg",
+        "bImg": "assets/you-everywhere/r9b-s8-clasp.jpg",
+        "aTag": "Clean",
+        "bTag": "Case diff",
+        "aNote": "Single centered latch snaps (-17.3 dB); grey knit sleeves.",
+        "bNote": "Riveted flight-case lid slams (-14.1 dB; differs from #3 case)."
+      },
+      {
+        "n": 9,
+        "role": "Rear",
+        "loc": "Tent alley",
+        "aImg": "assets/you-everywhere/r9a-s9-rear.jpg",
+        "bImg": "assets/you-everywhere/r9b-s9-rear.jpg",
+        "aTag": "Hood down",
+        "bTag": "Hood up",
+        "aNote": "Clean PLUM-ANORAK rear corridor swap (hood down).",
+        "bNote": "Clean PLUM-ANORAK rear jog swap (hood up)."
+      },
+      {
+        "n": 10,
+        "role": "Door",
+        "loc": "Shelter door",
+        "aImg": "assets/you-everywhere/r9a-s10-door.jpg",
+        "bImg": "assets/you-everywhere/r9b-s10-door.jpg",
+        "aTag": "HELD!",
+        "bTag": "Hood down",
+        "aNote": "Zero reversion; holds open grey panel door, lips sealed.",
+        "bNote": "Zero reversion; hood snaps UP → DOWN on cut, lips sealed."
+      },
+      {
+        "n": 11,
+        "role": "SFX3",
+        "loc": "Breaker box",
+        "aImg": "assets/you-everywhere/r9a-s11-breaker.jpg",
+        "bImg": "assets/you-everywhere/r9b-s11-breaker.jpg",
+        "aTag": "9f · click",
+        "bTag": "Clean",
+        "aNote": "0.38s (9f) shortest cut in study; crisp click (-16.6 dB).",
+        "bNote": "Flips center black toggle downward cleanly (-15.1 dB)."
+      },
+      {
+        "n": 12,
+        "role": "Exit",
+        "loc": "Bay ramp",
+        "aImg": "assets/you-everywhere/r9a-s12-exit.jpg",
+        "bImg": "assets/you-everywhere/r9b-s12-exit.jpg",
+        "aTag": "Door ajar",
+        "bTag": "1.42s",
+        "aNote": "Panel door left ajar; sharp exit glance left, lips sealed.",
+        "bNote": "Longest shot (34f); energetic exit glance back, lips sealed."
+      }
+    ],
+    "palettes": {
+      "r9a": [
+        {
+          "shot": 1,
+          "thumb": "assets/you-everywhere/r9a-t1.jpg",
+          "swatches": [
+            {
+              "hex": "#5e646a",
+              "pct": 0.296
+            },
+            {
+              "hex": "#3a3c3c",
+              "pct": 0.263
+            },
+            {
+              "hex": "#191b1d",
+              "pct": 0.238
+            },
+            {
+              "hex": "#93a2b1",
+              "pct": 0.203
+            }
+          ]
+        },
+        {
+          "shot": 2,
+          "thumb": "assets/you-everywhere/r9a-t2.jpg",
+          "swatches": [
+            {
+              "hex": "#0a100d",
+              "pct": 0.336
+            },
+            {
+              "hex": "#151c1e",
+              "pct": 0.265
+            },
+            {
+              "hex": "#050a07",
+              "pct": 0.219
+            },
+            {
+              "hex": "#606970",
+              "pct": 0.18
+            }
+          ]
+        },
+        {
+          "shot": 3,
+          "thumb": "assets/you-everywhere/r9a-t3.jpg",
+          "swatches": [
+            {
+              "hex": "#50555b",
+              "pct": 0.313
+            },
+            {
+              "hex": "#3b3639",
+              "pct": 0.261
+            },
+            {
+              "hex": "#161417",
+              "pct": 0.229
+            },
+            {
+              "hex": "#7d8f9e",
+              "pct": 0.197
+            }
+          ]
+        },
+        {
+          "shot": 4,
+          "thumb": "assets/you-everywhere/r9a-t4.jpg",
+          "swatches": [
+            {
+              "hex": "#51595b",
+              "pct": 0.292
+            },
+            {
+              "hex": "#171c1f",
+              "pct": 0.258
+            },
+            {
+              "hex": "#333a3d",
+              "pct": 0.242
+            },
+            {
+              "hex": "#8698a9",
+              "pct": 0.208
+            }
+          ]
+        },
+        {
+          "shot": 5,
+          "thumb": "assets/you-everywhere/r9a-t5.jpg",
+          "swatches": [
+            {
+              "hex": "#404a4a",
+              "pct": 0.345
+            },
+            {
+              "hex": "#111616",
+              "pct": 0.255
+            },
+            {
+              "hex": "#2d302d",
+              "pct": 0.231
+            },
+            {
+              "hex": "#808b8f",
+              "pct": 0.169
+            }
+          ]
+        },
+        {
+          "shot": 6,
+          "thumb": "assets/you-everywhere/r9a-t6.jpg",
+          "swatches": [
+            {
+              "hex": "#454743",
+              "pct": 0.311
+            },
+            {
+              "hex": "#0a0e0f",
+              "pct": 0.251
+            },
+            {
+              "hex": "#262725",
+              "pct": 0.246
+            },
+            {
+              "hex": "#9eaab1",
+              "pct": 0.191
+            }
+          ]
+        },
+        {
+          "shot": 7,
+          "thumb": "assets/you-everywhere/r9a-t7.jpg",
+          "swatches": [
+            {
+              "hex": "#404847",
+              "pct": 0.278
+            },
+            {
+              "hex": "#313132",
+              "pct": 0.249
+            },
+            {
+              "hex": "#0e1a1f",
+              "pct": 0.239
+            },
+            {
+              "hex": "#64696b",
+              "pct": 0.233
+            }
+          ]
+        },
+        {
+          "shot": 8,
+          "thumb": "assets/you-everywhere/r9a-t8.jpg",
+          "swatches": [
+            {
+              "hex": "#4b545a",
+              "pct": 0.345
+            },
+            {
+              "hex": "#141619",
+              "pct": 0.248
+            },
+            {
+              "hex": "#3a3a3e",
+              "pct": 0.22
+            },
+            {
+              "hex": "#7b8791",
+              "pct": 0.188
+            }
+          ]
+        },
+        {
+          "shot": 9,
+          "thumb": "assets/you-everywhere/r9a-t9.jpg",
+          "swatches": [
+            {
+              "hex": "#3a4446",
+              "pct": 0.294
+            },
+            {
+              "hex": "#1c2325",
+              "pct": 0.263
+            },
+            {
+              "hex": "#1c0f1c",
+              "pct": 0.254
+            },
+            {
+              "hex": "#717f85",
+              "pct": 0.189
+            }
+          ]
+        },
+        {
+          "shot": 10,
+          "thumb": "assets/you-everywhere/r9a-t10.jpg",
+          "swatches": [
+            {
+              "hex": "#3c4d50",
+              "pct": 0.406
+            },
+            {
+              "hex": "#120d16",
+              "pct": 0.274
+            },
+            {
+              "hex": "#263034",
+              "pct": 0.174
+            },
+            {
+              "hex": "#75878d",
+              "pct": 0.146
+            }
+          ]
+        },
+        {
+          "shot": 11,
+          "thumb": "assets/you-everywhere/r9a-t11.jpg",
+          "swatches": [
+            {
+              "hex": "#282b2c",
+              "pct": 0.278
+            },
+            {
+              "hex": "#637174",
+              "pct": 0.268
+            },
+            {
+              "hex": "#100d14",
+              "pct": 0.248
+            },
+            {
+              "hex": "#434b4a",
+              "pct": 0.207
+            }
+          ]
+        },
+        {
+          "shot": 12,
+          "thumb": "assets/you-everywhere/r9a-t12.jpg",
+          "swatches": [
+            {
+              "hex": "#131318",
+              "pct": 0.283
+            },
+            {
+              "hex": "#4a5355",
+              "pct": 0.28
+            },
+            {
+              "hex": "#90a0aa",
+              "pct": 0.233
+            },
+            {
+              "hex": "#22292b",
+              "pct": 0.204
+            }
+          ]
+        }
+      ],
+      "r9b": [
+        {
+          "shot": 1,
+          "thumb": "assets/you-everywhere/r9b-t1.jpg",
+          "swatches": [
+            {
+              "hex": "#676d73",
+              "pct": 0.264
+            },
+            {
+              "hex": "#47413e",
+              "pct": 0.255
+            },
+            {
+              "hex": "#151a1b",
+              "pct": 0.253
+            },
+            {
+              "hex": "#8fabb8",
+              "pct": 0.228
+            }
+          ]
+        },
+        {
+          "shot": 2,
+          "thumb": "assets/you-everywhere/r9b-t2.jpg",
+          "swatches": [
+            {
+              "hex": "#19272d",
+              "pct": 0.302
+            },
+            {
+              "hex": "#101b1d",
+              "pct": 0.285
+            },
+            {
+              "hex": "#070d0d",
+              "pct": 0.234
+            },
+            {
+              "hex": "#556474",
+              "pct": 0.178
+            }
+          ]
+        },
+        {
+          "shot": 3,
+          "thumb": "assets/you-everywhere/r9b-t3.jpg",
+          "swatches": [
+            {
+              "hex": "#354149",
+              "pct": 0.287
+            },
+            {
+              "hex": "#5a5c65",
+              "pct": 0.282
+            },
+            {
+              "hex": "#171c21",
+              "pct": 0.226
+            },
+            {
+              "hex": "#7f8e9f",
+              "pct": 0.205
+            }
+          ]
+        },
+        {
+          "shot": 4,
+          "thumb": "assets/you-everywhere/r9b-t4.jpg",
+          "swatches": [
+            {
+              "hex": "#353f43",
+              "pct": 0.269
+            },
+            {
+              "hex": "#525e62",
+              "pct": 0.268
+            },
+            {
+              "hex": "#1e2629",
+              "pct": 0.24
+            },
+            {
+              "hex": "#869eb3",
+              "pct": 0.223
+            }
+          ]
+        },
+        {
+          "shot": 5,
+          "thumb": "assets/you-everywhere/r9b-t5.jpg",
+          "swatches": [
+            {
+              "hex": "#495150",
+              "pct": 0.281
+            },
+            {
+              "hex": "#2b302f",
+              "pct": 0.264
+            },
+            {
+              "hex": "#101c1e",
+              "pct": 0.242
+            },
+            {
+              "hex": "#829198",
+              "pct": 0.213
+            }
+          ]
+        },
+        {
+          "shot": 6,
+          "thumb": "assets/you-everywhere/r9b-t6.jpg",
+          "swatches": [
+            {
+              "hex": "#161b1a",
+              "pct": 0.295
+            },
+            {
+              "hex": "#2a2c2a",
+              "pct": 0.266
+            },
+            {
+              "hex": "#071011",
+              "pct": 0.229
+            },
+            {
+              "hex": "#635a4f",
+              "pct": 0.21
+            }
+          ]
+        },
+        {
+          "shot": 7,
+          "thumb": "assets/you-everywhere/r9b-t7.jpg",
+          "swatches": [
+            {
+              "hex": "#4e595b",
+              "pct": 0.348
+            },
+            {
+              "hex": "#171c1d",
+              "pct": 0.259
+            },
+            {
+              "hex": "#33393a",
+              "pct": 0.215
+            },
+            {
+              "hex": "#727b81",
+              "pct": 0.178
+            }
+          ]
+        },
+        {
+          "shot": 8,
+          "thumb": "assets/you-everywhere/r9b-t8.jpg",
+          "swatches": [
+            {
+              "hex": "#50626d",
+              "pct": 0.311
+            },
+            {
+              "hex": "#3b4951",
+              "pct": 0.29
+            },
+            {
+              "hex": "#182227",
+              "pct": 0.201
+            },
+            {
+              "hex": "#7a8994",
+              "pct": 0.198
+            }
+          ]
+        },
+        {
+          "shot": 9,
+          "thumb": "assets/you-everywhere/r9b-t9.jpg",
+          "swatches": [
+            {
+              "hex": "#3a4950",
+              "pct": 0.286
+            },
+            {
+              "hex": "#24262d",
+              "pct": 0.283
+            },
+            {
+              "hex": "#1c0e1b",
+              "pct": 0.237
+            },
+            {
+              "hex": "#879da8",
+              "pct": 0.194
+            }
+          ]
+        },
+        {
+          "shot": 10,
+          "thumb": "assets/you-everywhere/r9b-t10.jpg",
+          "swatches": [
+            {
+              "hex": "#47606c",
+              "pct": 0.356
+            },
+            {
+              "hex": "#160e19",
+              "pct": 0.272
+            },
+            {
+              "hex": "#2d3c43",
+              "pct": 0.211
+            },
+            {
+              "hex": "#7f98a3",
+              "pct": 0.161
+            }
+          ]
+        },
+        {
+          "shot": 11,
+          "thumb": "assets/you-everywhere/r9b-t11.jpg",
+          "swatches": [
+            {
+              "hex": "#292f31",
+              "pct": 0.281
+            },
+            {
+              "hex": "#5e7680",
+              "pct": 0.247
+            },
+            {
+              "hex": "#3e4f53",
+              "pct": 0.241
+            },
+            {
+              "hex": "#110c15",
+              "pct": 0.231
+            }
+          ]
+        },
+        {
+          "shot": 12,
+          "thumb": "assets/you-everywhere/r9b-t12.jpg",
+          "swatches": [
+            {
+              "hex": "#5f717a",
+              "pct": 0.264
+            },
+            {
+              "hex": "#1c1922",
+              "pct": 0.256
+            },
+            {
+              "hex": "#98b3c1",
+              "pct": 0.244
+            },
+            {
+              "hex": "#3c494e",
+              "pct": 0.236
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

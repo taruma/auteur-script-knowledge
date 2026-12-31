@@ -1,0 +1,93 @@
+{
+  "id": "R3a",
+  "level": "L2",
+  "levelLabel": "Abstract Shot-Template + Pool",
+  "title": "Alpine Lake (Var B)",
+  "variant": "Variant B",
+  "aspect": "16:9",
+  "duration": 10.04,
+  "res": "854×480 · 24 fps · 1.44 Mbps review copy",
+  "date": "2026-12-23",
+  "generatorMeta": "TBD (original archive: 6.09 Mbps, SSIM 0.9768 / 16.34 dB vs. review copy; audio -27.3 dB mean / -6.7 dB max, 0 silences)",
+  "portrait": {
+    "name": "Rosa",
+    "src": "assets/you-everywhere/input-rosa.jpg",
+    "note": "Watermarked web display copy; clean unwatermarked file sent to generator."
+  },
+  "video": "https://media.taruma.my.id/tests/you-everywhere/R3_B_ROSA%20-%20compressed.mp4",
+  "scrubber": "assets/you-everywhere/r3b-scrubber.jpg",
+  "strip": "assets/you-everywhere/r3b-strip-2fps.jpg",
+  "cutMethod": "PySceneDetect 0.7.1 detect-content (7 cuts / 8 shots; exact 24 fps match with ffmpeg scene >= 0.20 [0.21–0.46], 7/7 cut I-frames, and MAD spikes 31.1–65.0; non-cut GOP I-frame at f157/6.54s excluded by visual check & MAD 17.6; verified against 2 fps strip).",
+  "rhythm": "1.42s → 6 quick (0.79–1.33s) → 2.04s · 0% navy bleed",
+  "audio": "Uplifting acoustic piano & plucked strings, stream & wind foley · Human-verified: zero dialogue, audible laughter at ~7.00s (#7).",
+  "prompts": [
+    {
+      "key": "B",
+      "label": "Alpine Wildflower & Glacial Lake",
+      "selected": true,
+      "text": "[INTENT]\nCreate a 10-second radiant outdoor montage following Subject exploring turquoise glacial lakes, snow-dusted peaks, and sunlit alpine meadows — overflowing with wonder and carefree happiness. Maintain consistent framing throughout, with no on-screen text, subtitles, or watermarks.\n\n[CHARACTERS]\n@image1 as Subject: Preserve exact face, hair, age, and natural build only. Do not reuse any shirt, neckline, collar, jacket, or clothing layer from the reference image — dress Subject in a completely different outfit from the wardrobe pool below for each visible appearance, with no repeated garments or inner layers. Keep Subject's face clearly readable in key close-ups rather than hiding every frame in silhouette.\n\n[EMOTION]\nfresh curiosity -> crisp exhilaration -> sparkling wonder -> carefree laughter -> bright peaceful bliss\n\n[AESTHETIC]\nMood: Bright, exhilarating, carefree alpine joy\nColor & Light: Electric turquoise meltwater, sunlit emerald meadows, crisp white snow ridges, clear cerulean sky, and vibrant bursts of wildflowers\nOptics & Texture: Clean crisp daylight digital cinema, sparkling lens clarity, rich natural saturation, energetic sweeping motion balanced by calm breathing frames\nFraming: Towering vertical peak backdrops, sweeping horizontal lake reflections, playful foreground petals, and luminous open-air close-ups\nShot Count: 8 shots\nPacing: Deliberately asymmetrical — open with a calm crystalline lakeside hold, lift into brisk joyous motion across trails and water, then exhale onto an open mountain horizon\nAudio: Clear rushing glacial stream, faint wooden pier creak, brisk grass footsteps, light breeze, and bright uplifting piano with soaring plucked strings; zero dialogue, sighs, gasps, or voiceover\nOptional V.O.: None\n\n[LOCATION POOL]\n- Weathered timber pier jutting across mirror-still turquoise glacial water\n- High sunlit meadow carpeted in yellow and purple alpine wildflowers\n- Winding gravel ridge trail opening onto jagged snow-dusted peaks\n- Clear rocky lakeshore where bright shallow ripples catch morning sun\n- Open wooden footbridge suspended above a sparkling rushing mountain brook\n\n[WARDROBE POOL]\n- Coral-pink lightweight zip shell over a bright white ribbed tank\n- Butter-yellow soft knit cardigan worn solo with light-wash relaxed denim\n- Warm olive cropped canvas vest layered over a crisp striped linen shirt\n- Soft lilac overshirt knotted lightly at the waist over cream cotton shorts\n\n[EXECUTION]\nBuild 8 distinct shots across 10 seconds following the emotion chain, aesthetic, and asymmetrical pacing above. Pull unique settings from the location pool and completely fresh outfits from the wardrobe pool so no two appearances repeat the same look, and avoid repeating the exact same wide-to-tight formula at consecutive locations:\n- Establish: Crisp sunlit atmospheric frame unveiling the turquoise glacial world before showing Subject up close.\n- Enter: Distant or rear wide view placing Subject small on a pier, meadow, or trail beneath towering snow peaks.\n- Tactile Insert: Tight close detail of fingertips skimming clear cold water, boots brushing wildflowers, or sunlit hair ribbon movement.\n- Observe: Readable three-quarter close-up of Subject squinting happily into bright alpine sun with wide-eyed delight, face unobstructed.\n- Framed Glimpse: Subject viewed through bright swaying grass, timber bridge posts, or shimmering water reflections with open sightlines.\n- Scale Shift: Sweeping high or wide view revealing vast turquoise water, mountain ridges, and airy sky space.\n- Joyful Turn: Mid-range lively moment of Subject laughing out loud or turning briskly into fresh mountain wind.\n- Close: Unhurried lingering shot releasing the sequence into shimmering lake stillness and radiant calm."
+    }
+  ],
+  "shots": [
+    { "n": 1, "start": 0.00, "end": 1.42, "pair": 1, "size": "WS", "loc": "Glacial lake", "motion": "Locked stillness", "outfit": "No subject (empty B-roll)", "note": "Calm lake & snow-peak opening vista; identical angle reused in #8", "flag": "good" },
+    { "n": 2, "start": 1.42, "end": 2.54, "pair": 1, "size": "WS", "loc": "Timber pier", "motion": "Subtle settle", "outfit": "Coral-pink zip shell + light-wash denim", "note": "Rear view hides white tank; borrows light-wash denim from Wardrobe #2", "flag": "note" },
+    { "n": 3, "start": 2.54, "end": 3.33, "pair": 2, "size": "Insert", "loc": "Rocky lakeshore", "motion": "Subtle track right", "outfit": "Coral-pink shell cuff", "note": "Clean fingertips skimming bright ripples; crisp water-ripple foley", "flag": "good" },
+    { "n": 4, "start": 3.33, "end": 4.54, "pair": 3, "size": "MCU", "loc": "Wildflower meadow", "motion": "Gentle float", "outfit": "Yellow cardigan + added yellow tank + denim", "note": "Strong likeness; yellow streak widens crown-like; not 'worn solo'", "flag": "warn" },
+    { "n": 5, "start": 4.54, "end": 5.50, "pair": 4, "size": "MS", "loc": "Wooden footbridge", "motion": "Lateral slide past post", "outfit": "Olive cropped vest + striped crewneck tee + light-wash denim", "note": "Clean timber-post glimpse; woven linen drifted to short-sleeve knit tee, denim returns at waist", "flag": "note" },
+    { "n": 6, "start": 5.50, "end": 6.67, "pair": 5, "size": "Aerial", "loc": "Gravel ridge trail", "motion": "Drone flyover", "outfit": "No subject (empty B-roll)", "note": "Kinetic ridge surge above turquoise lake", "flag": "good" },
+    { "n": 7, "start": 6.67, "end": 8.00, "pair": 5, "size": "MS", "loc": "Ridge overlook", "motion": "Kinetic track", "outfit": "Lilac knotted overshirt + cream tank & shorts", "note": "Hair starburst (~7.0s) & human-verified laughter (~7.00s) from prompt tension", "flag": "warn" },
+    { "n": 8, "start": 8.00, "end": 10.04, "pair": 1, "size": "WS", "loc": "Glacial lake", "motion": "Locked stillness", "outfit": "No subject (empty B-roll)", "note": "Exact bookend vista of #1; longest hold in clip (2.04s)", "flag": "good" }
+  ],
+  "audit": [
+    { "tag": "Realized", "cue": "8/8 roles & order", "text": "All 8 generic shot-role bullets fired in exact listed sequence with asymmetrical bookends (1.42s → 0.79s → 2.04s) and zero consecutive Wide → Tight pairs." },
+    { "tag": "Realized", "cue": "5/5 location pool", "text": "Every location in [LOCATION POOL] appeared on screen (pier, meadow, ridge trail, rocky shore, footbridge) with zero unscripted settings." },
+    { "tag": "Realized", "cue": "Zero navy reference bleed", "text": "Explicit inner-layer exclusion achieved 0% dark-navy crewneck t-shirt bleed across every shot." },
+    { "tag": "Realized", "cue": "Generalized identity & streak", "text": "Rosa's face, age, and unprompted yellow front hair streak held across all 3 visible-face shots (#4, #5, #7), surviving a rapid 180° spin." },
+    { "tag": "Realized", "cue": "Score & core foley", "text": "Bright piano + plucked strings, clear rushing stream (#5), and wind rush (#6); zero spoken dialogue or voiceover." },
+    { "tag": "Drifted / Leaked", "cue": "Audible laughter (~7.00s)", "text": "Human-verified bright female laughter in #7 — driven by prompt-internal tension ('laughing out loud' in [EXECUTION] vs. zero-vocal audio line)." },
+    { "tag": "Drifted / Leaked", "cue": "Cross-pool denim & yellow tank", "text": "#2 borrowed light-wash denim from Wardrobe #2; #4 added an unrequested matching yellow tank instead of wearing the cardigan 'solo'." },
+    { "tag": "Drifted / Leaked", "cue": "Hair-streak crown widening (#4)", "text": "Unprompted yellow front streak widened across the upper crown in bright sunlight, reading slightly headband-like at full scale." },
+    { "tag": "Drifted / Leaked", "cue": "Fabric shift & spin starburst", "text": "#5 striped woven linen rendered as a short-sleeve crewneck tee; #7 threw a brief radial hair-starburst frame around 7.00s." },
+    { "tag": "Omitted", "cue": "Hidden inner tank & minor foley", "text": "White ribbed tank under coral shell (#2–#3) stayed occluded by rear/cuff framing; pier creak and grass footsteps were not distinctly audible." },
+    { "tag": "Omitted", "cue": "Serene closing face", "text": "All 3 visible-face shots are open-mouth smiles/laughs; 'bright peaceful bliss' lives entirely on the empty #8 lake vista." },
+    { "tag": "Improvised (Helpful)", "cue": "Bookend vista & water foley", "text": "Identical glacial-lake framing loops #1 and #8 peacefully; crisp water-ripple foley grounds #3." }
+  ],
+  "timeline": {
+    "mediaLabel": "Media 3",
+    "formulaHTML": "<span><strong>Shots:</strong> 8 (ask: 8)</span><span><strong>Shape:</strong> 1.42s → 0.79s min → 2.04s exhale</span>",
+    "places": [
+      { "name": "Lake", "start": 0.00, "end": 1.42, "color": "var(--ye-p1)", "shotIndices": [0], "note": "Empty mirror-still glacial lake bookend (#1)." },
+      { "name": "Pier", "start": 1.42, "end": 2.54, "color": "var(--ye-p1)", "shotIndices": [1], "note": "Rear wide in coral shell + borrowed light-wash denim." },
+      { "name": "Shore", "start": 2.54, "end": 3.33, "color": "var(--ye-p2)", "shotIndices": [2], "note": "Snappy 0.79s fingertip water-ripple insert." },
+      { "name": "Meadow", "start": 3.33, "end": 4.54, "color": "var(--ye-p3)", "shotIndices": [3], "note": "Yellow cardigan + added yellow tank in wildflowers." },
+      { "name": "Bridge", "start": 4.54, "end": 5.50, "color": "var(--ye-p4)", "shotIndices": [4], "note": "Timber-post framed glimpse over rushing rapids." },
+      { "name": "Ridge trail", "start": 5.50, "end": 8.00, "color": "var(--ye-p5)", "shotIndices": [5, 6], "note": "Empty drone flyover (#6) into laughing ridge spin (#7)." },
+      { "name": "Lake", "start": 8.00, "end": 10.04, "color": "var(--ye-p1)", "shotIndices": [7], "note": "Identical closing vista (2.04s exhale)." }
+    ],
+    "brackets": [
+      { "label": "<strong>Open</strong>", "start": 0.00, "end": 1.42, "color": "var(--ye-p1)" },
+      { "label": "Insert", "start": 2.54, "end": 3.33, "color": "var(--ye-p2)" },
+      { "label": "No consecutive Wide→Tight", "start": 3.33, "end": 8.00, "color": "var(--ye-p5)" },
+      { "label": "<strong>Exhale · 2.04s</strong>", "start": 8.00, "end": 10.04, "color": "var(--ye-p1)" }
+    ],
+    "roles": ["Empty", "Enter", "Insert", "CU", "Glimpse", "Empty", "Turn", "Empty"],
+    "audio": {
+      "musicSub": "Piano · strings",
+      "musicBar": "Bright acoustic piano + plucked strings (laughter ~7.00s)",
+      "musicNote": "Continuous uplifting score resolving smoothly onto the #8 lake hold; zero dialogue.",
+      "foleySub": "Stream · breeze",
+      "foleyBar": "Ripples (#3), rushing brook (#5), ridge wind (#6)",
+      "foleyNote": "Pier creak and grass footsteps were not distinctly audible; vocal laughter heard ~7.00s in #7."
+    },
+    "cutMarkers": [
+      { "time": 7.00, "tag": "Laughter / burst", "note": "Peak whip-spin hair starburst and human-verified laughter (~7.00s)." }
+    ],
+    "legend": [
+      { "cls": "ye-flag-warn", "label": "Drift / laughter" },
+      { "cls": "ye-flag-note", "label": "Pool / fabric note" },
+      { "cls": "ye-flag-good", "label": "Clean hit / bookend" }
+    ],
+    "foot": "5/5 locations · <strong>8/8 roles</strong> · 0% navy bleed · <strong>46% empty B-roll</strong> (3/8 shots)",
+    "showFilter": false
+  }
+}

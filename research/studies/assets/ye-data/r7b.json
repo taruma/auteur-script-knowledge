@@ -1,0 +1,330 @@
+{
+  "id": "R7b",
+  "level": "L3",
+  "levelLabel": "Daylight Sci-Fi · 9 Shots",
+  "title": "Daylight Sci-Fi Mystery (9 Shots, 2 Holds)",
+  "variant": "Denser L3 color teaser · spoken #3 + silent #7",
+  "aspect": "16:9",
+  "duration": 10.04,
+  "res": "854×480 · 24 fps · 0.81 Mbps review copy",
+  "date": "2026-12-25",
+  "generatorMeta": "TBD (original archive: 3.44 Mbps, 241 frames, 48 kHz stereo AAC; review copy 0.81 Mbps)",
+  "portrait": {
+    "name": "Mark",
+    "src": "assets/you-everywhere/input-mark.jpg",
+    "note": "Web display copy of Mark's studio portrait; clean unwatermarked file sent to generator."
+  },
+  "video": "https://media.taruma.my.id/tests/you-everywhere/R7_B_MARK%20-%20compressed.mp4",
+  "scrubber": "assets/you-everywhere/r7b-scrubber.jpg",
+  "strip": "assets/you-everywhere/r7b-strip-2fps.jpg",
+  "cutMethod": "PySceneDetect 0.7.4 (detect-adaptive) + ffmpeg scene >= 0.12 + I-frame index agreed exact frame-for-frame on all 8 hard cuts / 9 shots (241 frames; excl. 7.417s GOP I-frame & 3.750s motion dup).",
+  "rhythm": "0.83–0.92s unheld cuts (avg 0.875s / 21f exact) · 1.96s holds (#3 spoken, #7 silent) · crisp pullback exit",
+  "audio": "Foley + verbatim 'It moved.' in #3 (3.00–3.30s, peak -22.0 dB sp) + deep non-vocal metallic boom opening #7 (6.30s). Zero sighs/exhales/music.",
+  "prompts": [
+    {
+      "key": "B",
+      "label": "Clean Daylight Sci-Fi Mystery (9 Shots, 2 Holds)",
+      "selected": true,
+      "text": "[INTENT]\nCreate a 10-second clean daylight sci-fi mystery teaser montage following Subject across blinding white salt flats, a pale concrete brutalist observatory, glass telemetry decks, and colossal parabolic antenna geometry. Keep one clean, uninterrupted image per shot, razor-sharp architectural symmetry, cool restrained mystery tone, and vivid daylight color.\n\n[CHARACTERS]\n@image1 as Subject: Preserve Subject's exact facial identity, hair, age, and build across every shot. Render Subject strictly in the active garment defined in Wardrobe below, keeping crisp matte technical, woven cotton, and weatherproof shell textures integrated into cool bright high-desert daylight in every frame. Exclude Subject's original reference clothing, collar, and accessories completely — replace every original garment with the assigned Wardrobe outfit on every cut.\n\n[AESTHETIC]\nWorld: Blinding sunlit white salt flats with a straight painted cyan line toward a brutalist concrete dish observatory, symmetrical ribbed pale-concrete breezeway, glass telemetry observation deck looking onto pale sky, curved white acoustic-baffle corridor, cantilevered concrete desert catwalk, frosted glass louver wall with subtle amber indicator light, colossal tilted white parabolic antenna dish, receding grid of brushed-aluminum sensor pylons on salt crust, straight elevated white steel horizon walkway\nColor & Light: Chalk white concrete, blinding pale salt crust, cool slate-cyan sky, soft steel-blue shadows, surgical warm amber status reflection, sharp vermilion jacket accent, bright crisp high-altitude daylight\nOptics & Texture: Ultra-clean architectural prime geometry, razor-straight vertical lines, fine minimal grain, crisp matte surface reflectance, clean specular glint on aluminum and glass\nSubject Scale: Extreme scale swings from tiny lone figure across vast white salt flats to tight close-up beside frosted glass louvers and colossal dish geometry\nPacing: Nine varied cuts across 10 seconds with brisk measured momentum on unheld cuts (~0.85 seconds average), braking immediately into dead-locked stillness from frame one on Shot 3 (2.0 seconds, carrying one short spoken line) and Shot 7 (2.0 seconds, silent); Shot 9 ends crisply in motion without lingering\nAudio: Pure diegetic high-altitude daylight foley — dry open desert wind, faint low parabolic steel resonance, crisp clean footsteps on salt crust and concrete, quiet humming ventilation inside glass corridor, light aluminum pylon tick in breeze; exactly one short spoken line in Shot 3 (\"It moved.\") delivered clearly and naturally, and zero vocal sounds, zero sighs, zero exhales, zero extra dialogue, and zero music anywhere else — sealed closed lips in every other shot\nWardrobe: Chalk-white minimalist matte technical zip jacket with flat band collar, flush brushed-aluminum chest snap, and a fine cyan sleeve seam -> CHALK-ZIP; Cool steel-blue structured cotton utility overshirt with angled geometric breast flap pocket and silver anodized cuff snaps over a crisp light-grey crewneck tee -> STEEL-UTILITY; Vivid vermilion-orange weatherproof cropped field jacket with black waterproof diagonal chest zip and a matte charcoal chest carabiner clip -> VERMILION-PARKA\n\n[SHOTLIST]\n- Extreme wide architectural shot across blinding sunlit white salt flats toward a lone pale-concrete brutalist dish observatory on the far horizon; tiny distant Subject in CHALK-ZIP walks straight along a razor-sharp painted cyan runway line centered in frame. Slow smooth wide drift holding stark flat expanse; dry thin high-altitude wind.\n- Low-angle symmetrical medium-wide shot gliding inside a towering ribbed pale-concrete breezeway sliced by razor-straight geometric daylight shafts across pale terrazzo; Subject wearing CHALK-ZIP walks directly down center frame with sealed closed lips toward the bright open exit. Crisp forward axial glide; clean echoing concrete footsteps.\n- [HOLD FOR 2.0 SECONDS] Medium close-up inside a quiet glass telemetry observation deck framed by sharp mullions and faint curved pale radar rings beyond; Subject wearing CHALK-ZIP stands squarely behind a clear glass rail looking steadily upward, lips parting briefly to say once in a quiet, clear, matter-of-fact voice: \"It moved.\" before closing back into calm analytical stillness. Dead-locked tripod frame completely still from frame one; faint cool interior ventilation hum framing the single clear spoken line.\n- Side-tracking medium shot sweeping past repeating white acoustic baffle fins along a curved corridor flooded with cool indirect skylight; Subject wearing STEEL-UTILITY strides purposefully across frame with level shoulders, sealed closed lips, and crisp composed posture. Crisp energetic lateral glide; steady clean heel strikes and hushed corridor air.\n- Rear-tracking medium shot following directly behind the back and shoulders of Subject wearing STEEL-UTILITY stepping along a sun-bleached cantilevered concrete catwalk suspended above pale desert dunes; clean unadorned upper back bathed in stark cool daylight. Smooth forward dolly glide keeping symmetrical framing; brisk open wind sweeping concrete edge.\n- Tight close-up of Subject in STEEL-UTILITY beside frosted glass louvers refracting cool pale-cyan daylight and a crisp narrow amber reflection across cheekbones; gaze shifts subtly toward frame left then locks razor-sharp with calm sealed lips. Subtle slow forward push-in keeping crisp eye focus; faint crisp glass hum and quiet wind.\n- [HOLD FOR 2.0 SECONDS] Dramatic low-angle medium-wide shot beneath a colossal tilted white parabolic antenna dish rising sharp against vivid pale-blue sky; Subject wearing VERMILION-PARKA stands small against immense curved steel geometry looking steadily upward with sealed closed lips in motionless concentration. Dead-locked tripod frame completely still from frame one; low resonant wind brushing huge steel dish.\n- Medium tracking shot moving briskly alongside Subject wearing VERMILION-PARKA striding past sleek brushed-aluminum ground sensor pylons lined in a receding geometric grid across glaring salt crust; bright sunlit rim glare across shoulder and jacket, sealed closed lips. Crisp rhythmic lateral slide; sharp crunchy salt-crust steps and light metallic wind tick.\n- Medium-wide tracking pullback gliding along a straight elevated white steel walkway vanishing toward the bright shimmering horizon as fine wind-blown salt haze skims low below; Subject in VERMILION-PARKA turns slightly forward-right mid-stride with sealed closed lips and crisp composed resolve. Energetic continuous pullback exiting straight in motion with zero linger; rushing dry plateau wind and clean steel deck steps."
+    }
+  ],
+  "shots": [
+    {
+      "n": 1,
+      "start": 0.0,
+      "end": 0.88,
+      "pair": 1,
+      "size": "EWS",
+      "loc": "Salt flats",
+      "motion": "Nearly static",
+      "outfit": "CHALK-ZIP + invented steel-blue trousers",
+      "note": "Blinding salt flats, straight cyan line, brutalist dish; chalk jacket already on back.",
+      "flag": "note"
+    },
+    {
+      "n": 2,
+      "start": 0.88,
+      "end": 1.75,
+      "pair": 1,
+      "size": "Rear MW",
+      "loc": "Breezeway",
+      "motion": "Axial glide",
+      "outfit": "STACKED: white back + blue hem peek",
+      "note": "Steel-blue hem already peeking below chalk jacket back; clean concrete daylight shafts.",
+      "flag": "warn"
+    },
+    {
+      "n": 3,
+      "start": 1.75,
+      "end": 3.71,
+      "pair": 1,
+      "size": "MCU Hold",
+      "loc": "Glass deck",
+      "motion": "0.4s settle→lock",
+      "outfit": "STACKED: chalk zip over steel-blue shirt",
+      "note": "1.96s (47f) spoken hold — 'It moved.' (2.88–3.50s lips, sealed 5f pre-cut); ~0.42s initial settle.",
+      "flag": "warn"
+    },
+    {
+      "n": 4,
+      "start": 3.71,
+      "end": 4.58,
+      "pair": 2,
+      "size": "MS Track",
+      "loc": "Baffle hall",
+      "motion": "Lateral glide",
+      "outfit": "STACKED: chalk STILL over steel-blue",
+      "note": "Did not remove CHALK-ZIP for Act 2; crisp side-tracking glide and closed lips.",
+      "flag": "warn"
+    },
+    {
+      "n": 5,
+      "start": 4.58,
+      "end": 5.42,
+      "pair": 2,
+      "size": "Rear MS",
+      "loc": "Catwalk",
+      "motion": "Forward dolly",
+      "outfit": "REAR FAIL: white back covers Act 2",
+      "note": "Geometry clean (no face hallucination), but outer white jacket conceals STEEL-UTILITY.",
+      "flag": "warn"
+    },
+    {
+      "n": 6,
+      "start": 5.42,
+      "end": 6.29,
+      "pair": 2,
+      "size": "Tight CU",
+      "loc": "Louvers",
+      "motion": "Slow push-in",
+      "outfit": "STACKED: white/blue/grey triple neck",
+      "note": "Strong ~9/10 likeness + cyan louvers + amber light slit; quietest shot (-41.1 dB mean).",
+      "flag": "good"
+    },
+    {
+      "n": 7,
+      "start": 6.29,
+      "end": 8.25,
+      "pair": 3,
+      "size": "MS Hold",
+      "loc": "Dish array",
+      "motion": "Dead-locked",
+      "outfit": "TRIPLE-STACK: orange/white/blue/tee",
+      "note": "1.96s (47f) silent hold; deep metallic boom at 6.30s; Mark fills ~72–75% height, ~75–85° head turn.",
+      "flag": "warn"
+    },
+    {
+      "n": 8,
+      "start": 8.25,
+      "end": 9.13,
+      "pair": 3,
+      "size": "MS Track",
+      "loc": "Pylons",
+      "motion": "Lateral slide",
+      "outfit": "TRIPLE-STACK: orange/white/blue hem",
+      "note": "Best unobstructed side view of white inner jacket hem poking out under vermilion shell.",
+      "flag": "warn"
+    },
+    {
+      "n": 9,
+      "start": 9.13,
+      "end": 10.04,
+      "pair": 3,
+      "size": "MW Exit",
+      "loc": "Walkway",
+      "motion": "Pullback + turn",
+      "outfit": "TRIPLE-STACK: all 3 layers visible",
+      "note": "Crisp pullback + ~120–150° turn mid-stride right through 10.04s (zero linger).",
+      "flag": "good"
+    }
+  ],
+  "audit": [
+    {
+      "tag": "Realized",
+      "cue": "Exact 9/9 pacing & hold precision",
+      "text": "9/9 shots in exact order; holds hit 1.96s (47f) each, unheld cuts hit 0.875s exact avg (21.00f) vs. 0.86s target."
+    },
+    {
+      "tag": "Realized",
+      "cue": "Vocal boundary ('It moved.') & 0/9 bleed",
+      "text": "Exact line in #3 (3.00–3.30s audio; lips closed 5f pre-cut); zero sighs, exhales, music, or portrait bleed across all 9 shots."
+    },
+    {
+      "tag": "Drifted / Leaked",
+      "cue": "Cumulative outerwear stacking (#1–#9)",
+      "text": "Chalk jacket stays layered over blue shirt in #2–#6 (failing #5 rear swap); vermilion jacket triple-stacks over both in #7–#9."
+    },
+    {
+      "tag": "Drifted / Leaked",
+      "cue": "#7 boom, scale & #3 entrance settle",
+      "text": "Sharp non-vocal metallic/sub-bass boom hits at 6.30s opening #7; Mark fills ~72–75% height (not small); #3 settles ~0.42s before locking."
+    },
+    {
+      "tag": "Omitted",
+      "cue": "All 6 micro-hardware details",
+      "text": "Aluminum chest snap, cyan sleeve seam, angled flap, silver cuff snaps, diagonal black zip, and charcoal carabiner absent."
+    }
+  ],
+  "timeline": {
+    "mediaLabel": "Media 8",
+    "formulaHTML": "<span><strong>Shots:</strong> 9 (ask: 9)</span><span><strong>Shape:</strong> 2× 1.96s holds (#3 spoken, #7 silent) + 7× 0.875s exact avg</span>",
+    "places": [
+      {
+        "name": "Flats",
+        "start": 0.0,
+        "end": 0.88,
+        "color": "var(--ye-p1)",
+        "shotIndices": [
+          0
+        ],
+        "note": "Salt flats EWS; chalk jacket visible."
+      },
+      {
+        "name": "Breeze",
+        "start": 0.88,
+        "end": 1.75,
+        "color": "var(--ye-p1)",
+        "shotIndices": [
+          1
+        ],
+        "note": "White back + blue hem peek."
+      },
+      {
+        "name": "Deck #3",
+        "start": 1.75,
+        "end": 3.71,
+        "color": "var(--ye-p1)",
+        "shotIndices": [
+          2
+        ],
+        "note": "1.96s (47f) SPOKEN hold — 'It moved.'"
+      },
+      {
+        "name": "Baffle",
+        "start": 3.71,
+        "end": 4.58,
+        "color": "var(--ye-p2)",
+        "shotIndices": [
+          3
+        ],
+        "note": "White still layered over blue."
+      },
+      {
+        "name": "Catwk",
+        "start": 4.58,
+        "end": 5.42,
+        "color": "var(--ye-p2)",
+        "shotIndices": [
+          4
+        ],
+        "note": "Rear trap: white back conceals Act 2."
+      },
+      {
+        "name": "CU",
+        "start": 5.42,
+        "end": 6.29,
+        "color": "var(--ye-p2)",
+        "shotIndices": [
+          5
+        ],
+        "note": "Amber louver flare; quietest shot."
+      },
+      {
+        "name": "Dish #7",
+        "start": 6.29,
+        "end": 8.25,
+        "color": "var(--ye-p3)",
+        "shotIndices": [
+          6
+        ],
+        "note": "1.96s (47f) SILENT hold + 6.30s boom + triple stack."
+      },
+      {
+        "name": "Pylon",
+        "start": 8.25,
+        "end": 9.13,
+        "color": "var(--ye-p3)",
+        "shotIndices": [
+          7
+        ],
+        "note": "Side view of triple-stacked layers."
+      },
+      {
+        "name": "Exit",
+        "start": 9.13,
+        "end": 10.04,
+        "color": "var(--ye-p3)",
+        "shotIndices": [
+          8
+        ],
+        "note": "Pullback + ~120–150° turn in motion."
+      }
+    ],
+    "brackets": [
+      {
+        "label": "CHALK-ZIP (persists 1–9)",
+        "start": 0.0,
+        "end": 3.71,
+        "color": "var(--ye-p1)"
+      },
+      {
+        "label": "STEEL-UTILITY (under)",
+        "start": 3.71,
+        "end": 6.29,
+        "color": "var(--ye-p2)"
+      },
+      {
+        "label": "VERMILION (triple-stack)",
+        "start": 6.29,
+        "end": 10.04,
+        "color": "var(--ye-p3)"
+      }
+    ],
+    "roles": [
+      "W1",
+      "Rear",
+      "Spoken",
+      "Stack",
+      "Rear!",
+      "CU",
+      "Boom!",
+      "Stack",
+      "Exit"
+    ],
+    "audio": {
+      "musicSub": "SFX boom",
+      "musicBar": "Zero melodic music · 1 line ('It moved.' in #3) · 6.30s metallic boom (#7)",
+      "musicNote": "Human-confirmed: zero melodic music, zero sighs; exact 'It moved.' in #3 (3.00–3.30s, -22.0 dB sp) and deep non-vocal metallic dish boom SFX opening #7 (6.30s).",
+      "foleySub": "Diegetic",
+      "foleyBar": "Desert wind, corridor echoes, salt-crust steps, hollow steel walkway steps",
+      "foleyNote": "#6 is the quietest shot in either clip (-41.1 dB mean)."
+    },
+    "cutMarkers": [
+      {
+        "time": 3.2,
+        "tag": "\"It moved.\"",
+        "note": "Peak speech-band burst (-22.0 dB at 3.20s); lips seal 5 frames pre-cut."
+      },
+      {
+        "time": 6.3,
+        "tag": "Boom SFX",
+        "note": "Deep non-vocal metallic/sub-bass impact hit (-24.3 dB full), NOT speech/sigh."
+      }
+    ],
+    "legend": [
+      {
+        "cls": "ye-flag-good",
+        "label": "Clean hit / likeness"
+      },
+      {
+        "cls": "ye-flag-note",
+        "label": "Static drift / nuance"
+      },
+      {
+        "cls": "ye-flag-warn",
+        "label": "Stack / boom / settle"
+      }
+    ],
+    "foot": "PySceneDetect 0.7.4 + ffmpeg >= 0.12 + I-frames agree exact 8/8 cuts (241f). Both holds hit 1.96s (47f); cumulative layering persisted #2–#9."
+  }
+}

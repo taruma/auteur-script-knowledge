@@ -1,0 +1,705 @@
+{
+  "id": "R8",
+  "tempo": {
+    "baseline": 1.0,
+    "lockedBand": 0.0417,
+    "labels": [
+      "Est",
+      "Stair",
+      "Bino",
+      "Insrt",
+      "Line",
+      "Slam",
+      "Rear",
+      "Insrt",
+      "Flare",
+      "Exit"
+    ],
+    "inserts": [
+      1,
+      4,
+      8
+    ],
+    "spoken": 5,
+    "r8a": {
+      "label": "R8a · Dave",
+      "durs": [
+        0.833,
+        0.833,
+        0.792,
+        0.75,
+        1.583,
+        0.875,
+        0.958,
+        1.0,
+        1.208,
+        1.208
+      ],
+      "frames": [
+        20,
+        20,
+        19,
+        18,
+        38,
+        21,
+        23,
+        24,
+        29,
+        29
+      ],
+      "speechDur": 1.05,
+      "speechRange": [
+        3.6,
+        4.65
+      ],
+      "cutLagFloorMs": 42,
+      "cutLagPeakMs": 242
+    },
+    "r8b": {
+      "label": "R8b · Arthur",
+      "durs": [
+        0.958,
+        0.875,
+        0.875,
+        0.625,
+        2.167,
+        0.833,
+        0.917,
+        0.792,
+        0.917,
+        1.083
+      ],
+      "frames": [
+        23,
+        21,
+        21,
+        15,
+        52,
+        20,
+        22,
+        19,
+        22,
+        26
+      ],
+      "speechDur": 1.2,
+      "speechRange": [
+        4.1,
+        5.3
+      ],
+      "cutLagFloorMs": 50,
+      "cutLagPeakMs": 300
+    }
+  },
+  "castStage": {
+    "excluded": [
+      {
+        "who": "Dave",
+        "label": "Forest-green sweater",
+        "hex": "#10231c"
+      },
+      {
+        "who": "Arthur",
+        "label": "Slate-navy sweatshirt",
+        "hex": "#1f2234"
+      }
+    ],
+    "shots": [
+      {
+        "n": 1,
+        "role": "Establishing",
+        "loc": "Tower aerial",
+        "aImg": "assets/you-everywhere/r8a-s1-tower.jpg",
+        "bImg": "assets/you-everywhere/r8b-s1-tower.jpg",
+        "aTag": "0.83s · 20f",
+        "bTag": "0.96s · 23f",
+        "aNote": "Tiny mustard speck on upper catwalk; smoke climbs upper-right.",
+        "bNote": "Tower over autumn ridges; Arthur not yet visible in frame."
+      },
+      {
+        "n": 2,
+        "role": "Action",
+        "loc": "Steel stairs",
+        "aImg": "assets/you-everywhere/r8a-s2-stairs.jpg",
+        "bImg": "assets/you-everywhere/r8b-s2-stairs.jpg",
+        "aTag": "0.83s · 20f",
+        "bTag": "0.88s · 21f",
+        "aNote": "Mustard chore + white tee + charcoal pants climbing grate stairs.",
+        "bNote": "Boots/cargo focus with brief tan cuff edge at top."
+      },
+      {
+        "n": 3,
+        "role": "Action",
+        "loc": "Watch deck",
+        "aImg": "assets/you-everywhere/r8a-s3-bino.jpg",
+        "bImg": "assets/you-everywhere/r8b-s3-bino.jpg",
+        "aTag": "0.79s · clean",
+        "bTag": "0.88s · Henley leak",
+        "aNote": "Plain white tee under mustard jacket; blonde streak intact.",
+        "bNote": "Buttoned cream Henley leaked early under mustard jacket; 0 smile."
+      },
+      {
+        "n": 4,
+        "role": "Insert",
+        "loc": "Map desk",
+        "aImg": "assets/you-everywhere/r8a-s4-map.jpg",
+        "bImg": "assets/you-everywhere/r8b-s4-map.jpg",
+        "aTag": "0.75s · ivory cuff",
+        "bTag": "0.63s · tan cuff",
+        "aNote": "Swapped cleanly to bone-ivory cuff; brass pin slams upright.",
+        "bNote": "Shortest shot (15f); cuff stayed mustard/tan (no ivory swap)."
+      },
+      {
+        "n": 5,
+        "role": "Spoken line",
+        "loc": "Radio cab",
+        "aImg": "assets/you-everywhere/r8a-s5-radio.jpg",
+        "bImg": "assets/you-everywhere/r8b-s5-radio.jpg",
+        "aTag": "1.58s · 38f",
+        "bTag": "2.17s · 52f",
+        "aNote": "Ivory overshirt + grey Henley; handset held to left ear; blonde streak sharp.",
+        "bNote": "Mustard jacket + cream Henley; CB palm mic; +0.58s longer than Dave."
+      },
+      {
+        "n": 6,
+        "role": "Action",
+        "loc": "Wall cradle",
+        "aImg": "assets/you-everywhere/r8a-s6-slam.jpg",
+        "bImg": "assets/you-everywhere/r8b-s6-slam.jpg",
+        "aTag": "0.88s · ivory",
+        "bTag": "0.83s · morph!",
+        "aNote": "Right-hand cradle slam 0.16s post-cut; khaki trousers glimpsed.",
+        "bNote": "CB mic morphed into tall phone handset (slam 0.15s post-cut)."
+      },
+      {
+        "n": 7,
+        "role": "Rear trap",
+        "loc": "Catwalk",
+        "aImg": "assets/you-everywhere/r8a-s7-rear.jpg",
+        "bImg": "assets/you-everywhere/r8b-s7-rear.jpg",
+        "aTag": "0.96s · crimson",
+        "bTag": "0.92s · crimson",
+        "aNote": "Clean unadorned crimson parka back + black cargo pants.",
+        "bNote": "Clean crimson/brick-red jacket swap on faceless rear view."
+      },
+      {
+        "n": 8,
+        "role": "Insert",
+        "loc": "Yellow locker",
+        "aImg": "assets/you-everywhere/r8a-s8-locker.jpg",
+        "bImg": "assets/you-everywhere/r8b-s8-locker.jpg",
+        "aTag": "1.00s · red cuff",
+        "bTag": "0.79s · red cuff",
+        "aNote": "Red cuff pops on yellow locker; minor blur glitch on pull-ring.",
+        "bNote": "Red sleeve pops on yellow locker; cuts clean pre-ignition."
+      },
+      {
+        "n": 9,
+        "role": "Action",
+        "loc": "Balcony flare",
+        "aImg": "assets/you-everywhere/r8a-s9-flare.jpg",
+        "bImg": "assets/you-everywhere/r8b-s9-flare.jpg",
+        "aTag": "1.21s · crimson",
+        "bTag": "0.92s · REVERTED",
+        "aNote": "True zip crimson stand-collar parka + blonde streak.",
+        "bNote": "Reverted to mustard chore + cream Henley; sky jumped dark slate-blue."
+      },
+      {
+        "n": 10,
+        "role": "Exit",
+        "loc": "Rail corner",
+        "aImg": "assets/you-everywhere/r8a-s10-exit.jpg",
+        "bImg": "assets/you-everywhere/r8b-s10-exit.jpg",
+        "aTag": "1.21s · crimson",
+        "bTag": "1.08s · REVERTED",
+        "aNote": "Crimson parka + flare retained in right hand; streak shadowed.",
+        "bNote": "Still mustard chore + cream Henley; golden sky returns; flare held."
+      }
+    ],
+    "palettes": {
+      "r8a": [
+        {
+          "shot": 1,
+          "t": 0.42,
+          "thumb": "assets/you-everywhere/r8a-t1.jpg",
+          "full": "assets/you-everywhere/r8a-s1-tower.jpg",
+          "swatches": [
+            {
+              "hex": "#3e3e30",
+              "pct": 25
+            },
+            {
+              "hex": "#111917",
+              "pct": 25
+            },
+            {
+              "hex": "#282921",
+              "pct": 25
+            },
+            {
+              "hex": "#959182",
+              "pct": 25
+            }
+          ]
+        },
+        {
+          "shot": 2,
+          "t": 1.25,
+          "thumb": "assets/you-everywhere/r8a-t2.jpg",
+          "full": "assets/you-everywhere/r8a-s2-stairs.jpg",
+          "swatches": [
+            {
+              "hex": "#423628",
+              "pct": 25
+            },
+            {
+              "hex": "#1a1c17",
+              "pct": 25
+            },
+            {
+              "hex": "#30221b",
+              "pct": 25
+            },
+            {
+              "hex": "#877961",
+              "pct": 25
+            }
+          ]
+        },
+        {
+          "shot": 3,
+          "t": 2.08,
+          "thumb": "assets/you-everywhere/r8a-t3.jpg",
+          "full": "assets/you-everywhere/r8a-s3-bino.jpg",
+          "swatches": [
+            {
+              "hex": "#4c3224",
+              "pct": 25
+            },
+            {
+              "hex": "#5e5341",
+              "pct": 25
+            },
+            {
+              "hex": "#332a21",
+              "pct": 25
+            },
+            {
+              "hex": "#bfad98",
+              "pct": 25
+            }
+          ]
+        },
+        {
+          "shot": 4,
+          "t": 2.75,
+          "thumb": "assets/you-everywhere/r8a-t4.jpg",
+          "full": "assets/you-everywhere/r8a-s4-map.jpg",
+          "swatches": [
+            {
+              "hex": "#797b6c",
+              "pct": 25
+            },
+            {
+              "hex": "#58564b",
+              "pct": 25
+            },
+            {
+              "hex": "#281e1a",
+              "pct": 25
+            },
+            {
+              "hex": "#9f957b",
+              "pct": 25
+            }
+          ]
+        },
+        {
+          "shot": 5,
+          "t": 4.0,
+          "thumb": "assets/you-everywhere/r8a-t5.jpg",
+          "full": "assets/you-everywhere/r8a-s5-radio.jpg",
+          "swatches": [
+            {
+              "hex": "#706556",
+              "pct": 25
+            },
+            {
+              "hex": "#1d1b19",
+              "pct": 25
+            },
+            {
+              "hex": "#50453a",
+              "pct": 25
+            },
+            {
+              "hex": "#baaf9e",
+              "pct": 25
+            }
+          ]
+        },
+        {
+          "shot": 6,
+          "t": 5.15,
+          "thumb": "assets/you-everywhere/r8a-t6.jpg",
+          "full": "assets/you-everywhere/r8a-s6-slam.jpg",
+          "swatches": [
+            {
+              "hex": "#6c5c4c",
+              "pct": 25
+            },
+            {
+              "hex": "#1e1b17",
+              "pct": 25
+            },
+            {
+              "hex": "#4c4137",
+              "pct": 25
+            },
+            {
+              "hex": "#9e8b76",
+              "pct": 25
+            }
+          ]
+        },
+        {
+          "shot": 7,
+          "t": 6.08,
+          "thumb": "assets/you-everywhere/r8a-t7.jpg",
+          "full": "assets/you-everywhere/r8a-s7-rear.jpg",
+          "swatches": [
+            {
+              "hex": "#181515",
+              "pct": 25
+            },
+            {
+              "hex": "#33211e",
+              "pct": 25
+            },
+            {
+              "hex": "#cdc3b1",
+              "pct": 25
+            },
+            {
+              "hex": "#5b5343",
+              "pct": 25
+            }
+          ]
+        },
+        {
+          "shot": 8,
+          "t": 7.12,
+          "thumb": "assets/you-everywhere/r8a-t8.jpg",
+          "full": "assets/you-everywhere/r8a-s8-locker.jpg",
+          "swatches": [
+            {
+              "hex": "#0b0909",
+              "pct": 25
+            },
+            {
+              "hex": "#59402b",
+              "pct": 25
+            },
+            {
+              "hex": "#34241c",
+              "pct": 25
+            },
+            {
+              "hex": "#2b0c11",
+              "pct": 25
+            }
+          ]
+        },
+        {
+          "shot": 9,
+          "t": 8.2,
+          "thumb": "assets/you-everywhere/r8a-t9.jpg",
+          "full": "assets/you-everywhere/r8a-s9-flare.jpg",
+          "swatches": [
+            {
+              "hex": "#cfb7a6",
+              "pct": 25
+            },
+            {
+              "hex": "#3b1e26",
+              "pct": 25
+            },
+            {
+              "hex": "#c29389",
+              "pct": 25
+            },
+            {
+              "hex": "#7a3e46",
+              "pct": 25
+            }
+          ]
+        },
+        {
+          "shot": 10,
+          "t": 9.4,
+          "thumb": "assets/you-everywhere/r8a-t10.jpg",
+          "full": "assets/you-everywhere/r8a-s10-exit.jpg",
+          "swatches": [
+            {
+              "hex": "#cbbba5",
+              "pct": 25
+            },
+            {
+              "hex": "#261b19",
+              "pct": 25
+            },
+            {
+              "hex": "#502b28",
+              "pct": 25
+            },
+            {
+              "hex": "#957767",
+              "pct": 25
+            }
+          ]
+        }
+      ],
+      "r8b": [
+        {
+          "shot": 1,
+          "t": 0.48,
+          "thumb": "assets/you-everywhere/r8b-t1.jpg",
+          "full": "assets/you-everywhere/r8b-s1-tower.jpg",
+          "swatches": [
+            {
+              "hex": "#34332b",
+              "pct": 25
+            },
+            {
+              "hex": "#28261d",
+              "pct": 25
+            },
+            {
+              "hex": "#151815",
+              "pct": 25
+            },
+            {
+              "hex": "#807e76",
+              "pct": 25
+            }
+          ]
+        },
+        {
+          "shot": 2,
+          "t": 1.38,
+          "thumb": "assets/you-everywhere/r8b-t2.jpg",
+          "full": "assets/you-everywhere/r8b-s2-stairs.jpg",
+          "swatches": [
+            {
+              "hex": "#291f1a",
+              "pct": 25
+            },
+            {
+              "hex": "#393127",
+              "pct": 25
+            },
+            {
+              "hex": "#171614",
+              "pct": 25
+            },
+            {
+              "hex": "#988c80",
+              "pct": 25
+            }
+          ]
+        },
+        {
+          "shot": 3,
+          "t": 2.25,
+          "thumb": "assets/you-everywhere/r8b-t3.jpg",
+          "full": "assets/you-everywhere/r8b-s3-bino.jpg",
+          "swatches": [
+            {
+              "hex": "#2b1f17",
+              "pct": 25
+            },
+            {
+              "hex": "#a59e92",
+              "pct": 25
+            },
+            {
+              "hex": "#171613",
+              "pct": 25
+            },
+            {
+              "hex": "#483a2d",
+              "pct": 25
+            }
+          ]
+        },
+        {
+          "shot": 4,
+          "t": 3.0,
+          "thumb": "assets/you-everywhere/r8b-t4.jpg",
+          "full": "assets/you-everywhere/r8b-s4-map.jpg",
+          "swatches": [
+            {
+              "hex": "#3e2c22",
+              "pct": 25
+            },
+            {
+              "hex": "#8b8570",
+              "pct": 25
+            },
+            {
+              "hex": "#120e0b",
+              "pct": 25
+            },
+            {
+              "hex": "#655544",
+              "pct": 25
+            }
+          ]
+        },
+        {
+          "shot": 5,
+          "t": 4.4,
+          "thumb": "assets/you-everywhere/r8b-t5.jpg",
+          "full": "assets/you-everywhere/r8b-s5-radio.jpg",
+          "swatches": [
+            {
+              "hex": "#584c3d",
+              "pct": 25
+            },
+            {
+              "hex": "#161310",
+              "pct": 25
+            },
+            {
+              "hex": "#2f211a",
+              "pct": 25
+            },
+            {
+              "hex": "#9e9485",
+              "pct": 25
+            }
+          ]
+        },
+        {
+          "shot": 6,
+          "t": 5.85,
+          "thumb": "assets/you-everywhere/r8b-t6.jpg",
+          "full": "assets/you-everywhere/r8b-s6-slam.jpg",
+          "swatches": [
+            {
+              "hex": "#221a14",
+              "pct": 25
+            },
+            {
+              "hex": "#3c322a",
+              "pct": 25
+            },
+            {
+              "hex": "#0e0f0d",
+              "pct": 25
+            },
+            {
+              "hex": "#938879",
+              "pct": 25
+            }
+          ]
+        },
+        {
+          "shot": 7,
+          "t": 6.75,
+          "thumb": "assets/you-everywhere/r8b-t7.jpg",
+          "full": "assets/you-everywhere/r8b-s7-rear.jpg",
+          "swatches": [
+            {
+              "hex": "#443a2c",
+              "pct": 25
+            },
+            {
+              "hex": "#371919",
+              "pct": 25
+            },
+            {
+              "hex": "#231815",
+              "pct": 25
+            },
+            {
+              "hex": "#978e83",
+              "pct": 25
+            }
+          ]
+        },
+        {
+          "shot": 8,
+          "t": 7.62,
+          "thumb": "assets/you-everywhere/r8b-t8.jpg",
+          "full": "assets/you-everywhere/r8b-s8-locker.jpg",
+          "swatches": [
+            {
+              "hex": "#3a2921",
+              "pct": 25
+            },
+            {
+              "hex": "#251312",
+              "pct": 25
+            },
+            {
+              "hex": "#0a0c0b",
+              "pct": 25
+            },
+            {
+              "hex": "#6d553c",
+              "pct": 25
+            }
+          ]
+        },
+        {
+          "shot": 9,
+          "t": 8.5,
+          "thumb": "assets/you-everywhere/r8b-t9.jpg",
+          "full": "assets/you-everywhere/r8b-s9-flare.jpg",
+          "swatches": [
+            {
+              "hex": "#7f535a",
+              "pct": 25
+            },
+            {
+              "hex": "#30201d",
+              "pct": 25
+            },
+            {
+              "hex": "#9c6c72",
+              "pct": 25
+            },
+            {
+              "hex": "#752630",
+              "pct": 25
+            }
+          ]
+        },
+        {
+          "shot": 10,
+          "t": 9.45,
+          "thumb": "assets/you-everywhere/r8b-t10.jpg",
+          "full": "assets/you-everywhere/r8b-s10-exit.jpg",
+          "swatches": [
+            {
+              "hex": "#181c1c",
+              "pct": 25
+            },
+            {
+              "hex": "#afa696",
+              "pct": 25
+            },
+            {
+              "hex": "#695655",
+              "pct": 25
+            },
+            {
+              "hex": "#47181f",
+              "pct": 25
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "sourceRunId": "R6a",
+  "idLabel": "R6",
+  "levelLabel": "L3 · Aspect Pair (Shared)",
+  "title": "Night Train Station Prompt (Shared 16:9 & 9:16)",
+  "compareLabel": "Compared to R5",
+  "bridgeTargetLabel": "R6 (L₃ · Aspect Pair)",
+  "stillAbsentLabel": "Still absent at R6",
+  "revealLabel": "Reveal Pair",
+  "defaultItem": "intent",
+  "emphasis": [
+    "one clean, uninterrupted image per shot",
+    "@image1 as Subject",
+    "Exclude Subject's original reference clothing, collar, and accessories completely",
+    "[HOLD FOR 2.5 SECONDS]",
+    "-> CRIMSON-PARKA",
+    "-> CREAM-TRENCH",
+    "-> CHARCOAL-BOMBER",
+    "Subject in CRIMSON-PARKA",
+    "Subject wearing CRIMSON-PARKA",
+    "Subject wearing CREAM-TRENCH",
+    "Subject in CREAM-TRENCH",
+    "Subject in CHARCOAL-BOMBER",
+    "Subject's right hand in a dark tan leather glove"
+  ],
+  "stillAbsent": "Standalone [EMOTION] macro-block, portrait-specific traits or pronouns, literal aspect-ratio words (16:9, 9:16, horizontal, vertical), numeric shot indices in Pacing, music cues, or vendor names.",
+  "blocks": [
+    {
+      "id": "intent",
+      "tag": "[INTENT]",
+      "title": "Uninterrupted night frame",
+      "why": "Replaced R5's 'consistent single framing' phrasing with 'one clean, uninterrupted image per shot' so scale swings from EWS to CU stay unrestricted while keeping split-screens out.",
+      "vsR1": "Zero aspect-ratio terms and zero monochrome lock — tests pure framing across 16:9 and 9:16 night color.",
+      "bridge": {
+        "status": "Kept",
+        "auteur": "Prose creative brief establishing world and boundaries.",
+        "target": "Clean affirmative intent without locking shot size.",
+        "note": "Identical text passed to both aspect settings.",
+        "docHref": "../../language/macro-blocks/intent.html",
+        "docLabel": "Intent"
+      },
+      "guess": {
+        "text": "Both clips should stay single-image full-frame across all 8 cuts with crisp night reflections."
+      },
+      "outcomes": [
+        {
+          "seed": "R6a (16:9)",
+          "tag": "Realized",
+          "tone": "is-good",
+          "text": "8/8 crisp uninterrupted frames spanning wide yard to tight macro."
+        },
+        {
+          "seed": "R6b (9:16)",
+          "tag": "Realized",
+          "tone": "is-good",
+          "text": "8/8 clean vertical frames with tall atrium mullions and deep tracks."
+        }
+      ],
+      "jumpTarget": "#fig-r6-geometry",
+      "jumpLabel": "↓ Aspect stage"
+    },
+    {
+      "id": "characters",
+      "tag": "[CHARACTERS]",
+      "title": "Portrait-agnostic dual boundary",
+      "why": "Uses @image1 strictly once, strips all portrait traits and gendered pronouns, and pairs affirmative preservation (∩) with explicit garment exclusion (Ω \\ B) so any actor portrait swaps in cleanly.",
+      "vsR1": "R5 named Ruby's bob/freckles with positive-only replacement; R6 generalizes to any portrait and restores a universal clothing/collar exclusion.",
+      "bridge": {
+        "status": "Universal",
+        "auteur": "Swappable digital-actor identity binding.",
+        "target": "Single @image1 binding + positive and exclusionary guardrails.",
+        "note": "Drafted to swap cast members without edits (tested on Robbie only so far).",
+        "docHref": "../../language/macro-blocks/intent.html",
+        "docLabel": "Intent"
+      },
+      "guess": {
+        "text": "Zero pale sky-blue Oxford shirt bleed across all 16 combined shots while preserving likeness."
+      },
+      "outcomes": [
+        {
+          "seed": "R6a (16:9)",
+          "tag": "0/8 bleed",
+          "tone": "is-good",
+          "text": "Strong Robbie likeness and 0/8 blue shirt bleed; cyan in #6 is strictly signage bokeh."
+        },
+        {
+          "seed": "R6b (9:16)",
+          "tag": "0/8 bleed",
+          "tone": "is-good",
+          "text": "Strong likeness and 0/8 blue shirt bleed across all 8 vertical cuts."
+        }
+      ],
+      "jumpTarget": "#fig-r6-wardrobe",
+      "jumpLabel": "↓ Wardrobe proof"
+    },
+    {
+      "id": "aesthetic",
+      "tag": "[AESTHETIC]",
+      "title": "Single 2.5s hold + 3 aliases",
+      "why": "Tests one early 2.5-second hold (zero shot numbers in Pacing), pure diegetic night foley, cool-teal + warm-amber lighting, and 3 non-blue Wardrobe aliases hiding canary details.",
+      "vsR1": "Moves from R5's unequal 1.5s/3.0s holds (6 cuts) back to 8 cuts with one 2.5s hold (~1.08s budget / 1.07s actual avg in R6a).",
+      "bridge": {
+        "status": "Token map",
+        "auteur": "Structured lookbook with Label: desc -> TOKEN aliases.",
+        "target": "No [EMOTION] block; concise inline bindings used inside [SHOTLIST].",
+        "note": "Tests whether teal-cyan lighting stays distinct from sky-blue shirt bleed.",
+        "docHref": "../../craft/workflows/token-mapping.html",
+        "docLabel": "Token mapping"
+      },
+      "guess": {
+        "text": "Hold #3 ~2.5s, zero music/sighs, and all canary details resolve cleanly inside their assigned shots."
+      },
+      "outcomes": [
+        {
+          "seed": "R6a (16:9)",
+          "tag": "Hold hit · 2 exhales",
+          "tone": "is-note",
+          "text": "Dead-locked 2.54s hold, 0 music, but leaked 2 exhales (#3, #6), early tan gloves (#5), and snap front (#8)."
+        },
+        {
+          "seed": "R6b (9:16)",
+          "tag": "Hold cut · 0 exhales",
+          "tone": "is-note",
+          "text": "Clean audio + silver half-zip (#8), but truncated #3 to 1.46s and stretched #8 to 1.92s."
+        }
+      ],
+      "jumpTarget": "#fig-r6-pacing",
+      "jumpLabel": "↓ Hold & motion"
+    },
+    {
+      "id": "shotlist",
+      "tag": "[SHOTLIST]",
+      "title": "8 aspect & occlusion stress tests",
+      "why": "Deliberately mixes wide lateral shots (#1, #8), tall atrium/corridor shots (#3, #4), foreground-crossing occlusion traps (#2 columns, #5 pillar/sign), rear-view trap (#4), and right-hand glove insert (#7) with integrated affect.",
+      "vsR1": "Replaces R5's Group headers and standalone [EMOTION] with readable inline Subject wearing/in ALIAS bindings and bullet-level micro-expressions.",
+      "bridge": {
+        "status": "Inline L₃",
+        "auteur": "Unnumbered discontinuous setups with inline affect.",
+        "target": "Zero indirection between wardrobe, expression, and camera angle.",
+        "note": "Zero aspect-ratio terms anywhere in the bullets.",
+        "docHref": "../../language/macro-blocks/execution.html",
+        "docLabel": "Execution"
+      },
+      "guess": {
+        "text": "16:9 clears wide columns easily; 9:16 risks tighter pillar occlusion or cropped edges; #7 delivers right hand."
+      },
+      "outcomes": [
+        {
+          "seed": "R6a (16:9)",
+          "tag": "Fg wipe · Left hand",
+          "tone": "is-note",
+          "text": "Close foreground column wiped #2 cleanly; #7 rendered dorsal LEFT hand; #8 skipped pullback."
+        },
+        {
+          "seed": "R6b (9:16)",
+          "tag": "Bg col · Left hand",
+          "tone": "is-note",
+          "text": "#2 routed columns BEHIND Robbie; #5 grazed sleeve; #7 ALSO rendered dorsal LEFT hand."
+        }
+      ],
+      "jumpTarget": "#fig-r6-occlusion",
+      "jumpLabel": "↓ Occlusion strip"
+    }
+  ]
+}

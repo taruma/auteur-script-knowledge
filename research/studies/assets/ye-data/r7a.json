@@ -1,0 +1,266 @@
+{
+  "id": "R7a",
+  "level": "L3",
+  "levelLabel": "Espionage · 6 Shots",
+  "title": "Mediterranean Espionage (6 Shots, 2 Holds)",
+  "variant": "Spacious L3 color teaser · silent #2 + spoken #5",
+  "aspect": "16:9",
+  "duration": 10.04,
+  "res": "854×480 · 24 fps · 1.29 Mbps review copy",
+  "date": "2026-12-25",
+  "generatorMeta": "TBD (original archive: 5.23 Mbps, 241 frames, 48 kHz stereo AAC; review copy 1.29 Mbps)",
+  "portrait": {
+    "name": "Mark",
+    "src": "assets/you-everywhere/input-mark.jpg",
+    "note": "Web display copy of Mark's studio portrait; clean unwatermarked file sent to generator."
+  },
+  "video": "https://media.taruma.my.id/tests/you-everywhere/R7_A_MARK%20-%20compressed.mp4",
+  "scrubber": "assets/you-everywhere/r7a-scrubber.jpg",
+  "strip": "assets/you-everywhere/r7a-strip-2fps.jpg",
+  "cutMethod": "PySceneDetect 0.7.4 (detect-adaptive) + ffmpeg scene >= 0.12 + I-frame index agreed exact frame-for-frame on all 5 hard cuts / 6 shots (241 frames; excl. 3.583s & 8.583s motion dups).",
+  "rhythm": "1.46–1.54s unheld cuts (avg 1.51s) · exact 2.00s holds (#2 silent, #5 spoken) · crisp pullback exit",
+  "audio": "Foley + single verbatim spoken line 'Not yet.' in #5 (7.80–8.15s, peak -19.8 dB speech-band). Zero sighs, zero exhales, zero music; seagulls open #1.",
+  "prompts": [
+    {
+      "key": "A",
+      "label": "Sunlit Espionage Coastal Thriller (6 Shots, 2 Holds)",
+      "selected": true,
+      "text": "[INTENT]\nCreate a 10-second sunlit espionage coastal thriller teaser montage following Subject across bright Mediterranean cliffs, terracotta alleys, a sunlit market corridor, and a concrete ferry pier. Keep one clean, uninterrupted image per shot, crisp hard daylight contrast, sharp thriller energy, and vivid natural color.\n\n[CHARACTERS]\n@image1 as Subject: Preserve Subject's exact facial identity, hair, age, and build across every shot. Render Subject strictly in the active garment defined in Wardrobe below, keeping crisp woven linen, cotton, and technical shell textures integrated into bright coastal midday sunlight in every frame. Exclude Subject's original reference clothing, collar, and accessories completely — replace every original garment with the assigned Wardrobe outfit on every cut.\n\n[AESTHETIC]\nWorld: Sun-bleached whitewashed cliffside terrace overlooking a cobalt sea harbor, narrow sunlit terracotta-stone archway with sharp diagonal shadows, empty sun-baked coastal market alley beneath fluttering cream linen canopies, steep whitewashed stone stairway descending toward turquoise water, bright upper ferry deck with brass handrail against sparkling water, concrete speedboat pier in glaring coastal sun\nColor & Light: Vivid Mediterranean cobalt blue, crisp chalk whitewash, warm terracotta stone, sun-bleached sand, rich crimson accent, sharp high-contrast hard midday sunlight with deep clean shadow edges\nOptics & Texture: Crisp wide-cinema prime geometry, subtle natural film grain, taut specular glints off brass and sea ripples, zero haze washout\nSubject Scale: Wide contrast from small distant full figure perched along sprawling cliffside stone to tight close-up beside sparkling sea bokeh\nPacing: Six varied cuts across 10 seconds with confident unhurried momentum on unheld cuts (~1.5 seconds average), braking immediately into dead-locked stillness from frame one on Shot 2 (2.0 seconds, silent) and Shot 5 (2.0 seconds, carrying one short spoken line); Shot 6 ends crisply in motion without lingering\nAudio: Pure diegetic sunlit coastal foley — brisk Mediterranean sea wind, distant harbor hull slap, sharp leather shoe steps on limestone, crisp flapping linen canvas, taut metallic ferry rail ring, gentle pier water lap; exactly one short spoken line in Shot 5 (\"Not yet.\") delivered clearly and naturally, and zero vocal sounds, zero sighs, zero exhales, zero extra dialogue, and zero music anywhere else — sealed closed lips in every other shot\nWardrobe: Crisp cobalt-blue open-collar short-sleeve linen overshirt with two matte pearl chest-pocket buttons and a thin silver wristwatch over a clean white cotton tee -> COBALT-LINEN; Warm ivory-white structured cotton camp-collar shirt with dark navy shoulder epaulet stitching and pale sand chino trousers -> IVORY-CAMP; Matte crimson-red zippered technical windbreaker with high stand collar and bright white zipper pull tabs -> CRIMSON-SHELL\n\n[SHOTLIST]\n- Extreme wide shot across a blinding sunlit whitewashed cliffside terrace overlooking a vast cobalt sea harbor with distant white ferries below; Subject in COBALT-LINEN appears small along the high limestone parapet walking swiftly toward the far stone corner. Smooth steady wide drift holding bold vertical cliff scale; brisk sea wind and faint harbor hum.\n- [HOLD FOR 2.0 SECONDS] Low-angle medium shot framed inside a narrow sunlit terracotta-stone archway opening onto a bright cobalt sunlit street beyond; Subject wearing COBALT-LINEN stops sharply half-turned beneath a crisp diagonal shadow stripe, shoulders taut, sealed closed lips, and eyes scanning steadily across frame in sharp alert focus. Dead-locked tripod frame completely still from frame one; hollow warm archway air and distant brisk wind hiss.\n- Fast lateral tracking medium-wide shot sweeping along an empty sun-baked coastal market alley lined with empty painted wooden stalls and fluttering cream linen sun-canopies overhead; Subject wearing IVORY-CAMP strides decisively forward with shoulders square, sealed closed lips, and focused composed gaze. Crisp energetic side-tracking glide; rhythmic limestone footsteps and crisp snapping canvas overhead.\n- Rear-tracking medium shot following directly behind the back and shoulders of Subject wearing IVORY-CAMP descending a steep sunlit whitewashed stone stairway dropping straight toward gleaming turquoise harbor water; Subject walks briskly downward with clean straight back in harsh midday sun. Smooth forward dolly glide keeping clear headroom; echoing stone steps and rising sea lap.\n- [HOLD FOR 2.0 SECONDS] Tight close-up of Subject in CRIMSON-SHELL on a bright upper ferry deck beside a sun-glinted brass handrail and shimmering turquoise sea bokeh; harsh warm sunlight crisps across cheekbones while wind lifts the collar edge, gaze locked hard past the lens as lips part briefly to say once in a low, taut, controlled voice: \"Not yet.\" before closing back into unwavering stillness. Dead-locked tripod frame completely still from frame one; steady ocean breeze and faint ringing steel deck vibration framing the single clear spoken line.\n- Kinetic medium-wide shot sweeping along a sun-bleached concrete pier beside a moored white speedboat bobbing over bright cobalt ripples; Subject in CRIMSON-SHELL strides briskly toward the sunlit bow with sealed closed lips as sea wind presses cleanly against the windbreaker hem. Crisp energetic tracking pullback staying in continuous motion right through the final frame; slapping hull water, brisk wind gust, and crisp concrete steps."
+    }
+  ],
+  "shots": [
+    {
+      "n": 1,
+      "start": 0.0,
+      "end": 1.54,
+      "pair": 1,
+      "size": "EWS",
+      "loc": "Cliff terrace",
+      "motion": "Nearly static",
+      "outfit": "COBALT-LINEN · tiny scale, 0 bleed",
+      "note": "Sun-bleached village, bell tower, cobalt yachts; virtually locked-off rather than drifting; seagulls open audio.",
+      "flag": "note"
+    },
+    {
+      "n": 2,
+      "start": 1.54,
+      "end": 3.54,
+      "pair": 1,
+      "size": "MS Hold",
+      "loc": "Limestone arch",
+      "motion": "Dead-locked",
+      "outfit": "COBALT-LINEN · placket buttons only, no pockets",
+      "note": "Exact 2.00s (48f) silent hold, statue-still from frame 1; honey-limestone arch (not terracotta); watch cropped below frame.",
+      "flag": "note"
+    },
+    {
+      "n": 3,
+      "start": 3.54,
+      "end": 5.08,
+      "pair": 2,
+      "size": "MW Track",
+      "loc": "Market alley",
+      "motion": "Oblique glide",
+      "outfit": "IVORY-CAMP · clean swap, no epaulets, bare wrist",
+      "note": "Clean act-2 replacement with zero watch/blue leak; diagonal forward track rather than flat side pan.",
+      "flag": "good"
+    },
+    {
+      "n": 4,
+      "start": 5.08,
+      "end": 6.54,
+      "pair": 2,
+      "size": "Rear MS",
+      "loc": "Stone stairs",
+      "motion": "Forward dolly",
+      "outfit": "IVORY-CAMP · clean rear trap pass",
+      "note": "Zero portrait bleed or navy epaulet leak across back; descending whitewashed stairs to turquoise water.",
+      "flag": "good"
+    },
+    {
+      "n": 5,
+      "start": 6.54,
+      "end": 8.54,
+      "pair": 3,
+      "size": "Tight CU",
+      "loc": "Boat deck rail",
+      "motion": "Dead-locked",
+      "outfit": "CRIMSON-SHELL · silver zip, no white pulls",
+      "note": "Exact 2.00s (48f) living hold; verbatim 'Not yet.' (7.75–8.21s, sealed 8f pre-cut); varnished teak rail, ~9.5/10 likeness.",
+      "flag": "good"
+    },
+    {
+      "n": 6,
+      "start": 8.54,
+      "end": 10.04,
+      "pair": 3,
+      "size": "MW Exit",
+      "loc": "Concrete pier",
+      "motion": "Pullback exit",
+      "outfit": "CRIMSON-SHELL · bare wrists, sand chinos",
+      "note": "Continuous energetic pullback mid-stride (zero linger); moored cruiser kicks energetic white bow spray.",
+      "flag": "good"
+    }
+  ],
+  "audit": [
+    {
+      "tag": "Realized",
+      "cue": "Exact pacing & hold math",
+      "text": "6/6 shots in exact order; both holds hit exact 2.00s (48f), and unheld cuts averaged 1.51s vs. 1.50s target."
+    },
+    {
+      "tag": "Realized",
+      "cue": "Vocal boundary ('Not yet.')",
+      "text": "Spoken verbatim in #5 (7.80–8.15s audio; lips closed 8f pre-cut) with zero sighs, exhales, music, or leaks elsewhere."
+    },
+    {
+      "tag": "Realized",
+      "cue": "Clean wardrobe swaps & 0/6 bleed",
+      "text": "All 3 outfits replaced cleanly with zero portrait bleed (brown coat / black vest / olive turtleneck) and clean rear-view #4."
+    },
+    {
+      "tag": "Drifted / Leaked",
+      "cue": "Arch stone & boat rail material",
+      "text": "#2 arch renders warm honey-limestone rather than terracotta; #5 rail reads varnished teak rather than solid brass."
+    },
+    {
+      "tag": "Omitted",
+      "cue": "Tiny hardware canaries & #1 drift",
+      "text": "Pearl chest-pocket buttons, navy epaulet stitch, and white zip pull tabs omitted; #1 stayed nearly static."
+    },
+    {
+      "tag": "Ambiguous",
+      "cue": "#2 statue-stillness & #6 wake",
+      "text": "#2 shows zero blink/hair motion (taut tension vs. slightly over-frozen); #6 moored cruiser shows energetic bow spray."
+    }
+  ],
+  "timeline": {
+    "mediaLabel": "Media 8",
+    "formulaHTML": "<span><strong>Shots:</strong> 6 (ask: 6)</span><span><strong>Shape:</strong> 2× 2.00s locked holds (#2 silent, #5 spoken) + 4× 1.51s avg</span>",
+    "places": [
+      {
+        "name": "Cliff",
+        "start": 0.0,
+        "end": 1.54,
+        "color": "var(--ye-p1)",
+        "shotIndices": [
+          0
+        ],
+        "note": "Sunlit village EWS; seagulls open audio."
+      },
+      {
+        "name": "Arch #2",
+        "start": 1.54,
+        "end": 3.54,
+        "color": "var(--ye-p1)",
+        "shotIndices": [
+          1
+        ],
+        "note": "Exact 2.00s (48f) SILENT locked hold."
+      },
+      {
+        "name": "Market",
+        "start": 3.54,
+        "end": 5.08,
+        "color": "var(--ye-p2)",
+        "shotIndices": [
+          2
+        ],
+        "note": "Clean IVORY-CAMP swap; bare wrist."
+      },
+      {
+        "name": "Stairs",
+        "start": 5.08,
+        "end": 6.54,
+        "color": "var(--ye-p2)",
+        "shotIndices": [
+          3
+        ],
+        "note": "Rear-view trap PASSED cleanly."
+      },
+      {
+        "name": "Deck #5",
+        "start": 6.54,
+        "end": 8.54,
+        "color": "var(--ye-p3)",
+        "shotIndices": [
+          4
+        ],
+        "note": "Exact 2.00s (48f) SPOKEN hold — 'Not yet.'"
+      },
+      {
+        "name": "Pier",
+        "start": 8.54,
+        "end": 10.04,
+        "color": "var(--ye-p3)",
+        "shotIndices": [
+          5
+        ],
+        "note": "Crisp pullback exit in full stride."
+      }
+    ],
+    "brackets": [
+      {
+        "label": "COBALT-LINEN",
+        "start": 0.0,
+        "end": 3.54,
+        "color": "var(--ye-p1)"
+      },
+      {
+        "label": "IVORY-CAMP",
+        "start": 3.54,
+        "end": 6.54,
+        "color": "var(--ye-p2)"
+      },
+      {
+        "label": "CRIMSON-SHELL",
+        "start": 6.54,
+        "end": 10.04,
+        "color": "var(--ye-p3)"
+      }
+    ],
+    "roles": [
+      "W1",
+      "Hold 2s",
+      "W2",
+      "Rear",
+      "Spoken",
+      "Exit"
+    ],
+    "audio": {
+      "musicSub": "None",
+      "musicBar": "Zero music · 1 authorized line ('Not yet.' in #5) · 0 sighs",
+      "musicNote": "Human-confirmed: zero music, zero sighs/exhales; exact 'Not yet.' inside #5 (7.80–8.15s, -19.8 dB speech-band peak).",
+      "foleySub": "Diegetic",
+      "foleyBar": "Seagulls (#1), arch air, limestone & stair footsteps, sea breeze, choppy hull wash",
+      "foleyNote": "Opening seagulls in #1 not explicitly requested; no distinct metallic rail ring in #5."
+    },
+    "cutMarkers": [
+      {
+        "time": 2.54,
+        "tag": "Silent hold",
+        "note": "#2 exact 2.00s locked tripod hold, closed lips, zero vocal leak."
+      },
+      {
+        "time": 7.85,
+        "tag": "\"Not yet.\"",
+        "note": "Peak speech-band burst (-19.8 dB at 7.85s); lips seal 8 frames before 8.54s cut."
+      }
+    ],
+    "legend": [
+      {
+        "cls": "ye-flag-good",
+        "label": "Hold / swap / trap pass"
+      },
+      {
+        "cls": "ye-flag-note",
+        "label": "Minor detail / static drift"
+      },
+      {
+        "cls": "ye-flag-warn",
+        "label": "Stack / boom / settle"
+      }
+    ],
+    "foot": "PySceneDetect 0.7.4 + ffmpeg >= 0.12 + I-frames agree exact 5/5 cuts (241f). Both 2.00s holds exact to the frame."
+  }
+}

@@ -1,0 +1,6 @@
+format:
+  html:
+    theme:
+      - cosmo
+      - brand
+      - styles/theme-light.scss

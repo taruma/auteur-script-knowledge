@@ -1,0 +1,127 @@
+/* Shared study & essay layout primitives (theme-token aligned, zero study-specific widgets).
+ * Opt-in per study via:
+ *   include-in-header:
+ *     - text: '<link rel="stylesheet" href="assets/study.css">'
+ *
+ * Uses global palette/typography tokens from styles/theme-*.scss and layout widths from
+ * styles/layout.css (--as-body-w, --as-media-w, --as-wide-w).
+ *
+ * Width containers (defined in styles/layout.css SSOT — do NOT duplicate max-width px here):
+ *   - Default prose & compact tables: --as-body-w (760px)
+ *   - ::: {.study-outset}:            --as-media-w (1000px) — multi-column tables & diagrams
+ *   - ::: {.study-wide}:              --as-wide-w (1360px)  — extra-wide plates/strips
+ *   - ::: {.eval-wide}:               --as-wide-w (1360px)  — legacy Grocery Run alias
+ * Full design & override reference: docs/layout-and-design.md
+ */
+
+/* Metadata grid (4 columns desktop, 2 columns mobile) */
+.study-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem 1.1rem;
+  padding: 0.9rem 1.1rem;
+  margin: 0.75rem 0 0.55rem;
+  border: 1px solid var(--as-border-strong, rgba(31, 31, 28, 0.14));
+  border-radius: 10px;
+  background: var(--as-surface, rgba(31, 31, 28, 0.03));
+  font-size: 0.84rem;
+}
+
+@media (max-width: 767px) {
+  .study-meta-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.study-meta-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--as-muted, #5e5b54);
+  margin-bottom: 0.18rem;
+}
+
+.study-meta-val {
+  color: var(--as-ink, #1f1f1c);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+/* Disclosure & funding note beneath metadata grid */
+.study-disclosure {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--as-muted, #5e5b54);
+  margin: 0 0 1.25rem;
+  padding: 0 0.2rem;
+}
+
+.study-disclosure strong {
+  color: var(--as-ink, #1f1f1c);
+  font-weight: 600;
+}
+
+/* Academic paper-style Abstract: inset serif column, hairline rules, no card chrome */
+body.docked main.content .study-abstract,
+.study-abstract {
+  max-width: 44rem;
+  margin: 1.75rem auto 2.35rem;
+  padding: 1.4rem 0.75rem 1.3rem;
+  border-top: 1px solid var(--as-border-strong, rgba(31, 31, 28, 0.14));
+  border-bottom: 1px solid var(--as-border, rgba(31, 31, 28, 0.10));
+  border-left: none;
+  border-right: none;
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--as-font-serif, Georgia, serif);
+  font-optical-sizing: auto;
+  font-size: 1.08rem;
+  line-height: 1.66;
+  color: var(--as-ink, #1f1f1c);
+  text-align: left;
+}
+
+.study-abstract strong {
+  font-weight: 600;
+}
+
+.study-abstract > p:first-child {
+  margin: 0 0 0.75rem;
+  text-align: center;
+}
+
+.study-abstract-label {
+  display: inline-block;
+  font-family: var(--as-font-serif, Georgia, serif);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--as-muted, #5e5b54);
+}
+
+.study-abstract p {
+  margin-bottom: 0.85rem;
+}
+
+.study-abstract p:last-child {
+  margin-bottom: 0;
+}
+
+.study-abstract code {
+  font-size: 0.78em;
+  padding: 0.08em 0.28em;
+  vertical-align: 0.04em;
+}
+
+.study-abstract mjx-container {
+  font-size: 0.94em;
+}
+
+@media (max-width: 575px) {
+  .study-abstract {
+    padding: 1.1rem 0.25rem 1rem;
+  }
+}

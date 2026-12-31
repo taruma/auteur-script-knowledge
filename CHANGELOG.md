@@ -22,10 +22,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 #### Fixed
 
+- Ruled Quarto float tables now default to left-aligned headers and cells rather than inheriting center alignment from `.quarto-figure-center` (explicit Markdown column alignment still overrides).
+- The glossary filter and shortcodes now resolve the project root safely when `quarto.project.directory` is unavailable, preventing crashes during standalone or emulated-filter renders.
 - The [Grocery Run Evaluation](research/studies/grocery-run-seedance-eval.qmd) chart and tooltip now show a 27.5% probability of “No major failure” for Test 02, matching the original evaluation and study text.
 
 #### Added
 
+- Added **You, Everywhere (Part 1)** ([Manual Trials](research/studies/you-everywhere-part-1.qmd), `Rev 1.0`, $R_1$–$R_9$, `18` clips across `12` distinct worlds, Triads A–C, plus `34` linked **Rules of thumb**) to the **Research → Studies & essays** sidebar and [Research overview](research/overview.qmd), with externalized JSON payloads (`assets/ye-data/`) and a fast local authoring profile (`_quarto-fast.yml`). Part 2 (`you-everywhere-part-2.qmd`) remains hidden as an unpublished draft.
+- Added a lightweight shared study stylesheet (`research/studies/assets/study.css`) with theme-aligned metadata grid, disclosure note, and serif abstract primitives so new studies stay decoupled from `Grocery Run Evaluation` chart and interactive assets.
+- Added custom `.study-outset` (`--as-media-w` / `1000px`) and `.study-wide` (`--as-wide-w` / `1360px`, alongside legacy `.eval-wide`) containers inside the desktop 3-column shell — avoiding Quarto's built-in `.column-*` nested-grid collisions and sidebar auto-collapse — while keeping captions at body reading measure (`760px`).
 - The [Grocery Run Evaluation](research/studies/grocery-run-seedance-eval.qmd) now uses an optimized `1200×630` social cover and matching preview description for Open Graph and Twitter/X cards. Readers can expand the cover below the abstract.
 
 ---

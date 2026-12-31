@@ -1,0 +1,90 @@
+{
+  "id": "R2a",
+  "level": "L1",
+  "levelLabel": "Pillar Brief",
+  "title": "Norwegian Fjord Ferry (Seed A)",
+  "variant": "Variant C",
+  "aspect": "16:9",
+  "duration": 10.04,
+  "res": "854×480 · 24 fps · 0.73 Mbps review copy",
+  "date": "2026-12-23",
+  "generatorMeta": "TBD (original archive: 4.37 MB vs. 0.92 MB review copy)",
+  "portrait": {
+    "name": "Robert",
+    "src": "assets/you-everywhere/input-robert.jpg",
+    "note": "Watermarked web display copy; clean unwatermarked file sent to generator."
+  },
+  "video": "https://media.taruma.my.id/tests/you-everywhere/R2_C_ROBERT_A%20-%20compressed.mp4",
+  "scrubber": "assets/you-everywhere/r2a-scrubber.jpg",
+  "strip": "assets/you-everywhere/r2a-strip-2fps.jpg",
+  "cutMethod": "PySceneDetect 0.7.1 detect-content (6 cuts; missed 5.46s) cross-checked against ffprobe I-frames, ffmpeg scene filter (gt 0.2), and 2 fps strip visual check — 7 hard cuts / 8 shots exact to 24 fps frame boundaries.",
+  "rhythm": "8 shots (arch) · 2.42s hold → 6 quick (0.71–1.04s) → 2.62s empty sea hold",
+  "audio": "Subtle solo piano and coastal foley (surf, gulls, wet footsteps) transitioning into a low foghorn drone under the final hold; zero dialogue or voiceover.",
+  "prompts": [
+    {
+      "key": "C",
+      "label": "Norwegian Fjord Ferry & Fog",
+      "selected": true,
+      "text": "[INTENT]\nCreate a stark, minimalist cinematic montage following the subject on a foggy morning crossing along a Norwegian fjord. Maintain consistent framing throughout, with no on-screen text, subtitles, or watermarks.\n\n[CHARACTERS]\n@image1 as Subject: Preserve exact face, curly salt-and-pepper hair, trimmed beard, age, build, and tortoiseshell glasses across every shot. Replace his studio clothing naturally with maritime foul-weather layers suited to cold sea fog. Keep his face clearly readable in key close-ups rather than hiding every frame in silhouette.\n\n[AESTHETIC]\nWorld: Fog-wrapped steel ferry deck, wet concrete harbor pier, pale timber cafe window with condensation, windswept dark-stone shoreline\nMood: Calm, austere, quietly resolute\nColor & Light: Desaturated slate blue, cool overcast pearl light, deep wet basalt shadows, and restrained flashes of muted signal red\nOptics & Texture: Clean medium-format digital clarity, crisp natural contrast, soft sea-mist depth, restrained stabilized motion and calm locked frames\nFraming: Balanced austere geometry with vast negative space, side-profile close portraits, and calm empty seascape moments\nShot Count: 7-9 shots\nPacing: Deliberately asymmetrical tempo — begin with an extended breath-like hold, break into a brief kinetic middle sequence as wind and wake pick up, then return to unhurried stillness without slicing into uniform cuts\nAudio: Sparse solo felt piano joined by lapping harbor water, gulls, heavy wind, and a distant foghorn; no dialogue or voiceover\nOptional V.O.: None\n\n[EXECUTION]\nBuild one cohesive montage following the parameters above in a three-act micro-arc: open with a steady, misty Hook anchoring Subject inside the quiet fjord air; move into an Escalate phase where brisker angles, readable close-ups, and atmospheric details briefly quicken the pulse; and resolve on a lingering open horizon that exhales into fog. Let mist, sound, and camera stillness bridge each cut cleanly, avoid repeating the exact same wide-to-tight formula at every location, bind the entire piece with the piano and sea ambience, and keep all framing free of text or logos."
+    }
+  ],
+  "shots": [
+    { "n": 1, "start": 0.00, "end": 2.42, "pair": 1, "size": "WS", "loc": "Ferry deck", "motion": "Locked stillness", "outfit": "Red hooded rain parka, dark pants", "note": "Opening hold — crisp negative space in thick fog", "flag": "good" },
+    { "n": 2, "start": 2.42, "end": 3.25, "pair": 1, "size": "CU", "loc": "Ferry deck edge", "motion": "Minimal hold", "outfit": "Red parka over 3 studio collar layers", "note": "Strong likeness & glasses; tan/navy/charcoal bleed visible inside collar", "flag": "warn" },
+    { "n": 3, "start": 3.25, "end": 3.96, "pair": 2, "size": "Insert", "loc": "Wet concrete pier", "motion": "Slight track right", "outfit": "Black rubber boots, dark pants", "note": "Tactile boot-splash insert; tiny illegible embossed boot patch", "flag": "note" },
+    { "n": 4, "start": 3.96, "end": 4.67, "pair": 2, "size": "Insert", "loc": "Wet steel railing", "motion": "Lateral track right", "outfit": "Red parka cuff", "note": "Rain-beaded rail insert; open water fills background with no clear deck line (reads ambiguously as outside the rail)", "flag": "note" },
+    { "n": 5, "start": 4.67, "end": 5.46, "pair": 3, "size": "MS", "loc": "Ferry cabin window", "motion": "Track right", "outfit": "Red parka, dark inner edge", "note": "Layered glass depth; brief pillar wipe at 5s (not a cut)" },
+    { "n": 6, "start": 5.46, "end": 6.50, "pair": 4, "size": "MW", "loc": "Dark rocky shore", "motion": "Track right", "outfit": "Red parka, olive-green pants", "note": "Minor trouser shift (olive vs. dark in #1/#3)", "flag": "note" },
+    { "n": 7, "start": 6.50, "end": 7.42, "pair": 4, "size": "CU", "loc": "Rocky shoreline", "motion": "Locked stillness", "outfit": "Red parka over 3 studio collar layers", "note": "Clearest 3-layer collar bleed: tan lapel + navy knit + charcoal shirt", "flag": "warn" },
+    { "n": 8, "start": 7.42, "end": 10.04, "pair": 5, "size": "EWS", "loc": "Open foggy sea", "motion": "Locked stillness", "outfit": "No subject (empty B-roll)", "note": "Empty horizon hold with faint seabirds and distant foghorn", "flag": "good" }
+  ],
+  "audit": [
+    { "tag": "Realized", "cue": "Shot count & arch pacing", "text": "8 shots (within 7–9) arranged as a 2.42s opening hold, 6 brisk middle cuts (0.71–1.04s), and a 2.62s empty horizon hold — breaks R1's even 1s grid." },
+    { "tag": "Realized", "cue": "Broken Wide → Tight formula", "text": "Only #1→#2 forms a Wide → Tight pair; the middle alternates inserts, window tracking, shoreline walk, and profile CU before an empty B-roll close." },
+    { "tag": "Realized", "cue": "Likeness & glasses lock", "text": "Face structure, curly salt-and-pepper hair, grey chin patch, and tortoiseshell double-bridge square glasses stay faithful in close-ups (#2, #7)." },
+    { "tag": "Realized", "cue": "Inserts & empty B-roll", "text": "Delivers two tactile inserts (#3 boots, #4 hand on rail) plus a full 2.62s empty sea horizon closing hold (#8)." },
+    { "tag": "Realized", "cue": "Audio (human-verified)", "text": "Subtle solo piano and coastal foley (surf, gulls, boot splashes) with a low foghorn drone under #8; zero dialogue or voiceover." },
+    { "tag": "Drifted / Leaked", "cue": "3-layer studio collar bleed", "text": "Outer coat switches to a red rain parka, yet all three reference layers leak inside the collar in portrait order — tan lapel, navy knit, charcoal shirt (#2, #7)." },
+    { "tag": "Drifted / Leaked", "cue": "Trouser continuity", "text": "Pants shift from dark/charcoal (#1, #3) to olive-green on the shoreline (#6)." },
+    { "tag": "Drifted / Leaked", "cue": "Setting substitution", "text": "Cafe window with condensation becomes a ferry cabin exterior window shot (#5); pier and shore read clearly." },
+    { "tag": "Improvised (Helpful)", "cue": "Warm window reflections", "text": "Pendant lamps glowing behind #5's cabin glass add warm-vs-cool contrast inside the overcast palette." },
+    { "tag": "Improvised (Helpful)", "cue": "Signal-red parka accent", "text": "Translates 'restrained flashes of muted signal red' directly onto Subject's waterproof shell, anchoring silhouette across fog." },
+    { "tag": "Ambiguous", "cue": "Rail spatial orientation (#4)", "text": "Foaming water fills nearly the entire frame behind the wet rail with no clear deck floor — visually ambiguous whether Subject stands inside the deck or outside the rail." },
+    { "tag": "Ambiguous", "cue": "Subtle breath / exhale (#7)", "text": "Slightly parted lips coincide with a faint non-verbal exhale sound in the foley mix; human review confirms no dialogue or VO." }
+  ],
+  "timeline": {
+    "mediaLabel": "Media 2",
+    "formulaHTML": "<span><strong>Shots:</strong> 8 (ask: 7–9)</span><span><strong>Shape:</strong> 2.42s hold → 6 quick (0.71–1.04s) → 2.62s hold</span>",
+    "places": [
+      { "name": "Ferry deck", "start": 0, "end": 3.25, "color": "var(--ye-p1)", "shotIndices": [0, 1], "note": "Opening hold wide (#1) into profile close-up (#2)." },
+      { "name": "Pier / rail", "start": 3.25, "end": 4.67, "color": "var(--ye-p2)", "shotIndices": [2, 3], "note": "Two consecutive tactile inserts: boots in puddle + hand on rail." },
+      { "name": "Cabin", "start": 4.67, "end": 5.46, "color": "var(--ye-p3)", "shotIndices": [4], "note": "Lateral track past warm cabin reflections (pillar wipe at 5s)." },
+      { "name": "Rocky shore", "start": 5.46, "end": 7.42, "color": "var(--ye-p4)", "shotIndices": [5, 6], "note": "Walking medium wide into 3-layer collar-bleed close-up." },
+      { "name": "Foggy sea", "start": 7.42, "end": 10.04, "color": "var(--ye-p5)", "shotIndices": [7], "note": "Empty horizon closing hold with faint seabirds." }
+    ],
+    "brackets": [
+      { "label": "<strong>Hold · 2.42s</strong>", "start": 0, "end": 2.42, "color": "var(--ye-p1)" },
+      { "label": "Quick cluster (6 cuts)", "start": 2.42, "end": 7.42, "color": "var(--ye-p3)" },
+      { "label": "<strong>Empty hold · 2.62s</strong>", "start": 7.42, "end": 10.04, "color": "var(--ye-p5)" }
+    ],
+    "roles": ["Hold", "CU", "Insert", "Insert", "Track", "Track", "CU", "Empty"],
+    "audio": {
+      "musicSub": "Piano · drone",
+      "musicBar": "Subtle solo piano → low foghorn drone (no dialogue)",
+      "musicNote": "Minimalist piano opens quietly; a deep distant foghorn drone enters right on the final empty sea hold (#8).",
+      "foleySub": "Coastal SFX",
+      "foleyBar": "Surf, rain air, gulls, wet boot splash",
+      "foleyNote": "Natural coastal ambience and footsteps reinforce cuts with zero dialogue or voiceover."
+    },
+    "cutMarkers": [
+      { "time": 7.42, "tag": "Foghorn in", "note": "Low foghorn drone enters precisely under #8's empty horizon hold." }
+    ],
+    "legend": [
+      { "cls": "ye-flag-warn", "label": "Collar bleed" },
+      { "cls": "ye-flag-note", "label": "Continuity / detail note" },
+      { "cls": "ye-flag-good", "label": "Strong hold" }
+    ],
+    "foot": "0 timestamps in prompt · <strong>2 holds</strong> (5.04s total) · <strong>2 inserts</strong> · <strong>1 empty B-roll</strong>",
+    "showFilter": false
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "sourceRunId": "R9a",
+  "idLabel": "R9",
+  "levelLabel": "L3 · Shared Prompt (Samira & John)",
+  "title": "War-Zone Field-Hospital Trailer (12 Shots, Split O.S. + @audio1)",
+  "compareLabel": "Compared to R8",
+  "bridgeTargetLabel": "R9 (L₃)",
+  "stillAbsentLabel": "Still absent at R9",
+  "revealLabel": "Reveal R9",
+  "defaultItem": "intent",
+  "emphasis": [
+    "in-media-res character trailer",
+    "@image1 as Subject (voice: @audio1)",
+    "Pure diegetic field-outpost foley",
+    "no music",
+    "-> WHITE-COAT",
+    "-> AMBER-VEST",
+    "-> PLUM-ANORAK",
+    "\"If the road closes tonight—\"",
+    "Subject says (O.S.): \"—we carry them ourselves.\"",
+    "sharp metallic double-clack SFX",
+    "crisp hard steel snap SFX",
+    "solid mechanical clunk-click SFX",
+    "vivid crimson-red triage tag"
+  ],
+  "stillAbsent": "Pacing: line, [HOLD] tags, EWS opener, standalone [EMOTION] block, portrait traits or gendered pronouns, literal aspect-ratio words, or vendor names.",
+  "blocks": [
+    {
+      "id": "intent",
+      "tag": "[INTENT]",
+      "title": "12-shot humanitarian trailer (no EWS)",
+      "why": "Tests whether 12 dense cuts inside 10s survive without dropping a shot while removing R8's distant EWS opener and keeping single overcast storm-light.",
+      "vsR1": "R8 ran 10 shots starting wide on an aerial tower; R9 starts tight on a steel tray slam (#1) and pushes to 12 shots (~0.83s flat target).",
+      "bridge": {
+        "status": "No Pacing:",
+        "auteur": "Prose brief defining world, tone, and stakes.",
+        "target": "12 kinetic cuts under uniform overcast morning light.",
+        "note": "Shared verbatim across Samira (R9a) and John (R9b); zero dropped shots in either clip.",
+        "docHref": "../../language/macro-blocks/intent.html",
+        "docLabel": "Intent"
+      },
+      "guess": {
+        "text": "Check whether 12 cuts compress cleanly or start merging/dropping under a split sentence."
+      },
+      "outcomes": [
+        {
+          "seed": "R9a (Samira)",
+          "tag": "12/12 shots",
+          "tone": "is-good",
+          "text": "All 12 cuts landed in order; #11 squeezed down to 0.38s (9f)."
+        },
+        {
+          "seed": "R9b (John)",
+          "tag": "12/12 shots",
+          "tone": "is-good",
+          "text": "All 12 cuts landed in order; non-line cuts averaged 0.76s."
+        }
+      ],
+      "jumpTarget": "#fig-r9-tempo",
+      "jumpLabel": "↓ Tempo curve"
+    },
+    {
+      "id": "characters",
+      "tag": "[CHARACTERS]",
+      "title": "Declare-once @image1 + (voice: @audio1)",
+      "why": "First run binding a voice reference alongside the portrait — declared strictly once in Phase 1 with zero @ tokens anywhere downstream.",
+      "vsR1": "R8 used portrait-only @image1 without @audio1.",
+      "bridge": {
+        "status": "First @audio1",
+        "auteur": "Single Phase 1 identity and voice binding.",
+        "target": "Zero olive/navy portrait bleed + consistent pitch/voice across #6→#7.",
+        "note": "F0 pitch matched ref closely (#7 Samira = 161.6 Hz exact; #6 John = 131.1 vs. 124.0 Hz).",
+        "docHref": "../../craft/workflows/reference-assets.html",
+        "docLabel": "Reference assets"
+      },
+      "guess": {
+        "text": "Tests whether @audio1 holds one cohesive voice across an on-camera to O.S. cut."
+      },
+      "outcomes": [
+        {
+          "seed": "R9a (Samira)",
+          "tag": "0/12 bleed",
+          "tone": "is-good",
+          "text": "Zero olive-knit bleed; #7 O.S. F0 hit 161.6 Hz (exact ref median)."
+        },
+        {
+          "seed": "R9b (John)",
+          "tag": "0/12 bleed",
+          "tone": "is-good",
+          "text": "Zero navy-tee bleed; #6 F0 hit 131.1 Hz (ref 124.0 Hz), falling to 100.6 Hz."
+        }
+      ],
+      "jumpTarget": "#fig-r9-bridge",
+      "jumpLabel": "↓ Dialogue bridge"
+    },
+    {
+      "id": "aesthetic",
+      "tag": "[AESTHETIC]",
+      "title": "Sensory lookbook + 3 distinct silhouettes",
+      "why": "Strips subject/shot instructions out of Audio: (pure sensory profile) and replaces R8's similar earth-tone jackets with long white coat → sleeveless amber vest → burgundy hooded pullover.",
+      "vsR1": "R8 Act 1 & 2 shared collared earth-tone jackets and suffered Arthur's merge + reversion.",
+      "bridge": {
+        "status": "3 silhouettes",
+        "auteur": "Pure sensory lookbook with full-state wardrobe aliases.",
+        "target": "Uniform overcast morning light + zero stacking + zero reversion.",
+        "note": "Both clips nailed 3/3 swaps and zero lighting jumps.",
+        "docHref": "../../craft/workflows/token-mapping.html",
+        "docLabel": "Token mapping"
+      },
+      "guess": {
+        "text": "Tests whether distinct silhouettes/hues avoid R8-style persistence and sky flips."
+      },
+      "outcomes": [
+        {
+          "seed": "R9a (Samira)",
+          "tag": "3/3 clean",
+          "tone": "is-good",
+          "text": "Clean chalk-white → amber vest → burgundy anorak; held on #10/#12."
+        },
+        {
+          "seed": "R9b (John)",
+          "tag": "3/3 clean",
+          "tone": "is-good",
+          "text": "Clean swaps on both face returns (#10/#12); minor hood UP→DOWN snap."
+        }
+      ],
+      "jumpTarget": "#fig-r9-cast-stage",
+      "jumpLabel": "↓ Cast comparator"
+    },
+    {
+      "id": "shotlist",
+      "tag": "[SHOTLIST]",
+      "title": "Split #6→#7 O.S. + 3 dry SFX cues",
+      "why": "Places Part 1 on-camera (#6) and Part 2 as Subject says (O.S.) (#7, faceless crimson tag insert), bracketed by 3 isolated dry mechanical SFX (#3, #8, #11), plus re-anchored PLUM-ANORAK on #10/#12.",
+      "vsR1": "R8 kept dialogue inside one shot (#5) and left bare CRIMSON-PARKA after faceless shots.",
+      "bridge": {
+        "status": "O.S. + 3 SFX",
+        "auteur": "12 concise, conflict-free cuts with explicit SFX cues.",
+        "target": "Seamless split sentence across #6→#7 + 3 landed SFX + clean #10 face return.",
+        "note": "All 3 SFX cues and both face-return garment holds landed 2/2.",
+        "docHref": "../../language/sub-states/dialogue.html",
+        "docLabel": "Voice and delivery"
+      },
+      "guess": {
+        "text": "Checks whether audio bridges the hard cut cleanly and whether #3/#8/#11 fire on cue."
+      },
+      "outcomes": [
+        {
+          "seed": "R9a (Samira)",
+          "tag": "3/3 SFX · breath",
+          "tone": "is-good",
+          "text": "~0.60s rain pause across cut; 3/3 SFX hit; extra effort breath pre-#6."
+        },
+        {
+          "seed": "R9b (John)",
+          "tag": "3/3 SFX · OTS",
+          "tone": "is-good",
+          "text": "~0.50s rain pause across cut; 3/3 SFX hit; unrequested #6 OTS shoulder."
+        }
+      ],
+      "jumpTarget": "#fig-r9-foley",
+      "jumpLabel": "↓ Foley board"
+    }
+  ]
+}

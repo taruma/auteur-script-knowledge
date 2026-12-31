@@ -1,0 +1,227 @@
+#### $R_3$ — Alpine Lake & Dome ($L_2$) {#sec-r3}
+
+To isolate **pool indirection** without jumping straight to shot-by-shot binding, $R_3$ deliberately pairs two distinct $L_2$ prompts on **Rosa**'s neutral studio portrait (plain dark-navy crewneck tee, dark wavy hair, bright yellow front streak) — testing whether pool-indirection drift repeats across opposite worlds aimed at **wonder and happiness**:
+
+- **$R_{3a}$ (Variant B — Alpine Lake):** sunlit turquoise water, wildflowers, bright piano and plucked strings.
+- **$R_{3b}$ (Variant C — Botanical Dome):** blue-hour conservatory, amber lanterns, glowing ferns, harp and cello swells.
+
+Both add a decoupled `[EMOTION]` chain, separate `[LOCATION POOL]` ($5$ items) and `[WARDROBE POOL]` ($4$ items), and eight unnumbered generic shot-role bullets — dropping $R_2$'s `World` key inside `[AESTHETIC]` ($9 \to 8$ keys) because locations moved into `[LOCATION POOL]`. Both also carry two wording fixes from $R_2$: a **generalized `[CHARACTERS]` line** (never naming Rosa's hair streak) and **explicit inner-layer exclusion**. Every pool outfit avoids navy tees so any portrait bleed stands out immediately.
+
+Both verbatim $L_2$ structures sit in @fig-r3-prompt.
+
+::: {.study-outset}
+::: {#fig-r3-prompt}
+```{=html}
+<div class="ye-dissector-tabs"
+     data-ye-dissector-pair="R3a,R3b"
+     data-ye-label-a="Variant B · Alpine Lake"
+     data-ye-label-b="Variant C · Botanical Dome"
+     role="region"
+     aria-label="Interactive annotated breakdown of both verbatim R3 prompts"></div>
+```
+
+Annotated $R_3$ prompts ($R_{3a}$ and $R_{3b}$).
+:::
+
+<script type="application/json" data-ye-dissector-data="R3a" data-ye-src="assets/ye-data/r3a-dissector.json"></script>
+
+<script type="application/json" data-ye-dissector-data="R3b" data-ye-src="assets/ye-data/r3b-dissector.json"></script>
+:::
+
+Adding `[EMOTION]` as its own Macro-Block addresses performance directly — stating *what the actor plays* when the camera lands on her, rather than leaving framing and setting to carry mood alone. Detached pools read as ordered lists to a human author, testing whether the generator preserves them top to bottom.
+
+@med-r3-card pairs both unedited first-pass clips with their separate verbatim prompts.
+
+::: {.study-outset .ye-run-figure}
+::: {#med-r3-card}
+
+<div class="ye-run-pair"
+     data-ye-pair="R3a,R3b"
+     data-ye-pair-id="R3"
+     data-ye-pair-title="Alpine Lake &amp; Botanical Dome"
+     data-ye-pair-sub="2 distinct L2 prompts · Rosa · 16:9 · 10.04s"
+     data-ye-label-a="Variant B"
+     data-ye-label-b="Variant C"
+     data-ye-note-a="1.42s → 0.79s → 2.04s · 5/5 locs · laughter #7 (~7.00s)"
+     data-ye-note-b="1.63s → 0.83s → 1.62s · 4/5 locs · 'haah' #4 (~4.20s)"
+     data-ye-separate-prompts="true"
+     data-ye-default-tab="compare"></div>
+
+$R_3$ run plate — Alpine Lake & Dome ($L_2$, Rosa, $10\,\text{s}$).
+:::
+
+<script type="application/json" data-ye-data="R3a" data-ye-src="assets/ye-data/r3a.json"></script>
+
+<script type="application/json" data-ye-data="R3b" data-ye-src="assets/ye-data/r3b.json"></script>
+:::
+
+##### Shared-ruler pacing & planning prior
+
+@fig-r3-grid stacks both clips on one $0\text{–}10\,\text{s}$ ruler. Both landed $8$ shots, pushed their fastest cut onto #3 (Tactile Insert), and avoided consecutive **Wide $\to$ Tight** loops — while spending nearly half the clip on empty frames (**$46\%$** in $R_{3a}$, **$45\%$** in $R_{3b}$).
+
+::: {.study-outset}
+::: {#fig-r3-grid}
+```{=html}
+<div class="ye-grid-diagram"
+     data-ye-grid-pair="R3a,R3b"
+     data-ye-label-a="Variant B"
+     data-ye-label-b="Variant C"
+     data-ye-media-label="Media 3"
+     data-ye-legend-warn="Drift / vocal leak"
+     data-ye-shared-audio="Score + ambient foley (Variant B: laughter #7 ~7.00s · Variant C: 'haah' #4 ~4.20s) · zero dialogue"
+     data-ye-shared-audio-note="Human-verified: zero spoken dialogue in both clips. Variant B emitted laughter in #7 (6.67–8.00s, marker ~7.00s); Variant C emitted a soft 'haah' sigh/gasp in #4 (3.46–4.79s, marker ~4.20s)."
+     role="region"
+     aria-label="R3 merged shared-ruler timeline comparing Variant B Alpine Lake and Variant C Botanical Dome"></div>
+```
+
+$R_3$ shared-ruler timeline ($10\,\text{s}$).
+:::
+:::
+
+Comparing shot durations directly side by side (@fig-r3-morph) exposes a strong **planning prior**. Qualitative words like *"asymmetrical"* feel open-ended to us, yet across two unrelated worlds and moods, Variant B and Variant C stood at nearly identical bar heights across #2–#7 — hitting an exact tie (**$0.96\,\text{s}$**) on #5. Breaking that default pacing shape requires stating *what* happens and *when* explicitly.
+
+::: {.study-outset}
+::: {#fig-r3-morph}
+```{=html}
+<div class="ye-morph-wrap"
+     data-ye-morph="R3"
+     role="region"
+     aria-label="Paired shot-duration bar chart comparing Variant B and Variant C across shots 1 through 8"></div>
+```
+
+$R_3$ shot durations: shared planning prior.
+:::
+
+<script type="application/json" data-ye-morph-data="R3" data-ye-src="assets/ye-data/r3-morph.json"></script>
+:::
+
+##### Pool indirection proof
+
+@fig-r3-pools lays out all eight rendered shots above (location) and below (wardrobe) the written `[EXECUTION]` bar, wired straight to `[LOCATION POOL]` above and `[WARDROBE POOL]` below. All $8$ generic roles fired in listed order — yet pool order did **not** stay strictly top-to-bottom: only $R_{3a}$'s wardrobe did, while $R_{3a}$ locations and **both** $R_{3b}$ pools shuffled, $R_{3b}$ dropped its lush canopy tunnel, and wardrobe leaked laterally between entries. **Takeaway:** if every item must appear cleanly without cross-pool blending, don't pull from detached pools — bind each shot's location and outfit directly.
+
+::: {.study-outset}
+::: {#fig-r3-pools}
+```{=html}
+<div class="ye-pool-proof"
+     data-ye-pool-proof="R3"
+     role="region"
+     aria-label="Eight-column visual pool proof linking Location Pool above and Wardrobe Pool below across all eight Execution slots"></div>
+```
+
+Pool-indirection matrix ($R_{3a}$ and $R_{3b}$).
+:::
+
+<script type="application/json" data-ye-audit-data="R3" data-ye-src="assets/ye-data/r3-audit.json"></script>
+:::
+
+##### Identity lock vs. `[EMOTION]`
+
+@fig-r3-identity anchors **Rosa**'s studio portrait beside each visible shot to verify likeness and written `[EMOTION]` together. Two $R_2$ questions resolved cleanly: **explicit exclusion reduced dark-navy tee bleed to $0\%$**, and **generalized identity kept her unnamed yellow front streak locked** ($3/3$ visible-face shots in $R_{3a}$, $4/4$ including rear-3/4 in $R_{3b}$, surviving #7's $180^\circ$ spin — widening slightly crown-like under $R_{3a}$ #4's sun). Bleed didn't vanish; it moved sideways from the portrait into neighboring pool outfits.
+
+::: {.study-outset}
+::: {#fig-r3-identity}
+```{=html}
+<div class="ye-identity-check"
+     data-ye-identity-check="R3"
+     role="region"
+     aria-label="Interactive check pairing Rosa reference portrait with visible shots for likeness, exclusion, and written emotion"></div>
+```
+
+Identity & `[EMOTION]` check (**Rosa**).
+:::
+:::
+
+##### Per-key `[AESTHETIC]` check
+
+@fig-r3-aesthetic pairs every `[AESTHETIC]` key with real frame proof side by side — distinguishing the prompt-internal wording tension behind $R_{3a}$'s laughter (*"laughing out loud"* in `[EXECUTION]` vs. the non-vocal `Audio:` line) from $R_{3b}$'s direct negative-ban leak (*`'haah'`* against *"zero dialogue, sighs, gasps, or voiceover"*).
+
+::: {.study-outset}
+::: {#fig-r3-aesthetic}
+```{=html}
+<div class="ye-aesthetic-board"
+     data-ye-aesthetic-board="R3"
+     role="region"
+     aria-label="Interactive visual key check of Aesthetic fields across R3a and R3b"></div>
+```
+
+Per-key `[AESTHETIC]` check.
+:::
+:::
+
+##### Face visibility & `[EMOTION]` chain
+
+Emotion is **not** tied solely to shots where **Rosa** faces the lens — each shot type carries a different layer:
+
+- **Readable face ($35\text{–}37\%$):** carries *specific* emotional turns (disbelief vs. wonder vs. laughter). Across both clips, **Rosa's face is absent for roughly two-thirds of the runtime** — $6.54\,\text{s}$ ($65\%$) in $R_{3a}$ and $6.37\,\text{s}$ ($63\%$) in $R_{3b}$.
+- **Body & tactile inserts ($18\text{–}19\%$):** carry *physical* feeling without a face — outstretched pier arms and fingertips triggering a cyan fern glow.
+- **Empty scenery ($45\text{–}46\%$):** carries *ambient* feeling through scale, light, and score — which is why both runs outsourced Step 5 (*peaceful bliss* / *serene glowing happiness*) to empty water and bokeh rather than holding a calm closing face.
+
+@fig-r3-emotion maps every no-face window across $10\,\text{s}$ directly above a **written-vs-actual `[EMOTION]` order check** and each clip's five beat captures.
+
+::: {.study-outset}
+::: {#fig-r3-emotion}
+```{=html}
+<div class="ye-emotion-strip"
+     data-ye-emotion-strip="R3"
+     role="region"
+     aria-label="Interactive face visibility timeline and five-step emotion chain proof for R3a and R3b"></div>
+```
+
+Face visibility & `[EMOTION]` chain.
+:::
+:::
+
+**Implicit order vs. model freedom.** Neither prompt strictly demanded sequential pool order — though the arrow chain inside `[EMOTION]` *implies* sequence. What actually held rigid was **`[EXECUTION]`**: all eight shot-role bullets fired in exact order in both runs, while `[EMOTION]` and `[LOCATION POOL]` shuffled in both runs — and `[WARDROBE POOL]` shuffled in $R_{3b}$, while staying top-to-bottom (`W1→W2→W3→W4`) in $R_{3a}$. In $R_{3b}$, for example, *wide-eyed disbelief* can't sit on a fingertip macro (#3), so the cyan fern touch carried *enchanted wonder* early and pushed disbelief onto #4's close-up. Detached lists and arrow chains only hint at order — binding each cue directly onto its shot is what locks it.
+
+##### Framing under abstract slots
+
+Generic roles without a named subject in every slot shape framing directly (@fig-r3-framing):
+
+- **Subjectless weight:** Establish, Scale Shift, and Close consumed $3/8$ shots combined (one each per clip — **$4.63\,\text{s}$ / $46\%$** in $R_{3a}$; **$4.54\,\text{s}$ / $45\%$** in $R_{3b}$), leaving **$5.4\text{–}5.5\,\text{s}$** with **Rosa** in frame and under **$3.7\,\text{s}$** of readable face time.
+- **Open sightlines & broken loops:** Bridge posts ($R_{3a}$ #5) and foreground leaves ($R_{3b}$ #5) kept center framing unobstructed while ending consecutive **Wide $\to$ Tight** pairs.
+- **Opposite Close habits:** $R_{3a}$ reused its exact #1 lake angle as a symmetrical loop; $R_{3b}$ dissolved into abstract bokeh.
+- **Occlusion & edge artifacts:** Rear/cuff angles hid $R_{3a}$'s white tank (**#2–#3**); $R_{3b}$ **#7** cropped just above dark water with unclear footing; $R_{3a}$ **#7** threw one brief radial hair-starburst frame right at $7.00\,\text{s}$.
+
+::: {.study-outset}
+::: {#fig-r3-framing}
+::: {.ye-pair-grid}
+::: {.ye-pair-slot}
+![](assets/you-everywhere/r3a-shot2-pier.jpg){.lightbox group="r3-framing" fig-alt="R3a Shot 2 rear wide view on a wooden pier showing Rosa in a coral-pink zip shell and light-wash denim jeans facing a turquoise alpine lake."}
+[$R_{3a}$ #2 · Rear pier & borrowed denim · $1.42\,\text{s}$]{.ye-stack-tag}
+:::
+
+::: {.ye-pair-slot}
+![](assets/you-everywhere/r3a-shot7-hairburst.jpg){.lightbox group="r3-framing" fig-alt="R3a Shot 7 kinetic whip-spin frame over an alpine ridge lake showing Rosa laughing with radially splayed hair."}
+[$R_{3a}$ #7 · Peak spin hair starburst · $7.00\,\text{s}$]{.ye-stack-tag}
+:::
+
+::: {.ye-pair-slot}
+![](assets/you-everywhere/r3b-shot3-fern.jpg){.lightbox group="r3-framing" fig-alt="R3b Shot 3 macro insert of Rosa's fingertips touching a wet fern frond as cyan bioluminescence blooms outward."}
+[$R_{3b}$ #3 · Cyan glow on touch · $2.63\,\text{s}$]{.ye-stack-tag}
+:::
+
+::: {.ye-pair-slot}
+![](assets/you-everywhere/r3b-shot7-pond.jpg){.lightbox group="r3-framing" fig-alt="R3b Shot 7 medium shot of Rosa smiling mid-spin in an apricot ribbed crewneck and beige trousers cropped directly above a mirror-dark lily pond."}
+[$R_{3b}$ #7 · Pond edge crop & knit lock · $7.04\,\text{s}$]{.ye-stack-tag}
+:::
+:::
+
+Selected $R_3$ framing moments.
+:::
+:::
+
+::: {.callout-note appearance="minimal" collapse="true"}
+## Technical cut-detection note
+
+Dark blue-hour lighting lowered cut contrast in $R_{3b}$: `ffmpeg scene >= 0.20` missed Cut 1 at `f39` (`0.184`), while `>= 0.12` and PySceneDetect caught all $7/7$. Non-cut GOP I-frames appeared in both clips (`f157` in $R_{3a}$, `f111` in $R_{3b}$), confirming visual strip checks stay essential.
+:::
+
+::: {.callout-note appearance="minimal"}
+**$R_3$ at a glance**
+
+- **Held cleanly:** Every generic shot role landed in order, reference shirt bleed disappeared, **Rosa**'s unnamed hair streak stayed locked, and consecutive **Wide $\to$ Tight** loops stopped.
+- **Indirection cost:** Detached pools shuffled (aside from **Variant B**'s wardrobe), one setting vanished completely, outfits blended laterally across pool items, and nearly half of each clip stayed empty.
+- **Prior, order & audio:** Opposite worlds snapped onto nearly the same pacing curve, implied emotion order shifted in both runs, non-speech vocals leaked through, and the final calm beat leaned on empty scenery.
+:::
+
+$R_3$ closes Triad A ($L_0 \to L_2$) by showing what wording fixes already solve — and what detached pools keep breaking.

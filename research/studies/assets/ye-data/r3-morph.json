@@ -1,0 +1,16 @@
+{
+  "mode": "paired-bars",
+  "duration": 10.04,
+  "labelA": "Var B · Alpine Lake",
+  "labelB": "Var C · Botanical Dome",
+  "shortA": "Var B",
+  "shortB": "Var C",
+  "runIdA": "R3a",
+  "runIdB": "R3b",
+  "colorA": "var(--ye-p1, #2b7a78)",
+  "colorB": "var(--as-accent, #9e3a20)",
+  "title": "Shot durations — Var B vs. Var C",
+  "subtitle": "Length and cut position across both unrelated prompts (#1–#8).",
+  "summaryHTML": "<strong>Shared planning prior:</strong> across two opposite worlds, shoulder-to-shoulder bars stay nearly level from #2 through #7 — <strong>#5 hits the exact same 0.96s</strong>, with only #8 diverging noticeably (2.04s vs. 1.62s).",
+  "mediaLabel": "Media 3"
+}

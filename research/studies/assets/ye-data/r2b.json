@@ -1,0 +1,78 @@
+{
+  "id": "R2b",
+  "level": "L1",
+  "levelLabel": "Pillar Brief",
+  "title": "Norwegian Fjord Ferry (Seed B)",
+  "variant": "Variant C",
+  "aspect": "16:9",
+  "duration": 10.04,
+  "res": "854×480 · 24 fps · 0.75 Mbps review copy",
+  "date": "2026-12-23",
+  "generatorMeta": "TBD (original archive: 4.34 MB vs. 0.94 MB review copy)",
+  "portrait": {
+    "name": "Robert",
+    "src": "assets/you-everywhere/input-robert.jpg",
+    "note": "Watermarked web display copy; clean unwatermarked file sent to generator."
+  },
+  "video": "https://media.taruma.my.id/tests/you-everywhere/R2_C_ROBERT_B%20-%20compressed.mp4",
+  "scrubber": "assets/you-everywhere/r2b-scrubber.jpg",
+  "strip": "assets/you-everywhere/r2b-strip-2fps.jpg",
+  "cutMethod": "PySceneDetect 0.7.1 detect-content (3 cuts; missed 4 low-contrast/same-palette cuts) cross-checked against ffprobe I-frames, ffmpeg scene filter (gt 0.1), and before/after frame inspection — 7 hard cuts / 8 shots exact to 24 fps frame boundaries (note: 4.83s hard cut behind rain-spotted glass scored 0.157).",
+  "rhythm": "8 shots (symmetric arch) · 2.21s → 1.21s → 0.75/0.67/0.83s → 1.17/1.21s → 2s hold",
+  "audio": "Subtle ambient music bed and quiet coastal foley; zero dialogue or voiceover.",
+  "promptRef": "R2a",
+  "shots": [
+    { "n": 1, "start": 0.00, "end": 2.21, "pair": 1, "size": "WS", "loc": "Ferry bow deck", "motion": "Locked stillness", "outfit": "Dark navy hooded parka, dark pants", "note": "Opening hold toward twin misty headlands", "flag": "good" },
+    { "n": 2, "start": 2.21, "end": 3.42, "pair": 1, "size": "CU", "loc": "Ferry deck / wake", "motion": "Locked / boat drift", "outfit": "Navy parka, olive-shifted inner edge + knit collar", "note": "Strong likeness & glasses; faint inner collar bleed begins" },
+    { "n": 3, "start": 3.42, "end": 4.17, "pair": 2, "size": "Insert", "loc": "Rain-puddled pier", "motion": "Locked / slight pan", "outfit": "Dark pants, chunky leather boots", "note": "Tactile boot insert; R→L step flips direction before #4 (L→R)", "flag": "note" },
+    { "n": 4, "start": 4.17, "end": 4.83, "pair": 3, "size": "MS", "loc": "Harbor window ext.", "motion": "Track right", "outfit": "Dark navy parka, knit collar", "note": "Brief exterior transit bridge (L→R)" },
+    { "n": 5, "start": 4.83, "end": 5.67, "pair": 3, "size": "MS", "loc": "Rain-spotted glass", "motion": "Locked stillness", "outfit": "Parka silhouette behind droplets", "note": "Atmospheric glass wipe; subtle spatial depth jump at 4.83s cut", "flag": "note" },
+    { "n": 6, "start": 5.67, "end": 6.83, "pair": 4, "size": "WS", "loc": "Wet coastal rocks", "motion": "Locked stillness", "outfit": "Long navy parka whipping in wind", "note": "Clean full-body wind silhouette mirroring #1" },
+    { "n": 7, "start": 6.83, "end": 8.04, "pair": 4, "size": "CU", "loc": "Rocky shoreline", "motion": "Locked stillness", "outfit": "Navy parka over 3 studio collar layers", "note": "Clearest inner bleed: olive-tan edge + navy knit + charcoal shirt", "flag": "warn" },
+    { "n": 8, "start": 8.04, "end": 10.04, "pair": 5, "size": "EWS", "loc": "Foggy twin headlands", "motion": "Locked stillness", "outfit": "No subject (empty B-roll)", "note": "Empty seascape bookending #1's exact twin-headland horizon", "flag": "good" }
+  ],
+  "audit": [
+    { "tag": "Realized", "cue": "Shot count & arch pacing", "text": "8 shots (within 7–9) arranged as a symmetric arch: 2.21s hold → 1.21s → tight 0.67–0.83s cluster → 1.17/1.21s → 2s empty hold." },
+    { "tag": "Realized", "cue": "Likeness & glasses lock", "text": "Face structure, curly salt-and-pepper hair, beard, and tortoiseshell double-bridge square glasses hold accurately (#2, #7)." },
+    { "tag": "Realized", "cue": "Inserts & empty B-roll", "text": "Tactile boot insert (#3) and empty 2s twin-headland closing hold (#8) matching the opening horizon (#1)." },
+    { "tag": "Realized", "cue": "Audio (human-verified)", "text": "Subtle music bed and quiet coastal foley; zero dialogue or voiceover." },
+    { "tag": "Drifted / Leaked", "cue": "3-layer studio collar bleed", "text": "Dark navy parka replaces the tan coat shell, yet all 3 studio portrait layers remain visible inside the collar — tan/olive inner edge, navy knit collar (extending down as a dark textured inner layer), and charcoal shirt (#7; partially #2)." },
+    { "tag": "Drifted / Leaked", "cue": "Partial Wide → Tight return", "text": "Bookends the middle transit cluster with two near-identical WS → CU right-profile pairs (#1–#2 and #6–#7)." },
+    { "tag": "Drifted / Leaked", "cue": "Axis & glass depth jumps", "text": "Boot step walks R→L (#3) before #4 moves L→R; #4→#5 shifts from outside to behind rain-spotted glass." },
+    { "tag": "Omitted", "cue": "Muted signal-red accent", "text": "Outer parka stays dark navy; signal red shrinks to a tiny out-of-focus indicator dot behind cabin glass (#4–#5)." },
+    { "tag": "Improvised (Helpful)", "cue": "Twin-headland bookend", "text": "Closing empty sea shot (#8) echoes the exact misty twin-headland silhouette of #1, giving the montage visual closure." }
+  ],
+  "timeline": {
+    "mediaLabel": "Media 2",
+    "formulaHTML": "<span><strong>Shots:</strong> 8 (ask: 7–9)</span><span><strong>Shape:</strong> 2.21s hold → 1.21s → 0.67–0.83s → 1.21s → 2s hold</span>",
+    "places": [
+      { "name": "Ferry bow", "start": 0, "end": 3.42, "color": "var(--ye-p1)", "shotIndices": [0, 1], "note": "Opening twin-headland hold (#1) into right-profile CU (#2)." },
+      { "name": "Pier", "start": 3.42, "end": 4.17, "color": "var(--ye-p2)", "shotIndices": [2], "note": "Tactile boot-step insert on rain-puddled concrete." },
+      { "name": "Glass window", "start": 4.17, "end": 5.67, "color": "var(--ye-p3)", "shotIndices": [3, 4], "note": "Clear exterior track (#4) cutting behind rain-spotted glass (#5)." },
+      { "name": "Rocky shore", "start": 5.67, "end": 8.04, "color": "var(--ye-p4)", "shotIndices": [5, 6], "note": "Wind-whipped full-body WS (#6) into collar-bleed CU (#7)." },
+      { "name": "Twin headlands", "start": 8.04, "end": 10.04, "color": "var(--ye-p5)", "shotIndices": [7], "note": "Empty seascape bookending #1's misty horizon." }
+    ],
+    "brackets": [
+      { "label": "<strong>Wide → Tight</strong> (#1–#2)", "start": 0, "end": 3.42, "color": "var(--ye-p1)" },
+      { "label": "Fast middle (3 cuts)", "start": 3.42, "end": 5.67, "color": "var(--ye-p3)" },
+      { "label": "<strong>Wide → Tight</strong> (#6–#7)", "start": 5.67, "end": 8.04, "color": "var(--ye-p4)" },
+      { "label": "<strong>Hold · 2s</strong>", "start": 8.04, "end": 10.04, "color": "var(--ye-p5)" }
+    ],
+    "roles": ["Hold", "CU", "Insert", "Track", "Glass", "WS", "CU", "Empty"],
+    "audio": {
+      "musicSub": "Subtle bed",
+      "musicBar": "Subtle music bed across cuts (no dialogue)",
+      "musicNote": "Human-verified: subtle instrumental music bed with no dialogue or voiceover.",
+      "foleySub": "Coastal SFX",
+      "foleyBar": "Quiet harbor & coastal foley ambience",
+      "foleyNote": "Ambient maritime foley reinforces the misty crossing without spoken voice."
+    },
+    "legend": [
+      { "cls": "ye-flag-warn", "label": "Collar bleed" },
+      { "cls": "ye-flag-note", "label": "Axis / depth note" },
+      { "cls": "ye-flag-good", "label": "Strong hold" }
+    ],
+    "foot": "0 timestamps in prompt · <strong>2 holds</strong> (4.21s total) · <strong>1 insert</strong> · <strong>1 empty B-roll</strong>",
+    "showFilter": false
+  }
+}

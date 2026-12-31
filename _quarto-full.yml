@@ -1,0 +1,16 @@
+project:
+  post-render:
+    - tools/legacy-links.ts
+    - tools/optimize-search.ts
+
+format:
+  html:
+    theme:
+      light:
+        - cosmo
+        - brand
+        - styles/theme-light.scss
+      dark:
+        - darkly
+        - brand
+        - styles/theme-dark.scss

@@ -507,6 +507,12 @@ table {
   border-radius: 0;
 }
 
+/* Prevent Quarto's .quarto-figure-center float wrapper from centering table cells;
+ * explicit Markdown column alignment still overrides via inline style. */
+.quarto-float-tbl table {
+  text-align: left;
+}
+
 table thead th {
   font-family: var(--as-font-sans);
   font-weight: 600;

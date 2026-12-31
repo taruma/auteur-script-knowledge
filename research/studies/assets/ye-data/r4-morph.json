@@ -1,0 +1,20 @@
+{
+  "mode": "paired-bars",
+  "duration": 10.04,
+  "labelA": "Opt A · Interleaved (R4a)",
+  "labelB": "Opt B · Linear / Positive (R4b)",
+  "shortA": "Opt A",
+  "shortB": "Opt B",
+  "runIdA": "R4a",
+  "runIdB": "R4b",
+  "colorA": "var(--as-accent, #9e3a20)",
+  "colorB": "var(--ye-p1, #2b7a78)",
+  "title": "Hold budget — Opt A vs. Opt B",
+  "subtitle": "Shots #1–#8 vs. (10s − 4s holds) ÷ 6 ≈ 1.00s per cut.",
+  "refLines": [
+    { "value": 1.0, "label": "1.0s action budget" },
+    { "value": 2.0, "label": "2.0s hold target" }
+  ],
+  "summaryHTML": "<strong>Exact budget math:</strong> both clips locked Holds <strong>#3</strong> and <strong>#8</strong> onto the 2.0s line (1.96/2.21s vs. <strong>2.00/2.00s</strong>) and divided the remaining 6s right around <strong>1.00s per action cut</strong> (avg 0.98s vs. 1.01s).",
+  "mediaLabel": "Media 4"
+}

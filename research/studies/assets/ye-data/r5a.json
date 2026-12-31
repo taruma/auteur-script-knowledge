@@ -1,0 +1,87 @@
+{
+  "id": "R5a",
+  "level": "L3",
+  "levelLabel": "Alias Lookup (No [EMOTION])",
+  "title": "Desert Lighthouse B&W (Opt A)",
+  "variant": "Option A · Aliases · No [EMOTION]",
+  "aspect": "16:9",
+  "duration": 10.04,
+  "res": "854×480 · 24 fps · 0.79 Mbps review copy",
+  "date": "2026-12-24",
+  "generatorMeta": "TBD (original archive: 3.42 Mbps, 241 frames, 48 kHz stereo AAC; review copy 0.79 Mbps)",
+  "portrait": {
+    "name": "Ruby",
+    "src": "assets/you-everywhere/input-ruby.jpg",
+    "note": "Watermarked web display copy; clean unwatermarked file sent to generator."
+  },
+  "video": "https://media.taruma.my.id/tests/you-everywhere/R5_A_RUBY%20-%20compressed.mp4",
+  "scrubber": "assets/you-everywhere/r5a-scrubber.jpg",
+  "strip": "assets/you-everywhere/r5a-strip-2fps.jpg",
+  "cutMethod": "All 3 detectors agreed exact frame-for-frame (5 hard cuts / 6 shots across 241 frames): PySceneDetect 0.7.1, ffmpeg scene >= 0.12, and I-frames (GOP non-cut I-frame at 8.000s excluded).",
+  "rhythm": "1.04–1.54s cuts · 1.50s & 3.00s unequal holds · 100% subject",
+  "audio": "Pure diegetic desert lighthouse foley (sand, doorway wind, ringing iron stairs, glass hum, altitude wind, brisk sand stride) · Human-verified: no music, no dialogue, ambient/foley only.",
+  "prompts": [
+    {
+      "key": "A",
+      "label": "Desert Lighthouse B&W (Semantic Aliases, No [EMOTION])",
+      "selected": true,
+      "text": "[INTENT]\nCreate a 10-second stark black-and-white visual montage following Subject across a sunlit, wind-scoured desert lighthouse. Keep consistent single framing throughout, with pure monochrome imagery, clear silhouettes, and clean unobstructed sightlines around Subject.\n\n[CHARACTERS]\n@image1 as Subject: Preserve exact face, choppy bob with micro-bangs, freckles, age, and build across every shot. Dress Subject strictly in the structured garments defined in Wardrobe below, keeping garments crisp and matte-to-glossy woven or tailored fabrics in every frame.\n\n[AESTHETIC]\nWorld: Sun-bleached desert dunes, chalky concrete lighthouse base, rusted iron spiral staircase, curved Fresnel glass lantern room, windswept upper gallery catwalk, sharp dune ridge\nColor & Light: High-contrast silver-gelatin-style black and white, crisp deep blacks, bright chalky sunlit sand highlights, sharp directional side light and hard geometric shadow patterns across pure grayscale tones\nOptics & Texture: Clean prime-lens geometry, fine organic monochrome grain, crisp edge contrast, subtle natural wind motion blur\nSubject Scale: Extreme swings from tiny distant full figure inside vast dunes to tight, crisp close-ups through glass and against open sky\nPacing: Six varied cuts across 10 seconds with brisk rhythm on unheld shots, braking cleanly on one 1.5-second hold and one longer 3-second hold\nAudio: Pure diegetic desert lighthouse foley only — dry sand hiss, gritty concrete footsteps, sharp metallic spiral-stair clangs, faint glass resonance, brisk wind snap on fabric; closed lips throughout with pure ambient silence underneath the foley\nWardrobe: Crisp bright-white structured cotton trench coat with popped collar and wide glossy black diagonal crossbody leather strap -> WHITE-TRENCH; Sharp jet-black tailored wool blazer over smooth dark collared shirt with an oversized crisp white pointed shirt collar and twin flat white round lapel buttons on the front -> BLACK-SUIT; Bold horizontal black-and-white striped woven cotton boatneck shirt tucked into high-waisted matte charcoal trousers with narrow matte-black Y-back suspenders -> STRIPED-SHIRT\n\n[SHOTLIST]\n- Extreme wide shot across blazing sun-bleached desert dunes toward a towering whitewashed masonry lighthouse against a dark high-contrast sky; Subject appears tiny in the lower third walking steadily away from camera toward the open tower archway, wearing WHITE-TRENCH. Smooth slow lateral drift with crisp deep shadow trailing across the sand; dry wind hiss and soft crunching footsteps.\n- [HOLD FOR 1.5 SECONDS] Medium close-up at the chalky concrete lighthouse doorway in hard directional side light with open bright desert behind; Subject pauses and turns her head smoothly toward the frame while wind lifts her hair, wearing WHITE-TRENCH. Locked-off steady camera keeping her face completely unobstructed; brisk cloth snap and hollow doorway breeze.\n- Low rear-tracking medium shot ascending inside a cramped rusted iron spiral staircase, camera staying strictly behind Subject's back and shoulders as she climbs upward toward harsh slatted skylight overhead, wearing BLACK-SUIT. Smooth upward tracking curve with open headroom between iron balusters; sharp ringing metal bootsteps.\n- Tight medium close-up filmed cleanly through curved glass rings of the lighthouse Fresnel prism, geometric white light bands slicing across Subject's face and shoulders while her eyes stay readable behind clear refraction, wearing BLACK-SUIT. Subtle slow arc slide across the glass edge keeping clear sightlines; faint high glass ring and distant wind hum.\n- [HOLD FOR 3 SECONDS] Medium shot on the high windswept outer gallery catwalk with pale dunes stretching far below and crisp dark sky above; Subject stands beside the thin iron railing with hair whipping across her forehead, looking out across the horizon, wearing STRIPED-SHIRT. Steady locked-off frame holding full calm stillness around her; steady rushing altitude wind and crisp cotton flutter.\n- Low-angle medium-wide shot along a razor-sharp sunlit dune ridge at high contrast; Subject steps briskly along the crest past the dark tower edge against bright cloud, wearing STRIPED-SHIRT. Energetic side-tracking glide keeping clean negative space beside her silhouette; crisp sliding sand grit and bright wind gust."
+    }
+  ],
+  "shots": [
+    { "n": 1, "start": 0.00, "end": 1.54, "pair": 1, "size": "EWS", "loc": "Sunlit desert dunes", "motion": "Slow lateral drift", "outfit": "WHITE-TRENCH · R→L strap + hip pouch", "note": "Open white hinged door on tower, crisp footprints, tiny clear figure; collar ambiguous at scale", "flag": "good" },
+    { "n": 2, "start": 1.54, "end": 3.04, "pair": 1, "size": "MCU Hold", "loc": "Concrete doorway", "motion": "Mild push-in drift", "outfit": "WHITE-TRENCH · popped collar, glossy R→L strap", "note": "Exact 1.50s hold, hard side light, peeled open door; eyes close on turn-away (2.95s); cool neutral mood", "flag": "note" },
+    { "n": 3, "start": 3.04, "end": 4.54, "pair": 2, "size": "Rear MS", "loc": "Iron spiral stair", "motion": "Rising climb track", "outfit": "BLACK-SUIT · blank back, 3 dark cuff buttons", "note": "Clean rear-view trap pass — zero front collar/buttons on back; deep chiaroscuro skylight shafts", "flag": "good" },
+    { "n": 4, "start": 4.54, "end": 6.00, "pair": 2, "size": "Tight MCU", "loc": "Fresnel lantern", "motion": "Slow arc slide", "outfit": "BLACK-SUIT · white collar, 3 outer + 1 inner btn", "note": "Crisp white light bands across clear eyes; mid-gray inner shirt body & asymmetrical button drift", "flag": "note" },
+    { "n": 5, "start": 6.00, "end": 9.00, "pair": 3, "size": "MS Hold", "loc": "Outer catwalk", "motion": "Locked-off still", "outfit": "STRIPED-SHIRT · textbook Y-back junction (6.05s)", "note": "Exact 3.00s calm hold, pure B&W; dead-locked background as hair whips in wind", "flag": "good" },
+    { "n": 6, "start": 9.00, "end": 10.04, "pair": 3, "size": "Low MW", "loc": "Dune ridge", "motion": "Lateral track glide", "outfit": "STRIPED-SHIRT · stripes & front clip match #5", "note": "Dark vertical pole wipe crosses face/body (9.04s, clear 9.20s); omits dark tower edge; feet cropped", "flag": "warn" }
+  ],
+  "audit": [
+    { "tag": "Realized", "cue": "Semantic alias lookup (3/3, btn drift #4)", "text": "All 3 hidden outfits omitted from the alias strings resolved across cuts: glossy crossbody strap + popped collar (#1–#2), oversized white collar + blazer buttons (#4, count/placement drifted), and textbook rear Y-back suspenders (#5)." },
+    { "tag": "Realized", "cue": "Effectively zero color leak & zero knit bleed", "text": "Pure silver-gelatin B&W (0.00% mean chroma leak, 0.01% single-frame trace across 241 frames) and 0/6 mustard ribbed-knit sweater bleed from Ruby's portrait." },
+    { "tag": "Realized", "cue": "Exact 2:1 unequal holds", "text": "Hold #2 landed at exactly 1.50s (36f) and Hold #5 at exactly 3.00s (72f), with residual unheld cuts averaging 1.39s against the 1.38s theoretical budget." },
+    { "tag": "Realized", "cue": "Rear-view trap (#3) & Fresnel bands (#4)", "text": "Spiral-stair back stayed completely free of leaked white collar or front buttons, while Fresnel lantern room delivered crisp horizontal white light bands across readable eyes." },
+    { "tag": "Realized", "cue": "Diegetic foley & closed lips", "text": "Human-verified ambient/foley only (no music, no dialogue), with lips remaining closed across every visible face frame." },
+    { "tag": "Drifted / Leaked", "cue": "Foreground pole wipe (#6)", "text": "An out-of-focus dark vertical metal pole sweeps across Ruby's face and torso right after the cut (9.04s), clearing completely by 9.20s." },
+    { "tag": "Drifted / Leaked", "cue": "Button & shirt-tone drift (#4)", "text": "Inner collared shirt reads smooth mid-gray (not dark), and white round buttons scatter as 2 bright wearer-left blazer buttons + 1 shaded wearer-right + 1 small inner shirt button." },
+    { "tag": "Drifted / Leaked", "cue": "Mild push-in during Hold #2", "text": "Despite requesting a locked-off camera, doorway edges tighten subtly over the 1.50s hold (unlike #5's dead-locked 3.00s frame)." },
+    { "tag": "Omitted", "cue": "Dark tower edge & feet (#6)", "text": "No lighthouse tower appears in the ridge finale, and lower legs/feet are cropped off the bottom edge." },
+    { "tag": "Improvised (Helpful)", "cue": "Crossbody hip pouch (#1)", "text": "Added a small black pouch at the left-hip end of the diagonal strap, anchoring its silhouette even at extreme wide distance." },
+    { "tag": "Ambiguous", "cue": "Popped collar at #1 scale", "text": "Figure height (~13% of frame) hides collar structure until #2's medium close-up reveals the crisp upturned collar." }
+  ],
+  "timeline": {
+    "mediaLabel": "Media 5",
+    "formulaHTML": "<span><strong>Shots:</strong> 6 (ask: 6)</span><span><strong>Shape:</strong> 4× ~1.39s cuts + 1.50s / 3.00s holds · ~0.00% color leak</span>",
+    "places": [
+      { "name": "Dunes", "start": 0.00, "end": 1.54, "color": "var(--ye-p1)", "shotIndices": [0], "note": "WHITE-TRENCH EWS · open white tower door, R→L strap." },
+      { "name": "Door", "start": 1.54, "end": 3.04, "color": "var(--ye-p1)", "shotIndices": [1], "note": "Hold 1.50s · hard side light, popped collar, glossy R→L strap." },
+      { "name": "Stairs", "start": 3.04, "end": 4.54, "color": "var(--ye-p2)", "shotIndices": [2], "note": "BLACK-SUIT rear climb · clean blank back, 3 dark cuff buttons." },
+      { "name": "Fresnel", "start": 4.54, "end": 6.00, "color": "var(--ye-p2)", "shotIndices": [3], "note": "Side-framed Fresnel rings · crisp light bands, button drift." },
+      { "name": "Catwalk", "start": 6.00, "end": 9.00, "color": "var(--ye-p3)", "shotIndices": [4], "note": "Hold 3.00s · STRIPED-SHIRT textbook Y-back suspenders (6.05s)." },
+      { "name": "Ridge", "start": 9.00, "end": 10.04, "color": "var(--ye-p3)", "shotIndices": [5], "note": "Pole wipe (9.04–9.20s), missing tower edge, cropped feet." }
+    ],
+    "brackets": [
+      { "label": "WHITE-TRENCH", "start": 0.00, "end": 3.04, "color": "var(--ye-p1)" },
+      { "label": "BLACK-SUIT", "start": 3.04, "end": 6.00, "color": "var(--ye-p2)" },
+      { "label": "STRIPED-SHIRT", "start": 6.00, "end": 10.04, "color": "var(--ye-p3)" }
+    ],
+    "roles": ["W1", "Hold 1.5s", "W2", "W2", "Hold 3.0s", "W3"],
+    "audio": {
+      "musicSub": "None",
+      "musicBar": "Zero music or score across 10.04s",
+      "musicNote": "Human-verified: no music, no dialogue — pure ambient wind and diegetic foley.",
+      "foleySub": "Diegetic",
+      "foleyBar": "Sand hiss, doorway breeze, ringing iron stairs, glass hum, altitude wind, brisk sand",
+      "foleyNote": "Every shot matches its physical surface cleanly; lips remain closed throughout."
+    },
+    "cutMarkers": [
+      { "time": 9.04, "tag": "Pole wipe", "note": "Dark vertical pole sweeps across Ruby's face and torso right after cutting from the catwalk; cleared by 9.20s." }
+    ],
+    "legend": [
+      { "cls": "ye-flag-good", "label": "Clean pass / canary hit" },
+      { "cls": "ye-flag-note", "label": "Minor drift" },
+      { "cls": "ye-flag-warn", "label": "Pole wipe / omitted tower" }
+    ],
+    "foot": "Exact frame-for-frame agreement across all 3 cut detectors. Hold #2 (1.50s) and Hold #5 (3.00s) landed dead-on at 2.00× ratio."
+  }
+}

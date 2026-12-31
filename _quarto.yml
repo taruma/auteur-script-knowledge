@@ -1,3 +1,8 @@
+profile:
+  default: full
+  group:
+    - [full, fast]
+
 project:
   type: website
   output-dir: _site
@@ -8,9 +13,6 @@ project:
     - scripts/posters/*.webp
     - research/studies/assets/**
     - resources/decks/**
-  post-render:
-    - tools/legacy-links.ts
-    - tools/optimize-search.ts
   render:
     - index.qmd
     - start/*.qmd
@@ -23,6 +25,7 @@ project:
     - research/*.qmd
     - research/specs/*.qmd
     - research/studies/*.qmd
+    - "!research/studies/you-everywhere-part-2.qmd"
     - resources/*.qmd
     - glossary/*.qmd
     - CHANGELOG.md
@@ -177,6 +180,7 @@ website:
           - section: Studies & essays
             contents:
               - href: research/studies/grocery-run-seedance-eval.qmd
+              - href: research/studies/you-everywhere-part-1.qmd
       - section: Resources
         contents:
           - text: Overview
@@ -190,15 +194,6 @@ language:
 
 format:
   html:
-    theme:
-      light:
-        - cosmo
-        - brand
-        - styles/theme-light.scss
-      dark:
-        - darkly
-        - brand
-        - styles/theme-dark.scss
     css:
       - styles/base.css
       - styles/layout.css

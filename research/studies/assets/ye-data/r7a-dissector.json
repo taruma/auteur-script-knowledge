@@ -1,0 +1,139 @@
+{
+  "sourceRunId": "R7a",
+  "idLabel": "R7a",
+  "levelLabel": "L3 · Espionage (6 Shots)",
+  "title": "Mediterranean Espionage Prompt (6 Shots, 2 Holds)",
+  "compareLabel": "Compared to R6",
+  "bridgeTargetLabel": "R7a (L₃)",
+  "stillAbsentLabel": "Still absent at R7a",
+  "revealLabel": "Reveal R7a",
+  "defaultItem": "intent",
+  "emphasis": [
+    "sunlit espionage coastal thriller teaser montage",
+    "@image1 as Subject",
+    "Exclude Subject's original reference clothing, collar, and accessories completely",
+    "Shot 2 (2.0 seconds, silent) and Shot 5 (2.0 seconds, carrying one short spoken line)",
+    "Shot 6 ends crisply in motion without lingering",
+    "zero sighs, zero exhales, zero extra dialogue, and zero music anywhere else",
+    "[HOLD FOR 2.0 SECONDS]",
+    "\"Not yet.\"",
+    "-> COBALT-LINEN",
+    "-> IVORY-CAMP",
+    "-> CRIMSON-SHELL"
+  ],
+  "stillAbsent": "Standalone [EMOTION] macro-block, portrait traits or pronouns, literal aspect-ratio words, music cues, or vendor names.",
+  "blocks": [
+    {
+      "id": "intent",
+      "tag": "[INTENT]",
+      "title": "Explicit genre & sunlit color",
+      "why": "Tests vivid daylight Mediterranean espionage tone in full color — moving out of R5 B&W and R6 rain-night.",
+      "vsR1": "R6 used neutral 'visual montage'; R7a names genre ('espionage coastal thriller teaser').",
+      "bridge": {
+        "status": "Genre tag",
+        "auteur": "Prose creative brief establishing world, genre, and boundaries.",
+        "target": "Uninterrupted crisp daylight thriller teaser.",
+        "note": "Single n = 1 genre observation paired against R7b.",
+        "docHref": "../../language/macro-blocks/intent.html",
+        "docLabel": "Intent"
+      },
+      "guess": {
+        "text": "Hard midday contrast and taut espionage intensity across 6 uninterrupted locations."
+      },
+      "outcomes": [
+        {
+          "seed": "R7a (6 shots)",
+          "tag": "9/10 genre",
+          "tone": "is-good",
+          "text": "Sharp Aegean midday contrast, severe stillness, and crimson accent read immediately as espionage thriller."
+        }
+      ],
+      "jumpTarget": "#fig-r7-palette",
+      "jumpLabel": "↓ Palette strip"
+    },
+    {
+      "id": "characters",
+      "tag": "[CHARACTERS]",
+      "title": "Portrait-agnostic dual boundary",
+      "why": "Keeps R6's universal single-@image1 identity and exclusion sentences verbatim on Mark (letting his portrait carry its own excluded wardrobe), adapting only sentence 2 (textures and lighting) for coastal midday sunlight.",
+      "vsR1": "First reuse of R6's portrait-agnostic identity/exclusion frame on a second actor portrait (sentence 2 adapted for sunlit linen/cotton).",
+      "bridge": {
+        "status": "Reused",
+        "auteur": "Swappable digital-actor identity binding.",
+        "target": "Affirmative likeness + universal clothing exclusion.",
+        "note": "Proven across a second actor with dark heavy layered reference clothing.",
+        "docHref": "../../language/macro-blocks/intent.html",
+        "docLabel": "Intent"
+      },
+      "guess": {
+        "text": "0/6 bleed of Mark's studio portrait wardrobe."
+      },
+      "outcomes": [
+        {
+          "seed": "R7a (6 shots)",
+          "tag": "0/6 bleed",
+          "tone": "is-good",
+          "text": "Zero portrait bleed across all 6 shots including rear-view #4; ~9.5/10 likeness."
+        }
+      ],
+      "jumpTarget": "#fig-r7-wardrobe",
+      "jumpLabel": "↓ Wardrobe inspector"
+    },
+    {
+      "id": "aesthetic",
+      "tag": "[AESTHETIC]",
+      "title": "Explicit shot-numbered pacing + 1 line",
+      "why": "Tests R6's open fix: names Shot 2 (silent) and Shot 5 (spoken) directly inside Pacing, asks Shot 6 to exit in motion, and authorizes exactly one line ('Not yet.') while banning sighs/exhales everywhere else.",
+      "vsR1": "R6 said 'early in the sequence' and got 2/3 exhales; R7a names exact shot numbers and allocates one clean vocal slot.",
+      "bridge": {
+        "status": "Pacing fix",
+        "auteur": "Structured lookbook + explicit diegetic cue budget.",
+        "target": "2× 2.0s named holds + 1.50s unheld budget + 1 spoken line.",
+        "note": "Counterbalanced against R7b (early spoken, late silent).",
+        "docHref": "../../craft/workflows/token-mapping.html",
+        "docLabel": "Token mapping"
+      },
+      "guess": {
+        "text": "Exact ~2.0s holds, ~1.50s unheld cuts, crisp motion exit, and zero sighs."
+      },
+      "outcomes": [
+        {
+          "seed": "R7a (6 shots)",
+          "tag": "Exact 48f holds",
+          "tone": "is-good",
+          "text": "#2 = 2.00s (48f), #5 = 2.00s (48f), unheld avg 1.51s, 0 sighs/exhales, crisp #6 pullback."
+        }
+      ],
+      "jumpTarget": "#fig-r7-durations",
+      "jumpLabel": "↓ Duration profile"
+    },
+    {
+      "id": "shotlist",
+      "tag": "[SHOTLIST]",
+      "title": "6 crisp bullets + clean swaps",
+      "why": "2-shot wardrobe pairs with 3 lighter garment silhouettes, 1 rear-view trap (#4), and 1 tight spoken CU (#5) keeping 1 silent hold (#2) for direct comparison.",
+      "vsR1": "Lighter garment replacements (short-sleeve linen overshirt → camp-collar shirt → windbreaker) swapped cleanly without stacking.",
+      "bridge": {
+        "status": "Zero stacking",
+        "auteur": "Flat shot list with inline alias tokens.",
+        "target": "3/3 distinct act silhouettes with one spoken close-up.",
+        "note": "Micro-hardware accents dropped, broad silhouettes held cleanly.",
+        "docHref": "../../language/macro-blocks/execution.html",
+        "docLabel": "Execution"
+      },
+      "guess": {
+        "text": "Clean 3-act replacements, rear-view pass, and clean lip-sync inside #5."
+      },
+      "outcomes": [
+        {
+          "seed": "R7a (6 shots)",
+          "tag": "Passed",
+          "tone": "is-good",
+          "text": "3/3 clean replacements, #4 rear trap passed, 'Not yet.' synced (7.75–8.21s, sealed 8f pre-cut); tiny hardware accents omitted."
+        }
+      ],
+      "jumpTarget": "#fig-r7-lipsync",
+      "jumpLabel": "↓ Lip-sync strip"
+    }
+  ]
+}

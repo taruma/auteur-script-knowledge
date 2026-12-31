@@ -1,0 +1,303 @@
+#### $R_4$ — Night City & Coast ($L_3$) {#sec-r4}
+
+[Triad A](#sec-triad-a-recap) showed what structure *plus* indirection can and cannot hold: global pillars broke the $1\,\text{s}$ metronome, explicit exclusion cleared portrait shirt bleed, and generic role slots fired in order — yet detached pools shuffled, dropped settings, blended outfits laterally, and left nearly half of each clip empty.
+
+$R_4$ removes indirection completely. Every unnumbered bullet inside `[SHOTLIST]` binds its own location, camera-visible outfit, framing, expression, camera move, lighting style, and sound — starring **Evan** (wearing a dusty slate-blue cotton pullover hoodie in his studio portrait) in **every single shot**, including both `[HOLD FOR 2 SECONDS]` beats. To test **wardrobe consistency** rather than one-off novelty, each prompt rotates **four distinct outfits twice** across two deliberate variations:
+
+- **$R_{4a}$ (Option A — Interleaved, Night-to-Dawn):** Urban pursuit interleaving outfits across non-adjacent cuts (`W1` `#1`/`#3`, `W2` `#2`/`#6`, `W3` `#4`/`#8`, `W4` `#5`/`#7`), driving instrumental score + foley, and **explicit negative bans** naming *"hoodie, hood, drawstrings, or blue clothing"* and *"zero sighs, gasps, grunts, laughter, or heavy breathing."*
+- **$R_{4b}$ (Option B — Linear, Dawn-to-Dusk):** Outdoor journey grouping outfits in **consecutive pairs** tied to time of day (`W1` `#1–#2` morning → `W2` `#3–#4` midday → `W3` `#5–#6` afternoon → `W4` `#7–#8` dusk), **pure diegetic foley only** (no `Music:` field), and **100% positive rephrasing**.
+
+Inspect both verbatim $L_3$ prompts inside @fig-r4-prompt to see how `[LOCATION POOL]` and `[WARDROBE POOL]` disappear directly into `[SHOTLIST]` — and how every wording change between **Option A** and **Option B** lines up before a single frame plays.
+
+::: {.study-outset}
+::: {#fig-r4-prompt}
+```{=html}
+<div class="ye-dissector-tabs"
+     data-ye-dissector-pair="R4a,R4b"
+     data-ye-label-a="Opt A · Interleaved"
+     data-ye-label-b="Opt B · Linear / Positive"
+     role="region"
+     aria-label="Interactive annotated breakdown of both verbatim R4 prompts"></div>
+```
+
+Annotated $R_4$ prompts ($R_{4a}$ and $R_{4b}$).
+:::
+
+<script type="application/json" data-ye-dissector-data="R4a" data-ye-src="assets/ye-data/r4a-dissector.json"></script>
+
+<script type="application/json" data-ye-dissector-data="R4b" data-ye-src="assets/ye-data/r4b-dissector.json"></script>
+:::
+
+@med-r4-card pairs both unedited first-pass outputs with their separate verbatim prompts, exact $24\,\text{fps}$ shot rails, and human-verified audio notes.
+
+::: {.study-outset .ye-run-figure}
+::: {#med-r4-card}
+
+<div class="ye-run-pair"
+     data-ye-pair="R4a,R4b"
+     data-ye-pair-id="R4"
+     data-ye-pair-title="Explicit 8-Shot Contracts (Evan)"
+     data-ye-pair-sub="2 distinct L3 prompts · Evan · 16:9 · 10.04s"
+     data-ye-label-a="Opt A"
+     data-ye-label-b="Opt B"
+     data-ye-note-a="Interleaved · 1.96/2.21s holds · blue bleed #6 · sigh #8"
+     data-ye-note-b="Linear · 2.00/2.00s holds · 0% blue bleed · seam bleed #3"
+     data-ye-separate-prompts="true"
+     data-ye-default-tab="compare"></div>
+
+$R_4$ run plate — Night City & Coast ($L_3$, Evan, $10\,\text{s}$).
+:::
+
+<script type="application/json" data-ye-data="R4a" data-ye-src="assets/ye-data/r4a.json"></script>
+
+<script type="application/json" data-ye-data="R4b" data-ye-src="assets/ye-data/r4b.json"></script>
+:::
+
+##### Holds without timestamps
+
+Removing indirection turned qualitative rhythm into strikingly tight timing. Stacked on one $0\text{–}10\,\text{s}$ ruler (@fig-r4-grid), **both** runs executed all $8/8$ explicit shots in exact order, landed both `[HOLD FOR 2 SECONDS]` beats right on target ($1.96\,\text{s}$ / $2.21\,\text{s}$ in $R_{4a}$; **exact $2.00\,\text{s}$ / $2.00\,\text{s}$** in $R_{4b}$), and avoided thick foreground obstructions across every move.
+
+::: {.study-outset}
+::: {#fig-r4-grid}
+```{=html}
+<div class="ye-grid-diagram"
+     data-ye-grid-pair="R4a,R4b"
+     data-ye-label-a="Opt A"
+     data-ye-label-b="Opt B"
+     data-ye-media-label="Media 4"
+     data-ye-legend-warn="Bleed / sigh / flip"
+     data-ye-shared-audio="Zero dialogue in both · Opt A: pulse + chord + verified sigh (~8.5–9.2s) · Opt B: foley + faint SFX-like drone"
+     data-ye-shared-audio-note="Human-verified: zero dialogue in both clips. Opt A produced a clear audible relief sigh in #8 (~8.5–9.2s) despite banning sighs; Opt B held closed lips with zero vocals and only a faint tonal ambience reading closer to SFX than music."
+     role="region"
+     aria-label="R4 merged shared-ruler timeline comparing Option A and Option B across 10 seconds"></div>
+```
+
+$R_4$ shared-ruler timeline ($10\,\text{s}$).
+:::
+:::
+
+Read the same eight shots as grouped bars (@fig-r4-morph) against dashed $1.0\,\text{s}$ action and $2.0\,\text{s}$ hold budget lines. Without a single stopwatch timestamp on the six remaining cuts, the generator effectively solved $(10\,\text{s} - 4\,\text{s holds}) \div 6 = 1.00\,\text{s}$ per cut — averaging $0.98\,\text{s}$ in $R_{4a}$ and $1.01\,\text{s}$ in $R_{4b}$. That suggests a practical directing rule: **marking `[HOLD FOR 2 SECONDS]` lets you shape rhythm without micromanaging timestamps, as long as total shot count stays comfortably below the clip's duration ceiling.** Once we push past that ceiling in [Triad C](#sec-manual-triad-c) ($12$ shots + holds inside $10\,\text{s}$), even spacing should run out of room.
+
+::: {.study-outset}
+::: {#fig-r4-morph}
+```{=html}
+<div class="ye-morph-wrap"
+     data-ye-morph="R4"
+     role="region"
+     aria-label="Paired shot-duration bar chart comparing R4a and R4b against 1.0s action and 2.0s hold lines"></div>
+```
+
+$R_4$ shot durations vs. $1.0\,\text{s}$ / $2.0\,\text{s}$ targets.
+:::
+
+<script type="application/json" data-ye-morph-data="R4" data-ye-src="assets/ye-data/r4-morph.json"></script>
+:::
+
+##### Empty scenery ($L_2 \to L_3$)
+
+That explicit control shows up even more starkly in *who* occupies the frame. Placing all seven logged runs side by side (@fig-r4-presence) makes the shift from $L_2$ to $L_3$ unmistakable: the **$45\text{–}46\%$ empty scenery** absorbed by abstract role slots in $R_3$ drops straight to **$0\%$** in both $R_{4a}$ and $R_{4b}$, lifting readable lit face time up to **$50\text{–}62\%$** (and **$70\%$** in $R_{4b}$ counting **#8**'s rim-lit silhouette profile).
+
+::: {.study-outset}
+::: {#fig-r4-presence}
+```{=html}
+<div class="ye-presence-bars"
+     data-ye-presence-bars="R4"
+     role="region"
+     aria-label="Stacked horizontal bars comparing empty scenery, body/rear/insert shots, and readable face time across R1 through R4b"></div>
+```
+
+Subject presence share ($R_1$–$R_4$).
+:::
+
+<script type="application/json" data-ye-audit-data="R4" data-ye-src="assets/ye-data/r4-audit.json"></script>
+:::
+
+##### Mirrored lighting adherence
+
+Both prompts explicitly asked for distinct lighting progressions, so @fig-r4-color serves strictly as **visual adherence proof** rather than an unexpected discovery. Pairing each clip's $2\,\text{fps}$ filmstrip directly against its $20$ sampled mean RGB swatches and luminance curve across a shared center ruler shows the translation cleanly at a glance: $R_{4a}$ stays dark ($16\text{–}27\%$) through the night pursuit before climbing sharply into dawn ($43\text{–}56\%$ at $8\text{–}10\,\text{s}$, peaking at $56\%$), while $R_{4b}$ steps from cool misty morning through neutral midday and warm terracotta afternoon to golden coastal dusk.
+
+::: {.study-outset}
+::: {#fig-r4-color}
+```{=html}
+<div class="ye-color-ribbon"
+     data-ye-color-ribbon="R4"
+     role="region"
+     aria-label="Mirrored 2 fps filmstrips, sampled color swatches, and luminance curves comparing R4a night-to-dawn against R4b morning-to-dusk"></div>
+```
+
+Mirrored lighting adherence ($R_{4a}$ vs. $R_{4b}$).
+:::
+:::
+
+##### Wardrobe continuity
+
+Comparing wardrobe across both runs (@fig-r4-wardrobe) looks tempting to read as *"the model remembered the outfit."* Closer inspection suggests something subtler. Inside a single-pass prompt, repeating identical garment words across separate bullets assumes no guaranteed cross-shot memory — **re-stating keywords only invites the generator to produce something *similar* each time.** When luck holds, it reads like crisp continuity; when interpretation shifts, the seam shows:
+
+- **Interleaved ($R_{4a}$):** `W3`'s ivory quilted vest, forest-green sleeve, and right-wrist matte-black watch lined up remarkably well across a four-shot gap (**#4 → #8**). Yet **#8** replaced its stone chinos and black sneakers with `W2`'s olive cargo pants and tan boots, while `W4` shifted from a bright orange shirt-collared jacket (**#5**) to a darker cognac suede moto cut (**#7**).
+- **Linear ($R_{4b}$):** Three consecutive pairs (`W1` **#1–#2**, `W3` **#5–#6**, `W4` **#7–#8**) matched tightly, and **#4→#5** / **#6→#7** swapped cleanly. The lone break hit **#2→#3**: Hold **#3** carried `W1`'s crimson windbreaker forward across the midday seam, stranding `W2`'s mustard shell inside one cropped door insert (**#4**).
+
+In Auteur Script, this exact problem is why **token mapping** exists — defining a look once and binding a stable reference rather than restating free-form adjectives repeatedly. Rather than overloading $R_4$, we put token-mapped wardrobe aliases to the test immediately next in **$R_5$**.
+
+::: {.study-outset}
+::: {#fig-r4-wardrobe}
+```{=html}
+<div class="ye-wardrobe-matrix"
+     data-ye-wardrobe-matrix="R4"
+     role="region"
+     aria-label="Interactive four-wardrobe continuity arc matrix comparing interleaved R4a against linear R4b across all eight shots"></div>
+```
+
+Four-wardrobe continuity arcs ($R_{4a}$ vs. $R_{4b}$).
+:::
+:::
+
+##### Identity & hood inertia
+
+Checking **Evan**'s studio portrait directly beside every readable face (@fig-r4-identity) highlights how likeness and portrait silhouette behaved across both runs. Facial identity held remarkably well — wavy curtain hair, wispy mustache, chin scruff, and **Evan**'s signature cheek dimples peaking in $R_{4a}$ **#8** and $R_{4b}$ **#3** / **#8**. Yet even with $0\%$ blue bleed in $R_{4b}$, unrequested **non-blue hood shapes** still rested behind the collar of `W1` (**#1–#3**) and draped behind **#4**'s shoulder — suggesting **garment-silhouette inertia** carries over from the portrait even after color switches completely.
+
+::: {.study-outset}
+::: {#fig-r4-identity}
+```{=html}
+<div class="ye-identity-check"
+     data-ye-identity-check="R4"
+     role="region"
+     aria-label="Interactive identity and bleed check pairing Evan studio portrait with visible shots from R4a and R4b"></div>
+```
+
+Identity & hood-inertia check (**Evan**).
+:::
+:::
+
+##### Framing & literalism slips
+
+Stepping back from wardrobe, **camera framing, locations, and sequence held far more reliably**: both clips hit $8/8$ shots in exact order across $8/8$ distinct worlds, leaving only **four minor slips** (@fig-r4-slips). Even the first one is worth auditing honestly on the **prompt side**: $R_{4a}$ **#1** asked for a *"low dynamic... puddle"* sneaker splash *and* *"Expression: sharp, focused forward glare"* inside one sentence — pulling a wide $16\text{:}9$ lens down onto the shoes easily leaves the head clipped at the top edge. Toggle **Prompt line** under any frame to read the exact phrase behind each slip without scrolling back up.
+
+::: {.study-outset}
+::: {#fig-r4-slips}
+```{=html}
+<div class="ye-pair-grid">
+  <div class="ye-slip-card">
+    <div class="ye-pair-slot">
+      <a href="assets/you-everywhere/r4a-shot1-alley.jpg" class="lightbox" data-gallery="r4-slips" title="R4a #1 · Head cropped at lip · 0.67s">
+        <img src="assets/you-everywhere/r4a-shot1-alley.jpg" alt="R4a Shot 1 low front sprint through wet neon crosswalk with Evan's head cropped at the upper lip." loading="lazy">
+      </a>
+      <span class="ye-stack-tag">R<sub>4a</sub> #1 · Head cropped at lip · 0.67s</span>
+    </div>
+    <details class="ye-slip-snippet">
+      <summary>Prompt line · framing tension</summary>
+      <p><mark>Low dynamic front three-quarter action shot</mark> of Subject bursting mid-stride through a shallow puddle… white running sneakers, black jogger trousers… <mark>Expression: sharp, focused forward glare, jaw set.</mark></p>
+    </details>
+  </div>
+
+  <div class="ye-slip-card">
+    <div class="ye-pair-slot">
+      <a href="assets/you-everywhere/r4a-shot4-door.jpg" class="lightbox" data-gallery="r4-slips" title="R4a #4 · Palm above bar · 4.17s">
+        <img src="assets/you-everywhere/r4a-shot4-door.jpg" alt="R4a Shot 4 tight hand insert pushing brushed-steel door just above horizontal push bar with black watch on right wrist." loading="lazy">
+      </a>
+      <span class="ye-stack-tag">R<sub>4a</sub> #4 · Palm above bar · 4.17s</span>
+    </div>
+    <details class="ye-slip-snippet">
+      <summary>Prompt line · contact precision</summary>
+      <p>Tight dynamic action insert of Subject's bare right hand… <mark>slamming hard into the steel push-bar</mark> of a wet brushed-steel rooftop exit door…</p>
+    </details>
+  </div>
+
+  <div class="ye-slip-card">
+    <div class="ye-pair-slot">
+      <a href="assets/you-everywhere/r4b-shot2-stairs.jpg" class="lightbox" data-gallery="r4-slips" title="R4b #2 · Climbed UP vs. down · 1.50s">
+        <img src="assets/you-everywhere/r4b-shot2-stairs.jpg" alt="R4b Shot 2 rear view showing Evan climbing upward on dark steel fire-escape stairs instead of descending." loading="lazy">
+      </a>
+      <span class="ye-stack-tag">R<sub>4b</sub> #2 · Climbed UP vs. down · 1.50s</span>
+    </div>
+    <details class="ye-slip-snippet">
+      <summary>Prompt line · direction reversal</summary>
+      <p>Wide dynamic rear three-quarter view directly after, showing Subject <mark>bounding rapidly down wet exterior dark-steel fire-escape stairs</mark>… Camera: buoyant following push <mark>tracking smoothly downward</mark>…</p>
+    </details>
+  </div>
+
+  <div class="ye-slip-card">
+    <div class="ye-pair-slot">
+      <a href="assets/you-everywhere/r4b-shot4-door.jpg" class="lightbox" data-gallery="r4-slips" title="R4b #4 · LEFT hand swap · 4.75s">
+        <img src="assets/you-everywhere/r4b-shot4-door.jpg" alt="R4b Shot 4 insert showing Evan's left hand with matte-black digital watch pushing open a brushed-steel sliding loading door." loading="lazy">
+      </a>
+      <span class="ye-stack-tag">R<sub>4b</sub> #4 · LEFT hand swap · 4.75s</span>
+    </div>
+    <details class="ye-slip-snippet">
+      <summary>Prompt line · left/right swap</summary>
+      <p>Tight kinetic action insert in bright midday light showing Subject's <mark>bare right hand wearing a matte-black digital sport watch</mark>… shoving open a heavy brushed-steel sliding loading-bay door…</p>
+    </details>
+  </div>
+</div>
+```
+
+Four $R_4$ framing & contact slips.
+:::
+:::
+
+##### Polarity & boundaries
+
+Both runs also differ on **wording polarity** (@fig-r4-polarity) — alongside bundled shifts in interleaving, lighting progression, and `Music:` vs. foley-only, so every reading stays observational ($n = 1$):
+
+- **Wardrobe ban vs. bleed:** In $R_{4a}$, banning *"hoodie, hood, drawstrings, or blue clothing"* coincided with a dusty slate-blue hood patch inside **#6** (logged bleed window $6.50\text{–}6.75\,\text{s}$, $0.25\,\text{s}$ $\approx 6\text{–}7$ frames $\approx 2.5\text{–}2.9\%$, within a $5.83\text{–}6.79\,\text{s}$ / $23/241$-frame shot) plus collar cord stoppers in **#3**. $R_{4b}$'s affirmative wording cleared slate-blue bleed completely.
+- **Audio ban vs. sigh:** In $R_{4a}$, banning *"zero sighs, gasps, grunts, laughter, or heavy breathing"* preceded a **human-verified relief sigh** in **#8** ($8.5\text{–}9.2\,\text{s}$). $R_{4b}$ kept lips closed with zero vocals, leaving only foley plus a faint SFX-like ambient drone.
+
+::: {.study-outset}
+::: {#fig-r4-polarity}
+```{=html}
+<div class="ye-polarity-diff"
+     data-ye-polarity-diff="R4"
+     role="region"
+     aria-label="Side-by-side comparison of R4a negative prohibition wording and R4b positive rephrase wording with rendered proof"></div>
+```
+
+Negative bans vs. positive phrasing ($R_{4a}$ vs. $R_{4b}$).
+:::
+:::
+
+Still, it helps not to treat *"positive vs. negative"* as dogma. Start by picturing both ideas visually (@fig-r4-fences): **row 1** shows what shape of rule you draw inside an infinite possibility space $\Omega$, and **row 2** shows how wide you place those fences from start ($t = 0$) to finish ($t = D$).
+
+::: {.study-outset}
+::: {#fig-r4-fences}
+```{=html}
+<div class="ye-boundary-corridor"
+     data-ye-boundary-corridor="R4"
+     role="region"
+     aria-label="Stacked conceptual SVG diagrams comparing set boundaries inside Omega and S-to-T trajectory corridors on a time grid"></div>
+```
+
+Rule shape in $\Omega$ and fence width ($t = 0 \to D$).
+:::
+:::
+
+In set notation, those same three shapes compress into one quiet line:
+
+$$S_{\text{target}} = \bigl\{\, x \in \Omega \;\big|\; P_1(x) \land P_2(x) \land \dots \land P_k(x) \,\bigr\} \qquad \text{vs.} \qquad \Omega \setminus B$$
+
+Positive rules narrow $\Omega$ by **intersection** ($\land$, *"fences and boundaries, not handcuffs"*). Negative exclusions carve out a **complement** ($\Omega \setminus B$) — genuinely useful whenever your real intent *is* exclusionary (*"not what the reference portrait is wearing"*), even though naming $B$ inside $\Omega \setminus B$ keeps that concept sitting inside the prompt text. In practice, you can mix both deliberately.
+
+More importantly, that leaves a deeper authorial choice: **write strictly for a model's suspected quirks, or write clearly for yourself as a human reader.** Because model behavior shifts across versions and engines, anchoring the script to clear human-readable intent keeps your work adaptable to whatever model arrives next — the exact reason **Auteur Script stays platform- and model-agnostic**.
+
+##### Key findings & mistakes
+
+Four grounded first-pass observations ($n = 1$):
+
+1. **Order, place, and scale beat wardrobe priority:** Both clips hit $16/16$ shots in exact order across $16/16$ intended worlds and $100\%$ subject presence ($0\%$ empty B-roll vs. $45\text{–}46\%$ in $R_3$), with only one prompt-induced crop ($R_{4a}$ **#1**) and two left/right/up/down slips — while wardrobe bled or shifted in multiple cuts.
+2. **`[HOLD FOR 2 SECONDS]` unlocks timestamp-free pacing:** With $4\,\text{s}$ reserved for Holds ($1.96/2.21\,\text{s}$ vs. $2.00/2.00\,\text{s}$), the remaining $6$ cuts settled evenly at $0.98\,\text{s}$ and $1.01\,\text{s}$ average.
+3. **Positive boundaries coincided with fewer leaks, though portrait shape lingered:** Replacing explicit bans alongside $R_{4b}$'s other changes coincided with slate-blue bleed dropping from $6.50\text{–}6.75\,\text{s}$ inside $R_{4a}$ **#6** ($\approx 2.5\text{–}2.9\%$ of runtime) to **$0\%$** ($R_{4b}$) and zero relief sighs (vs. $R_{4a}$ **#8**), while subtle non-blue hood shapes echoed across $R_{4b}$ **#1–#4**.
+4. **Pure diegetic prompts stay quiet, not bone-dry:** Removing `Music:` cleared melody and beat cleanly, leaving physical foley plus one faint lingering SFX-like ambience.
+
+::: {.callout-note appearance="minimal" collapse="true"}
+## Technical cut-detection note
+
+Low-contrast rain-night footage defeated automated scene detection on $R_{4a}$: `PySceneDetect 0.7.1` caught only $5$ of $7$ hard cuts (missing `4.833s` and `6.792s`), and `ffmpeg scene >= 0.12` missed `6.792s` while adding two motion false positives (`0.042s`, `7.875s`). Only the I-frame index paired with frame-by-frame $24\,\text{fps}$ inspection isolated all $7$ true cuts cleanly (excluding non-cut GOP I-frames at `7.625s` and `9.625s`). Brighter lighting separation in $R_{4b}$ let every detector match $7/7$ hard cuts verbatim (with `6.250s` residual delta and `7.042s` GOP I-frame excluded visually). *(Subtracting two-decimal rounded timestamps in $R_{4a}$ shifts **#4** by $0.01\,\text{s}$: exact $22/24$ frames $= 0.92\,\text{s}$.)*
+:::
+
+::: {.callout-note appearance="minimal"}
+**$R_4$ at a glance**
+
+- **Where control sharpened:** Explicit binding turned delegated pacing into steady, timestamp-free rhythm while keeping the actor anchored across every cut and holding camera sequence reliably.
+- **Where drift settled:** Repeating wardrobe words invited loose re-interpretations rather than true cross-shot memory, leaving outfit continuity weaker than framing — a natural bridge to token mapping later.
+- **Human-first wording:** Affirmative boundaries cleared unwanted color and vocal leaks while reminding us why scripts belong to the human reader rather than chasing one model's habits.
+:::
+
+Explicit zero-indirection binding cleared Triad A's dropped settings, empty B-roll, and loose pacing — leaving monochrome contrast and vertical geometry for the rest of Triad B.

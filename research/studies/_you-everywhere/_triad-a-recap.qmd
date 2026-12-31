@@ -1,0 +1,50 @@
+#### Triad A recap ($R_1$–$R_3$) {#sec-triad-a-recap}
+
+Across three escalating prompt structures ($L_0 \to L_1 \to L_2$), every step fixed one habit and exposed the next:
+
+::: {.study-outset}
+```{=html}
+<div class="ye-recap-grid" role="region" aria-label="Triad A progression recap from R1 to R3">
+  <article class="ye-recap-card is-l0">
+    <div class="ye-recap-head">
+      <span class="ye-recap-id">R<sub>1</sub></span>
+      <span class="ye-recap-lvl">L<sub>0</sub> · Brief-only</span>
+    </div>
+    <div class="ye-recap-sub">Coastal Brazil · Fiona</div>
+    <div class="ye-recap-row"><strong>What we tested</strong><span>Plain natural-language ask for 10 varied shots — zero blocks, zero pacing cues.</span></div>
+    <div class="ye-recap-row"><strong>What broke</strong><span>Locked into a uniform 1s metronome (5 × 2s places) and consecutive <strong>Wide → Tight</strong> loops.</span></div>
+    <div class="ye-recap-row"><strong>Carried forward</strong><span>Structure is needed before variation starts — unguided counts divide time evenly.</span></div>
+  </article>
+
+  <article class="ye-recap-card is-l1">
+    <div class="ye-recap-head">
+      <span class="ye-recap-id">R<sub>2</sub></span>
+      <span class="ye-recap-lvl">L<sub>1</sub> · Global pillars</span>
+    </div>
+    <div class="ye-recap-sub">Norwegian fjord ferry · Robert (2 seeds)</div>
+    <div class="ye-recap-row"><strong>What we tested</strong><span>Global <code>[INTENT]</code>, <code>[CHARACTERS]</code>, <code>[AESTHETIC]</code>, and qualitative pacing curve with zero timestamps.</span></div>
+    <div class="ye-recap-row"><strong>What broke</strong><span>Reference collar bled inward (literal compliance) and Seed B still mirrored <strong>Wide → Tight</strong> pairs.</span></div>
+    <div class="ye-recap-row"><strong>Carried forward</strong><span>Broke the 1s grid (8 shots, U-curve holds); prompted explicit inner-layer exclusion and generalized identity lines.</span></div>
+  </article>
+
+  <article class="ye-recap-card is-l2">
+    <div class="ye-recap-head">
+      <span class="ye-recap-id">R<sub>3</sub></span>
+      <span class="ye-recap-lvl">L<sub>2</sub> · Abstract slots + pool</span>
+    </div>
+    <div class="ye-recap-sub">Alpine Lake &amp; Botanical Dome · Rosa (2 prompts)</div>
+    <div class="ye-recap-row"><strong>What we tested</strong><span>Decoupled <code>[EMOTION]</code>, separate location/wardrobe pools, 8 generic roles, and explicit portrait exclusion.</span></div>
+    <div class="ye-recap-row"><strong>What broke</strong><span>Location pools shuffled (plus R<sub>3b</sub> wardrobe; R<sub>3a</sub> wardrobe stayed W1→W4), 1 location dropped (R<sub>3b</sub>), outfits blended laterally, vocal leaks appeared, and 45–46% stayed empty.</span></div>
+    <div class="ye-recap-row"><strong>Carried forward</strong><span>0% navy bleed, streak lock held, zero <strong>Wide → Tight</strong> loops — yet qualitative pacing still snapped to a shared prior.</span></div>
+  </article>
+</div>
+```
+:::
+
+::: {.callout-note appearance="minimal"}
+**Early read on $H_1$ — *partially supported and sharpened***
+
+Moving $L_0 \to L_1 \to L_2$ broke the $1\,\text{s}$ metronome ($R_2$) and executed $8/8$ roles in order. Two clauses of $H_1$ actually broke *earlier* than predicted — **portrait shirt bleed dropped to $0\%$** via explicit inner-layer exclusion ($R_3$), and **consecutive Wide $\to$ Tight loops stopped** at $L_2$ ($R_3$, and mostly in $R_{2a}$ at $L_1$). What structure *plus indirection* still failed to control — **dropped settings ($R_{3b}$ $4/5$), cross-pool outfit mixing, $45\text{–}46\%$ subjectless B-roll, and a shared pacing prior** — points straight to removing pools altogether in the next isolation.
+:::
+
+**Triad B ($R_4$, $L_3$)** removes pools completely and binds one specific location **per shot bullet**, along with its camera-visible outfit, framing, posture, expression, camera move, style, and sound line.

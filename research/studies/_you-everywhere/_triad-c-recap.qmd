@@ -1,0 +1,48 @@
+#### Triad C recap ($R_7$–$R_9$) {#sec-triad-c-recap}
+
+Across three contrasting $L_3$ pairs ($6$ clips across two-prompt genre contrasts and exact-prompt cross-cast tests), Triad C moved from rigid shot-numbered pacing into free-running dialogue, split `O.S.` audio, and multi-act wardrobe continuity:
+
+::: {.study-outset}
+```{=html}
+<div class="ye-recap-grid" role="region" aria-label="Triad C progression recap from R7 to R9">
+  <article class="ye-recap-card is-l3a">
+    <div class="ye-recap-head">
+      <span class="ye-recap-id">R<sub>7</sub></span>
+      <span class="ye-recap-lvl">L<sub>3</sub> · Genre pair (6 vs. 9)</span>
+    </div>
+    <div class="ye-recap-sub">Espionage coast &amp; Daylight sci-fi · Mark (2 prompts)</div>
+    <div class="ye-recap-row"><strong>What we tested</strong><span>Full-color 6-shot vs. 9-shot teasers, shot-numbered <code>Pacing:</code>, counterbalanced silent/spoken 2.0s holds, and one short on-camera line per clip.</span></div>
+    <div class="ye-recap-row"><strong>What broke</strong><span>Two-word lines left heavy dead air inside 2.0s holds; R<sub>7b</sub> stacked three outerwear aliases (#2–#6 double, #7–#9 triple); passive actions felt like location walks rather than teasers.</span></div>
+    <div class="ye-recap-row"><strong>Carried forward</strong><span>All four holds and every unheld cut hit ±1 frame of exact even division (1.50s / 0.86s, mean 0.875s); 0/15 bleed; clean lip-sync and zero music.</span></div>
+  </article>
+
+  <article class="ye-recap-card is-l3b">
+    <div class="ye-recap-head">
+      <span class="ye-recap-id">R<sub>8</sub></span>
+      <span class="ye-recap-lvl">L<sub>3</sub> · Cross-cast trailer (10)</span>
+    </div>
+    <div class="ye-recap-sub">Autumn steel fire-lookout · Dave vs. Arthur (exact prompt)</div>
+    <div class="ye-recap-row"><strong>What we tested</strong><span>10 shots, no <code>Pacing:</code> or <code>[HOLD]</code> tags, action verbs, one 7-word mid-clip line (#5), and <code>Subject wearing … -&gt; LABEL</code> replacement phrasing.</span></div>
+    <div class="ye-recap-row"><strong>What broke</strong><span>Without holds, speech stretched #5 unevenly (1.58s vs. 2.17s) and compressed the other nine cuts (0.63–1.21s). Arthur kept mustard #1–#6, swapped on faceless #7–#8, then reverted #9–#10.</span></div>
+    <div class="ye-recap-row"><strong>Carried forward</strong><span>Zero outerwear stacking and 0/19 portrait bleed; action verbs unlocked trailer momentum; cut lags stayed tight (42–50 ms past #5's speech end).</span></div>
+  </article>
+
+  <article class="ye-recap-card is-l3c">
+    <div class="ye-recap-head">
+      <span class="ye-recap-id">R<sub>9</sub></span>
+      <span class="ye-recap-lvl">L<sub>3</sub> · Split O.S. trailer (12)</span>
+    </div>
+    <div class="ye-recap-sub">Field-hospital · Samira vs. John (exact prompt)</div>
+    <div class="ye-recap-row"><strong>What we tested</strong><span>12 shots (no EWS opener, no <code>Pacing:</code> / <code>[HOLD]</code>), comma-split #6 on-cam → #7 <code>O.S.</code>, first <code>@audio1</code> binding, 3 dry SFX cues, distinct silhouettes, and uniform overcast light.</span></div>
+    <div class="ye-recap-row"><strong>What broke</strong><span>No dropped cuts, yet Samira's effort grunt/exhale stretched #6–#7 to 3.96s (squeezing #11 to 9f). John snapped his hood UP→DOWN (#9→#10), wore a black tee in #1, and softened #5's crate; #7 tags garbled.</span></div>
+    <div class="ye-recap-row"><strong>Carried forward</strong><span>12/12 shots intact in both clips, natural 0.50–0.60s rain-bed pause across the cut with aligned F<sub>0</sub> pitch drops (−4.4 / −4.6 st), 6/6 dry SFX on cue, 6/6 swaps, 0/24 bleed, and 0 reversion.</span></div>
+  </article>
+</div>
+```
+:::
+
+::: {.callout-note appearance="minimal"}
+**Read on $H_3$ — *partially supported and reshaped***
+
+Explicit shot-numbered `Pacing:` confirmed $H_3$'s clock-discipline premise ($R_7$: all four $2.0\,\text{s}$ holds and every unheld cut within $\pm 1\,\text{frame}$, even below $1.0\,\text{s}$). Once `Pacing:` and `[HOLD]` tags were removed ($R_8$–$R_9$), **dialogue replaced arithmetic division as the primary clock anchor**, stretching spoken blocks while squeezing surrounding cuts down to $9\,\text{frames}$ ($0.38\,\text{s}$) — landing all $12$ shots in both $R_9$ clips with zero drops. Because speech anchored $R_8$ and holds were omitted in $R_9$, **two neighboring cases remain untested**: silent continuous $10$-shot cutting (without dialogue anchoring the clock) and $12$ shots competing against two full $2.0\,\text{s}$ holds (hold-starved cut drops).
+:::

@@ -1,0 +1,165 @@
+{
+  "sourceRunId": "R8a",
+  "idLabel": "R8",
+  "levelLabel": "L3 · Shared Prompt (Dave & Arthur)",
+  "title": "Autumn Steel Fire-Lookout Trailer (10 Shots, No Pacing:)",
+  "compareLabel": "Compared to R7",
+  "bridgeTargetLabel": "R8 (L₃)",
+  "stillAbsentLabel": "Still absent at R8",
+  "revealLabel": "Reveal R8",
+  "defaultItem": "intent",
+  "emphasis": [
+    "in-media-res character trailer",
+    "@image1 as Subject",
+    "Exclude Subject's original reference clothing, collar, and accessories completely",
+    "exactly one short spoken line in Shot 5 (\"I told them this wind would turn.\")",
+    "zero vocal sounds, zero sighs, zero exhales, zero extra dialogue, and zero music anywhere else",
+    "Subject wearing a structured mustard-ochre",
+    "Subject wearing a heavyweight bone-ivory",
+    "Subject wearing a burnt-crimson",
+    "-> MUSTARD-CHORE",
+    "-> IVORY-UTILITY",
+    "-> CRIMSON-PARKA",
+    "weathered yellow-painted metal hazard locker",
+    "dusk balcony"
+  ],
+  "stillAbsent": "Pacing: line, [HOLD] tags, standalone [EMOTION] block, portrait traits or pronouns, literal aspect-ratio words, voice MP3 reference, or vendor names.",
+  "blocks": [
+    {
+      "id": "intent",
+      "tag": "[INTENT]",
+      "title": "In-media-res character trailer",
+      "why": "Replaces R7's passive 'exploring multiple places' feel with urgent stakes, climbing smoke, and 10 verb-driven beats — with zero Pacing: line and zero [HOLD] tags.",
+      "vsR1": "R7 planned 'teaser montage' with named 2.0s holds; R8 drops all pacing rules to let speech and action shape the 10-second clock.",
+      "bridge": {
+        "status": "No Pacing:",
+        "auteur": "Prose creative brief establishing world, stakes, and tone.",
+        "target": "Taut golden-hour character trailer across 10 cuts.",
+        "note": "Shared verbatim across Dave (R8a) and Arthur (R8b); same-prompt cast × seed check.",
+        "docHref": "../../language/macro-blocks/intent.html",
+        "docLabel": "Intent"
+      },
+      "guess": {
+        "text": "Urgent trailer feel across both actors, with Shot #5 testing whether speech bends the 1.00s default grid."
+      },
+      "outcomes": [
+        {
+          "seed": "R8a (Dave)",
+          "tag": "#5 = 1.58s",
+          "tone": "is-good",
+          "text": "Strong trailer energy; #5 stretched 38f to fit speech cleanly."
+        },
+        {
+          "seed": "R8b (Arthur)",
+          "tag": "#5 = 2.17s",
+          "tone": "is-good",
+          "text": "Strong urgency & 0 studio smile; #5 stretched 52f (+14f vs. Dave)."
+        }
+      ],
+      "jumpTarget": "#fig-r8-tempo",
+      "jumpLabel": "↓ Tempo curve"
+    },
+    {
+      "id": "characters",
+      "tag": "[CHARACTERS]",
+      "title": "Portrait-agnostic across two casts",
+      "why": "Identical single-@image1 identity and exclusion frame sent to two very different actor portraits without changing a single word or naming their traits.",
+      "vsR1": "First exact-prompt cross-cast test in the study (Dave vs. Arthur, portrait-only @image1, zero voice MP3).",
+      "bridge": {
+        "status": "Cross-cast",
+        "auteur": "Swappable digital-actor identity binding.",
+        "target": "Affirmative likeness + universal clothing exclusion on both actors.",
+        "note": "Blocked studio wardrobe bleed 20/20 — did not prevent Arthur's #9–#10 reversion.",
+        "docHref": "../../language/macro-blocks/intent.html",
+        "docLabel": "Intent"
+      },
+      "guess": {
+        "text": "0/19 visible-frame studio-garment bleed across both casts; likeness intact through wind and flare glow."
+      },
+      "outcomes": [
+        {
+          "seed": "R8a (Dave)",
+          "tag": "0/10 bleed",
+          "tone": "is-good",
+          "text": "Zero studio sweater bleed; signature blonde streak held #3/#5/#6/#9 and blue eyes visible in #5."
+        },
+        {
+          "seed": "R8b (Arthur)",
+          "tag": "0/9 bleed",
+          "tone": "is-good",
+          "text": "Zero studio sweatshirt bleed (0/9 garment-visible; #1 tower only) and 0/5 studio-smile bleed."
+        }
+      ],
+      "jumpTarget": "#fig-r8-cast-stage",
+      "jumpLabel": "↓ Cast comparator"
+    },
+    {
+      "id": "aesthetic",
+      "tag": "[AESTHETIC]",
+      "title": "Full-state aliases & zero Pacing:",
+      "why": "Tests R7's State-stacking hypothesis by writing 'Subject wearing ... -> LABEL' on every outfit (with trousers), while omitting Pacing: completely so #5's 7-word line tests audio-to-video coupling.",
+      "vsR1": "R7b used bare garment nouns + shot-numbered Pacing:; R8 uses full-subject aliases + no Pacing: at all.",
+      "bridge": {
+        "status": "Audio → Video",
+        "auteur": "Structured lookbook with full-state wardrobe aliases.",
+        "target": "3 distinct non-stacking outfits + 1 dry spoken line mid-sequence.",
+        "note": "Zero stacking 2/2, yet Act 1 & 2 shared earth-tone button-front jackets.",
+        "docHref": "../../craft/workflows/token-mapping.html",
+        "docLabel": "Token mapping"
+      },
+      "guess": {
+        "text": "Tests whether speech stretches #5 beyond 1.0s and whether 'Subject wearing ... -> LABEL' avoids stacking."
+      },
+      "outcomes": [
+        {
+          "seed": "R8a (Dave)",
+          "tag": "3/3 clean",
+          "tone": "is-good",
+          "text": "0 stacking, 3/3 swaps, cut 0.04s after #5 floor drop."
+        },
+        {
+          "seed": "R8b (Arthur)",
+          "tag": "Merge + revert",
+          "tone": "is-warn",
+          "text": "0 stacking, yet #1–#6 kept mustard jacket & #9–#10 reverted; cut 0.05s after floor drop."
+        }
+      ],
+      "jumpTarget": "#fig-r8-tempo",
+      "jumpLabel": "↓ Tempo curve"
+    },
+    {
+      "id": "shotlist",
+      "tag": "[SHOTLIST]",
+      "title": "10 in-media-res beats (3 est/insert)",
+      "why": "Mixes distant tower (#1), hands-and-cuff inserts (#4, #8), off-glass spoken line (#5), rear-view trap (#7), and active flare exit (#10). Prompt self-audit caught 'dusk balcony' (#9) & un-struck 'pull-ring' → 'lit flare' (#8→#9).",
+      "vsR1": "More kinetic than R7's postcard walks, yet shared earth-tone jackets & faceless #7–#8 gap exposed Arthur's reversion.",
+      "bridge": {
+        "status": "Self-audited",
+        "auteur": "Flat 10-shot list with inline alias tokens.",
+        "target": "10 distinct cuts in order with flare retained through #10.",
+        "note": "Both clips kept flare in right hand; #9 'dusk' coincided with Arthur's slate-blue sky jump.",
+        "docHref": "../../language/macro-blocks/execution.html",
+        "docLabel": "Execution"
+      },
+      "guess": {
+        "text": "10/10 shots land intact; flare stays in hand; #4/#8 cuffs test alias loyalty."
+      },
+      "outcomes": [
+        {
+          "seed": "R8a (Dave)",
+          "tag": "10/10 · minor",
+          "tone": "is-good",
+          "text": "10/10 cuts, matching cuffs #4/#8, flare kept; L→R handset switch & #8 blur."
+        },
+        {
+          "seed": "R8b (Arthur)",
+          "tag": "10/10 · morph",
+          "tone": "is-warn",
+          "text": "10/10 cuts, flare kept; CB→phone morph (#5→#6), #9 sky jump & reversion."
+        }
+      ],
+      "jumpTarget": "#fig-r8-wardrobe-strip",
+      "jumpLabel": "↓ Where Arthur broke"
+    }
+  ]
+}

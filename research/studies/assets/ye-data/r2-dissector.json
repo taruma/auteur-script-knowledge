@@ -1,0 +1,347 @@
+{
+  "sourceRunId": "R2a",
+  "idLabel": "R2",
+  "levelLabel": "L1 · Pillar Brief",
+  "title": "Verbatim Prompt Anatomy",
+  "defaultItem": "intent",
+  "emphasis": [
+    "no on-screen text, subtitles, or watermarks",
+    "exact face, curly salt-and-pepper hair, trimmed beard, age, build, and tortoiseshell glasses",
+    "Keep his face clearly readable in key close-ups",
+    "vast negative space",
+    "three-act micro-arc",
+    "extended breath-like hold",
+    "brief kinetic middle sequence",
+    "unhurried stillness",
+    "text or logos"
+  ],
+  "stillAbsent": "Macro-State lines, -> Sub-State chains, shot-list bullets, explicit [EMOTION] tags, separate landmark/outfit pools, and timestamps.",
+  "blocks": [
+    {
+      "id": "intent",
+      "tag": "[INTENT]",
+      "title": "Global purpose & clean-frame guard",
+      "why": "Sets the filmic premise in two calm sentences — stark minimalist crossing, foggy Norwegian fjord, consistent framing — and pushes hygiene rules (no text, subtitles, or watermarks) up front before any imagery is named.",
+      "vsR1": "R1 buried tone, locations, outfits, and negative guards inside one flowing paragraph; here the goal stands alone as a short header.",
+      "bridge": {
+        "status": "Kept",
+        "auteur": "Prose creative brief holding tone, setting, stakes, and reference bindings.",
+        "r2": "Kept as prose for tone and frame hygiene, while cast rules move into [CHARACTERS].",
+        "note": "Closest 1-to-1 match with canonical Auteur Script v0.4.0.",
+        "docHref": "../../language/macro-blocks/intent.html",
+        "docLabel": "Intent"
+      },
+      "guess": {
+        "text": "Framing stays moody and clean (zero text or logos), though a single short header still relies on the generator to invent specific fjord geography."
+      },
+      "outcomes": [
+        {
+          "seed": "R2a (Seed A)",
+          "tag": "Realized",
+          "tone": "is-good",
+          "text": "Consistent austere fjord atmosphere across all 8 cuts; zero text, subtitles, or watermarks."
+        },
+        {
+          "seed": "R2b (Seed B)",
+          "tag": "Realized",
+          "tone": "is-good",
+          "text": "Matching stark coastal tone and twin-headland horizon with zero overlays."
+        }
+      ],
+      "jumpTarget": "#med-r2-card",
+      "jumpLabel": "↑ Media 2"
+    },
+    {
+      "id": "characters",
+      "tag": "[CHARACTERS]",
+      "title": "Dedicated cast lock & wardrobe swap",
+      "why": "Separates @image1 identity rules from setting and mood so glasses, curly salt-and-pepper hair, beard, and build receive explicit protection — while asking for maritime foul-weather layers instead of studio clothes.",
+      "vsR1": "R1 tucked 'keeping her face and hair consistent' inside a single sentence. Pulling it into its own pillar tests whether heavier cold-weather layers swap cleanly.",
+      "bridge": {
+        "status": "Split out",
+        "auteur": "No standalone [CHARACTERS] block; @image bindings live in [INTENT] and wardrobe lives in [AESTHETIC].",
+        "r2": "Added as a dedicated pillar to shield portrait likeness and glasses during delegation.",
+        "note": "A prompt-engineering adaptation borrowed for image-to-video handoffs — not a canonical Macro-Block.",
+        "docHref": "../../language/macro-blocks/intent.html",
+        "docLabel": "Intent"
+      },
+      "guess": {
+        "text": "Glasses and facial structure should lock reliably; replacing layered studio clothing with equally heavy cold-weather layers carries higher bleed risk than R1's summer sundresses."
+      },
+      "outcomes": [
+        {
+          "seed": "R2a (Seed A)",
+          "tag": "Literal compliance",
+          "tone": "is-warn",
+          "text": "Face and tortoiseshell double-bridge glasses locked sharply; outer red parka swapped while all 3 unexcluded inner collar layers stayed stacked (#2, #7)."
+        },
+        {
+          "seed": "R2b (Seed B)",
+          "tag": "Literal compliance",
+          "tone": "is-warn",
+          "text": "Exact same face/glasses lock — and exact same unexcluded 3-layer collar stack stayed inside the navy parka (#7)."
+        }
+      ],
+      "jumpTarget": "#fig-r2-bleed",
+      "jumpLabel": "↓ Collar bleed"
+    },
+    {
+      "id": "aesthetic",
+      "tag": "[AESTHETIC]",
+      "title": "Nine-field lookbook + tempo contract",
+      "why": "Turns prose adjectives into labeled parameters covering World, Mood, Color & Light, Optics & Texture, Framing, Shot Count, Pacing, Audio, and Optional V.O. — giving every department one clean line to read.",
+      "vsR1": "Adds explicit Shot Count (7–9 range), qualitative Pacing (arch shape), and Framing geometry (negative space + empty seascapes) that R1 left unstated.",
+      "bridge": {
+        "status": "Expanded",
+        "auteur": "Sensory lookbook using Label: value rows (Location, Wardrobe, Palette, Lighting, Audio, Medium).",
+        "r2": "Keeps Label: value structure, then adds production controls: Shot Count, Pacing, and Optional V.O.",
+        "note": "Bridges lookbook description and editorial pacing before shot-level writing begins.",
+        "docHref": "../../language/macro-blocks/aesthetic.html",
+        "docLabel": "Aesthetic"
+      },
+      "guess": {
+        "text": "Explicit Framing and Pacing lines should unlock negative space, inserts, and uneven durations — even without specifying timestamps."
+      },
+      "outcomes": [
+        {
+          "seed": "R2a (Seed A)",
+          "tag": "Realized",
+          "tone": "is-good",
+          "text": "Delivered 2 holds, 2 inserts (#4 rail reads spatially ambiguous with no deck floor), 1 empty horizon close, and piano + foghorn drone."
+        },
+        {
+          "seed": "R2b (Seed B)",
+          "tag": "Realized",
+          "tone": "is-good",
+          "text": "Delivered 2 holds, 1 boot insert, rain-glass shot, and empty twin-headland close; cafe window shifted to ferry glass."
+        }
+      ],
+      "jumpTarget": "#fig-r2-grid",
+      "jumpLabel": "↓ Timeline"
+    },
+    {
+      "id": "execution",
+      "tag": "[EXECUTION]",
+      "title": "Prose micro-arc (Hook → Escalate → resolve)",
+      "why": "Tests how much sequence cohesion you get from a three-act prose arc rather than listing individual shots — explicitly urging the generator not to repeat R1's wide-to-tight formula at every place.",
+      "vsR1": "Replaces R1's bare ordered list of 5 places with a dramatic tempo curve (Hook → Escalate → lingering exhale) plus an explicit anti-repetition cue.",
+      "bridge": {
+        "status": "Flattened",
+        "auteur": "Ordered timeline where every line is one Macro-State containing ->-chained Sub-States.",
+        "r2": "Flattened into one paragraph with zero Macro-State lines, zero -> chains, and zero shot slots.",
+        "note": "Keeps the [EXECUTION] container name while leaving every cut decision to the video generator.",
+        "docHref": "../../language/macro-blocks/execution.html",
+        "docLabel": "Execution"
+      },
+      "guess": {
+        "text": "The three-act curve should shape the opening and closing holds cleanly; prose anti-repetition rules may hold inconsistently across seeds."
+      },
+      "outcomes": [
+        {
+          "seed": "R2a (Seed A)",
+          "tag": "Realized",
+          "tone": "is-good",
+          "text": "Clear opening hold → tactile middle → lingering empty sea exhale; only one Wide → Tight pair (#1→#2)."
+        },
+        {
+          "seed": "R2b (Seed B)",
+          "tag": "Partial",
+          "tone": "is-note",
+          "text": "Clean arch bookends, yet reverted to two mirrored Wide → Tight right-profile pairs (#1–#2 and #6–#7)."
+        }
+      ],
+      "jumpTarget": "#fig-r2-grid",
+      "jumpLabel": "↓ Timeline"
+    }
+  ],
+  "cues": [
+    {
+      "id": "replace_wardrobe",
+      "blockId": "characters",
+      "shortLabel": "Foul-weather swap",
+      "title": "Broad category wardrobe replacement",
+      "match": "Replace his studio clothing naturally with maritime foul-weather layers suited to cold sea fog.",
+      "why": "Tests whether a general clothing category (without naming inner shirt, collar, or trousers) can overwrite a complex multi-layer studio portrait just as effortlessly as R1 swapped one cardigan for sundresses.",
+      "vsR1": "Same broad phrasing strategy as R1 — now stressed by cold-weather layering that visually resembles the reference jacket.",
+      "guess": {
+        "text": "Outer coat will swap easily, but inner neckline layers (collar/knit/shirt) are likely to leak where cold-weather layering mirrors the studio photo."
+      },
+      "outcomes": [
+        {
+          "seed": "R2a (Seed A)",
+          "tag": "Literal compliance",
+          "tone": "is-warn",
+          "text": "Swapped outer shell to a red parka — unexcluded inner portrait layers stayed stacked inside the collar (#2, #7). Pants shifted to olive in #6."
+        },
+        {
+          "seed": "R2b (Seed B)",
+          "tag": "Literal compliance",
+          "tone": "is-warn",
+          "text": "Swapped outer shell to navy — same tan/olive edge, navy knit, and charcoal shirt stayed inside (#7; partial #2). Complete refresh was never stated explicitly."
+        }
+      ],
+      "jumpTarget": "#fig-r2-bleed",
+      "jumpLabel": "↓ Collar bleed"
+    },
+    {
+      "id": "signal_red",
+      "blockId": "aesthetic",
+      "shortLabel": "Signal red",
+      "title": "Unbound color accent cue",
+      "match": "restrained flashes of muted signal red",
+      "why": "Leaves the red accent intentionally unassigned to any object or garment so we can observe where the generator chooses to place an abstract palette cue.",
+      "vsR1": "R1's 'emerald and salt-washed color' stayed tied to plants and sea; here red has no named home in the fjord.",
+      "guess": {
+        "text": "An unassigned accent color could either anchor onto the hero prop/wardrobe or shrink into incidental harbor background details."
+      },
+      "outcomes": [
+        {
+          "seed": "R2a (Seed A)",
+          "tag": "Wardrobe hero",
+          "tone": "is-good",
+          "text": "Painted the entire waterproof rain parka signal red — anchoring Robert starkly against thick white fog."
+        },
+        {
+          "seed": "R2b (Seed B)",
+          "tag": "Omitted / tiny",
+          "tone": "is-note",
+          "text": "Kept parka dark navy; signal red shrank to a tiny defocused indicator dot behind cabin glass (#4–#5)."
+        }
+      ],
+      "jumpTarget": "#fig-r2-craft",
+      "jumpLabel": "↓ Craft plate"
+    },
+    {
+      "id": "shot_count",
+      "blockId": "aesthetic",
+      "shortLabel": "7–9 shots",
+      "title": "Open shot-count range (floor, middle, or ceiling?)",
+      "match": "Shot Count: 7-9 shots",
+      "why": "Rather than pinning an exact integer like R1's 10, this gives the generator a small band (7, 8, or 9). Watching which number wins reveals whether an open range defaults to the safest floor, the balanced midpoint, or the densest ceiling.",
+      "vsR1": "R1 locked Shot Count implicitly at 10 (even 10s ÷ 10 = 1s). A 7–9 range invites slightly longer cuts and tests range bias.",
+      "rangeDial": {
+        "values": [
+          7,
+          8,
+          9
+        ],
+        "caps": [
+          "Floor",
+          "Middle",
+          "Ceiling"
+        ],
+        "guessLabel": "Open range — which count does the generator pick?",
+        "revealedLabel": "Both untouched seeds hit dead-center (8)",
+        "hits": {
+          "8": [
+            "R2a",
+            "R2b"
+          ]
+        }
+      },
+      "guess": {
+        "text": "Either the conservative floor (7) to protect holds, or the balanced middle (8) as a default compromise. Note: two seeds only start a pattern — not yet a rule."
+      },
+      "outcomes": [
+        {
+          "seed": "R2a (Seed A)",
+          "tag": "Midpoint (8)",
+          "tone": "is-good",
+          "text": "Landed cleanly on 8 shots (7 hard cuts) — right between 7 and 9."
+        },
+        {
+          "seed": "R2b (Seed B)",
+          "tag": "Midpoint (8)",
+          "tone": "is-good",
+          "text": "Independently landed on 8 shots as well — leaving 2s+ bookend holds around a brisk middle."
+        }
+      ],
+      "jumpTarget": "#fig-r2-grid",
+      "jumpLabel": "↓ Timeline"
+    },
+    {
+      "id": "pacing",
+      "blockId": "aesthetic",
+      "shortLabel": "Arch pacing",
+      "title": "Qualitative tempo curve (zero timestamps)",
+      "match": "Deliberately asymmetrical tempo — begin with an extended breath-like hold, break into a brief kinetic middle sequence as wind and wake pick up, then return to unhurried stillness without slicing into uniform cuts",
+      "why": "Directly attacks R1's flat 1s metronome using human editorial language — hold, kinetic middle, stillness — without typing a single second mark or cut timecode.",
+      "vsR1": "R1 never mentioned tempo at all; adding a verbal curve isolates whether qualitative pacing alone unlocks unequal durations.",
+      "guess": {
+        "text": "Should break the strict 1s grid, pulling longer holds toward the opening and closing edges with shorter cuts clustered in between."
+      },
+      "outcomes": [
+        {
+          "seed": "R2a (Seed A)",
+          "tag": "Realized",
+          "tone": "is-good",
+          "text": "2.42s opening hold → six brisk cuts (0.71–1.04s) → 2.62s empty sea close."
+        },
+        {
+          "seed": "R2b (Seed B)",
+          "tag": "Realized",
+          "tone": "is-good",
+          "text": "2.21s opening hold → rapid middle dipping to 0.67s → 2s empty twin-headland close."
+        }
+      ],
+      "jumpTarget": "#fig-r2-grid",
+      "jumpLabel": "↓ Timeline"
+    },
+    {
+      "id": "no_vo",
+      "blockId": "aesthetic",
+      "shortLabel": "V.O.: None",
+      "title": "Explicit silence / no-voiceover guard",
+      "match": "Optional V.O.: None",
+      "why": "Separates ambient score and coastal foley from narration explicitly ahead of later voiceover tests, keeping the baseline mix strictly instrumental and atmospheric.",
+      "vsR1": "Formalizes R1's 'no dialogue or voiceover' prose phrase as a dedicated toggleable field.",
+      "guess": {
+        "text": "Zero spoken words or narration; ambient coastal foley and sparse piano should carry every cut cleanly."
+      },
+      "outcomes": [
+        {
+          "seed": "R2a (Seed A)",
+          "tag": "Realized",
+          "tone": "is-good",
+          "text": "Human-verified: subtle piano, surf, gulls, boot splash, and low foghorn drone at #8. Zero dialogue."
+        },
+        {
+          "seed": "R2b (Seed B)",
+          "tag": "Realized",
+          "tone": "is-good",
+          "text": "Human-verified: subtle ambient music bed and quiet coastal foley. Zero dialogue."
+        }
+      ],
+      "jumpTarget": "#med-r2-card",
+      "jumpLabel": "↑ Media 2"
+    },
+    {
+      "id": "avoid_wt",
+      "blockId": "execution",
+      "shortLabel": "Anti-Wide→Tight",
+      "title": "Negative anti-repetition instruction",
+      "match": "avoid repeating the exact same wide-to-tight formula at every location",
+      "why": "Explicitly names R1's habit and asks the generator not to pair every setting as Wide → Tight — testing whether naming a default pattern in prose is enough to break it.",
+      "vsR1": "New in R2, added specifically because R1 repeated Wide → Tight five times in a row.",
+      "guess": {
+        "text": "Likely weakens the habit rather than eliminating it cleanly: negative instructions in prose can still wobble from seed to seed."
+      },
+      "outcomes": [
+        {
+          "seed": "R2a (Seed A)",
+          "tag": "Mostly broken",
+          "tone": "is-good",
+          "text": "Only #1→#2 forms a Wide → Tight pair; the middle alternates inserts, cabin glass, and shore walk."
+        },
+        {
+          "seed": "R2b (Seed B)",
+          "tag": "Partial return",
+          "tone": "is-note",
+          "text": "Bookended the brisk middle with two mirrored WS → CU right-profile pairs (#1–#2, #6–#7)."
+        }
+      ],
+      "jumpTarget": "#fig-r2-grid",
+      "jumpLabel": "↓ Timeline"
+    }
+  ]
+}
