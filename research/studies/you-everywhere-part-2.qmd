@@ -1,5 +1,6 @@
 ---
 title: "You, Everywhere (Part 2)"
+draft: true
 subtitle: "Compiled blueprints — handing shot planning to a single locked text-only compiler across Triads D–E (R10–R15)"
 description-meta: "Part 2 of You, Everywhere: testing one locked text-only compiler prompt across baseline seed twins, off-screen narration, blank-brief priors, fantasy, quiet drama, and rear-view stress."
 open-graph:
@@ -42,21 +43,61 @@ include-in-header:
   <div><span class="study-meta-label">Platform</span><span class="study-meta-val">eachlabs.ai <em>(free credits)</em></span></div>
   <div><span class="study-meta-label">Video generator</span><span class="study-meta-val">HappyWan <em>(<code>TBD</code>)</em></span></div>
   <div><span class="study-meta-label">Evaluation</span><span class="study-meta-val">Gemini Helium + human review</span></div>
-  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Outlined · awaiting Triad C recap</span></div>
+  <div><span class="study-meta-label">Status</span><span class="study-meta-val">Unreviewed working draft · hidden during Part 1 early release</span></div>
 </div>
 ```
+
+::: {.callout-warning appearance="minimal"}
+## Unreviewed scratch plan — needs Taruma's review before locking
+
+This file is hidden (`draft: true`, excluded from `_quarto.yml` sidebar and build) while **Part 1** gathers early feedback. Everything below is a **temporary information dump** capturing moved Part 1 planning material, `R10–R15` candidate options, and `L4` compiler decisions — nothing here is locked yet.
+
+**Decisions to review before drafting $R_{10}$:**
+
+1. **Plan option:** Pick **A**, **B** *(working recommendation)*, or **C** — or remix the slots below.
+2. **Locked $L_4$ compiler posture:** Bake `R7–R9` lessons directly into the compiler prompt, or keep it leaner to see whether those failure modes re-emerge naturally?
+3. **`@audio1` in $R_{11}$:** Attach reference `voice.mp3` (`@audio1`, extending $R_9$) or omit it to test text-only voice stability?
+4. **$R_{15}$ scope:** Single terse-brief clip or an `a`/`b` prose-vs-terse pair?
+5. **Untested $H_3$ gaps:** Leave silent $10$-shot cutting and hold-starved $12$-shot + $2 \times 2\,\text{s}$ holds as deferred $L_3$ follow-ups, or weave one into Part 2?
+6. **Unused cast pool (14 portraits still unused after $R_1$–$R_9$):** `BERNARD`, `CHLOE`, `ELIAS`, `FELIX`, `FRANK`, `GABRIEL`, `JUNE`, `LEA`, `LUCAS`, `MARCUS`, `NATALIE`, `OSCAR`, `SARAH`, `UMA`.
+:::
 
 ::: {.callout-note appearance="minimal"}
 **Context from [Part 1: Manual Trials ($R_1$–$R_9$)](you-everywhere-part-1.qmd)**
 
-Part 1 tested human-authored prompts across $L_0$–$L_3$ (`18` clips, $9$ completed slots):
+Part 1 tested human-authored prompts across $L_0$–$L_3$ ($18$ clips, $9$ reviewed runs, $12$ distinct worlds):
 
-- **Structure & pacing:** Unscheduled $L_0$ defaulted to a flat arithmetic grid ([`R1`](you-everywhere-part-1.qmd#sec-r1)); explicit shot-numbered `Pacing:` locked unheld cuts within $\pm 1\,\text{frame}$ ([`R7`](you-everywhere-part-1.qmd#sec-r7)); removing `Pacing:` turned spoken dialogue into an elastic clock anchor even at $12$ shots with zero dropped cuts ([`R8`](you-everywhere-part-1.qmd#sec-r8), [`R9`](you-everywhere-part-1.qmd#sec-r9)).
-- **Dialogue & `O.S.`:** A comma-split sentence spanning an on-camera close-up and a faceless `O.S.` insert bridged the hard cut naturally with a rain-bed pause and dry SFX cues on cue ([`R9`](you-everywhere-part-1.qmd#sec-r9)).
-- **Wardrobe & staging:** Distinct non-overlapping silhouettes, declare-once `@image1`/`@audio1`, uniform lighting, and re-anchored garment cues eliminated studio bleed, stacking, and face-return reversion across two actors ([`R9`](you-everywhere-part-1.qmd#sec-r9)).
+- **Structure & pacing:** Unscheduled $L_0$ defaulted to a flat arithmetic grid ([$R_1$](you-everywhere-part-1.qmd#sec-r1)); explicit shot-numbered `Pacing:` locked unheld cuts within $\pm 1\,\text{frame}$ ([$R_7$](you-everywhere-part-1.qmd#sec-r7)); removing both `Pacing:` and `[HOLD]` tags turned spoken dialogue into an elastic clock anchor even at $12$ shots with zero dropped cuts ([$R_8$](you-everywhere-part-1.qmd#sec-r8), [$R_9$](you-everywhere-part-1.qmd#sec-r9)).
+- **Dialogue & `O.S.`:** A comma-split sentence spanning an on-camera close-up and a faceless `O.S.` insert bridged the hard cut naturally with a rain-bed pause and dry SFX cues on cue ([$R_9$](you-everywhere-part-1.qmd#sec-r9)).
+- **Wardrobe & staging:** Bundled changes — distinct non-overlapping silhouettes, declare-once `@image1`/`@audio1`, uniform lighting, and re-anchored garment cues — eliminated studio bleed, stacking, and face-return reversion across two actors ([$R_9$](you-everywhere-part-1.qmd#sec-r9)), with minor hood-snap (`#9`→`#10`), `#1` inner-tee, and `#5` bag quirks.
 
 Read the full [Prompt ladder ($L_0$–$L_4$)](you-everywhere-part-1.qmd#sec-ladder), [Methodology](you-everywhere-part-1.qmd#sec-methodology), and [Manual trials ($R_1$–$R_9$)](you-everywhere-part-1.qmd#sec-manual-trials) in Part 1.
 :::
+
+## Moved Part 1 handoff (for review) {#sec-part2-handoff}
+
+Preserved verbatim/summarized from Part 1 prior to `Rev 0.75` so no original planning thread is lost:
+
+- **$\text{RQ}_2$ (Generalization across one compiler):** Without modifying the compiler instruction itself, how effectively does one locked intermediate prompt format stretch across contrasting creative registers (everyday/scenic baseline, original fantasy, quiet drama/screen test, and stress capstone)?
+- **$\text{RQ}_3$ (Handoff attribution):** When repetition, omission, or visual drift occurs — and both the brief and the verbatim intermediate prompt are logged — which failures originate in the **brief**, in the **text-only compiler**, or in the **video generator**?
+- **$\text{RQ}_4$ (Interpretive headroom and default taste):** What does a completely blank brief reveal about default aesthetic priors, and what authorial control is gained or surrendered when shot planning is delegated?
+- **Untested $H_3$ gaps carried from Triad C:**
+  - Silent continuous $10$-shot cutting with zero holds (original $R_8$ — confounded by dialogue in execution).
+  - $12$ shots competing against two full $2.0\,\text{s}$ holds / $\sim 0.6\,\text{s}$ remaining (original $R_9$ — `[HOLD]` tags dropped in execution).
+- **Original baseline hypotheses ($H_4$–$H_6$, pre-`Rev 0.75` — update after choosing an option):**
+  - **$H_4$:** A single-prompt $L_4$ compiler approaches hand-written $L_3$ adherence ($R_{10a}$ vs. $R_4$/$R_7$), yet introduces subtle phrasing risks and placement/lip-sync drift under off-screen narration ($R_{11a}$/$R_{11b}$). *(Update: $R_9$ now serves as the manual $L_3$ split-`O.S.` baseline; narrow $R_{11}$ to **pure sustained `O.S.` with no on-camera lead-in**.)*
+  - **$H_5$:** The locked compiler generalizes across Fantasy and Quiet Drama ($R_{13}$–$R_{14}$), but two identical blank-brief runs ($R_{12a}$ vs. $R_{12b}$) converge on overlapping regions, moods, or shot-order skeletons — revealing compiler [latent priors]{term="latent_priors"}.
+  - **$H_6$:** Camera-visible wardrobe rules curb front-only hallucinations on rear-tracking shots ($R_{15}$), while re-running `<R10a>_prompt.txt` with the same portrait on a new seed ($R_{10b}$) preserves macro structure while shifting local detail and cut micro-timing. *(Update: rear-view garment traps already passed $7/7$ manually in $R_5$/$R_6$/$R_9$; consider reframing $R_{15}$ around stateful prop/hood persistence, faceless-gap face return, and Pass 1 compiler phrasing discipline.)*
+
+## Candidate $R_{10}$–$R_{15}$ plans (open dump) {#sec-part2-options}
+
+All three options keep **one locked text-only $L_4$ compiler** frozen before $R_{10}$ and untouched through $R_{15}$.
+
+| Option | Slot structure ($R_{10}$–$R_{15}$) | Tradeoff |
+|---|---|---|
+| **A — Tightened Original** *(~8–9 clips, lowest delta)* | $R_{10a/b}$ baseline + same-portrait seed twin · $R_{11a/b}$ *pure* sustained `O.S.` (model vs. verbatim) · $R_{12a/b}$ blank-brief twin · $R_{13}$ original fantasy · $R_{14}$ quiet drama / screen test · $R_{15}$ rear-view + hood/prop state + terse brief. | Minimal departure from original $H_4$–$H_6$; under-tests Part 1's new anti-reversion and stateful-prop seams. |
+| **B — Part-1-Driven Compiler Stress Test** *(~9–10 clips, **working rec**)* | **Triad D:** $R_{10a/b}$ everyday baseline + same-portrait seed twin (Pass 1 checks compiler adoption of Part 1 rules; Pass 2 isolates seed variance) · $R_{11a/b}$ **pure sustained `O.S.` narration** with *no* on-camera lead-in ($R_{11a}$ compiler-written vs. $R_{11b}$ user-verbatim) · $R_{12a/b}$ blank-brief twin ($\text{RQ}_4$/$H_5$). **Triad E:** $R_{13}$ original fantasy · $R_{14}$ quiet drama / screen test (stillness without $R_7$ dead air) · $R_{15}$ **terse-brief stateful continuity capstone** targeting $R_8$–$R_9$'s exact seams (rear-view turn, explicit prop/hood state change, faceless gap before face return, uniform-light discipline; optional $R_{15a/b}$ prose-vs-terse pair). | Zero overlap with $R_5$/$R_6$/$R_9$; keeps $R_{12}$–$R_{14}$ intact; turns $R_8$–$R_9$'s actual bugs into an $L_4$ stress test. Leaves silent $R_8$ and hold-starved $R_9$ as deferred $L_3$ follow-ups. |
+| **C — Dialogue-vs-`Pacing:` Collision Capstone** *(~9 clips)* | Same $R_{10}$–$R_{14}$ as Option B; replaces $R_{15}$ with a $12$-shot + $2 \times 2\,\text{s}$ holds + spoken-line **compiler collision** test. | Touches $H_3$'s ceiling inside $L_4$, **but** confounds compiler compliance with generator starvation and loses the terse-brief / stateful-continuity probe. |
 
 ## Prompt anatomy {#sec-anatomy}
 
@@ -66,6 +107,22 @@ After seeing what manual prompting ($L_0$–$L_3$) solves and where hand-writing
 
 - Dissect the locked compiler prompt (embedded inline below inside a collapsible block) as three distinct layers: **(1) inherited Auteur Script structure** (what survived, dropped, and mutated into an implicit per-shot slot schema), **(2) defensive constraints** (zero-indirection flattening, camera-visible wardrobe, audio and narration decoupling, pacing budgets, open-parallax safety, portrait-blind neutrality, and anti-repetition rules), and **(3) deliberate interpretive headroom** ([boundaries, not handcuffs]{term="boundaries_not_handcuffs"}: qualitative timing/scale, plain-language optics, emotional intent over micro-blocking, free-form briefs).
 - Surface two internal tensions to test directly in [Compiled trials](#sec-compiled-trials): **rule fatigue** inside a single-prompt node and **replacement priors** triggered by negative-example phrasing.
+
+::: {.callout-note appearance="minimal"}
+## `R7–R9` rules checklist (decide before freezing the compiler)
+
+Toggle **bake in** vs. **omit (let fail naturally)** for each lesson surfaced in Part 1:
+
+- [ ] **Wardrobe replacement syntax:** `Subject wearing ... -> LABEL` (stops $R_{7b}$ outerwear stacking).
+- [ ] **Distinct silhouettes + post-gap cue restatement:** Non-overlapping silhouettes and re-anchoring garment color/shape after faceless gaps (stops $R_8$ Arthur **#9** reversion).
+- [ ] **Declare-once references:** `@image1` and `@audio1` declared strictly once inside Phase 1 `[CHARACTERS]`.
+- [ ] **Pure sensory `[AESTHETIC] Audio:`:** No shot numbers, lip-sync direction, or subject actions inside `[AESTHETIC] Audio:`.
+- [ ] **Explicit `Pacing:` on/off rule:** Decide whether the compiler emits shot-numbered `Pacing:` / `[HOLD]` (rigid $R_7$ clock) or omits them (elastic dialogue-led $R_8$/$R_9$ clock).
+- [ ] **Uniform-light discipline:** Single consistent light envelope unless a time-of-day shift is explicitly requested (avoids $R_8$ **#9** sky flip).
+- [ ] **Positive framing + concise `no music`:** Avoid negative bans on clothing/vocals (learned from $R_3$/$R_4$).
+- [ ] **Explicit garment/prop state:** State *hood up vs. down* across cuts ($R_9$ John **#9→#10**), keep spoken shots hands-free, and avoid tiny printed micro-text tags ($R_9$ **#7** triage tag).
+- [ ] **No literal aspect ratios in prompt text** (`16:9` / `9:16` stay strictly in generator settings).
+:::
 
 ::: {.callout-note collapse="true"}
 ## Locked compiler prompt ($R_{10}$–$R_{15}$)
@@ -83,7 +140,7 @@ This chapter tests one locked text-only compiler instruction across **Triads D�
 
 *Status: Outlined — awaiting Triad C recap and frozen compiler prompt.*
 
-- **Triad D: compiled core ($R_{10}$–$R_{12}$)** — compiler baseline + untouched seed twin ($R_{10a}$/$R_{10b}$), off-screen narration pair ($R_{11a}$ model-written vs. $R_{11b}$ user-written verbatim), and identical-blank-brief prior twin ($R_{12a}$/$R_{12b}$), testing $H_4$–$H_5$ and seed variance ($H_6$), ending with a Triad D recap.
+- **Triad D: compiled core ($R_{10}$–$R_{12}$)** — compiler baseline + untouched seed twin ($R_{10a}$/$R_{10b}$), pure sustained off-screen narration pair ($R_{11a}$ model-written vs. $R_{11b}$ user-written verbatim — extending past $R_9$'s split on-camera→`O.S.` baseline), and identical-blank-brief prior twin ($R_{12a}$/$R_{12b}$), testing $H_4$–$H_5$ and seed variance ($H_6$), ending with a Triad D recap.
 - **Triad E: genre & stress ($R_{13}$–$R_{15}$)** — original Fantasy ($R_{13}$), Quiet Drama / screen test ($R_{14}$), and Rear-view & format stress capstone ($R_{15}$, optionally written in terse label-and-tags format), testing $H_5$–$H_6$, ending with a Triad E recap.
 - For each slot: **design note → input & settings → Pass 1 prompt-only audit → collapsible raw compiled prompt → clip & $2\,\text{fps}$ strip → Pass 2 cue-tag table + AI evaluator note + my observation**. ($R_{10b}$ links directly back to $R_{10a}$'s prompt rather than duplicating it.)
 - Close with one compact **cross-run synthesis table** mapping all 15 planned slots ($R_1$–$R_{15}$) against $H_1$–$H_6$ (confirmed, partial, or falsified) without numeric grades.
@@ -137,7 +194,7 @@ ffmpeg -y -v error -i "$clipDir\<clip.mp4>" `
   -frames:v 1 -q:v 4 "<scrubber-20x1.jpg>"
 ```
 
-On $R_1$, both PySceneDetect (`detect-content` and `detect-adaptive`) and raw `ffmpeg` (`gt(scene,0.25)`) returned exact integer-second cuts ($1, 2, 4, 5, 6, 7, 8, 9\,\text{s}$) while missing the same-palette painted-stairs cut at $3\,\text{s}$. Pairing PySceneDetect with `ffprobe` I-frames and the $2\,\text{fps}$ contact strip catches rapid and same-palette cuts cleanly without low-threshold motion noise. Starting in $R_7$, runs with spoken lines or subtle acoustic cues also add `50 ms` full-band and speech-band audio-envelope checks (and $F_0$ pitch comparison against `voice.mp3` starting in $R_9$).
+On $R_1$, both PySceneDetect (`detect-content` and `detect-adaptive`) and raw `ffmpeg` (`gt(scene,0.25)`) returned exact integer-second cuts ($1, 2, 4, 5, 6, 7, 8, 9\,\text{s}$) while missing the same-palette painted-stairs cut at $3\,\text{s}$. Pairing PySceneDetect with `ffprobe` I-frames and the $2\,\text{fps}$ contact strip catches rapid and same-palette cuts cleanly without low-threshold motion noise. Starting in $R_7$, runs with spoken lines or subtle acoustic cues also add $50\,\text{ms}$ full-band and speech-band audio-envelope checks (and $F_0$ pitch comparison against `voice.mp3` starting in $R_9$).
 
 ```{=html}
 <nav class="ye-series-nav is-bottom" aria-label="You, Everywhere series navigation">

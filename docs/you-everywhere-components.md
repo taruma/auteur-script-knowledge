@@ -2,7 +2,7 @@
 
 This internal maintainer document is the single source of truth for the bespoke components, configuration flags, layout conventions, and Quarto gotchas used in `research/studies/you-everywhere-part-1.qmd` and `research/studies/you-everywhere-part-2.qmd` (`assets/you-everywhere.css` + `assets/ye/*.js` + `assets/ye-data/*.json`).
 
-> **Scope note:** This is an internal maintainer guide (alongside `docs/layout-and-design.md` and `docs/auteur-card-guide.md`), outside `_quarto.yml`'s public site build. The study itself is a **draft in progress** — listed in `_quarto.yml`'s `Research → Studies & essays` sidebar and `research/overview.qmd` — and does not alter **Auteur Script `v0.4.0`** or **Website `v1.1.0`**. *(Do not track study revision numbers inside this guide; revision history lives strictly in the study itself.)*
+> **Scope note:** This is an internal maintainer guide (alongside `docs/layout-and-design.md` and `docs/auteur-card-guide.md`), outside `_quarto.yml`'s public site build. **Part 1** is listed in `_quarto.yml`'s `Research → Studies & essays` sidebar and `research/overview.qmd` as an early release; **Part 2** (`you-everywhere-part-2.qmd`) carries `draft: true` and is excluded from `_quarto.yml` (`!research/studies/you-everywhere-part-2.qmd`) while kept editable on disk. Does not alter **Auteur Script `v0.4.0`** or **Website `v1.1.0`**. *(Do not track study revision numbers inside this guide; revision history lives strictly in the study itself.)*
 
 ---
 
@@ -42,15 +42,15 @@ include-in-header:
 
 > **Fast local authoring profile (`_quarto-fast.yml` / `_quarto-full.yml`):** `_quarto.yml` defaults to `full` (light + dark themes + `post-render` scripts). Use `quarto render research/studies/you-everywhere-part-1.qmd --profile fast` or `quarto preview --profile fast` while editing to skip dark-theme SCSS and `post-render` scripts; always run a normal `quarto render` before final commits.
 
-> **Quarto nested-include rule:** Per-run prose lives in `research/studies/_you-everywhere/_r1.qmd`–`_r9.qmd`, `_triad-a-recap.qmd`, and `_triad-b-recap.qmd` (leading `_` prevents standalone HTML rendering). Inside those partials, JSON tags point to `data-ye-src="assets/ye-data/<name>.json"` and image paths stay `assets/you-everywhere/...` (relative to `research/studies/`).
+> **Quarto nested-include rule:** Per-run prose lives in `research/studies/_you-everywhere/_r1.qmd`–`_r9.qmd`, `_triad-a-recap.qmd`, `_triad-b-recap.qmd`, and `_triad-c-recap.qmd` (leading `_` prevents standalone HTML rendering). Inside those partials, JSON tags point to `data-ye-src="assets/ye-data/<name>.json"` and image paths stay `assets/you-everywhere/...` (relative to `research/studies/`).
 
 ### Decoupled File Map
 
 | File | Role |
 |---|---|
-| `research/studies/you-everywhere-part-1.qmd` | Part 1 (`R1`–`R9`, Triads A–C, Intro & Methodology) calling `{{< include _you-everywhere/_*.qmd >}}` |
-| `research/studies/you-everywhere-part-2.qmd` | Part 2 (`R10`–`R15`, Triads D–E, Prompt anatomy, Discussion, Conclusions & Appendix; lightweight JS subset) |
-| `research/studies/_you-everywhere/_r1.qmd`..`_r9.qmd`, `_triad-a-recap.qmd`, `_triad-b-recap.qmd` | Per-run prose, visual plates, Triad pause checkpoints, and empty `<script type="application/json" data-ye-*="..." data-ye-src="assets/ye-data/*.json">` tags |
+| `research/studies/you-everywhere-part-1.qmd` | Part 1 early release (`R1`–`R9`, Triads A–C, Intro, Methodology, Takeaways, Appendix) calling `{{< include _you-everywhere/_*.qmd >}}` |
+| `research/studies/you-everywhere-part-2.qmd` | Unpublished Part 2 draft (`draft: true`, excluded from `_quarto.yml` sidebar & render; lightweight JS subset) |
+| `research/studies/_you-everywhere/_r1.qmd`..`_r9.qmd`, `_triad-a-recap.qmd`, `_triad-b-recap.qmd`, `_triad-c-recap.qmd` | Per-run prose, visual plates, Triad pause checkpoints, and empty `<script type="application/json" data-ye-*="..." data-ye-src="assets/ye-data/*.json">` tags |
 | `research/studies/assets/ye-data/*.json` | Pure, lintable external JSON payloads fetched via `YE.preloadData()` (`r1`–`r9-audit`, `40` files total) |
 | `assets/ye/ye-core.js` | Shared `window.YE` registry (`esc`, `ICON`, formatters, `runs`, `getData`, `preloadData`, `loadRuns`, `allVideos`, `pauseOthers`, `collapseMiniListeners`, `collapseTimelineVideos`, `playerApis`, `pairApis`, listeners, lightbox + Escape close) |
 | `assets/ye/ye-run-card.js` | Single Run Card + Inspect modal (`mountSingleRunCard`, `closeModal`, `isModalOpen`) |

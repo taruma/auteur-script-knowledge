@@ -380,7 +380,7 @@
               { src: 'assets/you-everywhere/r6b-s3.jpg', cap: 'R6b #3 · drifting (1.93)' },
               { src: 'assets/you-everywhere/r6b2-s3.jpg', cap: 'R6b2 #3 · locked after settle (0.59–1.78)' },
             ],
-            note: 'R6a stayed dead-locked (mean |Δluma| 0.46). R6b2 mullions stayed fixed pixel-for-pixel after a ~0.6s settling step (2.42–3.00s mean 2.23 → 3.04–4.79s mean 0.95, 0.59–1.78 with bloom). R6b drifted at 4.2× R6a motion.',
+            note: 'R6a stayed dead-locked (mean |Δluma| 0.46). R6b2 mullions stayed fixed pixel-for-pixel after a ~0.6s settling step (2.42–3.00s mean 2.22 → 3.04–4.79s mean 0.95, 0.59–1.78 with bloom). R6b drifted at 4.2× R6a motion.',
           },
           {
             label: 'Unheld 7-cut avg',
@@ -733,7 +733,7 @@
     const notes3 = [
       'All three seeds opened with calm vertical/horizontal rail-yard establishing drifts (1.04–1.21s).',
       'R6a and R6b2 drove a foreground column wipe cleanly across Robbie (1.17–1.21s); R6b lingered slightly longer (1.33s) while routing columns behind him.',
-      'Sharpest split: R6a dead-locked for 2.54s (mean 0.46), R6b drifted at 1.93 and exited early at 1.46s, and R6b2 settled at 0.67s onto a locked floor (0.95) for 2.46s.',
+      'Sharpest split: R6a dead-locked for 2.54s (mean 0.46), R6b drifted at 1.93 and exited early at 1.46s, and R6b2 settled at 0.63s onto a locked floor (0.95) for 2.46s.',
       'Clean rear overpass dolly across all three seeds (1.04–1.13s); no front-button or scarf bleed.',
       'Tight 1.00s doorway tie across all three runs (24/24 frames exact) — only R6a leaked gloves early.',
       'Close-up neon/amber push-in stayed compact (1.04–1.17s); both vertical seeds added an unprompted slow blink.',
@@ -826,7 +826,7 @@
       `<text x="${xH(t).toFixed(1)}" y="${hBot + 15}" text-anchor="middle" class="ye-r6-ax">${t.toFixed(1)}s</text>`
     ).join('');
 
-    const settleW = xH(0.65) - xH(0);
+    const settleW = xH(0.625) - xH(0);
 
     let lockedIdx = null;
     let hoverIdx = 2; // focus #3 on load
@@ -862,7 +862,7 @@
           <line x1="${xH(2.5).toFixed(1)}" y1="${hTop}" x2="${xH(2.5).toFixed(1)}" y2="${hBot}" class="ye-r6-ref-hold"/>
           <text x="${(xH(2.5) - 4).toFixed(1)}" y="${hTop + 11}" text-anchor="end" class="ye-r6-ref-txt is-hold">2.50s ask</text>
           <line x1="${xH(endB).toFixed(1)}" y1="${yH(lastB).toFixed(1)}" x2="${xH(endB).toFixed(1)}" y2="${hBot}" class="ye-r6-end-b"/>
-          <line x1="${xH(0.67).toFixed(1)}" y1="${hTop + 18}" x2="${xH(0.67).toFixed(1)}" y2="${hBot}" class="ye-r6-drop-c"/>
+          <line x1="${xH(0.625).toFixed(1)}" y1="${hTop + 18}" x2="${xH(0.625).toFixed(1)}" y2="${hBot}" class="ye-r6-drop-c"/>
           ${hTicks}
           <path d="${buildHoldPath(s3.hold3Dluma.a)}" class="ye-r6-line-a"/>
           <path d="${buildHoldPath(s3.hold3Dluma.b)}" class="ye-r6-line-b"/>
@@ -881,7 +881,7 @@
         <div class="ye-r6-h3-strip" data-h3-readout>
           <span><b class="is-a">R<sub>6a</sub></b> dead-locked from frame 1 (mean 0.46, min 0.11 → 2.54s)</span>
           <span><b class="is-b">R<sub>6b</sub></b> never settled (mean 1.93, peak 3.55 → cut at 1.46s)</span>
-          <span><b class="is-c">R<sub>6b2</sub></b> settled at 0.67s (2.23 → 0.95 with bloom → 2.46s)</span>
+          <span><b class="is-c">R<sub>6b2</sub></b> settled at 0.63s (2.22 → 0.95 with bloom → 2.46s)</span>
         </div>
       </div>
     `;

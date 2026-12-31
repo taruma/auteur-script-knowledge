@@ -28,7 +28,7 @@ Annotated $R_3$ prompts ($R_{3a}$ and $R_{3b}$).
 <script type="application/json" data-ye-dissector-data="R3b" data-ye-src="assets/ye-data/r3b-dissector.json"></script>
 :::
 
-Why add `[EMOTION]` as its own Macro-Block? In $R_1$ and $R_2$, the generator fulfilled framing and location literally, leaving performance mostly unguided. Framing and setting are only half the frame — `[EMOTION]` exists to state *what the actor performs* when the camera focuses on her. Before viewing footage, the natural guess is also that detached pools read **top to bottom** unless ordered explicitly.
+Adding `[EMOTION]` as its own Macro-Block addresses performance directly — stating *what the actor plays* when the camera lands on her, rather than leaving framing and setting to carry mood alone. Detached pools read as ordered lists to a human author, testing whether the generator preserves them top to bottom.
 
 @med-r3-card pairs both unedited first-pass clips with their separate verbatim prompts.
 
@@ -180,7 +180,7 @@ Generic roles without a named subject in every slot shape framing directly (@fig
 - **Subjectless weight:** Establish, Scale Shift, and Close consumed $3/8$ shots combined (one each per clip — **$4.63\,\text{s}$ / $46\%$** in $R_{3a}$; **$4.54\,\text{s}$ / $45\%$** in $R_{3b}$), leaving **$5.4\text{–}5.5\,\text{s}$** with **Rosa** in frame and under **$3.7\,\text{s}$** of readable face time.
 - **Open sightlines & broken loops:** Bridge posts ($R_{3a}$ #5) and foreground leaves ($R_{3b}$ #5) kept center framing unobstructed while ending consecutive **Wide $\to$ Tight** pairs.
 - **Opposite Close habits:** $R_{3a}$ reused its exact #1 lake angle as a symmetrical loop; $R_{3b}$ dissolved into abstract bokeh.
-- **Occlusion & edge artifacts:** Rear/cuff angles hid $R_{3a}$'s white tank (#2–#3); $R_{3b}$ #7 cropped just above dark water with unclear footing; $R_{3a}$ #7 threw one brief radial hair-starburst frame right at `7.00s`.
+- **Occlusion & edge artifacts:** Rear/cuff angles hid $R_{3a}$'s white tank (**#2–#3**); $R_{3b}$ **#7** cropped just above dark water with unclear footing; $R_{3a}$ **#7** threw one brief radial hair-starburst frame right at $7.00\,\text{s}$.
 
 ::: {.study-outset}
 ::: {#fig-r3-framing}
@@ -224,6 +224,4 @@ Dark blue-hour lighting lowered cut contrast in $R_{3b}$: `ffmpeg scene >= 0.20`
 - **Prior, order & audio:** Opposite worlds snapped onto nearly the same pacing curve, implied emotion order shifted in both runs, non-speech vocals leaked through, and the final calm beat leaned on empty scenery.
 :::
 
-##### Why pause for the Triad A recap
-
-$R_3$ closes the first structural climb ($L_0 \to L_1 \to L_2$) by showing exactly what wording fixes *already* solve — and what indirection keeps breaking. Before deleting pools altogether in Triad B, pause at the checkpoint below to compare all three rungs side by side.
+$R_3$ closes Triad A ($L_0 \to L_2$) by showing what wording fixes already solve — and what detached pools keep breaking.

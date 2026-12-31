@@ -76,7 +76,7 @@ $R_4$ shared-ruler timeline ($10\,\text{s}$).
 :::
 :::
 
-Read the same eight shots as grouped bars (@fig-r4-morph) against dashed **`1.0s` action** and **`2.0s` hold** budget lines. Without a single stopwatch timestamp on the six remaining cuts, the generator effectively solved $(10\,\text{s} - 4\,\text{s holds}) \div 6 = 1.00\,\text{s}$ per cut — averaging $0.98\,\text{s}$ in $R_{4a}$ and $1.01\,\text{s}$ in $R_{4b}$. That suggests a practical directing rule: **marking `[HOLD FOR 2 SECONDS]` lets you shape rhythm without micromanaging timestamps, as long as total shot count stays comfortably below the clip's duration ceiling.** Once we push past that ceiling in [Triad C](#sec-manual-triad-c) ($12$ shots + holds inside $10\,\text{s}$), even spacing should run out of room.
+Read the same eight shots as grouped bars (@fig-r4-morph) against dashed $1.0\,\text{s}$ action and $2.0\,\text{s}$ hold budget lines. Without a single stopwatch timestamp on the six remaining cuts, the generator effectively solved $(10\,\text{s} - 4\,\text{s holds}) \div 6 = 1.00\,\text{s}$ per cut — averaging $0.98\,\text{s}$ in $R_{4a}$ and $1.01\,\text{s}$ in $R_{4b}$. That suggests a practical directing rule: **marking `[HOLD FOR 2 SECONDS]` lets you shape rhythm without micromanaging timestamps, as long as total shot count stays comfortably below the clip's duration ceiling.** Once we push past that ceiling in [Triad C](#sec-manual-triad-c) ($12$ shots + holds inside $10\,\text{s}$), even spacing should run out of room.
 
 ::: {.study-outset}
 ::: {#fig-r4-morph}
@@ -236,7 +236,10 @@ Four $R_4$ framing & contact slips.
 
 ##### Polarity & boundaries
 
-With all footage evidence on the table, the sharpest contrast across $R_4$ comes down to **wording polarity** (@fig-r4-polarity) — though it is important to flag up front that **$R_{4a}$ and $R_{4b}$ changed several variables together** (outfit interleaving, time-of-day lighting, and `Music:` vs. foley-only alongside polarity), so every reading below stays strictly observational ($n = 1$, never causal proof). Inside $R_{4a}$, every explicit ban coincided with a leak of the exact detail it named: banning *"hoodie, hood, drawstrings, or blue clothing"* preceded a dusty slate-blue hood patch inside **#6** (**#6** spans `5.83–6.79s`, $23/241$ frames $\approx 9.5\%$ of the clip; the logged blue-bleed window itself is **`6.50–6.75s`**, $0.25\,\text{s}$ $\approx 6\text{–}7$ frames $\approx 2.5\text{–}2.9\%$) plus collar cord stoppers in **#3** (even though **Evan**'s photo shows no drawstrings), while banning *"zero sighs, gasps, grunts, laughter, or heavy breathing"* preceded a **human-verified audible relief sigh** in **#8** (`~8.5–9.2s`). By contrast, $R_{4b}$'s affirmative phrasing cleared slate-blue color bleed completely, kept lips closed with zero vocal leaks, and reduced the soundtrack to foley plus a faint SFX-like ambient drone.
+Both runs also differ on **wording polarity** (@fig-r4-polarity) — alongside bundled shifts in interleaving, lighting progression, and `Music:` vs. foley-only, so every reading stays observational ($n = 1$):
+
+- **Wardrobe ban vs. bleed:** In $R_{4a}$, banning *"hoodie, hood, drawstrings, or blue clothing"* coincided with a dusty slate-blue hood patch inside **#6** (logged bleed window $6.50\text{–}6.75\,\text{s}$, $0.25\,\text{s}$ $\approx 6\text{–}7$ frames $\approx 2.5\text{–}2.9\%$, within a $5.83\text{–}6.79\,\text{s}$ / $23/241$-frame shot) plus collar cord stoppers in **#3**. $R_{4b}$'s affirmative wording cleared slate-blue bleed completely.
+- **Audio ban vs. sigh:** In $R_{4a}$, banning *"zero sighs, gasps, grunts, laughter, or heavy breathing"* preceded a **human-verified relief sigh** in **#8** ($8.5\text{–}9.2\,\text{s}$). $R_{4b}$ kept lips closed with zero vocals, leaving only foley plus a faint SFX-like ambient drone.
 
 ::: {.study-outset}
 ::: {#fig-r4-polarity}
@@ -274,19 +277,19 @@ Positive rules narrow $\Omega$ by **intersection** ($\land$, *"fences and bounda
 
 More importantly, that leaves a deeper authorial choice: **write strictly for a model's suspected quirks, or write clearly for yourself as a human reader.** Because model behavior shifts across versions and engines, anchoring the script to clear human-readable intent keeps your work adaptable to whatever model arrives next — the exact reason **Auteur Script stays platform- and model-agnostic**.
 
-##### What the numbers mean
+##### Key findings & mistakes
 
-Putting every measurement side by side yields four grounded observations — strictly first-pass behavior ($n = 1$), yet sharp enough to steer our next runs:
+Four grounded first-pass observations ($n = 1$):
 
-1. **Order, place, and scale beat wardrobe priority:** Both clips hit $16/16$ shots in exact order across $16/16$ intended worlds and $100\%$ subject presence ($0\%$ empty B-roll vs. $45\text{–}46\%$ in $R_3$), with only one prompt-induced crop ($R_{4a}$ #1) and two left/right/up/down slips — while wardrobe bled or shifted in multiple cuts. When dense bullets compete for attention, **wardrobe appears more fragile than framing** (a pattern to test further via prompt simplification and token mapping rather than declaring causality from $n = 1$).
-2. **`[HOLD FOR 2 SECONDS]` unlocks timestamp-free pacing:** With $4\,\text{s}$ reserved for Holds (`1.96/2.21s` vs. **`2.00/2.00s`**), the remaining $6$ cuts settled evenly at $0.98\,\text{s}$ and $1.01\,\text{s}$ average — confirming holds space out the rest automatically *whenever total shot count stays under the clip's ceiling*.
-3. **Positive boundaries coincided with fewer leaks, though portrait shape lingered:** Alongside $R_{4b}$'s other changes (linear pairs, daylight arc, no `Music:` field), replacing explicit bans coincided with slate-blue bleed dropping from the `6.50–6.75s` window inside $R_{4a}$ **#6** ($\approx 2.5\text{–}2.9\%$ of runtime, within a $23/241$-frame $\approx 9.5\%$ shot) to **$0\%$** ($R_{4b}$) and zero verified relief sighs (vs. $R_{4a}$ **#8**), while subtle non-blue hood shapes still echoed across $R_{4b}$ **#1–#4**.
-4. **Pure diegetic prompts stay quiet, not bone-dry:** Removing `Music:` wiped out melody and beat cleanly, leaving physical foley plus one faint lingering SFX-like ambience — close enough to read as atmosphere rather than score.
+1. **Order, place, and scale beat wardrobe priority:** Both clips hit $16/16$ shots in exact order across $16/16$ intended worlds and $100\%$ subject presence ($0\%$ empty B-roll vs. $45\text{–}46\%$ in $R_3$), with only one prompt-induced crop ($R_{4a}$ **#1**) and two left/right/up/down slips — while wardrobe bled or shifted in multiple cuts.
+2. **`[HOLD FOR 2 SECONDS]` unlocks timestamp-free pacing:** With $4\,\text{s}$ reserved for Holds ($1.96/2.21\,\text{s}$ vs. $2.00/2.00\,\text{s}$), the remaining $6$ cuts settled evenly at $0.98\,\text{s}$ and $1.01\,\text{s}$ average.
+3. **Positive boundaries coincided with fewer leaks, though portrait shape lingered:** Replacing explicit bans alongside $R_{4b}$'s other changes coincided with slate-blue bleed dropping from $6.50\text{–}6.75\,\text{s}$ inside $R_{4a}$ **#6** ($\approx 2.5\text{–}2.9\%$ of runtime) to **$0\%$** ($R_{4b}$) and zero relief sighs (vs. $R_{4a}$ **#8**), while subtle non-blue hood shapes echoed across $R_{4b}$ **#1–#4**.
+4. **Pure diegetic prompts stay quiet, not bone-dry:** Removing `Music:` cleared melody and beat cleanly, leaving physical foley plus one faint lingering SFX-like ambience.
 
 ::: {.callout-note appearance="minimal" collapse="true"}
 ## Technical cut-detection note
 
-Low-contrast rain-night footage defeated automated scene detection on $R_{4a}$: `PySceneDetect 0.7.1` caught only $5$ of $7$ hard cuts (missing `4.833s` and `6.792s`), and `ffmpeg scene >= 0.12` missed `6.792s` while adding two motion false positives (`0.042s`, `7.875s`). Only the I-frame index paired with frame-by-frame $24\,\text{fps}$ inspection isolated all $7$ true cuts cleanly (excluding non-cut GOP I-frames at `7.625s` and `9.625s`). Brighter lighting separation in $R_{4b}$ let every detector match $7/7$ hard cuts verbatim (with `6.250s` residual delta and `7.042s` GOP I-frame excluded visually). *(Subtracting two-decimal rounded timestamps in $R_{4a}$ shifts **#4** by $0.01\,\text{s}$: exact `22/24` frames = $0.92\,\text{s}$.)*
+Low-contrast rain-night footage defeated automated scene detection on $R_{4a}$: `PySceneDetect 0.7.1` caught only $5$ of $7$ hard cuts (missing `4.833s` and `6.792s`), and `ffmpeg scene >= 0.12` missed `6.792s` while adding two motion false positives (`0.042s`, `7.875s`). Only the I-frame index paired with frame-by-frame $24\,\text{fps}$ inspection isolated all $7$ true cuts cleanly (excluding non-cut GOP I-frames at `7.625s` and `9.625s`). Brighter lighting separation in $R_{4b}$ let every detector match $7/7$ hard cuts verbatim (with `6.250s` residual delta and `7.042s` GOP I-frame excluded visually). *(Subtracting two-decimal rounded timestamps in $R_{4a}$ shifts **#4** by $0.01\,\text{s}$: exact $22/24$ frames $= 0.92\,\text{s}$.)*
 :::
 
 ::: {.callout-note appearance="minimal"}
@@ -297,6 +300,4 @@ Low-contrast rain-night footage defeated automated scene detection on $R_{4a}$: 
 - **Human-first wording:** Affirmative boundaries cleared unwanted color and vocal leaks while reminding us why scripts belong to the human reader rather than chasing one model's habits.
 :::
 
-##### Why move to $R_5$ (and $R_6$)
-
-$R_4$ answers the core $L_3$ question decisively: **explicit zero-indirection binding removes Triad A's dropped settings, empty-frame weight, and loose pacing** — while leaving two sharp threads for the rest of Triad B. First, **$R_5$** puts explicit binding inside a strict **black-and-white monochrome** world (testing alias-based wardrobe lookup without hue contrast — and how affirmative boundaries hold under monochrome gravity). Second, **$R_6$** will isolate horizontal versus vertical geometry directly across **$16\text{:}9$ and $9\text{:}16$** so framing, foreground occlusion, early cross-cut garment leaks, and left/right hand slips can be compared cleanly side by side.
+Explicit zero-indirection binding cleared Triad A's dropped settings, empty B-roll, and loose pacing — leaving monochrome contrast and vertical geometry for the rest of Triad B.

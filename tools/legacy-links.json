@@ -688,12 +688,12 @@
       "verbatim-production-scripts": "scripts/under-the-glass.html#part-0"
     },
     "research/studies/when-you-stop-writing-the-script.html": {
-      "sec-anatomy": "research/studies/you-everywhere-part-2.html#sec-anatomy",
-      "sec-compiled-trials": "research/studies/you-everywhere-part-2.html#sec-compiled-trials",
-      "sec-discussion": "research/studies/you-everywhere-part-2.html#sec-discussion",
-      "sec-conclusions": "research/studies/you-everywhere-part-2.html#sec-conclusions",
-      "sec-appendix": "research/studies/you-everywhere-part-2.html#sec-appendix",
-      "sec-appendix-repro": "research/studies/you-everywhere-part-2.html#sec-appendix-repro"
+      "sec-anatomy": "research/studies/you-everywhere-part-1.html#sec-methodology",
+      "sec-compiled-trials": "research/studies/you-everywhere-part-1.html#sec-manual-trials",
+      "sec-discussion": "research/studies/you-everywhere-part-1.html#sec-part1-closing",
+      "sec-conclusions": "research/studies/you-everywhere-part-1.html#sec-part1-closing",
+      "sec-appendix": "research/studies/you-everywhere-part-1.html#sec-appendix",
+      "sec-appendix-repro": "research/studies/you-everywhere-part-1.html#sec-appendix-repro"
     }
   },
   "anchors": {

@@ -25,6 +25,7 @@ project:
     - research/*.qmd
     - research/specs/*.qmd
     - research/studies/*.qmd
+    - "!research/studies/you-everywhere-part-2.qmd"
     - resources/*.qmd
     - glossary/*.qmd
     - CHANGELOG.md
@@ -180,7 +181,6 @@ website:
             contents:
               - href: research/studies/grocery-run-seedance-eval.qmd
               - href: research/studies/you-everywhere-part-1.qmd
-              - href: research/studies/you-everywhere-part-2.qmd
       - section: Resources
         contents:
           - text: Overview

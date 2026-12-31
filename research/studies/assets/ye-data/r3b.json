@@ -19,7 +19,7 @@
   "strip": "assets/you-everywhere/r3c-strip-2fps.jpg",
   "cutMethod": "PySceneDetect 0.7.1 detect-content (7 cuts / 8 shots; exact 24 fps match with ffmpeg scene >= 0.12 [0.18–0.31; Cut 1 f39 scored 0.184, missed by 0.20] and MAD spikes 26.9–49.5; GOP I-frame at f111/4.63s excluded [MAD 2.6], true cut f115/4.79s has no I-frame; verified against 2 fps strip).",
   "rhythm": "1.63s → 6 quick (0.83–1.38s) → 1.62s · 0% navy bleed",
-  "audio": "Ethereal harp, warm cello swells, water droplets & dome echo · Human-verified: zero dialogue, soft 'haah' sigh/gasp at ~4.x s (#4).",
+  "audio": "Ethereal harp, warm cello swells, water droplets & dome echo · Human-verified: zero dialogue, soft 'haah' sigh/gasp at ~4.20s (#4).",
   "prompts": [
     {
       "key": "C",
@@ -32,7 +32,7 @@
     { "n": 1, "start": 0.00, "end": 1.63, "pair": 1, "size": "WS", "loc": "Dome hall", "motion": "Slow push-in", "outfit": "No subject (empty B-roll)", "note": "Blue-hour glass dome, lanterns & drifting mist", "flag": "good" },
     { "n": 2, "start": 1.63, "end": 2.63, "pair": 1, "size": "WS", "loc": "Curved iron walkway", "motion": "Slow follow", "outfit": "Emerald corduroy overshirt + stone-white linen pants", "note": "Exact wardrobe match; blonde streak readable rear-3/4", "flag": "good" },
     { "n": 3, "start": 2.63, "end": 3.46, "pair": 2, "size": "Insert", "loc": "Fern foliage", "motion": "Locked macro", "outfit": "Bare hand / wrist", "note": "Cyan bioluminescent ripple blooms directly from fingertip touch", "flag": "good" },
-    { "n": 4, "start": 3.46, "end": 4.79, "pair": 3, "size": "CU", "loc": "Glass-paned alcove", "motion": "Gentle drift", "outfit": "Cream collared jacket + peach ribbed knit", "note": "Cross-pool blend (borrows #3 knit); human-verified 'haah' (~4.x s)", "flag": "warn" },
+    { "n": 4, "start": 3.46, "end": 4.79, "pair": 3, "size": "CU", "loc": "Glass-paned alcove", "motion": "Gentle drift", "outfit": "Cream collared jacket + peach ribbed knit", "note": "Cross-pool blend (borrows #3 knit); human-verified 'haah' (~4.20s)", "flag": "warn" },
     { "n": 5, "start": 4.79, "end": 5.75, "pair": 4, "size": "MW", "loc": "Stone/iron bridge", "motion": "Lateral slide", "outfit": "Rose-pink open coat + white pleated blouse + cream pants", "note": "Clean leaf parallax; minimal moss, coat brighter than dusty-rose", "flag": "note" },
     { "n": 6, "start": 5.75, "end": 7.04, "pair": 1, "size": "High WS", "loc": "Dome hall", "motion": "Crane glide", "outfit": "No subject (empty B-roll)", "note": "2nd empty hall wide; no visible interior water reflections", "flag": "note" },
     { "n": 7, "start": 7.04, "end": 8.42, "pair": 5, "size": "MS", "loc": "Lily pond", "motion": "Micro push-in", "outfit": "Apricot ribbed crewneck + tailored beige trousers", "note": "180° spin keeps streak locked; mock-neck drifted lower; edge crop", "flag": "good" },
@@ -44,7 +44,7 @@
     { "tag": "Realized", "cue": "Generalized identity & streak", "text": "Exact face, age, and unprompted blonde/yellow front hair streak locked in all 4 Rosa shots (#2, #4, #5, #7) with zero flicker during #7's 180° spin." },
     { "tag": "Realized", "cue": "4/5 location pool & core wardrobe", "text": "Curved iron walkway, glass alcove, bridge over orchids, and lily pond realized cleanly; #2 emerald overshirt + linen pants and #7 apricot knit + beige pants hit strongly." },
     { "tag": "Realized", "cue": "Harp, cello & droplets", "text": "Ethereal harp, warm cello swells, water droplets, and dome echo flow smoothly with zero spoken dialogue." },
-    { "tag": "Drifted / Leaked", "cue": "Soft 'haah' sigh/gasp (~4.x s)", "text": "Human-verified breathy sigh/gasp in #4 as Rosa's lips part in awe — violating explicit 'zero ... sighs, gasps'." },
+    { "tag": "Drifted / Leaked", "cue": "Soft 'haah' sigh/gasp (~4.20s)", "text": "Human-verified breathy sigh/gasp in #4 as Rosa's lips part in awe — violating explicit 'zero ... sighs, gasps'." },
     { "tag": "Drifted / Leaked", "cue": "Cross-pool wardrobe blend (#4)", "text": "Cream satin bomber drifted to matte cream collared jacket; peach silk camisole borrowed the ribbed peach/apricot knit texture from Wardrobe #3." },
     { "tag": "Drifted / Leaked", "cue": "Minor color/material drifts", "text": "#7 mock-neck dropped to crewneck; #5 dusty-rose shifted brighter pastel pink; cream/beige pants recurred across #2/#5/#7; #5 bridge had minimal moss." },
     { "tag": "Omitted", "cue": "Lush canopy tunnel", "text": "Location pool item #3 (emerald/cyan fern canopy tunnel) never appeared as a distinct walkthrough space." },
@@ -59,7 +59,7 @@
       { "name": "Dome hall", "start": 0.00, "end": 1.63, "color": "var(--ye-p1)", "shotIndices": [0], "note": "Empty twilight conservatory establishing hold (#1)." },
       { "name": "Walkway", "start": 1.63, "end": 2.63, "color": "var(--ye-p1)", "shotIndices": [1], "note": "Elevated iron walkway; emerald overshirt + linen pants." },
       { "name": "Fern", "start": 2.63, "end": 3.46, "color": "var(--ye-p2)", "shotIndices": [2], "note": "0.83s fingertip touch triggering cyan bioluminescence." },
-      { "name": "Alcove", "start": 3.46, "end": 4.79, "color": "var(--ye-p3)", "shotIndices": [3], "note": "Pollen-filled glass alcove CU; cross-pool knit + 'haah' (~4.x s)." },
+      { "name": "Alcove", "start": 3.46, "end": 4.79, "color": "var(--ye-p3)", "shotIndices": [3], "note": "Pollen-filled glass alcove CU; cross-pool knit + 'haah' (~4.20s)." },
       { "name": "Bridge", "start": 4.79, "end": 5.75, "color": "var(--ye-p4)", "shotIndices": [4], "note": "Foreground fern glimpse onto stone/iron bridge & orchids." },
       { "name": "Dome hall", "start": 5.75, "end": 7.04, "color": "var(--ye-p1)", "shotIndices": [5], "note": "2nd empty hall wide from high crane angle." },
       { "name": "Lily pond", "start": 7.04, "end": 10.04, "color": "var(--ye-p5)", "shotIndices": [6, 7], "note": "180° spin (#7) releasing into abstract amber/cyan bokeh (#8)." }
@@ -73,14 +73,14 @@
     "roles": ["Empty", "Enter", "Insert", "CU", "Glimpse", "Empty", "Turn", "Empty"],
     "audio": {
       "musicSub": "Harp · cello",
-      "musicBar": "Ethereal harp + warm cello swells ('haah' ~4.x s)",
-      "musicNote": "Smooth score bridging every cut; breathy sigh/gasp heard ~4.x s in #4.",
+      "musicBar": "Ethereal harp + warm cello swells ('haah' ~4.20s)",
+      "musicNote": "Smooth score bridging every cut; breathy sigh/gasp heard ~4.20s in #4.",
       "foleySub": "Droplets · echo",
       "foleyBar": "Water droplets (#3) + quiet glass-dome echo",
       "foleyNote": "Mist spritzer hum blended subtly into ambient dome floor; zero spoken dialogue."
     },
     "cutMarkers": [
-      { "time": 4.20, "tag": "'Haah' cue", "note": "Human-verified soft breathy sigh/gasp (~4.x s) as Rosa's lips part in awe." }
+      { "time": 4.20, "tag": "'Haah' cue", "note": "Human-verified soft breathy sigh/gasp (~4.20s) as Rosa's lips part in awe." }
     ],
     "legend": [
       { "cls": "ye-flag-warn", "label": "Blend / 'haah'" },

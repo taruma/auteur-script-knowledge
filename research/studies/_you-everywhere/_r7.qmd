@@ -206,7 +206,7 @@ Genre, shot density ($6$ vs. $9$), outerwear nouns, and hold order all change to
 - **Held across both clips:** Named shot numbers inside `Pacing:` coincided with $\pm 1\,\text{frame}$ accuracy on all four holds and on even-grid unheld cuts ($1.50\,\text{s}$, $0.86\,\text{s}$). One micro-line per clip produced clean lip-sync with zero music, sighs, or exhales across $15$ shots. Portrait-agnostic exclusion held **$0/15$** reference-wardrobe bleed.
 - **Open confounds:** Whether $R_{7b}$'s stacking came from heavier jacket phrasing (`zip jacket`, `field jacket`; note $R_{7a}$ also used `overshirt` and `windbreaker`, and omitted trousers on Acts 1 & 3 without stacking), denser $9$-shot cuts, or implicit state carryover remains open, as does whether **#7**'s boom came from *"parabolic steel resonance"* or sci-fi priors.
 
-On $H_3$, this gives a **partial early read**: shot-numbered holds hit within $\pm 1\,\text{frame}$ and unheld cuts divided evenly even after $R_{7b}$ compressed them below $1.0\,\text{s}$ ($0.83\text{–}0.92\,\text{s}$, avg $0.875\,\text{s}$). We cannot make a black-box generator deterministic — only learn how it interprets phrasing and calibrate expectations while holding onto whatever partial control works. Next, $R_8$ and $R_9$ push density further while testing what changes if we drop `Pacing:` and tighten wardrobe-replacement phrasing.
+On $H_3$, this gives a **partial early read**: shot-numbered holds hit within $\pm 1\,\text{frame}$ and unheld cuts divided evenly even after $R_{7b}$ compressed them below $1.0\,\text{s}$ ($0.83\text{–}0.92\,\text{s}$, avg $0.875\,\text{s}$). We cannot make a black-box generator deterministic — only learn how it interprets phrasing and calibrate expectations while holding onto whatever partial control works.
 
 ::: {.callout-note appearance="minimal" collapse="true"}
 ## Technical cut-detection & audio note
@@ -217,7 +217,7 @@ All cuts matched verbatim across `PySceneDetect 0.7.4` (`detect-adaptive`), `ffm
 ::: {.callout-note appearance="minimal"}
 **$R_7$ at a glance**
 
-- **Even-grid pacing + exact holds:** All four named $2.0\,\text{s}$ holds hit $\pm 1\,\text{frame}$ ($2.00\,\text{s} / 2.00\,\text{s}$ and $1.96\,\text{s} / 1.96\,\text{s}$); unheld cuts flattened evenly around $1.50\,\text{s}$ and $0.86\,\text{s}$.
-- **Short lines inside long holds:** "Not yet." ($0.35\text{–}0.40\,\text{s}$ audio, $8\,\text{frames}$ sealed pre-cut) and "It moved." ($0.30\text{–}0.35\,\text{s}$ audio, $5\,\text{frames}$ sealed pre-cut) landed verbatim with zero music, sighs, or exhales — filling under a third of each $2.0\,\text{s}$ hold. $R_{7b}$ **#7**'s $6.30\,\text{s}$ spike is a non-vocal metallic dish boom SFX.
-- **Outerwear self-stacking & script lesson:** **$0/15$** reference-wardrobe bleed, yet $R_{7b}$ stacked three outerwear aliases (**#2–#6** double, **#7–#9** triple). Visually it delivered what was asked; the weak teaser feel is a script-planning miss — and structured prompts keep even a bad clip worth studying.
+- **Even-grid pacing and steady holds:** Every named hold and every unheld cut stayed locked tightly onto even arithmetic division across both densities, with no drift from the spoken lines.
+- **Short lines inside spacious holds:** Both micro-lines landed verbatim with clean lip-sync and sealed silence across every other shot, leaving heavy idle lead-in ahead of speech — while the lone mid-clip spike during the sci-fi silent hold came from a deep metallic dish boom SFX rather than a vocal leak.
+- **Outerwear stacking and script lesson:** Reference-wardrobe bleed stayed absent across both worlds, yet outerwear aliases stacked cumulatively in the denser clip; visually the renders obeyed what was written, making the weak teaser feel a script-planning miss worth studying.
 :::

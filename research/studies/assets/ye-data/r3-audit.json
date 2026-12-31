@@ -1240,7 +1240,7 @@
             "idNote": "0% navy bleed; likeness & streak survive a 180° spin (brief starburst frame at 7.00s).",
             "emoTarget": "carefree laughter",
             "emoStatus": "Realized · leak",
-            "emoNote": "Full-teeth mid-spin laugh delivered — paired with audible laughter (~6.x s)."
+            "emoNote": "Full-teeth mid-spin laugh delivered — paired with audible laughter (~7.00s)."
           }
         ]
       },
@@ -1270,7 +1270,7 @@
             "idNote": "0% navy bleed; streak crisp; satin bomber drifted matte & borrowed W3 ribbed knit.",
             "emoTarget": "wide-eyed disbelief",
             "emoStatus": "Realized · leak",
-            "emoNote": "Widened eyes and parted lips land verbatim — triggering the soft 'haah' (~4.x s)."
+            "emoNote": "Widened eyes and parted lips land verbatim — triggering the soft 'haah' (~4.20s)."
           },
           {
             "n": 5,
@@ -1356,7 +1356,7 @@
             "start": 6.67,
             "end": 8,
             "kind": "face",
-            "note": "Full-teeth mid-spin laugh — peak happiness reinforced by audible laughter (~6.x s)."
+            "note": "Full-teeth mid-spin laugh — peak happiness reinforced by audible laughter (~7.00s)."
           },
           {
             "n": 8,
@@ -1412,7 +1412,7 @@
             "visTag": "Face visible",
             "img": "assets/you-everywhere/r3a-shot7-spin.jpg",
             "alt": "R3a Shot 7 Rosa laughing mid-spin with hair flying against snow peaks",
-            "note": "Full-teeth spin paired with human-verified laughter (~6.x s).",
+            "note": "Full-teeth spin paired with human-verified laughter (~7.00s).",
             "orderTag": "In slot (#7)"
           },
           {
@@ -1501,7 +1501,7 @@
             "start": 3.46,
             "end": 4.79,
             "kind": "face",
-            "note": "First readable face — eyes widen, lips part (paired with soft 'haah' ~4.x s) into rising smile."
+            "note": "First readable face — eyes widen, lips part (paired with soft 'haah' ~4.20s) into rising smile."
           },
           {
             "n": 5,
@@ -1554,7 +1554,7 @@
             "visTag": "Face visible",
             "img": "assets/you-everywhere/r3b-shot4-alcove.jpg",
             "alt": "R3b Shot 4 close-up of Rosa with parted lips looking up in awe",
-            "note": "Parted-lips wonder triggered the soft 'haah' sigh (~4.x s).",
+            "note": "Parted-lips wonder triggered the soft 'haah' sigh (~4.20s).",
             "orderTag": "Swapped (#4)"
           },
           {
@@ -1665,17 +1665,17 @@
         "aStatus": "Drifted",
         "aCue": "Zero dialogue/sighs/gasps vs. 'laughing out loud' (#7)",
         "aImg": "assets/you-everywhere/r3a-shot7-spin.jpg",
-        "aShot": "#7 · ~6.x s",
+        "aShot": "#7 · ~7.00s",
         "aTime": 7.5,
         "aAlt": "R3a Shot 7 Rosa laughing mid-spin",
-        "aNote": "Piano/strings, stream & wind landed; pier creak/steps faint. Laughter ~6.x s followed 'laughing out loud' vs. an Audio ban omitting laughter.",
+        "aNote": "Piano/strings, stream & wind landed; pier creak/steps faint. Laughter ~7.00s followed 'laughing out loud' vs. an Audio ban omitting laughter.",
         "bStatus": "Violated",
         "bCue": "Explicit 'zero dialogue, sighs, gasps, or voiceover'",
         "bImg": "assets/you-everywhere/r3b-shot4-alcove.jpg",
-        "bShot": "#4 · ~4.x s",
+        "bShot": "#4 · ~4.20s",
         "bTime": 4.2,
         "bAlt": "R3b Shot 4 Rosa with parted lips in glowing alcove",
-        "bNote": "Harp, cello, droplets & echo landed; mist hum blended. Soft 'haah' ~4.x s broke the explicit zero-sigh/gasp rule."
+        "bNote": "Harp, cello, droplets & echo landed; mist hum blended. Soft 'haah' ~4.20s broke the explicit zero-sigh/gasp rule."
       },
       {
         "key": "Color & Light",

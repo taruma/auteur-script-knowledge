@@ -19,7 +19,7 @@
   "strip": "assets/you-everywhere/r3b-strip-2fps.jpg",
   "cutMethod": "PySceneDetect 0.7.1 detect-content (7 cuts / 8 shots; exact 24 fps match with ffmpeg scene >= 0.20 [0.21–0.46], 7/7 cut I-frames, and MAD spikes 31.1–65.0; non-cut GOP I-frame at f157/6.54s excluded by visual check & MAD 17.6; verified against 2 fps strip).",
   "rhythm": "1.42s → 6 quick (0.79–1.33s) → 2.04s · 0% navy bleed",
-  "audio": "Uplifting acoustic piano & plucked strings, stream & wind foley · Human-verified: zero dialogue, audible laughter at ~6.x s (#7).",
+  "audio": "Uplifting acoustic piano & plucked strings, stream & wind foley · Human-verified: zero dialogue, audible laughter at ~7.00s (#7).",
   "prompts": [
     {
       "key": "B",
@@ -35,7 +35,7 @@
     { "n": 4, "start": 3.33, "end": 4.54, "pair": 3, "size": "MCU", "loc": "Wildflower meadow", "motion": "Gentle float", "outfit": "Yellow cardigan + added yellow tank + denim", "note": "Strong likeness; yellow streak widens crown-like; not 'worn solo'", "flag": "warn" },
     { "n": 5, "start": 4.54, "end": 5.50, "pair": 4, "size": "MS", "loc": "Wooden footbridge", "motion": "Lateral slide past post", "outfit": "Olive cropped vest + striped crewneck tee + light-wash denim", "note": "Clean timber-post glimpse; woven linen drifted to short-sleeve knit tee, denim returns at waist", "flag": "note" },
     { "n": 6, "start": 5.50, "end": 6.67, "pair": 5, "size": "Aerial", "loc": "Gravel ridge trail", "motion": "Drone flyover", "outfit": "No subject (empty B-roll)", "note": "Kinetic ridge surge above turquoise lake", "flag": "good" },
-    { "n": 7, "start": 6.67, "end": 8.00, "pair": 5, "size": "MS", "loc": "Ridge overlook", "motion": "Kinetic track", "outfit": "Lilac knotted overshirt + cream tank & shorts", "note": "Hair starburst (~7.0s) & human-verified laughter (~6.x s) from prompt tension", "flag": "warn" },
+    { "n": 7, "start": 6.67, "end": 8.00, "pair": 5, "size": "MS", "loc": "Ridge overlook", "motion": "Kinetic track", "outfit": "Lilac knotted overshirt + cream tank & shorts", "note": "Hair starburst (~7.0s) & human-verified laughter (~7.00s) from prompt tension", "flag": "warn" },
     { "n": 8, "start": 8.00, "end": 10.04, "pair": 1, "size": "WS", "loc": "Glacial lake", "motion": "Locked stillness", "outfit": "No subject (empty B-roll)", "note": "Exact bookend vista of #1; longest hold in clip (2.04s)", "flag": "good" }
   ],
   "audit": [
@@ -44,7 +44,7 @@
     { "tag": "Realized", "cue": "Zero navy reference bleed", "text": "Explicit inner-layer exclusion achieved 0% dark-navy crewneck t-shirt bleed across every shot." },
     { "tag": "Realized", "cue": "Generalized identity & streak", "text": "Rosa's face, age, and unprompted yellow front hair streak held across all 3 visible-face shots (#4, #5, #7), surviving a rapid 180° spin." },
     { "tag": "Realized", "cue": "Score & core foley", "text": "Bright piano + plucked strings, clear rushing stream (#5), and wind rush (#6); zero spoken dialogue or voiceover." },
-    { "tag": "Drifted / Leaked", "cue": "Audible laughter (~6.x s)", "text": "Human-verified bright female laughter in #7 — driven by prompt-internal tension ('laughing out loud' in [EXECUTION] vs. zero-vocal audio line)." },
+    { "tag": "Drifted / Leaked", "cue": "Audible laughter (~7.00s)", "text": "Human-verified bright female laughter in #7 — driven by prompt-internal tension ('laughing out loud' in [EXECUTION] vs. zero-vocal audio line)." },
     { "tag": "Drifted / Leaked", "cue": "Cross-pool denim & yellow tank", "text": "#2 borrowed light-wash denim from Wardrobe #2; #4 added an unrequested matching yellow tank instead of wearing the cardigan 'solo'." },
     { "tag": "Drifted / Leaked", "cue": "Hair-streak crown widening (#4)", "text": "Unprompted yellow front streak widened across the upper crown in bright sunlight, reading slightly headband-like at full scale." },
     { "tag": "Drifted / Leaked", "cue": "Fabric shift & spin starburst", "text": "#5 striped woven linen rendered as a short-sleeve crewneck tee; #7 threw a brief radial hair-starburst frame around 7.00s." },
@@ -73,14 +73,14 @@
     "roles": ["Empty", "Enter", "Insert", "CU", "Glimpse", "Empty", "Turn", "Empty"],
     "audio": {
       "musicSub": "Piano · strings",
-      "musicBar": "Bright acoustic piano + plucked strings (laughter ~6.x s)",
+      "musicBar": "Bright acoustic piano + plucked strings (laughter ~7.00s)",
       "musicNote": "Continuous uplifting score resolving smoothly onto the #8 lake hold; zero dialogue.",
       "foleySub": "Stream · breeze",
       "foleyBar": "Ripples (#3), rushing brook (#5), ridge wind (#6)",
-      "foleyNote": "Pier creak and grass footsteps were not distinctly audible; vocal laughter heard ~6.x s in #7."
+      "foleyNote": "Pier creak and grass footsteps were not distinctly audible; vocal laughter heard ~7.00s in #7."
     },
     "cutMarkers": [
-      { "time": 7.00, "tag": "Laughter / burst", "note": "Peak whip-spin hair starburst (~7.00s) and human-verified laughter (~6.x s)." }
+      { "time": 7.00, "tag": "Laughter / burst", "note": "Peak whip-spin hair starburst and human-verified laughter (~7.00s)." }
     ],
     "legend": [
       { "cls": "ye-flag-warn", "label": "Drift / laughter" },

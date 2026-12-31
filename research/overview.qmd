@@ -39,7 +39,7 @@ The two documents below are the **single source of truth (SSOT)** for the Rehear
 - For the **normative Auteur Script v0.4.0 specification**, start with the [Auteur Script RFC (v0.4.0)](specs/auteur-script-rfc.qmd).
 - For **Rehearsal's mental model, worked counterexamples, and research design**, read the [Rehearsal RFC](specs/rehearsal-rfc.qmd) (§11 and the Abstract are the fastest entry points).
 - For **Rehearsal's data schemas, rule tables, and acceptance gates**, go straight to the [Rehearsal v1 SPEC](specs/rehearsal-spec.qmd).
-- For **empirical render tests and evaluation methodology**, read [Grocery Run Evaluation](studies/grocery-run-seedance-eval.qmd) or **You, Everywhere** ([Part 1](studies/you-everywhere-part-1.qmd) · [Part 2](studies/you-everywhere-part-2.qmd)).
+- For **empirical render tests and evaluation methodology**, read [Grocery Run Evaluation](studies/grocery-run-seedance-eval.qmd) or [You, Everywhere (Part 1)](studies/you-everywhere-part-1.qmd).
 :::
 
 ## Studies & Essays
@@ -49,8 +49,7 @@ Empirical tests, model comparisons, and research essays live under `research/stu
 | Study | Scope | What it covers | Status |
 |---|---|---|---|
 | [Grocery Run Evaluation](studies/grocery-run-seedance-eval.qmd) | `test-01` → `test-02` → `test-03` (`30.08s` each) | `[REFERENCES]` steering, rapid jump-cut density (`CAM 07`), wardrobe/prop bleed, blind **Gemini Helium (high)** vs. **Gemini Decision 2** (`cinema_v1`) reconciliation, proposed 4-layer Hybrid Evaluation Framework, and non-scoring director commentary. | Draft · Director notes |
-| [You, Everywhere (Part 1)](studies/you-everywhere-part-1.qmd) | `9` completed slots · `10s` (`18` clips, $R_1$–$R_9$) | Manual trials ($L_0$–$L_3$): prompt dissector, paired shared-ruler timelines, pacing & hold budgets, wardrobe/portrait bleed, cross-cast elastic dialogue, split `O.S.` + `@audio1`, foley spotting, and failure attribution. | Draft in progress · $R_1$–$R_9$ |
-| [You, Everywhere (Part 2)](studies/you-everywhere-part-2.qmd) | `6` planned slots · `10s` ($R_{10}$–$R_{15}$) | Compiled blueprints ($L_4$): locked text-only compiler anatomy, baseline seed twin, off-screen narration pair, blank-brief priors, fantasy, quiet drama, rear-view stress, Discussion, and Conclusions. | Outlined · awaiting Triad C recap |
+| [You, Everywhere (Part 1)](studies/you-everywhere-part-1.qmd) | `9` completed slots · `10s` (`18` clips, `12` worlds, $R_1$–$R_9$) | Manual trials ($L_0$–$L_3$): prompt dissector, paired shared-ruler timelines, pacing & hold budgets, wardrobe/portrait bleed, cross-cast elastic dialogue, split `O.S.` + `@audio1`, foley spotting, Triad A–C recaps, and early-release takeaways. | Early release · $R_1$–$R_9$ reviewed |
 
 ## Returning to the main guide
 

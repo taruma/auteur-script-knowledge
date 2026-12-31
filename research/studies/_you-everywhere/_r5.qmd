@@ -4,12 +4,12 @@ $R_4$ left two sharp open questions on the table. First, repeating outfit words 
 
 $R_5$ puts both questions inside one stark desert lighthouse montage starring **Ruby** (who wears a chunky ribbed mustard-gold knit pullover sweater with fiery ginger hair in her studio portrait). To keep every cut focused on **Ruby**, we drop from eight shots to six, rotate **three non-knit outfits in two-shot linear pairs**, and introduce **unequal non-finale holds**: **#2** at $1.5\,\text{s}$ and **#5** at $3.0\,\text{s}$ ($2\text{:}1$). Three deliberate stress tests sit inside the exact same six bullets: **#1** extreme distant scale across dunes, **#3** a **rear-view literalism trap** (front-only oversized white collar and white round lapel buttons must not paint onto her back), and **#4** a close-up through curved **Fresnel glass rings**.
 
-Two distinct $L_3$ prompts run side by side — and it is worth flagging up front that **two variables move together**, so every reading below stays strictly observational ($n = 1$):
+Two distinct $L_3$ prompts run side by side ($n = 1$, **two variables move together**):
 
 - **$R_{5a}$ (Option A — Semantic aliases, no `[EMOTION]`):** Defines each outfit once inside `[AESTHETIC]` using short tokens (`WHITE-TRENCH`, `BLACK-SUIT`, `STRIPED-SHIRT`) that **deliberately omit** the canary details (diagonal crossbody strap, white collar/buttons, Y-back suspenders), then points to them inside flat `[SHOTLIST]` bullets with zero emotion words anywhere.
 - **$R_{5b}$ (Option B — Inline `Group —` scope, standalone `[EMOTION]`):** Moves each full outfit wording directly above its two-shot pair inside `[EXECUTION]`, and adds a single top-level `[EMOTION]` chain (`curious -> amused -> eager -> fascinated -> delighted stillness -> mischievous spark`) with **zero** per-shot `Expression:` cues inside the six bullets.
 
-Each shot's core action, camera move, lighting cue, location, sound cue, and hold marker stay word-for-word identical between the two prompts (@fig-r5-prompt). What changes deliberately between arms is the wrapper and wardrobe binding: **`R5a`** defines short aliases inside `[AESTHETIC]`, uses `[SHOTLIST]`, and appends `, wearing <ALIAS>` to each bullet, whereas **`R5b`** expands inline garment prose inside `[CHARACTERS]`/`[AESTHETIC]`, switches to `[EXECUTION]` with `Group —` headers, and adds a standalone `[EMOTION]` chain.
+Each shot's core action, camera move, lighting cue, location, sound cue, and hold marker stay word-for-word identical between the two prompts (@fig-r5-prompt). What changes deliberately between arms is the wrapper and wardrobe binding: **$R_{5a}$** defines short aliases inside `[AESTHETIC]`, uses `[SHOTLIST]`, and appends `, wearing <ALIAS>` to each bullet, whereas **$R_{5b}$** expands inline garment prose inside `[CHARACTERS]`/`[AESTHETIC]`, switches to `[EXECUTION]` with `Group —` headers, and adds a standalone `[EMOTION]` chain.
 
 ::: {.study-outset}
 ::: {#fig-r5-prompt}
@@ -78,6 +78,8 @@ $R_5$ shared-ruler timeline ($10\,\text{s}$).
 :::
 :::
 
+Extending $R_4$'s equal-hold rule ($2\,\text{s} / 2\,\text{s}$), @fig-r5-hold-energy pairs each shot's exact length against its **intra-shot motion energy** (frame-to-frame luminance change with hard-cut pairs excluded).
+
 ::: {.study-outset}
 ::: {#fig-r5-hold-energy}
 ```{=html}
@@ -93,7 +95,7 @@ Hold duration vs. motion energy ($R_{5a}$ vs. $R_{5b}$).
 <script type="application/json" data-ye-audit-data="R5" data-ye-src="assets/ye-data/r5-audit.json"></script>
 :::
 
-Extending $R_4$'s equal-hold rule ($2\,\text{s} / 2\,\text{s}$), @fig-r5-hold-energy pairs each shot's exact length against its **intra-shot motion energy** (frame-to-frame luminance change with hard-cut pairs excluded). Both prompts solved $(10\,\text{s} - 4.5\,\text{s holds}) \div 4 = 1.38\,\text{s}$ per unheld cut — averaging $1.39\,\text{s}$ in $R_{5a}$ and $1.40\,\text{s}$ in $R_{5b}$ — while hitting the **$2\text{:}1$ asymmetric hold ratio** almost to the single frame ($1.50\,\text{s} / 3.00\,\text{s}$ = **$2.00\times$** in $R_{5a}$; $1.50\,\text{s} / 2.96\,\text{s}$ = **$1.97\times$** in $R_{5b}$).
+Both prompts solved $(10\,\text{s} - 4.5\,\text{s holds}) \div 4 = 1.38\,\text{s}$ per unheld cut — averaging $1.39\,\text{s}$ in $R_{5a}$ and $1.40\,\text{s}$ in $R_{5b}$ — while hitting the **$2\text{:}1$ asymmetric hold ratio** almost to the single frame ($1.50\,\text{s} / 3.00\,\text{s}$ = **$2.00\times$** in $R_{5a}$; $1.50\,\text{s} / 2.96\,\text{s}$ = **$1.97\times$** in $R_{5b}$).
 
 One fair distinction matters on the lower curve: **#2 never asked Ruby to stand frozen.** Our prompt explicitly asked her to *"pause and turn her head smoothly toward the frame while wind lifts her hair"* — only the **camera** was marked *"locked-off steady."* So the elevated curve on **#2** blends **requested subject motion** with **mild unasked-for camera drift** (a gentle forward push-in in $R_{5a}$, slight archway parallax in $R_{5b}$). On **#5** ($3.0\,\text{s}$ hold), by contrast, **sky, horizon, and iron railing locked dead-still** in both clips as wind moved her hair (lowest overall floor in $R_{5b}$, and flattest among close/medium shots in $R_{5a}$, just behind the tiny-scale wide dune shot **#1**).
 
@@ -231,17 +233,10 @@ Non-color tradeoffs (**#4** optics & **#6** finale).
 2. **Positive `[EMOTION]` may soften contrast and wake up portrait color:** **Ruby**'s reference photo is warm, smiling, and framed by vivid copper-red hair. Asking $R_{5b}$ for `amused`, `fascinated`, `delighted stillness`, and `mischievous spark` coincided with both hair-chroma leak shots (**#2**, **#5**) and softer open-shade lighting against a closed wooden plank door in **#2** *(neither prompt specified wood or planks)*.
 3. **Everyday garment priors resist unusual wording — and Option A missed too:** *"Twin flat white round lapel buttons on the front"* fights how real tailored jackets look, explaining why neither run placed symmetrical buttons on the upper lapels. Meanwhile, $R_{5b}$'s deeper *"eager"* twist in **#3** merely exposed real front-edge buttons rather than painting onto her back — and $R_{5a}$ picked up its own blemishes in **#6** (a dark pole wiping across her face at $9.04\,\text{s}$, cleared by $9.20\,\text{s}$, plus omitting the tower edge that $R_{5b}$ nailed).
 
-::: {.callout-note appearance="minimal"}
-## Method & audio note
-
-- **Single pass ($n = 1$):** Not causal proof or general evidence — two variables moved at once between $R_{5a}$ and $R_{5b}$. Treat this as an inspection method and run controlled tests for your own conclusions.
-- **Audio arbitration:** By ear, both clips hold **no music, no dialogue, ambient and foley only**; automated audio review briefly flagged a soft wind gust inside $R_{5b}$ **#5** ($6.8\text{–}7.5\,\text{s}$) as exhale-like (lips closed) and remains logged as an AI-vs-human discrepancy.
-:::
-
 ::: {.callout-note appearance="minimal" collapse="true"}
-## Technical cut-detection note
+## Technical cut-detection & audio note
 
-Unlike $R_{4a}$'s dark rain footage, stark high-contrast monochrome let **every detector agree verbatim** across both clips ($241$ frames each, $5$ hard cuts / $6$ shots): `PySceneDetect 0.7.1`, `ffmpeg scene >= 0.12`, and the I-frame index matched to the single frame on both $R_{5a}$ (`1.542`, `3.042`, `4.542`, `6.000`, `9.000s`) and $R_{5b}$ (`1.750`, `3.250`, `4.833`, `5.875`, `8.833s`), excluding non-cut GOP I-frames at `8.000s` ($R_{5a}$) and `7.875s` / `9.875s` ($R_{5b}$).
+Unlike $R_{4a}$'s dark rain footage, stark high-contrast monochrome let **every detector agree verbatim** across both clips ($241$ frames each, $5$ hard cuts / $6$ shots): `PySceneDetect 0.7.1`, `ffmpeg scene >= 0.12`, and the I-frame index matched to the single frame on both $R_{5a}$ (`1.542`, `3.042`, `4.542`, `6.000`, `9.000s`) and $R_{5b}$ (`1.750`, `3.250`, `4.833`, `5.875`, `8.833s`), excluding non-cut GOP I-frames at `8.000s` ($R_{5a}$) and `7.875s` / `9.875s` ($R_{5b}$). Two variables moved at once ($n = 1$), so readings stay observational. By ear, both clips hold **no music, no dialogue, ambient and foley only**; automated audio review briefly flagged a soft wind gust inside $R_{5b}$ **#5** ($6.8\text{–}7.5\,\text{s}$) as exhale-like (lips closed) and remains logged as an AI-vs-human discrepancy.
 :::
 
 ::: {.callout-note appearance="minimal"}
@@ -252,6 +247,4 @@ Unlike $R_{4a}$'s dark rain footage, stark high-contrast monochrome let **every 
 - **Local rules matter:** Unequal holds scaled naturally once camera lock was separated from subject motion, while missing local grayscale wording left high-salience hair color exposed.
 :::
 
-##### Moving to $R_6$
-
-Because $R_5$ already tested a **spacious six-shot budget with unequal holds**, Triad C does not need to repeat that exact slot verbatim later — leaving $R_7$ free to explore a sharper pacing and format contrast while $R_8$ and $R_9$ push shot density toward the uniform metronome and starved ceiling. First, **$R_6$** closes Triad B with a dedicated **exact-prompt horizontal vs. vertical aspect pair ($16\text{:}9$ vs. $9\text{:}16$)** to isolate framing geometry cleanly.
+With spacious unequal holds and monochrome contrast checked, **$R_6$** closes Triad B by isolating horizontal vs. vertical geometry ($16\text{:}9$ vs. $9\text{:}16$) on one verbatim prompt.
