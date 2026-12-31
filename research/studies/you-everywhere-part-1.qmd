@@ -1,5 +1,7 @@
 ---
 title: "You, Everywhere (Part 1)"
+image: assets/you-everywhere/cover.jpg
+image-alt: "You, Everywhere (Part 1). A full-bleed 2x2 close-up grid across four worlds and actors: Fiona in a sunlit green glasshouse (R1), Mark on a cobalt ocean deck (R7a), Evan on a rainy night balcony overlooking city bokeh (R4a), and Arthur peering through binoculars at golden hour (R8b)."
 subtitle: "What happens when you let the model plan the shots — an observational study on delegating shot planning, explicit intermediate prompts, and preserving intent at every handoff"
 description-meta: "Part 1 of You, Everywhere: how far manual prompt structure (L0-L3) takes a 10-second montage from a single portrait across 9 reviewed runs (18 clips, 12 worlds)."
 open-graph:
@@ -16,7 +18,7 @@ crossref:
       reference-prefix: "Media"
       caption-prefix: "Media"
 include-in-header:
-  - text: '<meta property="og:type" content="article">'
+  - text: '<meta property="og:type" content="article"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
   - text: '<link rel="stylesheet" href="assets/study.css">'
   - text: '<link rel="stylesheet" href="assets/you-everywhere.css">'
   - text: '<script src="assets/ye/ye-core.js" defer></script>'
